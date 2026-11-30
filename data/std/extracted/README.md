@@ -122,7 +122,7 @@ poison here.
 
 ### `resolved.tsv` — resolved depth
 `path · kind · detail`. Resolved const values, expanded generics, typed signatures.
-On zig 0.17.1: **3,158 containers resolved and 18 partly resolved (21,432 rows).**
+On zig 0.17.1: **3,158 containers resolved and 18 partly resolved (32,989 rows).**
 
 ### `poison.tsv` — what didn't resolve
 `path · reason`, each with the compiler's exact first error line (platform / foreign lib /
