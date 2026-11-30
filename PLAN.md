@@ -203,6 +203,10 @@ are descended under `<fn>()`; `@import` is followed into one organism.
   located in `zig-pkg/<hash>/`, and each package's `build.zig` `addModule` calls. Parse layer only;
   the reflect layer stays std-only.
 - [ ] Decide: keep snapshots git-tracked, or gitignore them with regeneration as the contract.
+- [ ] **Older snapshots lack `field` rows** (noted 2026-11-30; rebuilding deferred by the owner).
+  `data/versions/0.16.0/` and `0.17.0/` were frozen before 335843e added one `field` row per
+  struct/union field to `resolved.tsv`; only 0.17.1 (Linux and Windows) has them. So `zephem diff`
+  across those versions sees no field types. Fix when wanted: regenerate each with its own Zig.
 - [x] **Trim reflect waste on `()` factory containers** — ✅ **done** (2026-07-17). An
   uninstantiated `<fn>()` factory can't reflect standalone, so all 207 of them
   used to land in poison; `zephem depth` now **skips them structurally** (a new `skipped` status),
