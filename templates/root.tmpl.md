@@ -158,8 +158,8 @@ per enum, deprecations (newly, lifted, deprecated-then-removed), builtins, resol
 whose value changed, signature changes classified by how they fail (arity · order · types ·
 return type · error set · names only), doc-only changes flagged when the new text says "no
 longer"/"now", aliases and delegations that point elsewhere, became one or stopped being one, the arms of per-platform consts compared per tag, and a hand-curated `LANGUAGE.md` per version for what the map cannot see — the
-items of [docs/release-diff.md](docs/release-diff.md); `zig build verify-diff -- 0.16.0 0.17.0` recomputes
-all of it independently in Python and fails on any disagreement
+items of [docs/release-diff.md](docs/release-diff.md); `verify-diff.py 0.16.0 0.17.0`, kept in the separate `zchecks` repository (folder `zephem/`), recomputes
+all of it independently in Python and fails on any disagreement; nothing in this project calls it
 (`--module std.mem` narrows it, `--only removed` picks one kind, `--tsv` is one row per finding
 with a provenance column for tools, `live` names `data/std/`). `zig build verify` includes `snapshot --check`, so the
 committed folder for the current Zig can never drift from the live map. (The gate is `verify`,
@@ -258,7 +258,7 @@ sanity-check, not a correctness proof — [`docs/comparison/autodoc-vs-zephem.md
 lines this snapshot up against Zig's own autodoc extraction: on the shared public surface the
 two reach a near-identical set, and zephem additionally carries fields, enum tags, private
 decls, the edge graph, and the resolved layer. See that note for the method and figures.
-The check is kept re-runnable: `tools/autodoc-witness/run.sh <out-dir>` drives autodoc's own
+The check is kept re-runnable: `zig build autodoc-witness -- <out-dir>` drives autodoc's own
 walker against the live map and an independent source lister, in about 25 s. Re-run it after
 regenerating for a new Zig.
 

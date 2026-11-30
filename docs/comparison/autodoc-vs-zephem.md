@@ -15,7 +15,7 @@ auto-update.
 > `vis == pub` filter). Left frozen on purpose — to regenerate against current data is a new audit.
 
 > **The current check (2026-10-22, Zig 0.17.0, zephem v0.7.0).** That new audit is now a script:
-> [`tools/autodoc-witness/run.sh`](../../tools/autodoc-witness/run.sh) `<out-dir>` drives autodoc's
+> [`zig build autodoc-witness`](../../tools/autodoc-witness/witness.zig) `-- <out-dir>` drives autodoc's
 > own `Walk.zig`/`Decl.zig` (copied from the compiler at run time) plus an independent source
 > lister over the live map. Of the 19,627 public declarations autodoc's browser reaches, 17,937
 > match a map path exactly, 1,661 match under another path (a re-export the map names at its

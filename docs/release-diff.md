@@ -61,7 +61,8 @@ changes, not the extractor's.
 
 ## Verification — a second witness, every time
 
-`tools/verify-diff.py <old> <new>` (`zig build verify-diff -- 0.16.0 0.17.0`) recomputes every
+`verify-diff.py <old> <new>` (Python; it lives in the separate `zchecks` repository, folder
+`zephem/`, and nothing in this project calls it) recomputes every
 quantity above from the raw TSVs in Python, sharing no code with `src/diff.zig`, runs the binary's
 `--tsv` and human output, and demands **set equality per finding type** (not equal counts: the
 same 2,270 removed paths, the same 458 (from, to, support) move triples, the same path → hint

@@ -78,7 +78,7 @@ never folded into the base.
    GPL-3.0-or-later (the datasets stay MIT).
 12. **every Zig, every reachable name** (2026-10-17 → 10-22, v0.7.0) — ported to Zig 0.17.0, with
    one frozen map per version in `data/versions/<v>/` and `zephem diff <old> <new>`, re-computed
-   independently by `zig build verify-diff`. The extractor is built by the Zig whose std it maps,
+   independently by `verify-diff.py` (Python, in the separate `zchecks` repository). The extractor is built by the Zig whose std it maps,
    so every version folder is made by one extractor; a run that loses data stops instead of
    passing. Checked against two outside witnesses: the compiler (every path it resolves now
    answers a lookup; 4,883 did not) and autodoc (`tools/autodoc-witness/`). The map no longer cuts
