@@ -2,6 +2,10 @@
 # at the top of that file. The writers (std, overlays, docs) rewrite the committed files in
 # place: `clean` proves every run left them byte-identical.
 
+# the floor: starting zephem and printing its help (fair-test rule 9: know what doing nothing costs)
+case floor
+run --help
+
 case std
 run std
 clean data README.md PLAN.md docs parse/README.md reflect/README.md

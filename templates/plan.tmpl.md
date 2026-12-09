@@ -214,14 +214,25 @@ lab book E50 and E51) are the instruments for every change below.
      (`diff`'s `isPub`, and `look`/`map`, which find decls at their public home).
   6. `escapeTsv` is copied into `parse/langref.zig` on purpose (a file belongs to one module);
      same behaviour, left as is.
-- **P1.3 Work done twice or done slowly.** Known: `zephem std` loads `nodes`, `attrs` (190k rows)
-  and `builtins` once for its report and again for its self-check; the overlays reload `attrs`
-  twice and `resolved` three times (**D4**); every query reads the whole 17.7 MB `lookup.tsv` and
-  rescans it per redirect hop, and `ensure` re-reads seven manifests per query (**E4**);
-  `diff`'s loader looks every column up by name on every row (`Table.cell`, ~280k rows per side);
-  `manifest.hexFor` is a linear scan; `classifyFactory` runs twice per fn (**A5**);
-  `soloReflect` formats the status twice (**C4**). Ranked by the phase 0 measurements, not by
-  guess.
+- **P1.3 Work done twice or done slowly: done** (2026-12-09, lab book E54), ranked by what
+  phase 0 measured (medians; the floor, starting zephem and printing help, is 21 ms):
+  1. **C1** the depth probe: 81 s warm / 198 s cold of the 500-container sample (an hour of
+     all-core work for the full sweep).
+  2. **G12** the extractor rebuild: 14.5 s of every `std`, about 29 s of every `std --check`.
+  3. What is left of `std` (about 2 s) and `std --check` (about 3 s): loading `nodes`, `attrs`
+     (190k rows) and `builtins` twice, once for the report and once for the self-check;
+     `classifyFactory` twice per fn (**A5**); `manifest.hexFor` a linear scan. Split into stages
+     once G12 is fixed, before changing any of it.
+  4. `diff` 284 ms (`Table.cell` looks each column up by name on every row, ~280k rows per
+     side), `lookup` 254 ms, the overlays 220 ms (`attrs` loaded twice, `resolved` three times,
+     **D4**), `snapshot --check` 146 ms, `docs` 113 ms.
+  5. Queries 37-39 ms, so 16-18 ms above the floor: the whole 17.7 MB `lookup.tsv` read and
+     scanned per query, rescanned per redirect hop, seven manifests re-read by `ensure` (**E4**).
+     Small per call, but zcanon's hook and agents run many.
+  6. `soloReflect` formats the status twice (**C4**): negligible beside a compile.
+
+Phase 1 is done (P1.1-P1.3); phase 2 starts with the dotted-path family (E2, D7, C7: one
+quote-aware splitter, one test, three findings closed).
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
