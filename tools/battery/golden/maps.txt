@@ -33,22 +33,23 @@ reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snap
 --- stderr
 [parse] <zig-lib>\std\std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
-  scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
+  scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 [parse] <zig-lib>\std\std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
-  scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
+  scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 === run std (exit 0)
 --- stdout
 [forward]  scanning <zig-lib>\std\std.zig  (zig 0.17.1, depth 24)
            rows: 88479   files: 533   private: 9080
-[attrs]    190549 rows — doc 15911 · sig 12832 · value 44745 · example 1938
+[attrs]    190535 rows — doc 15911 · sig 12832 · value 44745 · example 1938
 [builtins] 128 builtins — 124 documented in langref · 19 with an example
 [backward] re-reading the datasets — must reconcile...
 build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
+depth: ✓ the depth overlay is current (its inputs are unchanged) — no sweep needed
 --- stderr
 [parse] <zig-lib>\std\std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
-  scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
+  scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 connected:  88479 nodes
   ✓ every node hangs off a real parent
   ✓ every node path given once
@@ -60,7 +61,7 @@ index:      6441 containers
   ✓ every line and span a number
   ✓ every block is exactly its container's subtree
   ✓ root span == total rows
-attrs:      190549 rows
+attrs:      190535 rows
   ✓ every attr keys onto a real node
   ✓ every attr a known kind (doc/sig/value/type/when/loc/example/mod/errmember)
   ✓ every single-valued attr at most once per node
@@ -74,10 +75,10 @@ VERDICT: ✓ all integrity checks pass
 === git-status data
 === hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
 0afd4b5e8e82444a99cd1bfa7068abdfb50368310f142d92698ca4177a21e408  data/std-windows/PINNED
-60086d783523eaa5d9063c95be2e3c4ccbefbf11d91c1e7d740670f9d1534a9f  data/std-windows/SHA256SUMS
-c4b8a072081377fe868a42f6589e2af772c186fd8302d097a0a2e275f51db9ce  data/std-windows/extracted/attrs.tsv
+0dc536a05964ddd3fafd727a0dad8b1e7eff9c0b499ee77167b57d396ff36325  data/std-windows/SHA256SUMS
+6e9057233e52ed828baa7db7e78b5914eac4e292bbee1c691afe40513acb2103  data/std-windows/extracted/attrs.tsv
 0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std-windows/extracted/builtins.tsv
-b7f40226e2114c6cd773b4bd946852f1e059823f6a0fb7d3104aa373e95c2e21  data/std-windows/extracted/edges.tsv
+d10b217d7ee5cadebaf633a02f8667cfe70e86d76208a0858334b264482babad  data/std-windows/extracted/edges.tsv
 df2eee4d72404c300d8e8ee1f42e9972434be03050192a3584a74b1e9b05b4c8  data/std-windows/extracted/nodes.tsv
 f5a4950017a106d55fb259e166572006799e7dac58ffaccccc8b822ebf75d038  data/std-windows/extracted/poison.tsv
 99b5a7b65022b28d14ffef916862795e36450c92c52c4daef4da361acfc3a512  data/std-windows/extracted/resolved.tsv
@@ -187,7 +188,7 @@ alpha.add  (fn)
 lookup: 89922 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)
 --- stderr
 === hash data/lookup.tsv data/examples.tsv
-1f8650303f20c7d71fe4504cf4bd22fdd0e0980f8f50e82e7a40b9b89cb523fd  data/lookup.tsv
+46c0c62a8ba7399e04b9854ff625f4af99f90bba86ef4b73bc899dc6c9c3d545  data/lookup.tsv
 d766df46f713850f6c96a884ccd5db19d50aded732008d79494ea94e1838f30e  data/examples.tsv
 === run test (exit 0)
 --- stdout
@@ -212,9 +213,6 @@ PASS: look miss returns .miss
 PASS: map doc miss returns .miss
 PASS: map find hit returns .hit
 PASS: a wrong-case path is still a miss
-PASS: splitter: prose stripped from sig
-PASS: splitter: prose preserved
-PASS: splitter: clean sig untouched
 PASS: look folds an error set to its true count
 PASS: map doc shows the resolved error set whole
 PASS: map doc shows a field's written type
