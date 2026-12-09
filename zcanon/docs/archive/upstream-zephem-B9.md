@@ -1,5 +1,7 @@
 # Upstream: zephem silently ignores unknown flags, so `--help` runs the command
 
+> **Archived 2026-12-09.** Closed upstream (B9 in PLAN.md); kept as it was, as the record.
+
 **Status:** fixed upstream 2026-08-10 (zephem `9611278`: unknown arguments are rejected with usage and exit 2, `-h`/`--help` is caught before any work; checked again 2026-12-09). It was a defect in [zephem](https://github.com/AstraLibernis/zephem),
 not in zcanon. Recorded here because zcanon consumes zephem's map and had to work around it.
 zcanon's ledger tracks it as **B9**.

@@ -1,5 +1,7 @@
 # Upstream audit: zephem's CLI, query commands, and `sig` column
 
+> **Archived 2026-12-09.** Closed upstream (B9 in PLAN.md); kept as it was, as the record.
+
 > **STATUS 2026-08-10: findings fixed upstream** in zephem commits `9611278` → `b91a85d`,
 > after two adversarial re-audits of the first fix found it incomplete (missing-value flags
 > still ran destructive defaults; three subcommands unhardened; `map` could never return 3;
