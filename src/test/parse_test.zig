@@ -376,6 +376,50 @@ test "extractor: every fixed case produces its row" {
     try expectRow(o.edges, "std.Plat.made\tinstantiates\tstd.Plat.Alloc.init\tlocal");
 }
 
+test "extractor: every subtree is one contiguous run of nodes.tsv rows (B1)" {
+    // The index cuts nodes.tsv into blocks by depth, so a node written after its parent's block
+    // closed (the files settled after the main walk: `std.@"dl.zig"`, `std.Plat.@"fiat.zig"`)
+    // makes wrong blocks. Each row's parent must be an ancestor still open above it.
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const o = try extract(a, io, tmp);
+
+    var open: std.ArrayList([]const u8) = .empty;
+    var lines = std.mem.splitScalar(u8, o.nodes, '\n');
+    _ = lines.next(); // header
+    var rows: usize = 0;
+    while (lines.next()) |ln| {
+        if (ln.len == 0) continue;
+        rows += 1;
+        const path = ln[0 .. std.mem.findScalar(u8, ln, '\t') orelse ln.len];
+        const par = parse.parent(path);
+        while (open.items.len > 0 and !std.mem.eql(u8, open.items[open.items.len - 1], par)) _ = open.pop();
+        if (open.items.len == 0 and par.len > 0) {
+            std.debug.print("row {d} ({s}) comes after its parent's block closed\n", .{ rows, path });
+            return error.TestSubtreeNotContiguous;
+        }
+        try open.append(a, path);
+    }
+    // the late file nodes are still there, inside their parents' blocks
+    try expectRow(o.nodes, "std.@\"dl.zig\"\tns\t@\"dl.zig\"\tpriv");
+    try expectRow(o.nodes, "std.Plat.@\"fiat.zig\"\tns\t@\"fiat.zig\"\tpriv");
+}
+
+test "writeTreeOrder: children follow their parent, in emission order; a repeated path fails" {
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    var out: std.Io.Writer.Allocating = .init(a);
+    try parse.writeTreeOrder(a, "path\tkind\nr\tns\nr.a\tns\nr.b\tns\nr.a.x\tfn\nr.b()\tstruct\nr.a.@\"f.zig\"\tns\nr.a.@\"f.zig\".y\tfn\n", &out.writer);
+    try std.testing.expectEqualStrings("path\tkind\nr\tns\nr.a\tns\nr.a.x\tfn\nr.a.@\"f.zig\"\tns\nr.a.@\"f.zig\".y\tfn\nr.b\tns\nr.b()\tstruct\n", out.written());
+    var out2: std.Io.Writer.Allocating = .init(a);
+    try std.testing.expectError(error.DuplicateNode, parse.writeTreeOrder(a, "path\tkind\nr\tns\nr.a\tns\nr.a\tfn\n", &out2.writer));
+}
+
 fn expectNoPath(table: []const u8, path: []const u8) !void {
     var lines = std.mem.splitScalar(u8, table, '\n');
     while (lines.next()) |ln| if (std.mem.startsWith(u8, ln, path) and ln.len > path.len and ln[path.len] == '\t') {

@@ -5,7 +5,7 @@
 //! as the `derive` module and driven in-process by `zephem std` via `run`, which writes the index
 //! file directly. Reads no Zig — only the datasets.
 //!
-//! nodes.tsv (path · kind · name · vis) is emitted in pre-order DFS, so EVERY node's subtree is a
+//! nodes.tsv (path · kind · name · vis) is written in tree order (`parse.writeTreeOrder`), so EVERY node's subtree is a
 //! single contiguous run of rows. This reads it and, for each container (a node that has children),
 //! records where that block lives:
 //!
@@ -19,19 +19,22 @@
 //! `@"…"`). span then falls out of a monotonic-stack scan on depth; n_children is the count of
 //! direct children found while reconciling each span.
 //!
-//! Self-checking: the root's span must equal the whole file, and every container's span must equal
-//! 1 + Σ its direct children's spans — asserted before a row is written.
+//! Self-checking: every row's parent is an ancestor still open above it (the subtree is contiguous,
+//! `error.SubtreeNotContiguous` otherwise); the root's span must equal the whole file, and every
+//! container's span must equal 1 + Σ its direct children's spans — checked before a row is written.
 
 const std = @import("std");
 
 /// Logical depth from the path (`parse.text.pathDepth`, the one splitter): each top-level `.` and
 /// each `()` factory marker is one level; a `.` inside `@"…"` is part of a name.
 const depthOf = @import("parse").text.pathDepth;
+/// The tree parent (a `()` factory's parent is its fn), for the contiguity check.
+const parentOf = @import("parse").text.parent;
 
 pub const Stats = struct { containers: usize, rows: usize, max_depth: u32 };
 
 /// Read `in_path` (nodes.tsv) and write the table of contents to `out_path`. Self-checks the
-/// span recurrence (panics on violation — the data is our own and must be internally consistent).
+/// contiguity (an error) and the span recurrence (panics on violation; B5).
 pub fn run(arena: std.mem.Allocator, io: std.Io, in_path: []const u8, out_path: []const u8) !Stats {
     const content = try std.Io.Dir.cwd().readFileAllocOptions(io, in_path, arena, .unlimited, .of(u8), 0);
 
@@ -60,6 +63,21 @@ pub fn run(arena: std.mem.Allocator, io: std.Io, in_path: []const u8, out_path: 
         depths[idx] = depthOf(path);
         kinds[idx] = kind;
         idx += 1;
+    }
+
+    // Contiguity: spans come from depth alone, which is right only if every subtree is one run of
+    // rows. Check it directly: each row's parent must be an ancestor still open above it. (A row
+    // whose parent is not a node at all is CONNECTED's finding, not this one.)
+    {
+        var is_node = std.StringHashMap(void).init(arena);
+        for (paths) |p| try is_node.put(p, {});
+        var open: std.ArrayList([]const u8) = .empty;
+        for (paths) |p| {
+            const par = parentOf(p);
+            while (open.items.len > 0 and !std.mem.eql(u8, open.items[open.items.len - 1], par)) _ = open.pop();
+            if (open.items.len == 0 and par.len > 0 and is_node.contains(par)) return error.SubtreeNotContiguous;
+            try open.append(arena, p);
+        }
     }
 
     // span via monotonic stack: end[i] = first j>i with depth[j] <= depth[i].

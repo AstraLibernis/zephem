@@ -54,7 +54,7 @@ connected:  88479 nodes
 partition:  12 distinct kinds
   ✓ every row a known kind
   ✓ every file parsed
-index:      6444 containers
+index:      6441 containers
   ✓ every index entry is a real node
   ✓ root span == total rows
 attrs:      190549 rows
@@ -69,15 +69,15 @@ VERDICT: ✓ all integrity checks pass
 === git-status data
 === hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
 0afd4b5e8e82444a99cd1bfa7068abdfb50368310f142d92698ca4177a21e408  data/std-windows/PINNED
-93476dca31b9a0355e55212f6393510dc5901235e57c4a962a4e37bc4c9ca34f  data/std-windows/SHA256SUMS
+60086d783523eaa5d9063c95be2e3c4ccbefbf11d91c1e7d740670f9d1534a9f  data/std-windows/SHA256SUMS
 c4b8a072081377fe868a42f6589e2af772c186fd8302d097a0a2e275f51db9ce  data/std-windows/extracted/attrs.tsv
 0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std-windows/extracted/builtins.tsv
 b7f40226e2114c6cd773b4bd946852f1e059823f6a0fb7d3104aa373e95c2e21  data/std-windows/extracted/edges.tsv
-e0af01964e638ec4411e7ce40301faa783eb52acf7e3c25cb776a40fa69d9da8  data/std-windows/extracted/nodes.tsv
+df2eee4d72404c300d8e8ee1f42e9972434be03050192a3584a74b1e9b05b4c8  data/std-windows/extracted/nodes.tsv
 f5a4950017a106d55fb259e166572006799e7dac58ffaccccc8b822ebf75d038  data/std-windows/extracted/poison.tsv
 99b5a7b65022b28d14ffef916862795e36450c92c52c4daef4da361acfc3a512  data/std-windows/extracted/resolved.tsv
-d3c8d466d6212b968644321d9b03ec75daec3dccc7565c2f7597d0b505985732  data/std-windows/extracted/status.tsv
-af382e1840f34a8ac29422335b720f18ba8306dd44f96a20f80df66094ba21ed  data/std-windows/derived/index.tsv
+bab69f01d54f5049531931882295ab32ef0775882d74966274f60ee9604e5978  data/std-windows/extracted/status.tsv
+79856ede893252e58490f2283db8e44125a619ab30fe911ab0dcdf15f0dc2029  data/std-windows/derived/index.tsv
 === run deps $FIX/proj (exit 1)
 --- stdout
   alpha → module alpha: 7 declarations  ✓ self-check
@@ -182,7 +182,7 @@ alpha.add  (fn)
 lookup: 89922 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)
 --- stderr
 === hash data/lookup.tsv data/examples.tsv
-e2484c1102d390337577bd83fa1bb5597c217ef2e588a1ef96f7f9a586d5e56a  data/lookup.tsv
+1f8650303f20c7d71fe4504cf4bd22fdd0e0980f8f50e82e7a40b9b89cb523fd  data/lookup.tsv
 d766df46f713850f6c96a884ccd5db19d50aded732008d79494ea94e1838f30e  data/examples.tsv
 === run test (exit 0)
 --- stdout

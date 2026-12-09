@@ -260,7 +260,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
+| W1 | The index and the map's self-checks | B3, B4, B5, B6, B8 (B1 fixed, E58) | parse emit order, `derive/index.zig`, `verify/` |
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
 | W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
 | W5 | Signatures | E1, G16 | `sig.zig`, `parse/text.zig` |
@@ -272,18 +272,14 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. W1's B1 changes the index, so
-the depth overlay must be re-swept with it; C1 is fixed (E56: the 500-container sample went from
-229 s to 33 s cold), so that sweep takes minutes, not an hour. W6 comes before W7-W11: with one error handler in place, their fixes return errors
+R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56) and B1 (E58) are fixed;
+B1 changed the index, so the Windows depth overlay was re-swept with it (18 min on 2 lanes). The
+Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
+before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
-- **B1 Subtrees are not contiguous in `nodes.tsv`, so `index.tsv` blocks are wrong.** The private
-  file nodes `<owner>.@"f.zig"` added after the main walk (45, with 2,092 rows) are written at the
-  end, not inside their parent's block: 44 containers' blocks miss children (`std.math` misses 2)
-  and 18 hold rows of another container. The index's own check passes because it derives spans
-  from depth alone. Fix the emit order (part A) and add the contiguity check (part B).
 - **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
   (16 paths share `*anyopaque`, 7 `[32]u8`). Exclude pointers, slices and arrays from identity.
 - **B2 `local` edges that leave their container.** 11 edges labelled `local` point outside the

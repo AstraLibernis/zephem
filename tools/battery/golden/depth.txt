@@ -8,7 +8,7 @@ partition:    4 listed = 1 resolved + 1 partial + 1 poison + 0 private + 1 skipp
   ✓ every container is resolved, partial, poison, private, or skipped; the poison file agrees with the ledger
 conservation: Σ resolved n_rows = 5   resolved.tsv rows = 5
   ✓ resolved rows fully accounted to their containers
-registration: 4 listed containers vs 6444 in index.tsv
+registration: 4 listed containers vs 6441 in index.tsv
   ✓ every listed container exists in the map
 honest-poison: 2 poison reason(s)
   ✓ every poison reason is a compiler error or an explicit timeout

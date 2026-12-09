@@ -110,11 +110,10 @@ const MAX_HOME_PASSES = 8;
 
 /// One phase-1 walk of the whole organism, `prefer` (key → home) seeding `selected`. Writes the
 /// nodes and attrs files; the returned W's writers are retired (`failing`), its maps stay valid.
+/// The node rows are collected and written at the end in tree order (`writeTreeOrder`), because
+/// the files settled after the main walk add nodes under parents emitted long before.
 fn walkPass(arena: std.mem.Allocator, io: std.Io, ast: *Ast, root: []const u8, root_name: []const u8, nodes_out: []const u8, attrs_out: []const u8, prefer: *const std.StringHashMap([]const u8), ast_cache: std.StringHashMap(*Ast), line_cache: std.StringHashMap([]usize)) !W {
-    const nf = try std.Io.Dir.cwd().createFile(io, nodes_out, .{});
-    defer nf.close(io);
-    var nbuf: [1 << 16]u8 = undefined;
-    var nfw = nf.writer(io, &nbuf);
+    var node_rows: std.Io.Writer.Allocating = .init(arena);
     const af = try std.Io.Dir.cwd().createFile(io, attrs_out, .{});
     defer af.close(io);
     var abuf: [1 << 16]u8 = undefined;
@@ -122,7 +121,7 @@ fn walkPass(arena: std.mem.Allocator, io: std.Io, ast: *Ast, root: []const u8, r
     var w = W{
         .arena = arena,
         .io = io,
-        .nodes = &nfw.interface,
+        .nodes = &node_rows.writer,
         .attrs = &afw.interface,
         .node_set = std.StringHashMap(void).init(arena),
         .imports = std.StringHashMap([]const u8).init(arena),
@@ -159,11 +158,86 @@ fn walkPass(arena: std.mem.Allocator, io: std.Io, ast: *Ast, root: []const u8, r
     try scopeFiles(&w);
     try sweepImports(&w);
     try linkNsrefs(&w);
-    try w.nodes.flush();
     try w.attrs.flush();
+    {
+        const nf = try std.Io.Dir.cwd().createFile(io, nodes_out, .{});
+        defer nf.close(io);
+        var nbuf: [1 << 16]u8 = undefined;
+        var nfw = nf.writer(io, &nbuf);
+        try writeTreeOrder(arena, node_rows.written(), &nfw.interface);
+        try nfw.interface.flush();
+    }
     w.nodes = &failing_writer;
     w.attrs = &failing_writer;
     return w;
+}
+
+/// Write the node rows `rows` (header first, one row per line, path first) in tree order: every
+/// node's subtree is one contiguous run of rows, the order `derive/index.zig` relies on. Children
+/// keep the order they were emitted in, so only rows added after their parent's block closed move.
+/// A row whose parent is not a node keeps its place at the end (CONNECTED reports it); a path
+/// given twice is an error (each node is one row).
+pub fn writeTreeOrder(arena: std.mem.Allocator, rows: []const u8, out: *std.Io.Writer) !void {
+    var lines: std.ArrayList([]const u8) = .empty;
+    var it = std.mem.splitScalar(u8, rows, '\n');
+    while (it.next()) |ln| if (ln.len > 0) try lines.append(arena, ln);
+    if (lines.items.len == 0) return;
+    try out.print("{s}\n", .{lines.items[0]});
+    const body = lines.items[1..];
+    if (body.len == 0) return;
+
+    const pathOf = struct {
+        fn f(ln: []const u8) []const u8 {
+            return ln[0 .. std.mem.findScalar(u8, ln, '\t') orelse ln.len];
+        }
+    }.f;
+    var index = std.StringHashMap(usize).init(arena);
+    for (body, 0..) |ln, i| {
+        const gop = try index.getOrPut(pathOf(ln));
+        if (gop.found_existing) return error.DuplicateNode;
+        gop.value_ptr.* = i;
+    }
+    // children of each row, in emission order: first child + next sibling
+    const none = std.math.maxInt(usize);
+    const first = try arena.alloc(usize, body.len);
+    const last = try arena.alloc(usize, body.len);
+    const next = try arena.alloc(usize, body.len);
+    @memset(first, none);
+    @memset(next, none);
+    var orphans: std.ArrayList(usize) = .empty;
+    for (body, 0..) |ln, i| {
+        if (i == 0) continue; // the root
+        const par = index.get(text.parent(pathOf(ln))) orelse {
+            try orphans.append(arena, i);
+            continue;
+        };
+        if (first[par] == none) first[par] = i else next[last[par]] = i;
+        last[par] = i;
+    }
+    // pre-order, iteratively (std nests deep)
+    var stack: std.ArrayList(usize) = .empty;
+    try stack.append(arena, 0);
+    var written: usize = 0;
+    var kids: std.ArrayList(usize) = .empty;
+    while (stack.pop()) |i| {
+        try out.print("{s}\n", .{body[i]});
+        written += 1;
+        // push the children last-first, so the first child is written next
+        kids.clearRetainingCapacity();
+        var c = first[i];
+        while (c != none) : (c = next[c]) try kids.append(arena, c);
+        var k = kids.items.len;
+        while (k > 0) {
+            k -= 1;
+            try stack.append(arena, kids.items[k]);
+        }
+    }
+    for (orphans.items) |i| {
+        try out.print("{s}\n", .{body[i]});
+        written += 1;
+    }
+    // a parent cycle cannot happen (a parent path is shorter than its child's), so all are written
+    std.debug.assert(written == body.len);
 }
 
 /// Where a retired W's writers point: the files are closed, a write is a bug.

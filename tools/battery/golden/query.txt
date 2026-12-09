@@ -1034,15 +1034,42 @@ nothing under std.nope
   std.crypto.aead.aes_gcm  struct
   std.crypto.aead.aes_gcm.Aes128Gcm  const
   std.crypto.aead.aes_gcm.Aes256Gcm  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().tag_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().nonce_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().key_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().encrypt  fn
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().decrypt  fn
   std.crypto.aead.aes_gcm_siv  struct
   std.crypto.aead.aes_gcm_siv.Aes128GcmSiv  const
   std.crypto.aead.aes_gcm_siv.Aes256GcmSiv  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().tag_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().nonce_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().key_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().encrypt  fn
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().decrypt  fn
   std.crypto.aead.aes_siv  struct
   std.crypto.aead.aes_siv.Aes128Siv  const
   std.crypto.aead.aes_siv.Aes256Siv  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().tag_length  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().key_length  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encrypt  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decrypt  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encryptWithAdVector  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decryptWithAdVector  fn
   std.crypto.aead.aes_ocb  struct
   std.crypto.aead.aes_ocb.Aes128Ocb  const
   std.crypto.aead.aes_ocb.Aes256Ocb  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().key_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().nonce_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().tag_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.star  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.dol  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.table  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.upto  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[then]  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[else]  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().encrypt  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().decrypt  fn
   std.crypto.aead.aes_ccm  ns
   std.crypto.aead.aes_ccm.cbc_mac.CbcMacAes128  const
   std.crypto.aead.aes_ccm.cbc_mac.CbcMac  fn
@@ -1087,48 +1114,6 @@ nothing under std.nope
   std.crypto.aead.chacha_poly.XChaCha20Poly1305  const
   std.crypto.aead.chacha_poly.XChaCha12Poly1305  const
   std.crypto.aead.chacha_poly.XChaCha8Poly1305  const
-  std.crypto.aead.isap  ns
-  std.crypto.aead.isap.IsapA128A  struct
-  std.crypto.aead.isap.IsapA128A.key_length  const
-  std.crypto.aead.isap.IsapA128A.nonce_length  const
-  std.crypto.aead.isap.IsapA128A.tag_length  const
-  std.crypto.aead.isap.IsapA128A.st  field
-  std.crypto.aead.isap.IsapA128A.encrypt  fn
-  std.crypto.aead.isap.IsapA128A.decrypt  fn
-  std.crypto.aead.salsa_poly  struct
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305  struct
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.tag_length  alias
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.nonce_length  alias
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.key_length  alias
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.encrypt  fn
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.decrypt  fn
-  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().tag_length  const
-  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().nonce_length  const
-  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().key_length  const
-  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().encrypt  fn
-  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().decrypt  fn
-  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().tag_length  const
-  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().nonce_length  const
-  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().key_length  const
-  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().encrypt  fn
-  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().decrypt  fn
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().tag_length  const
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().key_length  const
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encrypt  fn
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decrypt  fn
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encryptWithAdVector  fn
-  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decryptWithAdVector  fn
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().key_length  const
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().nonce_length  const
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().tag_length  const
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.star  field
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.dol  field
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.table  field
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.upto  field
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[then]  const
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[else]  alias
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().encrypt  fn
-  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().decrypt  fn
   std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.a  field
   std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.b  field
   std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.c  field
@@ -1158,6 +1143,21 @@ nothing under std.nope
   std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().key_length  const
   std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().encrypt  fn
   std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().decrypt  fn
+  std.crypto.aead.isap  ns
+  std.crypto.aead.isap.IsapA128A  struct
+  std.crypto.aead.isap.IsapA128A.key_length  const
+  std.crypto.aead.isap.IsapA128A.nonce_length  const
+  std.crypto.aead.isap.IsapA128A.tag_length  const
+  std.crypto.aead.isap.IsapA128A.st  field
+  std.crypto.aead.isap.IsapA128A.encrypt  fn
+  std.crypto.aead.isap.IsapA128A.decrypt  fn
+  std.crypto.aead.salsa_poly  struct
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305  struct
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.tag_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.nonce_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.key_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.encrypt  fn
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.decrypt  fn
 
 ## private (212) — not callable at these paths from outside their source file
   std.crypto.aead.aegis.variants  ns
@@ -1210,49 +1210,6 @@ nothing under std.nope
   std.crypto.aead.aegis.variants.AegisMac().Mac  alias
   std.crypto.aead.aegis.variants.htest  ns
   std.crypto.aead.aegis.variants.testing  alias
-  std.crypto.aead.aes_ccm.std  modref
-  std.crypto.aead.aes_ccm.assert  alias
-  std.crypto.aead.aes_ccm.crypto  alias
-  std.crypto.aead.aes_ccm.mem  alias
-  std.crypto.aead.aes_ccm.modes  alias
-  std.crypto.aead.aes_ccm.AuthenticationError  alias
-  std.crypto.aead.aes_ccm.cbc_mac  ns
-  std.crypto.aead.aes_ccm.cbc_mac.std  modref
-  std.crypto.aead.aes_ccm.cbc_mac.crypto  alias
-  std.crypto.aead.aes_ccm.cbc_mac.mem  alias
-  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Self  alias
-  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().BlockCipherCtx  const
-  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Block  const
-  std.crypto.aead.aes_ccm.cbc_mac.testing  alias
-  std.crypto.aead.aes_ccm.AesCcm  fn
-  std.crypto.aead.aes_ccm.AesCcm()  struct
-  std.crypto.aead.aes_ccm.AesCcm().formatCtrBlock  fn
-  std.crypto.aead.aes_ccm.AesCcm().computeCbcMac  fn
-  std.crypto.aead.aes_ccm.AesCcm().formatB0Block  fn
-  std.crypto.aead.aes_ccm.AesCcm().encodeAdLength  fn
-  std.crypto.aead.aes_ccm.testing  alias
-  std.crypto.aead.aes_ccm.fmt  alias
-  std.crypto.aead.aes_ccm.hexToBytes  alias
-  std.crypto.aead.ascon.AsconAead128.AeadState  struct
-  std.crypto.aead.ascon.AsconAead128.AeadState.init  fn
-  std.crypto.aead.ascon.AsconAead128.AeadState.processAd  fn
-  std.crypto.aead.ascon.AsconAead128.AeadState.finalize  fn
-  std.crypto.aead.isap.std  modref
-  std.crypto.aead.isap.crypto  alias
-  std.crypto.aead.isap.debug  alias
-  std.crypto.aead.isap.mem  alias
-  std.crypto.aead.isap.math  alias
-  std.crypto.aead.isap.testing  alias
-  std.crypto.aead.isap.Ascon  const
-  std.crypto.aead.isap.AuthenticationError  alias
-  std.crypto.aead.isap.IsapA128A.iv1  const
-  std.crypto.aead.isap.IsapA128A.iv2  const
-  std.crypto.aead.isap.IsapA128A.iv3  const
-  std.crypto.aead.isap.IsapA128A.absorb  fn
-  std.crypto.aead.isap.IsapA128A.trickle  fn
-  std.crypto.aead.isap.IsapA128A.mac  fn
-  std.crypto.aead.isap.IsapA128A.xor  fn
-  std.crypto.aead.salsa_poly.XSalsa20Poly1305.rounds  const
   std.crypto.aead.aes_gcm.@"aes_gcm.zig"  ns
   std.crypto.aead.aes_gcm.@"aes_gcm.zig".std  modref
   std.crypto.aead.aes_gcm.@"aes_gcm.zig".assert  alias
@@ -1325,6 +1282,33 @@ nothing under std.nope
   std.crypto.aead.aes_ocb.@"aes_ocb.zig".xorWith  fn
   std.crypto.aead.aes_ocb.@"aes_ocb.zig".hexToBytes  alias
   std.crypto.aead.aes_ocb.@"aes_ocb.zig".testing  alias
+  std.crypto.aead.aes_ccm.std  modref
+  std.crypto.aead.aes_ccm.assert  alias
+  std.crypto.aead.aes_ccm.crypto  alias
+  std.crypto.aead.aes_ccm.mem  alias
+  std.crypto.aead.aes_ccm.modes  alias
+  std.crypto.aead.aes_ccm.AuthenticationError  alias
+  std.crypto.aead.aes_ccm.cbc_mac  ns
+  std.crypto.aead.aes_ccm.cbc_mac.std  modref
+  std.crypto.aead.aes_ccm.cbc_mac.crypto  alias
+  std.crypto.aead.aes_ccm.cbc_mac.mem  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Self  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().BlockCipherCtx  const
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Block  const
+  std.crypto.aead.aes_ccm.cbc_mac.testing  alias
+  std.crypto.aead.aes_ccm.AesCcm  fn
+  std.crypto.aead.aes_ccm.AesCcm()  struct
+  std.crypto.aead.aes_ccm.AesCcm().formatCtrBlock  fn
+  std.crypto.aead.aes_ccm.AesCcm().computeCbcMac  fn
+  std.crypto.aead.aes_ccm.AesCcm().formatB0Block  fn
+  std.crypto.aead.aes_ccm.AesCcm().encodeAdLength  fn
+  std.crypto.aead.aes_ccm.testing  alias
+  std.crypto.aead.aes_ccm.fmt  alias
+  std.crypto.aead.aes_ccm.hexToBytes  alias
+  std.crypto.aead.ascon.AsconAead128.AeadState  struct
+  std.crypto.aead.ascon.AsconAead128.AeadState.init  fn
+  std.crypto.aead.ascon.AsconAead128.AeadState.processAd  fn
+  std.crypto.aead.ascon.AsconAead128.AeadState.finalize  fn
   std.crypto.aead.chacha_poly.@"chacha20.zig"  ns
   std.crypto.aead.chacha_poly.@"chacha20.zig".std  nsref
   std.crypto.aead.chacha_poly.@"chacha20.zig".builtin  modref
@@ -1372,6 +1356,22 @@ nothing under std.nope
   std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305()  struct
   std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305  fn
   std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305()  struct
+  std.crypto.aead.isap.std  modref
+  std.crypto.aead.isap.crypto  alias
+  std.crypto.aead.isap.debug  alias
+  std.crypto.aead.isap.mem  alias
+  std.crypto.aead.isap.math  alias
+  std.crypto.aead.isap.testing  alias
+  std.crypto.aead.isap.Ascon  const
+  std.crypto.aead.isap.AuthenticationError  alias
+  std.crypto.aead.isap.IsapA128A.iv1  const
+  std.crypto.aead.isap.IsapA128A.iv2  const
+  std.crypto.aead.isap.IsapA128A.iv3  const
+  std.crypto.aead.isap.IsapA128A.absorb  fn
+  std.crypto.aead.isap.IsapA128A.trickle  fn
+  std.crypto.aead.isap.IsapA128A.mac  fn
+  std.crypto.aead.isap.IsapA128A.xor  fn
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.rounds  const
 --- stderr
 === run map doc std.fmt.parseInt (exit 0)
 --- stdout
