@@ -158,6 +158,44 @@ Zig said so" contract.
 
 Each new dataset registers with a harness and ships its own backward check.
 
+## Bench plan: tune or rebuild the code, part by part (opened 2026-12-09)
+
+**Why.** The maps are the point: free understanding of every working part of Zig. The code that
+makes them is ~8,000 statements (~135k tokens), too much to hold in one working context with
+room left to think. So it is split into parts of 5k-25k tokens, each worked on alone.
+
+**What makes it safe.** Every stage already has a golden output: its tables, their `SHA256SUMS`,
+and byte-identical rebuilds. A part can be tuned or rewritten in isolation; if its tables still
+come out byte-identical, the rebuild is proven, not judged. Parts touch each other only through
+the files they hand over.
+
+| part | files | ~tokens | hands over | re-evaluate / tune |
+|---|---|---|---|---|
+| **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
+| **B. self-checks** | `verify/std`, `verify/depth`, `fieldtype`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
+| **C. compiler sweep** | `src/depth.zig`, `reflect/resolve`, `cmd/depth`, `proc` | 19k | `resolved`, `poison`, `status` | ~2/3 of sweep time is the probe phase halving batches; "peel the culprit" was backed out untested; incremental mode designed, not built |
+| **D. derived tables** | `overlays.zig`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
+| **E. search** | `lookup`, `redirect`, `zlook`, `zmap`, `sig`, `query` | 22k | answers + exit codes | every query reads the whole 17.7 MB `lookup.tsv`; measure on the tablet, then consider a compact index or a memory-mapped file. `lookup.tsv` is a contract with zcanon, which reads it directly |
+| **F. versions** | `snapshot`, `diff.zig` | 18k | frozen folders, change reports | `diff.zig` is 1,410 lines (one 245-line `report`); the independent Python checker (`zchecks`) is the oracle for a rebuild; regenerate 0.16.0 / 0.17.0 so they carry field rows |
+| **G. plumbing** | `main`, `args`, `ctx`, `vars`, `toolchain`, `util`, `stdio`, `manifest`, `cmd/std`, `cmd/deps`, `pkg`, `docs`, `build.zig` | 25k | - | low tuning value: one review pass for Nushell-port leftovers and duplication |
+| **H. tests** | `src/test/*`, `cmd/test` | 10k | - | travels with the part it tests |
+
+**Method, per part (one part per session).**
+1. Measure each stage on the machine at hand under the lab's benchmark protocol (preflight,
+   warm-up, median of 4, every run verified) before choosing what to tune.
+2. Freeze a golden copy of the live map (`data/std-windows/` on the tablet) and the lookup
+   table before touching anything.
+3. Read only that part; decide keep / tune / rebuild; prove its output byte-identical to the
+   golden copy; run `zig build verify` and `zig build test`; record the result as an
+   experiment in the provenance lab.
+
+**Order.** E (daily-use speed, small, self-contained) → C (largest time cost) → A (most valuable
+and riskiest; split first so later work fits in context) → B → D → F → G.
+
+**Map content alongside.** The code work should serve what the map can explain: L4 test
+examples run and cross-linked, the example-coverage overlay, body-level `calls` edges (parts A
+and D). Restructuring A and D leaves room for them.
+
 ## The parser (shape model) vs organisation (derive)
 
 The dividing line: **raw source facts → the parser; interpretation → derive.** A node's Tree,
