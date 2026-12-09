@@ -184,9 +184,10 @@ the map says. Every problem it found was written down, not fixed: they are all b
 
 ### Phase 0 — baseline and instruments (before any fix)
 
-- **P0.2 Measure every command once** on the tablet: `std`, `std --check`, `overlays`, `docs`,
-  `lookup`, a set of `look` / `map` queries, `diff`, `deps`, and the depth sample. Split each into
-  its stages before explaining any number.
+- **P0.2 (rest) Split the depth sample into its stages.** Every command is measured
+  (`zig build bench`, tools/bench/cases.txt; the numbers are in the lab book, E50); the depth
+  sample (about 240 s cold at 2 lanes) is not yet split into compiler cache warm-up, probe, run
+  and rescue.
 - **P0.3 Make hidden costs visible** (these change the `[L5]` / build reports on purpose, so each
   is a stated output change): **A6** report `Stats.passes`; **C2** count rescue compiles as their
   own kind and time the rescue phase; **C3** reset the compile counters per sweep; **C6**
@@ -287,7 +288,12 @@ the map says. Every problem it found was written down, not fixed: they are all b
 
 ### Phase 4 — runtime (only what phase 0 measured)
 
-- **C1** (above) first: likely most of the probe phase's cost on this tablet.
+- **G12 `std` compiles its extractor on every run**: `zig build-exe -OReleaseSafe parse/main.zig`
+  takes 14.5 s each time (no cache hit with the same output path or the default one), so it is
+  ~88% of `std` (16.5 s) and about 29 s of `std --check`'s 32 s (two rebuilds). Keep the built
+  extractor per Zig version, keyed by a hash of the parser's sources, and rebuild only when that
+  changes. The largest measured cost outside the depth sweep.
+- **C1** (above): likely most of the probe phase's cost on this tablet.
 - **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
   hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
@@ -310,7 +316,9 @@ the map says. Every problem it found was written down, not fixed: they are all b
   list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
   template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
   fixed in part G.
-- **G11** `src/diff.zig` and `src/zmap.zig` are not `zig fmt` clean.
+- **G11** `src/diff.zig`, `src/zmap.zig`, `tools/autodoc-witness/autodoc_dump.zig` and
+  `srcdecls.zig` are not `zig fmt` clean (the battery fixture's `f.zig` is left as it is: it is
+  test input).
 
 ### Decisions for the owner
 

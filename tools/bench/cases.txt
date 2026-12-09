@@ -1,0 +1,75 @@
+# What every zephem command costs (PLAN.md P0.2). Read by tools/bench/bench.zig; the format is
+# at the top of that file. The writers (std, overlays, docs) rewrite the committed files in
+# place: `clean` proves every run left them byte-identical.
+
+case std
+run std
+clean data README.md PLAN.md docs parse reflect
+
+case std-check
+run std --check
+
+case overlays
+run overlays
+clean data
+
+case overlays-check
+run overlays --check
+
+case docs
+run docs
+clean data README.md PLAN.md docs parse reflect
+
+case docs-check
+run docs --check
+
+case snapshot-check
+run snapshot --check
+
+case lookup
+run lookup
+files data/lookup.tsv data/examples.tsv
+
+# queries (the lookup table is fresh, as after `lookup`)
+case look-1term
+run look intCast
+
+case look-2terms
+run look ArrayList append
+
+# no single decl matches both terms: exit 1, the best hits per term on stderr
+case look-miss
+run look print stdout
+exit 1
+
+case map-doc
+run map doc std.ArrayList.append
+
+case map-find
+run map find parseInt
+
+case map-show
+run map show std.fmt
+
+case diff-releases
+run diff ../versions/0.16.0 ../versions/0.17.0 --limit 0
+
+case diff-tsv
+run diff ../versions/0.17.0 0.17.1 --private --tsv
+
+# package maps, written under a throwaway home so the repository's data/deps is untouched: the
+# battery's fixture project maps 2 modules (alpha, fetched); it exits 1 by design, because two
+# of its dependencies are not fetched
+case deps
+env ZEPHEM_HOME=$RUN/home
+run deps tools/battery/fixture/proj
+exit 1
+
+# the depth sweep on the fixed 500-container sample (the one parts C and D were proven on),
+# 2 lanes (the tablet hard-stops under all-core load), every run with an empty compiler cache
+case depth-sample
+env ZIG_GLOBAL_CACHE_DIR=$RUN/zig-cache
+run depth --list tools/bench/depth-sample.txt --jobs 2 --out $RUN/out
+mask-ms
+files $RUN/out/extracted/status.tsv $RUN/out/extracted/resolved.tsv $RUN/out/extracted/poison.tsv
+cooldown 30

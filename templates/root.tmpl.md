@@ -101,6 +101,7 @@ zephem map doc std.fmt.parseInt  # query the map (builds its lookup table on fir
 zephem snapshot                  # freeze data/std/ into data/versions/<zig-version>/ (after a full regenerate)
 zephem diff 0.16.0 0.17.0        # what std removed, changed and added between two frozen maps
 zig build battery                # every command on fixed cases: stdout, stderr and exit vs tools/battery/golden
+zig build bench                  # what each command costs (zstrata's runtimer; warm-up + median of 4, each run checked)
 ```
 
 Every subcommand takes `-h`/`--help` and rejects unknown arguments. The query commands

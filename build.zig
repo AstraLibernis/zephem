@@ -69,12 +69,13 @@ pub fn build(b: *std.Build) void {
     Sub.add(b, exe, "smoke", "run the query smoke battery", &.{"test"});
     // `zig build battery [-- [--update] SUITE...]`: run zephem on the fixed cases in
     // tools/battery/cases and compare each transcript (stdout, stderr, exit) with its golden.
+    const stdio_mod = b.createModule(.{ .root_source_file = b.path("src/stdio.zig"), .target = target, .optimize = .ReleaseSafe });
     {
         const battery = b.addExecutable(.{ .name = "battery", .root_module = b.createModule(.{
             .root_source_file = b.path("tools/battery/battery.zig"),
             .target = target,
             .optimize = .ReleaseSafe,
-            .imports = &.{.{ .name = "stdio", .module = b.createModule(.{ .root_source_file = b.path("src/stdio.zig"), .target = target, .optimize = .ReleaseSafe }) }},
+            .imports = &.{.{ .name = "stdio", .module = stdio_mod }},
         }) });
         const run = b.addRunArtifact(battery);
         run.setCwd(b.path("."));
@@ -86,6 +87,22 @@ pub fn build(b: *std.Build) void {
         run.addPassthruArgs();
         run.has_side_effects = true;
         b.step("battery", "compare zephem's output on fixed cases with the goldens: `zig build battery -- [--update] [cli|query|diff|maps|all]`").dependOn(&run.step);
+    }
+    // `zig build bench [-- [--rounds N] [--exe NAME=PATH]... [CASE...]]`: time the commands in
+    // tools/bench/cases.txt through zstrata's runtimer, every run checked against the first.
+    {
+        const bench = b.addExecutable(.{ .name = "bench", .root_module = b.createModule(.{
+            .root_source_file = b.path("tools/bench/bench.zig"),
+            .target = target,
+            .optimize = .ReleaseSafe,
+            .imports = &.{.{ .name = "stdio", .module = stdio_mod }},
+        }) });
+        const run = b.addRunArtifact(bench);
+        run.setCwd(b.path("."));
+        run.step.dependOn(b.getInstallStep());
+        run.addPassthruArgs();
+        run.has_side_effects = true;
+        b.step("bench", "time zephem's commands (tools/bench/cases.txt): `zig build bench -- [--rounds N] [--exe NAME=PATH]... [CASE...]`").dependOn(&run.step);
     }
 
     // `zig build verify` — the FAST parity gate: map + overlays + docs each prove they rebuild.

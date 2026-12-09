@@ -247,6 +247,8 @@ fn copyTree(c: *Ctx, src: []const u8, dst: []const u8) !void {
     var walker = try dir.walk(c.a);
     defer walker.deinit();
     while (try walker.next(c.io)) |entry| {
+        // build output a `deps` run may have left in the fixture is not part of it
+        if (inBuildOutput(entry.path)) continue;
         const to = try std.Io.Dir.path.join(c.a, &.{ dst, entry.path });
         switch (entry.kind) {
             .directory => try cwd.createDirPath(c.io, to),
@@ -254,6 +256,14 @@ fn copyTree(c: *Ctx, src: []const u8, dst: []const u8) !void {
             else => return error.UnsupportedFileKind,
         }
     }
+}
+
+fn inBuildOutput(path: []const u8) bool {
+    var it = std.mem.tokenizeAny(u8, path, "/\\");
+    while (it.next()) |part| {
+        if (std.mem.eql(u8, part, ".zig-cache") or std.mem.eql(u8, part, "zig-out")) return true;
+    }
+    return false;
 }
 
 /// Every file under `path` (or `path` itself), relative to the repository, `/`-separated, sorted.
