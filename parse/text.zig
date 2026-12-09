@@ -13,7 +13,7 @@ const Ast = std.zig.Ast;
 // The one place a map path is split at its dots. A `.` inside a `@"…"` quoted name is part of
 // the name, not a separator: 2,259 std paths hold one (`std.@"buf_map.zig"`,
 // `Version.@"HTTP/1.1"`). Everything that splits a path (the walker, the index, `src/`'s lookup,
-// overlays, depth sweep and diff) goes through these, so they cannot disagree.
+// overlays and depth sweep) goes through these, so they cannot disagree.
 
 /// Iterates the separator dots of a path: those outside a `@"…"` quoted name.
 const Dots = struct {
@@ -42,17 +42,6 @@ pub fn lastDot(s: []const u8) ?usize {
     var last: ?usize = null;
     while (it.next()) |j| last = j;
     return last;
-}
-
-/// The `n`th (1-based) separator `.` in `s`, or null when it has fewer.
-pub fn nthDot(s: []const u8, n: usize) ?usize {
-    var it: Dots = .{ .s = s };
-    var k: usize = 0;
-    while (it.next()) |j| {
-        k += 1;
-        if (k == n) return j;
-    }
-    return null;
 }
 
 /// Everything before the last separator dot (`std.@"buf_map.zig"` → `std`), or "" for a

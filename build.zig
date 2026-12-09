@@ -51,8 +51,6 @@ pub fn build(b: *std.Build) void {
     Sub.add(b, exe, "overlays", "rebuild the derived overlays (canon,consensus,callcard,doccov,sigshape)", &.{"overlays"});
     Sub.add(b, exe, "docs", "regenerate the markdown docs from templates/", &.{"docs"});
     Sub.add(b, exe, "lookup", "bake the denormalized lookup table zlook searches", &.{"lookup"});
-    Sub.add(b, exe, "snapshot", "freeze the verified live map into data/versions/<zig-version>/", &.{"snapshot"});
-    Sub.add(b, exe, "diff", "compare two frozen maps: `zig build diff -- 0.16.0 0.17.0 [--module std.mem]`", &.{"diff"});
     // `zig build autodoc-witness -- <out-dir>`: the live map against Zig's own autodoc extractor
     // and an independent source lister (tools/autodoc-witness/witness.zig drives it).
     {
@@ -87,7 +85,7 @@ pub fn build(b: *std.Build) void {
         run.step.dependOn(b.getInstallStep());
         run.addPassthruArgs();
         run.has_side_effects = true;
-        b.step("battery", "compare zephem's output on fixed cases with the goldens: `zig build battery -- [--update] [cli|query|diff|maps|all]`").dependOn(&run.step);
+        b.step("battery", "compare zephem's output on fixed cases with the goldens: `zig build battery -- [--update] [cli|query|maps|depth|all]`").dependOn(&run.step);
     }
     // `zig build bench [-- [--rounds N] [--exe NAME=PATH]... [CASE...]]`: time the commands in
     // tools/bench/cases.txt through zstrata's runtimer, every run checked against the first.
@@ -111,8 +109,8 @@ pub fn build(b: *std.Build) void {
     // Not named `check`: tools (zcanon's background compiler, editors) take a `check` step to be
     // a type-check only and rerun it after every edit; this gate runs zephem itself. With no
     // `check` step here, zcanon type-checks zephem through its own wrapper like any project.
-    const verify = b.step("verify", "fast parity gate: std --check && overlays --check && docs --check && snapshot --check");
-    inline for (.{ "std", "overlays", "docs", "snapshot" }) |sub| {
+    const verify = b.step("verify", "fast parity gate: std --check && overlays --check && docs --check");
+    inline for (.{ "std", "overlays", "docs" }) |sub| {
         const run = b.addRunArtifact(exe);
         run.addArgs(&.{ sub, "--check" });
         verify.dependOn(&run.step);
@@ -165,7 +163,6 @@ pub fn build(b: *std.Build) void {
         .{ .path = "src/test/manifest_test.zig", .tsan = true },
         .{ .path = "src/test/query_test.zig", .tsan = true },
         .{ .path = "src/test/pkg_test.zig", .tsan = true },
-        .{ .path = "src/test/diff_test.zig", .tsan = true },
         .{ .path = "src/test/portability_test.zig", .tsan = true },
         .{ .path = "src/test/toolchain_test.zig", .tsan = true },
         .{ .path = "src/test/stdio_test.zig", .tsan = false },

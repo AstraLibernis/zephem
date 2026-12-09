@@ -27,9 +27,6 @@ clean data README.md PLAN.md docs parse/README.md reflect/README.md
 case docs-check
 run docs --check
 
-case snapshot-check
-run snapshot --check
-
 case lookup
 run lookup
 files data/lookup.tsv data/examples.tsv
@@ -55,15 +52,6 @@ run map find parseInt
 case map-show
 run map show std.fmt
 
-case diff-releases
-run diff ../versions/0.16.0 ../versions/0.17.0 --limit 0
-
-case diff-tsv
-run diff ../versions/0.17.0 0.17.1 --private --tsv
-
-# package maps, written under a throwaway home so the repository's data/deps is untouched: the
-# battery's fixture project maps 2 modules (alpha, fetched); it exits 1 by design, because two
-# of its dependencies are not fetched
 case deps
 env ZEPHEM_HOME=$RUN/home
 run deps tools/battery/fixture/proj

@@ -153,8 +153,8 @@ Zig said so" contract.
      raw test count over the ~10.6k public-fn+type API surface.
 2. **Example-coverage overlay** (derive) — which of the public API surface has a demonstrated usage
    and which doesn't. `doccov` for *examples*. Surfaces the honest gap; does not fill it.
-3. ~~**L6 — version diff**~~ — shipped in v0.7.0: `zephem diff <old> <new>` over the frozen
-   `data/versions/` folders ([docs/release-diff.md](docs/release-diff.md)).
+3. ~~**L6 — version diff**~~ — shipped in v0.7.0, removed 2026-12-09 with the version history
+   (owner decision: no history; see "The owner's configuration decisions").
 
 Each new dataset registers with a harness and ships its own backward check.
 
@@ -200,10 +200,9 @@ lab book E50 and E51) are the instruments for every change below.
   Functions defined in several files and every hand-written split were compared. Families, each
   to become one function with a test when its finding is fixed:
   1. **Splitting a dotted path: done** (2026-12-09, lab book E55; E2, C7, D7 closed). One
-     quote-aware splitter in `parse/text.zig` (`dottedParent`, `lastSeg`, `pathDepth`,
-     `nthDot`), used by the walker, the index, `util`, `lookup`, the overlays, the depth sweep
-     and `diff`; tested in `src/test/path_test.zig`. The frozen 0.16.0 and 0.17.0 snapshots keep
-     their old `consensus` owners (frozen history; nothing reads that column across versions).
+     quote-aware splitter in `parse/text.zig` (`dottedParent`, `lastSeg`, `pathDepth`), used by
+     the walker, the index, `util`, `lookup`, the overlays and the depth sweep; tested in
+     `src/test/path_test.zig`.
   2. **Collapsing whitespace**: `sig.collapse` (spaces and tabs) and `parse.text.collapse` (also
      `\r` `\n`) differ. **G16**.
   3. **The lookup table's columns**: defined once in `lookup_row.col`, but the writer
@@ -266,7 +265,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| R1 | Remove version history, `snapshot` and `diff` | closes F1-F8, G8, F9 | `snapshot.zig`, `src/diff/`, `data/versions*/` |
 | R2 | Remove the four unused overlays | closes D1, D3, D4, D6 | `src/overlays/`, `derived/`, manifests |
 | R3 | Current Zig only | closes A7 | `parse/compat.zig`, allowances |
 | W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
@@ -281,7 +279,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-R1-R3 go first: they delete code other packages would otherwise fix. W1's B1 changes the index, so
+R1 (version history, `snapshot`, `diff`; closed F1-F9, G8) is done. R2-R3 go first: they delete code other packages would otherwise fix. W1's B1 changes the index, so
 the depth overlay must be re-swept with it; C1 is fixed (E56: the 500-container sample went from
 229 s to 33 s cold), so that sweep takes minutes, not an hour. W6 comes before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.
@@ -305,16 +303,6 @@ to it instead of each choosing an exit code.
 - **D3 `consensus` `read-only` is inflated by construction**: 8,258 of 20,509 rows are platform or
   factory variant nodes reflection can never reach. Separate them (a decision on the column's
   meaning; see "Decisions" below).
-- **F2 `deprecations` ignores `--private`** while its "removed while deprecated" rows come from
-  `changes`, which `--private` widens. **F3 `valueChanges`' private filter looks only at the new
-  side.** One private filter for `diff` (P1.2).
-- **F4 `loadExtrasBytes` keeps the first `resolved.tsv` row of a repeated path** and drops the rest
-  silently; if they disagree, the diff never sees it.
-- **F1 On Windows `diff` cannot name the 0.16.0 / 0.17.0 snapshots** (only as `../versions/<v>`,
-  because a version name is joined onto the folder unchecked). Look in both folders, and reject a
-  name that is a path.
-- **F6 `snapshot --check` misses extra files** in a version folder, and `snapshot` never removes
-  files an earlier freeze left.
 - **E1 `sig.zig`'s `///` splitter has nothing to split**: the walker strips comments from
   signatures, so 0 of 12,832 carry `///`; the "68 signatures carry prose" contract is stale.
   Remove the dead path or restore the docs it promised.
@@ -334,8 +322,6 @@ to it instead of each choosing an exit code.
 - **B6** unreadable numbers count as 0 (`catch 0`) in INDEX's span, CONSERVATION's row count and
   the docs' `maxInt` (a README figure),
   where a malformed cell should fail the check.
-- **F5** an out-of-memory in `normalizeSig` reads as "signatures differ" and reports a spurious
-  change.
 - **G4** `deps` skips an unparsable dependency manifest silently (its dependencies vanish) and
   reports an unparsable `build.zig` as "exports no module".
 - **G3** `$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`; with the
@@ -346,7 +332,6 @@ to it instead of each choosing an exit code.
 - **G9** an unknown command prints the usage with no "unknown command" line; **G10**
   `args.value` takes a flag as a value (`depth --only --commit`).
 - **D5** `relation.Table.col`'s panic lists only the first column name.
-- **F7** `snapshot.Error.SnapshotMissing` / `SnapshotDrift` are never used (the code exits).
 - **E6 `look` answers from a stale lookup table when its rebuild fails**: `zlook.zig` drops
   `lookup.ensure`'s error (`else |_| {}`), so the query runs on the old table with exit 0 and no
   word, against its own comment. Reproduced: a stale stamp and a directory where the rebuild
@@ -356,7 +341,7 @@ to it instead of each choosing an exit code.
   matched" (reproduced with `map` in the E6 setup). One handler in `main`: a message naming
   what failed, exit 3. G3 and G6 are instances.
 - **G14 "The map is unavailable" has two exit codes**: 3 for the queries and `diff`, 1 for
-  `std --check`, `depth --check`, `snapshot` and `docs`. Use 3 everywhere (table in P1.1).
+  `std --check`, `depth --check` and `docs`. Use 3 everywhere (table in P1.1).
 - **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch
   write, a spawn failure or out of memory becomes a poison row (`spawn failed`), as if std had
   failed to compile. HONEST POISON rejects it afterwards, but the report then blames a poison
@@ -387,9 +372,7 @@ to it instead of each choosing an exit code.
   differ today: `look` ignores a builtin's `@`, `map find` does not).
 - Report text (each a stated output change): **B7** the "every attr a known kind" line names 5 of
   9 kinds; **G2** `std` reports as `build_std:`, `docs` as `arch:`, a rejected depth overlay as
-  `build_depth:` (Nushell script names); **G8** /
-  **F8** the usage, `snapshot.zig` and `versionDir` say `data/versions/`, which on Windows is
-  `data/versions-windows/`.
+  `build_depth:` (Nushell script names).
 - Stale comments: **E5** `zlook.zig` ("~2 MB table", `query/build_lookup.nu`, a 16-of-20 column
   list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
   template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
@@ -449,11 +432,6 @@ are descended under `<fn>()`; `@import` is followed into one organism.
   list is read from the project: `build.zig.zon` dependencies (transitive, local paths included),
   located in `zig-pkg/<hash>/`, and each package's `build.zig` `addModule` calls. Parse layer only;
   the reflect layer stays std-only.
-- [ ] Decide: keep snapshots git-tracked, or gitignore them with regeneration as the contract.
-- [ ] **Older snapshots lack `field` rows** (noted 2026-11-30; rebuilding deferred by the owner).
-  `data/versions/0.16.0/` and `0.17.0/` were frozen before 335843e added one `field` row per
-  struct/union field to `resolved.tsv`; only 0.17.1 (Linux and Windows) has them. So `zephem diff`
-  across those versions sees no field types. Fix when wanted: regenerate each with its own Zig.
 - [x] **Trim reflect waste on `()` factory containers** — ✅ **done** (2026-07-17). An
   uninstantiated `<fn>()` factory can't reflect standalone, so all 207 of them
   used to land in poison; `zephem depth` now **skips them structurally** (a new `skipped` status),

@@ -50,7 +50,6 @@ const path_text = @import("parse").text;
 pub const dottedParent = path_text.dottedParent;
 pub const lastSeg = path_text.lastSeg;
 pub const pathDepth = path_text.pathDepth;
-pub const nthDot = path_text.nthDot;
 
 /// A ✓ / ✗ marker for the reproducibility `--check` reports.
 pub fn mark(ok: bool) []const u8 {

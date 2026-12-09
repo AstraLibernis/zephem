@@ -6,7 +6,7 @@
 //! in the repository. A refactor or a tuning change must leave every transcript identical; a fix
 //! changes exactly the lines it states.
 //!
-//!     zig build battery                    the fast suites: cli, query, diff
+//!     zig build battery                    the fast suites: cli, query
 //!     zig build battery -- maps            one suite (or several); `all` = every suite
 //!     zig build battery -- --update maps   rewrite the golden transcript from this run
 //!
@@ -41,14 +41,14 @@ const stdio = @import("stdio");
 const Allocator = std.mem.Allocator;
 const Io = std.Io;
 
-const all_suites = [_][]const u8{ "cli", "query", "diff", "maps", "depth" };
-const fast_suites = [_][]const u8{ "cli", "query", "diff" };
+const all_suites = [_][]const u8{ "cli", "query", "maps", "depth" };
+const fast_suites = [_][]const u8{ "cli", "query" };
 
 const here = "tools/battery";
 
 const usage =
     \\usage: battery [--update] [SUITE...]
-    \\  SUITE: cli, query, diff, maps, depth, or all (default: cli query diff)
+    \\  SUITE: cli, query, maps, depth, or all (default: cli query)
     \\  --update  write this run's transcripts as the new goldens
     \\
 ;

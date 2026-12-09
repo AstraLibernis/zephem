@@ -98,8 +98,6 @@ the first un-evaluatable decl.
 zig build                        # → zig-out/bin/zephem (ReleaseSafe by default; -Doptimize=Debug to debug)
 zephem std                       # map the active toolchain's std → data/std/extracted/
 zephem map doc std.fmt.parseInt  # query the map (builds its lookup table on first use)
-zephem snapshot                  # freeze data/std/ into data/versions/<zig-version>/ (after a full regenerate)
-zephem diff 0.16.0 0.17.0        # what std removed, changed and added between two frozen maps
 zig build battery                # every command on fixed cases: stdout, stderr and exit vs tools/battery/golden
 zig build bench                  # what each command costs (zstrata's runtimer; warm-up + median of 4, each run checked)
 ```
@@ -142,33 +140,15 @@ Each hit that is reachable under other public names lists them on a `≡` line; 
 carries them in its `aka` column. Nothing is inferred: every hop is an edge from `edges.tsv`.
 
 Needs Zig **@@ZIG@@** on `PATH` (the snapshot tracks whatever `zig` resolves to). The full
-command surface is `zephem <std|depth|overlays|deps|lookup|look|map|docs|snapshot|diff>` — details
+command surface is `zephem <std|depth|overlays|deps|lookup|look|map|docs>` — details
 below and in each engine's README.
 
-**One folder per Zig version.** `data/std/` is always the map of the Zig on `PATH`, and a
-regenerate overwrites it. `zephem snapshot` freezes it — after proving every manifest in it
-matches the files on disk, and that each later stage was built from the core beside it — into
-`data/versions/<zig-version>/`, a complete committed copy of the map. Every version is mapped
-by the same extractor, built with that version's own Zig (`ZIG=<that zig> zephem std`, then
-`depth --commit`, `overlays`, `snapshot`), so an extractor fix is applied by regenerating every
-folder, and two of them compare like with like: `diff -r data/versions/0.16.0
-data/versions/0.17.0`, or `zephem diff 0.16.0 0.17.0`, which reports the public declarations
-removed, changed (kind, visibility, signature: old → new) and added, grouped by module, plus
-moves (inferred: a unique name + kind + signature, or for signature-less declarations their
-parents moving together; labelled so), enum tag sets
-per enum, deprecations (newly, lifted, deprecated-then-removed), builtins, resolved constants
-whose value changed, signature changes classified by how they fail (arity · order · types ·
-return type · error set · names only), doc-only changes flagged when the new text says "no
-longer"/"now", aliases and delegations that point elsewhere, became one or stopped being one, the arms of per-platform consts compared per tag, and a hand-curated `LANGUAGE.md` per version for what the map cannot see — the
-items of [docs/release-diff.md](docs/release-diff.md); `verify-diff.py 0.16.0 0.17.0`, kept in the separate `zchecks` repository (folder `zephem/`), recomputes
-all of it independently in Python and fails on any disagreement; nothing in this project calls it
-(`--module std.mem` narrows it, `--only removed` picks one kind, `--tsv` is one row per finding
-with a provenance column for tools, `live` names `data/std/`). `zig build verify` includes `snapshot --check`, so the
-committed folder for the current Zig can never drift from the live map. (The gate is `verify`,
-not `check`, on purpose: tools such as zcanon's background compiler and editors take a `check`
-step to mean "type-check only, fast", and run it after every edit; this gate runs zephem.) The regenerate
-sequence for a new Zig is therefore `std → depth --commit → overlays → lookup → docs →
-snapshot`.
+**One map per OS, of the Zig on `PATH`.** `data/std/` (made on Linux) and `data/std-windows/`
+(made on Windows) are each regenerated only on their own OS, and a regenerate overwrites the
+map; there is no version history. The gate is `zig build verify`, not `check`, on purpose: tools
+such as zcanon's background compiler and editors take a `check` step to mean "type-check only,
+fast", and run it after every edit; this gate runs zephem. The regenerate sequence for a new Zig
+is `std → depth --commit → overlays → lookup → docs`.
 
 **Everything zephem writes stays inside the checkout.** Both query commands (and zcanon) read
 `data/lookup.tsv`, one pre-joined row per declaration (plus, kind `resolved`, each path the
@@ -323,7 +303,7 @@ ship today, all self-verifying and byte-identical on rerun:
   Reads `resolved.tsv` alone; verified by `zephem overlays --check`, deterministic (`--check`).
 
 The deferred edge layers (body-level `calls`/`references`) and the roadmap for the remaining
-work (L4 runnable test examples, L6 version diff) live in **[PLAN.md](PLAN.md)**.
+work (L4 runnable test examples) live in **[PLAN.md](PLAN.md)**.
 
 ## Documentation map — where to look
 
@@ -335,7 +315,6 @@ work (L4 runnable test examples, L6 version diff) live in **[PLAN.md](PLAN.md)**
 | **[data/README.md](data/README.md)** | the data layer + query recipes | users of the datasets |
 | **[data/std/extracted/README.md](data/std/extracted/README.md)** · **[derived/README.md](data/std/derived/README.md)** | per-dataset reference (columns, purpose, self-check) | anyone consuming a `.tsv` |
 | **[docs/reproducibility.md](docs/reproducibility.md)** | the determinism / `--check` contract | maintainers |
-| **[docs/release-diff.md](docs/release-diff.md)** | what a new Zig release is compared on, item by item, and which the diff covers | maintainers |
 | **[docs/archive/comparison/autodoc-vs-zephem.md](docs/archive/comparison/autodoc-vs-zephem.md)** | how coverage compares to Zig's own autodoc | curious |
 | **[docs/archive/README.md](docs/archive/README.md)** | tombstone — retired work, *historical only* | provenance |
 

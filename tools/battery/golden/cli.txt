@@ -9,8 +9,6 @@ zephem <command> [args]
   docs       regenerate the markdown docs from templates/
   deps       map a project's dependencies so look/map cover them
   lookup     bake the denormalized lookup table zlook searches
-  snapshot   freeze the live map into data/versions/<zig-version>/
-  diff       compare two frozen maps: what std added, removed, changed
   look       keyword-search the map (SIMD)
   map        browse the map: find / show / doc
   test       run the query smoke battery
@@ -26,8 +24,6 @@ zephem <command> [args]
   docs       regenerate the markdown docs from templates/
   deps       map a project's dependencies so look/map cover them
   lookup     bake the denormalized lookup table zlook searches
-  snapshot   freeze the live map into data/versions/<zig-version>/
-  diff       compare two frozen maps: what std added, removed, changed
   look       keyword-search the map (SIMD)
   map        browse the map: find / show / doc
   test       run the query smoke battery
@@ -44,8 +40,6 @@ zephem <command> [args]
   docs       regenerate the markdown docs from templates/
   deps       map a project's dependencies so look/map cover them
   lookup     bake the denormalized lookup table zlook searches
-  snapshot   freeze the live map into data/versions/<zig-version>/
-  diff       compare two frozen maps: what std added, removed, changed
   look       keyword-search the map (SIMD)
   map        browse the map: find / show / doc
   test       run the query smoke battery
@@ -62,8 +56,6 @@ zephem <command> [args]
   docs       regenerate the markdown docs from templates/
   deps       map a project's dependencies so look/map cover them
   lookup     bake the denormalized lookup table zlook searches
-  snapshot   freeze the live map into data/versions/<zig-version>/
-  diff       compare two frozen maps: what std added, removed, changed
   look       keyword-search the map (SIMD)
   map        browse the map: find / show / doc
   test       run the query smoke battery
@@ -81,8 +73,6 @@ zephem <command> [args]
   docs       regenerate the markdown docs from templates/
   deps       map a project's dependencies so look/map cover them
   lookup     bake the denormalized lookup table zlook searches
-  snapshot   freeze the live map into data/versions/<zig-version>/
-  diff       compare two frozen maps: what std added, removed, changed
   look       keyword-search the map (SIMD)
   map        browse the map: find / show / doc
   test       run the query smoke battery
@@ -191,54 +181,6 @@ usage: zephem lookup [--force] [--out PATH]
 
   --force      bake even if the map's PINNED zig differs from yours
   --out PATH   write somewhere other than $ZEPHEM_LOOKUP
---- stderr
-=== run snapshot -h (exit 0)
---- stdout
-usage: zephem snapshot [--check]
-
-  freeze the live map (data/std/, data/std-windows/ on Windows) into
-  data/versions/<zig-version>/ (data/versions-windows/ on Windows), after proving every
-  manifest in it matches the files on disk. The version is read from the live PINNED.
-  --check   compare the frozen folder for that version with the live map; exit 1 on drift
---- stderr
-=== run snapshot --help (exit 0)
---- stdout
-usage: zephem snapshot [--check]
-
-  freeze the live map (data/std/, data/std-windows/ on Windows) into
-  data/versions/<zig-version>/ (data/versions-windows/ on Windows), after proving every
-  manifest in it matches the files on disk. The version is read from the live PINNED.
-  --check   compare the frozen folder for that version with the live map; exit 1 on drift
---- stderr
-=== run diff -h (exit 0)
---- stdout
-usage: zephem diff <old> <new> [--module <prefix>] [--only added|removed|changed]
-                   [--private] [--limit N] [--tsv]
-
-  compare two frozen maps: a Zig version under data/versions/ (0.16.0), or `live`
-  for data/std/. Public declarations by default. Reports removed / changed / added
-  declarations, moves (inferred), enum tag sets, deprecations, builtins, resolved
-  values and alias / delegation targets — see docs/release-diff.md.
-  --module P   only paths under P (std.mem, std.Io.Dir, …)
-  --only W     one kind of declaration change in the lists
-  --private    include private declarations
-  --limit N    rows per section (default 40; 0 = all)
-  --tsv        one row per finding: change · provenance · path · kind_old · kind_new · old · new · detail
---- stderr
-=== run diff --help (exit 0)
---- stdout
-usage: zephem diff <old> <new> [--module <prefix>] [--only added|removed|changed]
-                   [--private] [--limit N] [--tsv]
-
-  compare two frozen maps: a Zig version under data/versions/ (0.16.0), or `live`
-  for data/std/. Public declarations by default. Reports removed / changed / added
-  declarations, moves (inferred), enum tag sets, deprecations, builtins, resolved
-  values and alias / delegation targets — see docs/release-diff.md.
-  --module P   only paths under P (std.mem, std.Io.Dir, …)
-  --only W     one kind of declaration change in the lists
-  --private    include private declarations
-  --limit N    rows per section (default 40; 0 = all)
-  --tsv        one row per finding: change · provenance · path · kind_old · kind_new · old · new · detail
 --- stderr
 === run look -h (exit 0)
 --- stdout

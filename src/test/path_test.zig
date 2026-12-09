@@ -35,9 +35,3 @@ test "depth counts separator dots and () markers only, as index.tsv does (E2)" {
     try expectEqual(@as(u32, 0), util.pathDepth("std"));
     try expectEqual(@as(u32, 1), util.pathDepth("std.@\"f().zig\""));
 }
-
-test "nthDot skips quoted dots (diff's module grouping)" {
-    try expectEqual(@as(?usize, 7), util.nthDot("std.mem.eql", 2));
-    try expectEqual(@as(?usize, null), util.nthDot("std.@\"buf_map.zig\"", 2));
-    try expectEqual(@as(?usize, 18), util.nthDot("std.@\"buf_map.zig\".BufMap", 2));
-}

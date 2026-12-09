@@ -244,8 +244,8 @@ fn skipsFor(a: std.mem.Allocator, targets: []const []const u8, kids: Kids) ![]co
 // ── misc ────────────────────────────────────────────────────────────────────
 
 /// The sweep's files, then the core manifest it reflected against: if the core is regenerated
-/// with a different result afterwards, that line no longer matches and `snapshot` refuses to
-/// freeze the mix.
+/// with a different result afterwards, that line no longer matches the core manifest beside it,
+/// which shows the overlay was swept against an older core.
 fn writeManifest(c: Ctx, data_dir: []const u8, out_path: []const u8) !void {
     var entries: [names.len + 1]manifest.Entry = undefined;
     for (names, 0..) |name, k| entries[k] = .{ .path = name, .hex = try manifest.sha256File(c.io, c.a, try std.Io.Dir.path.join(c.a, &.{ data_dir, name })) };

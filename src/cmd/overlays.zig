@@ -75,7 +75,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             try util.writeFile(c.io, out_path, tsv);
             // The overlay's own file first (`--check` reads that line), then the manifests of the
             // stages it was derived from: if the core or the depth sweep is regenerated with a
-            // different result afterwards, these no longer match and `snapshot` refuses the mix.
+            // different result afterwards, these no longer match the manifests beside them.
             var entries: std.ArrayList(manifest.Entry) = .empty;
             try entries.append(a, .{ .path = try a.print("derived/{s}.tsv", .{ov.name}), .hex = manifest.sha256Hex(tsv) });
             for ([_][]const u8{ "SHA256SUMS", "SHA256SUMS.depth" }) |input| {

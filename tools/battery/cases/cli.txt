@@ -17,10 +17,6 @@ run deps -h
 run deps --help
 run lookup -h
 run lookup --help
-run snapshot -h
-run snapshot --help
-run diff -h
-run diff --help
 run look -h
 run look --help
 run map -h
