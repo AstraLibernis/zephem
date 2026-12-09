@@ -23,7 +23,8 @@ const std = @import("std");
 const Ctx = @import("ctx.zig").Ctx;
 const proc = @import("proc.zig");
 const util = @import("util.zig");
-const solo = @import("depth/solo.zig");
+/// Public for the tests, which preset its compile counters.
+pub const solo = @import("depth/solo.zig");
 const batch = @import("depth/batch.zig");
 const rescue = @import("depth/rescue.zig");
 const gen = @import("depth/gen.zig");
@@ -75,6 +76,7 @@ pub fn sweep(
     jobs: usize,
     mode: Mode,
 ) !Counts {
+    solo.resetCompiles();
     try std.Io.Dir.cwd().createDirPath(c.io, scratch_dir);
     try std.Io.Dir.cwd().createDirPath(c.io, try std.Io.Dir.path.join(c.a, &.{ outdir, "extracted" }));
 

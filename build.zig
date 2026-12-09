@@ -168,6 +168,7 @@ pub fn build(b: *std.Build) void {
         .{ .path = "src/test/toolchain_test.zig", .tsan = true },
         .{ .path = "src/test/stdio_test.zig", .tsan = false },
         .{ .path = "src/test/fieldtype_test.zig", .tsan = false },
+        .{ .path = "src/test/depth_test.zig", .tsan = false },
     };
     for (zephem_tests) |tf| {
         const t = b.addTest(.{ .root_module = b.createModule(.{

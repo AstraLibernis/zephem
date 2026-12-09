@@ -45,6 +45,14 @@ pub var compiles_run = std.atomic.Value(usize).init(0);
 pub var compiles_solo = std.atomic.Value(usize).init(0);
 pub var compiles_rescue = std.atomic.Value(usize).init(0);
 
+/// Zero the counters: each sweep reports its own compiles (`--check` runs two in one process).
+pub fn resetCompiles() void {
+    compiles_probe.store(0, .monotonic);
+    compiles_run.store(0, .monotonic);
+    compiles_solo.store(0, .monotonic);
+    compiles_rescue.store(0, .monotonic);
+}
+
 /// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
 pub const How = enum { run, analyse };
 
