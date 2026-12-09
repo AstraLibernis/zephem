@@ -127,7 +127,7 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/lib.zig"),
         .target = target,
         .optimize = optimize,
-        .imports = &.{.{ .name = "parse", .module = parse_mod }},
+        .imports = &.{ .{ .name = "parse", .module = parse_mod }, .{ .name = "derive", .module = derive_mod } },
     });
     const test_step = b.step("test", "run unit tests");
     {
@@ -169,6 +169,7 @@ pub fn build(b: *std.Build) void {
         .{ .path = "src/test/fieldtype_test.zig", .tsan = false },
         .{ .path = "src/test/depth_test.zig", .tsan = false },
         .{ .path = "src/test/path_test.zig", .tsan = false },
+        .{ .path = "src/test/verify_test.zig", .tsan = false },
     };
     for (zephem_tests) |tf| {
         const t = b.addTest(.{ .root_module = b.createModule(.{

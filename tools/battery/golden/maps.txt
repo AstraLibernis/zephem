@@ -51,17 +51,22 @@ build_std: ✓ true (forward == backward) and recorded — run --check to prove 
   scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 connected:  88479 nodes
   ✓ every node hangs off a real parent
+  ✓ every node path given once
 partition:  12 distinct kinds
   ✓ every row a known kind
   ✓ every file parsed
 index:      6441 containers
   ✓ every index entry is a real node
+  ✓ every line and span a number
+  ✓ every block is exactly its container's subtree
   ✓ root span == total rows
 attrs:      190549 rows
   ✓ every attr keys onto a real node
-  ✓ every attr a known kind (doc/sig/value/loc/example)
+  ✓ every attr a known kind (doc/sig/value/type/when/loc/example/mod/errmember)
+  ✓ every single-valued attr at most once per node
 edges:      74917 rows
   ✓ every edge starts at a real node
+  ✓ every edge a known type and scope
   ✓ every local/cross edge resolves to a real node — links are valid
 builtins:   128 rows
   ✓ every builtin named once, with an arity, its signature a call of itself

@@ -121,7 +121,7 @@ fn computeSubs(c: Ctx) ![]const Sub {
     const priv = nodes.count("vis", "priv");
     const files = nodes.count("kind", "ns");
     const fields = nodes.count("kind", "field") + nodes.count("kind", "tag");
-    const maxdepth = maxInt(index, "depth");
+    const maxdepth = try maxInt(index, "depth");
 
     const a_doc = attrs.count("attr", "doc");
     const a_sig = attrs.count("attr", "sig");
@@ -221,11 +221,12 @@ fn computeSubs(c: Ctx) ![]const Sub {
 
 // ── stat helpers ─────────────────────────────────────────────────────────────
 
-fn maxInt(t: rel.Table, col: []const u8) usize {
+/// The largest number in column `col`; a cell that is not a number is an error, not a 0 (B6).
+fn maxInt(t: rel.Table, col: []const u8) !usize {
     const ci = t.col(col);
     var m: usize = 0;
     for (t.rows) |r| {
-        const v = std.fmt.parseInt(usize, r[ci], 10) catch 0;
+        const v = std.fmt.parseInt(usize, r[ci], 10) catch return error.MalformedNumber;
         if (v > m) m = v;
     }
     return m;

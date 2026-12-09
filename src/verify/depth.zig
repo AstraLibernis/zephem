@@ -34,11 +34,14 @@ const Overlay = struct {
 };
 
 pub fn run(c: Ctx, outdir: []const u8, data_dir: []const u8, index_path: []const u8, full: bool) !bool {
-    const a = c.a;
-    var er = stdio.stderr().writerStreaming(c.io, try a.alloc(u8, 4096));
-    const w = &er.interface;
-    defer w.flush() catch {}; // zsnag:ok — progress report only (datasets are written with `try`); a defer cannot return the error
+    var er = stdio.stderr().writerStreaming(c.io, try c.a.alloc(u8, 4096));
+    defer er.interface.flush() catch {}; // zsnag:ok — progress report only (datasets are written with `try`); a defer cannot return the error
+    return runTo(c, outdir, data_dir, index_path, full, &er.interface);
+}
 
+/// The checks, reported to `w` (the unit tests read the report).
+pub fn runTo(c: Ctx, outdir: []const u8, data_dir: []const u8, index_path: []const u8, full: bool, w: *std.Io.Writer) !bool {
+    const a = c.a;
     const o: Overlay = .{
         .status = try rel.load(a, c.io, try join(a, outdir, "extracted/status.tsv")),
         .resolved = try rel.load(a, c.io, try join(a, outdir, "extracted/resolved.tsv")),
@@ -126,12 +129,20 @@ fn conservation(w: *std.Io.Writer, o: Overlay) !bool {
     const sst = o.status.col("status");
     const sn = o.status.col("n_rows");
     var declared: usize = 0;
+    var unreadable: usize = 0;
     for (o.status.rows) |r| {
-        if (std.mem.eql(u8, r[sst], "resolved") or std.mem.eql(u8, r[sst], "partial")) declared += std.fmt.parseInt(usize, r[sn], 10) catch 0;
+        if (std.mem.eql(u8, r[sst], "resolved") or std.mem.eql(u8, r[sst], "partial")) {
+            declared += std.fmt.parseInt(usize, r[sn], 10) catch {
+                unreadable += 1;
+                continue;
+            };
+        }
     }
     const actual = o.resolved.rows.len;
     try w.print("conservation: Σ resolved n_rows = {d}   resolved.tsv rows = {d}\n", .{ declared, actual });
-    return report.holds(w, declared == actual, "row accounting disagrees", .{}, "resolved rows fully accounted to their containers");
+    const readable = try report.count(w, unreadable, "status row(s) with an unreadable n_rows", "every n_rows a number");
+    const agrees = try report.holds(w, declared == actual, "row accounting disagrees", .{}, "resolved rows fully accounted to their containers");
+    return readable and agrees;
 }
 
 /// 3. REGISTRATION — every listed container is a container in index.tsv.

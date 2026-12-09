@@ -34,7 +34,8 @@ const parentOf = @import("parse").text.parent;
 pub const Stats = struct { containers: usize, rows: usize, max_depth: u32 };
 
 /// Read `in_path` (nodes.tsv) and write the table of contents to `out_path`. Self-checks the
-/// contiguity (an error) and the span recurrence (panics on violation; B5).
+/// contiguity and the span recurrence; a violation, or a file with no rows, is an error (the
+/// caller reports it; `zephem deps` on an unusual package must not crash).
 pub fn run(arena: std.mem.Allocator, io: std.Io, in_path: []const u8, out_path: []const u8) !Stats {
     const content = try std.Io.Dir.cwd().readFileAllocOptions(io, in_path, arena, .unlimited, .of(u8), 0);
 
@@ -96,7 +97,8 @@ pub fn run(arena: std.mem.Allocator, io: std.Io, in_path: []const u8, out_path: 
     while (i < n) : (i += 1) span[i] = endi[i] - i;
 
     // self-check + direct-child counts. A container is any node with descendants (span > 1).
-    if (n == 0 or span[0] != n) std.debug.panic("root span {d} != {d} rows", .{ if (n > 0) span[0] else 0, n });
+    if (n == 0) return error.NoNodes;
+    if (span[0] != n) return error.RootSpanMismatch;
     const nch = try arena.alloc(u32, n);
     var containers: usize = 0;
     i = 0;
@@ -110,7 +112,7 @@ pub fn run(arena: std.mem.Allocator, io: std.Io, in_path: []const u8, out_path: 
             s += span[j];
             nch[i] += 1;
         }
-        if (s != span[i]) std.debug.panic("span mismatch at {s}: {d} vs Σchildren {d}", .{ paths[i], span[i], s });
+        if (s != span[i]) return error.SpanMismatch;
     }
 
     const of = try std.Io.Dir.cwd().createFile(io, out_path, .{});

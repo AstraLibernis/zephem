@@ -7,6 +7,7 @@
 partition:    4 listed = 1 resolved + 1 partial + 1 poison + 0 private + 1 skipped   (1 decl poison rows)
   ✓ every container is resolved, partial, poison, private, or skipped; the poison file agrees with the ledger
 conservation: Σ resolved n_rows = 5   resolved.tsv rows = 5
+  ✓ every n_rows a number
   ✓ resolved rows fully accounted to their containers
 registration: 4 listed containers vs 6441 in index.tsv
   ✓ every listed container exists in the map

@@ -261,7 +261,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| W1 | The index and the map's self-checks | B3, B4, B5, B6, B8 (B1 fixed, E58) | parse emit order, `derive/index.zig`, `verify/` |
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
 | W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
 | W5 | Signatures | E1, G16 | `sig.zig`, `parse/text.zig` |
@@ -271,9 +270,10 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | R4 | The datasheet: table, module pages, `canon` column | D2 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
-| R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
+| R5 | Documents: README, PLAN, data guide | G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56) and B1 (E58) are fixed;
+R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56), B1 (E58) and the rest of W1 (E59: B4-B8; B3 closed by decision, since the
+self-checks share the one tested splitter on purpose: a second copy is what P1.2 removed) are fixed;
 B1 changed the index, so the Windows depth overlay was re-swept with it (18 min on 2 lanes). The
 Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
 before W7-W11: with one error handler in place, their fixes return errors
@@ -299,12 +299,8 @@ to it instead of each choosing an exit code.
 
 ### Phase 3 — failures that are silent, misleading or crash
 
-- **B5** `derive/index.zig` panics on a failed self-check or an empty `nodes.tsv` (so `deps` on an
-  unusual package crashes); **C5** a probe or run batch that hits OOM or a scratch-write error
-  panics the whole sweep instead of falling back to solo. Return errors.
-- **B6** unreadable numbers count as 0 (`catch 0`) in INDEX's span, CONSERVATION's row count and
-  the docs' `maxInt` (a README figure),
-  where a malformed cell should fail the check.
+- **C5** a probe or run batch that hits OOM or a scratch-write error panics the whole sweep
+  instead of falling back to solo. Return errors.
 - **G4** `deps` skips an unparsable dependency manifest silently (its dependencies vanish) and
   reports an unparsable `build.zig` as "exports no module".
 - **G3** `$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`; with the
@@ -347,14 +343,9 @@ to it instead of each choosing an exit code.
 
 ### Phase 5 — checks, tests and cleanup
 
-- **B3** make the self-checks independent of the writer (CONNECTED and PARTITION use the writer's
-  own `parse.parent`); **B4** check what is never checked: duplicate node paths, a single-valued
-  attr given twice, unknown edge types and scopes (all clean today); **B8** unit tests for
-  `verify/std`, `verify/depth`, `derive/index` (the damaged-copy harness from part B is the shape).
 - **E3** `look` and `map find` share their helpers, column numbers and exact-name rank (they
   differ today: `look` ignores a builtin's `@`, `map find` does not).
-- Report text (each a stated output change): **B7** the "every attr a known kind" line names 5 of
-  9 kinds; **G2** `std` reports as `build_std:`, `docs` as `arch:`, a rejected depth overlay as
+- Report text (each a stated output change): **G2** `std` reports as `build_std:`, `docs` as `arch:`, a rejected depth overlay as
   `build_depth:` (Nushell script names).
 - Stale comments: **E5** `zlook.zig` ("~2 MB table", `query/build_lookup.nu`, a 16-of-20 column
   list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
