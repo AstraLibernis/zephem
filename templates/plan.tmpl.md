@@ -402,6 +402,49 @@ sweeps in the background with `--jobs 2` to `--jobs 4`.
   places); `proc.zig`'s header describes a "Phase 0" plan. Left alone: changing the template
   moves every `<gen>` line (dropped by `normReason`, but the proof is cleaner without it).
 
+### Part F — status
+
+**Reorganised 2026-12-09, proven byte-identical.** `diff.zig` (1,410 lines) is now the entry
+point (`run`, and the same public names re-exported for the tests, 165 lines) plus `src/diff/`:
+`model.zig` (the data types, `Result`, small predicates, `sortBy`), `signature.zig` (normalise,
+parse and classify signatures), `load.zig` (a side from a map folder), `analyses.zig` (every
+comparison, the tallies) and `report.zig` (the report and the TSV). A pure move first (cut by
+line range with a script, bodies verbatim), then consolidation: one `sortBy` for seven copies of
+a sort-by-path comparator, `Change.oneSided` for three copies, one counter `bump` for three, and
+one `scoped` list writer for six report sections that each counted the in-scope rows, printed a
+header and cut the list at `--limit` (the 245-line `report` is now ~200). `snapshot.zig` (207
+lines) is unchanged: small, one job.
+
+Proof: a 56-run battery (`diff` over five version pairs × default, `--tsv`, `--private --tsv`,
+`--limit 0`, `--module`, `--only added|removed|changed`; a self-diff; usage errors; `diff` and
+`snapshot` help; `snapshot --check`), stdout, stderr and exit code, 70,986 lines, is
+byte-identical before, after the move and after the consolidation (and twice before, so it is
+deterministic); `zig build test` and `zig build verify` pass.
+
+### Part F — found in the 2026-12-09 review (noted, not fixed)
+
+- **On Windows, `diff` cannot name the Linux snapshots.** Versions resolve under
+  `data/versions-windows/`, which holds only 0.17.1; 0.16.0 and 0.17.0 exist only in
+  `data/versions/`. They are reachable only as `../versions/0.16.0`, because a version name is
+  joined onto the folder unchecked (so any relative path works, which the usage does not say).
+- **`deprecations` ignores `--private`.** It always skips a declaration private on both sides,
+  but its "removed while deprecated" rows come from `changes`, which `--private` widens: the two
+  halves of one list follow different rules.
+- **`valueChanges`' private filter only looks at the new side** (`new.decls.get(p)`): a value
+  whose path is not a declaration there passes even with `--private` off.
+- **`loadExtrasBytes` keeps the first `resolved.tsv` row of a repeated path** and drops the rest
+  silently ("resolved.tsv repeats some fn/type paths"); if the repeats disagree, the diff never
+  sees it.
+- **An out-of-memory in `normalizeSig` reads as "signatures differ"** (`sigEqlNormalized` returns
+  false on error), so it would report a spurious change instead of failing.
+- **`snapshot --check` misses extra files** in the frozen folder (it compares the live list
+  only), and **`snapshot` never removes files** a previous freeze left that the map no longer
+  has: a stale file can sit in a version folder, unchecked.
+- **`snapshot.Error.SnapshotMissing` and `SnapshotDrift` are never used** (the code exits instead).
+- **Docs say `data/versions/`** in `snapshot.zig`'s header and `versionDir`'s comment; on Windows
+  it is `data/versions-windows/` (the usage text has it right).
+- **0.16.0 and 0.17.0 carry no field rows** (already listed: regenerate them, deferred).
+
 ## The parser (shape model) vs organisation (derive)
 
 The dividing line: **raw source facts → the parser; interpretation → derive.** A node's Tree,
