@@ -183,10 +183,8 @@ the map says. Every problem it found was written down, not fixed: they are all b
 
 ### Phase 0 — baseline and instruments (before any fix)
 
-- **P0.2 (rest) Split the depth sample into its stages.** Every command is measured
-  (`zig build bench`, tools/bench/cases.txt; the numbers are in the lab book, E50); the depth
-  sample (about 240 s cold at 2 lanes) is not yet split into compiler cache warm-up, probe, run
-  and rescue (the `[L5]` report now times the rescue, so one run gives the split).
+Phase 0 is done: `zig build battery` (the proof batteries) and `zig build bench` (the timings,
+lab book E50 and E51) are the instruments for every change below.
 
 ### Phase 1 — audit (findings are added here as they are found)
 
@@ -288,7 +286,9 @@ the map says. Every problem it found was written down, not fixed: they are all b
   ~88% of `std` (16.5 s) and about 29 s of `std --check`'s 32 s (two rebuilds). Keep the built
   extractor per Zig version, keyed by a hash of the parser's sources, and rebuild only when that
   changes. The largest measured cost outside the depth sweep.
-- **C1** (above): likely most of the probe phase's cost on this tablet.
+- **C1** (above), measured (E51): the probe is 86% of the depth sample cold (198 of 229 s) and
+  97% warm (81 of 84 s); 341 containers in batches of 50 took 251 probe compiles and 130 solo
+  runs instead of about 7.
 - **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
   hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
