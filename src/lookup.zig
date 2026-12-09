@@ -50,8 +50,9 @@ const toolchain = @import("toolchain.zig");
 const rel = @import("relation.zig");
 const redirect = @import("redirect.zig");
 const util = @import("util.zig");
+const lookup_row = @import("lookup_row.zig");
 
-const ncols = 20;
+const ncols = lookup_row.ncols;
 
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
@@ -209,7 +210,7 @@ fn build(c: Ctx, dir: []const u8) !Built {
     for (try vars.depMaps(c)) |d| try mapRows(c, d, &rows, &examples);
 
     return .{ .table = rel.Table{
-        .columns = &.{ "path", "depth", "kind", "name", "n_children", "detail", "sig", "doc", "rkind", "rdetail", "canon", "ftype", "fval", "delegate", "vis", "mod", "aka", "redirect", "errmembers", "arity" },
+        .columns = &lookup_row.names,
         .rows = rows.items,
         .a = a,
     }, .examples = examples.items };

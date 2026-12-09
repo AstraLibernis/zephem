@@ -30,37 +30,26 @@ const sigfmt = @import("sig.zig");
 const query = @import("query.zig");
 const Outcome = query.Outcome;
 
-// lookup.tsv columns (built by `zephem lookup`, src/lookup.zig), tab-separated:
-//   0 path · 1 depth · 2 kind · 3 name · 4 n_children · 5 detail
-//   6 sig  · 7 doc   · 8 rkind · 9 rdetail · 10 canon
-//   11 ftype · 12 fval · 13 delegate · 14 vis · 15 mod · 16 aka
-const COL_PATH = 0;
-const COL_KIND = 2;
-const COL_NAME = 3;
-const COL_SIG = 6;
-const COL_DOC = 7;
-const COL_RDETAIL = 9;
-const COL_FTYPE = 11; // a field's type as written (attrs[type]; see lookup.fieldTypes)
-const COL_FVAL = 12; // a field default / enum tag value (attrs[value])
-const COL_DELEGATE = 13; // a delegating factory's target (edges[delegates])
-const COL_VIS = 14; // "pub" | "priv" — a private decl isn't callable at its path from outside its file
-const COL_MOD = 15; // extern/export/inline/threadlocal/comptime/var qualifiers (sparse)
-const COL_AKA = 16; // other public names reaching this node via alias/delegates (sparse)
+// lookup.tsv's columns: lookup_row.zig (what each holds: lookup.zig)
+const row_ = @import("lookup_row.zig");
+const COL_PATH = row_.col.path;
+const COL_KIND = row_.col.kind;
+const COL_NAME = row_.col.name;
+const COL_SIG = row_.col.sig;
+const COL_DOC = row_.col.doc;
+const COL_RDETAIL = row_.col.rdetail;
+const COL_FTYPE = row_.col.ftype;
+const COL_FVAL = row_.col.fval;
+const COL_DELEGATE = row_.col.delegate;
+const COL_VIS = row_.col.vis;
+const COL_MOD = row_.col.mod;
+const COL_AKA = row_.col.aka;
+const field = row_.field;
+const truncField = query.truncMarked;
 
-inline fn lo(c: u8) u8 {
-    return if (c >= 'A' and c <= 'Z') c + 32 else c;
-}
 const ciContains = query.ciContains;
 const allContain = query.allContain;
 const exactName = query.exactName;
-
-/// The Nth tab-separated field of a row (or "" if absent).
-fn field(line: []const u8, n: usize) []const u8 {
-    var it = std.mem.splitScalar(u8, line, '\t');
-    var i: usize = 0;
-    while (it.next()) |f| : (i += 1) if (i == n) return f;
-    return "";
-}
 
 const Hit = struct { line: []const u8, rank: u8, priv: bool, plen: usize, plat: bool = false };
 
@@ -72,24 +61,6 @@ fn lessThan(_: void, a: Hit, b: Hit) bool {
     if (a.plat != b.plat) return !a.plat;
     if (a.rank != b.rank) return a.rank < b.rank;
     return a.plen < b.plen;
-}
-
-/// Cut `s` to at most `max` bytes on a CODEPOINT boundary, marking the cut with `…`.
-///
-/// The old form was `if (s.len > max) s[0..max] else s` — an unmarked raw byte slice. Two
-/// problems, one live and one latent. Live: 797 entries have a resolved type past the 140-byte
-/// cut, and the reader had no way to know. `std.Build.RunError` displayed 10 of its 41 error
-/// members, ending mid-identifier with no closing brace, looking for all the world like a
-/// complete error set. For a map whose whole claim is to be the source of std truth with no
-/// live-lookup fallback, showing a third of an error set unmarked is the worst failure it has.
-/// Latent: a raw byte slice can split a multibyte character in half.
-///
-/// Prefer `truncBalanced` for anything brace-delimited — see below.
-fn truncField(a: std.mem.Allocator, s: []const u8, max: usize) []const u8 {
-    if (s.len <= max) return s;
-    var end = max;
-    while (end > 0 and (s[end] & 0xC0) == 0x80) end -= 1; // back off continuation bytes
-    return a.print("{s}…", .{s[0..end]}) catch s[0..end];
 }
 
 /// The first BALANCED brace group in `s`, or null. Returns the span including the braces.
@@ -230,11 +201,7 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
     }
     // lowercase the terms once (the haystack is matched case-insensitively in place).
     const terms = try a.alloc([]const u8, terms_raw.items.len);
-    for (terms_raw.items, 0..) |t, i| {
-        const d = try a.alloc(u8, t.len);
-        for (t, 0..) |ch, k| d[k] = lo(ch);
-        terms[i] = d;
-    }
+    for (terms_raw.items, 0..) |t, i| terms[i] = try query.lower(a, t);
 
     // ---- locate lookup.tsv: $ZEPHEM_LOOKUP, else <repo>/data/lookup.tsv — rebaked first if it
     // is missing or older than the datasets, so a search never answers from a stale index ----

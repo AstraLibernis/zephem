@@ -21,8 +21,13 @@ const toolchain = @import("toolchain.zig");
 const rel = @import("relation.zig");
 const redirect = @import("redirect.zig");
 const lookup = @import("lookup.zig");
+const row_ = @import("lookup_row.zig");
+const Node = row_.Node;
+const parse = row_.parse;
+const ciContains = query.ciContains;
+const lower = query.lower;
+const trunc = query.truncMarked;
 
-const Node = struct { path: []const u8, kind: []const u8, name: []const u8, vis: []const u8, sig: []const u8, doc: []const u8, mod: []const u8, errmembers: []const u8, arity: []const u8, rdetail: []const u8, aka: []const u8, ftype: []const u8, fval: []const u8 };
 /// The baked lookup table, searched in place. Nothing is parsed up front: parsing all 63k rows
 /// into structs and hash maps cost ~26 ms of a ~30 ms `map` call (reading the 9 MB file costs
 /// ~2). A row is found by searching for `\n<path>\t` and split only when it is printed or
@@ -51,7 +56,7 @@ const Map = struct {
     }
     pub fn next(m: *const Map, path: []const u8) ?redirect.Hop {
         const l = m.line(path) orelse return null;
-        return redirect.Redirects.parseHop(cell(l, 17));
+        return redirect.Redirects.parseHop(row_.field(l, row_.col.redirect));
     }
 
     /// Every data row, in the table's order (the map's pre-order, then the builtins).
@@ -61,39 +66,6 @@ const Map = struct {
         return it;
     }
 };
-
-/// The Nth tab-separated cell of a row ("" if absent).
-fn cell(row: []const u8, n: usize) []const u8 {
-    var it = std.mem.splitScalar(u8, row, '\t');
-    var i: usize = 0;
-    while (it.next()) |f| : (i += 1) if (i == n) return f;
-    return "";
-}
-
-fn parse(row: []const u8) Node {
-    var f: [ncols][]const u8 = @splat("");
-    var it = std.mem.splitScalar(u8, row, '\t');
-    var k: usize = 0;
-    while (it.next()) |x| : (k += 1) {
-        if (k == ncols) break;
-        f[k] = x;
-    }
-    return .{
-        .path = f[0],
-        .kind = f[2],
-        .name = f[3],
-        .sig = f[6],
-        .doc = f[7],
-        .rdetail = f[9],
-        .ftype = f[11],
-        .fval = f[12],
-        .vis = f[14],
-        .mod = f[15],
-        .aka = f[16],
-        .errmembers = f[18],
-        .arity = f[19],
-    };
-}
 
 /// `test` bodies (TSV-escaped) by the path they are anchored to: a doctest (`test parseInt`) on
 /// its decl, a `test "…"` on its enclosing namespace, a builtin's langref example on `@name`.
@@ -178,9 +150,6 @@ fn loadMap(c: Ctx) !Map {
     if (try lookup.ensure(c) == .rebuilt) try argv.diag(c, "(rebuilt the lookup table: it was missing or older than the map)\n", .{});
     return .{ .a = a, .bytes = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.lookupPath(c), a, .unlimited) };
 }
-
-/// lookup.tsv's width (src/lookup.zig documents each column).
-const ncols = 20;
 
 fn loadExamples(c: Ctx) !Examples {
     var ex = Examples.init(c.a);
@@ -465,19 +434,6 @@ fn allIn(terms: []const []const u8, fields: []const []const u8) bool {
     return true;
 }
 
-/// Case-insensitive substring (needle pre-lowercased).
-fn ciContains(hay: []const u8, needle: []const u8) bool {
-    if (needle.len == 0) return true;
-    if (hay.len < needle.len) return false;
-    var i: usize = 0;
-    while (i + needle.len <= hay.len) : (i += 1) {
-        var j: usize = 0;
-        while (j < needle.len and lo(hay[i + j]) == needle[j]) j += 1;
-        if (j == needle.len) return true;
-    }
-    return false;
-}
-
 const Example = struct { label: []const u8, body: []const u8 };
 
 /// Usage harvested from std's own tests — never written by zephem. In order:
@@ -638,19 +594,3 @@ fn unescapeIndented(a: std.mem.Allocator, s: []const u8) ![]const u8 {
     return out.items;
 }
 
-fn lo(c: u8) u8 {
-    return if (c >= 'A' and c <= 'Z') c + 32 else c;
-}
-fn lower(a: std.mem.Allocator, s: []const u8) ![]const u8 {
-    const d = try a.alloc(u8, s.len);
-    for (s, 0..) |c, i| d[i] = lo(c);
-    return d;
-}
-/// Cut on a CODEPOINT boundary and MARK the cut. An unmarked raw byte slice let a partial
-/// value read as a complete one, and could split a multibyte character. See zlook.truncField.
-fn trunc(a: std.mem.Allocator, s: []const u8, max: usize) []const u8 {
-    if (s.len <= max) return s;
-    var end = max;
-    while (end > 0 and (s[end] & 0xC0) == 0x80) end -= 1;
-    return a.print("{s}…", .{s[0..end]}) catch s[0..end];
-}

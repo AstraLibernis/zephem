@@ -95,6 +95,24 @@ pub fn exactName(name: []const u8, term: []const u8) bool {
     return n.len == term.len and ciContains(n, term);
 }
 
+/// `s` lowercased (ASCII), as every search term is before matching.
+pub fn lower(a: std.mem.Allocator, s: []const u8) ![]const u8 {
+    const d = try a.alloc(u8, s.len);
+    for (s, 0..) |c, i| d[i] = lo(c);
+    return d;
+}
+
+/// Cut `s` to at most `max` bytes on a CODEPOINT boundary, marking the cut with `…`. An
+/// unmarked raw byte slice let a partial value read as a complete one (797 resolved types ran
+/// past the 140-byte cut, `std.Build.RunError` showed 10 of its 41 members looking whole), and
+/// could split a multibyte character in half. Prefer zlook's `renderResolved` for error sets.
+pub fn truncMarked(a: std.mem.Allocator, s: []const u8, max: usize) []const u8 {
+    if (s.len <= max) return s;
+    var end = max;
+    while (end > 0 and (s[end] & 0xC0) == 0x80) end -= 1; // back off continuation bytes
+    return a.print("{s}…", .{s[0..end]}) catch s[0..end];
+}
+
 pub fn allContain(hay: []const u8, terms: []const []const u8) bool {
     for (terms) |t| if (!ciContains(hay, t)) return false;
     return true;

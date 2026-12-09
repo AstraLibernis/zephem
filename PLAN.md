@@ -321,6 +321,37 @@ byte-identical), `lookup.tsv` re-baked byte-identical, part B's verifier reports
 - **`consensus` drops every path containing `(`** to skip factory members, which also drops a
   quoted name that holds a parenthesis (`@"…(…)"`).
 
+### Part E — status
+
+**Reorganised 2026-12-09, proven byte-identical.** `lookup_row.zig` is the one home of the
+`lookup.tsv` row contract (20 named column numbers, the header, `field`, `parse`), used by the
+baker (`lookup.zig`) and both readers (`zlook.zig`, `zmap.zig`) instead of three separate
+copies. The text helpers both readers repeated (`lower`, the marked cut `truncMarked`, the
+case-insensitive search) live once in `query.zig`; `map` now uses the SIMD search `look`
+always had. Proof: a 33-query battery (`look` / `map find|show|doc`, hits, misses, usage
+errors, redirects; stdout, stderr and exit code) is identical before and after, `lookup.tsv`
+re-bakes byte-identical, `zig build test` and `zig build verify` pass.
+
+### Part E — found in the 2026-12-09 review (noted, not fixed)
+
+- **`sig.zig`'s `///` splitter has nothing to split.** The walker strips comments from every
+  signature (part A, `fnSig`), so 0 of 12,832 signatures carry `///` today. The "68 signatures
+  carry prose" contract in `lookup.zig` and `sig.zig` is stale, and the 39 docs it says exist
+  only there are gone from the map.
+- **`lookup.tsv`'s `depth` column disagrees with `index.tsv` on 275 containers**:
+  `depthStr` counts every `.`, including those inside a quoted name (`std.@"buf_map.zig"` is 2
+  in lookup, 1 in the index).
+- **`look` and `map find` duplicate each other**: two copies of the lowercase / truncate /
+  field-split / sort helpers, the lookup.tsv column numbers in three places (named constants
+  in `zlook`, bare numbers in `zmap.parse`, `ncols` in `zmap` and `lookup`), and `zmap` has a
+  scalar `ciContains` beside `query`'s SIMD one. Their exact-name rank also differs: `look`
+  ignores a builtin's `@` (`exactName`), `map find` does not.
+- **Every query reads the whole 17.7 MB `lookup.tsv`**, and `map doc` / `map show` search it
+  again per redirect hop (`Map.line` is a scan for `\n<path>\t`). `ensure` also re-reads seven
+  manifests per query.
+- **Stale comments in `zlook.zig`**: "the ~2 MB table", `query/build_lookup.nu`, and a column
+  list that stops at 16 of 20.
+
 ## The parser (shape model) vs organisation (derive)
 
 The dividing line: **raw source facts → the parser; interpretation → derive.** A node's Tree,
