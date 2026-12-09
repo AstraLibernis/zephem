@@ -54,6 +54,9 @@ pub const Counts = struct {
     probe_compiles: usize = 0,
     run_compiles: usize = 0,
     solo_compiles: usize = 0,
+    /// both modes: the rescue of containers a compile error failed (per-decl compiles)
+    rescue_ms: u64 = 0,
+    rescue_compiles: usize = 0,
 };
 
 /// Reflect the whole target set into `outdir` (writes extracted/{status,resolved,poison}.tsv),
@@ -95,7 +98,9 @@ pub fn sweep(
 
     // rescue the containers a compile error failed (not a timeout): one bad decl must not
     // blank the rest. Results replace the poison in place.
+    const rescue_start = std.Io.Clock.awake.now(c.io);
     try rescue.rescueAll(c.a, sctx, jobs, results);
+    const rescue_ms = batch.msSince(c.io, rescue_start);
 
     // assemble in target order
     var status: std.Io.Writer.Allocating = .init(c.a);
@@ -116,6 +121,8 @@ pub fn sweep(
         .probe_compiles = solo.compiles_probe.load(.monotonic),
         .run_compiles = solo.compiles_run.load(.monotonic),
         .solo_compiles = solo.compiles_solo.load(.monotonic),
+        .rescue_ms = rescue_ms,
+        .rescue_compiles = solo.compiles_rescue.load(.monotonic),
     };
     for (results) |one| {
         try status.writer.print("{s}\n", .{one.status});

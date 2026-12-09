@@ -166,7 +166,7 @@ const Rescue = struct {
         const file = try r.scratch();
         r.last = file;
         try util.writeFile(r.cx.io, file, body);
-        _ = solo.compiles_solo.fetchAdd(1, .monotonic);
+        _ = solo.compiles_rescue.fetchAdd(1, .monotonic);
         return solo.compile(r.a, r.cx.io, r.cx.zig_exe, how, file, r.cx.timeout_s);
     }
 };

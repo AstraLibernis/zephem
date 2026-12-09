@@ -39,7 +39,7 @@ const batch_size = 50;
 
 pub const Phases = struct { probe_ms: u64 = 0, run_ms: u64 = 0 };
 
-fn msSince(io: std.Io, t: std.Io.Timestamp) u64 {
+pub fn msSince(io: std.Io, t: std.Io.Timestamp) u64 {
     return @intCast(@divTrunc(t.durationTo(std.Io.Clock.awake.now(io)).nanoseconds, std.time.ns_per_ms)); // zsnag:ok — R007: elapsed ms of one sweep, non-negative and far below u64 max
 }
 

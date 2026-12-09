@@ -2,7 +2,7 @@
 --- stdout
 [L5] reflecting 4 container(s) — batched, 2 lanes, 90s timeout per compile
 [L5] resolved: 1 containers + 1 partial, 5 rows   poison: 1 containers + 1 decls   private: 0   skipped: 1 (no expression reaches it, or a value its parent reflects)   attempted: 4
-[L5] probe <n> ms (2 compiles) · run <n> ms (0 compiles) · 11 solo
+[L5] probe <n> ms (2 compiles) · run <n> ms (0 compiles) · 3 solo · rescue <n> ms (8 compiles)
 --- stderr
 partition:    4 attempted = 1 resolved + 1 partial + 1 poison + 0 private + 1 skipped   (1 decl poison rows)
   ✓ every container is resolved, partial, poison, private, or skipped; the poison file agrees with the ledger

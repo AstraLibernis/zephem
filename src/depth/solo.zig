@@ -38,10 +38,12 @@ pub const SweepCtx = struct {
     values: []const bool, // per-target: a const or alias (a value its parent reflects), not a container
 };
 
-/// Compiles per kind, reported after a batched sweep.
+/// Compiles per kind, reported after a sweep: probe and run batches (and their split halves),
+/// one-container solo runs, and the rescue's per-decl compiles.
 pub var compiles_probe = std.atomic.Value(usize).init(0);
 pub var compiles_run = std.atomic.Value(usize).init(0);
 pub var compiles_solo = std.atomic.Value(usize).init(0);
+pub var compiles_rescue = std.atomic.Value(usize).init(0);
 
 /// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
 pub const How = enum { run, analyse };
