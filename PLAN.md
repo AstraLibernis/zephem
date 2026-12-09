@@ -172,7 +172,7 @@ the files they hand over.
 | part | files | ~tokens | hands over | re-evaluate / tune |
 |---|---|---|---|---|
 | **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` (tests: `parse_test`, `langref_test`) | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
-| **B. self-checks** | `verify/std`, `verify/depth`, `fieldtype`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
+| **B. self-checks** | `verify/std`, `verify/depth`, `verify/fieldtype`, `verify/report`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
 | **C. compiler sweep** | `src/depth.zig`, `reflect/resolve`, `cmd/depth`, `proc` | 19k | `resolved`, `poison`, `status` | ~2/3 of sweep time is the probe phase halving batches; "peel the culprit" was backed out untested; incremental mode designed, not built |
 | **D. derived tables** | `overlays.zig`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
 | **E. search** | `lookup`, `redirect`, `zlook`, `zmap`, `sig`, `query` | 22k | answers + exit codes | every query reads the whole 17.7 MB `lookup.tsv`; measure on the tablet, then consider a compact index or a memory-mapped file. `lookup.tsv` is a contract with zcanon, which reads it directly |
@@ -241,7 +241,54 @@ the code would get wrong on other input.
 - **`Stats.passes` (phase-1 walks until the homes settle) is counted but never reported**, so the
   multi-pass cost is invisible when measuring.
 - **Only Zig 0.17.1 is installed on the tablet**, so the "compiles on every supported release"
-  rule (0.16.0, 0.17.x) is not checked here after a change to `parse/`.
+  rule (0.16.0, 0.17.x) is not checked here after a change to `parse/`. (Deferred by decision
+  2026-12-09: old-Zig compatibility is a later, separate effort; the focus is an accurate map
+  from the current Zig.)
+
+### Part B — status
+
+**Reorganised 2026-12-09, proven identical.** `fieldtype.zig` moved beside the checks it serves
+(`src/verify/`); the ✓/✗ reporting both verifiers repeated is one helper (`verify/report.zig`);
+`verify/std.zig` and `verify/depth.zig` are one function per check instead of one long one.
+`derive/index.zig` (133 lines, one job) is unchanged. Proof: a throwaway harness ran both
+verifiers on the live map and on a damaged copy with one defect per check (every ✗ message
+fires, including a wrong field type), before and after; both reports are byte-identical, and
+`zig build test` / `zig build verify` pass.
+
+### Part B — found in the 2026-12-09 review (noted, not fixed)
+
+Checked against `data/std-windows/` unless marked otherwise.
+
+- **Subtrees are not contiguous in `nodes.tsv` — the index's blocks are wrong for some
+  containers.** The private file nodes `<owner>.@"f.zig"` that `scopeFiles` / `sweepImports`
+  add after the main walk (45 of them, with their subtrees 2,092 rows, 2.4% of the map) are
+  written at the end of the file, not inside their parent's block. So `index.tsv`'s promise —
+  a container's subtree is the rows `[line, line + span)` — fails: 44 containers' blocks miss
+  children (`std.math` misses 2), and 18 blocks hold rows of another container
+  (`std.@"treap.zig"`'s block holds `std.crypto.aead.aes_gcm.@"aes_gcm.zig"`). The index
+  derives spans from depth alone, so its own self-check (span = 1 + Σ children) still passes,
+  and neither verifier tests it. The fault is part A's emit order; the gap is part B's.
+- **`local` is lexical, not positional.** 11 `local` edges point outside their source's
+  container in the tree (`std.crypto.stream.chacha.ChaCha20IETF` →
+  `std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF`): a re-exported declaration
+  resolves inside its file's private node, which `placed` counts as its container. The walker's
+  header defines `local` as "inside src's own container"; the definition or the label is wrong.
+  EDGES only checks that the target exists.
+- **Not independent where it matters most.** CONNECTED and depth's PARTITION use the writer's
+  own `parse.parent`, so a bug there is invisible to them. `derive/index.zig` has its own
+  `depthOf`, which agrees with `parent` only by convention (both treat every `"` as a quote
+  toggle, so an escaped quote in a `@"…"` name would mislead both the same way).
+- **Never checked** (all clean today): duplicate node paths, a single-valued attr (`loc`, `doc`,
+  `sig`, `type`, `value`, `mod`, `when`) given twice, unknown edge types, unknown scope values.
+- **`derive/index.zig` panics** (`std.debug.panic`) on a failed self-check or an empty
+  `nodes.tsv` instead of returning an error, so `zephem deps` on an unusual package crashes.
+- **Unreadable numbers count as 0** (`catch 0`): the index `span` in INDEX and `n_rows` in
+  CONSERVATION, where a malformed cell should fail the check.
+- **Stale pass line:** "every attr a known kind (doc/sig/value/loc/example)" names 5 of the 9
+  kinds (kept as is so the report stays byte-identical).
+- **No unit tests** for `verify/std`, `verify/depth` or `derive/index`: they run only inside
+  `zephem std` / `depth` / `deps`. The damaged-copy harness used for the proof is the shape such
+  a test could take.
 
 ## The parser (shape model) vs organisation (derive)
 
