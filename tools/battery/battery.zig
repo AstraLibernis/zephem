@@ -18,6 +18,9 @@
 //! byte-identical), maps the fixture packages in tools/battery/fixture into data/deps and
 //! deletes data/deps afterwards; it refuses to start when data/deps already exists.
 //!
+//! The `depth` suite sweeps four containers (one skipped, one resolved, one partial that needs
+//! the rescue, one poison) at 2 lanes: a couple of minutes, so it is not in the default set.
+//!
 //! A case file holds one step per line (`#` starts a comment line):
 //!
 //!     [cd:DIR] [NAME=VALUE]... run ARGS...   run zephem with ARGS (none is allowed)
@@ -31,21 +34,21 @@
 //! repository, so a case can run zephem from a directory that is not a Zig project). Arguments
 //! are split on spaces. In the transcript the repository root, the work directory and Zig's lib
 //! directory are written as <repo>, <work> and <zig-lib>, so it does not depend on the machine's
-//! paths. Exit codes: 0 every suite matches, 1 a suite differs, 2 usage, 3 the battery could not
+//! paths, and every timing (`123 ms`) as `<n> ms`. Exit codes: 0 every suite matches, 1 a suite differs, 2 usage, 3 the battery could not
 //! run.
 const std = @import("std");
 const stdio = @import("stdio");
 const Allocator = std.mem.Allocator;
 const Io = std.Io;
 
-const all_suites = [_][]const u8{ "cli", "query", "diff", "maps" };
+const all_suites = [_][]const u8{ "cli", "query", "diff", "maps", "depth" };
 const fast_suites = [_][]const u8{ "cli", "query", "diff" };
 
 const here = "tools/battery";
 
 const usage =
     \\usage: battery [--update] [SUITE...]
-    \\  SUITE: cli, query, diff, maps, or all (default: cli query diff)
+    \\  SUITE: cli, query, diff, maps, depth, or all (default: cli query diff)
     \\  --update  write this run's transcripts as the new goldens
     \\
 ;
@@ -88,6 +91,7 @@ const Ctx = struct {
     fn putMasked(c: *Ctx, s: []const u8) !void {
         var text = s;
         for (c.masks) |m| text = try std.mem.replaceOwned(u8, c.a, text, m.needle, m.label);
+        text = try maskMs(c.a, text);
         try c.put(text);
         if (text.len > 0 and text[text.len - 1] != '\n') try c.put("\n--- (no newline at the end)\n");
     }
@@ -183,6 +187,27 @@ pub fn main(init: std.process.Init) !void {
     }
     Io.Dir.cwd().deleteTree(io, work) catch |e| say(io, "battery: could not remove {s}: {t}\n", .{ work, e });
     if (differ > 0) std.process.exit(1);
+}
+
+/// `s` with every timing written as `<n> ms`: a run of digits followed by " ms" and then a
+/// character that cannot continue a word. Timings differ run to run; the rest of the line not.
+fn maskMs(a: Allocator, s: []const u8) ![]const u8 {
+    var out: std.ArrayList(u8) = .empty;
+    var i: usize = 0;
+    while (i < s.len) {
+        if (!std.ascii.isDigit(s[i])) {
+            try out.append(a, s[i]);
+            i += 1;
+            continue;
+        }
+        var j = i;
+        while (j < s.len and std.ascii.isDigit(s[j])) j += 1;
+        const unit = std.mem.startsWith(u8, s[j..], " ms") and
+            (j + 3 == s.len or !(std.ascii.isAlphanumeric(s[j + 3]) or s[j + 3] == '_'));
+        try out.appendSlice(a, if (unit) "<n>" else s[i..j]);
+        i = j;
+    }
+    return out.items;
 }
 
 fn isSuite(name: []const u8) bool {

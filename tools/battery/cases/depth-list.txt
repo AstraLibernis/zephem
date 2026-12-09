@@ -1,0 +1,4 @@
+std.Build.Cache.Manifest.InputPath.contents
+std.Build.Cache.Lock
+std.Io.net.cmsg
+std.Io.Uring

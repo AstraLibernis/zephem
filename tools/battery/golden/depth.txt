@@ -1,0 +1,23 @@
+=== run depth --list tools/battery/cases/depth-list.txt --jobs 2 --out $WORK/depth (exit 0)
+--- stdout
+[L5] reflecting 4 container(s) — batched, 2 lanes, 90s timeout per compile
+[L5] resolved: 1 containers + 1 partial, 5 rows   poison: 1 containers + 1 decls   private: 0   skipped: 1 (no expression reaches it, or a value its parent reflects)   attempted: 4
+[L5] probe <n> ms (2 compiles) · run <n> ms (0 compiles) · 11 solo
+--- stderr
+partition:    4 attempted = 1 resolved + 1 partial + 1 poison + 0 private + 1 skipped   (1 decl poison rows)
+  ✓ every container is resolved, partial, poison, private, or skipped; the poison file agrees with the ledger
+conservation: Σ resolved n_rows = 5   resolved.tsv rows = 5
+  ✓ resolved rows fully accounted to their containers
+registration: 4 attempted containers vs 6444 in index.tsv
+  ✓ every attempted container exists in the map
+honest-poison: 2 poison reason(s)
+  ✓ every poison reason is a compiler error or an explicit timeout
+pristine:     5 distinct resolved paths
+  ✓ no path resolves to two different values
+field types:  1 reflected fields = 1 agree + 0 behind a name + 0 wrong + 0 with no printed type
+  ✓ every printed field type has the compiler's shape
+DEPTH VERDICT: ✓ overlay reconciles with the map
+=== hash $WORK/depth/extracted/status.tsv $WORK/depth/extracted/resolved.tsv $WORK/depth/extracted/poison.tsv
+7e65504e8a200b2b1780cf48d73b25589e514fe135270db629993cfc351d26f7  <work>/depth/extracted/status.tsv
+aa1878cb16e1aaf31ccdefe985e550025e8df40124794dad5934199b08ecbd92  <work>/depth/extracted/resolved.tsv
+1a6ebeea2228b3427fe2348c0ee983f17506c52c89aa19ea8a835b05ed2ad6f1  <work>/depth/extracted/poison.tsv
