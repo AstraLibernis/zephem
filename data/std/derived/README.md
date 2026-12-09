@@ -27,15 +27,6 @@ Self-checked both ways: `index.zig` asserts root span == total rows and every sp
 1 + Σ child spans before writing; the backward check in `zephem std` re-derives each block's boundary from
 `nodes.tsv` depths and confirms `line`+`span` land on each subtree.
 
-### `consensus.tsv` — the read-vs-run census
-`path · origin · owner`, from `zephem overlays` over `nodes.tsv` (text view) and
-`resolved.tsv` (reflected view). Rather than force the two to match 1:1 and call every
-non-match a miss, it **compares** them and tags every path by which witness sees it:
-`read+run` (both agree — 16,417), `run-only` (only when reflected, e.g. a generic
-member like `Sha256.digest_length` — 4,923), `read-only` (text read it but it
-can't run here: a private decl or one under a private or poison container, a failing decl, or the `std` root — 20,607). One row per path in
-`nodes ∪ resolved` (41,947), **zero blanks**. Verified by `zephem overlays --check`.
-
 ### `canon.tsv` — dedup / dealias families
 `path · canon`, from `zephem overlays` over `resolved.tsv` alone. The compiler resolves
 every type to a canonical `@typeName`, so two paths that name the *same* underlying type
@@ -43,30 +34,9 @@ collide on it. This surfaces exactly those collisions — **674 paths in
 265 families** (each `canon` shared by ≥ 2 paths). Verified by
 `zephem overlays --check` (every family complete and backed by `resolved.tsv`).
 
-### `doccov.tsv` — documentation coverage
-`path · kind · documented`, from `zephem overlays` over `nodes.tsv` (every node) joined
-against the `doc` attributes (`attrs.tsv` where `attr == doc` — which paths carry a `///`
-doc). 1:1 with the whole map. On zig 0.17.1: **18% documented** (15,911
-nodes). Verified by `zephem overlays --check`.
-
-### `sigshape.tsv` — signature shapes
-`path · first_param · io · generic`, from `zephem overlays` over the `sig` attributes
-(`attrs.tsv` where `attr == sig`). Classes each signature by first-param kind
-(`self`/`none`/`allocator`/`other`), whether it threads `Io`, and whether it's generic
-(`comptime`/`anytype`). **12,832 fns**, every field a closed set. Verified by
-`zephem overlays --check`.
-
-### `callcard.tsv` — as-written ⋈ resolved
-`path · witness · sig · resolved`, from `zephem overlays` — the merge of the `sig`
-attributes (as-written) and `resolved.tsv` (typed) on a normalized path. One row per
-callable (15,218): `both` (5,446 — the resolved column fills in real types
-where the source said `@This()`/`Self`), `reflect-only` (2,386), `parser-only`
-(7,386 — a private or uninstantiated-factory fn the compiler couldn't build here,
-no resolved type). Verified by `zephem overlays --check`.
-
 ---
 
-All six are deterministic (same `extracted/` → byte-identical) with a `--check` mode
+Both are deterministic (same `extracted/` → byte-identical) with a `--check` mode
 that rebuilds and compares against a committed `SHA256SUMS.<slice>` sidecar. See
 [`../../README.md`](../../README.md) for the kind-policy table (who owns what, and which
 derivative counts each kind).

@@ -9,7 +9,7 @@ const util = @import("zephem").util;
 const expectEqualStrings = std.testing.expectEqualStrings;
 const expectEqual = std.testing.expectEqual;
 
-test "a dot inside a quoted name does not split the parent (D7: consensus owner, C7: SKIP key)" {
+test "a dot inside a quoted name does not split the parent (C7: SKIP key; D7 was the consensus owner)" {
     try expectEqualStrings("std", util.dottedParent("std.@\"buf_map.zig\""));
     try expectEqualStrings("std.fmt.@\"parse_float.zig\"", util.dottedParent("std.fmt.@\"parse_float.zig\".@\"convert_slow.zig\""));
     try expectEqualStrings("std.http.Version", util.dottedParent("std.http.Version.@\"HTTP/1.1\""));

@@ -115,7 +115,7 @@ const format = "zephem-lookup 6";
 fn expectedStamp(c: Ctx, dir: []const u8) ![]const u8 {
     var out: std.ArrayList(u8) = .empty;
     try out.appendSlice(c.a, format ++ "\n");
-    const manifests = [_][]const u8{ "SHA256SUMS", "SHA256SUMS.depth", "SHA256SUMS.canon", "SHA256SUMS.consensus", "SHA256SUMS.doccov", "SHA256SUMS.sigshape", "SHA256SUMS.callcard" };
+    const manifests = [_][]const u8{ "SHA256SUMS", "SHA256SUMS.depth", "SHA256SUMS.canon" };
     for (manifests) |m| {
         const bytes = std.Io.Dir.cwd().readFileAlloc(c.io, try std.Io.Dir.path.join(c.a, &.{ dir, m }), c.a, .unlimited) catch "";
         try out.print(c.a, "## {s}\n{s}", .{ m, bytes });

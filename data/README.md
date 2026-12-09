@@ -12,7 +12,7 @@ by *where each fact comes from*:
 | folder | what it holds | producer | trust |
 |---|---|---|---|
 | **[`std/extracted/`](std/extracted/)** | literal facts read straight from Zig — the parser's shape model (tree, attributes, edges) and the compiler's resolved view | `parse/` + `reflect/` | if a row is wrong, **Zig** said so |
-| **[`std/derived/`](std/derived/)** | joins, comparisons, and reshapes over the extracted files — TOC, consensus, canon, doc-coverage, signature shapes, call-card | `derive/` + `src/` | every row **traces back** to extracted rows; nothing invented |
+| **[`std/derived/`](std/derived/)** | computed from the extracted files — the table of contents and the canon families | `derive/` + `src/` | every row **traces back** to extracted rows; nothing invented |
 
 Each folder has its own README documenting every dataset it contains (columns, counts,
 and the self-check that guards it). The clean line: **extracted/ is what Zig says;
@@ -23,7 +23,7 @@ At a glance — the parser's shape model is **88,479 nodes across 533 files**
 (the tree), **190,549 attributes** (15,911 docs, 12,832 sigs, 44,745 values,
 88,478 locations, 1,938 test bodies, 1,386 modifiers, 490 error members),
 and **74,917 typed edges**; reflect adds
-3,158 containers resolved, and six derivatives key back to the tree at the same `path`.
+3,158 containers resolved, and two derived files key back to the tree at the same `path`.
 
 ## std-windows/ — the Windows map
 
@@ -33,27 +33,6 @@ its own map in `std-windows/`, shaped exactly like `std/`, and each is regenerat
 own OS. zephem picks the one for the OS it runs on (`$ZEPHEM_DATA` still overrides), so switching
 machines needs no step. The parsed layer is the same on both, and git stores those identical
 files once. The figures in this README always describe `std/`.
-
-## Kind policy — who owns what, and which overlay counts it
-
-Clean lines of separation: **every fact has exactly one producer** (the parser owns
-*as-written* source facts; reflect owns *resolved* facts; derive overlays only
-*join/compare*, never invent a new fact). Each overlay treats the map's kinds by one
-documented rule below — so a kind is never double-counted or silently dropped.
-
-| kind / thing | owned by | in `index` | in `doccov` | in `consensus` | in `sigshape`/`callcard` |
-|---|---|---|---|---|---|
-| decl (`fn`/`const`/`struct`/`enum`/`union`/`opaque`/`alias`/`ns`; namespace refs `nsref`/`modref`/`nserr` follow the same tree rules) | parser (tree) | if it has children | ✅ all | ✅ (vs reflect) | fns only |
-| **`field` / `tag`** | parser (tree; type/value in `attrs`) | no (leaves) | ✅ all | **excluded** — reflect never resolves a field as its own path | no (not callables) |
-| **factory member** (`…()` path) | parser (as-written) · reflect owns *resolved* (Phase D) | if it has children | ✅ all | **excluded** — uninstantiated; nothing to resolve yet | ✅ as *parser-only* (written sig, no resolved type) |
-| **private decl** (`vis == priv`) | parser (tree) | if it has children | ✅ all | `read-only` unless reflect built it too | fns only |
-| **delegator** (`fn` with a `delegates` edge) | parser (`edges`) | no (leaf) | ✅ all | ✅ (it's a normal `fn`) | fns only |
-
-Rules of thumb: **`doccov`** is 1:1 with the whole tree. **`consensus`** compares only
-what *both* engines can name — so parser-only structural members (fields, tags,
-uninstantiated factory members) are out of scope. **`callcard`/`sigshape`** are about
-signatures, so factory-member and private fns join in (as parser-only where the compiler
-couldn't build them). **Nothing is computed twice.**
 
 ## Dependency maps (`data/deps/`, git-ignored)
 
@@ -68,7 +47,7 @@ map present, and rebakes itself when one is added, replaced or removed.
 ```sh
 zig build std                # parse → index → verify (extracted/{nodes,attrs,edges}, derived/index)
 zephem depth --commit        # reflect sweep → extracted/{resolved,poison,status} (slow; separate)
-zig build overlays           # canon / consensus / doccov / sigshape / callcard → derived/
+zig build overlays           # canon → derived/
 ```
 
 Every step is deterministic (same Zig → byte-identical) and idempotent

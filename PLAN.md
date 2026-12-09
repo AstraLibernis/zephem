@@ -122,11 +122,7 @@ Everything below is self-verifying and byte-identical on rerun.
 | **examples** — `attrs.tsv` (`example`) | `parse/walk.zig` | ✅ 1,938 `test {}` bodies, escaped to one row, anchored to the enclosing node |
 | **table of contents** — `index.tsv` | `derive/index.zig` | ✅ contiguous-block index, 6,444 containers, self-checked both ways |
 | **L5 resolved depth** — `resolved.tsv` | `reflect/resolve.zig` | ✅ 3,158 resolved + 18 partial / 15 poison containers + 893 failing decls / 913 private, zero dups |
-| **consensus census** — `consensus.tsv` | `zephem overlays` | ✅ compares the two readers; every path tagged read+run 16,417 / run-only 4,923 / read-only 20,607; 0 blanks |
 | **canon dedup/dealias** — `canon.tsv` | `zephem overlays` | ✅ 674 paths in 265 alias/dup families (shared resolved `@typeName`); self-checked |
-| **doc coverage** — `doccov.tsv` | `zephem overlays` | ✅ 18% of nodes documented (15,911 carry `///` docs); per-kind, self-checked vs map + docs overlay |
-| **signature shapes** — `sigshape.tsv` | `zephem overlays` | ✅ 12,832 signatures classed by first-param / Io / generic; self-checked vs the `sig` attrs |
-| **call-card** — `callcard.tsv` | `zephem overlays` | ✅ sigs ⋈ resolved merge, 15,218 callables: 5,446 both / 2,386 reflect-only / 7,386 parser-only |
 | **doc regeneration** | `zephem docs` | ✅ every markdown doc regenerated from `templates/` with live numbers from `data/std/`; byte-identical on `--check` |
 | **reproducibility** | `--check` + `SHA256SUMS` | ✅ map/index instant; L5 in its own `zephem depth --check` (full sweep, machine-dependent) |
 
@@ -265,7 +261,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| R2 | Remove the four unused overlays | closes D1, D3, D4, D6 | `src/overlays/`, `derived/`, manifests |
 | R3 | Current Zig only | closes A7 | `parse/compat.zig`, allowances |
 | W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
@@ -279,7 +274,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-R1 (version history, `snapshot`, `diff`; closed F1-F9, G8) is done. R2-R3 go first: they delete code other packages would otherwise fix. W1's B1 changes the index, so
+R1 (version history, `snapshot`, `diff`; closed F1-F9, G8) and R2 (the four unused overlays; closed D1, D3, D4, D6) are done. R3 goes first: it deletes code other packages would otherwise fix. W1's B1 changes the index, so
 the depth overlay must be re-swept with it; C1 is fixed (E56: the 500-container sample went from
 229 s to 33 s cold), so that sweep takes minutes, not an hour. W6 comes before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.
@@ -291,18 +286,11 @@ to it instead of each choosing an exit code.
   end, not inside their parent's block: 44 containers' blocks miss children (`std.math` misses 2)
   and 18 hold rows of another container. The index's own check passes because it derives spans
   from depth alone. Fix the emit order (part A) and add the contiguity check (part B).
-- **D1 `sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows have no
-  `std.Io` (`StdIo.Check`, …). Match the type as a word.
 - **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
   (16 paths share `*anyopaque`, 7 `[32]u8`). Exclude pointers, slices and arrays from identity.
 - **B2 `local` edges that leave their container.** 11 edges labelled `local` point outside the
   source's container (a re-exported decl resolves inside its file's private node). Fix the label
   or the definition in the walker's header.
-- **D6 `consensus` drops every path containing `(`**, which also drops a quoted name holding a
-  parenthesis.
-- **D3 `consensus` `read-only` is inflated by construction**: 8,258 of 20,509 rows are platform or
-  factory variant nodes reflection can never reach. Separate them (a decision on the column's
-  meaning; see "Decisions" below).
 - **E1 `sig.zig`'s `///` splitter has nothing to split**: the walker strips comments from
   signatures, so 0 of 12,832 carry `///`; the "68 signatures carry prose" contract is stale.
   Remove the dead path or restore the docs it promised.

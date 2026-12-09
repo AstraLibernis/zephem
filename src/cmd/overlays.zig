@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! cmd/overlays.zig — the `zephem overlays` subcommand: rebuild the derived overlays (ports of
-//! `scripts/build_{canon,consensus,callcard,doccov,sigshape}.nu`). Each overlay is a pure
+//! cmd/overlays.zig — the `zephem overlays` subcommand: rebuild the derived overlays (today
+//! one: `canon`). Each overlay is a pure
 //! relational transform; `--check` proves each rebuilds to its recorded single-file manifest.
 const std = @import("std");
 const stdio = @import("../stdio.zig");
@@ -21,7 +21,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\usage: zephem overlays [--check] [<name>]
         \\
         \\  rebuild the derived overlays; <name> limits it to one
-        \\  names: canon · consensus · callcard · doccov · sigshape
+        \\  names: canon
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;

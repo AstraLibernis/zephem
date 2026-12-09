@@ -132,8 +132,8 @@ zig build std        # or: zephem std [--check]  — rebuild the three streams (
 - **[`../reflect/`](../reflect/)** — the **run-it** engine. `resolve.zig` reflects each
   container in an isolated subprocess to resolve real values/types → `resolved.tsv` (L5).
 - **`../derive/`** — **transforms datasets, reads no Zig.** `index.zig` builds the TOC
-  (`index.tsv`); the `src/` overlays (`zephem overlays`) join Tree ⋈ reflect into the census
-  (`consensus.tsv`, `canon.tsv`, `callcard.tsv`, …).
+  (`index.tsv`); the `src/` overlay (`zephem overlays`) groups resolved
+  types into `canon.tsv`.
 
 **Deferred edges** (preserved in git history, added back as their own layer once the base is
 settled): **body-level `calls` and `references`** — who calls/reads what inside a function body,

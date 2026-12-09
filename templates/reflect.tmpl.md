@@ -126,5 +126,5 @@ zephem depth --check                        # prove the committed overlay rebuil
 - **[`../parse/`](../parse/)** — the **read-it** engine: parses `std.zig.Ast`, maps *all* of std,
   never runs the compiler. The map + its source-fact overlays (sigs, docs, fields, delegates,
   examples) are the input this engine resolves against.
-- **`../derive/`** — **transforms datasets, reads no Zig.** Joins parse ⋈ reflect into the
-  censuses (`consensus`, `canon`, `callcard`) and builds the `index.tsv` table of contents.
+- **`../derive/`** — **transforms datasets, reads no Zig.** Builds the `index.tsv` table of
+  contents; the `canon` overlay groups resolved types.

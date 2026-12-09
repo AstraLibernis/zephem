@@ -48,7 +48,7 @@ pub fn build(b: *std.Build) void {
     };
     Sub.add(b, exe, "std", "regenerate the core std map (parse+index+verify+manifest)", &.{"std"});
     Sub.add(b, exe, "depth", "run the L5 reflection sweep (slow; --commit/--only/--jobs …)", &.{"depth"});
-    Sub.add(b, exe, "overlays", "rebuild the derived overlays (canon,consensus,callcard,doccov,sigshape)", &.{"overlays"});
+    Sub.add(b, exe, "overlays", "rebuild the derived overlays (canon)", &.{"overlays"});
     Sub.add(b, exe, "docs", "regenerate the markdown docs from templates/", &.{"docs"});
     Sub.add(b, exe, "lookup", "bake the denormalized lookup table zlook searches", &.{"lookup"});
     // `zig build autodoc-witness -- <out-dir>`: the live map against Zig's own autodoc extractor

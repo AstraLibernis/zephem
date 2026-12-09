@@ -113,12 +113,8 @@ fn computeSubs(c: Ctx) ![]const Sub {
     const builtins = try load(c, dir, "extracted/builtins.tsv");
     const index = try load(c, dir, "derived/index.tsv");
     const canon = try load(c, dir, "derived/canon.tsv");
-    const consensus = try load(c, dir, "derived/consensus.tsv");
     const status = try load(c, dir, "extracted/status.tsv");
     const poison = try load(c, dir, "extracted/poison.tsv");
-    const doccov = try load(c, dir, "derived/doccov.tsv");
-    const sigshape = try load(c, dir, "derived/sigshape.tsv");
-    const callcard = try load(c, dir, "derived/callcard.tsv");
     const resolved = try load(c, dir, "extracted/resolved.tsv");
 
     const n = nodes.rows.len;
@@ -141,18 +137,6 @@ fn computeSubs(c: Ctx) ![]const Sub {
     const e_inl = edges.count("scope", "inline");
     const e_unres = edges.count("scope", "unresolved");
     const e_res = e_local + e_cross + e_prim + e_gen;
-
-    const dc_total = doccov.rows.len;
-    const dc_doc = doccov.count("documented", "yes");
-    const dc_pct = pct(dc_doc, dc_total);
-
-    const cc_both = callcard.count("witness", "both");
-    const cc_parser = callcard.count("witness", "parser-only");
-    const cc_reflect = callcard.count("witness", "reflect-only");
-
-    const con_ro = consensus.count("origin", "read-only");
-    const con_run = consensus.count("origin", "run-only");
-    const con_rr = consensus.count("origin", "read+run");
 
     const canon_families = try distinctCount(a, canon, "canon");
     // PINNED's first line is the version stamp (`zig X.Y.Z`); the second is the target triple.
@@ -232,22 +216,6 @@ fn computeSubs(c: Ctx) ![]const Sub {
     try s.str("@@CRYPTO_SPAN@@", try lookupCell(a, index, "path", "std.crypto", "span"));
     try s.num("@@N_CANON@@", canon.rows.len);
     try s.num("@@CANON_FAMILIES@@", canon_families);
-    try s.num("@@N_CONSENSUS@@", consensus.rows.len);
-    try s.num("@@CON_RR@@", con_rr);
-    try s.num("@@CON_RUNONLY@@", con_run);
-    try s.num("@@CON_READONLY@@", con_ro);
-    try s.num("@@DOC_DOCUMENTED@@", dc_doc);
-    try s.num("@@DOC_UNDOC@@", dc_total - dc_doc);
-    try s.raw("@@DOC_PCT@@", dc_pct);
-    try s.raw("@@DOC_UNDOC_PCT@@", 100 - dc_pct);
-    try s.num("@@N_SIGSHAPE@@", sigshape.rows.len);
-    try s.num("@@SIG_METHODS@@", sigshape.count("first_param", "self"));
-    try s.num("@@SIG_IO@@", sigshape.count("io", "yes"));
-    try s.num("@@SIG_GENERIC@@", sigshape.count("generic", "yes"));
-    try s.num("@@N_CALLCARD@@", callcard.rows.len);
-    try s.num("@@CC_BOTH@@", cc_both);
-    try s.num("@@CC_PARSER@@", cc_parser);
-    try s.num("@@CC_REFLECT@@", cc_reflect);
     return s.list.toOwnedSlice(a);
 }
 

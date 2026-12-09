@@ -123,14 +123,14 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
 usage: zephem overlays [--check] [<name>]
 
   rebuild the derived overlays; <name> limits it to one
-  names: canon · consensus · callcard · doccov · sigshape
+  names: canon
 --- stderr
 === run overlays --help (exit 0)
 --- stdout
 usage: zephem overlays [--check] [<name>]
 
   rebuild the derived overlays; <name> limits it to one
-  names: canon · consensus · callcard · doccov · sigshape
+  names: canon
 --- stderr
 === run docs -h (exit 0)
 --- stdout
@@ -360,7 +360,7 @@ zephem: unrecognised argument: --bogus
 usage: zephem overlays [--check] [<name>]
 
   rebuild the derived overlays; <name> limits it to one
-  names: canon · consensus · callcard · doccov · sigshape
+  names: canon
 === run deps --bogus (exit 2)
 --- stdout
 --- stderr

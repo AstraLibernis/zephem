@@ -286,16 +286,6 @@ ship today, all self-verifying and byte-identical on rerun:
   failing containers included: 59.0 s ± 0.3 s on a Ryzen 7 9800X3D, 16 threads; hyperfine, 5
   runs, compiler cache wiped before each — see docs/reproducibility.md).
 
-- **`data/std/derived/consensus.tsv`** (the consensus census) — `path · origin · owner` from
-  `zephem overlays`. Rather than force the text view (`nodes.tsv`) and the reflected view
-  (`resolved.tsv`) to match 1:1 and call every non-match a "miss", it **compares** them and tags
-  **every** path by which witness can see it: `read+run` (both independently agree — 16,417),
-  `run-only` (only exists when reflected — a generic/alias member like `Sha256.digest_length` —
-  4,923), `read-only` (text read it but it can't run here: poison, private, or the `std`
-  root — 20,607). The two single-witness buckets **are** the differences; the agreement
-  is independent evidence. One row per path in `nodes ∪ resolved` (41,947), **zero blanks**,
-  enforced by `zephem overlays --check` and deterministic (`--check`).
-
 - **`data/std/derived/canon.tsv`** (dedup / dealias) — `path · canon` from `zephem overlays`. The
   compiler resolves every type to a canonical `@typeName`, so two paths that name the *same*
   underlying type collide on it. This overlay surfaces exactly those collisions — **674 paths in 265
@@ -357,9 +347,8 @@ The extractor is **three engines**, split by *what each reads*:
   (`resolved.tsv`). Resolves real values; dies on poison, by nature.
 - **[`derive/`](derive/)** — the **transform** layer. Reads no Zig at all, only the datasets
   above. The directory holds one engine, `derive/index.zig`, which builds the table of contents
-  (`index.tsv`) over the Tree. The other overlays are the `zephem overlays` subcommand (in `src/`):
-  `canon.tsv` dedups/de-aliases resolved types into alias/dup families, `consensus.tsv` compares
-  parse vs reflect, plus the coverage/signature overlays.
+  (`index.tsv`) over the Tree. The one other overlay is the `zephem overlays` subcommand (in `src/`):
+  `canon.tsv` dedups/de-aliases resolved types into alias/dup families.
 
 The backward checks, overlays, glue, and query are all Zig (in `src/`, driven by the `zephem`
 binary). The dividing line:
