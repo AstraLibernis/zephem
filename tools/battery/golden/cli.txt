@@ -1,0 +1,445 @@
+=== run (exit 2)
+--- stdout
+--- stderr
+zephem <command> [args]
+
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  snapshot   freeze the live map into data/versions/<zig-version>/
+  diff       compare two frozen maps: what std added, removed, changed
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+=== run help (exit 0)
+--- stdout
+zephem <command> [args]
+
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  snapshot   freeze the live map into data/versions/<zig-version>/
+  diff       compare two frozen maps: what std added, removed, changed
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run -h (exit 0)
+--- stdout
+zephem <command> [args]
+
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  snapshot   freeze the live map into data/versions/<zig-version>/
+  diff       compare two frozen maps: what std added, removed, changed
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run --help (exit 0)
+--- stdout
+zephem <command> [args]
+
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  snapshot   freeze the live map into data/versions/<zig-version>/
+  diff       compare two frozen maps: what std added, removed, changed
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run bogus (exit 2)
+--- stdout
+--- stderr
+zephem <command> [args]
+
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  snapshot   freeze the live map into data/versions/<zig-version>/
+  diff       compare two frozen maps: what std added, removed, changed
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+=== run std -h (exit 0)
+--- stdout
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+--- stderr
+=== run std --help (exit 0)
+--- stdout
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+--- stderr
+=== run depth -h (exit 0)
+--- stdout
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file, then the
+  clean ones reflected ~50 per binary (see src/depth.zig)
+
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+--- stderr
+=== run depth --help (exit 0)
+--- stdout
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file, then the
+  clean ones reflected ~50 per binary (see src/depth.zig)
+
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+--- stderr
+=== run overlays -h (exit 0)
+--- stdout
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon · consensus · callcard · doccov · sigshape
+--- stderr
+=== run overlays --help (exit 0)
+--- stdout
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon · consensus · callcard · doccov · sigshape
+--- stderr
+=== run docs -h (exit 0)
+--- stdout
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+--- stderr
+=== run docs --help (exit 0)
+--- stdout
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+--- stderr
+=== run deps -h (exit 0)
+--- stdout
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+--- stderr
+=== run deps --help (exit 0)
+--- stdout
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+--- stderr
+=== run lookup -h (exit 0)
+--- stdout
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+--- stderr
+=== run lookup --help (exit 0)
+--- stdout
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+--- stderr
+=== run snapshot -h (exit 0)
+--- stdout
+usage: zephem snapshot [--check]
+
+  freeze the live map (data/std/, data/std-windows/ on Windows) into
+  data/versions/<zig-version>/ (data/versions-windows/ on Windows), after proving every
+  manifest in it matches the files on disk. The version is read from the live PINNED.
+  --check   compare the frozen folder for that version with the live map; exit 1 on drift
+--- stderr
+=== run snapshot --help (exit 0)
+--- stdout
+usage: zephem snapshot [--check]
+
+  freeze the live map (data/std/, data/std-windows/ on Windows) into
+  data/versions/<zig-version>/ (data/versions-windows/ on Windows), after proving every
+  manifest in it matches the files on disk. The version is read from the live PINNED.
+  --check   compare the frozen folder for that version with the live map; exit 1 on drift
+--- stderr
+=== run diff -h (exit 0)
+--- stdout
+usage: zephem diff <old> <new> [--module <prefix>] [--only added|removed|changed]
+                   [--private] [--limit N] [--tsv]
+
+  compare two frozen maps: a Zig version under data/versions/ (0.16.0), or `live`
+  for data/std/. Public declarations by default. Reports removed / changed / added
+  declarations, moves (inferred), enum tag sets, deprecations, builtins, resolved
+  values and alias / delegation targets — see docs/release-diff.md.
+  --module P   only paths under P (std.mem, std.Io.Dir, …)
+  --only W     one kind of declaration change in the lists
+  --private    include private declarations
+  --limit N    rows per section (default 40; 0 = all)
+  --tsv        one row per finding: change · provenance · path · kind_old · kind_new · old · new · detail
+--- stderr
+=== run diff --help (exit 0)
+--- stdout
+usage: zephem diff <old> <new> [--module <prefix>] [--only added|removed|changed]
+                   [--private] [--limit N] [--tsv]
+
+  compare two frozen maps: a Zig version under data/versions/ (0.16.0), or `live`
+  for data/std/. Public declarations by default. Reports removed / changed / added
+  declarations, moves (inferred), enum tag sets, deprecations, builtins, resolved
+  values and alias / delegation targets — see docs/release-diff.md.
+  --module P   only paths under P (std.mem, std.Io.Dir, …)
+  --only W     one kind of declaration change in the lists
+  --private    include private declarations
+  --limit N    rows per section (default 40; 0 = all)
+  --tsv        one row per finding: change · provenance · path · kind_old · kind_new · old · new · detail
+--- stderr
+=== run look -h (exit 0)
+--- stdout
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+--- stderr
+=== run look --help (exit 0)
+--- stdout
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+--- stderr
+=== run map -h (exit 0)
+--- stdout
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+--- stderr
+=== run map --help (exit 0)
+--- stdout
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+--- stderr
+=== run test -h (exit 0)
+--- stdout
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+--- stderr
+=== run test --help (exit 0)
+--- stdout
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+--- stderr
+=== run std --depth (exit 2)
+--- stdout
+--- stderr
+zephem: --depth requires a value
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --depth x (exit 2)
+--- stdout
+--- stderr
+zephem: --depth expects a number, got: x
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --check --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run depth --only (exit 2)
+--- stdout
+--- stderr
+zephem: --only requires a value
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file, then the
+  clean ones reflected ~50 per binary (see src/depth.zig)
+
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+=== run depth --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file, then the
+  clean ones reflected ~50 per binary (see src/depth.zig)
+
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+=== run depth --jobs x (exit 2)
+--- stdout
+--- stderr
+zephem: --jobs expects a number, got: x
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file, then the
+  clean ones reflected ~50 per binary (see src/depth.zig)
+
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+=== run docs --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+=== run test extra (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: extra
+
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+=== run lookup --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+=== run overlays --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon · consensus · callcard · doccov · sigshape
+=== run deps --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+=== run deps a b (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: b
+
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+=== run deps no/such/dir (exit 2)
+--- stdout
+--- stderr
+zephem deps: cannot read no/such/dir\build.zig.zon (FileNotFound) — is no/such/dir a Zig project?

@@ -67,6 +67,26 @@ pub fn build(b: *std.Build) void {
         b.step("autodoc-witness", "check the live map against autodoc and a source lister: `zig build autodoc-witness -- <out-dir>`").dependOn(&run.step);
     }
     Sub.add(b, exe, "smoke", "run the query smoke battery", &.{"test"});
+    // `zig build battery [-- [--update] SUITE...]`: run zephem on the fixed cases in
+    // tools/battery/cases and compare each transcript (stdout, stderr, exit) with its golden.
+    {
+        const battery = b.addExecutable(.{ .name = "battery", .root_module = b.createModule(.{
+            .root_source_file = b.path("tools/battery/battery.zig"),
+            .target = target,
+            .optimize = .ReleaseSafe,
+            .imports = &.{.{ .name = "stdio", .module = b.createModule(.{ .root_source_file = b.path("src/stdio.zig"), .target = target, .optimize = .ReleaseSafe }) }},
+        }) });
+        const run = b.addRunArtifact(battery);
+        run.setCwd(b.path("."));
+        // The installed binary, not the cached one: zephem finds the repository from its own
+        // location when run outside any project, and a case checks that. Assumes the default
+        // prefix (zig-out); a run with `-p` elsewhere tests the binary that is in zig-out.
+        run.addArg(b.fmt("zig-out/bin/{s}", .{exe.out_filename}));
+        run.step.dependOn(b.getInstallStep());
+        run.addPassthruArgs();
+        run.has_side_effects = true;
+        b.step("battery", "compare zephem's output on fixed cases with the goldens: `zig build battery -- [--update] [cli|query|diff|maps|all]`").dependOn(&run.step);
+    }
 
     // `zig build verify` — the FAST parity gate: map + overlays + docs each prove they rebuild.
     // Deliberately excludes the depth sweep (two full reflection passes — machine-dependent).

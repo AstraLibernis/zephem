@@ -1,0 +1,58 @@
+# diff and snapshot (from the part F battery). Read-only. On Windows the 0.16.0 / 0.17.0
+# snapshots can only be named as ../versions/<v> (finding F1).
+run diff ../versions/0.16.0 ../versions/0.17.0
+run diff ../versions/0.16.0 ../versions/0.17.0 --tsv
+run diff ../versions/0.16.0 ../versions/0.17.0 --private --tsv
+run diff ../versions/0.16.0 ../versions/0.17.0 --limit 0
+run diff ../versions/0.16.0 ../versions/0.17.0 --module std.mem --limit 0
+run diff ../versions/0.16.0 ../versions/0.17.0 --module std.Io --private --limit 5
+run diff ../versions/0.16.0 ../versions/0.17.0 --only added --limit 3
+run diff ../versions/0.16.0 ../versions/0.17.0 --only removed --limit 3
+run diff ../versions/0.16.0 ../versions/0.17.0 --only changed --limit 3
+run diff ../versions/0.17.0 ../versions/0.17.1
+run diff ../versions/0.17.0 ../versions/0.17.1 --tsv
+run diff ../versions/0.17.0 ../versions/0.17.1 --private --tsv
+run diff ../versions/0.17.0 ../versions/0.17.1 --limit 0
+run diff ../versions/0.17.0 ../versions/0.17.1 --module std.mem --limit 0
+run diff ../versions/0.17.0 ../versions/0.17.1 --module std.Io --private --limit 5
+run diff ../versions/0.17.0 ../versions/0.17.1 --only added --limit 3
+run diff ../versions/0.17.0 ../versions/0.17.1 --only removed --limit 3
+run diff ../versions/0.17.0 ../versions/0.17.1 --only changed --limit 3
+run diff ../versions/0.16.0 0.17.1
+run diff ../versions/0.16.0 0.17.1 --tsv
+run diff ../versions/0.16.0 0.17.1 --private --tsv
+run diff ../versions/0.16.0 0.17.1 --limit 0
+run diff ../versions/0.16.0 0.17.1 --module std.mem --limit 0
+run diff ../versions/0.16.0 0.17.1 --module std.Io --private --limit 5
+run diff ../versions/0.16.0 0.17.1 --only added --limit 3
+run diff ../versions/0.16.0 0.17.1 --only removed --limit 3
+run diff ../versions/0.16.0 0.17.1 --only changed --limit 3
+run diff ../versions/0.17.1 live
+run diff ../versions/0.17.1 live --tsv
+run diff ../versions/0.17.1 live --private --tsv
+run diff ../versions/0.17.1 live --limit 0
+run diff ../versions/0.17.1 live --module std.mem --limit 0
+run diff ../versions/0.17.1 live --module std.Io --private --limit 5
+run diff ../versions/0.17.1 live --only added --limit 3
+run diff ../versions/0.17.1 live --only removed --limit 3
+run diff ../versions/0.17.1 live --only changed --limit 3
+run diff 0.17.1 live
+run diff 0.17.1 live --tsv
+run diff 0.17.1 live --private --tsv
+run diff 0.17.1 live --limit 0
+run diff 0.17.1 live --module std.mem --limit 0
+run diff 0.17.1 live --module std.Io --private --limit 5
+run diff 0.17.1 live --only added --limit 3
+run diff 0.17.1 live --only removed --limit 3
+run diff 0.17.1 live --only changed --limit 3
+run diff ../versions/0.17.0 ../versions/0.17.0
+run diff live ../versions/0.16.0 --module std.posix --tsv
+run diff
+run diff 0.17.0
+run diff ../versions/0.17.0 9.9.9
+run diff ../versions/0.17.0 0.17.1 --only bogus
+run diff ../versions/0.17.0 0.17.1 --limit x
+run diff ../versions/0.17.0 0.17.1 --bogus
+run diff --help
+run snapshot --help
+run snapshot --check

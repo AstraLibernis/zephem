@@ -1,0 +1,44 @@
+# The dispatcher, every command's help, and argument errors (from the part G battery).
+# Nothing here reads or writes the map beyond what a usage error touches.
+run
+run help
+run -h
+run --help
+run bogus
+run std -h
+run std --help
+run depth -h
+run depth --help
+run overlays -h
+run overlays --help
+run docs -h
+run docs --help
+run deps -h
+run deps --help
+run lookup -h
+run lookup --help
+run snapshot -h
+run snapshot --help
+run diff -h
+run diff --help
+run look -h
+run look --help
+run map -h
+run map --help
+run test -h
+run test --help
+# missing value, non-number, unrecognised flag or argument
+run std --depth
+run std --depth x
+run std --bogus
+run std --check --bogus
+run depth --only
+run depth --bogus
+run depth --jobs x
+run docs --bogus
+run test extra
+run lookup --bogus
+run overlays --bogus
+run deps --bogus
+run deps a b
+run deps no/such/dir

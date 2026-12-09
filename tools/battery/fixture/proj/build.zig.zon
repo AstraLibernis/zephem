@@ -1,0 +1,12 @@
+.{
+    .name = .proj,
+    .version = "0.0.0",
+    .dependencies = .{
+        .alpha = .{ .path = "../alpha" },
+        .@"zig-beta" = .{ .path = "../beta" },
+        .gamma = .{ .path = "../gamma" },
+        .fetched = .{ .url = "x", .hash = "fakehash123" },
+        .missing = .{ .url = "y", .hash = "nothere456" },
+    },
+    .paths = .{""},
+}

@@ -1,0 +1,29 @@
+# Regenerate in place and map packages (from the part G battery). Slow: `std` and `std --check`
+# parse all of std. The committed map and docs must come back unchanged (git-status empty,
+# hashes as before); data/deps is built from the fixture and deleted at the end.
+run docs --check
+run docs
+git-status data docs README.md PLAN.md parse reflect
+run std --check
+run std
+git-status data
+hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
+# deps on the fixture project; then stale and stray maps it must prune
+rm data/deps
+run deps $FIX/proj
+cp data/deps/fakehash123 data/deps/oldhash999
+cp data/deps/local-alpha data/deps/oldalpha
+mkdir data/deps/stray/x
+run deps $FIX/proj
+ls data/deps
+run deps $FIX/alpha
+hash data/deps
+# the lookup table with the dependency maps, and queries that reach them
+run lookup
+run map doc alpha.add
+run map show alpha.Point
+run look twice
+rm data/deps
+run lookup
+hash data/lookup.tsv data/examples.tsv
+run test

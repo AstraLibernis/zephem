@@ -1,0 +1,46 @@
+# look / map queries and their exit codes (from the part E and part G batteries). Read-only,
+# except the ZEPHEM_LOOKUP cases, which bake a lookup table under $WORK.
+run look parse int
+run look intCast
+run look @intCast
+run look OutOfMemory
+run look ArrayList append
+run look print stdout
+run look args
+run look linux mmap
+run look RunError
+run look read file --limit 3
+run look std.mem.eql
+run look zzqqxx
+run look
+run look --bogus
+run map find parseInt
+run map find intCast
+run map find hash map --limit 5
+run map find zzqqxx
+run map show std.ArrayList
+run map show std.fmt
+run map show std.nope
+run map show std.crypto.aead
+run map doc std.fmt.parseInt
+run map doc std.ArrayList.append
+run map doc @intCast
+run map doc @Type
+run map doc std.Build.RunError
+run map doc std.parseInt
+run map doc std.posix.SO.REUSEADDR
+run map doc std.mem.Allocator
+run map doc std.heap.ArenaAllocator.init
+run map
+run map bogus
+# a lookup table moved elsewhere: baked on first use, beside its stamp and examples
+ZEPHEM_LOOKUP=$WORK/glk/lookup.tsv run map doc std.mem.eql
+ZEPHEM_LOOKUP=$WORK/glk/lookup.tsv run look std.mem.eql
+ls $WORK/glk
+# the repository found from inside another Zig project, and from outside any project
+cd:$FIX/proj run map doc std.mem.eql
+cd:$FIX/proj run deps -h
+cd:$WORK run look std.mem.find
+# overrides pointing nowhere
+ZEPHEM_HOME=no/such run map doc std.mem.eql
+ZEPHEM_DATA=no/such run docs --check

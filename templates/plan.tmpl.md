@@ -170,8 +170,8 @@ the map says. Every problem it found was written down, not fixed: they are all b
 2. **A known-answer test first**: it fails before the change and passes after (a unit test under
    `src/test/`, or a battery case). No fix lands on "it looks right".
 3. **The output difference is stated and bounded**: exactly which files and rows change and why.
-   Every other output stays byte-identical, proven by the batteries (phase 0) and
-   `zig build verify` + `zig build test`.
+   Every other output stays byte-identical, proven by `zig build battery -- all` (whose goldens
+   the commit updates with exactly the stated lines) and `zig build verify` + `zig build test`.
 4. **A tuning change must not change any output at all**, and must be measured faster under the
    lab's benchmark protocol (preflight, warm-up, median of 4, every run verified). A speed-up
    that cannot be measured is not claimed.
@@ -183,10 +183,6 @@ the map says. Every problem it found was written down, not fixed: they are all b
 
 ### Phase 0 — baseline and instruments (before any fix)
 
-- **P0.1 Make the proof batteries permanent.** The batteries that proved parts E, F and G live in
-  session scratchpads, which get cleared. Port them into one Zig tool in the repo
-  (`zig build battery`: runs the cases, writes the stdout/stderr/exit transcript, compares it
-  with a stored golden one), with the `deps` fixture project beside it. Permanent tooling is Zig.
 - **P0.2 Measure every command once** on the tablet: `std`, `std --check`, `overlays`, `docs`,
   `lookup`, a set of `look` / `map` queries, `diff`, `deps`, and the depth sample. Split each into
   its stages before explaining any number.
