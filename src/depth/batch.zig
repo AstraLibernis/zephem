@@ -163,12 +163,8 @@ fn probeSet(a: std.mem.Allocator, s: SweepCtx, set: []const usize, g: usize, dep
         if (raw.len == 0 or raw[0] == ' ' or raw[0] == '\t') continue; // echoed source, carets, traces
         const at = std.mem.find(u8, raw, ": error: ") orelse continue;
         any = true;
-        const loc = raw[0..at];
-        if (!std.mem.startsWith(u8, loc, file) or loc.len <= file.len or loc[file.len] != ':') {
-            return split(a, s, set, g, depth, out, probeSet);
-        }
-        const ln_end = std.mem.findScalarPos(u8, loc, file.len + 1, ':') orelse loc.len;
-        const ln = std.fmt.parseInt(usize, loc[file.len + 1 .. ln_end], 10) catch return split(a, s, set, g, depth, out, probeSet);
+        // an error outside the generated file, or no readable line: split
+        const ln = norm.genLine(raw[0..at], file) orelse return split(a, s, set, g, depth, out, probeSet);
         const k = for (ranges, 0..) |r, k| {
             if (ln >= r[0] and ln <= r[1]) break k;
         } else return split(a, s, set, g, depth, out, probeSet); // an error in the shared helpers

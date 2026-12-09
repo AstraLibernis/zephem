@@ -32,6 +32,7 @@ const norm = @import("depth/norm.zig");
 
 pub const One = solo.One;
 pub const normReason = norm.normReason;
+pub const genLine = norm.genLine;
 
 /// `.batched` (the default) and `.solo` produce byte-identical datasets; `.solo` is the
 /// one-container-per-process reference the batched sweep was proven against, kept for re-proving.

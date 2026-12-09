@@ -65,6 +65,23 @@ pub fn normReason(a: std.mem.Allocator, reason: []const u8, std_dir: []const u8,
     return dropGenLocation(a, util.replaceAll(a, s1, std_prefix, "std/") catch s1);
 }
 
+/// The line of a compiler error location `loc` (`<path>:L:C`, everything before `": error: "`)
+/// when `<path>` is the generated file `file`, else null. Separators compare equal either way:
+/// on Windows the compiler prints `C:\…\scratch\p-0-0-3.zig` for the file written as
+/// `C:\…/scratch/p-0-0-3.zig`, and a byte comparison never matched (C1: every failing probe
+/// batch was halved down to solo runs).
+pub fn genLine(loc: []const u8, file: []const u8) ?usize {
+    if (loc.len <= file.len or loc[file.len] != ':') return null;
+    for (loc[0..file.len], file) |x, y| {
+        const xs = if (x == '\\') '/' else x;
+        const ys = if (y == '\\') '/' else y;
+        if (xs != ys) return null;
+    }
+    const rest = loc[file.len + 1 ..];
+    const end = std.mem.findScalar(u8, rest, ':') orelse rest.len;
+    return std.fmt.parseInt(usize, rest[0..end], 10) catch null;
+}
+
 /// `s` with every `\` turned into `/`; `s` itself when it has none (or on OOM).
 fn slashed(a: std.mem.Allocator, s: []const u8) []const u8 {
     if (std.mem.findScalar(u8, s, '\\') == null) return s;

@@ -58,3 +58,13 @@ test "a skipped container is listed but not attempted (C6)" {
     try testing.expectEqual(@as(usize, 0), counts.attempted);
     try testing.expectEqual(@as(usize, 0), counts.probe_compiles + counts.run_compiles + counts.solo_compiles + counts.rescue_compiles);
 }
+
+test "a probe error is attributed to the generated file whatever its separators (C1)" {
+    // Windows: the compiler prints backslashes for the file zephem wrote with a mixed path.
+    try testing.expectEqual(@as(?usize, 12), depth.genLine("C:\\t\\scratch\\p-0-1-3.zig:12:5", "C:\\t/scratch/p-0-1-3.zig"));
+    try testing.expectEqual(@as(?usize, 12), depth.genLine("/tmp/scratch/p-0-1-3.zig:12:5", "/tmp/scratch/p-0-1-3.zig"));
+    // an error inside std, a different scratch file, or no line number: not this file's
+    try testing.expectEqual(@as(?usize, null), depth.genLine("C:\\zig\\lib\\std\\mem.zig:40:1", "C:\\t/scratch/p-0-1-3.zig"));
+    try testing.expectEqual(@as(?usize, null), depth.genLine("C:\\t\\scratch\\p-0-1-30.zig:12:5", "C:\\t/scratch/p-0-1-3.zig"));
+    try testing.expectEqual(@as(?usize, null), depth.genLine("C:\\t\\scratch\\p-0-1-3.zig:x:5", "C:\\t/scratch/p-0-1-3.zig"));
+}
