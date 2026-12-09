@@ -14,7 +14,6 @@ const stdio = @import("stdio.zig");
 const Ctx = @import("ctx.zig").Ctx;
 const vars = @import("vars.zig");
 const argv = @import("args.zig");
-const sigfmt = @import("sig.zig");
 const query = @import("query.zig");
 const Outcome = query.Outcome;
 const toolchain = @import("toolchain.zig");
@@ -213,11 +212,7 @@ fn cmdFind(c: Ctx, out: *std.Io.Writer, map: *const Map, terms_raw: []const []co
         try out.print("  {s}  ({s}){s}\n", .{ h.node.path, h.node.kind, tag });
         const alt = h.node.aka;
         if (alt.len > 0) try out.print("      ≡ {s}\n", .{trunc(c.a, alt, 160)});
-        if (h.node.sig.len > 0) {
-            const parts = sigfmt.split(c.a, h.node.sig);
-            try out.print("      {s}\n", .{parts.sig});
-            if (parts.doc.len > 0) try out.print("      ⌁ (params) {s}\n", .{trunc(c.a, parts.doc, 120)});
-        }
+        if (h.node.sig.len > 0) try out.print("      {s}\n", .{h.node.sig});
         if (h.node.doc.len > 0) try out.print("      ⌁ {s}\n", .{trunc(c.a, h.node.doc, 120)});
     }
     return .hit;
@@ -293,11 +288,7 @@ fn cmdDoc(c: Ctx, out: *std.Io.Writer, map: *const Map, path_in: []const u8) !Ou
         const tag: []const u8 = if (std.mem.eql(u8, n.vis, "priv")) "  [priv]" else "";
         try out.print("{s}  ({s}){s}\n", .{ n.path, n.kind, tag });
         if (n.mod.len > 0) try out.print("  ⟨{s}⟩\n", .{n.mod});
-        if (n.sig.len > 0) {
-            const parts = sigfmt.split(a, n.sig);
-            try out.print("  {s}\n", .{parts.sig});
-            if (parts.doc.len > 0) try out.print("  ⌁ (params) {s}\n", .{parts.doc});
-        }
+        if (n.sig.len > 0) try out.print("  {s}\n", .{n.sig});
         // a field/tag/const's payload as written, as `look` shows it: `: type = value`, `: type`,
         // or `= value`. The written type is the only one a field whose type is an expression
         // (`*const fn (…) void`) has: no node to link it to.
@@ -458,7 +449,7 @@ fn exampleFor(a: std.mem.Allocator, examples: Examples, n: Node) !?Example {
     // A same-named call is only this function if its argument count fits the signature: all the
     // parameters, or all but `self` for a method call. `Managed(u32).append(2)` is a different
     // `append` from `Aligned(T).append(gpa, item)` and must not be shown as its usage.
-    const params = paramCount(sigfmt.split(a, n.sig).sig) orelse return null;
+    const params = paramCount(n.sig) orelse return null;
     var anc = n.path;
     while (std.mem.findScalarLast(u8, anc, '.')) |d| {
         anc = anc[0..d];

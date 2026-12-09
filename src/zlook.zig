@@ -26,7 +26,6 @@ const Ctx = @import("ctx.zig").Ctx;
 const vars = @import("vars.zig");
 const lookup = @import("lookup.zig");
 const argv = @import("args.zig");
-const sigfmt = @import("sig.zig");
 const query = @import("query.zig");
 const Outcome = query.Outcome;
 
@@ -267,11 +266,7 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
         const ftype = field(h.line, COL_FTYPE);
         const fval = field(h.line, COL_FVAL);
         const del = field(h.line, COL_DELEGATE);
-        if (sig.len > 0) {
-            const parts = sigfmt.split(a, sig);
-            try out.print("      {s}\n", .{parts.sig});
-            if (parts.doc.len > 0) try out.print("      ⌁ (params) {s}\n", .{truncField(a, parts.doc, 120)});
-        }
+        if (sig.len > 0) try out.print("      {s}\n", .{sig});
         // a field/tag's payload: `: type = value`, `: type`, or `= value` (bare tag → nothing).
         if (ftype.len > 0 and fval.len > 0) {
             try out.print("      : {s} = {s}\n", .{ ftype, fval });

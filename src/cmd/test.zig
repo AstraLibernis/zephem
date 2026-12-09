@@ -7,7 +7,6 @@
 const std = @import("std");
 const stdio = @import("../stdio.zig");
 const argv = @import("../args.zig");
-const sigfmt = @import("../sig.zig");
 const Outcome = @import("../query.zig").Outcome;
 const Ctx = @import("../ctx.zig").Ctx;
 const vars = @import("../vars.zig");
@@ -71,19 +70,6 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     try expectOutcome(c, w, &fails, "map doc miss returns .miss", false, &.{ "doc", "std.mem.copy" }, .miss);
     try expectOutcome(c, w, &fails, "map find hit returns .hit", false, &.{ "find", "ArrayList" }, .hit);
     try expectOutcome(c, w, &fails, "a wrong-case path is still a miss", false, &.{ "doc", "std.fmt.parseint" }, .miss);
-
-    // ── the sig splitter ── pure function, deterministic. The raw string is the shape that
-    // produced downstream false positive B16: two parameters, prose commas counted as three.
-    {
-        const raw = "fn init( /// Must be threadsafe. Only used for the following functions: " ++
-            "/// * `Io.VTable.async` /// If these functions are avoided, then `Allocator.failing` " ++
-            "may be passed /// here. gpa: Allocator, options: InitOptions, ) Threaded";
-        const parts = sigfmt.split(c.a, raw);
-        try checkOne(w, &fails, "splitter: prose stripped from sig", parts.sig, "fn init( gpa: Allocator, options: InitOptions, ) Threaded");
-        try checkOne(w, &fails, "splitter: prose preserved", if (std.mem.find(u8, parts.doc, "Must be threadsafe") != null) "y" else "n", "y");
-        const clean = sigfmt.split(c.a, "fn f(a: u8) void");
-        try checkOne(w, &fails, "splitter: clean sig untouched", clean.sig, "fn f(a: u8) void");
-    }
 
     // ── error-set member count ── the first version counted every comma in the string and was
     // wrong on 66% of annotated rows; these pin the corrected behaviour to map facts
