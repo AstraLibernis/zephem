@@ -232,31 +232,58 @@ lab book E50 and E51) are the instruments for every change below.
 Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
 fixed.
 
+### The owner's configuration decisions (2026-12-09)
+
+**The goal.** Read the whole of Zig, let it express itself (what the compiler reports), and write
+datasheets that any person or LLM can read to know what is literally inside it. What does not
+serve that goes.
+
+1. **One datasheet per map**: a committed row-per-declaration table (everything in Zig, private
+   declarations marked) plus one generated page per public top-level module (~69, public
+   declarations only), both committed so they can be read on GitHub without running zephem.
+2. **Overlays**: `consensus`, `callcard`, `doccov` and `sigshape` are deleted outright (they fed
+   only README counts). `canon` stays only as the datasheet's "same as" column, with D2 fixed;
+   `canon.tsv` as a file goes.
+3. **No version history**: `data/versions*/`, `snapshot` and `diff` are removed.
+4. **Each install owns its own OS's map**: both `data/std/` (Linux) and `data/std-windows/` stay
+   committed, each regenerated and depth-swept only on its own OS; docs and pages are generated
+   from the map of the machine running zephem.
+5. **Current Zig only**: the compatibility code for older Zig (`compat.zig`, the
+   deprecated-name allowances) goes.
+6. **Documents**: README (what zephem is and how to use it), PLAN, and one data guide (every file
+   and column). The other generated READMEs and `docs/*.md` fold into the guide or into code
+   comments.
+
+These settle D3, D4, A7 and F9, and make D1, D6 and F1-F8, G8 moot: they close when the code
+they are about is deleted.
+
 ### Work packages — the open findings grouped by the code they touch (2026-12-09)
 
-56 findings are open. Most share a file or a cause with others, so they are fixed a package at a
-time: one pass through the code, still one commit per finding or shared cause (rule 1). The
-details stay in the phase lists below; this list only groups and orders them. Packages run in
-this order (wrong answers first); a finding's line is deleted from its phase when it is fixed.
+Fixed a package at a time: one pass through the code, still one commit per finding or shared
+cause (rule 1). The details stay in the phase lists below; this list groups and orders them. A
+finding's line is deleted from its phase when it is fixed or its code is deleted.
 
 | # | Package | Findings | Where |
 |---|---|---|---|
+| R1 | Remove version history, `snapshot` and `diff` | closes F1-F8, G8, F9 | `snapshot.zig`, `src/diff/`, `data/versions*/` |
+| R2 | Remove the four unused overlays | closes D1, D3, D4, D6 | `src/overlays/`, `derived/`, manifests |
+| R3 | Current Zig only | closes A7 | `parse/compat.zig`, allowances |
 | W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
+| W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
 | W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
-| W3 | The overlays (after the owner decides D3 and D4) | D1, D2, D6 | `src/overlays/` |
-| W4 | `diff` | F1, F2, F3, F4, F5 | `src/diff/` |
 | W5 | Signatures | E1, G16 | `sig.zig`, `parse/text.zig` |
 | W6 | One error path and one exit-code table | E6, E7, G13, G14, G3, G6, G9, G10, G15, D5 | `main.zig`, `args.zig`, every command's exits |
-| W7 | Installing and freezing a map | F6, F7, F8, G7, G8 | `snapshot.zig`, `std` install |
+| W7 | Installing a map | G7 | `std` install |
 | W8 | `deps` | G4, G5 | `pkg.zig` |
-| W9 | The depth sweep | C1, C4, C5, C9 | `src/depth/` |
+| R4 | The datasheet: table, module pages, `canon` column | D2 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
-| W12 | Report text, flags, comments, formatting | B7, G1, G2, C8, G11 | across |
-| — | Owner decisions | D3, D4, A7, F9 | see "Decisions" |
+| R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-W6 comes before W7-W11 because those packages add or change exits: with one handler in place,
-their fixes return errors to it instead of each choosing an exit code.
+R1-R3 go first: they delete code other packages would otherwise fix. W1's B1 changes the index, so
+the depth overlay must be re-swept with it; C1 is fixed (E56: the 500-container sample went from
+229 s to 33 s cold), so that sweep takes minutes, not an hour. W6 comes before W7-W11: with one error handler in place, their fixes return errors
+to it instead of each choosing an exit code.
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
@@ -265,10 +292,6 @@ their fixes return errors to it instead of each choosing an exit code.
   end, not inside their parent's block: 44 containers' blocks miss children (`std.math` misses 2)
   and 18 hold rows of another container. The index's own check passes because it derives spans
   from depth alone. Fix the emit order (part A) and add the contiguity check (part B).
-- **C1 On Windows every failing probe batch is halved down to solo runs.** `probeSet` compares the
-  compiler's error location (all `\`) with the scratch path it built (mixed `\` and `/`), so the
-  error is never attributed. Results stay correct; the sweep is much slower. (Listed here because
-  it is a wrong comparison; its payoff is runtime, measured in phase 0.)
 - **D1 `sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows have no
   `std.Io` (`StdIo.Check`, …). Match the type as a word.
 - **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
@@ -347,9 +370,6 @@ their fixes return errors to it instead of each choosing an exit code.
   ~88% of `std` (16.5 s) and about 29 s of `std --check`'s 32 s (two rebuilds). Keep the built
   extractor per Zig version, keyed by a hash of the parser's sources, and rebuild only when that
   changes. The largest measured cost outside the depth sweep.
-- **C1** (above), measured (E51): the probe is 86% of the depth sample cold (198 of 229 s) and
-  97% warm (81 of 84 s); 341 containers in batches of 50 took 251 probe compiles and 130 solo
-  runs instead of about 7.
 - **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
   hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
@@ -381,12 +401,8 @@ their fixes return errors to it instead of each choosing an exit code.
 
 ### Decisions for the owner
 
-- **D3** what `consensus` `read-only` should mean (keep variant nodes in it, or a separate tag).
-- **D4** four of the five overlays feed only README counts: keep them, or drop the ones nothing
-  uses (each rebuild reloads the big tables).
-- **A7** old-Zig compatibility (only 0.17.1 is installed, so "compiles on every supported
-  release" is not checked here) and **F9** regenerating the 0.16.0 / 0.17.0 snapshots with field
-  rows (also under Standing items): both deferred by decision on 2026-12-09.
+None open: D3, D4, A7 and F9 were settled on 2026-12-09 (see "The owner's configuration
+decisions" above).
 
 ## The parser (shape model) vs organisation (derive)
 
