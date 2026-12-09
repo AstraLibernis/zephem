@@ -233,6 +233,32 @@ lab book E50 and E51) are the instruments for every change below.
 Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
 fixed.
 
+### Work packages — the open findings grouped by the code they touch (2026-12-09)
+
+56 findings are open. Most share a file or a cause with others, so they are fixed a package at a
+time: one pass through the code, still one commit per finding or shared cause (rule 1). The
+details stay in the phase lists below; this list only groups and orders them. Packages run in
+this order (wrong answers first); a finding's line is deleted from its phase when it is fixed.
+
+| # | Package | Findings | Where |
+|---|---|---|---|
+| W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
+| W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
+| W3 | The overlays (after the owner decides D3 and D4) | D1, D2, D6 | `src/overlays/` |
+| W4 | `diff` | F1, F2, F3, F4, F5 | `src/diff/` |
+| W5 | Signatures | E1, G16 | `sig.zig`, `parse/text.zig` |
+| W6 | One error path and one exit-code table | E6, E7, G13, G14, G3, G6, G9, G10, G15, D5 | `main.zig`, `args.zig`, every command's exits |
+| W7 | Installing and freezing a map | F6, F7, F8, G7, G8 | `snapshot.zig`, `std` install |
+| W8 | `deps` | G4, G5 | `pkg.zig` |
+| W9 | The depth sweep | C1, C4, C5, C9 | `src/depth/` |
+| W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
+| W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
+| W12 | Report text, flags, comments, formatting | B7, G1, G2, C8, G11 | across |
+| — | Owner decisions | D3, D4, A7, F9 | see "Decisions" |
+
+W6 comes before W7-W11 because those packages add or change exits: with one handler in place,
+their fixes return errors to it instead of each choosing an exit code.
+
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
 - **B1 Subtrees are not contiguous in `nodes.tsv`, so `index.tsv` blocks are wrong.** The private
