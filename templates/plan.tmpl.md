@@ -170,7 +170,7 @@ the files they hand over.
 
 | part | files | ~tokens | hands over | re-evaluate / tune |
 |---|---|---|---|---|
-| **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
+| **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` (tests: `parse_test`, `langref_test`) | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
 | **B. self-checks** | `verify/std`, `verify/depth`, `fieldtype`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
 | **C. compiler sweep** | `src/depth.zig`, `reflect/resolve`, `cmd/depth`, `proc` | 19k | `resolved`, `poison`, `status` | ~2/3 of sweep time is the probe phase halving batches; "peel the culprit" was backed out untested; incremental mode designed, not built |
 | **D. derived tables** | `overlays.zig`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
@@ -182,8 +182,9 @@ the files they hand over.
 **Method, per part (one part per session).**
 1. Measure each stage on the machine at hand under the lab's benchmark protocol (preflight,
    warm-up, median of 4, every run verified) before choosing what to tune.
-2. Freeze a golden copy of the live map (`data/std-windows/` on the tablet) and the lookup
-   table before touching anything.
+2. Rebuild once with today's code and confirm it reproduces the committed map (`zig build
+   verify`), then freeze a golden copy of the live map (`data/std-windows/` on the tablet) and
+   the lookup table before touching anything.
 3. Read only that part; decide keep / tune / rebuild; prove its output byte-identical to the
    golden copy; run `zig build verify` and `zig build test`; record the result as an
    experiment in the provenance lab.
@@ -194,6 +195,52 @@ and riskiest; split first so later work fits in context) → B → D → F → G
 **Map content alongside.** The code work should serve what the map can explain: L4 test
 examples run and cross-linked, the example-coverage overlay, body-level `calls` edges (parts A
 and D). Restructuring A and D leaves room for them.
+
+**Restructure before fix.** Byte-identical output proves a reorganisation changed nothing; it
+cannot prove a fix, which is meant to change the output. So each part is reorganised first
+(proven byte-identical), and any fix lands afterwards as its own change with the output
+difference explained.
+
+### Part A — status
+
+**Reorganised 2026-12-09, proven byte-identical.** `parse/walk.zig` (1,640 lines) is now seven
+files by step: `walk.zig` (driver, ~150), `state.zig`, `emit.zig` (~560, the declaration walk),
+`files.zig`, `facts.zig`, `text.zig`, `resolve.zig`. A pure move first (cut by line range with a
+script, bodies verbatim), then consolidation: one alias emitter for six copies (`aliasNode`,
+`aliasDecl`), one container-literal walker (`containerNode`), one whole-file follower
+(`followFile`, shared by `emitImport` and `emitReexport`), and one private-file-node walker
+(`fileNode`, shared by `scopeFiles` and `sweepImports`). Each step passed `zig build test` and
+`zig build verify` (nodes · attrs · edges · builtins · index reproduce the committed manifest).
+Divergences between the merged copies are kept, flagged at the call site, and listed below.
+
+- **`zig fmt` (0.17) rewrites `@enumFromInt(x)` to `@fromBackingInt(@intCast(x))`**, a builtin
+  0.16 lacks: after formatting `parse/`, check the builtins used did not change.
+- **`escapeTsv` stays copied in `langref.zig`**: a file can belong to one module only, and
+  `text.zig` is the `parse` module's.
+- Not done yet: measuring (step 1), the 0.16 compile check, and the bugs below.
+
+### Part A — found in the 2026-12-09 review (noted, not fixed)
+
+None of these changes the current std map (checked against `data/std-windows/`); each is a case
+the code would get wrong on other input.
+
+- **Re-exported namespace loses its file doc.** `emitImport` gives a whole-file namespace the
+  importing line's `///` plus the file's `//!`; the same import reached through `emitReexport`
+  (`pub const X = @import("f.zig").Sel` where `Sel = @import("g.zig")`) gets only the `///`.
+  Today: 0 of 148 documented namespaces affected.
+- **Re-exported module import becomes a value.** Through `emitReexport`, `Sel = @import("builtin")`
+  (a module, not a `.zig` file) falls through to `emitInit` and is recorded as a `const` with a
+  value; `emitImport` records the same thing as a `modref`. Today: no such row.
+- **`emitErrMembers` splits raw text on commas.** A trailing comment holding a comma after the
+  last member (`Foo // a, b` before `}`) yields a fake member `b`. The parser's tokens already
+  give the members exactly. Today: every `errmember` is a valid identifier.
+- **`sweepImports` walks found files at depth 1**, not the importing file's depth + 1, so the
+  `MAX_DEPTH` bound is applied inconsistently to them.
+- **`classifyFactory` runs twice per fn** (`fnEdges` and `emitFn`): same answer, wasted work.
+- **`Stats.passes` (phase-1 walks until the homes settle) is counted but never reported**, so the
+  multi-pass cost is invisible when measuring.
+- **Only Zig 0.17.1 is installed on the tablet**, so the "compiles on every supported release"
+  rule (0.16.0, 0.17.x) is not checked here after a change to `parse/`.
 
 ## The parser (shape model) vs organisation (derive)
 

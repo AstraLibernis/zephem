@@ -239,7 +239,9 @@ fn stripLineComments(a: std.mem.Allocator, s: []const u8) ![]const u8 {
     return out.items;
 }
 
-/// Same escaping as the walk's `example` attr: `\` `\t` `\r` `\n` → two characters.
+/// Same escaping as the walk's `example` attr (`text.zig`): `\` `\t` `\r` `\n` → two characters.
+/// A copy, not an import: a file can belong to one module only, and `text.zig` is the `parse`
+/// module's.
 fn escapeTsv(a: std.mem.Allocator, s: []const u8) ![]const u8 {
     var out: std.ArrayList(u8) = .empty;
     for (s) |ch| switch (ch) {

@@ -95,13 +95,21 @@ check and the build claims nothing.
 
 ```
 parse/
-  walk.zig       # follow @import from the root ONCE, walk the organism, resolve edges
+  walk.zig       # entry point: phase 1 (walk, repeated until homes settle), phase 2 (resolve)
                #        → nodes.tsv (Tree) · attrs.tsv (Attributes) · edges.tsv (Edges)
+  state.zig      # the shared walk state `W`, one home per declaration, source locations
+  emit.zig       # phase 1: each declaration → node, facts, raw edges; imports followed
+  files.zig      # reading files; settling re-exported and argument-imported files
+  facts.zig      # what a declaration says about itself (docs, sig, modifiers), from the Ast
+  text.zig       # pure helpers over source text
+  resolve.zig    # phase 2: place each edge target (local · cross · … · unresolved)
   main.zig       # the program `zephem std` builds with the target Zig: walk <std.zig> <nodes> <edges> <attrs>
   compat.zig     # the std calls that differ between supported Zig releases
+  langref.zig    # builtins.tsv from the compiler's builtin table + langref (run by zephem itself)
 ```
 
-One flat file — one walk, one two-phase resolver, three writers. `zephem std` builds it into its
+One walk, one two-phase resolver, three writers, split by step so each file fits in one reading.
+Each step passes state to the next only through `W`. `zephem std` builds it into its
 own program (`main.zig`) **with the Zig whose std it maps** and runs it, so each std is parsed by
 its own release's parser: a newer parser rejects an older std's syntax (0.17 has no `**`, which
 0.16's std uses in 43 files). One source compiles on every supported release; the few std calls
