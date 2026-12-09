@@ -8537,9 +8537,6 @@ std.Io.Threaded.WindowsCommandLineCache.cmdExePath	loc	Io/Threaded.zig:17046
 std.Io.Threaded.WindowsCommandLineCache.cmdExePath	sig	fn cmdExePath(self: *WindowsCommandLineCache) Allocator.Error![:0]u16
 std.Io.Threaded.ArgvToScriptCommandLineError	errmember	OutOfMemory
 std.Io.Threaded.ArgvToScriptCommandLineError	errmember	InvalidWtf8
-std.Io.Threaded.ArgvToScriptCommandLineError	errmember	LF
-std.Io.Threaded.ArgvToScriptCommandLineError	errmember	CR
-std.Io.Threaded.ArgvToScriptCommandLineError	errmember	so
 std.Io.Threaded.ArgvToScriptCommandLineError	errmember	InvalidBatchScriptArg
 std.Io.Threaded.ArgvToScriptCommandLineError	loc	Io/Threaded.zig:17061
 std.Io.Threaded.ArgvToScriptCommandLineError	value	error{ OutOfMemory, InvalidWtf8, /// NUL (U+0000), LF (U+000A), CR (U+000D) are not allowed /// within arguments when executing a `.bat`/`.cmd` script. /// - NUL/LF signifiies end of arguments, so anything afterwards /// would be lost after execution. /// - CR is stripped by `cmd.exe`, so any CR codepoints /// would be lost after execution. InvalidBatchScriptArg, }
@@ -11261,7 +11258,6 @@ std.Io.Reader.readAllocShort	loc	Io/Reader.zig:760
 std.Io.Reader.readAllocShort	doc	Shortcut for calling `readSliceShort` with a buffer provided by `allocator`, shrinking allocation if stream reached the end.
 std.Io.Reader.readAllocShort	sig	fn readAllocShort(r: *Reader, allocator: Allocator, len: usize) ReadAllocError![]u8
 std.Io.Reader.DelimiterError	errmember	ReadFailed
-std.Io.Reader.DelimiterError	errmember	stream
 std.Io.Reader.DelimiterError	errmember	EndOfStream
 std.Io.Reader.DelimiterError	errmember	StreamTooLong
 std.Io.Reader.DelimiterError	loc	Io/Reader.zig:768
@@ -12941,7 +12937,6 @@ std.Io.Dir.walk	loc	Io/Dir.zig:397
 std.Io.Dir.walk	doc	Recursively iterates over a directory. `dir` must have been opened with `OpenOptions.iterate` set to `true`. `Walker.deinit` releases allocated memory and directory handles. The order of returned file system entries is undefined. `dir` will not be closed after walking it. See also: * `walkSelectively`
 std.Io.Dir.walk	sig	fn walk(dir: Dir, allocator: Allocator) Allocator.Error!Walker
 std.Io.Dir.PathNameError	errmember	NameTooLong
-std.Io.Dir.PathNameError	errmember	invalid
 std.Io.Dir.PathNameError	errmember	BadPathName
 std.Io.Dir.PathNameError	loc	Io/Dir.zig:401
 std.Io.Dir.PathNameError	value	error{ /// Returned when an insufficient buffer is provided that cannot fit the /// path name. NameTooLong, /// File system cannot encode the requested file name bytes. /// Could be due to invalid WTF-8 on Windows, invalid UTF-8 on WASI, /// invalid characters on Windows, etc. Filesystem and operating specific. BadPathName, }
@@ -14599,7 +14594,6 @@ std.Io.Limit.subtract	sig	fn subtract(l: Limit, amount: usize) ?Limit
 std.Io.Cancelable	errmember	Canceled
 std.Io.Cancelable	loc	Io.zig:815
 std.Io.Cancelable	value	error{ /// Caller has requested the async operation to stop. Canceled, }
-std.Io.UnexpectedError	errmember	but
 std.Io.UnexpectedError	errmember	Unexpected
 std.Io.UnexpectedError	loc	Io.zig:820
 std.Io.UnexpectedError	value	error{ /// The Operating System returned an undocumented error code. /// /// This error is in theory not possible, but it would be better /// to handle this error than to invoke undefined behavior. /// /// When this error code is observed, it usually means the Zig Standard /// Library needs a small patch to add the error code to the error set for /// the respective function. Unexpected, }
@@ -23906,8 +23900,6 @@ std.Thread.SpawnConfig.allocator	type	?std.mem.Allocator
 std.Thread.SpawnConfig.allocator	value	null
 std.Thread.SpawnConfig.default_stack_size	loc	Thread.zig:307
 std.Thread.SpawnConfig.default_stack_size	value	16 * 1024 * 1024
-std.Thread.SpawnError	errmember	was
-std.Thread.SpawnError	errmember	was
 std.Thread.SpawnError	errmember	ThreadQuotaExceeded
 std.Thread.SpawnError	errmember	SystemResources
 std.Thread.SpawnError	errmember	OutOfMemory
@@ -78061,7 +78053,6 @@ std.debug.TargetInfo	doc	Returns the default `SelfInfo` for the given `os` and `
 std.debug.TargetInfo	sig	fn TargetInfo(os: std.Target.Os.Tag, arch: std.Target.Cpu.Arch) type
 std.debug.SelfInfoError	errmember	InvalidDebugInfo
 std.debug.SelfInfoError	errmember	MissingDebugInfo
-std.debug.SelfInfoError	errmember	and
 std.debug.SelfInfoError	errmember	UnsupportedDebugInfo
 std.debug.SelfInfoError	errmember	ReadFailed
 std.debug.SelfInfoError	errmember	OutOfMemory
@@ -164920,11 +164911,6 @@ std.posix.mincore	sig	fn mincore(ptr: [*]align(page_size_min) u8, length: usize,
 std.posix.MadviseError	errmember	AccessDenied
 std.posix.MadviseError	errmember	PermissionDenied
 std.posix.MadviseError	errmember	SystemResources
-std.posix.MadviseError	errmember	Huge
-std.posix.MadviseError	errmember	or
-std.posix.MadviseError	errmember	but
-std.posix.MadviseError	errmember	Huge
-std.posix.MadviseError	errmember	MAP
 std.posix.MadviseError	errmember	InvalidSyscall
 std.posix.MadviseError	errmember	WouldExceedMaximumResidentSetSize
 std.posix.MadviseError	errmember	OutOfMemory

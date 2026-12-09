@@ -120,15 +120,11 @@ fn containerNode(w: *W, ast: *const Ast, n: Ast.Node.Index, ck: []const u8, cp: 
     try walk(w, ast, cd.ast.members, cp, ck, base_dir, depth + 1, rel);
 }
 
-/// Whose doc a followed whole file's namespace carries. `join`: the import line's `///`, then the
-/// file's `//!` (`emitImport`). `decl_only`: the `///` alone — what `emitReexport` has always
-/// recorded; kept so the map stays byte-identical (PLAN, "Part A — found in the review").
-const FileDoc = enum { join, decl_only };
-
 /// A whole `.zig` file imported at `cp` (`abs`, written `tgt`): walked once, under the first
-/// node that imports it (`ns`); met again or too deep, an `nsref` linked to that home after the
-/// walk (`linkNsrefs`); unreadable, an `nserr`.
-fn followFile(w: *W, cp: []const u8, name: []const u8, vis: []const u8, abs: []const u8, tgt: []const u8, loc: []const u8, doc: []const u8, file_doc: FileDoc, depth: u32) anyerror!void {
+/// node that imports it (`ns`), its doc the import line's `///` then the file's `//!` (directly
+/// imported or re-exported alike: A1); met again or too deep, an `nsref` linked to that home
+/// after the walk (`linkNsrefs`); unreadable, an `nserr`.
+fn followFile(w: *W, cp: []const u8, name: []const u8, vis: []const u8, abs: []const u8, tgt: []const u8, loc: []const u8, doc: []const u8, depth: u32) anyerror!void {
     try w.edge(cp, "imports", tgt);
     if (w.visited.contains(abs) or depth >= MAX_DEPTH) {
         try declFacts(w, cp, loc, doc);
@@ -140,10 +136,7 @@ fn followFile(w: *W, cp: []const u8, name: []const u8, vis: []const u8, abs: []c
         try declFacts(w, cp, loc, doc);
         return w.node(cp, "nserr", name, vis);
     };
-    try declFacts(w, cp, loc, switch (file_doc) {
-        .join => try joinDocs(w, doc, try fileDoc(w, child)),
-        .decl_only => doc,
-    });
+    try declFacts(w, cp, loc, try joinDocs(w, doc, try fileDoc(w, child)));
     try w.visited.put(abs, {}); // mark visited only on a successful parse — a failed read stays
     try w.file_home.put(abs, cp); // `nserr` and can be retried elsewhere
     try w.node(cp, "ns", name, vis);
@@ -158,16 +151,34 @@ fn emitErrMembers(w: *W, cp: []const u8, src: []const u8) !void {
     const lb = std.mem.findScalar(u8, src, '{') orelse return;
     const rb = std.mem.findScalarLast(u8, src, '}') orelse return;
     if (rb <= lb + 1) return; // empty `error{}`
-    var chunks = std.mem.splitScalar(u8, src[lb + 1 .. rb], ',');
-    while (chunks.next()) |chunk| {
-        var member: []const u8 = "";
-        var lines = std.mem.splitScalar(u8, chunk, '\n');
-        while (lines.next()) |ln| {
-            const t = std.mem.trim(u8, ln, " \t\r");
-            if (t.len == 0 or std.mem.startsWith(u8, t, "//")) continue; // skip blanks + doc/comments
-            member = leadingIdent(t);
+    // One scan: a `//` comment runs to the end of its line, and inside a `@"…"` name neither a
+    // comma nor `//` means anything (A3: a comma in a comment used to make a fake member).
+    const body = src[lb + 1 .. rb];
+    var i: usize = 0;
+    var code: std.ArrayList(u8) = .empty; // the current member's text, comments removed
+    while (i <= body.len) {
+        if (i == body.len or body[i] == ',') {
+            const t = std.mem.trim(u8, code.items, " \t\r\n");
+            if (t.len != 0) {
+                const member = leadingIdent(t);
+                if (member.len != 0) try w.attr(cp, "errmember", try w.arena.dupe(u8, member));
+            }
+            code.clearRetainingCapacity();
+            i += 1;
+            continue;
         }
-        if (member.len != 0) try w.attr(cp, "errmember", member);
+        if (body[i] == '@' and i + 1 < body.len and body[i + 1] == '"') {
+            const close = std.mem.findScalarPos(u8, body, i + 2, '"') orelse body.len - 1;
+            try code.appendSlice(w.arena, body[i .. close + 1]);
+            i = close + 1;
+            continue;
+        }
+        if (body[i] == '/' and i + 1 < body.len and body[i + 1] == '/') {
+            i = std.mem.findScalarPos(u8, body, i, '\n') orelse body.len;
+            continue;
+        }
+        try code.append(w.arena, body[i]);
+        i += 1;
     }
 }
 
@@ -336,22 +347,7 @@ fn emitImport(w: *W, ast: *const Ast, init: Ast.Node.Index, init_src: []const u8
     }
     const bare = sel.len == 0; // `@import("x")` vs `@import("x").Sel`
     if (!std.mem.endsWith(u8, tgt, ".zig")) {
-        // An expression on a module (`@import("builtin").mode == .debug`) is a value, not a
-        // reference to the module: a const with its initializer.
-        if (!bare and !isAliasChain(sel)) {
-            try declFacts(w, cp, decl_loc, decl_doc);
-            try w.node(cp, "const", name, vis);
-            try w.attr(cp, "value", try collapse(w.arena, std.mem.trim(u8, init_src, " \t\r\n")));
-            return true;
-        }
-        // a MODULE we don't own (std / builtin / root) — external, never followed. Keyed by
-        // this node's path, so the name resolves lexically like any other declaration (one
-        // file's `uefi = @import("std").os.uefi` must not redefine `uefi` in another file),
-        // with the selector kept: `uefi.tables` is `std.os.uefi.tables`.
-        try declFacts(w, cp, decl_loc, decl_doc);
-        try w.node(cp, "modref", name, vis);
-        try w.imports.put(cp, if (bare) tgt else try w.arena.print("{s}.{s}", .{ tgt, sel }));
-        try w.edge(cp, "imports", tgt);
+        try moduleRef(w, cp, name, vis, tgt, sel, init_src, decl_loc, decl_doc);
         return true;
     }
     if (!bare) { // `@import("x").Sel` — FOLLOW it, place Sel under cp (its single home).
@@ -368,7 +364,7 @@ fn emitImport(w: *W, ast: *const Ast, init: Ast.Node.Index, init_src: []const u8
         try w.node(cp, "nserr", name, vis);
         return true;
     };
-    try followFile(w, cp, name, vis, abs, tgt, decl_loc, decl_doc, .join, depth);
+    try followFile(w, cp, name, vis, abs, tgt, decl_loc, decl_doc, depth);
     return true;
 }
 
@@ -534,6 +530,26 @@ fn namedByPublicMember(w: *W, child: []const u8, first_edge: usize, name: []cons
     return false;
 }
 
+/// `@import("<module>")` or `@import("<module>").sel` at `cp`, the module not a `.zig` file.
+/// An expression on a module (`@import("builtin").mode == .debug`) is a value, not a reference
+/// to the module: a const with its initializer. Otherwise it is a MODULE we don't own (std /
+/// builtin / root), external, never followed: a `modref`, keyed by this node's path so the name
+/// resolves lexically like any other declaration (one file's `uefi = @import("std").os.uefi`
+/// must not redefine `uefi` in another file), with the selector kept: `uefi.tables` is
+/// `std.os.uefi.tables`.
+fn moduleRef(w: *W, cp: []const u8, name: []const u8, vis: []const u8, tgt: []const u8, sel: []const u8, init_src: []const u8, loc: []const u8, doc: []const u8) !void {
+    const bare = sel.len == 0;
+    try declFacts(w, cp, loc, doc);
+    if (!bare and !isAliasChain(sel)) {
+        try w.node(cp, "const", name, vis);
+        try w.attr(cp, "value", try collapse(w.arena, std.mem.trim(u8, init_src, " \t\r\n")));
+        return;
+    }
+    try w.node(cp, "modref", name, vis);
+    try w.imports.put(cp, if (bare) tgt else try w.arena.print("{s}.{s}", .{ tgt, sel }));
+    try w.edge(cp, "imports", tgt);
+}
+
 /// A selective re-export `pub const X = @import("f").Sel` — follow into `f`, find `Sel`, and place
 /// IT (its members, if a container) under `cp`. Selective-only files have no other home, so this is
 /// option B's single canonical home, not duplication. The node takes the TARGET's loc/doc (that is
@@ -589,8 +605,11 @@ pub fn emitReexport(w: *W, abs: []const u8, sel: []const u8, cp: []const u8, nam
             };
             const bare2 = isrc_sel.len == 0;
             if (!bare2) return emitReexport(w, abs2, isrc_sel, cp, name, vis, depth + 1, tgt_loc, tgt_doc);
-            return followFile(w, cp, name, vis, abs2, t2, tgt_loc, tgt_doc, .decl_only, depth);
+            return followFile(w, cp, name, vis, abs2, t2, tgt_loc, tgt_doc, depth);
         }
+        // A2: a module (`@import("builtin")`) re-exported through a file is what it is when
+        // imported directly: a `modref` (or, for an expression on it, a const with its value).
+        return moduleRef(w, cp, name, vis, t2, isrc_sel, isrc, tgt_loc, tgt_doc);
     }
     try declFacts(w, cp, tgt_loc, tgt_doc);
     try emitInit(w, ast, init, cp, name, vis, isVar(ast, vd), vd.ast.type_node.unwrap(), parent(cp), dir, depth, rel);

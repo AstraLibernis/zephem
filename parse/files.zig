@@ -8,6 +8,7 @@
 const std = @import("std");
 const Ast = std.zig.Ast;
 const state = @import("state.zig");
+const text = @import("text.zig");
 const facts = @import("facts.zig");
 const emit = @import("emit.zig");
 
@@ -126,7 +127,7 @@ pub fn sweepImports(w: *W) !void {
             const child = parseChild(w, abs2) orelse continue;
             const fp = try fileNodePath(w, home, abs2);
             if (w.node_set.contains(fp)) continue;
-            try fileNode(w, child, abs2, fp, child.rootDecls(), 1); // depth 1, not the importer's + 1: PLAN, "Part A — found in the review"
+            try fileNode(w, child, abs2, fp, child.rootDecls(), text.pathDepth(fp)); // one level below its importer (A4)
             try todo.append(w.arena, .{ abs2, fp });
         }
     }

@@ -31,6 +31,40 @@ const root_zig =
     \\pub const Gen = @import("gen.zig");
     \\pub const is_debug = @import("builtin").mode == .Debug;
     \\pub const os_tag = builtin.os.tag;
+    \\pub const MkA = struct {
+    \\    pub const X = @import("mk.zig").X;
+    \\};
+    \\pub const MkB = struct {
+    \\    pub const Inst = @import("mk.zig").Inst;
+    \\};
+    \\pub const ReSub = @import("reexp.zig").Sub;
+    \\pub const ReBi = @import("reexp.zig").Bi;
+    \\
+;
+
+// Re-exported through reexp.zig: a whole file (A1: keeps the file's `//!`) and a module
+// (A2: a `modref`, as when imported directly).
+const reexp_zig =
+    \\/// The re-export line.
+    \\pub const Sub = @import("sub.zig");
+    \\pub const Bi = @import("builtin");
+    \\
+;
+const sub_zig =
+    \\//! Sub's own doc.
+    \\pub fn f() void {}
+    \\
+;
+
+// Selected from two containers: the file's private node sits under MkA (its first selection),
+// while `Inst` has its home under MkB, so `Inst`'s factory resolves in the file but lies outside
+// MkB on the map (B2).
+const mk_zig =
+    \\pub const X = struct {};
+    \\pub const Inst = Maker(u8);
+    \\fn Maker(comptime T: type) type {
+    \\    return struct { v: T };
+    \\}
     \\
 ;
 
@@ -55,6 +89,12 @@ const mem_zig =
     \\const len = 4;
     \\pub const pi = 3.14;
     \\pub const Both = Allocator.Error || error{Extra};
+    \\pub const Commented = error{
+    \\    First, // a note, with a comma
+    \\    /// a doc, also with one
+    \\    @"Odd,Name",
+    \\    Last,
+    \\};
     \\pub fn Box(comptime T: type) type {
     \\    return struct {
     \\        v: T,
@@ -225,7 +265,7 @@ const gen_zig =
 const Out = struct { nodes: []const u8, edges: []const u8, attrs: []const u8, passes: usize };
 
 fn extract(a: std.mem.Allocator, io: std.Io, tmp: std.testing.TmpDir) !Out {
-    const files = [_][2][]const u8{ .{ "std.zig", root_zig }, .{ "mem.zig", mem_zig }, .{ "other.zig", other_zig }, .{ "tbl.zig", tbl_zig }, .{ "dl.zig", dl_zig }, .{ "plat.zig", plat_zig }, .{ "arch_x86_64.zig", arch_x86_64_zig }, .{ "arch_other.zig", arch_other_zig }, .{ "impl_a.zig", impl_a_zig }, .{ "impl_b.zig", impl_b_zig }, .{ "fiat.zig", fiat_zig }, .{ "home.zig", home_zig }, .{ "gen.zig", gen_zig } };
+    const files = [_][2][]const u8{ .{ "std.zig", root_zig }, .{ "mem.zig", mem_zig }, .{ "other.zig", other_zig }, .{ "tbl.zig", tbl_zig }, .{ "dl.zig", dl_zig }, .{ "plat.zig", plat_zig }, .{ "arch_x86_64.zig", arch_x86_64_zig }, .{ "arch_other.zig", arch_other_zig }, .{ "impl_a.zig", impl_a_zig }, .{ "impl_b.zig", impl_b_zig }, .{ "fiat.zig", fiat_zig }, .{ "home.zig", home_zig }, .{ "gen.zig", gen_zig }, .{ "mk.zig", mk_zig }, .{ "reexp.zig", reexp_zig }, .{ "sub.zig", sub_zig } };
     for (files) |f| try tmp.dir.writeFile(io, .{ .sub_path = f[0], .data = f[1] });
     const base = try tmp.dir.realPathFileAlloc(io, ".", a);
     const p = struct {
@@ -280,6 +320,12 @@ test "extractor: every fixed case produces its row" {
     // Each operand of `A || B` is its own error set.
     try expectRow(o.edges, "std.mem.Both\terror_set\tstd.mem.Allocator.Error\tlocal");
     try expectRow(o.edges, "std.mem.Both\terror_set\terror{Extra}\tinline");
+    // A comma inside a comment or a quoted name does not split an error set (A3).
+    try expectRow(o.attrs, "std.mem.Commented\terrmember\tFirst");
+    try expectRow(o.attrs, "std.mem.Commented\terrmember\t@\"Odd,Name\"");
+    try expectRow(o.attrs, "std.mem.Commented\terrmember\tLast");
+    try expectNoRow(o.attrs, "std.mem.Commented\terrmember\twith");
+    try expectNoRow(o.attrs, "std.mem.Commented\terrmember\talso");
     // A const built by a call names the factory; `@This()` names its container.
     try expectRow(o.edges, "std.mem.IntBox\tinstantiates\tstd.mem.Box\tlocal");
     try expectRow(o.edges, "std.mem.Allocator.Self\talias\tstd.mem.Allocator\tlocal");
@@ -372,6 +418,8 @@ test "extractor: every fixed case produces its row" {
     try expectRow(o.edges, "std.hidden.Thing\talias\tstd.Shown\tcross");
     try expectRow(o.nodes, "std.Lib\tstruct\tLib\tpub");
     try expectRow(o.edges, "std.Deep.Lib\talias\tstd.Lib\tcross");
+    // `local` / `cross` is measured on the map, not in the file a name resolves in (B2).
+    try expectRow(o.edges, "std.MkB.Inst\tinstantiates\tstd.MkA.@\"mk.zig\".Maker\tcross");
     // A decl literal calls a member of the declared type.
     try expectRow(o.edges, "std.Plat.made\tinstantiates\tstd.Plat.Alloc.init\tlocal");
 }
@@ -407,6 +455,62 @@ test "extractor: every subtree is one contiguous run of nodes.tsv rows (B1)" {
     // the late file nodes are still there, inside their parents' blocks
     try expectRow(o.nodes, "std.@\"dl.zig\"\tns\t@\"dl.zig\"\tpriv");
     try expectRow(o.nodes, "std.Plat.@\"fiat.zig\"\tns\t@\"fiat.zig\"\tpriv");
+}
+
+test "a re-export through a file treats files and modules as a direct import does (A1, A2)" {
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const o = try extract(ar.allocator(), std.testing.io, tmp);
+    // A whole file re-exported through another keeps its own `//!` after the line's `///` (A1).
+    try expectRow(o.attrs, "std.ReSub\tdoc\tThe re-export line. Sub's own doc.");
+    // A module re-exported through a file is a module reference, not a const value (A2).
+    try expectRow(o.nodes, "std.ReBi\tmodref\tReBi\tpub");
+    try expectRow(o.edges, "std.ReBi\timports\tbuiltin\tmodule");
+}
+
+test "a file found by the import sweep sits one level below its importer (A4)" {
+    // std.zig -> d1.zig -> ... -> d18.zig, which imports s.zig only inside a fn body (the sweep
+    // finds it); s.zig starts a chain t1 -> ... -> t10. The sweep's file is at depth 19, so the
+    // walk stops at MAX_DEPTH (24) partway down the t chain: an `nsref` instead of more files.
+    // Walked at depth 1 (the old rule), the whole chain was followed.
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    try tmp.dir.writeFile(io, .{ .sub_path = "std.zig", .data = "pub const n = @import(\"d1.zig\");\n" });
+    var i: usize = 1;
+    while (i < 18) : (i += 1) {
+        try tmp.dir.writeFile(io, .{ .sub_path = try a.print("d{d}.zig", .{i}), .data = try a.print("pub const n = @import(\"d{d}.zig\");\n", .{i + 1}) });
+    }
+    try tmp.dir.writeFile(io, .{ .sub_path = "d18.zig", .data = "pub fn f() void {\n    _ = @import(\"s.zig\");\n}\n" });
+    try tmp.dir.writeFile(io, .{ .sub_path = "s.zig", .data = "pub const n = @import(\"t1.zig\");\n" });
+    i = 1;
+    while (i < 10) : (i += 1) {
+        try tmp.dir.writeFile(io, .{ .sub_path = try a.print("t{d}.zig", .{i}), .data = try a.print("pub const n = @import(\"t{d}.zig\");\n", .{i + 1}) });
+    }
+    try tmp.dir.writeFile(io, .{ .sub_path = "t10.zig", .data = "pub fn leaf() void {}\n" });
+    const base = try tmp.dir.realPathFileAlloc(io, ".", a);
+    const j = struct {
+        fn at(al: std.mem.Allocator, dir: []const u8, name: []const u8) ![]const u8 {
+            return std.Io.Dir.path.join(al, &.{ dir, name });
+        }
+    }.at;
+    _ = try parse.runNamed(a, io, try j(a, base, "std.zig"), "std", try j(a, base, "nodes.tsv"), try j(a, base, "edges.tsv"), try j(a, base, "attrs.tsv"), false);
+    const nodes = try tmp.dir.readFileAlloc(io, "nodes.tsv", a, .unlimited);
+    var sweep_nsref = false;
+    var lines = std.mem.splitScalar(u8, nodes, '\n');
+    while (lines.next()) |ln| {
+        if (std.mem.find(u8, ln, "@\"s.zig\"") != null and std.mem.find(u8, ln, "\tnsref\t") != null) sweep_nsref = true;
+        if (std.mem.find(u8, ln, ".leaf\t") != null) {
+            std.debug.print("the chain below the sweep's file was walked to its end: {s}\n", .{ln});
+            return error.TestSweepTooShallow;
+        }
+    }
+    try std.testing.expect(sweep_nsref);
 }
 
 test "writeTreeOrder: children follow their parent, in emission order; a repeated path fails" {

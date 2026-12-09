@@ -69,7 +69,9 @@ fn genericHead(w: *W, src: []const u8, container: []const u8, head: []const u8, 
     return false;
 }
 
-/// A resolved node, `local` when it lies inside `container`, else `cross`.
+/// A resolved node, `local` when it lies inside `container`, else `cross`. `container` is the
+/// source's container in the map (its parent), not the file its name was resolved in: a decl
+/// re-exported elsewhere resolves names in its own file, but `local` means local on the map (B2).
 fn placed(container: []const u8, p: []const u8) Res {
     const inside = std.mem.eql(u8, p, container) or
         (p.len > container.len and container.len > 0 and std.mem.startsWith(u8, p, container) and p[container.len] == '.');
@@ -154,13 +156,14 @@ fn resolveRooted(w: *W, src: []const u8, full: []const u8, fuel: u8) ?Res {
 /// Classify (and where possible canonicalize) one edge target. `fuel` bounds alias-chasing.
 pub fn resolve(w: *W, src: []const u8, raw: []const u8, fuel: u8) Res {
     const container = w.lexical.get(src) orelse parent(src); // a re-exported fn resolves in its own file
+    const home = parent(src); // where `src` sits in the map: what `local` / `cross` is measured against
     const trimmed = std.mem.trim(u8, raw, " \t\r\n");
     // an inline/anonymous type in the signature (`error{…}`, `struct {…}`) — no node to point at.
     if (isInlineContainer(trimmed)) return Res{ .scope = .@"inline", .target = trimmed };
     const base = extractBase(raw);
     if (base.len == 0) return Res{ .scope = .unresolved, .target = raw };
 
-    if (std.mem.eql(u8, base, "@This")) return Res{ .scope = .local, .target = container };
+    if (std.mem.eql(u8, base, "@This")) return placed(home, container);
     if (base[0] == '@') return Res{ .scope = .unresolved, .target = raw };
 
     const dotted = std.mem.findScalar(u8, base, '.') != null;
@@ -184,11 +187,11 @@ pub fn resolve(w: *W, src: []const u8, raw: []const u8, fuel: u8) Res {
             return Res{ .scope = .module, .target = full };
         }
     }
-    if (resolveBare(w, container, base)) |p| return placed(container, p);
+    if (resolveBare(w, container, base)) |p| return placed(home, p);
     // A member through an alias or a factory instance: `Allocator.Error` (`Allocator` a private
     // alias of `mem.Allocator`), `BufSetHashMap.KeyIterator` (`BufSetHashMap = StringHashMap(void)`).
     if (dotted and fuel > 0) {
-        if (resolvePrefixed(w, container, base, fuel - 1)) |p| return placed(container, p);
+        if (resolvePrefixed(w, container, base, fuel - 1)) |p| return placed(home, p);
     }
     // GENERIC PARAM: a comptime param (T/K/V) declared by a factory ancestor — or a path through
     // one (`T.Index`, `Curve.scalar.Scalar` where `Curve` aliases the param): what it names is
