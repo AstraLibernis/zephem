@@ -443,16 +443,9 @@ pub fn analyze(a: std.mem.Allocator, old: Side, new: Side, include_private: bool
 // ---------------------------------------------------------------- grouping ---------
 
 /// The module a path belongs to for grouping: its first two segments (`std.mem.eql` →
-/// `std.mem`), or the path itself when it has fewer.
+/// `std.mem`), or the path itself when it has fewer. A dot inside a quoted name does not split.
 pub fn module(path: []const u8) []const u8 {
-    var dots: usize = 0;
-    for (path, 0..) |ch, i| {
-        if (ch == '.') {
-            dots += 1;
-            if (dots == 2) return path[0..i];
-        }
-    }
-    return path;
+    return if (util.nthDot(path, 2)) |k| path[0..k] else path;
 }
 
 /// Is `path` under `prefix` (equal, or a dotted child of it)?

@@ -199,13 +199,11 @@ lab book E50 and E51) are the instruments for every change below.
 - **P1.2 The same fact computed in more than one place: done** (2026-12-09, lab book E53).
   Functions defined in several files and every hand-written split were compared. Families, each
   to become one function with a test when its finding is fixed:
-  1. **Splitting a dotted path** (2,259 map paths hold a dot inside a quoted name, like
-     `std.@"buf_map.zig"`). Quote-aware: `parse.text.parent` / `lastDot`, `derive/index.depthOf`.
-     Not: `util.dottedParent` / `util.lastSeg`, `lookup.depthStr`, `diff`'s `module()`. Wrong
-     today: **E2** (lookup depth, 275 rows), **D7** (consensus owner, 151 rows), **C7** (SKIP
-     key); `diff`'s parent grouping, module grouping and move detection use the same functions
-     (no wrong row found yet); harmless or latent: the depth sweep's under-a-field walk and the
-     lookup name of run-only rows (none has a quoted dot). See also **B3**.
+  1. **Splitting a dotted path: done** (2026-12-09, lab book E55; E2, C7, D7 closed). One
+     quote-aware splitter in `parse/text.zig` (`dottedParent`, `lastSeg`, `pathDepth`,
+     `nthDot`), used by the walker, the index, `util`, `lookup`, the overlays, the depth sweep
+     and `diff`; tested in `src/test/path_test.zig`. The frozen 0.16.0 and 0.17.0 snapshots keep
+     their old `consensus` owners (frozen history; nothing reads that column across versions).
   2. **Collapsing whitespace**: `sig.collapse` (spaces and tabs) and `parse.text.collapse` (also
      `\r` `\n`) differ. **G16**.
   3. **The lookup table's columns**: defined once in `lookup_row.col`, but the writer
@@ -232,8 +230,8 @@ lab book E50 and E51) are the instruments for every change below.
      Small per call, but zcanon's hook and agents run many.
   6. `soloReflect` formats the status twice (**C4**): negligible beside a compile.
 
-Phase 1 is done (P1.1-P1.3); phase 2 starts with the dotted-path family (E2, D7, C7: one
-quote-aware splitter, one test, three findings closed).
+Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
+fixed.
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
@@ -246,9 +244,6 @@ quote-aware splitter, one test, three findings closed).
   compiler's error location (all `\`) with the scratch path it built (mixed `\` and `/`), so the
   error is never attributed. Results stay correct; the sweep is much slower. (Listed here because
   it is a wrong comparison; its payoff is runtime, measured in phase 0.)
-- **E2 / C7 Dotted paths split on dots inside quoted names.** `lookup.tsv`'s `depth` column
-  disagrees with `index.tsv` on 275 containers (`std.@"buf_map.zig"`: 2 vs 1); `buildKids`
-  gives such a container a wrong SKIP key. One quote-aware splitter (P1.2).
 - **D1 `sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows have no
   `std.Io` (`StdIo.Check`, …). Match the type as a word.
 - **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
@@ -258,9 +253,6 @@ quote-aware splitter, one test, three findings closed).
   or the definition in the walker's header.
 - **D6 `consensus` drops every path containing `(`**, which also drops a quoted name holding a
   parenthesis.
-- **D7 `consensus`'s `owner` cuts a quoted name at its dot**: 151 rows, every path whose last
-  segment is a quoted file name (`std.@"buf_map.zig"` → owner `std.@"buf_map`, should be `std`).
-  `util.dottedParent` is not quote-aware (P1.2, family 1; same root cause as E2 / C7).
 - **D3 `consensus` `read-only` is inflated by construction**: 8,258 of 20,509 rows are platform or
   factory variant nodes reflection can never reach. Separate them (a decision on the column's
   meaning; see "Decisions" below).

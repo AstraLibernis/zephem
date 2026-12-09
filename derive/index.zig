@@ -24,28 +24,9 @@
 
 const std = @import("std");
 
-/// Logical depth from the path: each top-level `.` is one level, and each `()` factory marker is
-/// ALSO one level — `std.ArrayList()` is a child of the fn `std.ArrayList`, not its sibling. A `.`
-/// or `(` inside `@"…"` is part of a name and doesn't count.
-fn depthOf(path: []const u8) u32 {
-    var d: u32 = 0;
-    var in_quote = false;
-    var i: usize = 0;
-    while (i < path.len) : (i += 1) {
-        const c = path[i];
-        if (c == '"') {
-            in_quote = !in_quote;
-        } else if (in_quote) {
-            continue;
-        } else if (c == '.') {
-            d += 1;
-        } else if (c == '(' and i + 1 < path.len and path[i + 1] == ')') {
-            d += 1;
-            i += 1;
-        }
-    }
-    return d;
-}
+/// Logical depth from the path (`parse.text.pathDepth`, the one splitter): each top-level `.` and
+/// each `()` factory marker is one level; a `.` inside `@"…"` is part of a name.
+const depthOf = @import("parse").text.pathDepth;
 
 pub const Stats = struct { containers: usize, rows: usize, max_depth: u32 };
 

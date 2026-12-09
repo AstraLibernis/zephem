@@ -17,7 +17,8 @@ pub fn build(b: *std.Build) void {
     // orchestration, relational lib, overlays, query, and docs live in src/. The parser and index
     // engines are imported as modules so `zephem std` drives them in-process.
     const parse_mod = b.createModule(.{ .root_source_file = b.path("parse/walk.zig"), .target = target, .optimize = optimize });
-    const derive_mod = b.createModule(.{ .root_source_file = b.path("derive/index.zig"), .target = target, .optimize = optimize });
+    // `derive` splits paths with `parse.text` (the one dotted-path splitter), as `src/` does.
+    const derive_mod = b.createModule(.{ .root_source_file = b.path("derive/index.zig"), .target = target, .optimize = optimize, .imports = &.{.{ .name = "parse", .module = parse_mod }} });
     const langref_mod = b.createModule(.{ .root_source_file = b.path("parse/langref.zig"), .target = target, .optimize = optimize });
 
     const exe = b.addExecutable(.{
@@ -128,6 +129,7 @@ pub fn build(b: *std.Build) void {
         .root_source_file = b.path("src/lib.zig"),
         .target = target,
         .optimize = optimize,
+        .imports = &.{.{ .name = "parse", .module = parse_mod }},
     });
     const test_step = b.step("test", "run unit tests");
     {
@@ -169,6 +171,7 @@ pub fn build(b: *std.Build) void {
         .{ .path = "src/test/stdio_test.zig", .tsan = false },
         .{ .path = "src/test/fieldtype_test.zig", .tsan = false },
         .{ .path = "src/test/depth_test.zig", .tsan = false },
+        .{ .path = "src/test/path_test.zig", .tsan = false },
     };
     for (zephem_tests) |tf| {
         const t = b.addTest(.{ .root_module = b.createModule(.{
@@ -192,6 +195,13 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .link_libc = true,
         .sanitize_thread = true,
+        .imports = &.{.{ .name = "parse", .module = b.createModule(.{
+            .root_source_file = b.path("parse/walk.zig"),
+            .target = tsan_target,
+            .optimize = optimize,
+            .link_libc = true,
+            .sanitize_thread = true,
+        }) }},
     });
     for (zephem_tests) |tf| {
         if (!tf.tsan) continue;

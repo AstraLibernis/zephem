@@ -43,7 +43,8 @@
 const std = @import("std");
 const Ast = std.zig.Ast;
 const compat = @import("compat.zig");
-const text = @import("text.zig");
+/// Path splitting and text helpers; `derive` and `src/` split dotted paths through it.
+pub const text = @import("text.zig");
 const state = @import("state.zig");
 const facts = @import("facts.zig");
 const emit = @import("emit.zig");

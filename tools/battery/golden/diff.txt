@@ -25607,6 +25607,7 @@ moved	inferred	std.heap.StackFallbackAllocator().free	fn	fn	std.heap.StackFallba
 moved	inferred	std.heap.StackFallbackAllocator().remap	fn	fn	std.heap.StackFallbackAllocator().remap	std.heap.BufferFirstAllocator.remap	signature
 moved	inferred	std.heap.StackFallbackAllocator().resize	fn	fn	std.heap.StackFallbackAllocator().resize	std.heap.BufferFirstAllocator.resize	signature
 moved	inferred	std.zig.AstSmith.Smith	alias	alias	std.zig.AstSmith.Smith	std.heap.SafeAllocator.Smith	parents
+moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig"	ns	ns	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig"	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig"	parents
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".Target	alias	alias	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".Target	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".Target	parents
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.bitField	fn	fn	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.bitField	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".aarch64.bitField	signature
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.detectNativeCoreInfo	fn	fn	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.detectNativeCoreInfo	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".aarch64.detectNativeCoreInfo	signature
@@ -61193,6 +61194,7 @@ moved	inferred	std.heap.StackFallbackAllocator().free	fn	fn	std.heap.StackFallba
 moved	inferred	std.heap.StackFallbackAllocator().remap	fn	fn	std.heap.StackFallbackAllocator().remap	std.heap.BufferFirstAllocator.remap	signature
 moved	inferred	std.heap.StackFallbackAllocator().resize	fn	fn	std.heap.StackFallbackAllocator().resize	std.heap.BufferFirstAllocator.resize	signature
 moved	inferred	std.zig.AstSmith.Smith	alias	alias	std.zig.AstSmith.Smith	std.heap.SafeAllocator.Smith	parents
+moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig"	ns	ns	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig"	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig"	parents
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".Target	alias	alias	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".Target	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".Target	parents
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.bitField	fn	fn	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.bitField	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".aarch64.bitField	signature
 moved	inferred	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.detectNativeCoreInfo	fn	fn	std.zig.system.linux.ArmCpuinfoImpl.@"arm.zig".aarch64.detectNativeCoreInfo	std.zig.system.linux.arm.cpuinfo.Impl.@"arm.zig".aarch64.detectNativeCoreInfo	signature

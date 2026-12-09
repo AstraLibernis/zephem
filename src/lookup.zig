@@ -106,8 +106,9 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     }
 }
 
-/// The lookup table's format. Bump it when a column is added, so every older bake is rebuilt.
-const format = "zephem-lookup 5";
+/// The lookup table's format. Bump it when a column is added or a column's values change, so
+/// every older bake is rebuilt. 6: `depth` no longer counts a dot inside a quoted name (E2).
+const format = "zephem-lookup 6";
 
 /// What a bake from `dir` must be stamped with: the format plus every dataset manifest. A
 /// regenerated map changes a manifest, so the stamp stops matching.
@@ -343,15 +344,10 @@ fn loadOr(c: Ctx, dir: []const u8, rel_path: []const u8, columns: []const []cons
     };
 }
 
-/// path-depth: dotted levels + factory-call levels — count('.') + count("()"), matching
-/// build_lookup.nu's `(split '.' len -1) + (split '()' len -1)`.
+/// path-depth: dotted levels + factory-call levels, the same count `index.tsv` gives (a `.` inside
+/// a `@"…"` quoted name is part of the name).
 fn depthStr(a: std.mem.Allocator, p: []const u8) ![]const u8 {
-    var dots: usize = 0;
-    for (p) |ch| {
-        if (ch == '.') dots += 1;
-    }
-    const calls = std.mem.count(u8, p, "()");
-    return a.print("{d}", .{dots + calls});
+    return a.print("{d}", .{util.pathDepth(p)});
 }
 
 /// A `path → value` map from a table's two columns (first occurrence wins).

@@ -43,19 +43,14 @@ pub fn replaceAll(a: std.mem.Allocator, hay: []const u8, needle: []const u8, wit
     return out;
 }
 
-/// The NAIVE dotted parent — everything before the last `.`. Intentionally DISTINCT from
-/// `parse.parent` (which is quote-aware and drops a `()` factory suffix): this one matches the
-/// grouping the derived overlays and the depth kids-map were built on. They agree on all real std
-/// paths (no index container has a `.` inside `@"…"`), but don't "fix" one into the other — they
-/// answer different questions (Nushell-parity grouping vs the tree's true parent).
-pub fn dottedParent(path: []const u8) []const u8 {
-    return if (std.mem.findScalarLast(u8, path, '.')) |k| path[0..k] else "";
-}
-
-/// The last dotted segment (the leaf name), paired with `dottedParent`.
-pub fn lastSeg(path: []const u8) []const u8 {
-    return if (std.mem.findScalarLast(u8, path, '.')) |k| path[k + 1 ..] else path;
-}
+/// The dotted path splitter, one for the whole tool (`parse/text.zig`): a `.` inside a `@"…"`
+/// quoted name is part of the name (`std.@"buf_map.zig"` → parent `std`, leaf `@"buf_map.zig"`).
+/// `dottedParent` keeps a trailing `()` (the dotted grouping); the tree parent is `parse.parent`.
+const path_text = @import("parse").text;
+pub const dottedParent = path_text.dottedParent;
+pub const lastSeg = path_text.lastSeg;
+pub const pathDepth = path_text.pathDepth;
+pub const nthDot = path_text.nthDot;
 
 /// A ✓ / ✗ marker for the reproducibility `--check` reports.
 pub fn mark(ok: bool) []const u8 {

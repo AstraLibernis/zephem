@@ -9,24 +9,90 @@ const std = @import("std");
 const Ast = std.zig.Ast;
 // zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
-/// The parent path in the tree. A `<fn>()` factory container's parent is the fn it descends from
-/// (drop the trailing `()`); otherwise drop the last dotted segment, treating a `.` inside a `@"…"`
-/// quoted name as part of the name, not a separator — so all three `parent` readers (here,
-/// `index.zig`, `verify_std.nu`) agree, incl. names like `Version.@"HTTP/1.1"`.
-pub fn parent(path: []const u8) []const u8 {
-    if (std.mem.endsWith(u8, path, "()")) return path[0 .. path.len - 2];
-    var inq = false;
-    var last_dot: ?usize = null;
-    for (path, 0..) |c, j| {
-        if (inq) {
-            if (c == '"') inq = false;
-        } else if (c == '"') {
-            inq = true;
+// ── dotted paths ────────────────────────────────────────────────────────────
+// The one place a map path is split at its dots. A `.` inside a `@"…"` quoted name is part of
+// the name, not a separator: 2,259 std paths hold one (`std.@"buf_map.zig"`,
+// `Version.@"HTTP/1.1"`). Everything that splits a path (the walker, the index, `src/`'s lookup,
+// overlays, depth sweep and diff) goes through these, so they cannot disagree.
+
+/// Iterates the separator dots of a path: those outside a `@"…"` quoted name.
+const Dots = struct {
+    s: []const u8,
+    j: usize = 0,
+    inq: bool = false,
+
+    fn next(it: *Dots) ?usize {
+        while (it.j < it.s.len) {
+            const j = it.j;
+            const c = it.s[j];
+            it.j += 1;
+            if (it.inq) {
+                if (c == '"') it.inq = false;
+            } else if (c == '"') {
+                it.inq = true;
+            } else if (c == '.') return j;
+        }
+        return null;
+    }
+};
+
+/// The last `.` in `s` outside a `@"…"` quoted name (where a dot is part of the name).
+pub fn lastDot(s: []const u8) ?usize {
+    var it: Dots = .{ .s = s };
+    var last: ?usize = null;
+    while (it.next()) |j| last = j;
+    return last;
+}
+
+/// The `n`th (1-based) separator `.` in `s`, or null when it has fewer.
+pub fn nthDot(s: []const u8, n: usize) ?usize {
+    var it: Dots = .{ .s = s };
+    var k: usize = 0;
+    while (it.next()) |j| {
+        k += 1;
+        if (k == n) return j;
+    }
+    return null;
+}
+
+/// Everything before the last separator dot (`std.@"buf_map.zig"` → `std`), or "" for a
+/// one-segment path. Unlike `parent`, a trailing `()` is kept: this is the dotted grouping.
+pub fn dottedParent(path: []const u8) []const u8 {
+    return if (lastDot(path)) |k| path[0..k] else "";
+}
+
+/// The last dotted segment, the leaf name (`std.@"buf_map.zig"` → `@"buf_map.zig"`).
+pub fn lastSeg(path: []const u8) []const u8 {
+    return if (lastDot(path)) |k| path[k + 1 ..] else path;
+}
+
+/// Logical depth: each separator `.` is one level, and each `()` factory marker outside a quoted
+/// name is ALSO one level (`std.ArrayList()` is a child of the fn `std.ArrayList`).
+pub fn pathDepth(path: []const u8) u32 {
+    var d: u32 = 0;
+    var in_quote = false;
+    var i: usize = 0;
+    while (i < path.len) : (i += 1) {
+        const c = path[i];
+        if (c == '"') {
+            in_quote = !in_quote;
+        } else if (in_quote) {
+            continue;
         } else if (c == '.') {
-            last_dot = j;
+            d += 1;
+        } else if (c == '(' and i + 1 < path.len and path[i + 1] == ')') {
+            d += 1;
+            i += 1;
         }
     }
-    return if (last_dot) |k| path[0..k] else "";
+    return d;
+}
+
+/// The parent path in the tree. A `<fn>()` factory container's parent is the fn it descends from
+/// (drop the trailing `()`); otherwise `dottedParent`.
+pub fn parent(path: []const u8) []const u8 {
+    if (std.mem.endsWith(u8, path, "()")) return path[0 .. path.len - 2];
+    return dottedParent(path);
 }
 
 pub fn segmentsOf(path: []const u8) usize {
@@ -34,20 +100,6 @@ pub fn segmentsOf(path: []const u8) usize {
     var p = path;
     while (p.len > 0) : (n += 1) p = parent(p);
     return n;
-}
-
-/// The last `.` in `s` outside a `@"…"` quoted name (where a dot is part of the name).
-pub fn lastDot(s: []const u8) ?usize {
-    var inq = false;
-    var last: ?usize = null;
-    for (s, 0..) |c, j| {
-        if (inq) {
-            if (c == '"') inq = false;
-        } else if (c == '"') {
-            inq = true;
-        } else if (c == '.') last = j;
-    }
-    return last;
 }
 
 pub fn collapse(arena: std.mem.Allocator, s: []const u8) ![]const u8 {

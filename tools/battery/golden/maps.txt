@@ -182,7 +182,7 @@ alpha.add  (fn)
 lookup: 89922 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)
 --- stderr
 === hash data/lookup.tsv data/examples.tsv
-6ba2659c44cdba56c7b93f9c91673a1f67c5dfa74657e0cdf5f1c91e7cc54b5c  data/lookup.tsv
+e2484c1102d390337577bd83fa1bb5597c217ef2e588a1ef96f7f9a586d5e56a  data/lookup.tsv
 d766df46f713850f6c96a884ccd5db19d50aded732008d79494ea94e1838f30e  data/examples.tsv
 === run test (exit 0)
 --- stdout

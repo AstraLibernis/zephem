@@ -80,8 +80,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const w = &ow.interface;
     defer w.flush() catch {}; // zsnag:ok — progress report only (datasets are written with `try`); a defer cannot return the error
 
-    // the direct-child names of each container, for the SKIP set (dotted split-drop-last, exactly
-    // as the Nushell built it — quote edge cases included).
+    // the direct-child names of each container, for the SKIP set (split by the one quote-aware
+    // dotted-path splitter, so a private `@"f.zig"` file node is filed under its real parent).
     const kids = try buildKids(a, index);
 
     // The overlay is keyed onto the core map and reflected with the compiler: both must be the
@@ -214,7 +214,7 @@ fn allPaths(a: std.mem.Allocator, index: rel.Table) ![]const []const u8 {
 const Kids = std.StringHashMap(std.ArrayList([]const u8));
 
 /// Group each index path's last dotted segment under its dotted parent (all-but-last segment),
-/// exactly matching the Nushell `split row "." | drop 1` behaviour.
+/// split quote-aware (`util.dottedParent` / `util.lastSeg`).
 fn buildKids(a: std.mem.Allocator, index: rel.Table) !Kids {
     var kids = Kids.init(a);
     const pi = index.col("path");
