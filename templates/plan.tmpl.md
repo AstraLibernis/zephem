@@ -188,13 +188,13 @@ lab book E50 and E51) are the instruments for every change below.
 
 ### Phase 1 — audit (findings are added here as they are found)
 
-- **P1.1 Error paths.** Every exit and every `catch` that does not pass the error on, classified as
-  correct / swallowed for a stated reason / wrong. Starting inventory (2026-12-09, non-test code):
-  29 `std.process.exit` sites (6 in `cmd/depth`, 5 in `snapshot`, 4 in `cmd/std`), 21 `catch {}`,
-  37 `catch return <default>`, 13 `catch <default value>`, 5 `catch continue`, 0
-  `catch unreachable`. Goal: one exit-code table for every command (today: 0 ok, 1 failed check
-  or miss, 2 usage, 3 map unavailable, but not applied everywhere), one message form, and no
-  failure that reads as success (B6, F5, G3, G4 are known cases).
+- **P1.1 Error paths: done** (2026-12-09, lab book E52). All 148 `catch` sites and 29 exits in
+  src/, parse/ and derive/ read. Most are deliberate with a stated reason (best-effort caches,
+  "cannot probe, so no warning", analysis-only probes, unreadable files recorded as `nserr`
+  nodes, a fallback to a slower correct path). The wrong ones are B5, B6, C5, F5, G3, G4, G6,
+  G7 (known) and C9, E6, E7, G13, G14, G15 (new, phase 3). The exit-code table to apply
+  everywhere: 0 ok · 1 a check failed or nothing matched · 2 usage · 3 the map or table is
+  unavailable or the command could not run.
 - **P1.2 The same fact computed in more than one place** (duplicated logic means duplicated bugs).
   Known: splitting a dotted path is written at least five times and three are wrong on a quoted
   name with a dot (**E2**, **C7**, `util.dottedParent`, `parse.parent`, `derive/index.depthOf`,
@@ -262,7 +262,8 @@ lab book E50 and E51) are the instruments for every change below.
 - **B5** `derive/index.zig` panics on a failed self-check or an empty `nodes.tsv` (so `deps` on an
   unusual package crashes); **C5** a probe or run batch that hits OOM or a scratch-write error
   panics the whole sweep instead of falling back to solo. Return errors.
-- **B6** unreadable numbers count as 0 (`catch 0`) in INDEX's span and CONSERVATION's row count,
+- **B6** unreadable numbers count as 0 (`catch 0`) in INDEX's span, CONSERVATION's row count and
+  the docs' `maxInt` (a README figure),
   where a malformed cell should fail the check.
 - **F5** an out-of-memory in `normalizeSig` reads as "signatures differ" and reports a spurious
   change.
@@ -277,7 +278,22 @@ lab book E50 and E51) are the instruments for every change below.
   `args.value` takes a flag as a value (`depth --only --commit`).
 - **D5** `relation.Table.col`'s panic lists only the first column name.
 - **F7** `snapshot.Error.SnapshotMissing` / `SnapshotDrift` are never used (the code exits).
-- Everything P1.1 adds.
+- **E6 `look` answers from a stale lookup table when its rebuild fails**: `zlook.zig` drops
+  `lookup.ensure`'s error (`else |_| {}`), so the query runs on the old table with exit 0 and no
+  word, against its own comment. Reproduced: a stale stamp and a directory where the rebuild
+  writes `examples.tsv`. `map` does the same step with `try` (see E7).
+- **E7 / G13 An error that escapes a command exits 1 with a bare Zig error.** `main` returns the
+  error, so the runtime prints `error: IsDir` and exits 1, which for `look`/`map` means "nothing
+  matched" (reproduced with `map` in the E6 setup). One handler in `main`: a message naming
+  what failed, exit 3. G3 and G6 are instances.
+- **G14 "The map is unavailable" has two exit codes**: 3 for the queries and `diff`, 1 for
+  `std --check`, `depth --check`, `snapshot` and `docs`. Use 3 everywhere (table in P1.1).
+- **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch
+  write, a spawn failure or out of memory becomes a poison row (`spawn failed`), as if std had
+  failed to compile. HONEST POISON rejects it afterwards, but the report then blames a poison
+  reason, not the local cause. Fail the sweep with the cause instead.
+- **G15** a PINNED file that cannot be read for any reason (access denied, a directory) is
+  reported as "no PINNED stamp" (`toolchain.pinnedWarning`).
 
 ### Phase 4 — runtime (only what phase 0 measured)
 
@@ -304,7 +320,8 @@ lab book E50 and E51) are the instruments for every change below.
 - **E3** `look` and `map find` share their helpers, column numbers and exact-name rank (they
   differ today: `look` ignores a builtin's `@`, `map find` does not).
 - Report text (each a stated output change): **B7** the "every attr a known kind" line names 5 of
-  9 kinds; **G2** `std` reports as `build_std:`, `docs` as `arch:` (Nushell script names); **G8** /
+  9 kinds; **G2** `std` reports as `build_std:`, `docs` as `arch:`, a rejected depth overlay as
+  `build_depth:` (Nushell script names); **G8** /
   **F8** the usage, `snapshot.zig` and `versionDir` say `data/versions/`, which on Windows is
   `data/versions-windows/`.
 - Stale comments: **E5** `zlook.zig` ("~2 MB table", `query/build_lookup.nu`, a 16-of-20 column
