@@ -38,6 +38,8 @@ pub const normReason = norm.normReason;
 pub const Mode = enum { batched, solo };
 
 pub const Counts = struct {
+    /// every container the sweep was given; `attempted` + `skipped` (skipped ones compile nothing)
+    listed: usize,
     attempted: usize,
     resolved_containers: usize,
     resolved_rows: usize,
@@ -113,7 +115,8 @@ pub fn sweep(
     try poison.writer.writeAll("path\treason\n");
 
     var counts = Counts{
-        .attempted = targets.len,
+        .listed = targets.len,
+        .attempted = 0, // listed minus skipped, set after the tally
         .resolved_containers = 0,
         .resolved_rows = 0,
         .poison = 0,
@@ -147,6 +150,7 @@ pub fn sweep(
             }
         }
     }
+    counts.attempted = counts.listed - counts.skipped;
 
     try util.writeFile(c.io, try std.Io.Dir.path.join(c.a, &.{ outdir, "extracted/status.tsv" }), status.writer.buffered());
     try util.writeFile(c.io, try std.Io.Dir.path.join(c.a, &.{ outdir, "extracted/resolved.tsv" }), resolved.writer.buffered());

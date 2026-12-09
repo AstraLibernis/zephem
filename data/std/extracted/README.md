@@ -133,7 +133,7 @@ the sweep now finds the decls that fail on their own and reflects the others. Ea
 honest "the compiler couldn't build this here", not a miss.
 
 ### `status.tsv` — the per-container ledger
-`path · status · n_rows`. One row per container the sweep attempted, with one of five
+`path · status · n_rows`. One row per container the sweep was given (skipped ones included), with one of five
 statuses: `resolved` (3,158), `partial` (18 — some decls failed on their
 own), `poison` (15), `private` (913 — reachable only through a private
 decl, so not reflectable from outside its file: a fact about the path, not a failure) and

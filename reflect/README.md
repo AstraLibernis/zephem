@@ -45,7 +45,7 @@ target, as a decl of its parent; or a private `@"f.zig"` file node, which no exp
 |---|---|---|
 | `resolved.tsv` | the resolved facts — const values, expanded generics, typed fn sigs. `kind ∈ type · const_int · const_bool · fn · const_other` | `path · kind · detail` |
 | `poison.tsv` | what *didn't* resolve — a poison container, or a failing decl of a partial one — each with the compiler's own first error line (platform / foreign lib / libc / `@compileError` / timeout) | `path · reason` |
-| `status.tsv` | the per-container ledger — one row per attempted container; the verifier re-derives the five buckets from it | `path · status · n_rows` |
+| `status.tsv` | the per-container ledger — one row per container the sweep was given; the verifier re-derives the five buckets from it | `path · status · n_rows` |
 
 On zig 0.17.1: **6,444 containers swept → 3,158 resolved + 18 partial (32,989 rows) / 15 poison + 893 failing decls / 913 private / 2,340 skipped.**
 
@@ -94,7 +94,7 @@ which also makes a batched reason equal the solo one) — without this, byte-for
 reproducibility would false-fail.
 
 **⑥ It proves itself.** the backward check in `zephem depth` re-reads the three files and reconciles them:
-Σ status row-counts == resolved rows, every attempted container is real in `index.tsv`, no path
+Σ status row-counts == resolved rows, every listed container is real in `index.tsv`, no path
 resolves twice, every poison reason is a real compiler error or a timeout.
 
 > Reproducibility is **separate from the commit on purpose** — a sweep compiles every container

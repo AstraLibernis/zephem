@@ -187,10 +187,7 @@ the map says. Every problem it found was written down, not fixed: they are all b
 - **P0.2 (rest) Split the depth sample into its stages.** Every command is measured
   (`zig build bench`, tools/bench/cases.txt; the numbers are in the lab book, E50); the depth
   sample (about 240 s cold at 2 lanes) is not yet split into compiler cache warm-up, probe, run
-  and rescue.
-- **P0.3 Make hidden costs visible** (these change the `[L5]` / build reports on purpose, so each
-  is a stated output change): **C6**
-  `Counts.attempted` without the skipped containers.
+  and rescue (the `[L5]` report now times the rescue, so one run gives the split).
 
 ### Phase 1 — audit (findings are added here as they are found)
 

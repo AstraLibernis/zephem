@@ -34,3 +34,27 @@ test "a sweep reports only its own compiles, not an earlier sweep's (C3)" {
     try testing.expectEqual(@as(usize, 0), counts.rescue_compiles);
     try testing.expectEqual(@as(usize, 0), counts.attempted);
 }
+
+test "a skipped container is listed but not attempted (C6)" {
+    var ar = std.heap.ArenaAllocator.init(testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = testing.io;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const base = try tmp.dir.realPathFileAlloc(io, ".", a);
+    var env: std.process.Environ.Map = .init(a);
+    const c: Ctx = .{ .a = a, .io = io, .env = &env };
+
+    // a value its parent reflects is skipped structurally: no compile runs
+    const targets = [_][]const u8{"std.Build.Cache.Manifest.InputPath.contents"};
+    const skips = [_][]const []const u8{&.{}};
+    const values = [_]bool{true};
+    const scratch = try std.Io.Dir.path.join(a, &.{ base, "scratch" });
+    const out = try std.Io.Dir.path.join(a, &.{ base, "out" });
+    const counts = try depth.sweep(c, &targets, &skips, &values, "zig", "", "", scratch, out, 90, 1, .batched);
+    try testing.expectEqual(@as(usize, 1), counts.listed);
+    try testing.expectEqual(@as(usize, 1), counts.skipped);
+    try testing.expectEqual(@as(usize, 0), counts.attempted);
+    try testing.expectEqual(@as(usize, 0), counts.probe_compiles + counts.run_compiles + counts.solo_compiles + counts.rescue_compiles);
+}

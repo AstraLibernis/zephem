@@ -5,16 +5,16 @@
 //! `scripts/verify_depth.nu`). Never trusts status.tsv on its own: re-reads the buckets + the map
 //! and checks they reconcile.
 //!
-//!   PARTITION     each attempted container once: resolved, partial (rescued: some decls failed
+//!   PARTITION     each listed container (a status.tsv row) once: resolved, partial (rescued: some decls failed
 //!                 alone), poison, private (reached only through a private decl) or skipped;
 //!                 poison file == the poison containers + the failing decls of the partial ones
 //!   CONSERVATION  Σ status.n_rows (resolved + partial) == rows in resolved.tsv
-//!   REGISTRATION  every attempted container is a real container in index.tsv
+//!   REGISTRATION  every listed container is a real container in index.tsv
 //!   HONEST POISON every reason is a compiler `error:` line or a `timeout after` tag
 //!   PRISTINE      no path resolves to two conflicting (kind, detail)
 //!   FIELD TYPES   every field type the map prints (lookup.fieldTypes) has the shape of the
 //!                 compiler's resolved type: no dropped slice, pointer, optional or array
-//!   COVERAGE      (--full) every index container was attempted
+//!   COVERAGE      (--full) every index container was listed
 const std = @import("std");
 const stdio = @import("../stdio.zig");
 const Ctx = @import("../ctx.zig").Ctx;
@@ -47,22 +47,22 @@ pub fn run(c: Ctx, outdir: []const u8, data_dir: []const u8, index_path: []const
     };
 
     var ok = true;
-    var attempted = std.StringHashMap(void).init(a); // every container status.tsv names
-    if (!try partition(a, w, o, &attempted)) ok = false;
+    var listed = std.StringHashMap(void).init(a); // every container status.tsv names
+    if (!try partition(a, w, o, &listed)) ok = false;
     if (!try conservation(w, o)) ok = false;
     if (!try registration(a, w, o)) ok = false;
     if (!try honestPoison(w, o)) ok = false;
     if (!try pristine(a, w, o)) ok = false;
     if (!try fieldTypesAgree(c, w, o.resolved, data_dir)) ok = false;
-    if (full and !try coverage(w, o, attempted)) ok = false;
+    if (full and !try coverage(w, o, listed)) ok = false;
 
     if (ok) try w.writeAll("DEPTH VERDICT: ✓ overlay reconciles with the map\n") else try w.writeAll("DEPTH VERDICT: ✗ reconciliation FAILED\n");
     return ok;
 }
 
 /// 1. PARTITION — each container once, in one known bucket; the poison file agrees with the
-/// ledger. Fills `attempted` with every container status.tsv names (for COVERAGE).
-fn partition(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay, attempted: *std.StringHashMap(void)) !bool {
+/// ledger. Fills `listed` with every container status.tsv names (for COVERAGE).
+fn partition(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay, listed: *std.StringHashMap(void)) !bool {
     const sp = o.status.col("path");
     const sst = o.status.col("status");
     var dups: usize = 0;
@@ -74,7 +74,7 @@ fn partition(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay, attempted: *st
     var status_poison = std.StringHashMap(void).init(a);
     var status_partial = std.StringHashMap(void).init(a);
     for (o.status.rows) |r| {
-        const gop = try attempted.getOrPut(r[sp]);
+        const gop = try listed.getOrPut(r[sp]);
         if (gop.found_existing) dups += 1;
         const st = r[sst];
         if (std.mem.eql(u8, st, "resolved")) {
@@ -108,15 +108,15 @@ fn partition(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay, attempted: *st
         } else set_mismatch = true;
     }
     if (pfile_set.count() != status_poison.count() or partial_with_rows.count() != status_partial.count()) set_mismatch = true;
-    const n_attempted = n_res + n_part + n_poi + n_priv + n_skip;
+    const n_listed = n_res + n_part + n_poi + n_priv + n_skip;
     const total = o.status.rows.len;
-    try w.print("partition:    {d} attempted = {d} resolved + {d} partial + {d} poison + {d} private + {d} skipped   ({d} decl poison rows)\n", .{ total, n_res, n_part, n_poi, n_priv, n_skip, n_decl_poison });
+    try w.print("partition:    {d} listed = {d} resolved + {d} partial + {d} poison + {d} private + {d} skipped   ({d} decl poison rows)\n", .{ total, n_res, n_part, n_poi, n_priv, n_skip, n_decl_poison });
     // one ✗ per broken rule, one ✓ only when all of them hold
     if (dups > 0) try w.print("  ✗ {d} container(s) appear twice in status\n", .{dups});
     if (bad_status > 0) try w.print("  ✗ {d} row(s) with an unknown status\n", .{bad_status});
     if (set_mismatch) try w.writeAll("  ✗ poison.tsv ≠ the poison containers plus the failing decls of the partial ones\n");
-    if (n_attempted != total) try w.writeAll("  ✗ buckets don't sum to attempted\n");
-    const ok = dups == 0 and bad_status == 0 and !set_mismatch and n_attempted == total;
+    if (n_listed != total) try w.writeAll("  ✗ buckets don't sum to the listed containers\n");
+    const ok = dups == 0 and bad_status == 0 and !set_mismatch and n_listed == total;
     if (ok) try w.writeAll("  ✓ every container is resolved, partial, poison, private, or skipped; the poison file agrees with the ledger\n");
     return ok;
 }
@@ -134,7 +134,7 @@ fn conservation(w: *std.Io.Writer, o: Overlay) !bool {
     return report.holds(w, declared == actual, "row accounting disagrees", .{}, "resolved rows fully accounted to their containers");
 }
 
-/// 3. REGISTRATION — every attempted container is a container in index.tsv.
+/// 3. REGISTRATION — every listed container is a container in index.tsv.
 fn registration(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay) !bool {
     const ip = o.index.col("path");
     var idx_set = std.StringHashMap(void).init(a);
@@ -144,8 +144,8 @@ fn registration(a: std.mem.Allocator, w: *std.Io.Writer, o: Overlay) !bool {
     for (o.status.rows) |r| {
         if (!idx_set.contains(r[sp])) phantom += 1;
     }
-    try w.print("registration: {d} attempted containers vs {d} in index.tsv\n", .{ o.status.rows.len, o.index.rows.len });
-    return report.count(w, phantom, "attempted path(s) are not containers in the map", "every attempted container exists in the map");
+    try w.print("registration: {d} listed containers vs {d} in index.tsv\n", .{ o.status.rows.len, o.index.rows.len });
+    return report.count(w, phantom, "listed path(s) are not containers in the map", "every listed container exists in the map");
 }
 
 /// 4. HONEST POISON — every reason is a compiler `error:` line or a `timeout after` tag.
@@ -216,15 +216,15 @@ fn fieldTypesAgree(c: Ctx, w: *std.Io.Writer, resolved: rel.Table, data_dir: []c
     return report.count(w, wrong.items.len, "printed field type(s) disagree with the compiler", "every printed field type has the compiler's shape");
 }
 
-/// 7. COVERAGE (--full) — every container of the map was attempted.
-fn coverage(w: *std.Io.Writer, o: Overlay, attempted: std.StringHashMap(void)) !bool {
+/// 7. COVERAGE (--full) — every container of the map was listed.
+fn coverage(w: *std.Io.Writer, o: Overlay, listed: std.StringHashMap(void)) !bool {
     const ip = o.index.col("path");
     var missed: usize = 0;
     for (o.index.rows) |r| {
-        if (!attempted.contains(r[ip])) missed += 1;
+        if (!listed.contains(r[ip])) missed += 1;
     }
-    try w.print("coverage:     {d} attempted / {d} map containers\n", .{ o.status.rows.len, o.index.rows.len });
-    return report.count(w, missed, "map container(s) never attempted", "every container in the map was attempted");
+    try w.print("coverage:     {d} listed / {d} map containers\n", .{ o.status.rows.len, o.index.rows.len });
+    return report.count(w, missed, "map container(s) never listed", "every container in the map was listed");
 }
 
 const join = util.join;
