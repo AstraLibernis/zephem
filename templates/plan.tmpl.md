@@ -195,12 +195,25 @@ lab book E50 and E51) are the instruments for every change below.
   G7 (known) and C9, E6, E7, G13, G14, G15 (new, phase 3). The exit-code table to apply
   everywhere: 0 ok · 1 a check failed or nothing matched · 2 usage · 3 the map or table is
   unavailable or the command could not run.
-- **P1.2 The same fact computed in more than one place** (duplicated logic means duplicated bugs).
-  Known: splitting a dotted path is written at least five times and three are wrong on a quoted
-  name with a dot (**E2**, **C7**, `util.dottedParent`, `parse.parent`, `derive/index.depthOf`,
-  see **B3**); the lookup table's column numbers in three places (**E3**); the "is this private"
-  filter in `diff` twice, with different rules (**F2**, **F3**). Each found family gets one
-  function and a test.
+- **P1.2 The same fact computed in more than one place: done** (2026-12-09, lab book E53).
+  Functions defined in several files and every hand-written split were compared. Families, each
+  to become one function with a test when its finding is fixed:
+  1. **Splitting a dotted path** (2,259 map paths hold a dot inside a quoted name, like
+     `std.@"buf_map.zig"`). Quote-aware: `parse.text.parent` / `lastDot`, `derive/index.depthOf`.
+     Not: `util.dottedParent` / `util.lastSeg`, `lookup.depthStr`, `diff`'s `module()`. Wrong
+     today: **E2** (lookup depth, 275 rows), **D7** (consensus owner, 151 rows), **C7** (SKIP
+     key); `diff`'s parent grouping, module grouping and move detection use the same functions
+     (no wrong row found yet); harmless or latent: the depth sweep's under-a-field walk and the
+     lookup name of run-only rows (none has a quoted dot). See also **B3**.
+  2. **Collapsing whitespace**: `sig.collapse` (spaces and tabs) and `parse.text.collapse` (also
+     `\r` `\n`) differ. **G16**.
+  3. **The lookup table's columns**: defined once in `lookup_row.col`, but the writer
+     (`lookup.zig`) fills rows by literal number (`row[14] = …`). Part of **E3**.
+  4. **Exact-name rank**: `look` drops a builtin's `@`, `map find` does not (**E3**).
+  5. **The private filter in `diff`** (**F2**, **F3**); everywhere else privacy is consistent
+     (`diff`'s `isPub`, and `look`/`map`, which find decls at their public home).
+  6. `escapeTsv` is copied into `parse/langref.zig` on purpose (a file belongs to one module);
+     same behaviour, left as is.
 - **P1.3 Work done twice or done slowly.** Known: `zephem std` loads `nodes`, `attrs` (190k rows)
   and `builtins` once for its report and again for its self-check; the overlays reload `attrs`
   twice and `resolved` three times (**D4**); every query reads the whole 17.7 MB `lookup.tsv` and
@@ -233,6 +246,9 @@ lab book E50 and E51) are the instruments for every change below.
   or the definition in the walker's header.
 - **D6 `consensus` drops every path containing `(`**, which also drops a quoted name holding a
   parenthesis.
+- **D7 `consensus`'s `owner` cuts a quoted name at its dot**: 151 rows, every path whose last
+  segment is a quoted file name (`std.@"buf_map.zig"` → owner `std.@"buf_map`, should be `std`).
+  `util.dottedParent` is not quote-aware (P1.2, family 1; same root cause as E2 / C7).
 - **D3 `consensus` `read-only` is inflated by construction**: 8,258 of 20,509 rows are platform or
   factory variant nodes reflection can never reach. Separate them (a decision on the column's
   meaning; see "Decisions" below).
@@ -328,6 +344,8 @@ lab book E50 and E51) are the instruments for every change below.
   list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
   template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
   fixed in part G.
+- **G16** two whitespace collapsers with different rules (`sig.collapse`, `parse.text.collapse`;
+  P1.2 family 2): one function.
 - **G11** `src/diff.zig`, `src/zmap.zig`, `tools/autodoc-witness/autodoc_dump.zig` and
   `srcdecls.zig` are not `zig fmt` clean (the battery fixture's `f.zig` is left as it is: it is
   test input).
