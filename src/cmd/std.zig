@@ -25,6 +25,7 @@ const langref = @import("langref");
 const verify = @import("../verify/std.zig");
 const rel = @import("../relation.zig");
 const util = @import("../util.zig");
+const depth_cmd = @import("depth.zig");
 
 /// The datasets this build produces and hashes, as data-dir-relative names (manifest keys).
 const names = [_][]const u8{
@@ -117,6 +118,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     }
     try manifest.writeFor(c.io, c.a, data_dir, &names, try join(c.a, data_dir, "SHA256SUMS"));
     try w.writeAll("build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.\n");
+    // A depth sweep is long; say whether this regeneration needs one (only a changed tree or Zig does).
+    if (try depth_cmd.sweepNeeded(c, data_dir)) |why| {
+        try w.print("depth: ⚠ {s} — run `zephem depth --commit` (a full sweep)\n", .{why});
+    } else try w.writeAll("depth: ✓ the depth overlay is current (its inputs are unchanged) — no sweep needed\n");
     try w.flush();
 }
 

@@ -243,14 +243,40 @@ fn skipsFor(a: std.mem.Allocator, targets: []const []const u8, kids: Kids) ![]co
 
 // ── misc ────────────────────────────────────────────────────────────────────
 
-/// The sweep's files, then the core manifest it reflected against: if the core is regenerated
-/// with a different result afterwards, that line no longer matches the core manifest beside it,
-/// which shows the overlay was swept against an older core.
+/// What a sweep reads from the map, besides the toolchain: the target list and the SKIP lists
+/// come from `nodes.tsv` and `index.tsv`, and `PINNED` names the Zig and target it reflects. A
+/// change anywhere else in the map (attrs, edges, builtins) cannot change the sweep's output, so
+/// it does not need a new sweep.
+pub const inputs = [_][]const u8{ "PINNED", "extracted/nodes.tsv", "derived/index.tsv" };
+
+/// The sweep's files, then its inputs as they were when it ran (`inputs`).
 fn writeManifest(c: Ctx, data_dir: []const u8, out_path: []const u8) !void {
-    var entries: [names.len + 1]manifest.Entry = undefined;
-    for (names, 0..) |name, k| entries[k] = .{ .path = name, .hex = try manifest.sha256File(c.io, c.a, try std.Io.Dir.path.join(c.a, &.{ data_dir, name })) };
-    entries[names.len] = .{ .path = "SHA256SUMS", .hex = try manifest.sha256File(c.io, c.a, try std.Io.Dir.path.join(c.a, &.{ data_dir, "SHA256SUMS" })) };
+    var entries: [names.len + inputs.len]manifest.Entry = undefined;
+    for (names ++ inputs, 0..) |name, k| entries[k] = .{ .path = name, .hex = try manifest.sha256File(c.io, c.a, try std.Io.Dir.path.join(c.a, &.{ data_dir, name })) };
     try manifest.writeManifest(c.io, &entries, out_path);
+}
+
+/// Is the committed depth overlay current for the map in `data_dir`? Null when it is (its
+/// recorded inputs match the files now); otherwise why a sweep is needed. A manifest written
+/// before the inputs were recorded holds the whole core manifest's hash instead, and is current
+/// only while that still matches.
+pub fn sweepNeeded(c: Ctx, data_dir: []const u8) !?[]const u8 {
+    const a = c.a;
+    const bytes = std.Io.Dir.cwd().readFileAlloc(c.io, try std.Io.Dir.path.join(a, &.{ data_dir, "SHA256SUMS.depth" }), a, .unlimited) catch
+        return "there is no depth overlay yet";
+    const recorded = try manifest.parse(a, bytes);
+    var changed: std.ArrayList(u8) = .empty;
+    var any_input = false;
+    for (inputs) |name| {
+        const want = manifest.hexFor(recorded, name) orelse continue;
+        any_input = true;
+        const now = try manifest.sha256File(c.io, a, try std.Io.Dir.path.join(a, &.{ data_dir, name }));
+        if (!std.mem.eql(u8, &now, want)) try changed.print(a, "{s}{s}", .{ if (changed.items.len > 0) ", " else "", name });
+    }
+    if (any_input) return if (changed.items.len == 0) null else try a.print("{s} changed since the last sweep", .{changed.items});
+    const legacy = manifest.hexFor(recorded, "SHA256SUMS") orelse return "the depth manifest records no inputs";
+    const now = try manifest.sha256File(c.io, a, try std.Io.Dir.path.join(a, &.{ data_dir, "SHA256SUMS" }));
+    return if (std.mem.eql(u8, &now, legacy)) null else "the map changed since the last sweep (an older manifest, which records the whole map)";
 }
 
 const mark = util.mark;

@@ -198,8 +198,8 @@ lab book E50 and E51) are the instruments for every change below.
      quote-aware splitter in `parse/text.zig` (`dottedParent`, `lastSeg`, `pathDepth`), used by
      the walker, the index, `util`, `lookup`, the overlays and the depth sweep; tested in
      `src/test/path_test.zig`.
-  2. **Collapsing whitespace**: `sig.collapse` (spaces and tabs) and `parse.text.collapse` (also
-     `\r` `\n`) differ. **G16**.
+  2. **Collapsing whitespace: done** (E61, G16): `sig.collapse` went with the dead `sig.zig`;
+     `parse.text.collapse` is the one left.
   3. **The lookup table's columns**: defined once in `lookup_row.col`, but the writer
      (`lookup.zig`) fills rows by literal number (`row[14] = …`). Part of **E3**.
   4. **Exact-name rank**: `look` drops a builtin's `@`, `map find` does not (**E3**).
@@ -261,19 +261,24 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
-| W5 | Signatures | E1, G16 | `sig.zig`, `parse/text.zig` |
 | W6 | One error path and one exit-code table | E6, E7, G13, G14, G3, G6, G9, G10, G15, D5 | `main.zig`, `args.zig`, every command's exits |
 | W7 | Installing a map | G7 | `std` install |
 | W8 | `deps` | G4, G5 | `pkg.zig` |
-| R4 | The datasheet: table, module pages, `canon` column | D2 | `lookup.zig`, a page writer, `docs.zig` |
+| R4 | The datasheet: table, module pages, `canon` column | D2, G17 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
 R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56), B1 (E58) and the rest of W1 (E59: B4-B8; B3 closed by decision, since the
 self-checks share the one tested splitter on purpose: a second copy is what P1.2 removed) are fixed;
-B1 changed the index, so the Windows depth overlay was re-swept with it (18 min on 2 lanes). The
+W2 (E60) is done: B2 was 37 edges (11 `local` that leave their container and 26 `cross` that do
+not; the label followed the file a name resolved in, not the map), and A3 was not latent: 14
+fake error members from commas in doc comments. A1, A2 and A4 change no row of std and are held
+by fixture tests. B1 changed the index, so the Windows depth overlay was re-swept with it (18 min
+on 2 lanes). A sweep is needed only when what it reads changes: `PINNED`, `nodes.tsv` or
+`index.tsv` (its manifest records them; `zephem std` says whether one is needed, E61). W5 is
+done: `sig.zig`'s display splitter was dead (no map signature carries `///`) and is gone, with
+its second whitespace collapser (E1, G16). The
 Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
 before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.
@@ -282,20 +287,12 @@ to it instead of each choosing an exit code.
 
 - **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
   (16 paths share `*anyopaque`, 7 `[32]u8`). Exclude pointers, slices and arrays from identity.
-- **B2 `local` edges that leave their container.** 11 edges labelled `local` point outside the
-  source's container (a re-exported decl resolves inside its file's private node). Fix the label
-  or the definition in the walker's header.
-- **E1 `sig.zig`'s `///` splitter has nothing to split**: the walker strips comments from
-  signatures, so 0 of 12,832 carry `///`; the "68 signatures carry prose" contract is stale.
-  Remove the dead path or restore the docs it promised.
+- **G17 Parameter docs are not mapped.** The walker drops `///` comments inside a parameter list
+  (about 68 std functions document their parameters that way), so the datasheet cannot show them.
+  Record them as data (found while removing the dead display splitter, E61).
 - **G1 `zephem std --depth N` does nothing**: parsed, validated and printed, never passed to the
   extractor. Remove the flag (and the "depth 24" in the output) or wire it.
 - **G5 Two local packages with the same name collide in `deps`** (both keyed `local-<name>`).
-- **Latent (no wrong row today; fix with a test that builds the case):** **A1** a re-exported
-  namespace loses its file doc; **A2** a re-exported module import becomes a `const` value;
-  **A3** `emitErrMembers` splits raw text on commas (a comment holding a comma makes a fake
-  member); **A4** `sweepImports` walks found files at depth 1, not the importer's depth + 1.
-
 ### Phase 3 — failures that are silent, misleading or crash
 
 - **C5** a probe or run batch that hits OOM or a scratch-write error panics the whole sweep
@@ -350,8 +347,6 @@ to it instead of each choosing an exit code.
   list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
   template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
   fixed in part G.
-- **G16** two whitespace collapsers with different rules (`sig.collapse`, `parse.text.collapse`;
-  P1.2 family 2): one function.
 - **G11** `src/diff.zig`, `src/zmap.zig`, `tools/autodoc-witness/autodoc_dump.zig` and
   `srcdecls.zig` are not `zig fmt` clean (the battery fixture's `f.zig` is left as it is: it is
   test input).

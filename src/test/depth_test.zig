@@ -68,3 +68,51 @@ test "a probe error is attributed to the generated file whatever its separators 
     try testing.expectEqual(@as(?usize, null), depth.genLine("C:\\t\\scratch\\p-0-1-30.zig:12:5", "C:\\t/scratch/p-0-1-3.zig"));
     try testing.expectEqual(@as(?usize, null), depth.genLine("C:\\t\\scratch\\p-0-1-3.zig:x:5", "C:\\t/scratch/p-0-1-3.zig"));
 }
+
+test "a sweep is needed only when its inputs change: PINNED, nodes.tsv, index.tsv" {
+    var ar = std.heap.ArenaAllocator.init(testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = testing.io;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const dir = try tmp.dir.realPathFileAlloc(io, ".", a);
+    var env: std.process.Environ.Map = .init(a);
+    const c: Ctx = .{ .a = a, .io = io, .env = &env };
+    const manifest = @import("zephem").manifest;
+    const sweepNeeded = @import("zephem").depth_cmd.sweepNeeded;
+
+    try tmp.dir.createDirPath(io, "extracted");
+    try tmp.dir.createDirPath(io, "derived");
+    try tmp.dir.writeFile(io, .{ .sub_path = "PINNED", .data = "zig 0.17.1\n" });
+    try tmp.dir.writeFile(io, .{ .sub_path = "extracted/nodes.tsv", .data = "path\tkind\tname\tvis\nr\tns\tr\tpub\n" });
+    try tmp.dir.writeFile(io, .{ .sub_path = "derived/index.tsv", .data = "path\tline\tspan\tdepth\tkind\tn_children\n" });
+    try tmp.dir.writeFile(io, .{ .sub_path = "extracted/attrs.tsv", .data = "path\tattr\tvalue\n" });
+    const hash = struct {
+        fn of(al: std.mem.Allocator, d: []const u8, name: []const u8) ![manifest.hex_len]u8 {
+            return manifest.sha256File(testing.io, al, try std.Io.Dir.path.join(al, &.{ d, name }));
+        }
+    }.of;
+    const man = try std.Io.Dir.path.join(a, &.{ dir, "SHA256SUMS.depth" });
+
+    try testing.expect((try sweepNeeded(c, dir)) != null); // no overlay yet
+
+    // the manifest records its inputs: current until one of them changes
+    var entries: [3]manifest.Entry = undefined;
+    for (&entries, [_][]const u8{ "PINNED", "extracted/nodes.tsv", "derived/index.tsv" }) |*e, n| e.* = .{ .path = n, .hex = try hash(a, dir, n) };
+    try manifest.writeManifest(io, &entries, man);
+    try testing.expectEqual(@as(?[]const u8, null), try sweepNeeded(c, dir));
+    try tmp.dir.writeFile(io, .{ .sub_path = "extracted/attrs.tsv", .data = "path\tattr\tvalue\nr\tdoc\tx\n" });
+    try testing.expectEqual(@as(?[]const u8, null), try sweepNeeded(c, dir)); // attrs are not an input
+    try tmp.dir.writeFile(io, .{ .sub_path = "extracted/nodes.tsv", .data = "path\tkind\tname\tvis\nr\tns\tr\tpub\nr.a\tfn\ta\tpub\n" });
+    const why = (try sweepNeeded(c, dir)) orelse return error.TestExpectedSweep;
+    try testing.expect(std.mem.find(u8, why, "extracted/nodes.tsv") != null);
+
+    // an older manifest records the whole core manifest: current while that still matches
+    try tmp.dir.writeFile(io, .{ .sub_path = "SHA256SUMS", .data = "core v1\n" });
+    const legacy = [_]manifest.Entry{.{ .path = "SHA256SUMS", .hex = try hash(a, dir, "SHA256SUMS") }};
+    try manifest.writeManifest(io, &legacy, man);
+    try testing.expectEqual(@as(?[]const u8, null), try sweepNeeded(c, dir));
+    try tmp.dir.writeFile(io, .{ .sub_path = "SHA256SUMS", .data = "core v2\n" });
+    try testing.expect((try sweepNeeded(c, dir)) != null);
+}
