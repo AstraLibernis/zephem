@@ -169,8 +169,7 @@ pub fn ensure(c: Ctx) !Ensured {
 }
 
 fn exists(c: Ctx, path: []const u8) bool {
-    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
-    return true;
+    return util.exists(c.io, path);
 }
 
 const Built = struct { table: rel.Table, examples: []const u8 };

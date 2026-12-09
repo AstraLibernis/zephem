@@ -2,9 +2,8 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! proc.zig — subprocess + parallelism helpers: the Zig replacement for `^nproc`, `par-each`,
-//! and `^timeout Ns zig run` (`scripts/build_depth.nu`). Phase 0 provides `ncpu` and a plain
-//! `capture` (for `zig env`); the timed sweep primitives (`runTimed`, `parMap`) are added in the
-//! depth phase, where they can be tested against real `zig run` invocations.
+//! and `^timeout Ns zig run` (`scripts/build_depth.nu`): `ncpu`, a plain `capture` (for `zig
+//! env` and the extractor build), and the depth sweep's `runTimed` and `parMap`.
 const std = @import("std");
 
 /// Available logical CPUs (falls back to 1). The adaptive lane count for the data-parallel sweep.

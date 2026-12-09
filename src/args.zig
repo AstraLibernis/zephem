@@ -25,13 +25,18 @@ pub fn isHelp(arg: []const u8) bool {
 pub fn helpRequested(c: Ctx, args: []const []const u8, usage: []const u8) !bool {
     for (args) |a| {
         if (!isHelp(a)) continue;
-        var buf: [4096]u8 = undefined;
-        var w = stdio.stdout().writerStreaming(c.io, &buf);
-        try w.interface.writeAll(usage);
-        try w.interface.flush();
+        try printHelp(c, usage);
         return true;
     }
     return false;
+}
+
+/// Asked-for help is a success: `usage` to stdout. Only a usage ERROR goes to stderr.
+pub fn printHelp(c: Ctx, usage: []const u8) !void {
+    var buf: [4096]u8 = undefined;
+    var w = stdio.stdout().writerStreaming(c.io, &buf);
+    try w.interface.writeAll(usage);
+    try w.interface.flush();
 }
 
 /// Consume the value that must follow `flag`, or reject.
@@ -43,31 +48,16 @@ pub fn helpRequested(c: Ctx, args: []const []const u8, usage: []const u8) !bool 
 /// hazard this module was written to close, wearing a different hat.
 pub fn value(c: Ctx, args: []const []const u8, i: *usize, flag: []const u8, usage: []const u8) []const u8 {
     i.* += 1;
-    if (i.* >= args.len) missingValue(c, flag, usage);
+    if (i.* >= args.len) usageError(c, "zephem: {s} requires a value\n\n", .{flag}, usage);
     return args[i.*];
-}
-
-fn missingValue(c: Ctx, flag: []const u8, usage: []const u8) noreturn {
-    var buf: [4096]u8 = undefined;
-    var w = stdio.stderr().writerStreaming(c.io, &buf);
-    w.interface.print("zephem: {s} requires a value\n\n", .{flag}) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-    w.interface.writeAll(usage) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-    w.interface.flush() catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-    std.process.exit(2);
 }
 
 /// Parse a required numeric flag value, rejecting a non-number instead of silently keeping the
 /// default — `zephem std --depth notanumber` used to regenerate the map at depth 24.
 pub fn intValue(c: Ctx, comptime T: type, args: []const []const u8, i: *usize, flag: []const u8, usage: []const u8) T {
     const raw = value(c, args, i, flag, usage);
-    return std.fmt.parseInt(T, raw, 10) catch {
-        var buf: [4096]u8 = undefined;
-        var w = stdio.stderr().writerStreaming(c.io, &buf);
-        w.interface.print("zephem: {s} expects a number, got: {s}\n\n", .{ flag, raw }) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-        w.interface.writeAll(usage) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-        w.interface.flush() catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
-        std.process.exit(2);
-    };
+    return std.fmt.parseInt(T, raw, 10) catch
+        usageError(c, "zephem: {s} expects a number, got: {s}\n\n", .{ flag, raw }, usage);
 }
 
 /// A diagnostic line to STDERR. Misses, error-usage and unavailability are not results:
@@ -82,9 +72,14 @@ pub fn diag(c: Ctx, comptime fmt: []const u8, fmt_args: anytype) !void {
 
 /// Reject an argument the subcommand did not consume. Exits 2 with usage.
 pub fn reject(c: Ctx, arg: []const u8, usage: []const u8) noreturn {
+    usageError(c, "zephem: unrecognised argument: {s}\n\n", .{arg}, usage);
+}
+
+/// The one way a usage error ends: the message, then `usage`, to stderr; exit 2.
+pub fn usageError(c: Ctx, comptime fmt: []const u8, fmt_args: anytype, usage: []const u8) noreturn {
     var buf: [4096]u8 = undefined;
     var w = stdio.stderr().writerStreaming(c.io, &buf);
-    w.interface.print("zephem: unrecognised argument: {s}\n\n", .{arg}) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
+    w.interface.print(fmt, fmt_args) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
     w.interface.writeAll(usage) catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
     w.interface.flush() catch {}; // zsnag:ok — stderr before exit(2); if it cannot be written there is nowhere left to report
     std.process.exit(2);

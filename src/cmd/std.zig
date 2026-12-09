@@ -96,7 +96,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     _ = try regen(c, src, stage);
     // PINNED: first line the version (consumers read it), second the target triple (the reflect
     // layer is target-scoped — a Windows decl poisons on linux, usize=u64 here, etc.).
-    try writeFileStr(c, try join(c.a, stage, "PINNED"), try c.a.print("zig {s}\ntarget {s}\n", .{ zver, env.target }));
+    try util.writeFile(c.io, try join(c.a, stage, "PINNED"), try c.a.print("zig {s}\ntarget {s}\n", .{ zver, env.target }));
     try report(c, stage, w);
 
     // ── backward: verify ─────────────────────────────────────────────────────
@@ -111,12 +111,11 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     // ── install and record the manifest ──────────────────────────────────────
     const cwd = std.Io.Dir.cwd();
     // A first map for a target (data/std-windows) starts with no folders.
-    try cwd.createDirPath(c.io, try join(c.a, data_dir, "extracted"));
-    try cwd.createDirPath(c.io, try join(c.a, data_dir, "derived"));
+    try util.makeMapDirs(c.io, c.a, data_dir);
     for (names ++ [_][]const u8{"PINNED"}) |name| {
         try cwd.copyFile(try join(c.a, stage, name), cwd, try join(c.a, data_dir, name), c.io, .{});
     }
-    try writeManifest(c, data_dir, try join(c.a, data_dir, "SHA256SUMS"));
+    try manifest.writeFor(c.io, c.a, data_dir, &names, try join(c.a, data_dir, "SHA256SUMS"));
     try w.writeAll("build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.\n");
     try w.flush();
 }
@@ -130,15 +129,13 @@ fn langrefPath(c: Ctx, env: toolchain.Env) ?[]const u8 {
     const lib = std.Io.Dir.path.dirname(env.std_dir) orelse return null;
     const prefix = std.Io.Dir.path.dirname(lib) orelse return null;
     const p = std.Io.Dir.path.join(c.a, &.{ prefix, "doc", "langref.html" }) catch return null;
-    std.Io.Dir.cwd().access(c.io, p, .{}) catch return null;
-    return p;
+    return if (util.exists(c.io, p)) p else null;
 }
 
 /// Regenerate the datasets into `out_dir`. The single build path, shared by the normal build
 /// and --check, so they cannot diverge.
 fn regen(c: Ctx, src: Sources, out_dir: []const u8) !void {
-    try std.Io.Dir.cwd().createDirPath(c.io, try join(c.a, out_dir, "extracted"));
-    try std.Io.Dir.cwd().createDirPath(c.io, try join(c.a, out_dir, "derived"));
+    try util.makeMapDirs(c.io, c.a, out_dir);
     const nodes = try join(c.a, out_dir, "extracted/nodes.tsv");
     const edges = try join(c.a, out_dir, "extracted/edges.tsv");
     const attrs = try join(c.a, out_dir, "extracted/attrs.tsv");
@@ -182,38 +179,16 @@ fn runChecked(c: Ctx, argv_: []const []const u8, what: []const u8) !void {
 /// The forward-build stats line, re-reading the datasets the way `build_std.nu` did.
 fn report(c: Ctx, data_dir: []const u8, w: *std.Io.Writer) !void {
     const nodes = try rel.load(c.a, c.io, try join(c.a, data_dir, "extracted/nodes.tsv"));
-    const ki = nodes.col("kind");
-    const vi = nodes.col("vis");
-    var files: usize = 0;
-    var priv: usize = 0;
-    for (nodes.rows) |r| {
-        if (std.mem.eql(u8, r[ki], "ns")) files += 1;
-        if (std.mem.eql(u8, r[vi], "priv")) priv += 1;
-    }
-    try w.print("           rows: {d}   files: {d}   private: {d}\n", .{ nodes.rows.len, files, priv });
+    try w.print("           rows: {d}   files: {d}   private: {d}\n", .{ nodes.rows.len, nodes.count("kind", "ns"), nodes.count("vis", "priv") });
 
     const attrs = try rel.load(c.a, c.io, try join(c.a, data_dir, "extracted/attrs.tsv"));
-    const ai = attrs.col("attr");
-    var doc: usize = 0;
-    var sig: usize = 0;
-    var value: usize = 0;
-    var example: usize = 0;
-    for (attrs.rows) |r| {
-        const av = r[ai];
-        if (std.mem.eql(u8, av, "doc")) doc += 1 else if (std.mem.eql(u8, av, "sig")) sig += 1 else if (std.mem.eql(u8, av, "value")) value += 1 else if (std.mem.eql(u8, av, "example")) example += 1;
-    }
-    try w.print("[attrs]    {d} rows — doc {d} · sig {d} · value {d} · example {d}\n", .{ attrs.rows.len, doc, sig, value, example });
+    try w.print("[attrs]    {d} rows — doc {d} · sig {d} · value {d} · example {d}\n", .{
+        attrs.rows.len, attrs.count("attr", "doc"), attrs.count("attr", "sig"), attrs.count("attr", "value"), attrs.count("attr", "example"),
+    });
 
     const bt = try rel.load(c.a, c.io, try join(c.a, data_dir, "extracted/builtins.tsv"));
-    const bs = bt.col("sig");
-    const be = bt.col("example");
-    var documented: usize = 0;
-    var examples: usize = 0;
-    for (bt.rows) |r| {
-        if (r[bs].len > 0) documented += 1;
-        if (r[be].len > 0) examples += 1;
-    }
-    try w.print("[builtins] {d} builtins — {d} documented in langref · {d} with an example\n", .{ bt.rows.len, documented, examples });
+    const n = bt.rows.len;
+    try w.print("[builtins] {d} builtins — {d} documented in langref · {d} with an example\n", .{ n, n - bt.count("sig", ""), n - bt.count("example", "") });
 }
 
 // ── --check: reproducibility ────────────────────────────────────────────────
@@ -260,13 +235,3 @@ fn proveReproducible(c: Ctx, src: Sources, data_dir: []const u8, zver: []const u
 
 const mark = util.mark;
 const join = util.join;
-
-fn writeManifest(c: Ctx, data_dir: []const u8, out_path: []const u8) !void {
-    var entries: [names.len]manifest.Entry = undefined;
-    for (names, 0..) |name, k| entries[k] = .{ .path = name, .hex = try manifest.sha256File(c.io, c.a, try join(c.a, data_dir, name)) };
-    try manifest.writeManifest(c.io, &entries, out_path);
-}
-
-fn writeFileStr(c: Ctx, path: []const u8, bytes: []const u8) !void {
-    return util.writeFile(c.io, path, bytes);
-}

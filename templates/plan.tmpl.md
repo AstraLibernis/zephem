@@ -176,7 +176,7 @@ the files they hand over.
 | **D. derived tables** | `overlays.zig` + `overlays/*`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
 | **E. search** | `lookup`, `redirect`, `zlook`, `zmap`, `sig`, `query` | 22k | answers + exit codes | every query reads the whole 17.7 MB `lookup.tsv`; measure on the tablet, then consider a compact index or a memory-mapped file. `lookup.tsv` is a contract with zcanon, which reads it directly |
 | **F. versions** | `snapshot`, `diff.zig` | 18k | frozen folders, change reports | `diff.zig` is 1,410 lines (one 245-line `report`); the independent Python checker (`zchecks`) is the oracle for a rebuild; regenerate 0.16.0 / 0.17.0 so they carry field rows |
-| **G. plumbing** | `main`, `args`, `ctx`, `vars`, `toolchain`, `util`, `stdio`, `manifest`, `cmd/std`, `cmd/deps`, `pkg`, `docs`, `build.zig` | 25k | - | low tuning value: one review pass for Nushell-port leftovers and duplication |
+| **G. plumbing** | `main`, `args`, `ctx`, `vars`, `toolchain`, `util`, `stdio`, `manifest`, `cmd/std`, `cmd/deps`, `pkg`, `docs`, `build.zig` | 25k | - | low tuning value: one review pass for Nushell-port leftovers and duplication (done 2026-12-09, see Part G — status) |
 | **H. tests** | `src/test/*`, `cmd/test` | 10k | - | travels with the part it tests |
 
 **Method, per part (one part per session).**
@@ -444,6 +444,57 @@ deterministic); `zig build test` and `zig build verify` pass.
 - **Docs say `data/versions/`** in `snapshot.zig`'s header and `versionDir`'s comment; on Windows
   it is `data/versions-windows/` (the usage text has it right).
 - **0.16.0 and 0.17.0 carry no field rows** (already listed: regenerate them, deferred).
+
+### Part G — status
+
+**Reorganised 2026-12-09, proven byte-identical.** Small already (~1,900 lines), so no file
+split: the copies were merged instead. `args.usageError` is the one way a usage error ends
+(four copies of "message + usage to stderr, exit 2" in `args` and `main`), `args.printHelp` the
+one way help is printed (two copies). `util.exists` (two private copies and four inline
+`access` checks), `util.makeMapDirs` (three copies), `manifest.writeFor` (hash a list of files
+into a manifest: `std` and `deps`), `relation.Table.count` (the `docs` counter, now also `std`'s
+report, which had its own counting loops). `vars.depModuleDirs` is the one walk over
+`data/deps/<pkg>/<module>/` (it was written twice, in `vars.depMaps` and `deps.otherVersions`).
+The `docs` token table goes through a small builder (`num` / `raw` / `str`) instead of 80
+`try add(&list, a, …, try commafy(a, …))` lines. `build.zig` has one test list with a `tsan`
+flag instead of two lists. Unused code removed: `toolchain.stdRoot`, `toolchain.version`,
+`vars.dataFile`, and the one-line wrappers in `std`/`docs`. Stale comments fixed (`main`'s step
+list named a `check` step that is now `verify`; `proc`'s header described an unfinished phase).
+
+Proof: a 924-line battery (every command's help, every usage error, queries with their exit
+codes, the `$ZEPHEM_*` overrides, running from another directory and from inside another Zig
+project, `docs --check`, `docs`, `std --check`, `std` in place plus the map's hashes, `deps` on
+a fixture project with local, fetched, missing, transitive, module-less and build-less packages
+and an older version to replace, the dependency maps' hashes, `lookup` with and without them,
+`test`) is byte-identical before and after (and twice before, so it is deterministic); `zig
+build test` and `zig build verify` pass.
+
+### Part G — found in the 2026-12-09 review (noted, not fixed)
+
+- **`zephem std --depth N` does nothing.** It is parsed, validated and printed ("depth 24"),
+  but never reaches the extractor (`parse/main.zig` takes exactly four paths). A Nushell-port
+  leftover; the usage still offers it.
+- **Nushell names in the output:** `std` reports as `build_std:`, `docs` as `arch:` (after
+  `build_std.nu` / `build_arch.nu`).
+- **`$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`**, with no
+  file named. Also, with that override the docs read one map but are still written under
+  `data/std/`.
+- **`deps` hides unparsable manifests:** a dependency's `build.zig.zon` that does not parse is
+  skipped silently (`catch &.{}`), so its own dependencies vanish; a `build.zig` that does not
+  parse is reported as "exports no module", which is the wrong reason.
+- **Two local packages with the same name collide in `deps`:** both are keyed `local-<name>`,
+  so the second overwrites the first's map.
+- **`std --check` with a dataset file missing fails with a raw error** (it hashes the committed
+  files before it looks for `SHA256SUMS`), not the "run `zephem std` first" message.
+- **`std` installs file by file, then writes the manifest:** an interruption in between leaves
+  a map whose `SHA256SUMS` describes the previous files.
+- **`main`'s usage says `snapshot` freezes into `data/versions/`**; on Windows it is
+  `data/versions-windows/` (the Part F docs finding, in the top-level help too).
+- **An unknown command prints the usage with no "unknown command" line** (unlike an unknown
+  flag, which names it).
+- **`args.value` accepts a flag as a value:** `depth --only --commit` takes `--commit` as the
+  `--only` argument.
+- **`src/diff.zig` and `src/zmap.zig` are not `zig fmt` clean** (already so at 17cdbfe).
 
 ## The parser (shape model) vs organisation (derive)
 

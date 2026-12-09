@@ -26,6 +26,22 @@ const pages = [_]Page{
 
 const Sub = struct { key: []const u8, val: []const u8 };
 
+/// The @@TOKEN@@ table under construction: `num` commafies (12,345), `raw` does not.
+const Subs = struct {
+    a: std.mem.Allocator,
+    list: std.ArrayList(Sub) = .empty,
+
+    fn str(s: *Subs, key: []const u8, val: []const u8) !void {
+        try s.list.append(s.a, .{ .key = key, .val = val });
+    }
+    fn num(s: *Subs, key: []const u8, n: usize) !void {
+        try s.str(key, try commafy(s.a, n));
+    }
+    fn raw(s: *Subs, key: []const u8, n: usize) !void {
+        try s.str(key, try s.a.print("{d}", .{n}));
+    }
+};
+
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
         \\usage: zephem docs [--check]
@@ -52,7 +68,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     for (pages) |p| {
         const tmpl = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.repoFile(c, p.tmpl), a, .unlimited);
         var md: []const u8 = tmpl;
-        for (subs) |s| md = try replaceAll(a, md, s.key, s.val);
+        for (subs) |s| md = try util.replaceAll(a, md, s.key, s.val);
         const banner = try a.print("<!-- GENERATED from {s} by `zephem docs` — edit the template, not this file. -->\n", .{p.tmpl});
         const content = try std.mem.concat(a, u8, &.{ banner, md });
 
@@ -76,7 +92,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
                 ok = false;
             }
         } else {
-            try writeBytes(c, out_path, content);
+            try util.writeFile(c.io, out_path, content);
             try w.print("  ✓ {s}\n", .{p.out});
         }
     }
@@ -106,41 +122,41 @@ fn computeSubs(c: Ctx) ![]const Sub {
     const resolved = try load(c, dir, "extracted/resolved.tsv");
 
     const n = nodes.rows.len;
-    const priv = eqCount(nodes, "vis", "priv");
-    const files = eqCount(nodes, "kind", "ns");
-    const fields = eqCount(nodes, "kind", "field") + eqCount(nodes, "kind", "tag");
+    const priv = nodes.count("vis", "priv");
+    const files = nodes.count("kind", "ns");
+    const fields = nodes.count("kind", "field") + nodes.count("kind", "tag");
     const maxdepth = maxInt(index, "depth");
 
-    const a_doc = eqCount(attrs, "attr", "doc");
-    const a_sig = eqCount(attrs, "attr", "sig");
-    const a_val = eqCount(attrs, "attr", "value");
-    const a_loc = eqCount(attrs, "attr", "loc");
-    const a_ex = eqCount(attrs, "attr", "example");
+    const a_doc = attrs.count("attr", "doc");
+    const a_sig = attrs.count("attr", "sig");
+    const a_val = attrs.count("attr", "value");
+    const a_loc = attrs.count("attr", "loc");
+    const a_ex = attrs.count("attr", "example");
 
-    const e_local = eqCount(edges, "scope", "local");
-    const e_cross = eqCount(edges, "scope", "cross");
-    const e_prim = eqCount(edges, "scope", "primitive");
-    const e_gen = eqCount(edges, "scope", "generic");
-    const e_mod = eqCount(edges, "scope", "module");
-    const e_inl = eqCount(edges, "scope", "inline");
-    const e_unres = eqCount(edges, "scope", "unresolved");
+    const e_local = edges.count("scope", "local");
+    const e_cross = edges.count("scope", "cross");
+    const e_prim = edges.count("scope", "primitive");
+    const e_gen = edges.count("scope", "generic");
+    const e_mod = edges.count("scope", "module");
+    const e_inl = edges.count("scope", "inline");
+    const e_unres = edges.count("scope", "unresolved");
     const e_res = e_local + e_cross + e_prim + e_gen;
 
     const dc_total = doccov.rows.len;
-    const dc_doc = eqCount(doccov, "documented", "yes");
+    const dc_doc = doccov.count("documented", "yes");
     const dc_pct = pct(dc_doc, dc_total);
 
-    const cc_both = eqCount(callcard, "witness", "both");
-    const cc_parser = eqCount(callcard, "witness", "parser-only");
-    const cc_reflect = eqCount(callcard, "witness", "reflect-only");
+    const cc_both = callcard.count("witness", "both");
+    const cc_parser = callcard.count("witness", "parser-only");
+    const cc_reflect = callcard.count("witness", "reflect-only");
 
-    const con_ro = eqCount(consensus, "origin", "read-only");
-    const con_run = eqCount(consensus, "origin", "run-only");
-    const con_rr = eqCount(consensus, "origin", "read+run");
+    const con_ro = consensus.count("origin", "read-only");
+    const con_run = consensus.count("origin", "run-only");
+    const con_rr = consensus.count("origin", "read+run");
 
     const canon_families = try distinctCount(a, canon, "canon");
     // PINNED's first line is the version stamp (`zig X.Y.Z`); the second is the target triple.
-    const pinned_raw = try load_raw(c, dir, "PINNED");
+    const pinned_raw = try std.Io.Dir.cwd().readFileAlloc(c.io, try util.join(a, dir, "PINNED"), a, .unlimited);
     const pinned = std.mem.trim(u8, std.mem.sliceTo(pinned_raw, '\n'), " \t\r");
     // PINNED's second line is `target <triple>`; @@TARGET@@ is its arch-os prefix (e.g. x86_64-linux).
     const pinned_target = blk: {
@@ -150,106 +166,92 @@ fn computeSubs(c: Ctx) ![]const Sub {
         break :blk std.mem.sliceTo(after, '.');
     };
 
-    var list: std.ArrayList(Sub) = .empty;
-    const add = struct {
-        fn f(l: *std.ArrayList(Sub), al: std.mem.Allocator, key: []const u8, val: []const u8) !void {
-            try l.append(al, .{ .key = key, .val = val });
-        }
-    }.f;
+    var s: Subs = .{ .a = a };
 
-    try add(&list, a, "@@ZIG@@", pinned);
-    try add(&list, a, "@@TARGET@@", pinned_target);
-    try add(&list, a, "@@N_NODES@@", try commafy(a, n));
-    try add(&list, a, "@@N_PUB@@", try commafy(a, n - priv));
-    try add(&list, a, "@@N_PRIV@@", try commafy(a, priv));
-    try add(&list, a, "@@N_FILES@@", try commafy(a, files));
-    try add(&list, a, "@@MAXDEPTH@@", try intStr(a, maxdepth));
-    try add(&list, a, "@@N_RESOLVED@@", try commafy(a, resolved.rows.len));
-    try add(&list, a, "@@N_RES_CONT@@", try commafy(a, eqCount(status, "status", "resolved")));
-    try add(&list, a, "@@N_POISON@@", try commafy(a, poison.rows.len));
-    try add(&list, a, "@@N_POISON_CONT@@", try commafy(a, eqCount(status, "status", "poison")));
-    try add(&list, a, "@@N_DECL_POISON@@", try commafy(a, poison.rows.len - eqCount(status, "status", "poison")));
-    try add(&list, a, "@@N_PARTIAL@@", try commafy(a, eqCount(status, "status", "partial")));
-    try add(&list, a, "@@N_PRIVATE@@", try commafy(a, eqCount(status, "status", "private")));
-    try add(&list, a, "@@N_SKIPPED@@", try commafy(a, eqCount(status, "status", "skipped")));
-    try add(&list, a, "@@N_INDEX@@", try commafy(a, index.rows.len));
-    try add(&list, a, "@@N_ATTRS@@", try commafy(a, attrs.rows.len));
-    try add(&list, a, "@@N_SIGS@@", try commafy(a, a_sig));
-    try add(&list, a, "@@N_DOCS@@", try commafy(a, a_doc));
-    try add(&list, a, "@@N_VALUES@@", try commafy(a, a_val));
-    try add(&list, a, "@@N_LOC@@", try commafy(a, a_loc));
-    try add(&list, a, "@@N_EXAMPLES@@", try commafy(a, a_ex));
-    try add(&list, a, "@@N_MOD@@", try commafy(a, eqCount(attrs, "attr", "mod")));
-    try add(&list, a, "@@N_ERRMEMBER@@", try commafy(a, eqCount(attrs, "attr", "errmember")));
-    try add(&list, a, "@@N_TYPES@@", try commafy(a, eqCount(attrs, "attr", "type")));
-    try add(&list, a, "@@N_WHEN@@", try commafy(a, eqCount(attrs, "attr", "when")));
-    try add(&list, a, "@@N_FIELDS@@", try commafy(a, fields));
-    try add(&list, a, "@@N_EDGES@@", try commafy(a, edges.rows.len));
-    try add(&list, a, "@@N_BUILTINS@@", try commafy(a, builtins.rows.len));
-    try add(&list, a, "@@N_BUILTINS_UNDOC@@", try commafy(a, eqCount(builtins, "sig", "")));
-    try add(&list, a, "@@N_BUILTINS_DOC@@", try commafy(a, builtins.rows.len - eqCount(builtins, "sig", "")));
-    try add(&list, a, "@@N_BUILTINS_EX@@", try commafy(a, builtins.rows.len - eqCount(builtins, "example", "")));
-    try add(&list, a, "@@N_HASTYPE@@", try commafy(a, eqCount(edges, "type", "has_type")));
-    try add(&list, a, "@@N_ALIASEDGE@@", try commafy(a, eqCount(edges, "type", "alias")));
-    try add(&list, a, "@@N_ERRSET@@", try commafy(a, eqCount(edges, "type", "error_set")));
-    try add(&list, a, "@@N_IMPORTS@@", try commafy(a, eqCount(edges, "type", "imports")));
-    try add(&list, a, "@@N_DELEGATES@@", try commafy(a, eqCount(edges, "type", "delegates")));
-    try add(&list, a, "@@N_INSTANTIATES@@", try commafy(a, eqCount(edges, "type", "instantiates")));
-    try add(&list, a, "@@E_LOCAL@@", try commafy(a, e_local));
-    try add(&list, a, "@@E_CROSS@@", try commafy(a, e_cross));
-    try add(&list, a, "@@E_PRIM@@", try commafy(a, e_prim));
-    try add(&list, a, "@@E_MODULE@@", try commafy(a, e_mod));
-    try add(&list, a, "@@E_GENERIC@@", try commafy(a, e_gen));
-    try add(&list, a, "@@E_INLINE@@", try commafy(a, e_inl));
-    try add(&list, a, "@@E_UNRES@@", try commafy(a, e_unres));
-    try add(&list, a, "@@E_RESOLVED@@", try commafy(a, e_res));
-    try add(&list, a, "@@E_RESOLVED_PCT@@", try intStr(a, pct(e_res, e_res + e_unres)));
-    try add(&list, a, "@@N_FN@@", try commafy(a, eqCount(nodes, "kind", "fn")));
-    try add(&list, a, "@@N_NSREF@@", try commafy(a, eqCount(nodes, "kind", "nsref")));
-    try add(&list, a, "@@N_NODES_RAW@@", try intStr(a, n));
-    try add(&list, a, "@@N_PRIV_RAW@@", try intStr(a, priv));
-    try add(&list, a, "@@N_INDEX_RAW@@", try intStr(a, index.rows.len));
-    try add(&list, a, "@@N_ATTRS_RAW@@", try intStr(a, attrs.rows.len));
-    try add(&list, a, "@@N_EDGES_RAW@@", try intStr(a, edges.rows.len));
-    try add(&list, a, "@@E_RESOLVED_RAW@@", try intStr(a, e_res));
-    try add(&list, a, "@@E_UNRES_RAW@@", try intStr(a, e_unres));
-    try add(&list, a, "@@A_DOC_RAW@@", try intStr(a, a_doc));
-    try add(&list, a, "@@A_SIG_RAW@@", try intStr(a, a_sig));
-    try add(&list, a, "@@A_VAL_RAW@@", try intStr(a, a_val));
-    try add(&list, a, "@@A_EX_RAW@@", try intStr(a, a_ex));
-    try add(&list, a, "@@CRYPTO_LINE@@", try lookupCell(a, index, "path", "std.crypto", "line"));
-    try add(&list, a, "@@CRYPTO_SPAN@@", try lookupCell(a, index, "path", "std.crypto", "span"));
-    try add(&list, a, "@@N_CANON@@", try commafy(a, canon.rows.len));
-    try add(&list, a, "@@CANON_FAMILIES@@", try commafy(a, canon_families));
-    try add(&list, a, "@@N_CONSENSUS@@", try commafy(a, consensus.rows.len));
-    try add(&list, a, "@@CON_RR@@", try commafy(a, con_rr));
-    try add(&list, a, "@@CON_RUNONLY@@", try commafy(a, con_run));
-    try add(&list, a, "@@CON_READONLY@@", try commafy(a, con_ro));
-    try add(&list, a, "@@DOC_DOCUMENTED@@", try commafy(a, dc_doc));
-    try add(&list, a, "@@DOC_UNDOC@@", try commafy(a, dc_total - dc_doc));
-    try add(&list, a, "@@DOC_PCT@@", try intStr(a, dc_pct));
-    try add(&list, a, "@@DOC_UNDOC_PCT@@", try intStr(a, 100 - dc_pct));
-    try add(&list, a, "@@N_SIGSHAPE@@", try commafy(a, sigshape.rows.len));
-    try add(&list, a, "@@SIG_METHODS@@", try commafy(a, eqCount(sigshape, "first_param", "self")));
-    try add(&list, a, "@@SIG_IO@@", try commafy(a, eqCount(sigshape, "io", "yes")));
-    try add(&list, a, "@@SIG_GENERIC@@", try commafy(a, eqCount(sigshape, "generic", "yes")));
-    try add(&list, a, "@@N_CALLCARD@@", try commafy(a, callcard.rows.len));
-    try add(&list, a, "@@CC_BOTH@@", try commafy(a, cc_both));
-    try add(&list, a, "@@CC_PARSER@@", try commafy(a, cc_parser));
-    try add(&list, a, "@@CC_REFLECT@@", try commafy(a, cc_reflect));
-    return list.toOwnedSlice(a);
+    try s.str("@@ZIG@@", pinned);
+    try s.str("@@TARGET@@", pinned_target);
+    try s.num("@@N_NODES@@", n);
+    try s.num("@@N_PUB@@", n - priv);
+    try s.num("@@N_PRIV@@", priv);
+    try s.num("@@N_FILES@@", files);
+    try s.raw("@@MAXDEPTH@@", maxdepth);
+    try s.num("@@N_RESOLVED@@", resolved.rows.len);
+    try s.num("@@N_RES_CONT@@", status.count("status", "resolved"));
+    try s.num("@@N_POISON@@", poison.rows.len);
+    try s.num("@@N_POISON_CONT@@", status.count("status", "poison"));
+    try s.num("@@N_DECL_POISON@@", poison.rows.len - status.count("status", "poison"));
+    try s.num("@@N_PARTIAL@@", status.count("status", "partial"));
+    try s.num("@@N_PRIVATE@@", status.count("status", "private"));
+    try s.num("@@N_SKIPPED@@", status.count("status", "skipped"));
+    try s.num("@@N_INDEX@@", index.rows.len);
+    try s.num("@@N_ATTRS@@", attrs.rows.len);
+    try s.num("@@N_SIGS@@", a_sig);
+    try s.num("@@N_DOCS@@", a_doc);
+    try s.num("@@N_VALUES@@", a_val);
+    try s.num("@@N_LOC@@", a_loc);
+    try s.num("@@N_EXAMPLES@@", a_ex);
+    try s.num("@@N_MOD@@", attrs.count("attr", "mod"));
+    try s.num("@@N_ERRMEMBER@@", attrs.count("attr", "errmember"));
+    try s.num("@@N_TYPES@@", attrs.count("attr", "type"));
+    try s.num("@@N_WHEN@@", attrs.count("attr", "when"));
+    try s.num("@@N_FIELDS@@", fields);
+    try s.num("@@N_EDGES@@", edges.rows.len);
+    try s.num("@@N_BUILTINS@@", builtins.rows.len);
+    try s.num("@@N_BUILTINS_UNDOC@@", builtins.count("sig", ""));
+    try s.num("@@N_BUILTINS_DOC@@", builtins.rows.len - builtins.count("sig", ""));
+    try s.num("@@N_BUILTINS_EX@@", builtins.rows.len - builtins.count("example", ""));
+    try s.num("@@N_HASTYPE@@", edges.count("type", "has_type"));
+    try s.num("@@N_ALIASEDGE@@", edges.count("type", "alias"));
+    try s.num("@@N_ERRSET@@", edges.count("type", "error_set"));
+    try s.num("@@N_IMPORTS@@", edges.count("type", "imports"));
+    try s.num("@@N_DELEGATES@@", edges.count("type", "delegates"));
+    try s.num("@@N_INSTANTIATES@@", edges.count("type", "instantiates"));
+    try s.num("@@E_LOCAL@@", e_local);
+    try s.num("@@E_CROSS@@", e_cross);
+    try s.num("@@E_PRIM@@", e_prim);
+    try s.num("@@E_MODULE@@", e_mod);
+    try s.num("@@E_GENERIC@@", e_gen);
+    try s.num("@@E_INLINE@@", e_inl);
+    try s.num("@@E_UNRES@@", e_unres);
+    try s.num("@@E_RESOLVED@@", e_res);
+    try s.raw("@@E_RESOLVED_PCT@@", pct(e_res, e_res + e_unres));
+    try s.num("@@N_FN@@", nodes.count("kind", "fn"));
+    try s.num("@@N_NSREF@@", nodes.count("kind", "nsref"));
+    try s.raw("@@N_NODES_RAW@@", n);
+    try s.raw("@@N_PRIV_RAW@@", priv);
+    try s.raw("@@N_INDEX_RAW@@", index.rows.len);
+    try s.raw("@@N_ATTRS_RAW@@", attrs.rows.len);
+    try s.raw("@@N_EDGES_RAW@@", edges.rows.len);
+    try s.raw("@@E_RESOLVED_RAW@@", e_res);
+    try s.raw("@@E_UNRES_RAW@@", e_unres);
+    try s.raw("@@A_DOC_RAW@@", a_doc);
+    try s.raw("@@A_SIG_RAW@@", a_sig);
+    try s.raw("@@A_VAL_RAW@@", a_val);
+    try s.raw("@@A_EX_RAW@@", a_ex);
+    try s.str("@@CRYPTO_LINE@@", try lookupCell(a, index, "path", "std.crypto", "line"));
+    try s.str("@@CRYPTO_SPAN@@", try lookupCell(a, index, "path", "std.crypto", "span"));
+    try s.num("@@N_CANON@@", canon.rows.len);
+    try s.num("@@CANON_FAMILIES@@", canon_families);
+    try s.num("@@N_CONSENSUS@@", consensus.rows.len);
+    try s.num("@@CON_RR@@", con_rr);
+    try s.num("@@CON_RUNONLY@@", con_run);
+    try s.num("@@CON_READONLY@@", con_ro);
+    try s.num("@@DOC_DOCUMENTED@@", dc_doc);
+    try s.num("@@DOC_UNDOC@@", dc_total - dc_doc);
+    try s.raw("@@DOC_PCT@@", dc_pct);
+    try s.raw("@@DOC_UNDOC_PCT@@", 100 - dc_pct);
+    try s.num("@@N_SIGSHAPE@@", sigshape.rows.len);
+    try s.num("@@SIG_METHODS@@", sigshape.count("first_param", "self"));
+    try s.num("@@SIG_IO@@", sigshape.count("io", "yes"));
+    try s.num("@@SIG_GENERIC@@", sigshape.count("generic", "yes"));
+    try s.num("@@N_CALLCARD@@", callcard.rows.len);
+    try s.num("@@CC_BOTH@@", cc_both);
+    try s.num("@@CC_PARSER@@", cc_parser);
+    try s.num("@@CC_REFLECT@@", cc_reflect);
+    return s.list.toOwnedSlice(a);
 }
 
 // ── stat helpers ─────────────────────────────────────────────────────────────
-
-fn eqCount(t: rel.Table, col: []const u8, val: []const u8) usize {
-    const ci = t.col(col);
-    var n: usize = 0;
-    for (t.rows) |r| {
-        if (std.mem.eql(u8, r[ci], val)) n += 1;
-    }
-    return n;
-}
 
 fn maxInt(t: rel.Table, col: []const u8) usize {
     const ci = t.col(col);
@@ -304,18 +306,6 @@ fn commafy(a: std.mem.Allocator, n: usize) ![]const u8 {
     return out[0..oi];
 }
 
-fn intStr(a: std.mem.Allocator, n: usize) ![]const u8 {
-    return a.print("{d}", .{n});
-}
-
-const replaceAll = util.replaceAll;
-
 fn load(c: Ctx, dir: []const u8, rel_path: []const u8) !rel.Table {
     return rel.load(c.a, c.io, try std.Io.Dir.path.join(c.a, &.{ dir, rel_path }));
-}
-fn load_raw(c: Ctx, dir: []const u8, rel_path: []const u8) ![]u8 {
-    return std.Io.Dir.cwd().readFileAlloc(c.io, try std.Io.Dir.path.join(c.a, &.{ dir, rel_path }), c.a, .unlimited);
-}
-fn writeBytes(c: Ctx, path: []const u8, bytes: []const u8) !void {
-    return util.writeFile(c.io, path, bytes);
 }

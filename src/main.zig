@@ -4,7 +4,7 @@
 //! zephem — one binary, many subcommands. Pointed at Zig's std, it regenerates and self-checks
 //! the queryable map, and serves lookups over it. This dispatcher builds the ambient `Ctx`
 //! (allocator · io · env) and hands off to the subcommand. Everything is built BY Zig: `build.zig`
-//! exposes `zig build std/depth/overlays/docs/lookup/snapshot/diff/check/depth-check/test/smoke` over
+//! exposes `zig build std/depth/overlays/docs/lookup/snapshot/diff/verify/depth-check/test/smoke` over
 //! this binary.
 const std = @import("std");
 const stdio = @import("stdio.zig");
@@ -49,9 +49,9 @@ pub fn main(init: std.process.Init) !void {
     const c = Ctx{ .a = arena, .io = init.io, .env = init.environ_map };
     const args = try init.minimal.args.toSlice(arena);
 
-    if (args.len < 2) return fail(c, usage);
+    if (args.len < 2) argv.usageError(c, "", .{}, usage);
     const cmd = args[1];
-    if (argv.isHelp(cmd) or std.mem.eql(u8, cmd, "help")) return help(c);
+    if (argv.isHelp(cmd) or std.mem.eql(u8, cmd, "help")) return argv.printHelp(c, usage);
     const rest = args[2..];
 
     if (std.mem.eql(u8, cmd, "std")) return cmd_std.run(c, rest);
@@ -66,7 +66,7 @@ pub fn main(init: std.process.Init) !void {
     if (std.mem.eql(u8, cmd, "map")) return runWithStdout(c, zmap.run, rest);
     if (std.mem.eql(u8, cmd, "test")) return cmd_test.run(c, rest);
 
-    return fail(c, usage);
+    argv.usageError(c, "", .{}, usage);
 }
 
 /// Run a query subcommand that writes to a caller-supplied writer, wiring it to stdout, and
@@ -83,21 +83,4 @@ fn runWithStdout(c: Ctx, comptime f: fn (Ctx, []const []const u8, *std.Io.Writer
     const outcome = try f(c, args, &ow.interface);
     try ow.interface.flush();
     if (outcome != .hit) std.process.exit(outcome.code());
-}
-
-/// Asked-for help is a success: usage to stdout, exit 0. Only a missing or unknown command is
-/// a usage error (stderr, exit 2).
-fn help(c: Ctx) !void {
-    var buf: [1024]u8 = undefined;
-    var w = stdio.stdout().writerStreaming(c.io, &buf);
-    try w.interface.writeAll(usage);
-    try w.interface.flush();
-}
-
-fn fail(c: Ctx, msg: []const u8) !void {
-    var buf: [1024]u8 = undefined;
-    var w = stdio.stderr().writerStreaming(c.io, &buf);
-    try w.interface.writeAll(msg);
-    try w.interface.flush();
-    std.process.exit(2);
 }

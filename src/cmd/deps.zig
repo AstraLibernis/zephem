@@ -81,18 +81,18 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             try std.Io.Dir.path.resolveAlloc(a, &.{ p.manifest_dir, p.dep.path.? });
         if ((try seen.getOrPut(dir)).found_existing) continue;
 
-        if (!exists(c, dir)) {
+        if (!util.exists(c.io, dir)) {
             try w.print("  {s}: not fetched — run `zig build --fetch` in {s}\n", .{ p.dep.name, project });
             problems += 1;
             continue;
         }
         // its own dependencies
-        const sub_zon = try std.Io.Dir.path.join(a, &.{ dir, "build.zig.zon" });
+        const sub_zon = try join(a, dir, "build.zig.zon");
         if (std.Io.Dir.cwd().readFileAllocOptions(c.io, sub_zon, a, .unlimited, .of(u8), 0)) |bytes| {
             for (pkg.depsOf(a, bytes) catch &.{}) |d| try queue.append(a, .{ .dep = d, .manifest_dir = dir });
         } else |_| {}
 
-        const build_zig = try std.Io.Dir.path.join(a, &.{ dir, "build.zig" });
+        const build_zig = try join(a, dir, "build.zig");
         const build_src = std.Io.Dir.cwd().readFileAllocOptions(c.io, build_zig, a, .unlimited, .of(u8), 0) catch {
             try w.print("  {s}: no build.zig — nothing exported to map\n", .{p.dep.name});
             continue;
@@ -106,13 +106,13 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         // One version per package: a map of the same package under another hash (an older
         // fetch) would answer for the same paths (`clap.parse`) and `map doc` would pick one
         // silently. It is replaced.
-        for (try otherVersions(c, out_root, p.dep.name, key)) |old| {
-            try std.Io.Dir.cwd().deleteTree(c.io, try std.Io.Dir.path.join(a, &.{ out_root, old }));
+        for (try otherVersions(c, p.dep.name, key)) |old| {
+            try std.Io.Dir.cwd().deleteTree(c.io, try join(a, out_root, old));
             try w.print("  {s}: replaced the map of an older version ({s})\n", .{ p.dep.name, old });
         }
         for (modules) |m| {
             const out = try std.Io.Dir.path.join(a, &.{ out_root, key, m.name });
-            const root = try std.Io.Dir.path.join(a, &.{ dir, m.root });
+            const root = try join(a, dir, m.root);
             if (try mapModule(c, m.name, root, out)) |n| {
                 try util.writeFile(c.io, try std.Io.Dir.path.join(a, &.{ out, "SOURCE" }), try a.print(
                     \\package {s}
@@ -144,48 +144,31 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
 fn mapModule(c: Ctx, name: []const u8, root: []const u8, out: []const u8) !?usize {
     const a = c.a;
     std.Io.Dir.cwd().deleteTree(c.io, out) catch {}; // zsnag:ok — a previous map of this module is replaced; if it is absent there is nothing to delete
-    try std.Io.Dir.cwd().createDirPath(c.io, try std.Io.Dir.path.join(a, &.{ out, "extracted" }));
-    try std.Io.Dir.cwd().createDirPath(c.io, try std.Io.Dir.path.join(a, &.{ out, "derived" }));
-    const nodes = try std.Io.Dir.path.join(a, &.{ out, "extracted/nodes.tsv" });
-    const stats = try parse.runNamed(a, c.io, root, name, nodes, try std.Io.Dir.path.join(a, &.{ out, "extracted/edges.tsv" }), try std.Io.Dir.path.join(a, &.{ out, "extracted/attrs.tsv" }), false);
-    _ = try derive_index.run(a, c.io, nodes, try std.Io.Dir.path.join(a, &.{ out, "derived/index.tsv" }));
+    try util.makeMapDirs(c.io, a, out);
+    const nodes = try join(a, out, "extracted/nodes.tsv");
+    const stats = try parse.runNamed(a, c.io, root, name, nodes, try join(a, out, "extracted/edges.tsv"), try join(a, out, "extracted/attrs.tsv"), false);
+    _ = try derive_index.run(a, c.io, nodes, try join(a, out, "derived/index.tsv"));
     if (!try verify.runShape(c, out)) {
         std.Io.Dir.cwd().deleteTree(c.io, out) catch {}; // zsnag:ok — best effort; a leftover without SHA256SUMS is never queried
         return null;
     }
-    var entries: [dataset_names.len]manifest.Entry = undefined;
-    for (dataset_names, 0..) |n, k| entries[k] = .{ .path = n, .hex = try manifest.sha256File(c.io, a, try std.Io.Dir.path.join(a, &.{ out, n })) };
-    try manifest.writeManifest(c.io, &entries, try std.Io.Dir.path.join(a, &.{ out, "SHA256SUMS" }));
+    try manifest.writeFor(c.io, a, out, &dataset_names, try join(a, out, "SHA256SUMS"));
     return stats.nodes;
 }
 
-/// Package directories under `root` (other than `keep`) whose modules record `package <name>`.
-fn otherVersions(c: Ctx, root: []const u8, name: []const u8, keep: []const u8) ![]const []const u8 {
+/// Package directories under the deps dir (other than `keep`) whose modules record
+/// `package <name>`, each once, in directory order.
+fn otherVersions(c: Ctx, name: []const u8, keep: []const u8) ![]const []const u8 {
     const a = c.a;
     var out: std.ArrayList([]const u8) = .empty;
     const want = try a.print("package {s}\n", .{name});
-    var top = std.Io.Dir.cwd().openDir(c.io, root, .{ .iterate = true }) catch return out.items;
-    defer top.close(c.io);
-    var it = top.iterate();
-    while (try it.next(c.io)) |e| {
-        if (e.kind != .directory or std.mem.eql(u8, e.name, keep)) continue;
-        const pkg_dir = try std.Io.Dir.path.join(a, &.{ root, e.name });
-        var pd = std.Io.Dir.cwd().openDir(c.io, pkg_dir, .{ .iterate = true }) catch continue;
-        defer pd.close(c.io);
-        var mit = pd.iterate();
-        while (try mit.next(c.io)) |m| {
-            if (m.kind != .directory) continue;
-            const source = std.Io.Dir.cwd().readFileAlloc(c.io, try std.Io.Dir.path.join(a, &.{ pkg_dir, m.name, "SOURCE" }), a, .unlimited) catch continue;
-            if (std.mem.startsWith(u8, source, want)) {
-                try out.append(a, try a.dupe(u8, e.name));
-                break;
-            }
-        }
+    for (try vars.depModuleDirs(c)) |m| {
+        if (std.mem.eql(u8, m.pkg, keep)) continue;
+        if (out.items.len > 0 and std.mem.eql(u8, out.items[out.items.len - 1], m.pkg)) continue; // already matched
+        const source = std.Io.Dir.cwd().readFileAlloc(c.io, try join(a, m.dir, "SOURCE"), a, .unlimited) catch continue;
+        if (std.mem.startsWith(u8, source, want)) try out.append(a, m.pkg);
     }
     return out.items;
 }
 
-fn exists(c: Ctx, path: []const u8) bool {
-    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
-    return true;
-}
+const join = util.join;

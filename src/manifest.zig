@@ -36,6 +36,15 @@ pub fn writeManifest(io: std.Io, entries: []const Entry, out_path: []const u8) !
     try w.flush();
 }
 
+/// Hash each of `names` (paths relative to `dir`) and write their manifest to `out_path`, in
+/// the order given.
+pub fn writeFor(io: std.Io, a: std.mem.Allocator, dir: []const u8, names: []const []const u8, out_path: []const u8) !void {
+    const entries = try a.alloc(Entry, names.len);
+    defer a.free(entries);
+    for (names, entries) |name, *e| e.* = .{ .path = name, .hex = try sha256File(io, a, try std.Io.Dir.path.join(a, &.{ dir, name })) };
+    try writeManifest(io, entries, out_path);
+}
+
 /// One parsed manifest row.
 pub const Record = struct { hex: []const u8, path: []const u8 };
 

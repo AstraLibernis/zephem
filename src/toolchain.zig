@@ -41,17 +41,6 @@ pub fn probeWith(c: Ctx, exe: []const u8) !Env {
     };
 }
 
-/// The active toolchain's std root file — `<std_dir>/std.zig`. Fails loudly (no fake default).
-pub fn stdRoot(c: Ctx) ![]const u8 {
-    const env = try probe(c);
-    return std.Io.Dir.path.join(c.a, &.{ env.std_dir, "std.zig" });
-}
-
-/// The installed Zig version string (e.g. "0.16.0").
-pub fn version(c: Ctx) ![]const u8 {
-    return (try probe(c)).version;
-}
-
 /// A human warning if the datasets' `PINNED` zig differs from the installed zig (or is missing),
 /// else null. The map is the sole source of truth — a mismatch means "regenerate", never "guess".
 pub fn staleness(c: Ctx, data_dir: []const u8) !?[]const u8 {

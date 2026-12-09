@@ -39,6 +39,15 @@ pub const Table = struct {
     pub fn cell(t: Table, row: Row, name: []const u8) []const u8 {
         return row[t.col(name)];
     }
+    /// How many rows hold exactly `val` in column `name`.
+    pub fn count(t: Table, name: []const u8, val: []const u8) usize {
+        const ci = t.col(name);
+        var n: usize = 0;
+        for (t.rows) |r| {
+            if (std.mem.eql(u8, r[ci], val)) n += 1;
+        }
+        return n;
+    }
 };
 
 pub const Group = struct { key: []const u8, rows: []const Row };

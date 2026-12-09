@@ -2,7 +2,8 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! util.zig — small shared helpers that were duplicated across the src/ layer: path joins, raw
-//! file writes, substring replace, and the naive dotted-path parent/leaf.
+//! file writes, existence checks, map folders, substring replace, and the naive dotted-path
+//! parent/leaf.
 const std = @import("std");
 
 /// Join a directory and a relative subpath (the one-line wrapper reimplemented ~7×).
@@ -18,6 +19,18 @@ pub fn writeFile(io: std.Io, path: []const u8, bytes: []const u8) !void {
     var fw = f.writer(io, &buf);
     try fw.interface.writeAll(bytes);
     try fw.interface.flush();
+}
+
+/// Whether `path` exists (relative to the working directory).
+pub fn exists(io: std.Io, path: []const u8) bool {
+    std.Io.Dir.cwd().access(io, path, .{}) catch return false;
+    return true;
+}
+
+/// Create a map folder's `extracted/` and `derived/` (and the folder itself) if missing.
+pub fn makeMapDirs(io: std.Io, a: std.mem.Allocator, dir: []const u8) !void {
+    try std.Io.Dir.cwd().createDirPath(io, try join(a, dir, "extracted"));
+    try std.Io.Dir.cwd().createDirPath(io, try join(a, dir, "derived"));
 }
 
 /// Replace every occurrence of `needle` with `with` (returns `hay` unchanged when absent).

@@ -15,8 +15,7 @@ pub fn build(b: *std.Build) void {
 
     // The three engines live in their own directories (parse/ · reflect/ · derive/); the ex-Nushell
     // orchestration, relational lib, overlays, query, and docs live in src/. The parser and index
-    // engines are imported as modules so `zephem std` drives them in-process. (reflect/resolve.zig
-    // is NOT built here — it is a compile-per-container template the `depth` subcommand `zig run`s.)
+    // engines are imported as modules so `zephem std` drives them in-process.
     const parse_mod = b.createModule(.{ .root_source_file = b.path("parse/walk.zig"), .target = target, .optimize = optimize });
     const derive_mod = b.createModule(.{ .root_source_file = b.path("derive/index.zig"), .target = target, .optimize = optimize });
     const langref_mod = b.createModule(.{ .root_source_file = b.path("parse/langref.zig"), .target = target, .optimize = optimize });
@@ -119,19 +118,23 @@ pub fn build(b: *std.Build) void {
         }) });
         test_step.dependOn(&b.addRunArtifact(t).step);
     }
-    inline for (.{
-        "src/test/relation_test.zig",
-        "src/test/manifest_test.zig",
-        "src/test/query_test.zig",
-        "src/test/pkg_test.zig",
-        "src/test/diff_test.zig",
-        "src/test/portability_test.zig",
-        "src/test/toolchain_test.zig",
-        "src/test/stdio_test.zig",
-        "src/test/fieldtype_test.zig",
-    }) |tf| {
+    // The tests that reach the internals through the `zephem` module. `tsan`: also run under
+    // ThreadSanitizer by `test-tsan` (the same list it ran before this table existed).
+    const ZephemTest = struct { path: []const u8, tsan: bool };
+    const zephem_tests = [_]ZephemTest{
+        .{ .path = "src/test/relation_test.zig", .tsan = true },
+        .{ .path = "src/test/manifest_test.zig", .tsan = true },
+        .{ .path = "src/test/query_test.zig", .tsan = true },
+        .{ .path = "src/test/pkg_test.zig", .tsan = true },
+        .{ .path = "src/test/diff_test.zig", .tsan = true },
+        .{ .path = "src/test/portability_test.zig", .tsan = true },
+        .{ .path = "src/test/toolchain_test.zig", .tsan = true },
+        .{ .path = "src/test/stdio_test.zig", .tsan = false },
+        .{ .path = "src/test/fieldtype_test.zig", .tsan = false },
+    };
+    for (zephem_tests) |tf| {
         const t = b.addTest(.{ .root_module = b.createModule(.{
-            .root_source_file = b.path(tf),
+            .root_source_file = b.path(tf.path),
             .target = target,
             .optimize = optimize,
             .imports = &.{.{ .name = "zephem", .module = zephem_mod }},
@@ -152,18 +155,11 @@ pub fn build(b: *std.Build) void {
         .link_libc = true,
         .sanitize_thread = true,
     });
-    inline for (.{
-        "src/test/relation_test.zig",
-        "src/test/manifest_test.zig",
-        "src/test/query_test.zig",
-        "src/test/pkg_test.zig",
-        "src/test/diff_test.zig",
-        "src/test/portability_test.zig",
-        "src/test/toolchain_test.zig",
-    }) |tf| {
+    for (zephem_tests) |tf| {
+        if (!tf.tsan) continue;
         const t = b.addTest(.{
             .root_module = b.createModule(.{
-                .root_source_file = b.path(tf),
+                .root_source_file = b.path(tf.path),
                 .target = tsan_target,
                 .optimize = optimize,
                 .link_libc = true,

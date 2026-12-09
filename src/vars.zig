@@ -14,6 +14,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 const Ctx = @import("ctx.zig").Ctx;
+const util = @import("util.zig");
 
 pub const Error = error{RepoRootNotFound};
 
@@ -28,10 +29,10 @@ pub fn repoRoot(c: Ctx) ![]const u8 {
     while (level < 12) : (level += 1) {
         const prefix = try repeatDotDot(c.a, level);
         const marker = try std.Io.Dir.path.join(c.a, &.{ prefix, "build.zig.zon" });
-        if (std.Io.Dir.cwd().access(c.io, marker, .{})) |_| {
+        if (util.exists(c.io, marker)) {
             const root = if (level == 0) "." else prefix;
             if (isCheckout(c, root)) return root;
-        } else |_| {}
+        }
     }
     if (exeRoot(c)) |root| return root;
     return Error.RepoRootNotFound;
@@ -39,8 +40,7 @@ pub fn repoRoot(c: Ctx) ![]const u8 {
 
 fn isCheckout(c: Ctx, root: []const u8) bool {
     const pinned = std.Io.Dir.path.join(c.a, &.{ root, "data", "std", "PINNED" }) catch return false;
-    std.Io.Dir.cwd().access(c.io, pinned, .{}) catch return false;
-    return true;
+    return util.exists(c.io, pinned);
 }
 
 fn exeRoot(c: Ctx) ?[]const u8 {
@@ -82,27 +82,38 @@ pub fn depsDir(c: Ctx) ![]const u8 {
     return std.Io.Dir.path.join(c.a, &.{ try repoRoot(c), "data", "deps" });
 }
 
-/// Every dependency map present (`data/deps/*/*/` holding a `SHA256SUMS`), sorted, so what the
-/// lookup table includes does not depend on directory order.
-pub fn depMaps(c: Ctx) ![]const []const u8 {
-    var out: std.ArrayList([]const u8) = .empty;
+/// One module folder under the deps dir: `<deps>/<pkg>/<module>`.
+pub const DepModule = struct { pkg: []const u8, dir: []const u8 };
+
+/// Every `<deps>/<pkg>/<module>/` folder, in directory order (complete or not).
+pub fn depModuleDirs(c: Ctx) ![]const DepModule {
+    var out: std.ArrayList(DepModule) = .empty;
     const root = try depsDir(c);
     var top = std.Io.Dir.cwd().openDir(c.io, root, .{ .iterate = true }) catch return out.items;
     defer top.close(c.io);
     var it = top.iterate();
     while (try it.next(c.io)) |pkg| {
         if (pkg.kind != .directory) continue;
-        const pkg_dir = try std.Io.Dir.path.join(c.a, &.{ root, pkg.name });
+        const pkg_name = try c.a.dupe(u8, pkg.name);
+        const pkg_dir = try std.Io.Dir.path.join(c.a, &.{ root, pkg_name });
         var pd = std.Io.Dir.cwd().openDir(c.io, pkg_dir, .{ .iterate = true }) catch continue;
         defer pd.close(c.io);
         var mit = pd.iterate();
         while (try mit.next(c.io)) |m| {
             if (m.kind != .directory) continue;
-            const dir = try std.Io.Dir.path.join(c.a, &.{ pkg_dir, m.name });
-            const sums = try std.Io.Dir.path.join(c.a, &.{ dir, "SHA256SUMS" });
-            std.Io.Dir.cwd().access(c.io, sums, .{}) catch continue;
-            try out.append(c.a, dir);
+            try out.append(c.a, .{ .pkg = pkg_name, .dir = try std.Io.Dir.path.join(c.a, &.{ pkg_dir, m.name }) });
         }
+    }
+    return out.items;
+}
+
+/// Every dependency map present (`data/deps/*/*/` holding a `SHA256SUMS`), sorted, so what the
+/// lookup table includes does not depend on directory order.
+pub fn depMaps(c: Ctx) ![]const []const u8 {
+    var out: std.ArrayList([]const u8) = .empty;
+    for (try depModuleDirs(c)) |m| {
+        if (!util.exists(c.io, try std.Io.Dir.path.join(c.a, &.{ m.dir, "SHA256SUMS" }))) continue;
+        try out.append(c.a, m.dir);
     }
     std.mem.sort([]const u8, out.items, {}, struct {
         fn lt(_: void, x: []const u8, y: []const u8) bool {
@@ -129,11 +140,6 @@ pub fn legacyLookupPath(c: Ctx) ?[]const u8 {
 fn windowsHome(c: Ctx) ?[]const u8 {
     if (builtin.os.tag != .windows) return null;
     return c.getEnv("USERPROFILE");
-}
-
-/// A file under the datasets dir (e.g. `dataFile(c, "extracted/nodes.tsv")`).
-pub fn dataFile(c: Ctx, rel: []const u8) ![]const u8 {
-    return std.Io.Dir.path.join(c.a, &.{ try dataDir(c), rel });
 }
 
 /// A file under the repo root (e.g. `repoFile(c, "reflect/resolve.zig")`).
