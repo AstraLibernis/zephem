@@ -174,7 +174,7 @@ the files they hand over.
 | **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` (tests: `parse_test`, `langref_test`) | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
 | **B. self-checks** | `verify/std`, `verify/depth`, `verify/fieldtype`, `verify/report`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
 | **C. compiler sweep** | `src/depth.zig`, `reflect/resolve`, `cmd/depth`, `proc` | 19k | `resolved`, `poison`, `status` | ~2/3 of sweep time is the probe phase halving batches; "peel the culprit" was backed out untested; incremental mode designed, not built |
-| **D. derived tables** | `overlays.zig`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
+| **D. derived tables** | `overlays.zig` + `overlays/*`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
 | **E. search** | `lookup`, `redirect`, `zlook`, `zmap`, `sig`, `query` | 22k | answers + exit codes | every query reads the whole 17.7 MB `lookup.tsv`; measure on the tablet, then consider a compact index or a memory-mapped file. `lookup.tsv` is a contract with zcanon, which reads it directly |
 | **F. versions** | `snapshot`, `diff.zig` | 18k | frozen folders, change reports | `diff.zig` is 1,410 lines (one 245-line `report`); the independent Python checker (`zchecks`) is the oracle for a rebuild; regenerate 0.16.0 / 0.17.0 so they carry field rows |
 | **G. plumbing** | `main`, `args`, `ctx`, `vars`, `toolchain`, `util`, `stdio`, `manifest`, `cmd/std`, `cmd/deps`, `pkg`, `docs`, `build.zig` | 25k | - | low tuning value: one review pass for Nushell-port leftovers and duplication |
@@ -289,6 +289,37 @@ Checked against `data/std-windows/` unless marked otherwise.
 - **No unit tests** for `verify/std`, `verify/depth` or `derive/index`: they run only inside
   `zephem std` / `depth` / `deps`. The damaged-copy harness used for the proof is the shape such
   a test could take.
+
+### Part D — status
+
+**Reorganised 2026-12-09, proven byte-identical.** The plan's two questions, answered:
+`relation.zig` stays: 24 files load TSV through it and the joins, sorts and groups are in use;
+only `insert` had no caller, and is gone. Every overlay is used, but only `canon` feeds the
+product (`lookup.tsv`'s `canon` column); `consensus`, `callcard`, `doccov` and `sigshape` are
+read only by `docs.zig`, for the counts in the READMEs. The overlays are now one file each
+under `src/overlays/` (shared `normPath` in `common.zig`); `overlays.zig` is the list `zephem
+overlays` iterates, so a new overlay is one file and one line. `rel.Builder` replaces the
+allocate-and-fill-a-row code repeated nine times. Proof: `overlays --check` (all five
+byte-identical), `lookup.tsv` re-baked byte-identical, part B's verifier reports identical
+(live and damaged copy), `zig build test` and `zig build verify` pass.
+
+### Part D — found in the 2026-12-09 review (noted, not fixed)
+
+- **`sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows (12%) have no
+  `std.Io` at all: `StdIo.Check`, `CapturedStdIo.Options`, … A word-bounded match on the type
+  would fix it.
+- **`canon` groups structural types as one identity.** 10 of 174 families are keyed on a
+  structural type, 41 rows: 16 unrelated paths share the family `*anyopaque`, 7 `[32]u8`.
+  `nominal` excludes primitives and anonymous containers, not pointers, slices and arrays.
+- **`consensus` read-only is inflated by construction.** 8,258 of its 20,509 `read-only` rows
+  are per-platform / factory variant nodes (`X.[linux]`, `F().[return1]`), which reflection can
+  never reach, so they say nothing about parse/run disagreement.
+- **Four of five overlays feed only README counts**, while each rebuild loads `attrs.tsv`
+  (190k rows) twice, `resolved.tsv` three times and `nodes.tsv` twice, across overlays.
+- **`relation.Table.col`'s panic lists only the first column name** (`joinNames` returns
+  `cols[0]`), so the message hides the header it means to show.
+- **`consensus` drops every path containing `(`** to skip factory members, which also drops a
+  quoted name that holds a parenthesis (`@"…(…)"`).
 
 ## The parser (shape model) vs organisation (derive)
 

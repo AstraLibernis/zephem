@@ -14,18 +14,7 @@ const overlays = @import("../overlays.zig");
 const rel = @import("../relation.zig");
 const util = @import("../util.zig");
 
-const Overlay = struct {
-    name: []const u8, // derived/<name>.tsv and SHA256SUMS.<name>
-    derive: *const fn (Ctx, []const u8) anyerror!rel.Table,
-};
-
-const all = [_]Overlay{
-    .{ .name = "canon", .derive = overlays.canon },
-    .{ .name = "consensus", .derive = overlays.consensus },
-    .{ .name = "callcard", .derive = overlays.callcard },
-    .{ .name = "doccov", .derive = overlays.doccov },
-    .{ .name = "sigshape", .derive = overlays.sigshape },
-};
+const all = overlays.all;
 
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
@@ -83,7 +72,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             }
         } else {
             const out_path = try a.print("{s}/derived/{s}.tsv", .{ dir, ov.name });
-            try writeBytes(c, out_path, tsv);
+            try util.writeFile(c.io, out_path, tsv);
             // The overlay's own file first (`--check` reads that line), then the manifests of the
             // stages it was derived from: if the core or the depth sweep is regenerated with a
             // different result afterwards, these no longer match and `snapshot` refuses the mix.
@@ -117,8 +106,4 @@ fn firstHash(c: Ctx, man_path: []const u8) ![]const u8 {
     const recs = try manifest.parse(c.a, bytes);
     if (recs.len == 0) return error.EmptyManifest;
     return recs[0].hex;
-}
-
-fn writeBytes(c: Ctx, path: []const u8, bytes: []const u8) !void {
-    return util.writeFile(c.io, path, bytes);
 }

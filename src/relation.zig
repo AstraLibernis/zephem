@@ -3,7 +3,7 @@
 
 //! relation.zig — a tiny relational-TSV toolkit: the Zig replacement for the Nushell
 //! dataframe verbs the pipeline leaned on (`open`/`to tsv`/`select`/`rename`/`where`/
-//! `insert`/`uniq-by`/`group-by`/`sort-by`/`join --left`/`join --outer`).
+//! `uniq-by`/`group-by`/`sort-by`/`join --left`/`join --outer`), plus a row-at-a-time `Builder`.
 //!
 //! A `Table` is a header (column names) + rows of string cells. Every cell is text — TSV is
 //! all we consume, and the parser already escaped tabs/newlines out of values — so columns
@@ -149,20 +149,25 @@ pub fn filter(a: std.mem.Allocator, t: Table, ctx: anytype, comptime pred: fn (@
     return Table{ .columns = t.columns, .rows = try kept.toOwnedSlice(a), .a = a };
 }
 
-/// Append a computed column `name`; `compute(ctx, row)` returns its cell (may allocate via ctx).
-pub fn insert(a: std.mem.Allocator, t: Table, name: []const u8, ctx: anytype, comptime compute: fn (@TypeOf(ctx), Row) []const u8) !Table {
-    const cols = try a.alloc([]const u8, t.columns.len + 1);
-    @memcpy(cols[0..t.columns.len], t.columns);
-    cols[t.columns.len] = name;
-    const rows = try a.alloc(Row, t.rows.len);
-    for (t.rows, 0..) |r, ri| {
-        const nr = try a.alloc([]const u8, cols.len);
-        @memcpy(nr[0..r.len], r);
-        nr[r.len] = compute(ctx, r);
-        rows[ri] = nr;
+/// A table built a row at a time under a fixed header: `add` each row's cells (shared, not
+/// copied), then take it with `table`.
+pub const Builder = struct {
+    a: std.mem.Allocator,
+    columns: []const []const u8,
+    rows: std.ArrayList(Row) = .empty,
+
+    pub fn init(a: std.mem.Allocator, columns: []const []const u8) Builder {
+        return .{ .a = a, .columns = columns };
     }
-    return Table{ .columns = cols, .rows = rows, .a = a };
-}
+    /// One row: exactly one cell per column, in header order.
+    pub fn add(b: *Builder, cells: []const []const u8) !void {
+        std.debug.assert(cells.len == b.columns.len);
+        try b.rows.append(b.a, try b.a.dupe([]const u8, cells));
+    }
+    pub fn table(b: *Builder) !Table {
+        return .{ .columns = b.columns, .rows = try b.rows.toOwnedSlice(b.a), .a = b.a };
+    }
+};
 
 /// Keep the FIRST row for each distinct value of `key` (Nushell `uniq-by` semantics).
 pub fn uniqBy(a: std.mem.Allocator, t: Table, key: []const u8) !Table {
