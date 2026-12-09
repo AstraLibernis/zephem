@@ -7,11 +7,9 @@
 
 const std = @import("std");
 const Ast = std.zig.Ast;
-const compat = @import("compat.zig");
 const state = @import("state.zig");
 const facts = @import("facts.zig");
 const emit = @import("emit.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const walk = emit.walk;
 const declName = facts.declName;
@@ -25,7 +23,7 @@ pub fn parseChild(w: *W, abs: []const u8) ?*Ast {
     if (w.ast_cache.get(abs)) |a| return a; // already parsed this build — reuse (Asts are arena-persistent)
     const src = std.Io.Dir.cwd().readFileAllocOptions(w.io, abs, w.arena, .unlimited, .of(u8), 0) catch return null;
     const a = w.arena.create(Ast) catch return null;
-    a.* = compat.parseZig(w.arena, src) catch return null;
+    a.* = Ast.parse(w.arena, src, .{}) catch return null;
     if (a.errors.len != 0) return null;
     w.ast_cache.put(abs, a) catch {}; // zsnag:ok — a failed cache insert only means this file is re-parsed later, same output
     return a;
@@ -33,7 +31,7 @@ pub fn parseChild(w: *W, abs: []const u8) ?*Ast {
 
 /// The private node of a file with no declaration naming it: `<owner>.@"f.zig"`.
 fn fileNodePath(w: *W, owner: []const u8, abs: []const u8) ![]const u8 {
-    return std.fmt.allocPrint(w.arena, "{s}.@\"{s}\"", .{ owner, std.fs.path.basename(abs) });
+    return w.arena.print("{s}.@\"{s}\"", .{ owner, std.Io.Dir.path.basename(abs) });
 }
 
 /// Walk `members` of the file `abs` under its private node `fp` (`fileNodePath`), which becomes
@@ -42,10 +40,10 @@ fn fileNode(w: *W, ast: *const Ast, abs: []const u8, fp: []const u8, members: []
     try w.visited.put(abs, {});
     try w.file_home.put(abs, fp);
     const rel = try relOf(w, abs);
-    try w.attr(fp, "loc", try std.fmt.allocPrint(w.arena, "{s}:1", .{rel}));
+    try w.attr(fp, "loc", try w.arena.print("{s}:1", .{rel}));
     try w.attr(fp, "doc", try fileDoc(w, ast));
-    try w.node(fp, "ns", try std.fmt.allocPrint(w.arena, "@\"{s}\"", .{std.fs.path.basename(abs)}), "priv");
-    try walk(w, ast, members, fp, "struct", std.fs.path.dirname(abs) orelse ".", depth, rel);
+    try w.node(fp, "ns", try w.arena.print("@\"{s}\"", .{std.Io.Dir.path.basename(abs)}), "priv");
+    try walk(w, ast, members, fp, "struct", std.Io.Dir.path.dirname(abs) orelse ".", depth, rel);
 }
 
 /// Settle the files reached only through `@import("f.zig").Sel` (queued by `emitReexport`), after
@@ -72,8 +70,8 @@ pub fn scopeFiles(w: *W) !void {
         for (ast.rootDecls()) |m| {
             const dn = declName(ast, m) orelse "";
             // (a home seeded from an earlier pass may be right here, under `fp`: that one is walked)
-            const here = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ fp, dn });
-            if (w.selected.get(try std.fmt.allocPrint(w.arena, "{s}\x00{s}", .{ try relOf(w, d.abs), dn }))) |home| if (!std.mem.eql(u8, home, here)) {
+            const here = try w.arena.print("{s}.{s}", .{ fp, dn });
+            if (w.selected.get(try w.arena.print("{s}\x00{s}", .{ try relOf(w, d.abs), dn }))) |home| if (!std.mem.eql(u8, home, here)) {
                 try w.lexical_names.put(here, home);
                 continue;
             };
@@ -103,11 +101,11 @@ pub fn sweepImports(w: *W) !void {
     while (k < todo.items.len) : (k += 1) {
         const abs, const home = todo.items[k];
         const ast = parseChild(w, abs) orelse continue;
-        const dir = std.fs.path.dirname(abs) orelse ".";
+        const dir = std.Io.Dir.path.dirname(abs) orelse ".";
         // token ranges of `test` blocks: imports there are test-only
         var tests: std.ArrayList([2]Ast.TokenIndex) = .empty;
         for (0..ast.nodes.len) |ni| {
-            const n: Ast.Node.Index = @enumFromInt(ni); // zsnag:ok — R007: ni < nodes.len, a valid node index. Not `@fromBackingInt`: 0.16 lacks it (and 0.17's `zig fmt` rewrites to it — re-check after formatting)
+            const n: Ast.Node.Index = @fromBackingInt(@as(u32, @intCast(ni))); // zsnag:ok — R007: ni < nodes.len, a valid node index (Ast node indices are u32)
             if (ast.nodeTag(n) == .test_decl) try tests.append(w.arena, .{ ast.firstToken(n), ast.lastToken(n) });
         }
         const tags = ast.tokens.items(.tag);
@@ -123,7 +121,7 @@ pub fn sweepImports(w: *W) !void {
             const lit = ast.tokenSlice(ti + 2);
             const target = lit[1 .. lit.len - 1];
             if (!std.mem.endsWith(u8, target, ".zig")) continue;
-            const abs2 = std.fs.path.resolve(w.arena, &.{ dir, target }) catch continue;
+            const abs2 = std.Io.Dir.path.resolve(w.arena, &.{ dir, target }) catch continue;
             if (w.visited.contains(abs2)) continue;
             const child = parseChild(w, abs2) orelse continue;
             const fp = try fileNodePath(w, home, abs2);

@@ -261,7 +261,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| R3 | Current Zig only | closes A7 | `parse/compat.zig`, allowances |
 | W1 | The index and the map's self-checks | B1, B3, B4, B5, B6, B8 | parse emit order, `derive/index.zig`, `verify/` |
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
 | W2 | The walker's latent cases and `local` edges | A1, A2, A3, A4, B2 | `parse/` |
@@ -274,7 +273,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | B7, G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
 
-R1 (version history, `snapshot`, `diff`; closed F1-F9, G8) and R2 (the four unused overlays; closed D1, D3, D4, D6) are done. R3 goes first: it deletes code other packages would otherwise fix. W1's B1 changes the index, so
+R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. W1's B1 changes the index, so
 the depth overlay must be re-swept with it; C1 is fixed (E56: the 500-container sample went from
 229 s to 33 s cold), so that sweep takes minutes, not an hour. W6 comes before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.

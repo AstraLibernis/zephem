@@ -103,16 +103,13 @@ parse/
   text.zig       # pure helpers over source text
   resolve.zig    # phase 2: place each edge target (local · cross · … · unresolved)
   main.zig       # the program `zephem std` builds with the target Zig: walk <std.zig> <nodes> <edges> <attrs>
-  compat.zig     # the std calls that differ between supported Zig releases
   langref.zig    # builtins.tsv from the compiler's builtin table + langref (run by zephem itself)
 ```
 
 One walk, one two-phase resolver, three writers, split by step so each file fits in one reading.
 Each step passes state to the next only through `W`. `zephem std` builds it into its
 own program (`main.zig`) **with the Zig whose std it maps** and runs it, so each std is parsed by
-its own release's parser: a newer parser rejects an older std's syntax (0.17 has no `**`, which
-0.16's std uses in 43 files). One source compiles on every supported release; the few std calls
-that differ between them live in `compat.zig`. A file that still fails to parse becomes an `nserr`
+its own release's parser. Only the current Zig is supported. A file that still fails to parse becomes an `nserr`
 node, and for std the backward check rejects any. `zephem deps` imports `walk.zig` in-process as
 the `parse` module.
 

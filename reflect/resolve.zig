@@ -76,21 +76,11 @@ fn inSkip(comptime skip_list: []const []const u8, comptime name: []const u8) boo
 }
 
 /// The public decls of a container type, or null if `T` is not a decl-bearing container.
-/// This file is compiled by the Zig whose std is reflected, so it must build on every supported
-/// release: 0.17 lists `decl_names`, 0.16 lists `decls` (each with a `.name`).
 fn declsOf(comptime T: type) ?[]const [:0]const u8 {
     return switch (@typeInfo(T)) {
-        inline .@"struct", .@"enum", .@"union", .@"opaque" => |info| namesOf(info),
+        inline .@"struct", .@"enum", .@"union", .@"opaque" => |info| info.decl_names,
         else => null,
     };
-}
-
-fn namesOf(comptime info: anytype) []const [:0]const u8 {
-    if (comptime @hasField(@TypeOf(info), "decl_names")) return info.decl_names;
-    comptime var names: [info.decls.len][:0]const u8 = undefined;
-    inline for (info.decls, 0..) |d, i| names[i] = d.name;
-    const frozen = names;
-    return &frozen;
 }
 
 fn isContainer(comptime T: type) bool {
@@ -101,7 +91,7 @@ fn isContainer(comptime T: type) bool {
 const Field = struct { name: []const u8, type: type };
 
 /// The fields of a struct or union (a union's payload types; `void` for a bare tag), or null
-/// for any other type. 0.17 lists parallel `field_names`/`field_types`, 0.16 lists `fields`.
+/// for any other type (`field_names` and `field_types` are parallel lists).
 fn fieldsOf(comptime T: type) ?[]const Field {
     return switch (@typeInfo(T)) {
         inline .@"struct", .@"union" => |info| fieldPairs(info),
@@ -110,16 +100,15 @@ fn fieldsOf(comptime T: type) ?[]const Field {
 }
 
 fn fieldPairs(comptime info: anytype) []const Field {
-    const new = comptime @hasField(@TypeOf(info), "field_names");
-    const n = if (new) info.field_names.len else info.fields.len;
+    const n = info.field_names.len;
     const tuple = comptime @hasField(@TypeOf(info), "is_tuple") and info.is_tuple;
     comptime var out: [n]Field = undefined;
     inline for (0..n) |i| {
-        const name = if (new) info.field_names[i] else info.fields[i].name;
+        const name = info.field_names[i];
         // the map names a positional field `[N]` (parse/walk.zig), never `@"0"`
         out[i] = .{
             .name = if (tuple) std.fmt.comptimePrint("[{d}]", .{i}) else quoteId(name),
-            .type = if (new) info.field_types[i] else info.fields[i].type,
+            .type = info.field_types[i],
         };
     }
     const frozen = out;

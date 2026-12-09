@@ -147,7 +147,7 @@ fn regen(c: Ctx, src: Sources, out_dir: []const u8) !void {
 }
 
 /// Build parse/main.zig with the toolchain whose std is being mapped, so the std is parsed by
-/// its own release's parser (a newer parser rejects an older std's syntax; see parse/compat.zig).
+/// its own release's parser. Only the current Zig is supported (no compatibility shims).
 /// One binary per Zig version under .zig-cache/; the compiler's cache makes a rebuild a no-op.
 /// Returns the binary's path.
 fn buildExtractor(c: Ctx, src: Sources) ![]const u8 {

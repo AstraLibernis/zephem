@@ -8,7 +8,6 @@ const std = @import("std");
 const Ast = std.zig.Ast;
 const text = @import("text.zig");
 const state = @import("state.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const W = state.W;
 const collapse = text.collapse;
@@ -56,7 +55,7 @@ fn docRun(w: *W, ast: *const Ast, start: Ast.TokenIndex, tag: std.zig.Token.Tag,
 pub fn joinDocs(w: *W, decl_doc: []const u8, file_doc: []const u8) ![]const u8 {
     if (decl_doc.len == 0) return file_doc;
     if (file_doc.len == 0) return decl_doc;
-    return std.fmt.allocPrint(w.arena, "{s} {s}", .{ decl_doc, file_doc });
+    return w.arena.print("{s} {s}", .{ decl_doc, file_doc });
 }
 
 /// A fn's as-written signature: the `fn` keyword through the return type, whitespace-collapsed.
@@ -100,7 +99,7 @@ pub fn varMod(w: *W, ast: *const Ast, vd: Ast.full.VarDecl) ![]const u8 {
 pub fn fnMod(w: *W, ast: *const Ast, proto: *const Ast.full.FnProto) ![]const u8 {
     const t = proto.extern_export_inline_token orelse return "";
     const lib = proto.lib_name orelse return ast.tokenSlice(t);
-    return std.fmt.allocPrint(w.arena, "{s} {s}", .{ ast.tokenSlice(t), ast.tokenSlice(lib) });
+    return w.arena.print("{s} {s}", .{ ast.tokenSlice(t), ast.tokenSlice(lib) });
 }
 
 pub fn containerKind(ast: *const Ast, n: Ast.Node.Index) ?[]const u8 {

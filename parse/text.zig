@@ -7,7 +7,6 @@
 
 const std = @import("std");
 const Ast = std.zig.Ast;
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 // ── dotted paths ────────────────────────────────────────────────────────────
 // The one place a map path is split at its dots. A `.` inside a `@"…"` quoted name is part of

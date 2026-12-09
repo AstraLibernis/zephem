@@ -9,7 +9,6 @@ const std = @import("std");
 const Ast = std.zig.Ast;
 const text = @import("text.zig");
 const state = @import("state.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const W = state.W;
 const extractBase = text.extractBase;
@@ -30,7 +29,7 @@ const Res = struct { scope: Scope, target: []const u8 };
 fn resolveBare(w: *W, container: []const u8, name: []const u8) ?[]const u8 {
     var scope = container;
     while (true) {
-        const cand = if (scope.len == 0) name else std.fmt.allocPrint(w.arena, "{s}.{s}", .{ scope, name }) catch return null;
+        const cand = if (scope.len == 0) name else w.arena.print("{s}.{s}", .{ scope, name }) catch return null;
         if (w.node_set.contains(cand)) return cand;
         // a name of a re-exported file whose home is elsewhere (`Config` in debug_allocator.zig
         // is `std.heap.DebugAllocatorConfig`): it resolves there
@@ -45,7 +44,7 @@ fn resolveBare(w: *W, container: []const u8, name: []const u8) ?[]const u8 {
 fn isGenericParam(w: *W, src: []const u8, base: []const u8) bool {
     var a = src;
     while (true) {
-        const key = std.fmt.allocPrint(w.arena, "{s}#{s}", .{ a, base }) catch return false;
+        const key = w.arena.print("{s}#{s}", .{ a, base }) catch return false;
         if (w.generics.contains(key)) return true;
         if (a.len == 0) return false;
         a = parent(a);
@@ -82,7 +81,7 @@ fn placed(container: []const u8, p: []const u8) Res {
 /// is (`BufSetHashMap = StringHashMap(void)` → `StringHashMap().KeyIterator`), each followed in its
 /// own scope. Null when nothing is left to follow or `fuel` runs out.
 fn memberOf(w: *W, b: []const u8, rest: []const u8, fuel: u8) ?[]const u8 {
-    const direct = std.fmt.allocPrint(w.arena, "{s}{s}", .{ b, rest }) catch return null;
+    const direct = w.arena.print("{s}{s}", .{ b, rest }) catch return null;
     if (w.node_set.contains(direct)) return direct;
     if (fuel == 0) return null;
     if (w.aliases.get(b)) |t| {
@@ -103,7 +102,7 @@ fn memberOf(w: *W, b: []const u8, rest: []const u8, fuel: u8) ?[]const u8 {
     while (lastDot(rest[0..k])) |d| {
         k = d;
         if (k == 0) break;
-        const mid = std.fmt.allocPrint(w.arena, "{s}{s}", .{ b, rest[0..k] }) catch return null;
+        const mid = w.arena.print("{s}{s}", .{ b, rest[0..k] }) catch return null;
         if (!w.node_set.contains(mid)) continue;
         if (w.aliases.get(mid) == null and w.instances.get(mid) == null) continue;
         return memberOf(w, mid, rest[k..], fuel - 1);
@@ -115,7 +114,7 @@ fn memberOf(w: *W, b: []const u8, rest: []const u8, fuel: u8) ?[]const u8 {
 /// alias of the fn; or, for a factory that forwards (`fn SipHash128() type { return SipHash(…); }`),
 /// the type of the one it forwards to.
 fn instanceOf(w: *W, f: []const u8, fuel: u8) ?[]const u8 {
-    const produced = std.fmt.allocPrint(w.arena, "{s}()", .{f}) catch return null;
+    const produced = w.arena.print("{s}()", .{f}) catch return null;
     if (w.node_set.contains(produced)) return produced;
     if (fuel == 0) return null;
     const next = w.aliases.get(f) orelse w.forwards.get(f) orelse return null;
@@ -174,7 +173,7 @@ pub fn resolve(w: *W, src: []const u8, raw: []const u8, fuel: u8) Res {
         const head = base[0..std.mem.findScalar(u8, base, '.').?];
         const head_node = resolveBare(w, container, head) orelse "";
         if (w.imports.get(head_node)) |tgt| {
-            const full = std.fmt.allocPrint(w.arena, "{s}{s}", .{ tgt, base[head.len..] }) catch return Res{ .scope = .unresolved, .target = raw };
+            const full = w.arena.print("{s}{s}", .{ tgt, base[head.len..] }) catch return Res{ .scope = .unresolved, .target = raw };
             // The import is the tree being walked (`std`, or `std.os.uefi` inside std): the rest of
             // the path names a walked node, so resolve it from the root rather than stopping there.
             if (std.mem.eql(u8, tgt, w.root_name) or (std.mem.startsWith(u8, tgt, w.root_name) and tgt.len > w.root_name.len and tgt[w.root_name.len] == '.')) {

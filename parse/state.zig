@@ -7,7 +7,6 @@
 const std = @import("std");
 const Ast = std.zig.Ast;
 const text = @import("text.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const parent = text.parent;
 const segmentsOf = text.segmentsOf;
@@ -127,7 +126,7 @@ pub fn lineOf(w: *W, source: []const u8, rel: []const u8, off: usize) !usize {
 /// `<relfile>:<line>` for a node's first token.
 pub fn locOf(w: *W, ast: *const Ast, node: Ast.Node.Index, rel: []const u8) ![]const u8 {
     const off = ast.tokens.items(.start)[ast.firstToken(node)];
-    return std.fmt.allocPrint(w.arena, "{s}:{d}", .{ rel, try lineOf(w, ast.source, rel, off) });
+    return w.arena.print("{s}:{d}", .{ rel, try lineOf(w, ast.source, rel, off) });
 }
 
 /// `abs` relative to the std root, always with `/` separators so the map is the same on every

@@ -2,8 +2,7 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! parse/walk.zig — the parser engine's entry point: one walk over the source tree emitting the
-//! shape model. Built by the Zig whose std it maps and run as its own program (parse/main.zig;
-//! version differences in compat.zig). `zephem deps` and the verifiers import it in-process as
+//! shape model. Built by the Zig whose std it maps and run as its own program (parse/main.zig). `zephem deps` and the verifiers import it in-process as
 //! the `parse` module; its public face is `run`, `runNamed`, `Stats` and `parent`.
 //!
 //! One walk, node-centric: at each node we pull the Tree, and every Edge that node offers, then
@@ -42,7 +41,6 @@
 
 const std = @import("std");
 const Ast = std.zig.Ast;
-const compat = @import("compat.zig");
 /// Path splitting and text helpers; `derive` and `src/` split dotted paths through it.
 pub const text = @import("text.zig");
 const state = @import("state.zig");
@@ -50,7 +48,6 @@ const facts = @import("facts.zig");
 const emit = @import("emit.zig");
 const files = @import("files.zig");
 const resolver = @import("resolve.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const walk = emit.walk;
 const fileDoc = facts.fileDoc;
@@ -66,7 +63,7 @@ pub const parent = text.parent;
 /// Walk `root` (a std.zig path) and write the three TSV streams. `arena` must outlive nothing past
 /// return (all working state is arena-scoped); pass a fresh arena per call.
 pub fn run(arena: std.mem.Allocator, io: std.Io, root: []const u8, nodes_out: []const u8, edges_out: []const u8, attrs_out: []const u8) !Stats {
-    return runNamed(arena, io, root, std.fs.path.stem(root), nodes_out, edges_out, attrs_out, true);
+    return runNamed(arena, io, root, std.Io.Dir.path.stem(root), nodes_out, edges_out, attrs_out, true);
 }
 
 /// `run`, with the root node named `root_name` instead of after its file. A package's module
@@ -76,7 +73,7 @@ pub fn run(arena: std.mem.Allocator, io: std.Io, root: []const u8, nodes_out: []
 /// prints one line per module instead).
 pub fn runNamed(arena: std.mem.Allocator, io: std.Io, root: []const u8, root_name: []const u8, nodes_out: []const u8, edges_out: []const u8, attrs_out: []const u8, report: bool) !Stats {
     const src = try std.Io.Dir.cwd().readFileAllocOptions(io, root, arena, .unlimited, .of(u8), 0);
-    var ast = try compat.parseZig(arena, src);
+    var ast = try Ast.parse(arena, src, .{});
     var ast_cache = std.StringHashMap(*Ast).init(arena); // parsed once, carried from pass to pass (`walkPass` takes it by value)
     var line_cache = std.StringHashMap([]usize).init(arena);
 
@@ -135,7 +132,7 @@ fn walkPass(arena: std.mem.Allocator, io: std.Io, ast: *Ast, root: []const u8, r
         .forwards = std.StringHashMap([]const u8).init(arena),
         .generics = std.StringHashMap(void).init(arena),
         .edges = .empty,
-        .root_dir = std.fs.path.dirname(root) orelse ".",
+        .root_dir = std.Io.Dir.path.dirname(root) orelse ".",
         .root_name = root_name,
         .ast_cache = ast_cache,
         .line_cache = line_cache,
@@ -152,13 +149,13 @@ fn walkPass(arena: std.mem.Allocator, io: std.Io, ast: *Ast, root: []const u8, r
     try w.attrs.print("path\tattr\tvalue\n", .{});
     try w.node(root_name, "ns", root_name, "pub");
     try w.attr(root_name, "doc", try fileDoc(&w, ast));
-    const root_abs = std.fs.path.resolve(arena, &.{root}) catch root;
+    const root_abs = std.Io.Dir.path.resolve(arena, &.{root}) catch root;
     try w.visited.put(root_abs, {});
 
     // walk the whole organism: follow every @import, building the complete node set.
-    const root_dir = std.fs.path.dirname(root) orelse ".";
-    try walk(&w, ast, ast.rootDecls(), root_name, "root", root_dir, 0, std.fs.path.basename(root));
-    try w.file_home.put(try std.fs.path.resolve(arena, &.{root}), root_name);
+    const root_dir = std.Io.Dir.path.dirname(root) orelse ".";
+    try walk(&w, ast, ast.rootDecls(), root_name, "root", root_dir, 0, std.Io.Dir.path.basename(root));
+    try w.file_home.put(try std.Io.Dir.path.resolve(arena, &.{root}), root_name);
     try scopeFiles(&w);
     try sweepImports(&w);
     try linkNsrefs(&w);

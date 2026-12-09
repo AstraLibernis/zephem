@@ -6,8 +6,7 @@
 //!   walk <root std.zig> <nodes.tsv> <edges.tsv> <attrs.tsv>
 //!
 //! `zephem std` compiles this with the target toolchain (`$ZIG build-exe`) and runs it, so the
-//! std is parsed by its own release's parser. Everything it imports must compile on every
-//! supported Zig; version differences live in compat.zig.
+//! std is parsed by its own release's parser. Only the current Zig is supported.
 
 const std = @import("std");
 const walk = @import("walk.zig");

@@ -11,7 +11,6 @@ const text = @import("text.zig");
 const state = @import("state.zig");
 const facts = @import("facts.zig");
 const files = @import("files.zig");
-// zsnag:allow R011 — compiled by every supported Zig (see compat.zig); it keeps std names that exist in all of them, even where the newest deprecates them.
 
 const blockResult = facts.blockResult;
 const classifyFactory = facts.classifyFactory;
@@ -86,7 +85,7 @@ fn registerTypeParams(w: *W, ast: *const Ast, proto: *const Ast.full.FnProto, ow
         const is_type_param = is_comptime or p.anytype_ellipsis3 != null or
             (p.type_expr != null and std.mem.eql(u8, std.mem.trim(u8, ast.getNodeSource(p.type_expr.?), " \t\r\n"), "type"));
         if (is_type_param) if (p.name_token) |nt| {
-            const key = try std.fmt.allocPrint(w.arena, "{s}#{s}", .{ owner, ast.tokenSlice(nt) });
+            const key = try w.arena.print("{s}#{s}", .{ owner, ast.tokenSlice(nt) });
             try w.generics.put(key, {});
         };
     }
@@ -148,7 +147,7 @@ fn followFile(w: *W, cp: []const u8, name: []const u8, vis: []const u8, abs: []c
     try w.visited.put(abs, {}); // mark visited only on a successful parse — a failed read stays
     try w.file_home.put(abs, cp); // `nserr` and can be retried elsewhere
     try w.node(cp, "ns", name, vis);
-    try walk(w, child, child.rootDecls(), cp, "struct", std.fs.path.dirname(abs) orelse ".", depth + 1, try relOf(w, abs));
+    try walk(w, child, child.rootDecls(), cp, "struct", std.Io.Dir.path.dirname(abs) orelse ".", depth + 1, try relOf(w, abs));
 }
 
 /// Emit each member of a named `error{A, B, C}` literal as an `errmember` attr on the decl. Members
@@ -187,7 +186,7 @@ fn emitFn(w: *W, ast: *const Ast, cp: []const u8, name: []const u8, vis: []const
     if (ast.nodeTag(node) != .fn_decl) return;
     switch (classifyFactory(ast, node, proto)) {
         .descend => |d| {
-            const child = try std.fmt.allocPrint(w.arena, "{s}()", .{cp});
+            const child = try w.arena.print("{s}()", .{cp});
             var cbuf: [2]Ast.Node.Index = undefined;
             const cd = ast.fullContainerDecl(&cbuf, d).?;
             const ck = ast.tokenSlice(cd.ast.main_token);
@@ -208,13 +207,13 @@ fn emitFn(w: *W, ast: *const Ast, cp: []const u8, name: []const u8, vis: []const
                 if (r == d) continue;
                 const line = try lineOf(w, ast.source, rel, ast.tokens.items(.start)[ast.firstToken(r)]);
                 ordinal += 1; // by order, not line: a label must survive edits elsewhere in the file
-                const vname = try std.fmt.allocPrint(w.arena, "[return{d}]", .{ordinal});
-                const vp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ child, vname });
+                const vname = try w.arena.print("[return{d}]", .{ordinal});
+                const vp = try w.arena.print("{s}.{s}", .{ child, vname });
                 var rbuf: [2]Ast.Node.Index = undefined;
                 const rd = ast.fullContainerDecl(&rbuf, r).?;
                 const rk = ast.tokenSlice(rd.ast.main_token);
                 try w.attr(vp, "loc", try locOf(w, ast, r, rel));
-                try w.attr(vp, "when", try std.fmt.allocPrint(w.arena, "the return at {s}:{d}, under the condition around it", .{ rel, line }));
+                try w.attr(vp, "when", try w.arena.print("the return at {s}:{d}, under the condition around it", .{ rel, line }));
                 try w.node(vp, rk, vname, vis);
                 try registerTypeParams(w, ast, proto, vp);
                 try walk(w, ast, rd.ast.members, vp, rk, dir, depth + 1, rel);
@@ -234,8 +233,8 @@ pub fn walk(w: *W, ast: *const Ast, members: []const Ast.Node.Index, path: []con
     const at_file_root = members.len > 0 and std.mem.findScalar(Ast.Node.Index, ast.rootDecls(), members[0]) != null;
     for (members) |m| {
         if (at_file_root) if (declName(ast, m)) |dn| {
-            const key = try std.fmt.allocPrint(w.arena, "{s}\x00{s}", .{ rel, dn });
-            const cp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ path, dn });
+            const key = try w.arena.print("{s}\x00{s}", .{ rel, dn });
+            const cp = try w.arena.print("{s}.{s}", .{ path, dn });
             if (try homeOf(w, key, cp, isPubDecl(ast, m), false)) |home| {
                 try aliasDecl(w, cp, dn, if (isPubDecl(ast, m)) "pub" else "priv", home, try locOf(w, ast, m, rel), try docComment(w, ast, m));
                 continue;
@@ -249,7 +248,7 @@ pub fn walk(w: *W, ast: *const Ast, members: []const Ast.Node.Index, path: []con
             if (nt.unwrap()) |tok| if (ast.tokenTag(tok) == .identifier) {
                 const nm = ast.tokenSlice(tok);
                 const base = if (std.mem.findScalarLast(u8, path, '.')) |k| path[k + 1 ..] else path;
-                owner = if (std.mem.eql(u8, nm, base)) path else try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ path, nm });
+                owner = if (std.mem.eql(u8, nm, base)) path else try w.arena.print("{s}.{s}", .{ path, nm });
             };
             owner = w.lexical_names.get(owner) orelse owner; // `test Sel` in a re-exported file: Sel's real path
             try w.attr(owner, "example", try escapeTsv(w.arena, ast.getNodeSource(m)));
@@ -260,7 +259,7 @@ pub fn walk(w: *W, ast: *const Ast, members: []const Ast.Node.Index, path: []con
         if (ast.fullFnProto(&fbuf, m)) |proto| {
             const name = ast.tokenSlice(proto.name_token orelse continue);
             const vis = if (proto.visib_token != null) "pub" else "priv";
-            const cp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ path, name });
+            const cp = try w.arena.print("{s}.{s}", .{ path, name });
             try emitFn(w, ast, cp, name, vis, m, &proto, base_dir, rel, depth, "");
             continue;
         }
@@ -271,11 +270,11 @@ pub fn walk(w: *W, ast: *const Ast, members: []const Ast.Node.Index, path: []con
             // positional (tuple) fields have no source name — name them `[N]` so they never collide
             // with a real named field and read as an index, not data.
             const name = if (field.ast.tuple_like) blk: {
-                const s = try std.fmt.allocPrint(w.arena, "[{d}]", .{tuple_idx});
+                const s = try w.arena.print("[{d}]", .{tuple_idx});
                 tuple_idx += 1;
                 break :blk s;
             } else ast.tokenSlice(field.ast.main_token);
-            const cp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ path, name });
+            const cp = try w.arena.print("{s}.{s}", .{ path, name });
             try w.node(cp, if (std.mem.eql(u8, parent_kind, "enum")) "tag" else "field", name, "pub");
             try w.attr(cp, "loc", try locOf(w, ast, m, rel));
             try w.attr(cp, "doc", try docComment(w, ast, m));
@@ -299,7 +298,7 @@ pub fn walk(w: *W, ast: *const Ast, members: []const Ast.Node.Index, path: []con
         const vd = ast.fullVarDecl(m) orelse continue;
         const name = ast.tokenSlice(vd.ast.mut_token + 1);
         const vis = if (vd.visib_token != null) "pub" else "priv";
-        const cp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ path, name });
+        const cp = try w.arena.print("{s}.{s}", .{ path, name });
         try varFacts(w, ast, vd, cp);
         // Declaration-site facts. Used for every kind EXCEPT a followed selective re-export,
         // whose loc/doc come from the target it resolves to (emitReexport owns them, falling
@@ -351,12 +350,12 @@ fn emitImport(w: *W, ast: *const Ast, init: Ast.Node.Index, init_src: []const u8
         // with the selector kept: `uefi.tables` is `std.os.uefi.tables`.
         try declFacts(w, cp, decl_loc, decl_doc);
         try w.node(cp, "modref", name, vis);
-        try w.imports.put(cp, if (bare) tgt else try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ tgt, sel }));
+        try w.imports.put(cp, if (bare) tgt else try w.arena.print("{s}.{s}", .{ tgt, sel }));
         try w.edge(cp, "imports", tgt);
         return true;
     }
     if (!bare) { // `@import("x").Sel` — FOLLOW it, place Sel under cp (its single home).
-        const rabs = std.fs.path.resolve(w.arena, &.{ base_dir, tgt }) catch {
+        const rabs = std.Io.Dir.path.resolve(w.arena, &.{ base_dir, tgt }) catch {
             try aliasDecl(w, cp, name, vis, tgt, decl_loc, decl_doc);
             return true;
         };
@@ -364,7 +363,7 @@ fn emitImport(w: *W, ast: *const Ast, init: Ast.Node.Index, init_src: []const u8
         return true;
     }
     // an OWNED .zig file — FOLLOW it, once, building the full tree.
-    const abs = std.fs.path.resolve(w.arena, &.{ base_dir, tgt }) catch {
+    const abs = std.Io.Dir.path.resolve(w.arena, &.{ base_dir, tgt }) catch {
         try declFacts(w, cp, decl_loc, decl_doc);
         try w.node(cp, "nserr", name, vis);
         return true;
@@ -411,7 +410,7 @@ fn emitInit(w: *W, ast: *const Ast, init: Ast.Node.Index, cp: []const u8, name: 
             if (ast.fullCall(&cbuf, init)) |call| {
                 // a decl literal (`x: Allocator = .init(…)`) calls a member of the declared type
                 const written = try typeText(w, ast, call.ast.fn_expr);
-                const callee = if (std.mem.startsWith(u8, written, ".") and declared != null) try std.fmt.allocPrint(w.arena, "{s}{s}", .{ try typeText(w, ast, declared.?), written }) else written;
+                const callee = if (std.mem.startsWith(u8, written, ".") and declared != null) try w.arena.print("{s}{s}", .{ try typeText(w, ast, declared.?), written }) else written;
                 try w.edge(cp, "instantiates", callee);
                 try w.instances.put(cp, callee);
             }
@@ -443,8 +442,8 @@ fn emitVariants(w: *W, ast: *const Ast, n: Ast.Node.Index, cp: []const u8, base_
         // it is set, else the default (whose own arms are split under `[orelse]`)
         const lhs, const rhs = ast.nodeData(n).node_and_node;
         const opt = try typeText(w, ast, lhs);
-        try emitArm(w, ast, lhs, cp, "given", try std.fmt.allocPrint(w.arena, "{s} != null", .{opt}), base_dir, depth, rel);
-        try emitArm(w, ast, rhs, cp, "orelse", try std.fmt.allocPrint(w.arena, "{s} == null", .{opt}), base_dir, depth, rel);
+        try emitArm(w, ast, lhs, cp, "given", try w.arena.print("{s} != null", .{opt}), base_dir, depth, rel);
+        try emitArm(w, ast, rhs, cp, "orelse", try w.arena.print("{s} == null", .{opt}), base_dir, depth, rel);
     }
 }
 
@@ -457,7 +456,7 @@ fn armLabel(w: *W, ast: *const Ast, vals: []const Ast.Node.Index, k: usize) ![]c
     for (vals, 0..) |v, i| {
         const src = std.mem.trim(u8, ast.getNodeSource(v), " \t\r\n");
         const tag = if (std.mem.startsWith(u8, src, ".")) src[1..] else src;
-        if (tag.len == 0 or !isAliasChain(tag) or std.mem.findScalar(u8, tag, '.') != null) return std.fmt.allocPrint(w.arena, "arm{d}", .{k});
+        if (tag.len == 0 or !isAliasChain(tag) or std.mem.findScalar(u8, tag, '.') != null) return w.arena.print("arm{d}", .{k});
         if (i > 0) try out.append(w.arena, ',');
         try out.appendSlice(w.arena, tag);
     }
@@ -466,8 +465,8 @@ fn armLabel(w: *W, ast: *const Ast, vals: []const Ast.Node.Index, k: usize) ![]c
 
 /// One variant: the node `<cp>.[<label>]`, its `when`, and what the arm evaluates to.
 fn emitArm(w: *W, ast: *const Ast, expr: Ast.Node.Index, cp: []const u8, label: []const u8, when: []const u8, base_dir: []const u8, depth: u32, rel: []const u8) anyerror!void {
-    const name = try std.fmt.allocPrint(w.arena, "[{s}]", .{label});
-    const vp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ cp, name });
+    const name = try w.arena.print("[{s}]", .{label});
+    const vp = try w.arena.print("{s}.{s}", .{ cp, name });
     if (w.node_set.contains(vp)) return; // a repeated label (two `arm<k>` cannot collide; tags cannot repeat)
     const loc = try locOf(w, ast, expr, rel);
     try w.attr(vp, "when", when);
@@ -505,7 +504,7 @@ fn factoryLocals(w: *W, ast: *const Ast, fn_node: Ast.Node.Index, child: []const
             if (ast.tokenTag(vd.ast.mut_token) != .keyword_const) continue;
             const init = vd.ast.init_node.unwrap() orelse continue;
             const name = ast.tokenSlice(vd.ast.mut_token + 1);
-            const cp = try std.fmt.allocPrint(w.arena, "{s}.{s}", .{ child, name });
+            const cp = try w.arena.print("{s}.{s}", .{ child, name });
             if (mapped.contains(cp)) continue;
             if (w.node_set.contains(cp)) continue; // a member of the product really named so
             if (!namedByPublicMember(w, child, first_edge, name, &mapped)) continue;
@@ -547,13 +546,13 @@ pub fn emitReexport(w: *W, abs: []const u8, sel: []const u8, cp: []const u8, nam
         return w.node(cp, "nserr", name, vis);
     };
     const found = findDecl(ast, ast.rootDecls(), sel) orelse return aliasDecl(w, cp, name, vis, sel, decl_loc, decl_doc);
-    const dir = std.fs.path.dirname(abs) orelse ".";
+    const dir = std.Io.Dir.path.dirname(abs) orelse ".";
     const rel = try relOf(w, abs);
     // `Sel` is defined in this file (not re-imported from another): its names are this file's
     // names, and the rest of the file has no other home yet. Settled after the walk (`scopeFiles`).
     // One home per declaration: selected again (`Ristretto255.Curve` and `Edwards25519` are the
     // same `Edwards25519` of edwards25519.zig), it is an alias of its home (`homeOf`).
-    const key = try std.fmt.allocPrint(w.arena, "{s}\x00{s}", .{ try relOf(w, abs), sel });
+    const key = try w.arena.print("{s}\x00{s}", .{ try relOf(w, abs), sel });
     if (try homeOf(w, key, cp, std.mem.eql(u8, vis, "pub"), !std.mem.eql(u8, name, sel))) |home| return aliasDecl(w, cp, name, vis, home, decl_loc, decl_doc);
     const via_import = if (ast.fullVarDecl(found)) |fvd| if (fvd.ast.init_node.unwrap()) |ini| importTarget(ast.getNodeSource(ini)) != null else false else false;
     if (!via_import) try w.deferred.append(w.arena, .{ .sel_path = cp, .abs = abs, .sel = sel, .owner = parent(cp), .depth = depth });
@@ -584,7 +583,7 @@ pub fn emitReexport(w: *W, abs: []const u8, sel: []const u8, cp: []const u8, nam
             return emitInit(w, ast, init, cp, name, vis, isVar(ast, vd), vd.ast.type_node.unwrap(), parent(cp), dir, depth, rel);
         }
         if (std.mem.endsWith(u8, t2, ".zig")) {
-            const abs2 = std.fs.path.resolve(w.arena, &.{ dir, t2 }) catch {
+            const abs2 = std.Io.Dir.path.resolve(w.arena, &.{ dir, t2 }) catch {
                 try declFacts(w, cp, tgt_loc, tgt_doc);
                 return w.node(cp, "nserr", name, vis);
             };
