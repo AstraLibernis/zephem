@@ -38,3 +38,14 @@ run overlays --bogus
 run deps --bogus
 run deps a b
 run deps no/such/dir
+run depth --only --commit
+# W6, the exit-code table: 3 = could not run, never 1 ("nothing matched" / "a check failed")
+# a missing dataset is named before anything runs (G6)
+mkdir $WORK/emptymap
+ZEPHEM_DATA=$WORK/emptymap run std --check
+# a lookup table older than the map whose rebuild fails stops the query (E6, E7): no lookup.stamp
+# beside it, and a folder where the rebuild must write examples.tsv
+mkdir $WORK/stale/examples.tsv
+cp data/lookup.tsv $WORK/stale/lookup.tsv
+ZEPHEM_LOOKUP=$WORK/stale/lookup.tsv run look intCast
+ZEPHEM_LOOKUP=$WORK/stale/lookup.tsv run map doc @intCast

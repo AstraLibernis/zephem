@@ -146,6 +146,8 @@ fn loadMap(c: Ctx) !Map {
         ew.interface.print("{s}\n", .{warn}) catch {}; // zsnag:ok — advisory warning on stderr; failing to print it must not block the query
         ew.interface.flush() catch {}; // zsnag:ok — advisory warning on stderr; failing to print it must not block the query
     }
+    // A failed rebuild stops here (never answer from a table older than the map, E6): a missing
+    // map is reported by `run`, anything else by main's handler, both with exit 3.
     if (try lookup.ensure(c) == .rebuilt) try argv.diag(c, "(rebuilt the lookup table: it was missing or older than the map)\n", .{});
     return .{ .a = a, .bytes = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.lookupPath(c), a, .unlimited) };
 }

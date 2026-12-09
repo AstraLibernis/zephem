@@ -108,3 +108,12 @@ test "groupBy preserves first-seen key order" {
     try std.testing.expectEqual(@as(usize, 2), groups[0].rows.len);
     try std.testing.expectEqualStrings("y", groups[1].key);
 }
+
+test "a missing column's message names every column, cut short only when it does not fit (D5)" {
+    var buf: [512]u8 = undefined;
+    try std.testing.expectEqualStrings("path, kind, name, vis", rel.joinNames(&buf, &.{ "path", "kind", "name", "vis" }));
+    try std.testing.expectEqualStrings("", rel.joinNames(&buf, &.{}));
+    var small: [8]u8 = undefined;
+    const cut = rel.joinNames(&small, &.{ "path", "kind", "name" });
+    try std.testing.expect(cut.len <= small.len and std.mem.startsWith(u8, cut, "path"));
+}

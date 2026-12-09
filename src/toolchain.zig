@@ -59,8 +59,9 @@ const LiveFrom = union(enum) { fresh, cached: []const u8 };
 
 fn pinnedWarning(c: Ctx, data_dir: []const u8, from: LiveFrom) !?[]const u8 {
     const pinned_path = try std.Io.Dir.path.join(c.a, &.{ data_dir, "PINNED" });
-    const raw = std.Io.Dir.cwd().readFileAlloc(c.io, pinned_path, c.a, .unlimited) catch {
-        return try c.a.print("⚠ zephem map at {s} has no PINNED stamp — regenerate with `zephem std`.", .{data_dir});
+    const raw = std.Io.Dir.cwd().readFileAlloc(c.io, pinned_path, c.a, .unlimited) catch |e| switch (e) {
+        error.FileNotFound => return try c.a.print("⚠ zephem map at {s} has no PINNED stamp — regenerate with `zephem std`.", .{data_dir}),
+        else => return try c.a.print("⚠ zephem map at {s}: its PINNED stamp cannot be read ({s}).", .{ data_dir, @errorName(e) }),
     };
     // PINNED holds two lines: `zig <ver>` then `target <triple>` (older stamps have only the first).
     var lines = std.mem.splitScalar(u8, std.mem.trim(u8, raw, "\n"), '\n');

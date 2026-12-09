@@ -87,12 +87,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     // The overlay is keyed onto the core map and reflected with the compiler: both must be the
     // same Zig, or every row describes a different std than the map it is attached to.
     if (commit or check) if (try toolchain.staleness(c, data_dir)) |msg| {
-        try argv.diag(c, "zephem depth: ✗ {s}\n  (the core map in {s} and the compiler doing the reflection must be the same Zig)\n", .{ msg, data_dir });
-        std.process.exit(1);
+        argv.unavailable(c, "zephem depth: ✗ {s}\n  (the core map in {s} and the compiler doing the reflection must be the same Zig)\n", .{ msg, data_dir });
     };
     if (try depth.selfTest(c, env.zig_exe, template, try std.Io.Dir.path.join(a, &.{ scratch_root, "selftest" }), timeout_s)) |err| {
-        try argv.diag(c, "zephem depth: ✗ the reflection template (reflect/resolve.zig) does not work with zig {s} — port it before sweeping:\n{s}\n", .{ env.version, err });
-        std.process.exit(1);
+        argv.unavailable(c, "zephem depth: ✗ the reflection template (reflect/resolve.zig) does not work with zig {s} — port it before sweeping:\n{s}\n", .{ env.version, err });
     }
 
     if (check) {
@@ -134,8 +132,8 @@ fn proveReproducible(c: Ctx, index: rel.Table, kids: Kids, env: toolchain.Env, t
     const a = c.a;
     const man_path = try std.Io.Dir.path.join(a, &.{ data_dir, "SHA256SUMS.depth" });
     const man_bytes = std.Io.Dir.cwd().readFileAlloc(c.io, man_path, a, .unlimited) catch {
-        try w.writeAll("[L5 check] no SHA256SUMS.depth — run --commit first\n");
-        std.process.exit(1);
+        try w.flush();
+        argv.unavailable(c, "zephem depth: ✗ no SHA256SUMS.depth in {s} — run `zephem depth --commit` first\n", .{data_dir});
     };
     const recorded = try manifest.parse(a, man_bytes);
     try w.print("[L5 check] proving the depth overlay rebuilds — two full {s} sweeps, {d} lanes each\n", .{ @tagName(mode), jcount });

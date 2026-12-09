@@ -174,9 +174,8 @@ fn runChecked(c: Ctx, argv_: []const []const u8, what: []const u8) !void {
     var er = stdio.stderr().writerStreaming(c.io, try c.a.alloc(u8, 4096));
     try er.interface.writeAll(out.stderr);
     if (out.exit_code != 0) {
-        try er.interface.print("zephem std: ✗ {s} failed (exit {d}): {s}\n", .{ what, out.exit_code, argv_[0] });
         try er.interface.flush();
-        std.process.exit(1);
+        argv.unavailable(c, "zephem std: ✗ {s} failed (exit {d}): {s}\n", .{ what, out.exit_code, argv_[0] });
     }
     try er.interface.flush();
 }
@@ -202,12 +201,15 @@ fn proveReproducible(c: Ctx, src: Sources, data_dir: []const u8, zver: []const u
     try w.print("[check]    proving reproducibility  (zig {s}, depth {d})\n", .{ zver, depth });
 
     // committed hashes (before touching anything) + the recorded manifest
+    for (names ++ [_][]const u8{"SHA256SUMS"}) |name| {
+        std.Io.Dir.cwd().access(c.io, try join(c.a, data_dir, name), .{}) catch {
+            try w.flush();
+            argv.unavailable(c, "zephem std --check: ✗ {s} is missing from {s} — run `zephem std` first\n", .{ name, data_dir });
+        };
+    }
     var committed: [names.len][manifest.hex_len]u8 = undefined;
     for (names, 0..) |name, k| committed[k] = try manifest.sha256File(c.io, c.a, try join(c.a, data_dir, name));
-    const man_bytes = std.Io.Dir.cwd().readFileAlloc(c.io, try join(c.a, data_dir, "SHA256SUMS"), c.a, .unlimited) catch {
-        try w.writeAll("  ✗ no SHA256SUMS — run `zephem std` first\n");
-        std.process.exit(1);
-    };
+    const man_bytes = try std.Io.Dir.cwd().readFileAlloc(c.io, try join(c.a, data_dir, "SHA256SUMS"), c.a, .unlimited);
     const recorded = try manifest.parse(c.a, man_bytes);
 
     const dir_a = try join(c.a, src.scratch, "check-a");

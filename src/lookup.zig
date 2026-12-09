@@ -87,9 +87,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         if (force) {
             try w.print("{s}\n", .{warn});
         } else {
-            try w.print("{s}\nrefusing to build a possibly-stale lookup.tsv — pass --force to override.\n", .{warn});
             try w.flush();
-            std.process.exit(1);
+            argv.unavailable(c, "{s}\nzephem lookup: ✗ refusing to build a possibly-stale lookup.tsv — pass --force to override.\n", .{warn});
         }
     }
 

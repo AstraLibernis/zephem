@@ -49,7 +49,10 @@ pub fn main(init: std.process.Init) !void {
     const cmd = args[1];
     if (argv.isHelp(cmd) or std.mem.eql(u8, cmd, "help")) return argv.printHelp(c, usage);
     const rest = args[2..];
+    dispatch(c, cmd, rest) catch |err| argv.couldNotRun(c, cmd, err);
+}
 
+fn dispatch(c: Ctx, cmd: []const u8, rest: []const []const u8) !void {
     if (std.mem.eql(u8, cmd, "std")) return cmd_std.run(c, rest);
     if (std.mem.eql(u8, cmd, "depth")) return cmd_depth.run(c, rest);
     if (std.mem.eql(u8, cmd, "overlays")) return cmd_overlays.run(c, rest);
@@ -59,8 +62,7 @@ pub fn main(init: std.process.Init) !void {
     if (std.mem.eql(u8, cmd, "look")) return runWithStdout(c, zlook.run, rest);
     if (std.mem.eql(u8, cmd, "map")) return runWithStdout(c, zmap.run, rest);
     if (std.mem.eql(u8, cmd, "test")) return cmd_test.run(c, rest);
-
-    argv.usageError(c, "", .{}, usage);
+    argv.usageError(c, "zephem: unknown command: {s}\n\n", .{cmd}, usage); // G9
 }
 
 /// Run a query subcommand that writes to a caller-supplied writer, wiring it to stdout, and

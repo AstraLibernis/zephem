@@ -1715,7 +1715,7 @@ usage: zephem deps [PROJECT_DIR]
 --- stderr
 ⚠ zephem map at no/such\data\std-windows has no PINNED stamp — regenerate with `zephem std`.
 zephem: the map is unavailable (FileNotFound) — regenerate it: `zephem std`
-=== ZEPHEM_DATA=no/such run docs --check (exit 1)
+=== ZEPHEM_DATA=no/such run docs --check (exit 3)
 --- stdout
 --- stderr
-error: FileNotFound
+zephem docs: ✗ could not run: FileNotFound — a file or folder it needs is missing (has `zephem std` been run? does $ZEPHEM_DATA point at a map folder?)

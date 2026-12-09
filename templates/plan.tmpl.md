@@ -261,13 +261,12 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W6 | One error path and one exit-code table | E6, E7, G13, G14, G3, G6, G9, G10, G15, D5 | `main.zig`, `args.zig`, every command's exits |
 | W7 | Installing a map | G7 | `std` install |
 | W8 | `deps` | G4, G5 | `pkg.zig` |
 | R4 | The datasheet: table, module pages, `canon` column | D2, G17 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
-| R5 | Documents: README, PLAN, data guide | G1, G2, C8, G11 (W12) | `templates/`, `docs.zig` |
+| R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
 
 R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56), B1 (E58) and the rest of W1 (E59: B4-B8; B3 closed by decision, since the
 self-checks share the one tested splitter on purpose: a second copy is what P1.2 removed) are fixed;
@@ -278,7 +277,10 @@ by fixture tests. B1 changed the index, so the Windows depth overlay was re-swep
 on 2 lanes). A sweep is needed only when what it reads changes: `PINNED`, `nodes.tsv` or
 `index.tsv` (its manifest records them; `zephem std` says whether one is needed, E61). W5 is
 done: `sig.zig`'s display splitter was dead (no map signature carries `///`) and is gone, with
-its second whitespace collapser (E1, G16). The
+its second whitespace collapser (E1, G16). W6 is done (E62): one handler in `main` (an escaping
+error names the command and the cause, exit 3), every "could not run" exit is 3, and the exit
+table is written once in `args.zig`: 0 done · 1 a check failed or nothing matched · 2 usage ·
+3 could not run. The
 Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
 before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code.
@@ -299,30 +301,14 @@ to it instead of each choosing an exit code.
   instead of falling back to solo. Return errors.
 - **G4** `deps` skips an unparsable dependency manifest silently (its dependencies vanish) and
   reports an unparsable `build.zig` as "exports no module".
-- **G3** `$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`; with the
-  override the docs read one map and are written under `data/std/`.
-- **G6** `std --check` with a dataset missing fails with a raw error instead of "run `zephem std`
-  first"; **G7** `std` installs file by file and then writes the manifest, so an interruption
+- **G3** (the rest; the bare error is fixed, E62) with `$ZEPHEM_DATA` set, the docs read one map
+  and are written under `data/std/`. Part of R5 (docs from the host's map).
+- **G7** `std` installs file by file and then writes the manifest, so an interruption
   leaves a `SHA256SUMS` describing the previous files (stage, then rename).
-- **G9** an unknown command prints the usage with no "unknown command" line; **G10**
-  `args.value` takes a flag as a value (`depth --only --commit`).
-- **D5** `relation.Table.col`'s panic lists only the first column name.
-- **E6 `look` answers from a stale lookup table when its rebuild fails**: `zlook.zig` drops
-  `lookup.ensure`'s error (`else |_| {}`), so the query runs on the old table with exit 0 and no
-  word, against its own comment. Reproduced: a stale stamp and a directory where the rebuild
-  writes `examples.tsv`. `map` does the same step with `try` (see E7).
-- **E7 / G13 An error that escapes a command exits 1 with a bare Zig error.** `main` returns the
-  error, so the runtime prints `error: IsDir` and exits 1, which for `look`/`map` means "nothing
-  matched" (reproduced with `map` in the E6 setup). One handler in `main`: a message naming
-  what failed, exit 3. G3 and G6 are instances.
-- **G14 "The map is unavailable" has two exit codes**: 3 for the queries and `diff`, 1 for
-  `std --check`, `depth --check` and `docs`. Use 3 everywhere (table in P1.1).
 - **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch
   write, a spawn failure or out of memory becomes a poison row (`spawn failed`), as if std had
   failed to compile. HONEST POISON rejects it afterwards, but the report then blames a poison
   reason, not the local cause. Fail the sweep with the cause instead.
-- **G15** a PINNED file that cannot be read for any reason (access denied, a directory) is
-  reported as "no PINNED stamp" (`toolchain.pinnedWarning`).
 
 ### Phase 4 — runtime (only what phase 0 measured)
 

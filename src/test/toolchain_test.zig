@@ -102,3 +102,22 @@ test "resolveZig follows PATH order, honours a $ZIG path, and refuses an ambiguo
         try testing.expectEqual(@as(u64, 5), (tc.resolveZig(c) orelse return error.NotResolved).size);
     }
 }
+
+test "an unreadable PINNED is reported as unreadable, a missing one as missing (G15)" {
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = std.testing.io;
+    var tmp = std.testing.tmpDir(.{});
+    defer tmp.cleanup();
+    var env: std.process.Environ.Map = .init(a);
+    const c: Ctx = .{ .a = a, .io = io, .env = &env };
+    const dir = try tmp.dir.realPathFileAlloc(io, ".", a);
+
+    const missing = (try tc.staleness(c, dir)) orelse return error.TestExpectedWarning;
+    try std.testing.expect(std.mem.find(u8, missing, "has no PINNED stamp") != null);
+
+    try tmp.dir.createDirPath(io, "PINNED"); // a folder where the stamp should be
+    const unreadable = (try tc.staleness(c, dir)) orelse return error.TestExpectedWarning;
+    try std.testing.expect(std.mem.find(u8, unreadable, "cannot be read") != null);
+}

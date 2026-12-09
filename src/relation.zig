@@ -34,7 +34,8 @@ pub const Table = struct {
     /// Column index by name — fail-loud: a missing column is a program error, not a runtime
     /// contingency (every access is against a schema we control).
     pub fn col(t: Table, name: []const u8) usize {
-        return t.colIndex(name) orelse std.debug.panic("relation: no column '{s}' in [{s}]", .{ name, joinNames(t.columns) });
+        var buf: [512]u8 = undefined;
+        return t.colIndex(name) orelse std.debug.panic("relation: no column '{s}' in [{s}]", .{ name, joinNames(&buf, t.columns) });
     }
     pub fn cell(t: Table, row: Row, name: []const u8) []const u8 {
         return row[t.col(name)];
@@ -52,9 +53,12 @@ pub const Table = struct {
 
 pub const Group = struct { key: []const u8, rows: []const Row };
 
-fn joinNames(cols: []const []const u8) []const u8 {
-    // best-effort, for panic messages only
-    return if (cols.len == 0) "" else cols[0];
+/// Every column name, comma-separated, into `buf` (cut short if it does not fit): for the panic
+/// message only, so no allocator (D5: it used to name only the first column).
+pub fn joinNames(buf: []u8, cols: []const []const u8) []const u8 {
+    var w: std.Io.Writer = .fixed(buf);
+    for (cols, 0..) |col, k| w.print("{s}{s}", .{ if (k == 0) "" else ", ", col }) catch break;
+    return w.buffered();
 }
 
 // ── load / write ────────────────────────────────────────────────────────────

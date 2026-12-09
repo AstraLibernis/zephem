@@ -207,7 +207,11 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
     const path = try vars.lookupPath(c);
     if (lookup.ensure(c)) |state| {
         if (state == .rebuilt) try argv.diag(c, "(rebuilt the lookup table: it was missing or older than the map)\n", .{});
-    } else |_| {}
+    } else |e| {
+        // never answer from a table older than the map (E6)
+        try argv.diag(c, "zephem look: ✗ the lookup table is missing or older than the map, and rebuilding it failed: {s}\n", .{@errorName(e)});
+        return .unavailable;
+    }
 
     const buf = std.Io.Dir.cwd().readFileAlloc(io, path, a, .unlimited) catch {
         try argv.diag(c, "zlook: no lookup table at {s}\n  build it: run `zephem lookup` from the zephem repo (needs zephem's data/std)\n", .{path});
