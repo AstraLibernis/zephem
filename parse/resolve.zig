@@ -204,10 +204,11 @@ pub const Stats = struct {
     nodes: usize,
     edges: usize,
     scope: std.EnumArray(Scope, usize),
-    passes: usize = 1, // phase-1 walks it took to settle the homes (`runNamed`)
+    passes: usize, // phase-1 walks it took to settle the homes (`runNamed`)
 };
 
-pub fn resolveEdges(w: *W, root: []const u8, edges_out: []const u8, report: bool) !Stats {
+/// `passes`: the phase-1 walks it took to settle the homes, reported and returned in Stats.
+pub fn resolveEdges(w: *W, root: []const u8, edges_out: []const u8, report: bool, passes: usize) !Stats {
     const io = w.io;
     const ef = try std.Io.Dir.cwd().createFile(io, edges_out, .{});
     defer ef.close(io);
@@ -228,17 +229,17 @@ pub fn resolveEdges(w: *W, root: []const u8, edges_out: []const u8, report: bool
     }
     try ew.flush();
 
-    if (!report) return .{ .nodes = w.node_set.count(), .edges = w.edges.items.len, .scope = counts };
+    const stats: Stats = .{ .nodes = w.node_set.count(), .edges = w.edges.items.len, .scope = counts, .passes = passes };
+    if (!report) return stats;
     var sbuf: [512]u8 = undefined;
     var sfw = std.Io.File.stderr().writerStreaming(io, &sbuf);
     const s = &sfw.interface;
-    try s.print("[parse] {s}\n  nodes: {d}   edges: {d}\n  scope: local {d} · cross {d} · primitive {d} · module {d} · generic {d} · inline {d} · unresolved {d}\n", .{
-        root,                         w.node_set.count(),        w.edges.items.len,
+    try s.print("[parse] {s}\n  nodes: {d}   edges: {d}   passes: {d} (walks until every home settled)\n  scope: local {d} · cross {d} · primitive {d} · module {d} · generic {d} · inline {d} · unresolved {d}\n", .{
+        root,                         w.node_set.count(),        w.edges.items.len,         passes,
         counts.get(Scope.local),      counts.get(Scope.cross),   counts.get(Scope.primitive),
         counts.get(Scope.module),     counts.get(Scope.generic), counts.get(Scope.@"inline"),
         counts.get(Scope.unresolved),
     });
     try s.flush();
-
-    return Stats{ .nodes = w.node_set.count(), .edges = w.edges.items.len, .scope = counts };
+    return stats;
 }

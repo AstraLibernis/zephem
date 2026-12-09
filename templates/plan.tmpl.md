@@ -188,7 +188,7 @@ the map says. Every problem it found was written down, not fixed: they are all b
   sample (about 240 s cold at 2 lanes) is not yet split into compiler cache warm-up, probe, run
   and rescue.
 - **P0.3 Make hidden costs visible** (these change the `[L5]` / build reports on purpose, so each
-  is a stated output change): **A6** report `Stats.passes`; **C2** count rescue compiles as their
+  is a stated output change): **C2** count rescue compiles as their
   own kind and time the rescue phase; **C3** reset the compile counters per sweep; **C6**
   `Counts.attempted` without the skipped containers.
 

@@ -32,10 +32,10 @@ arch: ✓ regenerated the markdown docs from data/std + engine source
 reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snapshot matches it
 --- stderr
 [parse] <zig-lib>\std\std.zig
-  nodes: 88479   edges: 74917
+  nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 [parse] <zig-lib>\std\std.zig
-  nodes: 88479   edges: 74917
+  nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 === run std (exit 0)
 --- stdout
@@ -47,7 +47,7 @@ reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snap
 build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
 --- stderr
 [parse] <zig-lib>\std\std.zig
-  nodes: 88479   edges: 74917
+  nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19768 · cross 18747 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 connected:  88479 nodes
   ✓ every node hangs off a real parent

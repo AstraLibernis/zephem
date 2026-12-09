@@ -104,9 +104,7 @@ pub fn runNamed(arena: std.mem.Allocator, io: std.Io, root: []const u8, root_nam
     };
 
     // Phase 2 — resolve every edge target against the node set, emit with scope.
-    var stats = try resolveEdges(&w, root, edges_out, report);
-    stats.passes = pass + 1;
-    return stats;
+    return resolveEdges(&w, root, edges_out, report, pass + 1);
 }
 
 /// The most phase-1 passes `runNamed` takes to settle the homes before giving up.
