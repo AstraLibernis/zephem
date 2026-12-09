@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! The autodoc witness (run by witness.zig): a port of docs/comparison/autodoc_dump.zig to Zig 0.17.0.
+//! The autodoc witness (run by witness.zig): a port of docs/archive/comparison/autodoc_dump.zig to Zig 0.17.0.
 //! Drives autodoc's own Walk.zig + Decl.zig (copied from the 0.17 install, allocator
 //! patched to page_allocator) over lib/std and writes two TSVs:
 //!   argv[2] all.tsv   : every decl the walker created (pub and priv)

@@ -262,14 +262,14 @@ the CPU was already full).
 - **Snapshot target triple is implicit** — ✅ **fixed (v0.4.0).** `PINNED` now records the host
   triple (`zig <ver>` + `target <triple>`); `staleness` warns on a host mismatch, not just a
   version one. Some poison/resolved rows are x86_64-linux-specific, and the stamp now says so.
-  Corroborated externally by the [autodoc coverage comparison](docs/comparison/autodoc-vs-zephem.md):
+  Corroborated externally by the [autodoc coverage comparison](docs/archive/comparison/autodoc-vs-zephem.md):
   the decls autodoc reaches but this snapshot omits are dominated by target-conditional
   `std.os`/`std.c` bindings for non-native platforms (uefi/windows/darwin/bsd) — the same target
   scoping, seen from coverage.
 
 ## External validation
 
-- **vs. Zig autodoc** — [`docs/comparison/autodoc-vs-zephem.md`](docs/comparison/autodoc-vs-zephem.md)
+- **vs. Zig autodoc** — [`docs/archive/comparison/autodoc-vs-zephem.md`](docs/archive/comparison/autodoc-vs-zephem.md)
   compares this snapshot to Zig's own autodoc extraction, obtained by driving autodoc's own
   `Walk.zig`/`Decl.zig` natively (only the allocator patched). On the shared public-declaration
   surface the two reach a near-identical set; on top of that zephem adds fields and enum tags as

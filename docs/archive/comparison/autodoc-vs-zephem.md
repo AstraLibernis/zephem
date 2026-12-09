@@ -1,5 +1,8 @@
 # zephem vs. Zig autodoc — coverage comparison
 
+> **Archived 2026-12-09.** A dated audit note, kept as it was; the live check is the autodoc
+> witness ([`tools/autodoc-witness/`](../../../tools/autodoc-witness/)).
+
 A point-in-time measurement of what zephem's `std` snapshot captures relative to
 Zig's own `autodoc` extraction. This is a **dated audit note**, not a regenerated
 artifact: the numbers are pinned to the run below and are not expected to
@@ -15,7 +18,7 @@ auto-update.
 > `vis == pub` filter). Left frozen on purpose — to regenerate against current data is a new audit.
 
 > **The current check (2026-10-22, Zig 0.17.0, zephem v0.7.0).** That new audit is now a script:
-> [`zig build autodoc-witness`](../../tools/autodoc-witness/witness.zig) `-- <out-dir>` drives autodoc's
+> [`zig build autodoc-witness`](../../../tools/autodoc-witness/witness.zig) `-- <out-dir>` drives autodoc's
 > own `Walk.zig`/`Decl.zig` (copied from the compiler at run time) plus an independent source
 > lister over the live map. Of the 19,627 public declarations autodoc's browser reaches, 17,937
 > match a map path exactly, 1,661 match under another path (a re-export the map names at its
@@ -183,7 +186,7 @@ Stated so the numbers are not over-read in either direction:
 From a checkout with `data/std/extracted/nodes.tsv` present and Zig 0.16.0 installed:
 
 ```sh
-cd docs/comparison
+cd docs/archive/comparison
 ZWASM="$(zig env | sed -n 's/.*\.lib_dir = "\([^"]*\)".*/\1/p')/docs/wasm"
 
 # autodoc's own walker, patched only to use a native allocator

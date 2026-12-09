@@ -1,6 +1,6 @@
 # docs/archive — tombstone (historical only)
 
-> **Nothing here is current, and nothing here is data.** This folder holds a single note about
+> **Nothing here is current, and nothing here is data.** This folder holds notes about
 > retired work, kept for provenance. The live project is the datasets under
 > [`../../data/std/`](../../data/std/) and the docs linked from the root
 > [`README.md`](../../README.md). If a tool or a person is looking for current data or docs, it is
@@ -27,6 +27,7 @@ current source-AST extractor. Each left docs or data behind:
 | `plan-v1-guide.md` `REFACTOR-MAP.md` | old plans | [`../../PLAN.md`](../../PLAN.md) |
 | `USAGE.md` `DATAFLOW.md` `dataflow.html` | query / dataflow guides | [`../../data/README.md`](../../data/README.md) |
 | **`archive/crypto-reflection/`** — data + scripts + src (`primitives.tsv`, `crypto_tree.*`, `surface.tsv`, `crypto_raw.csv`, …) | the retired reflection-only crypto pipeline and its datasets | the general AST extractor. **Its `.tsv`/`.csv`/`.json` were NOT current data and are now deleted.** |
+| `comparison/autodoc-vs-zephem.md` + `autodoc_dump.zig` (**kept here**, 2026-12-09) | a dated coverage comparison with Zig's autodoc | the autodoc witness, [`../../tools/autodoc-witness/`](../../tools/autodoc-witness/) |
 
 Retired 2026-06-17; the reproducibility contract was promoted out to
 [`../reproducibility.md`](../reproducibility.md); everything else folded to this single note 2026-07-08.

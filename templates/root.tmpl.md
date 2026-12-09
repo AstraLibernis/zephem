@@ -254,7 +254,7 @@ build_std: ✓ true (forward == backward) and recorded.
 Zig are byte-identical (`git diff --exit-code` clean).
 
 The dataset proves itself without any external oracle (above). Separately — as a coverage
-sanity-check, not a correctness proof — [`docs/comparison/autodoc-vs-zephem.md`](docs/comparison/autodoc-vs-zephem.md)
+sanity-check, not a correctness proof — [`docs/archive/comparison/autodoc-vs-zephem.md`](docs/archive/comparison/autodoc-vs-zephem.md)
 lines this snapshot up against Zig's own autodoc extraction: on the shared public surface the
 two reach a near-identical set, and zephem additionally carries fields, enum tags, private
 decls, the edge graph, and the resolved layer. See that note for the method and figures.
@@ -334,7 +334,7 @@ work (L4 runnable test examples, L6 version diff) live in **[PLAN.md](PLAN.md)**
 | **[data/std/extracted/README.md](data/std/extracted/README.md)** · **[derived/README.md](data/std/derived/README.md)** | per-dataset reference (columns, purpose, self-check) | anyone consuming a `.tsv` |
 | **[docs/reproducibility.md](docs/reproducibility.md)** | the determinism / `--check` contract | maintainers |
 | **[docs/release-diff.md](docs/release-diff.md)** | what a new Zig release is compared on, item by item, and which the diff covers | maintainers |
-| **[docs/comparison/autodoc-vs-zephem.md](docs/comparison/autodoc-vs-zephem.md)** | how coverage compares to Zig's own autodoc | curious |
+| **[docs/archive/comparison/autodoc-vs-zephem.md](docs/archive/comparison/autodoc-vs-zephem.md)** | how coverage compares to Zig's own autodoc | curious |
 | **[docs/archive/README.md](docs/archive/README.md)** | tombstone — retired work, *historical only* | provenance |
 
 Rule of thumb: **datasets are described once, in the folder READMEs; engines once, in `parse/` +
