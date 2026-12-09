@@ -27,6 +27,7 @@ current source-AST extractor. Each left docs or data behind:
 | `plan-v1-guide.md` `REFACTOR-MAP.md` | old plans | [`../../PLAN.md`](../../PLAN.md) |
 | `USAGE.md` `DATAFLOW.md` `dataflow.html` | query / dataflow guides | [`../../data/README.md`](../../data/README.md) |
 | **`archive/crypto-reflection/`** — data + scripts + src (`primitives.tsv`, `crypto_tree.*`, `surface.tsv`, `crypto_raw.csv`, …) | the retired reflection-only crypto pipeline and its datasets | the general AST extractor. **Its `.tsv`/`.csv`/`.json` were NOT current data and are now deleted.** |
+| `2026-12-bench-reorganisation.md` (**kept here**, 2026-12-09) | the finished plan that reorganised the code part by part (A-G), with how each part was proven | its open findings: [`../../PLAN.md`](../../PLAN.md), "Fixes and tuning plan" |
 | `comparison/autodoc-vs-zephem.md` + `autodoc_dump.zig` (**kept here**, 2026-12-09) | a dated coverage comparison with Zig's autodoc | the autodoc witness, [`../../tools/autodoc-witness/`](../../tools/autodoc-witness/) |
 
 Retired 2026-06-17; the reproducibility contract was promoted out to

@@ -158,344 +158,172 @@ Zig said so" contract.
 
 Each new dataset registers with a harness and ships its own backward check.
 
-## Bench plan: tune or rebuild the code, part by part (opened 2026-12-09)
+## Fixes and tuning plan (opened 2026-12-09)
 
-**Why.** The maps are the point: free understanding of every working part of Zig. The code that
-makes them is ~8,000 statements (~135k tokens), too much to hold in one working context with
-room left to think. So it is split into parts of 5k-25k tokens, each worked on alone.
+**Where this comes from.** The bench reorganisation (parts A-G, finished 2026-12-09, archived in
+[docs/archive/2026-12-bench-reorganisation.md](docs/archive/2026-12-bench-reorganisation.md))
+split the code into session-sized files and proved each step byte-identical. It changed nothing
+the map says. Every problem it found was written down, not fixed: they are all below, with IDs
+(part letter + number), and this section is now the one place they live.
 
-**What makes it safe.** Every stage already has a golden output: its tables, their `SHA256SUMS`,
-and byte-identical rebuilds. A part can be tuned or rewritten in isolation; if its tables still
-come out byte-identical, the rebuild is proven, not judged. Parts touch each other only through
-the files they hand over.
+**The rules for every change.**
+1. **One finding (or one shared root cause) per commit.** The commit names the IDs it closes.
+2. **A known-answer test first**: it fails before the change and passes after (a unit test under
+   `src/test/`, or a battery case). No fix lands on "it looks right".
+3. **The output difference is stated and bounded**: exactly which files and rows change and why.
+   Every other output stays byte-identical, proven by the batteries (phase 0) and
+   `zig build verify` + `zig build test`.
+4. **A tuning change must not change any output at all**, and must be measured faster under the
+   lab's benchmark protocol (preflight, warm-up, median of 4, every run verified). A speed-up
+   that cannot be measured is not claimed.
+5. **Each change is recorded** as an experiment in the provenance lab book; the finding's line
+   here is deleted when it is fixed (the record keeps the history).
+6. **Load limits.** Heavy jobs on the tablet use 2-4 lanes (three hard stops under all-core load);
+   the full depth sweep is an hour of all-core work, so it is proven on the fixed 500-container
+   sample unless the owner asks for the full run.
 
-| part | files | ~tokens | hands over | re-evaluate / tune |
-|---|---|---|---|---|
-| **A. reader** | `parse/walk.zig`, `compat`, `langref`, `parse/main` (tests: `parse_test`, `langref_test`) | 25k | `nodes`, `attrs`, `edges`, `builtins` | one 1,640-line file: split into 3-4 (file/import discovery · decl emit · reference resolution · walk); leave room for body-level `calls` edges and test-to-decl links (L4) |
-| **B. self-checks** | `verify/std`, `verify/depth`, `verify/fieldtype`, `verify/report`, `derive/index` | 9k | pass / fail | is the second reading independent of the writer, or does it share its logic (and so its bugs)? |
-| **C. compiler sweep** | `src/depth.zig`, `reflect/resolve`, `cmd/depth`, `proc` | 19k | `resolved`, `poison`, `status` | ~2/3 of sweep time is the probe phase halving batches; "peel the culprit" was backed out untested; incremental mode designed, not built |
-| **D. derived tables** | `overlays.zig` + `overlays/*`, `cmd/overlays`, `relation.zig` | 8k | `consensus`, `canon`, `doccov`, `sigshape`, `callcard` | `relation.zig` is a generic table layer from the Nushell port: still worth it, or direct code? Is every overlay used by something? |
-| **E. search** | `lookup`, `redirect`, `zlook`, `zmap`, `sig`, `query` | 22k | answers + exit codes | every query reads the whole 17.7 MB `lookup.tsv`; measure on the tablet, then consider a compact index or a memory-mapped file. `lookup.tsv` is a contract with zcanon, which reads it directly |
-| **F. versions** | `snapshot`, `diff.zig` | 18k | frozen folders, change reports | `diff.zig` is 1,410 lines (one 245-line `report`); the independent Python checker (`zchecks`) is the oracle for a rebuild; regenerate 0.16.0 / 0.17.0 so they carry field rows |
-| **G. plumbing** | `main`, `args`, `ctx`, `vars`, `toolchain`, `util`, `stdio`, `manifest`, `cmd/std`, `cmd/deps`, `pkg`, `docs`, `build.zig` | 25k | - | low tuning value: one review pass for Nushell-port leftovers and duplication (done 2026-12-09, see Part G — status) |
-| **H. tests** | `src/test/*`, `cmd/test` | 10k | - | travels with the part it tests |
+### Phase 0 — baseline and instruments (before any fix)
 
-**Method, per part (one part per session).**
-1. Measure each stage on the machine at hand under the lab's benchmark protocol (preflight,
-   warm-up, median of 4, every run verified) before choosing what to tune.
-2. Rebuild once with today's code and confirm it reproduces the committed map (`zig build
-   verify`), then freeze a golden copy of the live map (`data/std-windows/` on the tablet) and
-   the lookup table before touching anything.
-3. Read only that part; decide keep / tune / rebuild; prove its output byte-identical to the
-   golden copy; run `zig build verify` and `zig build test`; record the result as an
-   experiment in the provenance lab.
+- **P0.1 Make the proof batteries permanent.** The batteries that proved parts E, F and G live in
+  session scratchpads, which get cleared. Port them into one Zig tool in the repo
+  (`zig build battery`: runs the cases, writes the stdout/stderr/exit transcript, compares it
+  with a stored golden one), with the `deps` fixture project beside it. Permanent tooling is Zig.
+- **P0.2 Measure every command once** on the tablet: `std`, `std --check`, `overlays`, `docs`,
+  `lookup`, a set of `look` / `map` queries, `diff`, `deps`, and the depth sample. Split each into
+  its stages before explaining any number.
+- **P0.3 Make hidden costs visible** (these change the `[L5]` / build reports on purpose, so each
+  is a stated output change): **A6** report `Stats.passes`; **C2** count rescue compiles as their
+  own kind and time the rescue phase; **C3** reset the compile counters per sweep; **C6**
+  `Counts.attempted` without the skipped containers.
 
-**Order.** E (daily-use speed, small, self-contained) → C (largest time cost) → A (most valuable
-and riskiest; split first so later work fits in context) → B → D → F → G.
+### Phase 1 — audit (findings are added here as they are found)
 
-**Map content alongside.** The code work should serve what the map can explain: L4 test
-examples run and cross-linked, the example-coverage overlay, body-level `calls` edges (parts A
-and D). Restructuring A and D leaves room for them.
+- **P1.1 Error paths.** Every exit and every `catch` that does not pass the error on, classified as
+  correct / swallowed for a stated reason / wrong. Starting inventory (2026-12-09, non-test code):
+  29 `std.process.exit` sites (6 in `cmd/depth`, 5 in `snapshot`, 4 in `cmd/std`), 21 `catch {}`,
+  37 `catch return <default>`, 13 `catch <default value>`, 5 `catch continue`, 0
+  `catch unreachable`. Goal: one exit-code table for every command (today: 0 ok, 1 failed check
+  or miss, 2 usage, 3 map unavailable, but not applied everywhere), one message form, and no
+  failure that reads as success (B6, F5, G3, G4 are known cases).
+- **P1.2 The same fact computed in more than one place** (duplicated logic means duplicated bugs).
+  Known: splitting a dotted path is written at least five times and three are wrong on a quoted
+  name with a dot (**E2**, **C7**, `util.dottedParent`, `parse.parent`, `derive/index.depthOf`,
+  see **B3**); the lookup table's column numbers in three places (**E3**); the "is this private"
+  filter in `diff` twice, with different rules (**F2**, **F3**). Each found family gets one
+  function and a test.
+- **P1.3 Work done twice or done slowly.** Known: `zephem std` loads `nodes`, `attrs` (190k rows)
+  and `builtins` once for its report and again for its self-check; the overlays reload `attrs`
+  twice and `resolved` three times (**D4**); every query reads the whole 17.7 MB `lookup.tsv` and
+  rescans it per redirect hop, and `ensure` re-reads seven manifests per query (**E4**);
+  `diff`'s loader looks every column up by name on every row (`Table.cell`, ~280k rows per side);
+  `manifest.hexFor` is a linear scan; `classifyFactory` runs twice per fn (**A5**);
+  `soloReflect` formats the status twice (**C4**). Ranked by the phase 0 measurements, not by
+  guess.
 
-**Restructure before fix.** Byte-identical output proves a reorganisation changed nothing; it
-cannot prove a fix, which is meant to change the output. So each part is reorganised first
-(proven byte-identical), and any fix lands afterwards as its own change with the output
-difference explained.
+### Phase 2 — wrong answers (the map, a query or a report says something false)
 
-### Part A — status
+- **B1 Subtrees are not contiguous in `nodes.tsv`, so `index.tsv` blocks are wrong.** The private
+  file nodes `<owner>.@"f.zig"` added after the main walk (45, with 2,092 rows) are written at the
+  end, not inside their parent's block: 44 containers' blocks miss children (`std.math` misses 2)
+  and 18 hold rows of another container. The index's own check passes because it derives spans
+  from depth alone. Fix the emit order (part A) and add the contiguity check (part B).
+- **C1 On Windows every failing probe batch is halved down to solo runs.** `probeSet` compares the
+  compiler's error location (all `\`) with the scratch path it built (mixed `\` and `/`), so the
+  error is never attributed. Results stay correct; the sweep is much slower. (Listed here because
+  it is a wrong comparison; its payoff is runtime, measured in phase 0.)
+- **E2 / C7 Dotted paths split on dots inside quoted names.** `lookup.tsv`'s `depth` column
+  disagrees with `index.tsv` on 275 containers (`std.@"buf_map.zig"`: 2 vs 1); `buildKids`
+  gives such a container a wrong SKIP key. One quote-aware splitter (P1.2).
+- **D1 `sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows have no
+  `std.Io` (`StdIo.Check`, …). Match the type as a word.
+- **D2 `canon` groups unrelated paths by a structural type.** 10 of 174 families, 41 rows
+  (16 paths share `*anyopaque`, 7 `[32]u8`). Exclude pointers, slices and arrays from identity.
+- **B2 `local` edges that leave their container.** 11 edges labelled `local` point outside the
+  source's container (a re-exported decl resolves inside its file's private node). Fix the label
+  or the definition in the walker's header.
+- **D6 `consensus` drops every path containing `(`**, which also drops a quoted name holding a
+  parenthesis.
+- **D3 `consensus` `read-only` is inflated by construction**: 8,258 of 20,509 rows are platform or
+  factory variant nodes reflection can never reach. Separate them (a decision on the column's
+  meaning; see "Decisions" below).
+- **F2 `deprecations` ignores `--private`** while its "removed while deprecated" rows come from
+  `changes`, which `--private` widens. **F3 `valueChanges`' private filter looks only at the new
+  side.** One private filter for `diff` (P1.2).
+- **F4 `loadExtrasBytes` keeps the first `resolved.tsv` row of a repeated path** and drops the rest
+  silently; if they disagree, the diff never sees it.
+- **F1 On Windows `diff` cannot name the 0.16.0 / 0.17.0 snapshots** (only as `../versions/<v>`,
+  because a version name is joined onto the folder unchecked). Look in both folders, and reject a
+  name that is a path.
+- **F6 `snapshot --check` misses extra files** in a version folder, and `snapshot` never removes
+  files an earlier freeze left.
+- **E1 `sig.zig`'s `///` splitter has nothing to split**: the walker strips comments from
+  signatures, so 0 of 12,832 carry `///`; the "68 signatures carry prose" contract is stale.
+  Remove the dead path or restore the docs it promised.
+- **G1 `zephem std --depth N` does nothing**: parsed, validated and printed, never passed to the
+  extractor. Remove the flag (and the "depth 24" in the output) or wire it.
+- **G5 Two local packages with the same name collide in `deps`** (both keyed `local-<name>`).
+- **Latent (no wrong row today; fix with a test that builds the case):** **A1** a re-exported
+  namespace loses its file doc; **A2** a re-exported module import becomes a `const` value;
+  **A3** `emitErrMembers` splits raw text on commas (a comment holding a comma makes a fake
+  member); **A4** `sweepImports` walks found files at depth 1, not the importer's depth + 1.
 
-**Reorganised 2026-12-09, proven byte-identical.** `parse/walk.zig` (1,640 lines) is now seven
-files by step: `walk.zig` (driver, ~150), `state.zig`, `emit.zig` (~560, the declaration walk),
-`files.zig`, `facts.zig`, `text.zig`, `resolve.zig`. A pure move first (cut by line range with a
-script, bodies verbatim), then consolidation: one alias emitter for six copies (`aliasNode`,
-`aliasDecl`), one container-literal walker (`containerNode`), one whole-file follower
-(`followFile`, shared by `emitImport` and `emitReexport`), and one private-file-node walker
-(`fileNode`, shared by `scopeFiles` and `sweepImports`). Each step passed `zig build test` and
-`zig build verify` (nodes · attrs · edges · builtins · index reproduce the committed manifest).
-Divergences between the merged copies are kept, flagged at the call site, and listed below.
+### Phase 3 — failures that are silent, misleading or crash
 
-- **`zig fmt` (0.17) rewrites `@enumFromInt(x)` to `@fromBackingInt(@intCast(x))`**, a builtin
-  0.16 lacks: after formatting `parse/`, check the builtins used did not change.
-- **`escapeTsv` stays copied in `langref.zig`**: a file can belong to one module only, and
-  `text.zig` is the `parse` module's.
-- Not done yet: measuring (step 1), the 0.16 compile check, and the bugs below.
+- **B5** `derive/index.zig` panics on a failed self-check or an empty `nodes.tsv` (so `deps` on an
+  unusual package crashes); **C5** a probe or run batch that hits OOM or a scratch-write error
+  panics the whole sweep instead of falling back to solo. Return errors.
+- **B6** unreadable numbers count as 0 (`catch 0`) in INDEX's span and CONSERVATION's row count,
+  where a malformed cell should fail the check.
+- **F5** an out-of-memory in `normalizeSig` reads as "signatures differ" and reports a spurious
+  change.
+- **G4** `deps` skips an unparsable dependency manifest silently (its dependencies vanish) and
+  reports an unparsable `build.zig` as "exports no module".
+- **G3** `$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`; with the
+  override the docs read one map and are written under `data/std/`.
+- **G6** `std --check` with a dataset missing fails with a raw error instead of "run `zephem std`
+  first"; **G7** `std` installs file by file and then writes the manifest, so an interruption
+  leaves a `SHA256SUMS` describing the previous files (stage, then rename).
+- **G9** an unknown command prints the usage with no "unknown command" line; **G10**
+  `args.value` takes a flag as a value (`depth --only --commit`).
+- **D5** `relation.Table.col`'s panic lists only the first column name.
+- **F7** `snapshot.Error.SnapshotMissing` / `SnapshotDrift` are never used (the code exits).
+- Everything P1.1 adds.
 
-### Part A — found in the 2026-12-09 review (noted, not fixed)
+### Phase 4 — runtime (only what phase 0 measured)
 
-None of these changes the current std map (checked against `data/std-windows/`); each is a case
-the code would get wrong on other input.
+- **C1** (above) first: likely most of the probe phase's cost on this tablet.
+- **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
+  hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
+- The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
+- The depth sweep's remaining ideas (see "Performance" below): peeling std-error culprits instead
+  of halving, and the incremental dev mode.
 
-- **Re-exported namespace loses its file doc.** `emitImport` gives a whole-file namespace the
-  importing line's `///` plus the file's `//!`; the same import reached through `emitReexport`
-  (`pub const X = @import("f.zig").Sel` where `Sel = @import("g.zig")`) gets only the `///`.
-  Today: 0 of 148 documented namespaces affected.
-- **Re-exported module import becomes a value.** Through `emitReexport`, `Sel = @import("builtin")`
-  (a module, not a `.zig` file) falls through to `emitInit` and is recorded as a `const` with a
-  value; `emitImport` records the same thing as a `modref`. Today: no such row.
-- **`emitErrMembers` splits raw text on commas.** A trailing comment holding a comma after the
-  last member (`Foo // a, b` before `}`) yields a fake member `b`. The parser's tokens already
-  give the members exactly. Today: every `errmember` is a valid identifier.
-- **`sweepImports` walks found files at depth 1**, not the importing file's depth + 1, so the
-  `MAX_DEPTH` bound is applied inconsistently to them.
-- **`classifyFactory` runs twice per fn** (`fnEdges` and `emitFn`): same answer, wasted work.
-- **`Stats.passes` (phase-1 walks until the homes settle) is counted but never reported**, so the
-  multi-pass cost is invisible when measuring.
-- **Only Zig 0.17.1 is installed on the tablet**, so the "compiles on every supported release"
-  rule (0.16.0, 0.17.x) is not checked here after a change to `parse/`. (Deferred by decision
-  2026-12-09: old-Zig compatibility is a later, separate effort; the focus is an accurate map
-  from the current Zig.)
+### Phase 5 — checks, tests and cleanup
 
-### Part B — status
+- **B3** make the self-checks independent of the writer (CONNECTED and PARTITION use the writer's
+  own `parse.parent`); **B4** check what is never checked: duplicate node paths, a single-valued
+  attr given twice, unknown edge types and scopes (all clean today); **B8** unit tests for
+  `verify/std`, `verify/depth`, `derive/index` (the damaged-copy harness from part B is the shape).
+- **E3** `look` and `map find` share their helpers, column numbers and exact-name rank (they
+  differ today: `look` ignores a builtin's `@`, `map find` does not).
+- Report text (each a stated output change): **B7** the "every attr a known kind" line names 5 of
+  9 kinds; **G2** `std` reports as `build_std:`, `docs` as `arch:` (Nushell script names); **G8** /
+  **F8** the usage, `snapshot.zig` and `versionDir` say `data/versions/`, which on Windows is
+  `data/versions-windows/`.
+- Stale comments: **E5** `zlook.zig` ("~2 MB table", `query/build_lookup.nu`, a 16-of-20 column
+  list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
+  template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
+  fixed in part G.
+- **G11** `src/diff.zig` and `src/zmap.zig` are not `zig fmt` clean.
 
-**Reorganised 2026-12-09, proven identical.** `fieldtype.zig` moved beside the checks it serves
-(`src/verify/`); the ✓/✗ reporting both verifiers repeated is one helper (`verify/report.zig`);
-`verify/std.zig` and `verify/depth.zig` are one function per check instead of one long one.
-`derive/index.zig` (133 lines, one job) is unchanged. Proof: a throwaway harness ran both
-verifiers on the live map and on a damaged copy with one defect per check (every ✗ message
-fires, including a wrong field type), before and after; both reports are byte-identical, and
-`zig build test` / `zig build verify` pass.
+### Decisions for the owner
 
-### Part B — found in the 2026-12-09 review (noted, not fixed)
-
-Checked against `data/std-windows/` unless marked otherwise.
-
-- **Subtrees are not contiguous in `nodes.tsv` — the index's blocks are wrong for some
-  containers.** The private file nodes `<owner>.@"f.zig"` that `scopeFiles` / `sweepImports`
-  add after the main walk (45 of them, with their subtrees 2,092 rows, 2.4% of the map) are
-  written at the end of the file, not inside their parent's block. So `index.tsv`'s promise —
-  a container's subtree is the rows `[line, line + span)` — fails: 44 containers' blocks miss
-  children (`std.math` misses 2), and 18 blocks hold rows of another container
-  (`std.@"treap.zig"`'s block holds `std.crypto.aead.aes_gcm.@"aes_gcm.zig"`). The index
-  derives spans from depth alone, so its own self-check (span = 1 + Σ children) still passes,
-  and neither verifier tests it. The fault is part A's emit order; the gap is part B's.
-- **`local` is lexical, not positional.** 11 `local` edges point outside their source's
-  container in the tree (`std.crypto.stream.chacha.ChaCha20IETF` →
-  `std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF`): a re-exported declaration
-  resolves inside its file's private node, which `placed` counts as its container. The walker's
-  header defines `local` as "inside src's own container"; the definition or the label is wrong.
-  EDGES only checks that the target exists.
-- **Not independent where it matters most.** CONNECTED and depth's PARTITION use the writer's
-  own `parse.parent`, so a bug there is invisible to them. `derive/index.zig` has its own
-  `depthOf`, which agrees with `parent` only by convention (both treat every `"` as a quote
-  toggle, so an escaped quote in a `@"…"` name would mislead both the same way).
-- **Never checked** (all clean today): duplicate node paths, a single-valued attr (`loc`, `doc`,
-  `sig`, `type`, `value`, `mod`, `when`) given twice, unknown edge types, unknown scope values.
-- **`derive/index.zig` panics** (`std.debug.panic`) on a failed self-check or an empty
-  `nodes.tsv` instead of returning an error, so `zephem deps` on an unusual package crashes.
-- **Unreadable numbers count as 0** (`catch 0`): the index `span` in INDEX and `n_rows` in
-  CONSERVATION, where a malformed cell should fail the check.
-- **Stale pass line:** "every attr a known kind (doc/sig/value/loc/example)" names 5 of the 9
-  kinds (kept as is so the report stays byte-identical).
-- **No unit tests** for `verify/std`, `verify/depth` or `derive/index`: they run only inside
-  `zephem std` / `depth` / `deps`. The damaged-copy harness used for the proof is the shape such
-  a test could take.
-
-### Part D — status
-
-**Reorganised 2026-12-09, proven byte-identical.** The plan's two questions, answered:
-`relation.zig` stays: 24 files load TSV through it and the joins, sorts and groups are in use;
-only `insert` had no caller, and is gone. Every overlay is used, but only `canon` feeds the
-product (`lookup.tsv`'s `canon` column); `consensus`, `callcard`, `doccov` and `sigshape` are
-read only by `docs.zig`, for the counts in the READMEs. The overlays are now one file each
-under `src/overlays/` (shared `normPath` in `common.zig`); `overlays.zig` is the list `zephem
-overlays` iterates, so a new overlay is one file and one line. `rel.Builder` replaces the
-allocate-and-fill-a-row code repeated nine times. Proof: `overlays --check` (all five
-byte-identical), `lookup.tsv` re-baked byte-identical, part B's verifier reports identical
-(live and damaged copy), `zig build test` and `zig build verify` pass.
-
-### Part D — found in the 2026-12-09 review (noted, not fixed)
-
-- **`sigshape.io` is "the signature contains `Io`".** 116 of 953 `io = yes` rows (12%) have no
-  `std.Io` at all: `StdIo.Check`, `CapturedStdIo.Options`, … A word-bounded match on the type
-  would fix it.
-- **`canon` groups structural types as one identity.** 10 of 174 families are keyed on a
-  structural type, 41 rows: 16 unrelated paths share the family `*anyopaque`, 7 `[32]u8`.
-  `nominal` excludes primitives and anonymous containers, not pointers, slices and arrays.
-- **`consensus` read-only is inflated by construction.** 8,258 of its 20,509 `read-only` rows
-  are per-platform / factory variant nodes (`X.[linux]`, `F().[return1]`), which reflection can
-  never reach, so they say nothing about parse/run disagreement.
-- **Four of five overlays feed only README counts**, while each rebuild loads `attrs.tsv`
-  (190k rows) twice, `resolved.tsv` three times and `nodes.tsv` twice, across overlays.
-- **`relation.Table.col`'s panic lists only the first column name** (`joinNames` returns
-  `cols[0]`), so the message hides the header it means to show.
-- **`consensus` drops every path containing `(`** to skip factory members, which also drops a
-  quoted name that holds a parenthesis (`@"…(…)"`).
-
-### Part E — status
-
-**Reorganised 2026-12-09, proven byte-identical.** `lookup_row.zig` is the one home of the
-`lookup.tsv` row contract (20 named column numbers, the header, `field`, `parse`), used by the
-baker (`lookup.zig`) and both readers (`zlook.zig`, `zmap.zig`) instead of three separate
-copies. The text helpers both readers repeated (`lower`, the marked cut `truncMarked`, the
-case-insensitive search) live once in `query.zig`; `map` now uses the SIMD search `look`
-always had. Proof: a 33-query battery (`look` / `map find|show|doc`, hits, misses, usage
-errors, redirects; stdout, stderr and exit code) is identical before and after, `lookup.tsv`
-re-bakes byte-identical, `zig build test` and `zig build verify` pass.
-
-### Part E — found in the 2026-12-09 review (noted, not fixed)
-
-- **`sig.zig`'s `///` splitter has nothing to split.** The walker strips comments from every
-  signature (part A, `fnSig`), so 0 of 12,832 signatures carry `///` today. The "68 signatures
-  carry prose" contract in `lookup.zig` and `sig.zig` is stale, and the 39 docs it says exist
-  only there are gone from the map.
-- **`lookup.tsv`'s `depth` column disagrees with `index.tsv` on 275 containers**:
-  `depthStr` counts every `.`, including those inside a quoted name (`std.@"buf_map.zig"` is 2
-  in lookup, 1 in the index).
-- **`look` and `map find` duplicate each other**: two copies of the lowercase / truncate /
-  field-split / sort helpers, the lookup.tsv column numbers in three places (named constants
-  in `zlook`, bare numbers in `zmap.parse`, `ncols` in `zmap` and `lookup`), and `zmap` has a
-  scalar `ciContains` beside `query`'s SIMD one. Their exact-name rank also differs: `look`
-  ignores a builtin's `@` (`exactName`), `map find` does not.
-- **Every query reads the whole 17.7 MB `lookup.tsv`**, and `map doc` / `map show` search it
-  again per redirect hop (`Map.line` is a scan for `\n<path>\t`). `ensure` also re-reads seven
-  manifests per query.
-- **Stale comments in `zlook.zig`**: "the ~2 MB table", `query/build_lookup.nu`, and a column
-  list that stops at 16 of 20.
-
-### Part C — status
-
-**Reorganised 2026-12-09, proven identical on a random sample.** `src/depth.zig` (912 lines) is
-now `src/depth.zig` (entry: `sweep`, assembly, `selfTest`, `Counts`, `Mode`, ~170 lines) plus
-one file per step under `src/depth/`: `solo.zig` (the reference path, `One`, `SweepCtx`, the
-compile counters, one `compile(run | analyse)`), `batch.zig` (probe and run batches),
-`rescue.zig`, `gen.zig` (every Zig file the sweep writes: the three per-target line prefixes in
-one place, one `main` opening for four generated `main`s) and `norm.zig`. Bodies moved verbatim
-apart from those consolidations. `cmd/depth.zig`, `proc.zig` and `reflect/resolve.zig` are
-unchanged.
-
-**Proof: a sample, not a full sweep (decided 2026-12-09).** A pure reorganisation has to keep
-every code path the same, not every container, and the full 6,444-container sweep is an hour of
-all-core load on the tablet (see the crash note below). The pre-split exe and the new one each
-swept the same 500 containers drawn at random (`shuf` with a fixed seed from `status.tsv`: 268
-resolved, 159 skipped, 72 private, 1 partial), 2 lanes. `status`, `resolved` and `poison` are
-byte-identical (501 / 2,147 / 2 lines), the `[L5]` report is identical (timings aside), all 393
-generated Zig files are byte-identical, and every sampled container's status row, its row count
-included, matches the committed `status.tsv`. `zig build test` and `zig build verify` pass. Not
-in the sample: a whole-container `poison` (14 in the map); the poison and rescue paths are shared
-code and the 1 partial exercised the rescue.
-
-**Run sweeps with 2-4 lanes on the tablet.** A full sweep on every CPU (8 `zig` compiles of std
-at once, each ~650 MB committed) was running when the tablet hard-stopped at 09:24 on 2026-12-09,
-one of three such stops in a day; cause not proven, memory pressure the leading suspect. Run
-sweeps in the background with `--jobs 2` to `--jobs 4`.
-
-### Part C — found in the 2026-12-09 review (noted, not fixed)
-
-- **On Windows the probe never attributes an error to its probe, so every failing probe batch is
-  halved to solo runs.** `probeSet` compares the error's location with the scratch path it
-  wrote, `.zig-cache/zephem-depth\scratch/p-….zig` (`path.join` gives `\`, the print adds `/`).
-  The compiler prints the path with every separator as `\` (checked: a file passed as
-  `sub\x/p.zig` is reported as `sub\x\p.zig`), so `startsWith(loc, file)` always fails and the
-  batch splits down to one-container `zig run`s. Correct results, much slower: very likely most
-  of the "probe phase halving batches" cost on this tablet. `normReason` already slashes both
-  sides; the probe comparison does not.
-- **Rescue compiles are counted as `solo`**, and the rescue phase has no timer (`probe_ms` and
-  `run_ms` only), so its cost is invisible in the `[L5]` report.
-- **The compile counters are process globals never reset**, so `--check`'s second sweep counts
-  the first one's compiles too (the counts are discarded there today).
-- **`soloReflect` formats the status twice** (the first, with 0 rows, is only an OOM fallback).
-- **A probe or run batch that hits an error (OOM, scratch write) panics the whole sweep**
-  (`probeGroup`/`runGroup` → `std.debug.panic`) instead of falling back to solo.
-- **`Counts.attempted` includes the skipped containers.**
-- **`buildKids` splits paths on every `.`**, quoted names included (same fault as `lookup.tsv`'s
-  depth column, part E), so a container under a quoted name with a dot gets a wrong SKIP key.
-- **Stale comments**: `reflect/resolve.zig` names `scripts/build_depth.nu` as orchestrator (three
-  places); `proc.zig`'s header describes a "Phase 0" plan. Left alone: changing the template
-  moves every `<gen>` line (dropped by `normReason`, but the proof is cleaner without it).
-
-### Part F — status
-
-**Reorganised 2026-12-09, proven byte-identical.** `diff.zig` (1,410 lines) is now the entry
-point (`run`, and the same public names re-exported for the tests, 165 lines) plus `src/diff/`:
-`model.zig` (the data types, `Result`, small predicates, `sortBy`), `signature.zig` (normalise,
-parse and classify signatures), `load.zig` (a side from a map folder), `analyses.zig` (every
-comparison, the tallies) and `report.zig` (the report and the TSV). A pure move first (cut by
-line range with a script, bodies verbatim), then consolidation: one `sortBy` for seven copies of
-a sort-by-path comparator, `Change.oneSided` for three copies, one counter `bump` for three, and
-one `scoped` list writer for six report sections that each counted the in-scope rows, printed a
-header and cut the list at `--limit` (the 245-line `report` is now ~200). `snapshot.zig` (207
-lines) is unchanged: small, one job.
-
-Proof: a 56-run battery (`diff` over five version pairs × default, `--tsv`, `--private --tsv`,
-`--limit 0`, `--module`, `--only added|removed|changed`; a self-diff; usage errors; `diff` and
-`snapshot` help; `snapshot --check`), stdout, stderr and exit code, 70,986 lines, is
-byte-identical before, after the move and after the consolidation (and twice before, so it is
-deterministic); `zig build test` and `zig build verify` pass.
-
-### Part F — found in the 2026-12-09 review (noted, not fixed)
-
-- **On Windows, `diff` cannot name the Linux snapshots.** Versions resolve under
-  `data/versions-windows/`, which holds only 0.17.1; 0.16.0 and 0.17.0 exist only in
-  `data/versions/`. They are reachable only as `../versions/0.16.0`, because a version name is
-  joined onto the folder unchecked (so any relative path works, which the usage does not say).
-- **`deprecations` ignores `--private`.** It always skips a declaration private on both sides,
-  but its "removed while deprecated" rows come from `changes`, which `--private` widens: the two
-  halves of one list follow different rules.
-- **`valueChanges`' private filter only looks at the new side** (`new.decls.get(p)`): a value
-  whose path is not a declaration there passes even with `--private` off.
-- **`loadExtrasBytes` keeps the first `resolved.tsv` row of a repeated path** and drops the rest
-  silently ("resolved.tsv repeats some fn/type paths"); if the repeats disagree, the diff never
-  sees it.
-- **An out-of-memory in `normalizeSig` reads as "signatures differ"** (`sigEqlNormalized` returns
-  false on error), so it would report a spurious change instead of failing.
-- **`snapshot --check` misses extra files** in the frozen folder (it compares the live list
-  only), and **`snapshot` never removes files** a previous freeze left that the map no longer
-  has: a stale file can sit in a version folder, unchecked.
-- **`snapshot.Error.SnapshotMissing` and `SnapshotDrift` are never used** (the code exits instead).
-- **Docs say `data/versions/`** in `snapshot.zig`'s header and `versionDir`'s comment; on Windows
-  it is `data/versions-windows/` (the usage text has it right).
-- **0.16.0 and 0.17.0 carry no field rows** (already listed: regenerate them, deferred).
-
-### Part G — status
-
-**Reorganised 2026-12-09, proven byte-identical.** Small already (~1,900 lines), so no file
-split: the copies were merged instead. `args.usageError` is the one way a usage error ends
-(four copies of "message + usage to stderr, exit 2" in `args` and `main`), `args.printHelp` the
-one way help is printed (two copies). `util.exists` (two private copies and four inline
-`access` checks), `util.makeMapDirs` (three copies), `manifest.writeFor` (hash a list of files
-into a manifest: `std` and `deps`), `relation.Table.count` (the `docs` counter, now also `std`'s
-report, which had its own counting loops). `vars.depModuleDirs` is the one walk over
-`data/deps/<pkg>/<module>/` (it was written twice, in `vars.depMaps` and `deps.otherVersions`).
-The `docs` token table goes through a small builder (`num` / `raw` / `str`) instead of 80
-`try add(&list, a, …, try commafy(a, …))` lines. `build.zig` has one test list with a `tsan`
-flag instead of two lists. Unused code removed: `toolchain.stdRoot`, `toolchain.version`,
-`vars.dataFile`, and the one-line wrappers in `std`/`docs`. Stale comments fixed (`main`'s step
-list named a `check` step that is now `verify`; `proc`'s header described an unfinished phase).
-
-Proof: a 924-line battery (every command's help, every usage error, queries with their exit
-codes, the `$ZEPHEM_*` overrides, running from another directory and from inside another Zig
-project, `docs --check`, `docs`, `std --check`, `std` in place plus the map's hashes, `deps` on
-a fixture project with local, fetched, missing, transitive, module-less and build-less packages
-and an older version to replace, the dependency maps' hashes, `lookup` with and without them,
-`test`) is byte-identical before and after (and twice before, so it is deterministic); `zig
-build test` and `zig build verify` pass.
-
-### Part G — found in the 2026-12-09 review (noted, not fixed)
-
-- **`zephem std --depth N` does nothing.** It is parsed, validated and printed ("depth 24"),
-  but never reaches the extractor (`parse/main.zig` takes exactly four paths). A Nushell-port
-  leftover; the usage still offers it.
-- **Nushell names in the output:** `std` reports as `build_std:`, `docs` as `arch:` (after
-  `build_std.nu` / `build_arch.nu`).
-- **`$ZEPHEM_DATA` pointing nowhere gives `docs --check` a bare `error: FileNotFound`**, with no
-  file named. Also, with that override the docs read one map but are still written under
-  `data/std/`.
-- **`deps` hides unparsable manifests:** a dependency's `build.zig.zon` that does not parse is
-  skipped silently (`catch &.{}`), so its own dependencies vanish; a `build.zig` that does not
-  parse is reported as "exports no module", which is the wrong reason.
-- **Two local packages with the same name collide in `deps`:** both are keyed `local-<name>`,
-  so the second overwrites the first's map.
-- **`std --check` with a dataset file missing fails with a raw error** (it hashes the committed
-  files before it looks for `SHA256SUMS`), not the "run `zephem std` first" message.
-- **`std` installs file by file, then writes the manifest:** an interruption in between leaves
-  a map whose `SHA256SUMS` describes the previous files.
-- **`main`'s usage says `snapshot` freezes into `data/versions/`**; on Windows it is
-  `data/versions-windows/` (the Part F docs finding, in the top-level help too).
-- **An unknown command prints the usage with no "unknown command" line** (unlike an unknown
-  flag, which names it).
-- **`args.value` accepts a flag as a value:** `depth --only --commit` takes `--commit` as the
-  `--only` argument.
-- **`src/diff.zig` and `src/zmap.zig` are not `zig fmt` clean** (already so at 17cdbfe).
+- **D3** what `consensus` `read-only` should mean (keep variant nodes in it, or a separate tag).
+- **D4** four of the five overlays feed only README counts: keep them, or drop the ones nothing
+  uses (each rebuild reloads the big tables).
+- **A7** old-Zig compatibility (only 0.17.1 is installed, so "compiles on every supported
+  release" is not checked here) and **F9** regenerating the 0.16.0 / 0.17.0 snapshots with field
+  rows (also under Standing items): both deferred by decision on 2026-12-09.
 
 ## The parser (shape model) vs organisation (derive)
 
