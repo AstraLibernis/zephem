@@ -352,6 +352,57 @@ re-bakes byte-identical, `zig build test` and `zig build verify` pass.
 - **Stale comments in `zlook.zig`**: "the ~2 MB table", `query/build_lookup.nu`, and a column
   list that stops at 16 of 20.
 
+### Part C — status
+
+**Reorganised 2026-12-09, proven identical on a random sample.** `src/depth.zig` (912 lines) is
+now `src/depth.zig` (entry: `sweep`, assembly, `selfTest`, `Counts`, `Mode`, ~170 lines) plus
+one file per step under `src/depth/`: `solo.zig` (the reference path, `One`, `SweepCtx`, the
+compile counters, one `compile(run | analyse)`), `batch.zig` (probe and run batches),
+`rescue.zig`, `gen.zig` (every Zig file the sweep writes: the three per-target line prefixes in
+one place, one `main` opening for four generated `main`s) and `norm.zig`. Bodies moved verbatim
+apart from those consolidations. `cmd/depth.zig`, `proc.zig` and `reflect/resolve.zig` are
+unchanged.
+
+**Proof: a sample, not a full sweep (decided 2026-12-09).** A pure reorganisation has to keep
+every code path the same, not every container, and the full 6,444-container sweep is an hour of
+all-core load on the tablet (see the crash note below). The pre-split exe and the new one each
+swept the same 500 containers drawn at random (`shuf` with a fixed seed from `status.tsv`: 268
+resolved, 159 skipped, 72 private, 1 partial), 2 lanes. `status`, `resolved` and `poison` are
+byte-identical (501 / 2,147 / 2 lines), the `[L5]` report is identical (timings aside), all 393
+generated Zig files are byte-identical, and every sampled container's status row, its row count
+included, matches the committed `status.tsv`. `zig build test` and `zig build verify` pass. Not
+in the sample: a whole-container `poison` (14 in the map); the poison and rescue paths are shared
+code and the 1 partial exercised the rescue.
+
+**Run sweeps with 2-4 lanes on the tablet.** A full sweep on every CPU (8 `zig` compiles of std
+at once, each ~650 MB committed) was running when the tablet hard-stopped at 09:24 on 2026-12-09,
+one of three such stops in a day; cause not proven, memory pressure the leading suspect. Run
+sweeps in the background with `--jobs 2` to `--jobs 4`.
+
+### Part C — found in the 2026-12-09 review (noted, not fixed)
+
+- **On Windows the probe never attributes an error to its probe, so every failing probe batch is
+  halved to solo runs.** `probeSet` compares the error's location with the scratch path it
+  wrote, `.zig-cache/zephem-depth\scratch/p-….zig` (`path.join` gives `\`, the print adds `/`).
+  The compiler prints the path with every separator as `\` (checked: a file passed as
+  `sub\x/p.zig` is reported as `sub\x\p.zig`), so `startsWith(loc, file)` always fails and the
+  batch splits down to one-container `zig run`s. Correct results, much slower: very likely most
+  of the "probe phase halving batches" cost on this tablet. `normReason` already slashes both
+  sides; the probe comparison does not.
+- **Rescue compiles are counted as `solo`**, and the rescue phase has no timer (`probe_ms` and
+  `run_ms` only), so its cost is invisible in the `[L5]` report.
+- **The compile counters are process globals never reset**, so `--check`'s second sweep counts
+  the first one's compiles too (the counts are discarded there today).
+- **`soloReflect` formats the status twice** (the first, with 0 rows, is only an OOM fallback).
+- **A probe or run batch that hits an error (OOM, scratch write) panics the whole sweep**
+  (`probeGroup`/`runGroup` → `std.debug.panic`) instead of falling back to solo.
+- **`Counts.attempted` includes the skipped containers.**
+- **`buildKids` splits paths on every `.`**, quoted names included (same fault as `lookup.tsv`'s
+  depth column, part E), so a container under a quoted name with a dot gets a wrong SKIP key.
+- **Stale comments**: `reflect/resolve.zig` names `scripts/build_depth.nu` as orchestrator (three
+  places); `proc.zig`'s header describes a "Phase 0" plan. Left alone: changing the template
+  moves every `<gen>` line (dropped by `normReason`, but the proof is cleaner without it).
+
 ## The parser (shape model) vs organisation (derive)
 
 The dividing line: **raw source facts → the parser; interpretation → derive.** A node's Tree,

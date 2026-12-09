@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 AstraLibernis
+
+//! depth/rescue.zig — a container that failed on a compile error may fail on only some of its
+//! decls: reflecting evaluates every decl in one compile, so a single `@compileError` or
+//! foreign-target decl blanks the whole container (`std.os.linux`, `std.c`, `std.posix`). The
+//! rescue finds the decls that fail and reflects the rest.
+const std = @import("std");
+const proc = @import("../proc.zig");
+const gen = @import("gen.zig");
+const norm = @import("norm.zig");
+const solo = @import("solo.zig");
+const util = @import("../util.zig");
+
+const One = solo.One;
+const SweepCtx = solo.SweepCtx;
+
+/// Three phases, each spread over the lanes:
+///   1. ask the compiler for each failed container's decl names (listing them evaluates none);
+///   2. analyse the decls in chunks of `rescue_chunk` (`build-obj -fno-emit-bin`, as the batched
+///      probes do), halving a failing chunk until each failing decl stands alone — chunks rather
+///      than whole containers, so `std.c`'s hundreds of libc externs do not serialise on one lane;
+///   3. reflect each container's clean decls in one run.
+/// The container becomes `partial`: every decl that resolves, plus one poison row per decl that
+/// fails on its own. A failing decl that is itself a map container (in SKIP) has its own status
+/// row and is not repeated; a container that fails only through those is `resolved`. One whose
+/// names cannot be listed, or with nothing clean, stays poison.
+pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []One) !void {
+    var failed: std.ArrayList(usize) = .empty;
+    for (results, 0..) |one, i| if (one.poison) |p| {
+        if (std.mem.find(u8, p, "\ttimeout after ") == null) try failed.append(a, i);
+    };
+    if (failed.items.len == 0) return;
+
+    const Ctx1 = struct { sctx: SweepCtx, idx: []const usize };
+    const names = try proc.parMap(?[]const []const u8, a, jobs, failed.items.len, Ctx1{ .sctx = sctx, .idx = failed.items }, struct {
+        fn go(x: Ctx1, k: usize) ?[]const []const u8 {
+            var r = Rescue.init(x.sctx, x.idx[k], 0);
+            return r.declNames();
+        }
+    }.go);
+
+    const Chunk = struct { k: usize, set: []const []const u8 };
+    var chunks: std.ArrayList(Chunk) = .empty;
+    for (names, 0..) |maybe, k| if (maybe) |ns| {
+        var s: usize = 0;
+        while (s < ns.len) : (s += rescue_chunk) try chunks.append(a, .{ .k = k, .set = ns[s..@min(s + rescue_chunk, ns.len)] });
+    };
+    const Split = struct { good: []const []const u8, bad: []const []const u8, ok: bool };
+    const Ctx2 = struct { sctx: SweepCtx, idx: []const usize, chunks: []const Chunk };
+    const splits = try proc.parMap(Split, a, jobs, chunks.items.len, Ctx2{ .sctx = sctx, .idx = failed.items, .chunks = chunks.items }, struct {
+        fn go(x: Ctx2, j: usize) Split {
+            const ch = x.chunks[j];
+            var r = Rescue.init(x.sctx, x.idx[ch.k], j + 1);
+            var good: std.ArrayList([]const u8) = .empty;
+            var bad: std.ArrayList([]const u8) = .empty;
+            r.bisect(ch.set, &good, &bad) catch return .{ .good = &.{}, .bad = &.{}, .ok = false };
+            return .{ .good = good.items, .bad = bad.items, .ok = true };
+        }
+    }.go);
+
+    // merge the chunks per container, in decl order (chunks were cut in order)
+    const goods = try a.alloc(std.ArrayList([]const u8), failed.items.len);
+    const bads = try a.alloc(std.ArrayList([]const u8), failed.items.len);
+    const ok = try a.alloc(bool, failed.items.len);
+    for (goods, bads, ok, names) |*g, *b, *o, n| {
+        g.* = .empty;
+        b.* = .empty;
+        o.* = n != null;
+    }
+    for (chunks.items, splits) |ch, sp| {
+        if (!sp.ok) ok[ch.k] = false;
+        try goods[ch.k].appendSlice(a, sp.good);
+        try bads[ch.k].appendSlice(a, sp.bad);
+    }
+
+    const Ctx3 = struct { sctx: SweepCtx, idx: []const usize, goods: []const std.ArrayList([]const u8), bads: []const std.ArrayList([]const u8), ok: []const bool };
+    const rescued = try proc.parMap(?One, a, jobs, failed.items.len, Ctx3{ .sctx = sctx, .idx = failed.items, .goods = goods, .bads = bads, .ok = ok }, struct {
+        fn go(x: Ctx3, k: usize) ?One {
+            if (!x.ok[k] or x.goods[k].items.len == 0) return null;
+            var r = Rescue.init(x.sctx, x.idx[k], std.math.maxInt(u32));
+            const rows = r.reflect(x.goods[k].items) orelse return null;
+            const bad = x.bads[k].items;
+            return .{
+                .status = r.a.print("{s}\t{s}\t{d}", .{ r.path, if (bad.len > 0) "partial" else "resolved", rows.len }) catch return null,
+                .resolved = rows,
+                .poison = null,
+                .decl_poison = bad,
+            };
+        }
+    }.go);
+    for (failed.items, rescued) |i, maybe| if (maybe) |one| {
+        results[i] = one;
+    };
+}
+
+/// Decls per rescue chunk: small enough that a chunk of libc externs bisects in a few seconds,
+/// large enough that a clean chunk costs one compile.
+const rescue_chunk = 16;
+
+/// One container's rescue compiles. Thread-safe like `reflectOne`: page-allocator only, scratch
+/// files unique per (container, chunk, compile).
+const Rescue = struct {
+    a: std.mem.Allocator,
+    cx: SweepCtx,
+    path: []const u8,
+    skip: []const []const u8,
+    i: usize,
+    part: usize, // the rescue chunk (0 for the names, maxInt for the final run)
+    n: usize = 0, // compiles so far in this chunk: names the scratch files
+    last: []const u8 = "", // the scratch file of the latest compile (normReason strips it)
+
+    fn init(cx: SweepCtx, i: usize, part: usize) Rescue {
+        return .{ .a = std.heap.page_allocator, .cx = cx, .path = cx.targets[i], .skip = cx.skips[i], .i = i, .part = part }; // zsnag:ok — R009: thread-safe per-lane allocator, as in reflectOne
+    }
+
+    fn scratch(r: *Rescue) ![]const u8 {
+        r.n += 1;
+        return r.a.print("{s}/x-{d}-{d}-{d}.zig", .{ r.cx.scratch_dir, r.i, r.part, r.n });
+    }
+
+    fn source(r: *Rescue, set: ?[]const []const u8) ![]const u8 {
+        return gen.rescueSource(r.a, r.cx.template, r.path, r.skip, set);
+    }
+
+    /// The container's decl names as the compiler lists them, or null if that does not compile.
+    fn declNames(r: *Rescue) ?[]const []const u8 {
+        const body = gen.declNamesMain(r.a, r.source(null) catch return null) catch return null;
+        const out = r.compile(.run, body) catch return null;
+        if (out.exit_code != 0) return null;
+        var names: std.ArrayList([]const u8) = .empty;
+        var lines = std.mem.splitScalar(u8, out.stdout, '\n');
+        while (lines.next()) |ln| if (ln.len > 0) names.append(r.a, ln) catch return null;
+        return names.items;
+    }
+
+    /// Analyse `set`; when it fails, split it, down to single decls, which become poison rows.
+    fn bisect(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !void {
+        if (set.len == 0) return;
+        const body = try gen.rescueProbe(r.a, try r.source(set));
+        const out = try r.compile(.analyse, body);
+        if (out.exit_code == 0) return good.appendSlice(r.a, set);
+        if (set.len == 1) {
+            for (r.skip) |c| if (std.mem.eql(u8, gen.bareName(c), set[0])) return; // a map container: its own status row says it
+            const why = if (out.exit_code == 124)
+                try r.a.print("timeout after {d}s", .{r.cx.timeout_s})
+            else
+                norm.normReason(r.a, norm.firstErrorLine(out.stderr), r.cx.std_dir, r.last);
+            return bad.append(r.a, try r.a.print("{s}.{s}\t{s}", .{ r.path, try gen.quoteDecl(r.a, set[0]), if (why.len > 0) why else "compile failed" }));
+        }
+        const mid = set.len / 2;
+        try r.bisect(set[0..mid], good, bad);
+        try r.bisect(set[mid..], good, bad);
+    }
+
+    /// Reflect `set` (decls that analyse cleanly) in one run: their rows, or null if it fails.
+    fn reflect(r: *Rescue, set: []const []const u8) ?[]const []const u8 {
+        const body = gen.reflectMain(r.a, r.source(set) catch return null) catch return null;
+        const out = r.compile(.run, body) catch return null;
+        if (out.exit_code != 0) return null;
+        return solo.parseRows(r.a, out.stdout, false) catch null;
+    }
+
+    /// Write `body` to a fresh scratch file and compile it.
+    fn compile(r: *Rescue, how: solo.How, body: []const u8) !proc.Output {
+        const file = try r.scratch();
+        r.last = file;
+        try util.writeFile(r.cx.io, file, body);
+        _ = solo.compiles_solo.fetchAdd(1, .monotonic);
+        return solo.compile(r.a, r.cx.io, r.cx.zig_exe, how, file, r.cx.timeout_s);
+    }
+};

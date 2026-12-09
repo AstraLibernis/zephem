@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 AstraLibernis
+
+//! depth/solo.zig — the reference path: ONE container per `zig run` of the template with its
+//! TARGET lines rewritten, plus the state every sweep path shares (the sweep's inputs, one
+//! container's verdict, the compile counters). The batched sweep and the rescue settle anything
+//! they cannot through `soloReflect`, so a container reflected alone gives the same bytes
+//! whichever sweep drove it.
+const std = @import("std");
+const proc = @import("../proc.zig");
+const gen = @import("gen.zig");
+const norm = @import("norm.zig");
+const util = @import("../util.zig");
+
+/// One container's verdict. Slices are page_allocator-owned (built on a worker thread).
+pub const One = struct {
+    status: []const u8, // "path\tstatus\tn_rows"
+    resolved: []const []const u8, // resolved rows (normalized), empty if poison/skipped
+    poison: ?[]const u8, // "path\treason", or null
+    skipped: bool = false, // structurally unreflectable (a `()` factory container) — not attempted
+    /// reached only through a private decl (`'x' is not marked 'pub'`): not reflectable from
+    /// outside its file, which is a fact about the path, not a failure of the container
+    private: bool = false,
+    /// a `partial` container (rescued): its decls that still fail, one "path.decl\treason" each
+    decl_poison: []const []const u8 = &.{},
+};
+
+/// The sweep's read-only inputs, shared by every lane.
+pub const SweepCtx = struct {
+    io: std.Io,
+    zig_exe: []const u8,
+    template: []const u8,
+    std_dir: []const u8,
+    scratch_dir: []const u8,
+    timeout_s: u32,
+    targets: []const []const u8,
+    skips: []const []const []const u8, // per-target direct-child names to SKIP
+    values: []const bool, // per-target: a const or alias (a value its parent reflects), not a container
+};
+
+/// Compiles per kind, reported after a batched sweep.
+pub var compiles_probe = std.atomic.Value(usize).init(0);
+pub var compiles_run = std.atomic.Value(usize).init(0);
+pub var compiles_solo = std.atomic.Value(usize).init(0);
+
+/// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
+pub const How = enum { run, analyse };
+
+pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, file: []const u8, timeout_s: u32) !proc.Output {
+    return switch (how) {
+        .run => proc.runTimed(a, io, &.{ zig_exe, "run", file }, timeout_s),
+        .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", file }, timeout_s),
+    };
+}
+
+/// Per-lane unit of work. Thread-safe: reads only shared read-only state and allocates from the
+/// page allocator (never a shared arena). Returns page_allocator-owned strings.
+pub fn reflectOne(cx: SweepCtx, i: usize) One {
+    const a = std.heap.page_allocator; // zsnag:ok — R009: thread-safe per-lane allocator, see the doc comment
+    const path = cx.targets[i];
+    const skip = cx.skips[i];
+
+    // A `()` factory container is an UNINSTANTIATED generic — `@import("std").Foo()` can't be
+    // reflected standalone (the compiler needs the type args), so it would only ever poison.
+    // Skip it structurally (no compile, no wasted process) — its real members are Phase D
+    // (instantiate the generic, then reflect). Provably safe: no `()` container resolves.
+    if (notAnExpression(path) or cx.values[i]) return skippedOne(a, path);
+
+    const rfile = a.print("{s}/r-{d}.zig", .{ cx.scratch_dir, i }) catch return poisonOne(a, path, "scratch alloc failed");
+    return soloReflect(a, cx.io, cx.zig_exe, cx.template, cx.std_dir, cx.timeout_s, path, skip, rfile);
+}
+
+/// Reflect ONE container via the solo `resolve.zig` template — the canonical path. Shared by the
+/// solo sweep and by the batch sweep's size-1 bisect base case / special-path fallback, so a
+/// container reflected alone here produces byte-identical output regardless of which sweep drove it.
+fn soloReflect(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, template: []const u8, std_dir: []const u8, timeout_s: u32, path: []const u8, skip: []const []const u8, rfile: []const u8) One {
+    const src = gen.genSource(a, template, path, skip) catch return poisonOne(a, path, "gen failed");
+    util.writeFile(io, rfile, src) catch return poisonOne(a, path, "scratch write failed");
+    const out = compile(a, io, zig_exe, .run, rfile, timeout_s) catch return poisonOne(a, path, "spawn failed");
+
+    if (out.exit_code == 0) {
+        const status = a.print("{s}\tresolved\t{d}", .{ path, 0 }) catch path;
+        // Out of memory here must not produce a container marked `resolved` with rows missing —
+        // it is recorded like any other failure: not resolved, with the reason.
+        const rows = parseRows(a, out.stdout, true) catch return poisonOne(a, path, "out of memory reading resolver output");
+        return .{ .status = a.print("{s}\tresolved\t{d}", .{ path, rows.len }) catch status, .resolved = rows, .poison = null };
+    }
+    if (out.exit_code == 124) {
+        return poisonOne(a, path, a.print("timeout after {d}s", .{timeout_s}) catch "timeout");
+    }
+    var reason = norm.normReason(a, norm.firstErrorLine(out.stderr), std_dir, rfile);
+    if (reason.len == 0) reason = a.print("exit {d}", .{out.exit_code}) catch "exit";
+    return poisonOne(a, path, reason);
+}
+
+/// Parse resolver stdout into normalized rows. `has_header` skips the leading `path\tkind\tdetail`.
+/// Fails rather than dropping a row: this used to `catch {}` the append and return an empty
+/// slice on a failed `toOwnedSlice`, so an allocation failure silently shortened resolved.tsv.
+pub fn parseRows(a: std.mem.Allocator, stdout: []const u8, has_header: bool) ![]const []const u8 {
+    var rows: std.ArrayList([]const u8) = .empty;
+    var lines = std.mem.splitScalar(u8, stdout, '\n');
+    if (has_header) _ = lines.next();
+    while (lines.next()) |ln| {
+        if (ln.len == 0) continue;
+        try rows.append(a, try norm.normRow(a, ln));
+    }
+    return rows.toOwnedSlice(a);
+}
+
+/// A `()` factory container is structurally unreflectable standalone — recorded as skipped.
+pub fn skippedOne(a: std.mem.Allocator, path: []const u8) One {
+    return .{
+        .status = a.print("{s}\tskipped\t0", .{path}) catch path,
+        .resolved = &.{},
+        .poison = null,
+        .skipped = true,
+    };
+}
+
+pub fn poisonOne(a: std.mem.Allocator, path: []const u8, reason: []const u8) One {
+    if (std.mem.startsWith(u8, reason, "<gen>") and std.mem.find(u8, reason, "is not marked 'pub'") != null) {
+        return .{ .status = a.print("{s}\tprivate\t0", .{path}) catch path, .resolved = &.{}, .poison = null, .private = true };
+    }
+    const status = a.print("{s}\tpoison\t0", .{path}) catch path;
+    const p = a.print("{s}\t{s}", .{ path, reason }) catch path;
+    return .{ .status = status, .resolved = &.{}, .poison = p };
+}
+
+/// A container no Zig expression reaches, so there is nothing to reflect: an uninstantiated `()`
+/// factory (the compiler needs its type args), a `[…]` switch/if variant (one platform's arm,
+/// not this target's value — the const itself is reflected), or a private file node `@"f.zig"`
+/// (the rest of a file std reaches only through a re-export).
+pub fn notAnExpression(path: []const u8) bool {
+    return std.mem.find(u8, path, "()") != null or std.mem.find(u8, path, ".[") != null or
+        std.mem.find(u8, path, ".zig\"") != null;
+}
