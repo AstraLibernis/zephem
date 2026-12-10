@@ -227,6 +227,14 @@ lab book E50 and E51) are the instruments for every change below.
 Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
 fixed.
 
+### The owner's rule for the map (2026-12-10)
+
+**What Zig reports is the fact.** A declaration's own path and the type the compiler reports are
+never dropped or rewritten because we judge them misleading; our groupings are added beside them
+as labelled columns. D2 first removed the 41 `canon` rows whose shared type is a shape
+(`*anyopaque`, `[32]u8`; E65), but those paths ARE one type to Zig: they are kept and labelled
+`match = shape` (`named` otherwise; E66).
+
 ### The owner's configuration decisions (2026-12-09)
 
 **The goal.** Read the whole of Zig, let it express itself (what the compiler reports), and write
@@ -261,7 +269,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| R4 | The datasheet: table, module pages, `canon` column | G17 (D2 fixed, E65) | `lookup.zig`, a page writer, `docs.zig` |
+| R4 | The datasheet: table, module pages, `canon` column | G17 (D2 done, E66) | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |

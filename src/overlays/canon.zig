@@ -2,19 +2,27 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! overlays/canon.zig — dedup/dealias families: every path whose reflected type shares a nominal
-//! identity with another path's, `path · canon`. Feeds `lookup.tsv`'s `canon` column.
+//! identity with another path's, `path · canon · match` (`match`: `named` or `shape`, see
+//! `match`). Feeds `lookup.tsv`'s `canon` column.
 const std = @import("std");
 const Ctx = @import("../ctx.zig").Ctx;
 const rel = @import("../relation.zig");
 const join = @import("common.zig").join;
 
-/// A nominal/relocatable identity worth deduping — excludes bare primitives, error sets, anon
-/// markers, and shapes: a pointer, optional, array, slice, function or vector type describes
-/// its form, not one type, so unrelated paths share it (16 handles are `*anyopaque`; D2).
+/// How two paths share a type, the `match` column: `named` when the type has a name of its own
+/// (`std.Io.File`), `shape` when the type only describes a form, a pointer, optional, array,
+/// slice, function or vector of something. Both are what the compiler reports: paths of one
+/// shape ARE one type to Zig (16 handles are all `*anyopaque`), and the label only says so
+/// (D2). Nothing is dropped for being a shape.
+pub fn match(id: []const u8) []const u8 {
+    if (id.len > 0 and (id[0] == '*' or id[0] == '?' or id[0] == '[')) return "shape";
+    if (std.mem.startsWith(u8, id, "fn ") or std.mem.startsWith(u8, id, "fn(") or std.mem.startsWith(u8, id, "@Vector(")) return "shape";
+    return "named";
+}
+
+/// A nominal/relocatable identity worth deduping — excludes bare primitives, error sets, anon markers.
 pub fn nominal(id: []const u8) bool {
     if (std.mem.startsWith(u8, id, "error{")) return false;
-    if (id.len > 0 and (id[0] == '*' or id[0] == '?' or id[0] == '[')) return false;
-    if (std.mem.startsWith(u8, id, "fn ") or std.mem.startsWith(u8, id, "fn(") or std.mem.startsWith(u8, id, "@Vector(")) return false;
     inline for (.{ "__struct", "__enum", "__union", "__opaque" }) |m| {
         if (std.mem.find(u8, id, m) != null) return false;
     }
@@ -63,9 +71,9 @@ pub fn derive(c: Ctx, dir: []const u8) !rel.Table {
         if (!gop.found_existing) gop.value_ptr.* = 0;
         gop.value_ptr.* += 1;
     }
-    var out: rel.Builder = .init(a, &.{ "path", "canon" });
+    var out: rel.Builder = .init(a, &.{ "path", "canon", "match" });
     for (types.items) |r| {
-        if ((counts.get(r[dp]) orelse 0) > 1) try out.add(&.{ r[pp], r[dp] });
+        if ((counts.get(r[dp]) orelse 0) > 1) try out.add(&.{ r[pp], r[dp], match(r[dp]) });
     }
     return rel.sortBy(a, try out.table(), &.{ "canon", "path" });
 }

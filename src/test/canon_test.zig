@@ -1,26 +1,23 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! canon: which reflected types are an identity two paths can share. A named type is; a type
-//! that only describes a shape (a pointer, optional, array, slice, function or vector of
-//! something) is not: 16 unrelated handles are all `*anyopaque`, 7 keys all `[32]u8` (D2).
+//! canon: paths that share the type the compiler reports form a family. The `match` label says
+//! how they share it: a type with a name of its own (`named`) or a type that only describes a
+//! form, a pointer, optional, array, slice, function or vector (`shape`). A shape family is
+//! still what Zig reports (16 handles ARE `*anyopaque` to Zig), so it is labelled, never
+//! dropped (D2).
 const std = @import("std");
 const testing = std.testing;
-const nominal = @import("zephem").canon.nominal;
+const canon = @import("zephem").canon;
 
-test "named types are identities" {
-    try testing.expect(nominal("Target.generic.Feature"));
-    try testing.expect(nominal("os.windows.ws2_32.sockaddr.in6"));
-    try testing.expect(nominal("crypto.sha3.Keccak(1600,224,6,24).Options"));
-}
-
-test "primitives, error sets and anonymous types are not" {
-    for ([_][]const u8{ "u8", "usize", "c_int", "anyopaque", "error{OutOfMemory}", "fs.__struct_1234" }) |id| {
-        try testing.expect(!nominal(id));
+test "named types are labelled named" {
+    for ([_][]const u8{ "Target.generic.Feature", "os.windows.ws2_32.sockaddr.in6", "crypto.sha3.Keccak(1600,224,6,24).Options" }) |id| {
+        try testing.expectEqualStrings("named", canon.match(id));
+        try testing.expect(canon.nominal(id));
     }
 }
 
-test "shapes are not identities (D2)" {
+test "shapes are labelled shape and still form families (D2)" {
     for ([_][]const u8{
         "*anyopaque",
         "[32]u8",
@@ -31,11 +28,15 @@ test "shapes are not identities (D2)" {
         "?*const fn () callconv(.c) void",
         "fn (u8) void",
         "@Vector(4, f32)",
-        "*Target.generic.Feature", // a pointer to a named type is still a shape
+        "*Target.generic.Feature", // a pointer to a named type is a shape
     }) |id| {
-        if (nominal(id)) {
-            std.debug.print("counted as an identity: {s}\n", .{id});
-            return error.TestUnexpectedResult;
-        }
+        try testing.expectEqualStrings("shape", canon.match(id));
+        try testing.expect(canon.nominal(id)); // kept: Zig reports these paths as one type
+    }
+}
+
+test "primitives, error sets and anonymous types form no family (unchanged)" {
+    for ([_][]const u8{ "u8", "usize", "c_int", "anyopaque", "error{OutOfMemory}", "fs.__struct_1234" }) |id| {
+        try testing.expect(!canon.nominal(id));
     }
 }
