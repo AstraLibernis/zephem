@@ -27,6 +27,13 @@ clean data README.md PLAN.md docs parse/README.md reflect/README.md
 case docs-check
 run docs --check
 
+case datasheet
+run datasheet
+clean data
+
+case datasheet-check
+run datasheet --check
+
 case lookup
 run lookup
 files data/lookup.tsv data/examples.tsv

@@ -70,6 +70,24 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
                 try w.print("[{s} check] ✗ DRIFT — manifest {s} vs rebuild {s}\n", .{ ov.name, want, got[0..] });
                 ok = false;
             }
+            // The stages it was derived from, as recorded: a regenerated core or depth sweep
+            // changes them, and the overlay's manifest must be rewritten to say it was rebuilt
+            // from those (the overlay's own rows can be unchanged).
+            const recs = try manifest.parse(a, try std.Io.Dir.cwd().readFileAlloc(c.io, man_path, a, .unlimited));
+            for (recs[1..]) |r| {
+                const now = manifest.sha256File(c.io, a, try std.Io.Dir.path.join(a, &.{ dir, r.path })) catch |e| switch (e) {
+                    error.FileNotFound => {
+                        try w.print("[{s} check] ✗ STALE — its input {s} is gone\n", .{ ov.name, r.path });
+                        ok = false;
+                        continue;
+                    },
+                    else => return e,
+                };
+                if (!std.mem.eql(u8, &now, r.hex)) {
+                    try w.print("[{s} check] ✗ STALE — {s} changed since it was built; run `zephem overlays`\n", .{ ov.name, r.path });
+                    ok = false;
+                }
+            }
         } else {
             const out_path = try a.print("{s}/derived/{s}.tsv", .{ dir, ov.name });
             try util.writeFile(c.io, out_path, tsv);
