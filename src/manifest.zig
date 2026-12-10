@@ -45,6 +45,37 @@ pub fn writeFor(io: std.Io, a: std.mem.Allocator, dir: []const u8, names: []cons
     try writeManifest(io, entries, out_path);
 }
 
+/// Install files from `stage` into `dest` (both directories; `manifested` and `also` are paths
+/// relative to them) with the manifest of `manifested` at `dest/<manifest_name>`, so that an
+/// interrupted install never leaves a manifest describing other files (G7). The manifest is
+/// hashed from the staged files; the old one is deleted before the first file is replaced and
+/// the new one goes in last. Each file is replaced whole (`copyFile` creates it beside the
+/// target and renames it into place). An install that stops part way leaves no manifest:
+/// `zephem std --check` then reports it missing instead of passing a mix of old and new files.
+pub fn install(
+    io: std.Io,
+    a: std.mem.Allocator,
+    stage: []const u8,
+    dest: []const u8,
+    manifested: []const []const u8,
+    also: []const []const u8,
+    manifest_name: []const u8,
+) !void {
+    const cwd = std.Io.Dir.cwd();
+    const join = std.Io.Dir.path.join;
+    const staged_manifest = try join(a, &.{ stage, manifest_name });
+    try writeFor(io, a, stage, manifested, staged_manifest);
+    const dest_manifest = try join(a, &.{ dest, manifest_name });
+    cwd.deleteFile(io, dest_manifest) catch |err| switch (err) {
+        error.FileNotFound => {}, // a first install has none
+        else => return err,
+    };
+    for ([_][]const []const u8{ manifested, also }) |list| for (list) |name| {
+        try cwd.copyFile(try join(a, &.{ stage, name }), cwd, try join(a, &.{ dest, name }), io, .{});
+    };
+    try cwd.copyFile(staged_manifest, cwd, dest_manifest, io, .{});
+}
+
 /// One parsed manifest row.
 pub const Record = struct { hex: []const u8, path: []const u8 };
 

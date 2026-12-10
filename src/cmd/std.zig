@@ -109,14 +109,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         std.process.exit(1);
     }
 
-    // ── install and record the manifest ──────────────────────────────────────
-    const cwd = std.Io.Dir.cwd();
+    // ── install with its manifest (the manifest last; an interrupted install leaves none) ──
     // A first map for a target (data/std-windows) starts with no folders.
     try util.makeMapDirs(c.io, c.a, data_dir);
-    for (names ++ [_][]const u8{"PINNED"}) |name| {
-        try cwd.copyFile(try join(c.a, stage, name), cwd, try join(c.a, data_dir, name), c.io, .{});
-    }
-    try manifest.writeFor(c.io, c.a, data_dir, &names, try join(c.a, data_dir, "SHA256SUMS"));
+    try manifest.install(c.io, c.a, stage, data_dir, &names, &.{"PINNED"}, "SHA256SUMS");
     try w.writeAll("build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.\n");
     // A depth sweep is long; say whether this regeneration needs one (only a changed tree or Zig does).
     if (try depth_cmd.sweepNeeded(c, data_dir)) |why| {

@@ -261,7 +261,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W7 | Installing a map | G7 | `std` install |
 | W8 | `deps` | G4, G5 | `pkg.zig` |
 | R4 | The datasheet: table, module pages, `canon` column | D2, G17 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
@@ -283,7 +282,10 @@ table is written once in `args.zig`: 0 done · 1 a check failed or nothing match
 3 could not run. The
 Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
 before W7-W11: with one error handler in place, their fixes return errors
-to it instead of each choosing an exit code.
+to it instead of each choosing an exit code. W7 is done (E63): `manifest.install` hashes the
+staged files, deletes the old `SHA256SUMS`, replaces each file whole and writes the manifest
+last, so an interrupted install leaves no manifest (which `std --check` reports) instead of one
+describing the previous files (G7).
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
@@ -303,8 +305,6 @@ to it instead of each choosing an exit code.
   reports an unparsable `build.zig` as "exports no module".
 - **G3** (the rest; the bare error is fixed, E62) with `$ZEPHEM_DATA` set, the docs read one map
   and are written under `data/std/`. Part of R5 (docs from the host's map).
-- **G7** `std` installs file by file and then writes the manifest, so an interruption
-  leaves a `SHA256SUMS` describing the previous files (stage, then rename).
 - **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch
   write, a spawn failure or out of memory becomes a poison row (`spawn failed`), as if std had
   failed to compile. HONEST POISON rejects it afterwards, but the report then blames a poison
