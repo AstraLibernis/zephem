@@ -269,7 +269,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| R4 | The datasheet: table, module pages, `canon` column | G17 (D2 done, E66) | `lookup.zig`, a page writer, `docs.zig` |
+| R4 | The datasheet: table, module pages, `canon` column | (D2 done, E66; G17 done, E67) | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
@@ -301,9 +301,6 @@ both kept, with a warning, and older versions are pruned only after the whole gr
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
-- **G17 Parameter docs are not mapped.** The walker drops `///` comments inside a parameter list
-  (about 68 std functions document their parameters that way), so the datasheet cannot show them.
-  Record them as data (found while removing the dead display splitter, E61).
 - **G1 `zephem std --depth N` does nothing**: parsed, validated and printed, never passed to the
   extractor. Remove the flag (and the "depth 24" in the output) or wire it.
 ### Phase 3 — failures that are silent, misleading or crash

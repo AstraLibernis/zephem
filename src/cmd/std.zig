@@ -182,8 +182,8 @@ fn report(c: Ctx, data_dir: []const u8, w: *std.Io.Writer) !void {
     try w.print("           rows: {d}   files: {d}   private: {d}\n", .{ nodes.rows.len, nodes.count("kind", "ns"), nodes.count("vis", "priv") });
 
     const attrs = try rel.load(c.a, c.io, try join(c.a, data_dir, "extracted/attrs.tsv"));
-    try w.print("[attrs]    {d} rows — doc {d} · sig {d} · value {d} · example {d}\n", .{
-        attrs.rows.len, attrs.count("attr", "doc"), attrs.count("attr", "sig"), attrs.count("attr", "value"), attrs.count("attr", "example"),
+    try w.print("[attrs]    {d} rows — doc {d} · sig {d} · value {d} · example {d} · paramdoc {d}\n", .{
+        attrs.rows.len, attrs.count("attr", "doc"), attrs.count("attr", "sig"), attrs.count("attr", "value"), attrs.count("attr", "example"), attrs.count("attr", "paramdoc"),
     });
 
     const bt = try rel.load(c.a, c.io, try join(c.a, data_dir, "extracted/builtins.tsv"));

@@ -2079,6 +2079,7 @@ std.Build.Step.Run.addPrefixedOutputFileArg	sig	fn addPrefixedOutputFileArg( run
 std.Build.Step.Run.addOutputFileArg2	loc	Build/Step/Run.zig:323
 std.Build.Step.Run.addOutputFileArg2	doc	Provides a file path as a command line argument to the command being run. For example, a prefix of "-o" and `sub_path` of "output.txt" will result in the child process seeing something like this: "-ozig-cache/.../output.txt" The child process will see a single argument, regardless of whether the prefix or `sub_path` have spaces. The returned `std.Build.LazyPath` can be used as inputs to other APIs throughout the build system. Related: * `addFileArg` - for input files given to the child process
 std.Build.Step.Run.addOutputFileArg2	sig	fn addOutputFileArg2( run: *Run, sub_path: []const u8, options: PathArgOptions, ) std.Build.LazyPath
+std.Build.Step.Run.addOutputFileArg2	paramdoc	sub_path: The name of the generated output file which may have zero or more path components. Asserted to be non-empty.
 std.Build.Step.Run.addFileArg	loc	Build/Step/Run.zig:355
 std.Build.Step.Run.addFileArg	doc	See `addFileArg2`.
 std.Build.Step.Run.addFileArg	sig	fn addFileArg(run: *Run, lp: std.Build.LazyPath) void
@@ -5879,6 +5880,7 @@ std.Build.createChild	loc	Build.zig:405
 std.Build.createChild	sig	fn createChild( parent: *Build, dep_name: []const u8, root: Cache.Path, pkg_hash: []const u8, pkg_deps: AvailableDeps, user_input_options: PackageOptions.Map, ) error{OutOfMemory}!*Build
 std.Build.addPackageOptionFromArg	loc	Build.zig:453
 std.Build.addPackageOptionFromArg	sig	fn addPackageOptionFromArg( arena: Allocator, map: *PackageOptions.Map, field_name: [:0]const u8, comptime T: type, maybe_value: ?T, ) void
+std.Build.addPackageOptionFromArg	paramdoc	maybe_value: If null, the value won't be added, but `T` will still be type-checked.
 std.Build.addOptions	loc	Build.zig:555
 std.Build.addOptions	doc	Create a set of key-value pairs that can be converted into a Zig source file and then inserted into a Zig compilation's module table for importing. This provides a way to expose build.zig values to Zig source code with `@import`. Related: `Module.addOptions`.
 std.Build.addOptions	sig	fn addOptions(b: *Build) *Step.Options
@@ -6256,6 +6258,7 @@ std.Build.dependency	sig	fn dependency(b: *Build, name: []const u8, args: anytyp
 std.Build.lazyImport	loc	Build.zig:2044
 std.Build.lazyImport	doc	In a build.zig file, this function is to `@import` what `lazyDependency` is to `dependency`. If the dependency is lazy and has not yet been fetched, it instructs the parent process to fetch that dependency after the build script has finished running, then returns `null`. If the dependency is lazy but has already been fetched, or if it is eager, it returns the build.zig struct of that dependency, just like a regular `@import`.
 std.Build.lazyImport	sig	fn lazyImport( b: *Build, comptime asking_build_zig: type, comptime dep_name: []const u8, ) ?type
+std.Build.lazyImport	paramdoc	asking_build_zig: The build.zig struct of the package importing the dependency. When calling this function from the `build` function of a build.zig file's, you normally pass `@This()`.
 std.Build.lazyImport	mod	inline
 std.Build.pkgHashFromBuildZig	loc	Build.zig:2074
 std.Build.pkgHashFromBuildZig	sig	fn pkgHashFromBuildZig(comptime build_zig: type) ?[]const u8
@@ -6263,6 +6266,7 @@ std.Build.pkgHashFromBuildZig	mod	inline
 std.Build.dependencyFromBuildZig	loc	Build.zig:2085
 std.Build.dependencyFromBuildZig	doc	Build system implementation detail.
 std.Build.dependencyFromBuildZig	sig	fn dependencyFromBuildZig( b: *Build, comptime build_zig: type, args: anytype, ) *Dependency
+std.Build.dependencyFromBuildZig	paramdoc	build_zig: The build.zig struct of the dependency, normally obtained by `@import` of the dependency. If called from the build.zig file itself, use `@This` to obtain a reference to the struct.
 std.Build.dependencyResolved	loc	Build.zig:2110
 std.Build.dependencyResolved	doc	Takes ownership of `package_options`, which may be unsorted.
 std.Build.dependencyResolved	sig	fn dependencyResolved( b: *Build, name: []const u8, entry: PackageEntry, package_options: *PackageOptions.Map, ) *Dependency
@@ -7404,6 +7408,7 @@ std.Io.Threaded.InitOptions.disable_memory_mapping	value	false
 std.Io.Threaded.init	loc	Io/Threaded.zig:1654
 std.Io.Threaded.init	doc	Related: * `init_single_threaded`
 std.Io.Threaded.init	sig	fn init( gpa: Allocator, options: InitOptions, ) Threaded
+std.Io.Threaded.init	paramdoc	gpa: Must be threadsafe. Only used for the following functions: * `Io.VTable.async` * `Io.VTable.concurrent` * `Io.VTable.groupAsync` * `Io.VTable.groupConcurrent` If these functions are avoided, then `Allocator.failing` may be passed here.
 std.Io.Threaded.init_single_threaded	type	Threaded
 std.Io.Threaded.init_single_threaded	loc	Io/Threaded.zig:1721
 std.Io.Threaded.init_single_threaded	doc	Statically initialize such that calls to `Io.VTable.concurrent` will fail with `error.ConcurrencyUnavailable`. When initialized this way: * cancel requests have no effect. * `deinit` is safe, but unnecessary to call.
@@ -8543,6 +8548,8 @@ std.Io.Threaded.ArgvToScriptCommandLineError	value	error{ OutOfMemory, InvalidWt
 std.Io.Threaded.argvToScriptCommandLineWindows	loc	Io/Threaded.zig:17086
 std.Io.Threaded.argvToScriptCommandLineWindows	doc	Serializes `argv` to a Windows command-line string that uses `cmd.exe /c` and `cmd.exe`-specific escaping rules. The caller owns the returned slice. Escapes `argv` using the suggested mitigation against arbitrary command execution from: https://flatt.tech/research/posts/batbadbut-you-cant-securely-execute-commands-on-windows/ The return of this function will look like `cmd.exe /d /e:ON /v:OFF /c "<escaped command line>"` and should be used as the `lpCommandLine` of `CreateProcessW`, while the return of `WindowsCommandLineCache.cmdExePath` should be used as `lpApplicationName`. Should only be used when spawning `.bat`/`.cmd` scripts, see `argvToCommandLineWindows` otherwise. The `.bat`/`.cmd` file must be known to both have the `.bat`/`.cmd` extension and exist on the filesystem.
 std.Io.Threaded.argvToScriptCommandLineWindows	sig	fn argvToScriptCommandLineWindows( allocator: Allocator, script_path: []const u16, script_args: []const []const u8, ) ArgvToScriptCommandLineError![:0]u16
+std.Io.Threaded.argvToScriptCommandLineWindows	paramdoc	script_path: Path to the `.bat`/`.cmd` script. If this path is relative, it is assumed to be relative to the CWD. The script must have been verified to exist at this path before calling this function.
+std.Io.Threaded.argvToScriptCommandLineWindows	paramdoc	script_args: Arguments, not including the script name itself. Expected to be encoded as WTF-8.
 std.Io.Threaded.ArgvToCommandLineError	errmember	OutOfMemory
 std.Io.Threaded.ArgvToCommandLineError	errmember	InvalidWtf8
 std.Io.Threaded.ArgvToCommandLineError	errmember	InvalidArg0
@@ -8767,6 +8774,7 @@ std.Io.Threaded.destroyParkSem	loc	Io/Threaded.zig:18842
 std.Io.Threaded.destroyParkSem	sig	fn destroyParkSem(_: ?*anyopaque) callconv(.c) void
 std.Io.Threaded.park	loc	Io/Threaded.zig:18846
 std.Io.Threaded.park	sig	fn park( timeout: Io.Timeout, addr_hint: ?*const anyopaque, unpark_flag: if (need_unpark_flag) *UnparkFlag else void, ) error{Timeout}!void
+std.Io.Threaded.park	paramdoc	addr_hint: This value has no semantic effect, but may allow the OS to optimize the operation.
 std.Io.Threaded.unpark	loc	Io/Threaded.zig:18936
 std.Io.Threaded.unpark	doc	`addr_hint` has no semantic effect, but may allow the OS to optimize this operation.
 std.Io.Threaded.unpark	sig	fn unpark(tids: []const UnparkTid, addr_hint: ?*const anyopaque) void
@@ -12577,6 +12585,7 @@ std.Io.net.Socket.receiveTimeout	sig	fn receiveTimeout( s: *const Socket, io: Io
 std.Io.net.Socket.receiveManyTimeout	loc	Io/net.zig:1232
 std.Io.net.Socket.receiveManyTimeout	doc	Waits until at least one message is delivered, possibly returning more than one message. Connectionless. Returns number of messages received, or `error.Timeout` if no message arrives early enough. See also: * `receive` * `receiveTimeout`
 std.Io.net.Socket.receiveManyTimeout	sig	fn receiveManyTimeout( s: *const Socket, io: Io, message_buffer: []IncomingMessage, data_buffer: []u8, flags: ReceiveFlags, timeout: Io.Timeout, ) struct { ?ReceiveTimeoutError, usize }
+std.Io.net.Socket.receiveManyTimeout	paramdoc	message_buffer: Function assumes each element has initialized `control` field. Initializing with `IncomingMessage.init` may be helpful.
 std.Io.net.Socket.CreatePairError	loc	Io/net.zig:1251
 std.Io.net.Socket.CreatePairError	value	error{ OperationUnsupported, AccessDenied, AddressFamilyUnsupported, ProtocolUnsupportedBySystem, /// The per-process limit on the number of open file descriptors has been reached. ProcessFdQuotaExceeded, /// The system-wide limit on the total number of open files has been reached. SystemFdQuotaExceeded, /// Insufficient memory is available. The socket cannot be created /// until sufficient resources are freed. SystemResources, ProtocolUnsupportedByAddressFamily, SocketModeUnsupported, } || Io.UnexpectedError || Io.Cancelable
 std.Io.net.Socket.CreatePairOptions	loc	Io/net.zig:1267
@@ -13082,6 +13091,7 @@ std.Io.Dir.UpdateFileError	loc	Io/Dir.zig:672
 std.Io.Dir.updateFile	loc	Io/Dir.zig:685
 std.Io.Dir.updateFile	doc	Check the file size, mtime, and permissions of `source_path` and `dest_path`. If they are equal, does nothing. Otherwise, atomically copies `source_path` to `dest_path`, creating the parent directory hierarchy as needed. The destination file gains the mtime, atime, and permissions of the source file so that the next call to `updateFile` will not need a copy. Returns the previous status of the file before updating. * On Windows, both paths should be encoded as [WTF-8](https://wtf-8.codeberg.page/). * On WASI, both paths should be encoded as valid UTF-8. * On other platforms, both paths are an opaque sequence of bytes with no particular encoding.
 std.Io.Dir.updateFile	sig	fn updateFile( source_dir: Dir, io: Io, source_path: []const u8, dest_dir: Dir, dest_path: []const u8, options: CopyFileOptions, ) !PrevStatus
+std.Io.Dir.updateFile	paramdoc	dest_path: If directories in this path do not exist, they are created.
 std.Io.Dir.ReadFileError	loc	Io/Dir.zig:744
 std.Io.Dir.ReadFileError	value	File.OpenError || File.Reader.Error
 std.Io.Dir.readFile	loc	Io/Dir.zig:756
@@ -13212,9 +13222,15 @@ std.Io.Dir.ReadFileAllocError	value	File.OpenError || File.Reader.Error || Alloc
 std.Io.Dir.readFileAlloc	loc	Io/Dir.zig:1333
 std.Io.Dir.readFileAlloc	doc	Reads all the bytes from the named file. On success, caller owns returned buffer. If the file size is already known, a better alternative is to initialize a `File.Reader`. If the file size cannot be obtained, an error is returned. If this is a realistic possibility, a better alternative is to initialize a `File.Reader` which handles this seamlessly.
 std.Io.Dir.readFileAlloc	sig	fn readFileAlloc( dir: Dir, io: Io, sub_path: []const u8, gpa: Allocator, limit: Io.Limit, ) ReadFileAllocError![]u8
+std.Io.Dir.readFileAlloc	paramdoc	sub_path: On Windows, should be encoded as [WTF-8](https://wtf-8.codeberg.page/). On WASI, should be encoded as valid UTF-8. On other platforms, an opaque sequence of bytes with no particular encoding.
+std.Io.Dir.readFileAlloc	paramdoc	gpa: Used to allocate the result.
+std.Io.Dir.readFileAlloc	paramdoc	limit: If reached or exceeded, `error.StreamTooLong` is returned instead.
 std.Io.Dir.readFileAllocOptions	loc	Io/Dir.zig:1353
 std.Io.Dir.readFileAllocOptions	doc	Reads all the bytes from the named file. On success, caller owns returned buffer. If the file size is already known, a better alternative is to initialize a `File.Reader`.
 std.Io.Dir.readFileAllocOptions	sig	fn readFileAllocOptions( dir: Dir, io: Io, sub_path: []const u8, gpa: Allocator, limit: Io.Limit, comptime alignment: std.mem.Alignment, comptime sentinel: ?u8, ) ReadFileAllocError!(if (sentinel) |s| [:s]align(alignment.toByteUnits()) u8 else []align(alignment.toByteUnits()) u8)
+std.Io.Dir.readFileAllocOptions	paramdoc	sub_path: On Windows, should be encoded as [WTF-8](https://wtf-8.codeberg.page/). On WASI, should be encoded as valid UTF-8. On other platforms, an opaque sequence of bytes with no particular encoding.
+std.Io.Dir.readFileAllocOptions	paramdoc	gpa: Used to allocate the result.
+std.Io.Dir.readFileAllocOptions	paramdoc	limit: If reached or exceeded, `error.StreamTooLong` is returned instead.
 std.Io.Dir.DeleteTreeError	loc	Io/Dir.zig:1380
 std.Io.Dir.DeleteTreeError	value	error{ AccessDenied, PermissionDenied, FileTooBig, SymLinkLoop, ProcessFdQuotaExceeded, SystemFdQuotaExceeded, NoDevice, SystemResources, ReadOnlyFileSystem, FileSystem, FileBusy, /// One of the path components was not a directory. /// This error is unreachable if `sub_path` does not contain a path separator. NotDir, /// On Windows, `\\server` or `\\server\share` was not found. NetworkNotFound, } || PathNameError || Io.Cancelable || Io.UnexpectedError
 std.Io.Dir.deleteTree	loc	Io/Dir.zig:1408
@@ -24960,6 +24976,8 @@ std.array_hash_map.ArrayHashMap	doc	Deprecated; use `Custom`.
 std.array_hash_map.Custom	loc	array_hash_map.zig:70
 std.array_hash_map.Custom	doc	A hash table of keys and values, each stored sequentially. Insertion order is preserved. In general, this data structure supports the same operations as `std.ArrayList`. Deletion operations: * `swapRemove` - O(1) * `orderedRemove` - O(N) Modifying the hash map while iterating is allowed, however, one must understand the (well defined) behavior when mixing insertions and deletions with iteration. This type does not store an `Allocator` field - the `Allocator` must be passed in with each function call that requires it. Can be initialized directly using the default field values. This type is designed to have low overhead for small numbers of entries. When `store_hash` is `false` and the number of entries in the map is less than 9, the overhead cost of using `ArrayHashMap` rather than `std.ArrayList` is only a single pointer-sized integer. Default initialization of this struct is deprecated; use `.empty` instead.
 std.array_hash_map.Custom	sig	fn Custom( comptime K: type, comptime V: type, comptime Context: type, comptime store_hash: bool, ) type
+std.array_hash_map.Custom	paramdoc	Context: A namespace that provides these two functions: * `pub fn hash(self, K) u32` * `pub fn eql(self, K, K, usize) bool` The final `usize` in the `eql` function represents the index of the key that's already inside the map.
+std.array_hash_map.Custom	paramdoc	store_hash: When `false`, this data structure is biased towards cheap `eql` functions and avoids storing each key's hash in the table. Setting `store_hash` to `true` incurs more memory cost but limits `eql` to being called only once per insertion/deletion (provided there are no hash collisions).
 std.array_hash_map.Custom()	loc	array_hash_map.zig:87
 std.array_hash_map.Custom().entries	loc	array_hash_map.zig:90
 std.array_hash_map.Custom().entries	doc	It is permitted to access this field directly. After any modification to the keys, consider calling `reIndex`.
@@ -61937,6 +61955,7 @@ std.c.port_alert	sig	fn port_alert(port: port_t, flags: u32, events: u32, user_v
 std.c.port_alert	mod	extern "c"
 std.c.getaddrinfo	loc	c.zig:11366
 std.c.getaddrinfo	sig	fn getaddrinfo( noalias node: ?[*:0]const u8, noalias service: ?[*:0]const u8, noalias hints: ?*const addrinfo, noalias res: *?*addrinfo, ) EAI
+std.c.getaddrinfo	paramdoc	res: On Linux, `res` will not be modified on error and `freeaddrinfo` will potentially crash if you pass it an undefined pointer
 std.c.getaddrinfo	mod	extern "c"
 std.c.freeaddrinfo	loc	c.zig:11375
 std.c.freeaddrinfo	sig	fn freeaddrinfo(res: *addrinfo) void
@@ -65695,8 +65714,10 @@ std.compress.lzma.Decode.resetState	loc	compress/lzma.zig:158
 std.compress.lzma.Decode.resetState	sig	fn resetState(self: *Decode, gpa: Allocator, new_props: Properties) !void
 std.compress.lzma.Decode.process	loc	compress/lzma.zig:183
 std.compress.lzma.Decode.process	sig	fn process( self: *Decode, reader: *Reader, allocating: *Writer.Allocating, buffer: anytype, decoder: *RangeDecoder, n_read: *u64, ) !ProcessingStatus
+std.compress.lzma.Decode.process	paramdoc	buffer: `CircularBuffer` or `std.compress.lzma2.AccumBuffer`.
 std.compress.lzma.Decode.decodeLiteral	loc	compress/lzma.zig:265
 std.compress.lzma.Decode.decodeLiteral	sig	fn decodeLiteral( self: *Decode, reader: *Reader, buffer: anytype, decoder: *RangeDecoder, n_read: *u64, ) !u8
+std.compress.lzma.Decode.decodeLiteral	paramdoc	buffer: `CircularBuffer` or `std.compress.lzma2.AccumBuffer`.
 std.compress.lzma.Decode.decodeDistance	loc	compress/lzma.zig:306
 std.compress.lzma.Decode.decodeDistance	sig	fn decodeDistance( self: *Decode, reader: *Reader, decoder: *RangeDecoder, length: usize, n_read: *u64, ) !usize
 std.compress.lzma.Decode.CircularBuffer	loc	compress/lzma.zig:338
@@ -65986,6 +66007,7 @@ std.compress.xz.Decompress.InitError	value	error{ NotXzStream, WrongChecksum, }
 std.compress.xz.Decompress.init	loc	compress/xz/Decompress.zig:57
 std.compress.xz.Decompress.init	doc	XZ uses a series of LZMA2 blocks which each specify a dictionary size anywhere from 4K to 4G. Thus, this API dynamically allocates the dictionary as-needed.
 std.compress.xz.Decompress.init	sig	fn init( input: *Reader, gpa: Allocator, buffer: []u8, ) !Decompress
+std.compress.xz.Decompress.init	paramdoc	buffer: Decompress takes ownership of this buffer and resizes it with `gpa`.
 std.compress.xz.Decompress.takeBuffer	loc	compress/xz/Decompress.zig:92
 std.compress.xz.Decompress.takeBuffer	doc	Reclaim ownership of the buffer passed to `init`.
 std.compress.xz.Decompress.takeBuffer	sig	fn takeBuffer(d: *Decompress) []u8
@@ -72141,9 +72163,11 @@ std.crypto.sign.Ed25519.KeyPair.sign	sig	fn sign(key_pair: KeyPair, msg: []const
 std.crypto.sign.Ed25519.KeyPair.signerWithBaseNonce	loc	crypto/25519/ed25519.zig:392
 std.crypto.sign.Ed25519.KeyPair.signerWithBaseNonce	doc	Create a signer that can be used for incremental signing, using a custom base nonce. `base_nonce` must be unique for each signed message; otherwise, the secret key can be trivially recovered by an attacker. It can be generated using a cryptographically secure random number generator.
 std.crypto.sign.Ed25519.KeyPair.signerWithBaseNonce	sig	fn signerWithBaseNonce( key_pair: KeyPair, base_nonce: [32]u8, noise: ?[noise_length]u8, ) (IdentityElementError || KeyMismatchError || NonCanonicalError || WeakPublicKeyError)!Signer
+std.crypto.sign.Ed25519.KeyPair.signerWithBaseNonce	paramdoc	noise: If set, should be something unique for each message, such as a counter.
 std.crypto.sign.Ed25519.KeyPair.signer	loc	crypto/25519/ed25519.zig:417
 std.crypto.sign.Ed25519.KeyPair.signer	doc	Create a Signer, that can be used for incremental signing. Note that the signature is not deterministic.
 std.crypto.sign.Ed25519.KeyPair.signer	sig	fn signer( key_pair: KeyPair, noise: ?[noise_length]u8, io: std.Io, ) (IdentityElementError || KeyMismatchError || NonCanonicalError || WeakPublicKeyError)!Signer
+std.crypto.sign.Ed25519.KeyPair.signer	paramdoc	noise: If set, should be something unique for each message, such as a random nonce, or a counter.
 std.crypto.sign.Ed25519.BatchElement	loc	crypto/25519/ed25519.zig:431
 std.crypto.sign.Ed25519.BatchElement	doc	A (signature, message, public_key) tuple for batch verification
 std.crypto.sign.Ed25519.BatchElement.sig	loc	crypto/25519/ed25519.zig:432
@@ -76026,9 +76050,11 @@ std.debug.Dwarf.Unwind.FrameDescriptionEntry.instructions	type	[]const u8
 std.debug.Dwarf.Unwind.FrameDescriptionEntry.parse	loc	debug/Dwarf/Unwind.zig:427
 std.debug.Dwarf.Unwind.FrameDescriptionEntry.parse	doc	This function expects to read the FDE starting at the PC Begin field. The returned struct references memory backed by `fde_bytes`.
 std.debug.Dwarf.Unwind.FrameDescriptionEntry.parse	sig	fn parse( fde_vaddr: u64, fde_bytes: []const u8, cie: *const CommonInformationEntry, endian: Endian, ) !FrameDescriptionEntry
+std.debug.Dwarf.Unwind.FrameDescriptionEntry.parse	paramdoc	fde_vaddr: The virtual address of the FDE we're parsing, *excluding* its entry header (i.e. the address is after the header). If `fde_bytes` is backed by the memory of a loaded module's `.eh_frame` section, this will equal `fde_bytes.ptr`.
 std.debug.Dwarf.Unwind.prepare	loc	debug/Dwarf/Unwind.zig:471
 std.debug.Dwarf.Unwind.prepare	doc	Builds the CIE list and FDE lookup table if they are not already built. It is required to call this function at least once before calling `lookupPc` or `getFde`. If only `getFde` is needed, then `need_lookup` can be set to `false` to make this function more efficient.
 std.debug.Dwarf.Unwind.prepare	sig	fn prepare( unwind: *Unwind, gpa: Allocator, addr_size_bytes: u8, endian: Endian, need_lookup: bool, is_macho: bool, ) !void
+std.debug.Dwarf.Unwind.prepare	paramdoc	is_macho: The `__eh_frame` section in Mach-O binaries deviates from the standard `.eh_frame` section in one way which this function needs to be aware of.
 std.debug.Dwarf.Unwind.findCie	loc	debug/Dwarf/Unwind.zig:556
 std.debug.Dwarf.Unwind.findCie	sig	fn findCie(unwind: *const Unwind, offset: u64) ?*const CommonInformationEntry
 std.debug.Dwarf.Unwind.lookupPc	loc	debug/Dwarf/Unwind.zig:583
@@ -76994,6 +77020,8 @@ std.debug.Info.ResolveAddressesError	value	Coverage.ResolveAddressesDwarfError |
 std.debug.Info.resolveAddresses	loc	debug/Info.zig:85
 std.debug.Info.resolveAddresses	doc	Given an array of virtual memory addresses, sorted ascending, outputs a corresponding array of source locations.
 std.debug.Info.resolveAddresses	sig	fn resolveAddresses( info: *Info, gpa: Allocator, io: Io, sorted_pc_addrs: []const u64, output: []SourceLocation, ) ResolveAddressesError!void
+std.debug.Info.resolveAddresses	paramdoc	sorted_pc_addrs: Asserts the addresses are in ascending order.
+std.debug.Info.resolveAddresses	paramdoc	output: Asserts its length equals length of `sorted_pc_addrs`.
 std.debug.Coverage	loc	debug.zig:24
 std.debug.Coverage.Coverage	loc	debug/Coverage.zig:1
 std.debug.Coverage.std	loc	debug/Coverage.zig:3
@@ -77080,6 +77108,8 @@ std.debug.Coverage.ResolveAddressesDwarfError	loc	debug/Coverage.zig:144
 std.debug.Coverage.ResolveAddressesDwarfError	value	Dwarf.ScanError || Io.Cancelable
 std.debug.Coverage.resolveAddressesDwarf	loc	debug/Coverage.zig:146
 std.debug.Coverage.resolveAddressesDwarf	sig	fn resolveAddressesDwarf( cov: *Coverage, gpa: Allocator, io: Io, endian: std.builtin.Endian, sorted_pc_addrs: []const u64, output: []SourceLocation, d: *Dwarf, ) ResolveAddressesDwarfError!void
+std.debug.Coverage.resolveAddressesDwarf	paramdoc	sorted_pc_addrs: Asserts the addresses are in ascending order.
+std.debug.Coverage.resolveAddressesDwarf	paramdoc	output: Asserts its length equals length of `sorted_pc_addrs`.
 std.debug.Coverage.addStringAssumeCapacity	loc	debug/Coverage.zig:242
 std.debug.Coverage.addStringAssumeCapacity	sig	fn addStringAssumeCapacity(cov: *Coverage, s: []const u8) String
 std.debug.Coverage.span	loc	debug/Coverage.zig:249
@@ -88543,8 +88573,11 @@ std.heap.SafeAllocator.AllocFooter.startModify	sig	fn startModify(f: *AllocFoote
 std.heap.SafeAllocator.AllocFooter.populate	loc	heap/SafeAllocator.zig:579
 std.heap.SafeAllocator.AllocFooter.populate	doc	It is the caller's responsibility to `.acquire` fence the respective `Bucket.alloc_count`.
 std.heap.SafeAllocator.AllocFooter.populate	sig	fn populate( memory: []align(@alignOf(AllocFooter)) u8, len: usize, alignment: Alignment, ra: usize, is_extended: bool, prev_extended: bool, container: Extended.Container, s: *SafeAllocator, ) *AllocFooter
+std.heap.SafeAllocator.AllocFooter.populate	paramdoc	is_extended: `true` for large allocations
+std.heap.SafeAllocator.AllocFooter.populate	paramdoc	prev_extended: `false` for large allocations
 std.heap.SafeAllocator.init	loc	heap/SafeAllocator.zig:621
 std.heap.SafeAllocator.init	sig	fn init( backing: mem.Allocator, options: Options, ) SafeAllocator
+std.heap.SafeAllocator.init	paramdoc	backing: Must be thread-safe for this allocator to be thread-safe
 std.heap.SafeAllocator.deinit	loc	heap/SafeAllocator.zig:653
 std.heap.SafeAllocator.deinit	doc	Returns the number of leaks
 std.heap.SafeAllocator.deinit	sig	fn deinit(s: *SafeAllocator) usize
@@ -95804,8 +95837,10 @@ std.mem.Allocator.create	doc	Returns a pointer to undefined memory. Call `destro
 std.mem.Allocator.create	sig	fn create(a: Allocator, comptime T: type) Error!*T
 std.mem.Allocator.alignedCreate	loc	mem/Allocator.zig:174
 std.mem.Allocator.alignedCreate	sig	fn alignedCreate( self: Allocator, comptime T: type, comptime alignment: ?Alignment, ) Error!*align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T
+std.mem.Allocator.alignedCreate	paramdoc	alignment: null means naturally aligned
 std.mem.Allocator.createAdvancedWithRetAddr	loc	mem/Allocator.zig:183
 std.mem.Allocator.createAdvancedWithRetAddr	sig	fn createAdvancedWithRetAddr( self: Allocator, comptime T: type, comptime alignment: ?Alignment, return_address: usize, ) Error!*align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T
+std.mem.Allocator.createAdvancedWithRetAddr	paramdoc	alignment: null means naturally aligned
 std.mem.Allocator.createAdvancedWithRetAddr	mod	inline
 std.mem.Allocator.destroy	loc	mem/Allocator.zig:201
 std.mem.Allocator.destroy	doc	`ptr` should be the return value of `create`, or otherwise have the same address and alignment property.
@@ -95815,8 +95850,10 @@ std.mem.Allocator.alloc	doc	Allocates an array of `n` items of type `T` and sets
 std.mem.Allocator.alloc	sig	fn alloc(self: Allocator, comptime T: type, n: usize) Error![]T
 std.mem.Allocator.allocWithOptions	loc	mem/Allocator.zig:226
 std.mem.Allocator.allocWithOptions	sig	fn allocWithOptions( self: Allocator, comptime Elem: type, n: usize, comptime optional_alignment: ?Alignment, comptime optional_sentinel: ?Elem, ) Error!AllocWithOptionsPayload(Elem, optional_alignment, optional_sentinel)
+std.mem.Allocator.allocWithOptions	paramdoc	optional_alignment: null means naturally aligned
 std.mem.Allocator.allocWithOptionsRetAddr	loc	mem/Allocator.zig:237
 std.mem.Allocator.allocWithOptionsRetAddr	sig	fn allocWithOptionsRetAddr( self: Allocator, comptime Elem: type, n: usize, comptime optional_alignment: ?Alignment, comptime optional_sentinel: ?Elem, return_address: usize, ) Error!AllocWithOptionsPayload(Elem, optional_alignment, optional_sentinel)
+std.mem.Allocator.allocWithOptionsRetAddr	paramdoc	optional_alignment: null means naturally aligned
 std.mem.Allocator.AllocWithOptionsPayload	loc	mem/Allocator.zig:255
 std.mem.Allocator.AllocWithOptionsPayload	sig	fn AllocWithOptionsPayload(comptime Elem: type, comptime alignment: ?Alignment, comptime sentinel: ?Elem) type
 std.mem.Allocator.allocSentinel	loc	mem/Allocator.zig:271
@@ -95824,8 +95861,10 @@ std.mem.Allocator.allocSentinel	doc	Allocates an array of `n + 1` items of type 
 std.mem.Allocator.allocSentinel	sig	fn allocSentinel( self: Allocator, comptime Elem: type, n: usize, comptime sentinel: Elem, ) Error![:sentinel]Elem
 std.mem.Allocator.alignedAlloc	loc	mem/Allocator.zig:280
 std.mem.Allocator.alignedAlloc	sig	fn alignedAlloc( self: Allocator, comptime T: type, comptime alignment: ?Alignment, n: usize, ) Error![]align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T
+std.mem.Allocator.alignedAlloc	paramdoc	alignment: null means naturally aligned
 std.mem.Allocator.allocAdvancedWithRetAddr	loc	mem/Allocator.zig:290
 std.mem.Allocator.allocAdvancedWithRetAddr	sig	fn allocAdvancedWithRetAddr( self: Allocator, comptime T: type, comptime alignment: ?Alignment, n: usize, return_address: usize, ) Error![]align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T
+std.mem.Allocator.allocAdvancedWithRetAddr	paramdoc	alignment: null means naturally aligned
 std.mem.Allocator.allocAdvancedWithRetAddr	mod	inline
 std.mem.Allocator.allocWithSizeAndAlignment	loc	mem/Allocator.zig:303
 std.mem.Allocator.allocWithSizeAndAlignment	sig	fn allocWithSizeAndAlignment( self: Allocator, comptime size: usize, comptime alignment: Alignment, n: usize, return_address: usize, ) Error![*]align(alignment.toByteUnits()) u8
@@ -124380,15 +124419,30 @@ std.os.linux.futex_4arg	sig	fn futex_4arg(uaddr: *const anyopaque, futex_op: FUT
 std.os.linux.futex2_waitv	loc	os/linux.zig:1218
 std.os.linux.futex2_waitv	doc	Given an array of `futex2_waitone`, wait on each uaddr. The thread wakes if a futex_wake() is performed at any uaddr. The syscall returns immediately if any futex has *uaddr != val. timeout is an optional, absolute timeout value for the operation. The `flags` argument is for future use and currently should be `.{}`. Flags for private futexes, sizes, etc. should be set on the individual flags of each `futex2_waitone`. Returns the array index of one of the woken futexes. No further information is provided: any number of other futexes may also have been woken by the same event, and if more than one futex was woken, the returned index may refer to any one of them. (It is not necessaryily the futex with the smallest index, nor the one most recently woken, nor...) Requires at least kernel v5.16.
 std.os.linux.futex2_waitv	sig	fn futex2_waitv( futexes: [*]const futex2_waitone, nr_futexes: u32, flags: FUTEX2_FLAGS_WAITV, timeout: ?*const kernel_timespec, clockid: clockid_t, ) usize
+std.os.linux.futex2_waitv	paramdoc	nr_futexes: Length of `futexes`. Max of FUTEX2_WAITONE_MAX.
+std.os.linux.futex2_waitv	paramdoc	timeout: Optional absolute timeout. Always 64-bit, even on 32-bit platforms.
+std.os.linux.futex2_waitv	paramdoc	clockid: Clock to be used for the timeout, realtime or monotonic.
 std.os.linux.futex2_wait	loc	os/linux.zig:1243
 std.os.linux.futex2_wait	doc	Wait on a single futex. Identical to the futex v1 `FUTEX.FUTEX_WAIT_BITSET` op, except it is part of the futex2 family of calls. Requires at least kernel v6.7.
 std.os.linux.futex2_wait	sig	fn futex2_wait( uaddr: *const anyopaque, val: usize, mask: usize, flags: FUTEX2_FLAGS, timeout: ?*const kernel_timespec, clockid: clockid_t, ) usize
+std.os.linux.futex2_wait	paramdoc	uaddr: Address of the futex to wait on.
+std.os.linux.futex2_wait	paramdoc	val: Value of `uaddr`.
+std.os.linux.futex2_wait	paramdoc	mask: Bitmask to match against incoming wakeup masks. Must not be zero.
+std.os.linux.futex2_wait	paramdoc	timeout: Optional absolute timeout. Always 64-bit, even on 32-bit platforms.
+std.os.linux.futex2_wait	paramdoc	clockid: Clock to be used for the timeout, realtime or monotonic.
 std.os.linux.futex2_wake	loc	os/linux.zig:1272
 std.os.linux.futex2_wake	doc	Wake (subset of) waiters on given futex. Identical to the traditional `FUTEX.FUTEX_WAKE_BITSET` op, except it is part of the futex2 family of calls. Requires at least kernel v6.7.
 std.os.linux.futex2_wake	sig	fn futex2_wake( uaddr: *const anyopaque, mask: usize, nr_wake: i32, flags: FUTEX2_FLAGS, ) usize
+std.os.linux.futex2_wake	paramdoc	uaddr: Futex to wake
+std.os.linux.futex2_wake	paramdoc	mask: Bitmask to match against waiters.
+std.os.linux.futex2_wake	paramdoc	nr_wake: Maximum number of waiters on the futex to wake.
 std.os.linux.futex2_requeue	loc	os/linux.zig:1294
 std.os.linux.futex2_requeue	doc	Wake and/or requeue waiter(s) from one futex to another. Identical to `FUTEX.CMP_REQUEUE`, except it is part of the futex2 family of calls. Requires at least kernel v6.7.
 std.os.linux.futex2_requeue	sig	fn futex2_requeue( waiters: [*]const futex2_waitone, flags: FUTEX2_FLAGS_REQUEUE, nr_wake: i32, nr_requeue: i32, ) usize
+std.os.linux.futex2_requeue	paramdoc	waiters: The source and destination futexes. Must be a 2-element array.
+std.os.linux.futex2_requeue	paramdoc	flags: Currently unused.
+std.os.linux.futex2_requeue	paramdoc	nr_wake: Maximum number of waiters to wake on the source futex.
+std.os.linux.futex2_requeue	paramdoc	nr_requeue: Maximum number of waiters to transfer to the destination futex.
 std.os.linux.getcwd	loc	os/linux.zig:1313
 std.os.linux.getcwd	sig	fn getcwd(buf: [*]u8, size: usize) usize
 std.os.linux.getdents	loc	os/linux.zig:1317
@@ -125419,6 +125473,10 @@ std.os.linux.ptrace	sig	fn ptrace( req: u32, pid: pid_t, addr: usize, data: usiz
 std.os.linux.cachestat	loc	os/linux.zig:3446
 std.os.linux.cachestat	doc	Query the page cache statistics of a file.
 std.os.linux.cachestat	sig	fn cachestat( fd: fd_t, cstat_range: *const cache_stat_range, cstat: *cache_stat, flags: u32, ) usize
+std.os.linux.cachestat	paramdoc	fd: The open file descriptor to retrieve statistics from.
+std.os.linux.cachestat	paramdoc	cstat_range: The byte range in `fd` to query. When `len > 0`, the range is `[off..off + len]`. When `len` == 0, the range is from `off` to the end of `fd`.
+std.os.linux.cachestat	paramdoc	cstat: The structure where page cache statistics are stored.
+std.os.linux.cachestat	paramdoc	flags: Currently unused, and must be set to `0`.
 std.os.linux.map_shadow_stack	loc	os/linux.zig:3467
 std.os.linux.map_shadow_stack	sig	fn map_shadow_stack(addr: usize, size: usize, flags: u32) usize
 std.os.linux.tee	loc	os/linux.zig:3471
@@ -144563,6 +144621,7 @@ std.os.windows.ntdll.NtReadFile	sig	fn NtReadFile( FileHandle: HANDLE, Event: ?H
 std.os.windows.ntdll.NtReadFile	mod	extern "ntdll"
 std.os.windows.ntdll.NtSetInformationFile	loc	os/windows/ntdll.zig:213
 std.os.windows.ntdll.NtSetInformationFile	sig	fn NtSetInformationFile( FileHandle: HANDLE, IoStatusBlock: *IO_STATUS_BLOCK, FileInformation: *anyopaque, Length: ULONG, FileInformationClass: FILE.INFORMATION_CLASS, ) callconv(.winapi) NTSTATUS
+std.os.windows.ntdll.NtSetInformationFile	paramdoc	FileInformation: This can't be const as providing read-only memory could result in ACCESS_VIOLATION in certain scenarios. This has been seen when using FILE_DISPOSITION_INFORMATION_EX and targeting x86-windows.
 std.os.windows.ntdll.NtSetInformationFile	mod	extern "ntdll"
 std.os.windows.ntdll.NtWriteFile	loc	os/windows/ntdll.zig:224
 std.os.windows.ntdll.NtWriteFile	sig	fn NtWriteFile( FileHandle: HANDLE, Event: ?HANDLE, ApcRoutine: ?*align(2) const IO_APC_ROUTINE, ApcContext: ?*anyopaque, IoStatusBlock: *IO_STATUS_BLOCK, Buffer: *const anyopaque, Length: ULONG, ByteOffset: ?*const LARGE_INTEGER, Key: ?*const ULONG, ) callconv(.winapi) NTSTATUS
@@ -144847,12 +144906,15 @@ std.os.windows.ntdll.RtlOpenCurrentUser	sig	fn RtlOpenCurrentUser( DesiredAccess
 std.os.windows.ntdll.RtlOpenCurrentUser	mod	extern "ntdll"
 std.os.windows.ntdll.NtQueryValueKey	loc	os/windows/ntdll.zig:776
 std.os.windows.ntdll.NtQueryValueKey	sig	fn NtQueryValueKey( KeyHandle: HANDLE, ValueName: *const UNICODE_STRING, KeyValueInformationClass: KEY.VALUE.INFORMATION_CLASS, KeyValueInformation: *anyopaque, Length: ULONG, ResultLength: *ULONG, ) callconv(.winapi) NTSTATUS
+std.os.windows.ntdll.NtQueryValueKey	paramdoc	Length: Length of KeyValueInformation buffer in bytes
+std.os.windows.ntdll.NtQueryValueKey	paramdoc	ResultLength: On STATUS_SUCCESS, contains the length of the populated portion of the provided buffer. On STATUS_BUFFER_OVERFLOW or STATUS_BUFFER_TOO_SMALL, contains the minimum `Length` value that would be required to hold the information.
 std.os.windows.ntdll.NtQueryValueKey	mod	extern "ntdll"
 std.os.windows.ntdll.NtLoadKeyEx	loc	os/windows/ntdll.zig:788
 std.os.windows.ntdll.NtLoadKeyEx	sig	fn NtLoadKeyEx( TargetKey: *const OBJECT.ATTRIBUTES, SourceFile: *const OBJECT.ATTRIBUTES, Flags: REG.LoadOptions, TrustClassKey: ?HANDLE, Event: ?HANDLE, DesiredAccess: ACCESS_MASK, RootHandle: ?*HANDLE, Reserved: ?*anyopaque, ) callconv(.winapi) NTSTATUS
 std.os.windows.ntdll.NtLoadKeyEx	mod	extern "ntdll"
 std.os.windows.ntdll.NtCreateThreadEx	loc	os/windows/ntdll.zig:799
 std.os.windows.ntdll.NtCreateThreadEx	sig	fn NtCreateThreadEx( ThreadHandle: *HANDLE, DesiredAccess: ACCESS_MASK, ObjectAttributes: *const OBJECT.ATTRIBUTES, ProcessHandle: HANDLE, StartRoutine: *const USER_THREAD_START_ROUTINE, Argument: ?PVOID, CreateFlags: THREAD.CREATE_FLAGS, ZeroBits: SIZE_T, StackCommit: THREAD.StackSize, StackReserve: THREAD.StackSize, AttributeList: ?*PS.ATTRIBUTE.LIST, ) callconv(.winapi) NTSTATUS
+std.os.windows.ntdll.NtCreateThreadEx	paramdoc	StackCommit: This value is rounded up to the nearest page. If this value is larger than `StackReserve`, the reserved stack size will be the rounded value of this parameter. https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size
 std.os.windows.ntdll.NtCreateThreadEx	mod	extern "ntdll"
 std.os.windows.ntdll.NtResumeThread	loc	os/windows/ntdll.zig:817
 std.os.windows.ntdll.NtResumeThread	sig	fn NtResumeThread( ThreadHandle: HANDLE, PreviousSuspendCount: ?*ULONG, ) callconv(.winapi) NTSTATUS
@@ -166071,6 +166133,8 @@ std.simd	example	test "vector searching" {\n    const base = @Vector(8, u32){ 6,
 std.simd.prefixScanWithFunc	loc	simd.zig:368
 std.simd.prefixScanWithFunc	doc	Same as prefixScan, but with a user-provided, mathematically associative function.
 std.simd.prefixScanWithFunc	sig	fn prefixScanWithFunc( comptime hop: isize, vec: anytype, comptime ErrorType: type, comptime func: fn (@TypeOf(vec), @TypeOf(vec)) if (ErrorType == void) @TypeOf(vec) else ErrorType!@TypeOf(vec), comptime identity: std.meta.Child(@TypeOf(vec)), ) if (ErrorType == void) @TypeOf(vec) else ErrorType!@TypeOf(vec)
+std.simd.prefixScanWithFunc	paramdoc	ErrorType: The error type that `func` might return. Set this to `void` if `func` doesn't return an error union.
+std.simd.prefixScanWithFunc	paramdoc	identity: When one operand of the operation performed by `func` is this value, the result must equal the other operand. For example, this should be 0 for addition or 1 for multiplication.
 std.simd.prefixScan	loc	simd.zig:398
 std.simd.prefixScan	doc	Returns a vector whose elements are the result of performing the specified operation on the corresponding element of the input vector and every hop'th element that came before it (or after, if hop is negative). Supports the same operations as the @reduce() builtin. Takes O(logN) to compute. The scan is not linear, which may affect floating point errors. This may affect the determinism of algorithms that use this function.
 std.simd.prefixScan	sig	fn prefixScan(comptime op: std.builtin.ReduceOp, comptime hop: isize, vec: anytype) @TypeOf(vec)
@@ -166347,16 +166411,21 @@ std.tar.Writer.WriteFileError	loc	tar/Writer.zig:42
 std.tar.Writer.WriteFileError	value	Io.Writer.FileError || Error || Io.File.Reader.SizeError
 std.tar.Writer.writeFileTimestamp	loc	tar/Writer.zig:44
 std.tar.Writer.writeFileTimestamp	sig	fn writeFileTimestamp( w: *Writer, sub_path: []const u8, file_reader: *Io.File.Reader, mtime: Io.Timestamp, ) WriteFileError!void
+std.tar.Writer.writeFileTimestamp	paramdoc	sub_path: Assumed to use `/` for any path separators.
 std.tar.Writer.writeFile	loc	tar/Writer.zig:54
 std.tar.Writer.writeFile	sig	fn writeFile( w: *Writer, sub_path: []const u8, file_reader: *Io.File.Reader, mtime: u64, ) WriteFileError!void
+std.tar.Writer.writeFile	paramdoc	sub_path: Assumed to use `/` for any path separators.
+std.tar.Writer.writeFile	paramdoc	mtime: If you want to match the file format's expectations, it wants number of seconds since POSIX epoch. Zero is also a great option here to make generated tarballs more reproducible.
 std.tar.Writer.WriteFileStreamError	loc	tar/Writer.zig:77
 std.tar.Writer.WriteFileStreamError	value	Error || Io.Reader.StreamError
 std.tar.Writer.writeFileStream	loc	tar/Writer.zig:81
 std.tar.Writer.writeFileStream	doc	Writes file reading file content from `reader`. Reads exactly `size` bytes from `reader`, or returns `error.EndOfStream`.
 std.tar.Writer.writeFileStream	sig	fn writeFileStream( w: *Writer, sub_path: []const u8, size: u64, reader: *Io.Reader, options: Options, ) WriteFileStreamError!void
+std.tar.Writer.writeFileStream	paramdoc	sub_path: Assumed to use `/` for any path separators.
 std.tar.Writer.writeFileBytes	loc	tar/Writer.zig:95
 std.tar.Writer.writeFileBytes	doc	Writes file using bytes buffer `content` for size and file content.
 std.tar.Writer.writeFileBytes	sig	fn writeFileBytes( w: *Writer, sub_path: []const u8, content: []const u8, options: Options, ) Error!void
+std.tar.Writer.writeFileBytes	paramdoc	sub_path: Assumed to use `/` for all path separators.
 std.tar.Writer.writeLink	loc	tar/Writer.zig:107
 std.tar.Writer.writeLink	sig	fn writeLink(w: *Writer, sub_path: []const u8, link_name: []const u8, options: Options) Error!void
 std.tar.Writer.writeHeader	loc	tar/Writer.zig:111
@@ -170757,8 +170826,12 @@ std.zig.Ast.Render.renderAsmInput	loc	zig/Ast/Render.zig:1200
 std.zig.Ast.Render.renderAsmInput	sig	fn renderAsmInput( r: *Render, asm_input: Ast.Node.Index, space: Space, ) Error!void
 std.zig.Ast.Render.renderVarDecl	loc	zig/Ast/Render.zig:1219
 std.zig.Ast.Render.renderVarDecl	sig	fn renderVarDecl( r: *Render, var_decl: Ast.full.VarDecl, ignore_comptime_token: bool, space: Space, ) Error!void
+std.zig.Ast.Render.renderVarDecl	paramdoc	ignore_comptime_token: Destructures intentionally ignore leading `comptime` tokens.
+std.zig.Ast.Render.renderVarDecl	paramdoc	space: `comma_space` and `space` are used for destructure LHS decls.
 std.zig.Ast.Render.renderVarDeclWithoutFixups	loc	zig/Ast/Render.zig:1237
 std.zig.Ast.Render.renderVarDeclWithoutFixups	sig	fn renderVarDeclWithoutFixups( r: *Render, var_decl: Ast.full.VarDecl, ignore_comptime_token: bool, space: Space, ) Error!void
+std.zig.Ast.Render.renderVarDeclWithoutFixups	paramdoc	ignore_comptime_token: Destructures intentionally ignore leading `comptime` tokens.
+std.zig.Ast.Render.renderVarDeclWithoutFixups	paramdoc	space: `comma_space` and `space` are used for destructure LHS decls.
 std.zig.Ast.Render.renderIf	loc	zig/Ast/Render.zig:1358
 std.zig.Ast.Render.renderIf	sig	fn renderIf(r: *Render, if_node: Ast.full.If, space: Space) Error!void
 std.zig.Ast.Render.renderWhile	loc	zig/Ast/Render.zig:1377
@@ -172416,6 +172489,7 @@ std.zig.AstGen.reachableExpr	doc	Same as `expr` but fails with a compile error i
 std.zig.AstGen.reachableExpr	sig	fn reachableExpr( gz: *GenZir, scope: *Scope, ri: ResultInfo, node: Ast.Node.Index, reachable_node: Ast.Node.Index, ) InnerError!Zir.Inst.Ref
 std.zig.AstGen.reachableExprComptime	loc	zig/AstGen.zig:425
 std.zig.AstGen.reachableExprComptime	sig	fn reachableExprComptime( gz: *GenZir, scope: *Scope, ri: ResultInfo, node: Ast.Node.Index, reachable_node: Ast.Node.Index, comptime_reason: ?std.zig.SimpleComptimeReason, ) InnerError!Zir.Inst.Ref
+std.zig.AstGen.reachableExprComptime	paramdoc	comptime_reason: If `null`, the expression is not evaluated in a comptime context.
 std.zig.AstGen.lvalExpr	loc	zig/AstGen.zig:447
 std.zig.AstGen.lvalExpr	sig	fn lvalExpr(gz: *GenZir, scope: *Scope, node: Ast.Node.Index) InnerError!Zir.Inst.Ref
 std.zig.AstGen.expr	loc	zig/AstGen.zig:639
@@ -172651,6 +172725,10 @@ std.zig.AstGen.localVarRef	sig	fn localVarRef( gz: *GenZir, scope: *Scope, ri: R
 std.zig.AstGen.tunnelThroughClosure	loc	zig/AstGen.zig:8372
 std.zig.AstGen.tunnelThroughClosure	doc	Access a ZIR instruction through closure. May tunnel through arbitrarily many namespaces, adding closure captures as required. Returns the index of the `closure_get` instruction added to `gz`.
 std.zig.AstGen.tunnelThroughClosure	sig	fn tunnelThroughClosure( gz: *GenZir, inner_ref_node: Ast.Node.Index, num_tunnels: u32, value: union(enum) { ref: Zir.Inst.Ref, ref_load: Zir.Inst.Ref, decl_val: Zir.NullTerminatedString, decl_ref: Zir.NullTerminatedString, }, decl_src: union(enum) { token: Ast.TokenIndex, node: Ast.Node.Index, }, name_str_index: Zir.NullTerminatedString, ) !Zir.Inst.Ref
+std.zig.AstGen.tunnelThroughClosure	paramdoc	inner_ref_node: The node which references the value to be captured.
+std.zig.AstGen.tunnelThroughClosure	paramdoc	num_tunnels: The number of namespaces being tunnelled through. At least 1.
+std.zig.AstGen.tunnelThroughClosure	paramdoc	value: The value being captured.
+std.zig.AstGen.tunnelThroughClosure	paramdoc	decl_src: The location of the value's declaration.
 std.zig.AstGen.stringLiteral	loc	zig/AstGen.zig:8473
 std.zig.AstGen.stringLiteral	sig	fn stringLiteral( gz: *GenZir, ri: ResultInfo, node: Ast.Node.Index, ) InnerError!Zir.Inst.Ref
 std.zig.AstGen.multilineStringLiteral	loc	zig/AstGen.zig:8492
@@ -172709,6 +172787,7 @@ std.zig.AstGen.overflowArithmetic	loc	zig/AstGen.zig:10015
 std.zig.AstGen.overflowArithmetic	sig	fn overflowArithmetic( gz: *GenZir, scope: *Scope, ri: ResultInfo, node: Ast.Node.Index, params: []const Ast.Node.Index, tag: Zir.Inst.Extended, ) InnerError!Zir.Inst.Ref
 std.zig.AstGen.callExpr	loc	zig/AstGen.zig:10033
 std.zig.AstGen.callExpr	sig	fn callExpr( gz: *GenZir, scope: *Scope, ri: ResultInfo, override_decl_literal_type: Zir.Inst.Ref, node: Ast.Node.Index, call: Ast.full.Call, ) InnerError!Zir.Inst.Ref
+std.zig.AstGen.callExpr	paramdoc	override_decl_literal_type: If this is not `.none` and this call is a decl literal form (`.foo(...)`), then this type is used as the decl literal result type instead of the result type from `ri.rl`.
 std.zig.AstGen.Callee	loc	zig/AstGen.zig:10147
 std.zig.AstGen.Callee.field	loc	zig/AstGen.zig:10148
 std.zig.AstGen.Callee.field	type	struct { /// A *pointer* to the object the field is fetched on, so that we can /// promote the lvalue to an address if the first parameter requires it. obj_ptr: Zir.Inst.Ref, /// Offset into `string_bytes`. field_name_start: Zir.NullTerminatedString, }
@@ -172723,6 +172802,7 @@ std.zig.AstGen.Callee.direct	type	Zir.Inst.Ref
 std.zig.AstGen.calleeExpr	loc	zig/AstGen.zig:10163
 std.zig.AstGen.calleeExpr	doc	calleeExpr generates the function part of a call expression (f in f(x)), but *not* the callee argument to the @call() builtin. Its purpose is to distinguish between standard calls and method call syntax `a.b()`. Thus, if the lhs is a field access, we return using the `field` union field; otherwise, we use the `direct` union field.
 std.zig.AstGen.calleeExpr	sig	fn calleeExpr( gz: *GenZir, scope: *Scope, call_rl: ResultInfo.Loc, override_decl_literal_type: Zir.Inst.Ref, node: Ast.Node.Index, ) InnerError!Callee
+std.zig.AstGen.calleeExpr	paramdoc	override_decl_literal_type: If this is not `.none` and this call is a decl literal form (`.foo(...)`), then this type is used as the decl literal result type instead of the result type from `call_rl`.
 std.zig.AstGen.primitive_instrs	loc	zig/AstGen.zig:10214
 std.zig.AstGen.primitive_instrs	value	std.StaticStringMap(Zir.Inst.Ref).initComptime(.{ .{ "anyerror", .anyerror_type }, .{ "anyframe", .anyframe_type }, .{ "anyopaque", .anyopaque_type }, .{ "bool", .bool_type }, .{ "c_int", .c_int_type }, .{ "c_long", .c_long_type }, .{ "c_longdouble", .c_longdouble_type }, .{ "c_longlong", .c_longlong_type }, .{ "c_char", .c_char_type }, .{ "c_short", .c_short_type }, .{ "c_uint", .c_uint_type }, .{ "c_ulong", .c_ulong_type }, .{ "c_ulonglong", .c_ulonglong_type }, .{ "c_ushort", .c_ushort_type }, .{ "comptime_float", .comptime_float_type }, .{ "comptime_int", .comptime_int_type }, .{ "false", .bool_false }, .{ "noreturn", .noreturn_type }, .{ "null", .null_value }, .{ "true", .bool_true }, .{ "type", .type_type }, .{ "undefined", .undef }, .{ "void", .void_type }, .{ "f16", .f16_type }, .{ "f32", .f32_type }, .{ "f64", .f64_type }, .{ "f80", .f80_type }, .{ "f128", .f128_type }, .{ "u0", .u0_type }, .{ "u1", .u1_type }, .{ "u8", .u8_type }, .{ "i8", .i8_type }, .{ "u16", .u16_type }, .{ "i16", .i16_type }, .{ "u29", .u29_type }, .{ "u32", .u32_type }, .{ "i32", .i32_type }, .{ "u64", .u64_type }, .{ "i64", .i64_type }, .{ "u80", .u80_type }, .{ "u128", .u128_type }, .{ "i128", .i128_type }, .{ "u256", .u256_type }, .{ "usize", .usize_type }, .{ "isize", .isize_type }, })
 std.zig.AstGen.nodeIsTriviallyZero	loc	zig/AstGen.zig:10279
@@ -173088,15 +173168,21 @@ std.zig.AstGen.GenZir.addFloat	loc	zig/AstGen.zig:11794
 std.zig.AstGen.GenZir.addFloat	sig	fn addFloat(gz: *GenZir, number: f64) !Zir.Inst.Ref
 std.zig.AstGen.GenZir.addUnNode	loc	zig/AstGen.zig:11801
 std.zig.AstGen.GenZir.addUnNode	sig	fn addUnNode( gz: *GenZir, tag: Zir.Inst.Tag, operand: Zir.Inst.Ref, src_node: Ast.Node.Index, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addUnNode	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.makeUnNode	loc	zig/AstGen.zig:11818
 std.zig.AstGen.GenZir.makeUnNode	sig	fn makeUnNode( gz: *GenZir, tag: Zir.Inst.Tag, operand: Zir.Inst.Ref, src_node: Ast.Node.Index, ) !Zir.Inst.Index
+std.zig.AstGen.GenZir.makeUnNode	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addPlNode	loc	zig/AstGen.zig:11837
 std.zig.AstGen.GenZir.addPlNode	sig	fn addPlNode( gz: *GenZir, tag: Zir.Inst.Tag, src_node: Ast.Node.Index, extra: anytype, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addPlNode	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addPlNodePayloadIndex	loc	zig/AstGen.zig:11861
 std.zig.AstGen.GenZir.addPlNodePayloadIndex	sig	fn addPlNodePayloadIndex( gz: *GenZir, tag: Zir.Inst.Tag, src_node: Ast.Node.Index, payload_index: u32, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addPlNodePayloadIndex	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addParam	loc	zig/AstGen.zig:11878
 std.zig.AstGen.GenZir.addParam	doc	Supports `param_gz` stacked on `gz`. Assumes nothing stacked on `param_gz`. Unstacks `param_gz`.
 std.zig.AstGen.GenZir.addParam	sig	fn addParam( gz: *GenZir, param_gz: *GenZir, prev_param_insts: []const Zir.Inst.Index, ty_is_generic: bool, tag: Zir.Inst.Tag, abs_tok_index: Ast.TokenIndex, name: Zir.NullTerminatedString, ) !Zir.Inst.Index
+std.zig.AstGen.GenZir.addParam	paramdoc	prev_param_insts: Previous parameters, which might be referenced in `param_gz` (the new parameter type). `ref`s of these instructions will be put into this param's type body, and removed from `AstGen.ref_table`.
+std.zig.AstGen.GenZir.addParam	paramdoc	abs_tok_index: Absolute token index. This function does the conversion to Decl offset.
 std.zig.AstGen.GenZir.addStdLangValue	loc	zig/AstGen.zig:11918
 std.zig.AstGen.GenZir.addStdLangValue	sig	fn addStdLangValue(gz: *GenZir, src_node: Ast.Node.Index, val: Zir.Inst.StdLangValue) !Zir.Inst.Ref
 std.zig.AstGen.GenZir.addExtendedPayload	loc	zig/AstGen.zig:11922
@@ -173111,10 +173197,13 @@ std.zig.AstGen.GenZir.addExtendedNodeSmall	loc	zig/AstGen.zig:12008
 std.zig.AstGen.GenZir.addExtendedNodeSmall	sig	fn addExtendedNodeSmall( gz: *GenZir, opcode: Zir.Inst.Extended, src_node: Ast.Node.Index, small: u16, ) !Zir.Inst.Ref
 std.zig.AstGen.GenZir.addUnTok	loc	zig/AstGen.zig:12032
 std.zig.AstGen.GenZir.addUnTok	sig	fn addUnTok( gz: *GenZir, tag: Zir.Inst.Tag, operand: Zir.Inst.Ref, abs_tok_index: Ast.TokenIndex, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addUnTok	paramdoc	abs_tok_index: Absolute token index. This function does the conversion to Decl offset.
 std.zig.AstGen.GenZir.makeUnTok	loc	zig/AstGen.zig:12049
 std.zig.AstGen.GenZir.makeUnTok	sig	fn makeUnTok( gz: *GenZir, tag: Zir.Inst.Tag, operand: Zir.Inst.Ref, abs_tok_index: Ast.TokenIndex, ) !Zir.Inst.Index
+std.zig.AstGen.GenZir.makeUnTok	paramdoc	abs_tok_index: Absolute token index. This function does the conversion to Decl offset.
 std.zig.AstGen.GenZir.addStrTok	loc	zig/AstGen.zig:12069
 std.zig.AstGen.GenZir.addStrTok	sig	fn addStrTok( gz: *GenZir, tag: Zir.Inst.Tag, str_index: Zir.NullTerminatedString, abs_tok_index: Ast.TokenIndex, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addStrTok	paramdoc	abs_tok_index: Absolute token index. This function does the conversion to Decl offset.
 std.zig.AstGen.GenZir.addSaveErrRetIndex	loc	zig/AstGen.zig:12085
 std.zig.AstGen.GenZir.addSaveErrRetIndex	sig	fn addSaveErrRetIndex( gz: *GenZir, cond: union(enum) { always: void, if_of_error_type: Zir.Inst.Ref, }, ) !Zir.Inst.Index
 std.zig.AstGen.GenZir.BranchTarget	loc	zig/AstGen.zig:12103
@@ -173141,10 +173230,13 @@ std.zig.AstGen.GenZir.addDecl	loc	zig/AstGen.zig:12251
 std.zig.AstGen.GenZir.addDecl	sig	fn addDecl( gz: *GenZir, tag: Zir.Inst.Tag, decl_index: u32, src_node: Ast.Node.Index, ) !Zir.Inst.Ref
 std.zig.AstGen.GenZir.addNode	loc	zig/AstGen.zig:12266
 std.zig.AstGen.GenZir.addNode	sig	fn addNode( gz: *GenZir, tag: Zir.Inst.Tag, src_node: Ast.Node.Index, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addNode	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addInstNode	loc	zig/AstGen.zig:12278
 std.zig.AstGen.GenZir.addInstNode	sig	fn addInstNode( gz: *GenZir, tag: Zir.Inst.Tag, inst: Zir.Inst.Index, src_node: Ast.Node.Index, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addInstNode	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addNodeExtended	loc	zig/AstGen.zig:12294
 std.zig.AstGen.GenZir.addNodeExtended	sig	fn addNodeExtended( gz: *GenZir, opcode: Zir.Inst.Extended, src_node: Ast.Node.Index, ) !Zir.Inst.Ref
+std.zig.AstGen.GenZir.addNodeExtended	paramdoc	src_node: Absolute node index. This function does the conversion to offset from Decl.
 std.zig.AstGen.GenZir.addAllocExtended	loc	zig/AstGen.zig:12310
 std.zig.AstGen.GenZir.addAllocExtended	sig	fn addAllocExtended( gz: *GenZir, args: struct { node: Ast.Node.Index, type_inst: Zir.Inst.Ref, align_inst: Zir.Inst.Ref, is_const: bool, is_comptime: bool, }, ) !Zir.Inst.Ref
 std.zig.AstGen.GenZir.addAsm	loc	zig/AstGen.zig:12361
@@ -185383,6 +185475,7 @@ std.zig.findZigLibDir	sig	fn findZigLibDir(gpa: Allocator, io: Io) !Cache.Direct
 std.zig.findZigLibDirFromSelfExe	loc	zig.zig:1652
 std.zig.findZigLibDirFromSelfExe	doc	Both the directory handle and the path are newly allocated resources which the caller now owns.
 std.zig.findZigLibDirFromSelfExe	sig	fn findZigLibDirFromSelfExe( allocator: Allocator, io: Io, cwd_path: []const u8, self_exe_path: []const u8, ) error{ OutOfMemory, FileNotFound }!Cache.Directory
+std.zig.findZigLibDirFromSelfExe	paramdoc	cwd_path: The return value of `getResolvedCwd`. Passed as an argument to avoid pointlessly repeating the call.
 std.zig.testZigInstallPrefix	loc	zig.zig:1682
 std.zig.testZigInstallPrefix	doc	Returns the sub_path that worked, or `null` if none did. The path of the returned Directory is relative to `base`. The handle of the returned Directory is open.
 std.zig.testZigInstallPrefix	sig	fn testZigInstallPrefix(io: Io, base_dir: Dir) ?Cache.Directory
@@ -185394,6 +185487,7 @@ std.zig.resolveSuitableLocalCacheDir	sig	fn resolveSuitableLocalCacheDir(arena: 
 std.zig.resolvePath	loc	zig.zig:1757
 std.zig.resolvePath	doc	Similar to `Dir.path.resolve`, but converts to a cwd-relative path, or, if that would start with a relative up-dir (".."), an absolute path based on the cwd. Also, the cwd returns the empty string ("") instead of ".".
 std.zig.resolvePath	sig	fn resolvePath( gpa: Allocator, cwd_resolved: []const u8, paths: []const []const u8, ) Allocator.Error![]u8
+std.zig.resolvePath	paramdoc	cwd_resolved: The return value of `getResolvedCwd`. Passed as an argument to avoid pointlessly repeating the call.
 std.zig.isUpDir	loc	zig.zig:1822
 std.zig.isUpDir	sig	fn isUpDir(p: []const u8) bool
 std.zig.BuildExeSubprocessOptions	loc	zig.zig:1826
@@ -185934,6 +186028,7 @@ std.zon.parse.canParseType	loc	zon/parse.zig:1240
 std.zon.parse.canParseType	sig	fn canParseType(T: type) bool
 std.zon.parse.canParseTypeInner	loc	zon/parse.zig:1244
 std.zon.parse.canParseTypeInner	sig	fn canParseTypeInner( T: type, visited: []const type, parent_is_optional: bool, ) bool
+std.zon.parse.canParseTypeInner	paramdoc	visited: Visited structs and unions, to avoid infinite recursion. Tracking more types is unnecessary, and a little complex due to optional nesting.
 std.zon.parse	example	test "std.zon parse canParseType" {\n    try std.testing.expect(!comptime canParseType(void));\n    try std.testing.expect(!comptime canParseType(struct { f: [*]u8 }));\n    try std.testing.expect(!comptime canParseType(struct { error{foo} }));\n    try std.testing.expect(!comptime canParseType(union(enum) { a: void, b: [*c]u8 }));\n    try std.testing.expect(!comptime canParseType(@Vector(0, [*c]u8)));\n    try std.testing.expect(!comptime canParseType(*?[*c]u8));\n    try std.testing.expect(comptime canParseType(enum(u8) { _ }));\n    try std.testing.expect(comptime canParseType(union { foo: void }));\n    try std.testing.expect(comptime canParseType(union(enum) { foo: void }));\n    try std.testing.expect(!comptime canParseType(comptime_float));\n    try std.testing.expect(!comptime canParseType(comptime_int));\n    try std.testing.expect(comptime canParseType(struct { comptime foo: ??u8 = null }));\n    try std.testing.expect(!comptime canParseType(@TypeOf(.foo)));\n    try std.testing.expect(comptime canParseType(?u8));\n    try std.testing.expect(comptime canParseType(*?*u8));\n    try std.testing.expect(comptime canParseType(?struct {\n        foo: ?struct {\n            ?union(enum) {\n                a: ?@Vector(0, ?*u8),\n            },\n            ?struct {\n                f: ?[]?u8,\n            },\n        },\n    }));\n    try std.testing.expect(!comptime canParseType(??u8));\n    try std.testing.expect(!comptime canParseType(?*?u8));\n    try std.testing.expect(!comptime canParseType(*?*?*u8));\n    try std.testing.expect(!comptime canParseType(struct { x: comptime_int = 2 }));\n    try std.testing.expect(!comptime canParseType(struct { x: comptime_float = 2 }));\n    try std.testing.expect(comptime canParseType(struct { comptime x: @TypeOf(.foo) = .foo }));\n    try std.testing.expect(!comptime canParseType(struct { comptime_int }));\n    const Recursive = struct { foo: ?*@This() };\n    try std.testing.expect(comptime canParseType(Recursive));\n\n    // Make sure we validate nested optional before we early out due to already having seen\n    // a type recursion!\n    try std.testing.expect(!comptime canParseType(struct {\n        add_to_visited: ?u8,\n        retrieve_from_visited: ??u8,\n    }));\n}
 std.zon.parse	example	test "std.zon requiresAllocator" {\n    try std.testing.expect(!requiresAllocator(u8));\n    try std.testing.expect(!requiresAllocator(f32));\n    try std.testing.expect(!requiresAllocator(enum { foo }));\n    try std.testing.expect(!requiresAllocator(struct { f32 }));\n    try std.testing.expect(!requiresAllocator(struct { x: f32 }));\n    try std.testing.expect(!requiresAllocator([0][]const u8));\n    try std.testing.expect(!requiresAllocator([2]u8));\n    try std.testing.expect(!requiresAllocator(union { x: f32, y: f32 }));\n    try std.testing.expect(!requiresAllocator(union(enum) { x: f32, y: f32 }));\n    try std.testing.expect(!requiresAllocator(?f32));\n    try std.testing.expect(!requiresAllocator(void));\n    try std.testing.expect(!requiresAllocator(@TypeOf(null)));\n    try std.testing.expect(!requiresAllocator(@Vector(3, u8)));\n    try std.testing.expect(!requiresAllocator(@Vector(0, *const u8)));\n\n    try std.testing.expect(requiresAllocator([]u8));\n    try std.testing.expect(requiresAllocator(*struct { u8, u8 }));\n    try std.testing.expect(requiresAllocator([1][]const u8));\n    try std.testing.expect(requiresAllocator(struct { x: i32, y: []u8 }));\n    try std.testing.expect(requiresAllocator(union { x: i32, y: []u8 }));\n    try std.testing.expect(requiresAllocator(union(enum) { x: i32, y: []u8 }));\n    try std.testing.expect(requiresAllocator(?[]u8));\n    try std.testing.expect(requiresAllocator(@Vector(3, *const u8)));\n}
 std.zon.parse	example	test "std.zon ast errors" {\n    const gpa = std.testing.allocator;\n    var arena_allocator: ArenaAllocator = .init(gpa);\n    defer arena_allocator.deinit();\n    const arena = arena_allocator.allocator();\n    var diagnostics: Diagnostics = undefined;\n    try std.testing.expectError(\n        error.ParseZon,\n        fromSliceNoAlloc(struct {}, .{\n            .gpa = gpa,\n            .arena = arena,\n            .source = ".{.x = 1 .y = 2}",\n            .diagnostics = &diagnostics,\n        }),\n    );\n    try std.testing.expectFmt(\n        \\\\input.zon:1:13: error: expected ',' after initializer\n    , "{f}", .{diagnostics.fmt("input.zon")});\n}
@@ -186227,6 +186322,7 @@ std.zon.stringify.Serializer.canSerializeType	sig	fn canSerializeType(T: type) b
 std.zon.stringify.Serializer.canSerializeType	mod	inline
 std.zon.stringify.Serializer.canSerializeTypeInner	loc	zon/Serializer.zig:985
 std.zon.stringify.Serializer.canSerializeTypeInner	sig	fn canSerializeTypeInner( T: type, visited: []const type, parent_is_optional: bool, ) bool
+std.zon.stringify.Serializer.canSerializeTypeInner	paramdoc	visited: Visited structs and unions, to avoid infinite recursion. Tracking more types is unnecessary, and a little complex due to optional nesting.
 std.zon.stringify.Serializer.canSerializeType	example	test canSerializeType {\n    try std.testing.expect(!comptime canSerializeType(void));\n    try std.testing.expect(!comptime canSerializeType(struct { f: [*]u8 }));\n    try std.testing.expect(!comptime canSerializeType(struct { error{foo} }));\n    try std.testing.expect(!comptime canSerializeType(union(enum) { a: void, f: [*c]u8 }));\n    try std.testing.expect(!comptime canSerializeType(@Vector(0, [*c]u8)));\n    try std.testing.expect(!comptime canSerializeType(*?[*c]u8));\n    try std.testing.expect(!comptime canSerializeType(enum(u8) { _ }));\n    try std.testing.expect(!comptime canSerializeType(union { foo: void }));\n    try std.testing.expect(comptime canSerializeType(union(enum) { foo: void }));\n    try std.testing.expect(comptime canSerializeType(comptime_float));\n    try std.testing.expect(comptime canSerializeType(comptime_int));\n    try std.testing.expect(!comptime canSerializeType(struct { comptime foo: ??u8 = null }));\n    try std.testing.expect(comptime canSerializeType(@TypeOf(.foo)));\n    try std.testing.expect(comptime canSerializeType(?u8));\n    try std.testing.expect(comptime canSerializeType(*?*u8));\n    try std.testing.expect(comptime canSerializeType(?struct {\n        foo: ?struct {\n            ?union(enum) {\n                a: ?@Vector(0, ?*u8),\n            },\n            ?struct {\n                f: ?[]?u8,\n            },\n        },\n    }));\n    try std.testing.expect(!comptime canSerializeType(??u8));\n    try std.testing.expect(!comptime canSerializeType(?*?u8));\n    try std.testing.expect(!comptime canSerializeType(*?*?*u8));\n    try std.testing.expect(comptime canSerializeType(struct { x: comptime_int = 2 }));\n    try std.testing.expect(comptime canSerializeType(struct { x: comptime_float = 2 }));\n    try std.testing.expect(comptime canSerializeType(struct { comptime_int }));\n    try std.testing.expect(comptime canSerializeType(struct { comptime x: @TypeOf(.foo) = .foo }));\n    const Recursive = struct { foo: ?*@This() };\n    try std.testing.expect(comptime canSerializeType(Recursive));\n\n    // Make sure we validate nested optional before we early out due to already having seen\n    // a type recursion!\n    try std.testing.expect(!comptime canSerializeType(struct {\n        add_to_visited: ?u8,\n        retrieve_from_visited: ??u8,\n    }));\n}
 std.zon.stringify.SerializeOptions	loc	zon/stringify.zig:29
 std.zon.stringify.SerializeOptions.whitespace	loc	zon/stringify.zig:31

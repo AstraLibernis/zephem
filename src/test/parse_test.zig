@@ -137,6 +137,15 @@ const other_zig =
     \\pub const UseA = uefi.Allocator;
     \\const m = @import("mem.zig");
     \\pub const UseC = m.Allocator;
+    \\/// Copy bytes.
+    \\pub fn copy(
+    \\    /// Where the bytes go.
+    \\    /// Must not overlap `src`.
+    \\    dest: []u8,
+    \\    src: []const u8,
+    \\    /// Ignored.
+    \\    _: u8,
+    \\) void {}
     \\
 ;
 
@@ -305,6 +314,13 @@ test "extractor: every fixed case produces its row" {
     var tmp = std.testing.tmpDir(.{});
     defer tmp.cleanup();
     const o = try extract(a, io, tmp);
+
+    // `///` inside a parameter list documents that parameter: kept as `paramdoc`, one row per
+    // documented parameter (an unnamed one by position), the fn's own doc untouched (G17).
+    try expectRow(o.attrs, "std.Other.copy\tdoc\tCopy bytes.");
+    try expectRow(o.attrs, "std.Other.copy\tparamdoc\tdest: Where the bytes go. Must not overlap `src`.");
+    try expectRow(o.attrs, "std.Other.copy\tparamdoc\t#3: Ignored.");
+    try expectNoRow(o.attrs, "std.Other.copy\tparamdoc\tsrc: ");
 
     // A path through the walked root resolves to its node, through an alias where needed; a
     // path through a module outside the tree keeps its whole text.

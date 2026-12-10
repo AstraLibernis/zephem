@@ -26,9 +26,9 @@ const util = @import("../util.zig");
 const report = @import("report.zig");
 
 const known_kinds = [_][]const u8{ "ns", "nsref", "nserr", "modref", "struct", "enum", "union", "opaque", "fn", "const", "alias", "field", "tag" };
-const known_attrs = [_][]const u8{ "doc", "sig", "value", "type", "when", "loc", "example", "mod", "errmember" };
+const known_attrs = [_][]const u8{ "doc", "sig", "value", "type", "when", "loc", "example", "mod", "errmember", "paramdoc" };
 /// The attrs a node may carry more than once (one row per test body, one per error member).
-const multi_attrs = [_][]const u8{ "example", "errmember" };
+const multi_attrs = [_][]const u8{ "example", "errmember", "paramdoc" };
 /// The edge types and scopes the walker writes (parse/walk.zig's header).
 const known_edge_types = [_][]const u8{ "alias", "imports", "has_type", "error_set", "delegates", "instantiates" };
 const known_scopes = [_][]const u8{ "local", "cross", "primitive", "module", "generic", "inline", "unresolved" };

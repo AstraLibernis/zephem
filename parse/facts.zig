@@ -69,6 +69,23 @@ pub fn fnSig(w: *W, ast: *const Ast, proto: *const Ast.full.FnProto) !?[]const u
     return try collapse(w.arena, try stripComments(w.arena, ast.source[start..end]));
 }
 
+/// The `///` comments written inside a fn's parameter list, as `paramdoc` attrs of `cp`, one
+/// per documented parameter in order: `<name>: <doc>`, or `#<n>: <doc>` (counted from 1) for a
+/// parameter without a name (`_`, a bare type). An undocumented parameter has none (G17).
+pub fn paramDocs(w: *W, ast: *const Ast, proto: *const Ast.full.FnProto, cp: []const u8) !void {
+    var it = proto.iterate(ast);
+    var n: usize = 0;
+    while (it.next()) |p| {
+        n += 1;
+        const first = p.first_doc_comment orelse continue;
+        const doc = try docRun(w, ast, first, .doc_comment, "///");
+        if (doc.len == 0) continue;
+        const name = if (p.name_token) |t| ast.tokenSlice(t) else "_";
+        const label = if (std.mem.eql(u8, name, "_")) try w.arena.print("#{d}", .{n}) else name;
+        try w.attr(cp, "paramdoc", try w.arena.print("{s}: {s}", .{ label, doc }));
+    }
+}
+
 /// Space-joined modifier keywords on a var/const decl — `extern`/`export` · `threadlocal` ·
 /// `comptime` · `var` (const is the default, omitted). "" when none, so the `mod` attr stays sparse.
 pub fn varMod(w: *W, ast: *const Ast, vd: Ast.full.VarDecl) ![]const u8 {

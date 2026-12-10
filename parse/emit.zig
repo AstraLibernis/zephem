@@ -191,6 +191,7 @@ fn emitFn(w: *W, ast: *const Ast, cp: []const u8, name: []const u8, vis: []const
     const own_doc = try docComment(w, ast, node);
     try declFacts(w, cp, try locOf(w, ast, node, rel), if (own_doc.len != 0) own_doc else fallback_doc);
     if (try fnSig(w, ast, proto)) |sg| try w.attr(cp, "sig", sg);
+    try facts.paramDocs(w, ast, proto, cp); // `///` inside the parameter list (G17)
     try w.attr(cp, "mod", try fnMod(w, ast, proto)); // extern/export/inline (sparse; sig starts at `fn`)
     try registerTypeParams(w, ast, proto, cp); // `fn f(comptime T: type, x: T)`: T is the fn's own
     try fnEdges(w, ast, cp, node, proto);
