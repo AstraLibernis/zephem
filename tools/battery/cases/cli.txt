@@ -15,6 +15,7 @@ run docs -h
 run docs --help
 run deps -h
 run datasheet -h
+run regen -h
 run deps --help
 run lookup -h
 run lookup --help
@@ -38,6 +39,7 @@ run lookup --bogus
 run overlays --bogus
 run deps --bogus
 run datasheet --bogus
+run regen --bogus
 run deps a b
 run deps no/such/dir
 run depth --only --commit

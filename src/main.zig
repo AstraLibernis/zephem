@@ -17,6 +17,7 @@ const cmd_lookup = @import("lookup.zig");
 const cmd_test = @import("cmd/test.zig");
 const cmd_deps = @import("cmd/deps.zig");
 const cmd_datasheet = @import("cmd/datasheet.zig");
+const cmd_regen = @import("cmd/regen.zig");
 const zlook = @import("zlook.zig");
 const zmap = @import("zmap.zig");
 const Outcome = @import("query.zig").Outcome;
@@ -25,6 +26,7 @@ const argv = @import("args.zig");
 const usage =
     \\zephem <command> [args]
     \\
+    \\  regen      regenerate the map and every output, in order, with each step's time
     \\  std        regenerate the core std map (parse + index + verify + manifest)
     \\  depth      run the L5 reflection sweep (slow)
     \\  overlays   rebuild the derived overlays
@@ -55,6 +57,7 @@ pub fn main(init: std.process.Init) !void {
 }
 
 fn dispatch(c: Ctx, cmd: []const u8, rest: []const []const u8) !void {
+    if (std.mem.eql(u8, cmd, "regen")) return cmd_regen.run(c, rest);
     if (std.mem.eql(u8, cmd, "std")) return cmd_std.run(c, rest);
     if (std.mem.eql(u8, cmd, "depth")) return cmd_depth.run(c, rest);
     if (std.mem.eql(u8, cmd, "overlays")) return cmd_overlays.run(c, rest);

@@ -3,6 +3,7 @@
 --- stderr
 zephem <command> [args]
 
+  regen      regenerate the map and every output, in order, with each step's time
   std        regenerate the core std map (parse + index + verify + manifest)
   depth      run the L5 reflection sweep (slow)
   overlays   rebuild the derived overlays
@@ -19,6 +20,7 @@ zephem <command> [args]
 --- stdout
 zephem <command> [args]
 
+  regen      regenerate the map and every output, in order, with each step's time
   std        regenerate the core std map (parse + index + verify + manifest)
   depth      run the L5 reflection sweep (slow)
   overlays   rebuild the derived overlays
@@ -36,6 +38,7 @@ zephem <command> [args]
 --- stdout
 zephem <command> [args]
 
+  regen      regenerate the map and every output, in order, with each step's time
   std        regenerate the core std map (parse + index + verify + manifest)
   depth      run the L5 reflection sweep (slow)
   overlays   rebuild the derived overlays
@@ -53,6 +56,7 @@ zephem <command> [args]
 --- stdout
 zephem <command> [args]
 
+  regen      regenerate the map and every output, in order, with each step's time
   std        regenerate the core std map (parse + index + verify + manifest)
   depth      run the L5 reflection sweep (slow)
   overlays   rebuild the derived overlays
@@ -73,6 +77,7 @@ zephem: unknown command: bogus
 
 zephem <command> [args]
 
+  regen      regenerate the map and every output, in order, with each step's time
   std        regenerate the core std map (parse + index + verify + manifest)
   depth      run the L5 reflection sweep (slow)
   overlays   rebuild the derived overlays
@@ -171,6 +176,17 @@ usage: zephem datasheet [--check]
   command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
 
   --check    prove the committed datasheet is exactly what the map produces now
+--- stderr
+=== run regen -h (exit 0)
+--- stdout
+usage: zephem regen [--no-sweep] [--jobs N]
+
+  regenerate the map and every output from this Zig, in order:
+  std, the depth sweep (only when its inputs changed), overlays, datasheet,
+  docs, lookup; each step's time is reported
+
+  --no-sweep   stop if a sweep is needed instead of running it (minutes)
+  --jobs N     lanes for the sweep (default: every core)
 --- stderr
 === run deps --help (exit 0)
 --- stdout
@@ -398,6 +414,19 @@ usage: zephem datasheet [--check]
   command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
 
   --check    prove the committed datasheet is exactly what the map produces now
+=== run regen --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem regen [--no-sweep] [--jobs N]
+
+  regenerate the map and every output from this Zig, in order:
+  std, the depth sweep (only when its inputs changed), overlays, datasheet,
+  docs, lookup; each step's time is reported
+
+  --no-sweep   stop if a sweep is needed instead of running it (minutes)
+  --jobs N     lanes for the sweep (default: every core)
 === run deps a b (exit 2)
 --- stdout
 --- stderr
