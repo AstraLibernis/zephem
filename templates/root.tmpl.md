@@ -46,8 +46,9 @@ std.io.Writer not in the map
 - **It is reproducible.** Regenerating on the same Zig gives byte-identical files (`--check`).
 - **It says when it doesn't know.** Exit codes separate a hit (0), a miss (1), a usage error
   (2) and a missing map (3); a map pinned to another Zig version warns instead of guessing.
-- **It is fast.** Cold, on a Ryzen 7 9800X3D: a query takes 4–11 ms; rebuilding the whole map
-  after a Zig upgrade takes about 17 s, most of it the compiler-reflection sweep.
+- **Regenerating is cheap except for the compiler-reflection sweep**, which compiles every
+  container and runs only when asked (`zephem regen --sweep`). Measurements, with the machine
+  they were taken on, are in the lab book, not here: timing depends on the machine.
 
 zephem is a map and nothing else: the agent-facing pieces (the Claude Code skill and the
 post-edit hook) live in [zcanon](https://github.com/AstraLibernis/zcanon), which reads this map.
@@ -155,7 +156,7 @@ is `std → depth --commit → overlays → lookup → docs`.
 compiler resolved for the map's target that the source map does not reach — a member of a
 per-platform const, whose arms the map lists as `[…]` variants), with `data/examples.tsv` and
 `data/lookup.stamp` beside it. All three are derived from the map and git-ignored. `look` and
-`map` rebuild them automatically (about 80 ms) when they are missing or older than the datasets,
+`map` rebuild them automatically when they are missing or older than the datasets,
 checked against the datasets' manifests, so a query never answers from a stale index; `zephem
 lookup` rebuilds them by hand. `map` also keeps `data/toolchain.cache`: the version and target
 `zig env` reported, keyed on the exact `zig` binary and the host, so its staleness warning does
@@ -164,9 +165,6 @@ goes to `.zig-cache/`. Deleting the zephem folder
 removes all of it. (Before 2026-09-28 the index was written to `~/.config/zephem/lookup.tsv`;
 that old copy is no longer read and can be deleted.) zephem finds its checkout from the
 directory you run it in or, failing that, from where its binary lives, so it works from anywhere.
-
-Cold, on a Ryzen 7 9800X3D (release build, one pinned core, benchfence-gated): `look` 4.6 ms,
-`map show` 4.3 ms, `map doc`/`map find` 6.8 ms, a miss with suggestions 10–11 ms.
 
 ## Your project's dependencies
 
@@ -188,8 +186,8 @@ tree, attributes, references and index, or it is not kept. The maps go to `data/
 third-party code); one version per package is kept, a newer fetch replacing the older map; `rm -rf
 data/deps` forgets them all. Dependency rows carry the source-level facts — signatures, docs,
 fields, references, the package's own tests as examples — but not the compiler-resolved layer,
-which is std-only (reflecting a package needs its build). Mapping zig-clap takes 3 ms; the next
-query rebakes the lookup table once (≈90 ms).
+which is std-only (reflecting a package needs its build). The next query after mapping rebakes the
+lookup table once.
 
 ## The headline dataset: the full std map
 
@@ -241,7 +239,7 @@ lines this snapshot up against Zig's own autodoc extraction: on the shared publi
 two reach a near-identical set, and zephem additionally carries fields, enum tags, private
 decls, the edge graph, and the resolved layer. See that note for the method and figures.
 The check is kept re-runnable: `zig build autodoc-witness -- <out-dir>` drives autodoc's own
-walker against the live map and an independent source lister, in about 25 s. Re-run it after
+walker against the live map and an independent source lister. Re-run it after
 regenerating for a new Zig.
 
 ### Reading it efficiently: the table of contents
@@ -281,9 +279,8 @@ ship today, all self-verifying and byte-identical on rerun:
   decls / @@N_PRIVATE@@ private** (each failure recorded in `data/std/extracted/poison.tsv` with the
   compiler's exact reason); `data/std/extracted/status.tsv` is the per-container ledger. Verified by the backward check in `zephem depth`.
   Its reproducibility harness is `zephem depth --check`, separate from `zephem std --check`: an
-  L5 rebuild compiles every container (about 59 s cold for the full sweep, the rescue of partly
-  failing containers included: 59.0 s ± 0.3 s on a Ryzen 7 9800X3D, 16 threads; hyperfine, 5
-  runs, compiler cache wiped before each — see docs/reproducibility.md).
+  L5 rebuild compiles every container, the rescue of partly failing containers included, so it is
+  far slower than the map's own check (see docs/reproducibility.md).
 
 - **`data/std/derived/canon.tsv`** (dedup / dealias) — `path · canon` from `zephem overlays`. The
   compiler resolves every type to a canonical `@typeName`, so two paths that name the *same*

@@ -64,7 +64,7 @@ never folded into the base.
 9. **batched sweep** (2026-09-28, v0.6.0) — `zephem depth` probes containers ~50 per object file
    (analysis only) to find the ones that fail, then reflects the clean ones ~50 per binary. Output
    is byte-identical to the one-container-per-process sweep (kept as `--solo`), and a full sweep
-   went from 146–241 s to 16.5 s ± 0.1 s cold. The same work found that zephem's own generated source
+   became roughly ten times faster (lab book E71). The same work found that zephem's own generated source
    broke on quoted identifiers (`@"PE32+"`), so 4 containers had been recorded as compiler poison;
    they now resolve.
 10. **dependency maps** (2026-09-28, v0.6.0) — `zephem deps <project>` maps the modules a project's
@@ -95,7 +95,7 @@ never folded into the base.
    leaks (ZON-escaped `zig env` paths, `\` in relative locs and in depth error reasons) are
    normalised with no OS branches, Linux output byte-identical. `map` caches the `zig env`
    answer behind its staleness warning in `data/toolchain.cache`, keyed on the zig binary and
-   host triple (Windows: 30.1–31.8 ms → 12.7–14.3 ms per query); regeneration still probes every
+   host triple (it no longer starts `zig` per query); regeneration still probes every
    time. `lookup.tsv` is baked to a temp file and renamed into place, so a reader that maps it
    is never truncated. `verify-diff` counts an omitted report section as 0 (a patch-release
    diff has no moves or deprecations). zephem's own source uses the 0.17 successors of the
@@ -208,19 +208,18 @@ lab book E50 and E51) are the instruments for every change below.
      (`diff`'s `isPub`, and `look`/`map`, which find decls at their public home).
   6. `escapeTsv` is copied into `parse/langref.zig` on purpose (a file belongs to one module);
      same behaviour, left as is.
-- **P1.3 Work done twice or done slowly: done** (2026-12-09, lab book E54), ranked by what
-  phase 0 measured (medians; the floor, starting zephem and printing help, is 21 ms):
-  1. **C1** the depth probe: 81 s warm / 198 s cold of the 500-container sample (an hour of
-     all-core work for the full sweep).
-  2. **G12** the extractor rebuild: 14.5 s of every `std`, about 29 s of every `std --check`.
-  3. What is left of `std` (about 2 s) and `std --check` (about 3 s): loading `nodes`, `attrs`
+- **P1.3 Work done twice or done slowly: done** (2026-12-09), ranked by what phase 0 measured
+  (the measurements are in lab book E54; timings depend on the machine and are not kept here):
+  1. **C1** the depth probe: by far the largest (fixed, E56).
+  2. **G12** the extractor rebuilt on every `std` (fixed, E70).
+  3. What is left of `std` and `std --check`: loading `nodes`, `attrs`
      (190k rows) and `builtins` twice, once for the report and once for the self-check;
      `classifyFactory` twice per fn (**A5**); `manifest.hexFor` a linear scan. Split into stages
      once G12 is fixed, before changing any of it.
-  4. `diff` 284 ms (`Table.cell` looks each column up by name on every row, ~280k rows per
-     side), `lookup` 254 ms, the overlays 220 ms (`attrs` loaded twice, `resolved` three times,
-     **D4**), `snapshot --check` 146 ms, `docs` 113 ms.
-  5. Queries 37-39 ms, so 16-18 ms above the floor: the whole 17.7 MB `lookup.tsv` read and
+  4. `diff` (`Table.cell` looks each column up by name on every row, ~280k rows per side),
+     `lookup`, the overlays (`attrs` loaded twice, `resolved` three times, **D4**),
+     `snapshot --check`, `docs`.
+  5. Queries, a little above the floor of starting zephem: the whole 17.7 MB `lookup.tsv` read and
      scanned per query, rescanned per redirect hop, seven manifests re-read by `ensure` (**E4**).
      Small per call, but zcanon's hook and agents run many.
   6. `soloReflect` formats the status twice (**C4**): negligible beside a compile.
@@ -287,7 +286,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70: std 16.8 → 1.17 s) | `std` command |
+| W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70) | `std` command |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
 
@@ -296,8 +295,7 @@ self-checks share the one tested splitter on purpose: a second copy is what P1.2
 W2 (E60) is done: B2 was 37 edges (11 `local` that leave their container and 26 `cross` that do
 not; the label followed the file a name resolved in, not the map), and A3 was not latent: 14
 fake error members from commas in doc comments. A1, A2 and A4 change no row of std and are held
-by fixture tests. B1 changed the index, so the Windows depth overlay was re-swept with it (18 min
-on 2 lanes). A sweep is needed only when what it reads changes: `PINNED`, `nodes.tsv` or
+by fixture tests. B1 changed the index, so the Windows depth overlay was re-swept with it (E58). A sweep is needed only when what it reads changes: `PINNED`, `nodes.tsv` or
 `index.tsv` (its manifest records them; `zephem std` says whether one is needed, E61). W5 is
 done: `sig.zig`'s display splitter was dead (no map signature carries `///`) and is gone, with
 its second whitespace collapser (E1, G16). W6 is done (E62): one handler in `main` (an escaping
@@ -410,14 +408,13 @@ are descended under `<fn>()`; `@import` is followed into one organism.
 
 ## Performance — what makes the L5 sweep faster, and what doesn't
 
-The sweep reflects **6444 containers**. Measured cold (benchfence, release build, one
-pinned core, the compiler cache wiped before every sample): a `zig run` of one container costs
-**169 ms**, and **~140 ms of that is analysing std's startup code** (`start.zig`,
-`std.process.Init`, `Io`) before it reaches the container; a container that fails to compile still
-costs 144 ms. The per-container reflection itself is small: **5.0 ms per container** when 50 share
-one binary, with byte-identical rows. So the old one-process-per-container sweep was paying that
-fixed cost 4,000 times — and adding lanes did not help (8, 16 and 24 lanes all measured the same:
-the CPU was already full).
+The sweep reflects **6444 containers**. Measured on the Linux desktop (lab book E71):
+most of a `zig run` of one container is **analysing std's startup code** (`start.zig`,
+`std.process.Init`, `Io`) before it reaches the container, and a container that fails to compile
+costs nearly as much; the per-container reflection itself is a small fraction of that when 50
+containers share one binary, with byte-identical rows. So the old one-process-per-container sweep
+paid that fixed cost once per container, and adding lanes did not help there (the CPU was already
+full). The open sweep study (lab book H-2026-12-10-1..5) measures the same on this Windows tablet.
 
 - ✅ **Probe-then-run batching** (2026-09-28, `src/depth.zig`) — ~50 containers per object file,
   analysis only (`build-obj -fno-emit-bin`), finds the failing ones: an error inside the generated
@@ -426,8 +423,8 @@ the CPU was already full).
   binary, each introduced by a marker line. Any batch that still fails (a link-only error, a
   timeout) splits in half down to the solo path, so the solo path is the base case of both.
   Proven byte-identical to `--solo` over the full sweep (all three files), and `--check` passes.
-  **about 16.5 s ± 0.1 s cold for the full sweep on a Ryzen 7 9800X3D (16 threads; hyperfine, 10 runs, compiler cache wiped before each)**; the solo sweep took 146–241 s on the same machine (2 runs).
-  Of the batched time, ~⅔ is the probe phase — mostly batches split because of std-located errors.
+  Roughly ten times faster than the solo sweep on the same machine (lab book E71). Of the batched
+  time, most is the probe phase — mostly batches split because of std-located errors.
 - ✅ **The `()` skip** (above) removes the guaranteed-fail compiles. Small, correct.
 - ◐ **Peel std-error culprits instead of halving** — the probe phase's remaining cost. Tried
   2026-09-28 and backed out untested: the first version lost the reference trace when a `note:`
@@ -435,8 +432,9 @@ the CPU was already full).
 - ✗ **Batching blindly** (2026-07-17) — every batch held a failing container (~23% fail), so every
   batch bisected and paid solo cost plus the failed recompiles. Probing first is what fixed it.
 - ✗ **Reporting the rows through `@compileError`** (no binary at all) — slower: comptime string
-  formatting in the interpreter (992 ms vs 351 ms on the largest container).
-- ✗ **`-fstrip` / `-fsingle-threaded`** — ~40% cheaper, but they change `builtin` values and so
+  formatting in the interpreter is about three times slower than running the binary on the
+  largest container.
+- ✗ **`-fstrip` / `-fsingle-threaded`** — cheaper, but they change `builtin` values and so
   change the reflected data (`std.debug` reflects differently). Rejected: the map describes a
   normal build.
 - ◐ **Incremental dev mode** (reuse prior verdicts, re-reflect only changed containers) — a large

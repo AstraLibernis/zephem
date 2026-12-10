@@ -140,5 +140,5 @@ decl, so not reflectable from outside its file: a fact about the path, not a fai
 from this and reconciles them against `resolved`/`poison`.
 
 Verified by the backward check in `zephem depth` (conservation, registration vs the map, no duplicates).
-The reflect sweep compiles every container (about 61 s cold for the full sweep, the rescue included; docs/reproducibility.md), so its rebuild harness is
+The reflect sweep compiles every container, the rescue included (docs/reproducibility.md), so its rebuild harness is
 `zephem depth --check`, separate from `zephem std`'s `--check` (see `PLAN.md`).

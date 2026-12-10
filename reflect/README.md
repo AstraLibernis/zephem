@@ -98,7 +98,7 @@ reproducibility would false-fail.
 resolves twice, every poison reason is a real compiler error or a timeout.
 
 > Reproducibility is **separate from the commit on purpose** — a sweep compiles every container
-> (about 61 s cold for the full sweep, the rescue included; the old one-per-process sweep took minutes), so it is *never* wired into
+> (the rescue included), so it is *never* wired into
 > `zephem std`'s `--check`, which must stay fast. See [`../docs/reproducibility.md`](../docs/reproducibility.md).
 
 ## 4. The files
