@@ -14,6 +14,7 @@ rm data/deps
 run deps $FIX/proj2
 run deps $FIX/proj2
 ls data/deps
+run deps $FIX/badzon
 # deps on the fixture project; then stale and stray maps it must prune
 rm data/deps
 run deps $FIX/proj

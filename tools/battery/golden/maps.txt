@@ -112,6 +112,10 @@ deps: 3 module(s) mapped into .\data\deps — see the problems above
 local-badzon-fa94bcae/
 local-twin-05d025b1/
 local-twin-e1932cb6/
+=== run deps $FIX/badzon (exit 3)
+--- stdout
+--- stderr
+zephem deps: ✗ <work>\fix/badzon\build.zig.zon cannot be parsed (ManifestUnparsable)
 === run deps $FIX/proj (exit 1)
 --- stdout
   alpha → module alpha: 7 declarations  ✓ self-check
