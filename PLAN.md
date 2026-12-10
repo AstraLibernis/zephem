@@ -287,7 +287,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
+| W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70: std 16.8 → 1.17 s) | `std` command |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
 
@@ -333,11 +333,6 @@ both kept, with a warning, and older versions are pruned only after the whole gr
 
 ### Phase 4 — runtime (only what phase 0 measured)
 
-- **G12 `std` compiles its extractor on every run**: `zig build-exe -OReleaseSafe parse/main.zig`
-  takes 14.5 s each time (no cache hit with the same output path or the default one), so it is
-  ~88% of `std` (16.5 s) and about 29 s of `std --check`'s 32 s (two rebuilds). Keep the built
-  extractor per Zig version, keyed by a hash of the parser's sources, and rebuild only when that
-  changes. The largest measured cost outside the depth sweep.
 - **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
   hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.

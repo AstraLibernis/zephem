@@ -149,19 +149,77 @@ fn regen(c: Ctx, src: Sources, out_dir: []const u8) !void {
 
 /// Build parse/main.zig with the toolchain whose std is being mapped, so the std is parsed by
 /// its own release's parser. Only the current Zig is supported (no compatibility shims).
-/// One binary per Zig version under .zig-cache/; the compiler's cache makes a rebuild a no-op.
 /// Returns the binary's path.
+///
+/// The binary is kept under .zig-cache/zephem-extract/<zig version>/walk-<key>, the key a hash of
+/// the parser's sources and the compiler, and reused while they are unchanged (G12: a rebuild
+/// took 14.5 s of every `std`, ~88% of it). A new binary is built into this run's own scratch
+/// dir and renamed into place, so a concurrent run never sees half a file; if the rename fails
+/// (another run placed it first, or it is running), this run uses its own copy.
 fn buildExtractor(c: Ctx, src: Sources) ![]const u8 {
     const dir = try vars.repoFile(c, try c.a.print(".zig-cache/zephem-extract/{s}", .{src.zig_version}));
     try std.Io.Dir.cwd().createDirPath(c.io, dir);
-    const bin = try join(c.a, src.scratch, "walk"); // per run: a concurrent run must not replace the binary this one runs
+    const key = try extractorKey(c, src);
+    const name = try c.a.print("walk-{s}", .{key[0..16]});
+    const kept = try join(c.a, dir, name);
+    if (util.exists(c.io, kept)) return kept;
+
+    const fresh = try join(c.a, src.scratch, "walk");
     try runChecked(c, &.{
-        src.zig_exe,                             "build-exe",
-        "-OReleaseSafe",                         try vars.repoFile(c, "parse/main.zig"),
-        try c.a.print("-femit-bin={s}", .{bin}), "--cache-dir",
+        src.zig_exe,                               "build-exe",
+        "-OReleaseSafe",                           try vars.repoFile(c, "parse/main.zig"),
+        try c.a.print("-femit-bin={s}", .{fresh}), "--cache-dir",
         try join(c.a, dir, "cache"),
     }, "building the extractor");
-    return bin;
+    const cwd = std.Io.Dir.cwd();
+    cwd.rename(fresh, cwd, kept, c.io) catch return fresh; // this run's copy still works
+    try pruneExtractors(c, dir, name);
+    return kept;
+}
+
+/// The extractor's identity: the compiler (version and path) and every source file in
+/// `parse/` (the extractor imports nothing else but std, which the version pins), by name and
+/// content, in name order. Hex SHA-256.
+fn extractorKey(c: Ctx, src: Sources) ![manifest.hex_len]u8 {
+    const Sha256 = std.crypto.hash.sha2.Sha256;
+    var h = Sha256.init(.{});
+    h.update(src.zig_version);
+    h.update("\x00");
+    h.update(src.zig_exe);
+    h.update("\x00");
+    const parse_dir = try vars.repoFile(c, "parse");
+    var d = try std.Io.Dir.cwd().openDir(c.io, parse_dir, .{ .iterate = true });
+    defer d.close(c.io);
+    var sources: std.ArrayList([]const u8) = .empty;
+    var it = d.iterate();
+    while (try it.next(c.io)) |e| {
+        if (e.kind == .file and std.mem.endsWith(u8, e.name, ".zig")) try sources.append(c.a, try c.a.dupe(u8, e.name));
+    }
+    std.mem.sort([]const u8, sources.items, {}, struct {
+        fn lt(_: void, x: []const u8, y: []const u8) bool {
+            return std.mem.order(u8, x, y) == .lt;
+        }
+    }.lt);
+    for (sources.items) |n| {
+        h.update(n);
+        h.update("\x00");
+        h.update(try d.readFileAlloc(c.io, n, c.a, .unlimited));
+        h.update("\x00");
+    }
+    return std.fmt.bytesToHex(h.finalResult(), .lower);
+}
+
+/// Delete the extractors in `dir` other than `keep` (older parser sources). Best effort: one
+/// that is running (a concurrent run) cannot be deleted on Windows and stays until next time.
+fn pruneExtractors(c: Ctx, dir: []const u8, keep: []const u8) !void {
+    var d = try std.Io.Dir.cwd().openDir(c.io, dir, .{ .iterate = true });
+    defer d.close(c.io);
+    var old: std.ArrayList([]const u8) = .empty;
+    var it = d.iterate();
+    while (try it.next(c.io)) |e| {
+        if (e.kind == .file and std.mem.startsWith(u8, e.name, "walk-") and !std.mem.eql(u8, e.name, keep)) try old.append(c.a, try c.a.dupe(u8, e.name));
+    }
+    for (old.items) |n| d.deleteFile(c.io, n) catch {}; // zsnag:ok — best effort, see above
 }
 
 /// Run `argv`, pass its stderr through, and stop zephem when it fails.
