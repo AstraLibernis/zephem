@@ -19,6 +19,7 @@ pub const query = @import("query.zig");
 pub const pkg = @import("pkg.zig");
 pub const depth = @import("depth.zig");
 pub const depth_cmd = @import("cmd/depth.zig");
+pub const warm = @import("depth/warm.zig");
 pub const stdio = @import("stdio.zig");
 pub const fieldtype = @import("verify/fieldtype.zig");
 pub const verify_std = @import("verify/std.zig");

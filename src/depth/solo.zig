@@ -76,7 +76,7 @@ pub const Log = struct {
     mutex: std.Io.Mutex = .init,
     lines: std.ArrayList(u8) = .empty,
 
-    fn add(l: *Log, io: std.Io, how: How, file: []const u8, start: std.Io.Timestamp, exit: i64) void {
+    pub fn add(l: *Log, io: std.Io, how: How, file: []const u8, start: std.Io.Timestamp, exit: i64) void {
         const ms = @divTrunc(start.durationTo(std.Io.Clock.awake.now(io)).nanoseconds, std.time.ns_per_ms);
         const base = std.Io.Dir.path.basename(file);
         const dashes = std.mem.count(u8, base, "-");
