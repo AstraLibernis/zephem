@@ -11,7 +11,7 @@ arch: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
 === run datasheet --check (exit 0)
 --- stdout
-datasheet: ✓ the committed datasheet is what the map produces (93348 rows, 71 files)
+datasheet: ✓ the committed datasheet is what the map produces (74266 commands, 102 files)
 --- stderr
 === run docs (exit 0)
 --- stdout

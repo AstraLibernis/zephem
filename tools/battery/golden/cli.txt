@@ -167,8 +167,8 @@ usage: zephem deps [PROJECT_DIR]
 --- stdout
 usage: zephem datasheet [--check]
 
-  write this map's datasheet into <map>/datasheet/: table.tsv (every declaration),
-  one page per public top-level module, README.md
+  write this map's datasheet into <map>/datasheet/: the index of every usable
+  command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
 
   --check    prove the committed datasheet is exactly what the map produces now
 --- stderr
@@ -394,8 +394,8 @@ zephem: unrecognised argument: --bogus
 
 usage: zephem datasheet [--check]
 
-  write this map's datasheet into <map>/datasheet/: table.tsv (every declaration),
-  one page per public top-level module, README.md
+  write this map's datasheet into <map>/datasheet/: the index of every usable
+  command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
 
   --check    prove the committed datasheet is exactly what the map produces now
 === run deps a b (exit 2)
