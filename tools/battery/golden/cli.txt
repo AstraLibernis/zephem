@@ -112,23 +112,27 @@ usage: zephem std [--check] [--depth N]
 --- stdout
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 --- stderr
 === run depth --help (exit 0)
 --- stdout
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 --- stderr
 === run overlays -h (exit 0)
 --- stdout
@@ -321,12 +325,14 @@ zephem: --only requires a value
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 === run depth --bogus (exit 2)
 --- stdout
 --- stderr
@@ -334,12 +340,14 @@ zephem: unrecognised argument: --bogus
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 === run depth --jobs x (exit 2)
 --- stdout
 --- stderr
@@ -347,12 +355,14 @@ zephem: --jobs expects a number, got: x
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 === run docs --bogus (exit 2)
 --- stdout
 --- stderr
@@ -448,12 +458,14 @@ zephem: --only requires a value
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
 
   --solo     the reference sweep: one `zig run` per container (minutes); produces
              byte-identical datasets, kept to re-prove the batched one
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
 === ZEPHEM_DATA=$WORK/emptymap run std --check (exit 3)
 --- stdout
 [check]    proving reproducibility  (zig 0.17.1, depth 24)

@@ -57,11 +57,48 @@ pub fn resetCompiles() void {
 pub const How = enum { run, analyse };
 
 pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, file: []const u8, timeout_s: u32) !proc.Output {
-    return switch (how) {
+    const t = std.Io.Clock.awake.now(io);
+    const out = switch (how) {
         .run => proc.runTimed(a, io, &.{ zig_exe, "run", file }, timeout_s),
         .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", file }, timeout_s),
     };
+    if (compile_log.on) compile_log.add(io, how, file, t, if (out) |o| o.exit_code else |_| -1);
+    return out;
 }
+
+/// The compile log (`zephem depth --log FILE`), an instrument for the sweep study: one line per
+/// compile, appended by every lane: `phase · how · items · wall_ms · exit · file`. The phase
+/// comes from the scratch file's name (`p-` probe, `r-` run batch, `r-<i>` solo, `x-` rescue);
+/// `items` counts the probes (`export fn`) or run blocks (`#zephem-target`) in the file, 1 for
+/// a solo or rescue compile. exit -1: the compile could not be started or timed.
+pub const Log = struct {
+    on: bool = false,
+    mutex: std.Io.Mutex = .init,
+    lines: std.ArrayList(u8) = .empty,
+
+    fn add(l: *Log, io: std.Io, how: How, file: []const u8, start: std.Io.Timestamp, exit: i64) void {
+        const ms = @divTrunc(start.durationTo(std.Io.Clock.awake.now(io)).nanoseconds, std.time.ns_per_ms);
+        const base = std.Io.Dir.path.basename(file);
+        const dashes = std.mem.count(u8, base, "-");
+        const phase = if (std.mem.startsWith(u8, base, "p-")) "probe" else if (std.mem.startsWith(u8, base, "x-")) "rescue" else if (dashes == 1) "solo" else "run";
+        const a = std.heap.page_allocator; // zsnag:ok — R009: called from any lane; the log outlives the sweep
+        var items: usize = 1;
+        if (std.Io.Dir.cwd().readFileAlloc(io, file, a, .unlimited)) |src| {
+            defer a.free(src);
+            const n = std.mem.count(u8, src, "\nexport fn ") + std.mem.count(u8, src, "#zephem-target");
+            if (n > 0) items = n;
+            // a rescue compile analyses or reflects the decls named in its ONLY list
+            if (std.mem.find(u8, src, "const ONLY: ?[]const []const u8 = &")) |k| {
+                const end = std.mem.findScalarPos(u8, src, k, '\n') orelse src.len;
+                items = std.mem.count(u8, src[k..end], "\"") / 2;
+            }
+        } else |_| {}
+        l.mutex.lockUncancelable(io);
+        defer l.mutex.unlock(io);
+        l.lines.print(a, "{s}\t{s}\t{d}\t{d}\t{d}\t{s}\n", .{ phase, @tagName(how), items, ms, exit, base }) catch {}; // zsnag:ok — an instrument line lost to OOM must not stop the sweep
+    }
+};
+pub var compile_log: Log = .{};
 
 /// Per-lane unit of work. Thread-safe: reads only shared read-only state and allocates from the
 /// page allocator (never a shared arena). Returns page_allocator-owned strings.

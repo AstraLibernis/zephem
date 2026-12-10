@@ -15,6 +15,7 @@ const depth = @import("../depth.zig");
 const verify = @import("../verify/depth.zig");
 const rel = @import("../relation.zig");
 const util = @import("../util.zig");
+const solo = @import("../depth/solo.zig");
 
 const names = [_][]const u8{ "extracted/status.tsv", "extracted/resolved.tsv", "extracted/poison.tsv" };
 const scratch_root = ".zig-cache/zephem-depth";
@@ -27,18 +28,21 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     var timeout_s: u32 = 90;
     var jobs: usize = 0;
     var out: ?[]const u8 = null;
+    var log: ?[]const u8 = null;
     var commit = false;
     var check = false;
     var mode: depth.Mode = .batched;
     const usage =
         \\usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
         \\                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+        \\                    [--log FILE]
         \\
         \\  run the L5 reflection sweep: containers are probed ~50 per object file, then the
         \\  clean ones reflected ~50 per binary (see src/depth.zig)
         \\
         \\  --solo     the reference sweep: one `zig run` per container (minutes); produces
         \\             byte-identical datasets, kept to re-prove the batched one
+        \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;
@@ -60,6 +64,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             jobs = argv.intValue(c, usize, args, &i, "--jobs", usage);
         } else if (std.mem.eql(u8, arg, "--out")) {
             out = argv.value(c, args, &i, "--out", usage);
+        } else if (std.mem.eql(u8, arg, "--log")) {
+            log = argv.value(c, args, &i, "--log", usage);
         } else argv.reject(c, arg, usage);
     }
 
@@ -106,7 +112,15 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const outdir = if (commit) try std.Io.Dir.path.join(a, &.{ scratch_root, "commit" }) else (out orelse try std.Io.Dir.path.join(a, &.{ scratch_root, "out" }));
 
     try w.print("[L5] reflecting {d} container(s) — {s}, {d} lanes, {d}s timeout per compile\n", .{ all_targets.len, @tagName(mode), jcount, timeout_s });
+    if (log != null) solo.compile_log.on = true;
     const counts = try depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" }), outdir, timeout_s, jcount, mode);
+    if (log) |path| {
+        var body: std.ArrayList(u8) = .empty;
+        try body.appendSlice(a, "phase\thow\titems\twall_ms\texit\tfile\n");
+        try body.appendSlice(a, solo.compile_log.lines.items);
+        try util.writeFile(c.io, path, body.items);
+        try w.print("[L5] compile log → {s}\n", .{path});
+    }
     try w.print("[L5] resolved: {d} containers + {d} partial, {d} rows   poison: {d} containers + {d} decls   private: {d}   skipped: {d} (no expression reaches it, or a value its parent reflects)   attempted: {d} of {d} listed\n", .{ counts.resolved_containers, counts.partial, counts.resolved_rows, counts.poison, counts.decl_poison, counts.private, counts.skipped, counts.attempted, counts.listed });
     if (mode == .batched) try w.print("[L5] probe {d} ms ({d} compiles) · run {d} ms ({d} compiles) · {d} solo · rescue {d} ms ({d} compiles)\n", .{ counts.probe_ms, counts.probe_compiles, counts.run_ms, counts.run_compiles, counts.solo_compiles, counts.rescue_ms, counts.rescue_compiles });
     if (mode == .solo) try w.print("[L5] rescue {d} ms ({d} compiles)\n", .{ counts.rescue_ms, counts.rescue_compiles });
