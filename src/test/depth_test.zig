@@ -117,6 +117,25 @@ test "a sweep is needed only when its inputs change: PINNED, nodes.tsv, index.ts
     try testing.expect((try sweepNeeded(c, dir)) != null);
 }
 
+test "out of memory while building a verdict is a local failure, not a row missing its status (C4)" {
+    var ar = std.heap.ArenaAllocator.init(testing.allocator); // a sweep's lanes allocate like this
+    defer ar.deinit();
+    for (0..2) |fail_at| {
+        // each allocation in turn: the status line, then the poison line
+        var failing = std.testing.FailingAllocator.init(ar.allocator(), .{ .fail_index = fail_at });
+        depth.solo.local.reset();
+        const one = depth.solo.poisonOne(failing.allocator(), "std.x", "std/x.zig:1:1: error: no");
+        try testing.expect(depth.solo.local.failed());
+        try testing.expectEqual(error.OutOfMemory, depth.solo.local.err);
+        try testing.expectEqual(@as(?[]const u8, null), one.poison); // nothing to write
+    }
+    var failing = std.testing.FailingAllocator.init(ar.allocator(), .{ .fail_index = 0 });
+    depth.solo.local.reset();
+    _ = depth.solo.skippedOne(failing.allocator(), "std.y");
+    try testing.expect(depth.solo.local.failed());
+    depth.solo.local.reset();
+}
+
 test "a failure of this machine stops the sweep with its cause; it is never a poison row (C5, C9)" {
     var ar = std.heap.ArenaAllocator.init(testing.allocator);
     defer ar.deinit();

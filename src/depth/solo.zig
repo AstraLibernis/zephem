@@ -148,9 +148,9 @@ pub fn reflectOne(cx: SweepCtx, i: usize) One {
     // Skip it structurally (no compile, no wasted process) — its real members are Phase D
     // (instantiate the generic, then reflect). Provably safe: no `()` container resolves.
     if (notAnExpression(path) or cx.values[i]) return skippedOne(a, path);
-    if (local.failed()) return local.fail(cx.io, path, "", error.Unexpected); // the sweep is failing: stop taking work
+    if (local.failed()) return local.fail(path, "", error.Unexpected); // the sweep is failing: stop taking work
 
-    const rfile = a.print("{s}/r-{d}.zig", .{ cx.scratch_dir, i }) catch |e| return local.fail(cx.io, path, "naming its scratch file", e);
+    const rfile = a.print("{s}/r-{d}.zig", .{ cx.scratch_dir, i }) catch |e| return local.fail(path, "naming its scratch file", e);
     return soloReflect(a, cx.io, cx.zig_exe, cx.template, cx.std_dir, cx.timeout_s, path, skip, rfile);
 }
 
@@ -161,8 +161,11 @@ pub fn reflectOne(cx: SweepCtx, i: usize) One {
 /// Before (C5, C9) a batch panicked the whole process, the solo path wrote a poison row such as
 /// `spawn failed` as if std had failed to compile, and the rescue silently left its container
 /// poison.
+///
+/// Lock-free, so a verdict builder with no `Io` can record one too: the first lane to claim it
+/// writes the cause; the cause is read only after every lane has joined (`zephem depth`).
 pub const Local = struct {
-    mutex: std.Io.Mutex = .init,
+    claimed: std.atomic.Value(bool) = .init(false),
     is_set: std.atomic.Value(bool) = .init(false),
     path: []const u8 = "",
     what: []const u8 = "",
@@ -170,15 +173,13 @@ pub const Local = struct {
 
     /// Record the failure (if it is the first) and return a placeholder verdict for `path`: the
     /// sweep fails, so it is never written.
-    pub fn fail(l: *Local, io: std.Io, path: []const u8, what: []const u8, err: anyerror) One {
-        l.note(io, path, what, err);
+    pub fn fail(l: *Local, path: []const u8, what: []const u8, err: anyerror) One {
+        l.note(path, what, err);
         return .{ .status = path, .resolved = &.{}, .poison = null };
     }
 
-    pub fn note(l: *Local, io: std.Io, path: []const u8, what: []const u8, err: anyerror) void {
-        l.mutex.lockUncancelable(io);
-        defer l.mutex.unlock(io);
-        if (l.is_set.load(.acquire)) return;
+    pub fn note(l: *Local, path: []const u8, what: []const u8, err: anyerror) void {
+        if (l.claimed.cmpxchgStrong(false, true, .acq_rel, .acquire) != null) return; // not the first
         l.path = path;
         l.what = what;
         l.err = err;
@@ -200,21 +201,22 @@ pub var local: Local = .{};
 /// container reflected alone here produces byte-identical output regardless of which sweep drove it.
 fn soloReflect(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, template: []const u8, std_dir: []const u8, timeout_s: u32, path: []const u8, skip: []const []const u8, rfile: []const u8) One {
     // A failure of this machine is never a poison row (C9): it fails the sweep with its cause.
-    const src = gen.genSource(a, template, path, skip) catch |e| return local.fail(io, path, "writing its source", e);
-    util.writeFile(io, rfile, src) catch |e| return local.fail(io, path, "writing its scratch file", e);
-    const out = compile(a, io, zig_exe, .run, rfile, timeout_s) catch |e| return local.fail(io, path, "starting the compiler", e);
+    const src = gen.genSource(a, template, path, skip) catch |e| return local.fail(path, "writing its source", e);
+    util.writeFile(io, rfile, src) catch |e| return local.fail(path, "writing its scratch file", e);
+    const out = compile(a, io, zig_exe, .run, rfile, timeout_s) catch |e| return local.fail(path, "starting the compiler", e);
 
     if (out.exit_code == 0) {
         // Out of memory here must not produce a container marked `resolved` with rows missing.
-        const rows = parseRows(a, out.stdout, true) catch |e| return local.fail(io, path, "reading the resolver's output", e);
-        const status = a.print("{s}\tresolved\t{d}", .{ path, rows.len }) catch |e| return local.fail(io, path, "recording its status", e);
+        const rows = parseRows(a, out.stdout, true) catch |e| return local.fail(path, "reading the resolver's output", e);
+        const status = a.print("{s}\tresolved\t{d}", .{ path, rows.len }) catch |e| return local.fail(path, "recording its status", e);
         return .{ .status = status, .resolved = rows, .poison = null };
     }
+    // out of memory here used to write a different reason ("timeout", "exit") as Zig's
     if (out.exit_code == 124) {
-        return poisonOne(a, path, a.print("timeout after {d}s", .{timeout_s}) catch "timeout");
+        return poisonOne(a, path, a.print("timeout after {d}s", .{timeout_s}) catch |e| return local.fail(path, "recording its timeout", e));
     }
     var reason = norm.normReason(a, norm.firstErrorLine(out.stderr), std_dir, rfile);
-    if (reason.len == 0) reason = a.print("exit {d}", .{out.exit_code}) catch "exit";
+    if (reason.len == 0) reason = a.print("exit {d}", .{out.exit_code}) catch |e| return local.fail(path, "recording its exit code", e);
     return poisonOne(a, path, reason);
 }
 
@@ -233,21 +235,21 @@ pub fn parseRows(a: std.mem.Allocator, stdout: []const u8, has_header: bool) ![]
 }
 
 /// A `()` factory container is structurally unreflectable standalone — recorded as skipped.
+/// Out of memory while building a verdict is a local failure, not a shorter row: these used to
+/// fall back to the bare path (`catch path`), a status line with no status and a poison line
+/// with no reason (C4, found beside it).
 pub fn skippedOne(a: std.mem.Allocator, path: []const u8) One {
-    return .{
-        .status = a.print("{s}\tskipped\t0", .{path}) catch path,
-        .resolved = &.{},
-        .poison = null,
-        .skipped = true,
-    };
+    const status = a.print("{s}\tskipped\t0", .{path}) catch |e| return local.fail(path, "recording it as skipped", e);
+    return .{ .status = status, .resolved = &.{}, .poison = null, .skipped = true };
 }
 
 pub fn poisonOne(a: std.mem.Allocator, path: []const u8, reason: []const u8) One {
     if (std.mem.startsWith(u8, reason, "<gen>") and std.mem.find(u8, reason, "is not marked 'pub'") != null) {
-        return .{ .status = a.print("{s}\tprivate\t0", .{path}) catch path, .resolved = &.{}, .poison = null, .private = true };
+        const status = a.print("{s}\tprivate\t0", .{path}) catch |e| return local.fail(path, "recording it as private", e);
+        return .{ .status = status, .resolved = &.{}, .poison = null, .private = true };
     }
-    const status = a.print("{s}\tpoison\t0", .{path}) catch path;
-    const p = a.print("{s}\t{s}", .{ path, reason }) catch path;
+    const status = a.print("{s}\tpoison\t0", .{path}) catch |e| return local.fail(path, "recording its poison", e);
+    const p = a.print("{s}\t{s}", .{ path, reason }) catch |e| return local.fail(path, "recording its poison", e);
     return .{ .status = status, .resolved = &.{}, .poison = p };
 }
 

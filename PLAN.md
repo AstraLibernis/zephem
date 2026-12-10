@@ -237,7 +237,7 @@ lab book E50 and E51) are the instruments for every change below.
   5. Queries, a little above the floor of starting zephem: the whole 17.7 MB `lookup.tsv` read and
      scanned per query, rescanned per redirect hop, seven manifests re-read by `ensure` (**E4**).
      Small per call, but zcanon's hook and agents run many.
-  6. `soloReflect` formats the status twice (**C4**): negligible beside a compile.
+  6. `soloReflect` formatted the status twice (**C4**, fixed, E82).
 
 Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
 fixed.
@@ -300,7 +300,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| W9 | The depth sweep | C4 (C1 fixed, E56; C5, C9 fixed, E81) | `src/depth/` |
+| W9 | The depth sweep | done (C1, E56; C5, C9, E81; C4, E82) | `src/depth/` |
 | W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70) | `std` command |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
@@ -332,7 +332,11 @@ scratch file that cannot be written, a compiler that cannot be started) is recor
 whichever lane meets it, the other lanes stop taking work, and `zephem depth` exits 3 naming the
 cause with nothing written. Before, a batch panicked the process, the solo path wrote `spawn
 failed` as a container's poison reason (the new test shows the old code even counting such a
-container as resolved with no rows), and the rescue silently left its container poison.
+container as resolved with no rows), and the rescue silently left its container poison. C4 is
+fixed (E82): `soloReflect` formats its status once; beside it, out of memory while building a
+verdict used to fall back to the bare path (a status line with no status, a poison line with no
+reason) or to a different reason (`timeout` for `timeout after 90s`); it is now a local failure
+like the rest, and W9 is done.
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 

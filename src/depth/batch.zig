@@ -114,7 +114,7 @@ fn probeGroup(cx: BatchCtx, g: usize) []Verdict {
     const a = std.heap.page_allocator; // zsnag:ok — R009: thread-safe per-lane allocator (parMap worker)
     var out: std.ArrayList(Verdict) = .empty;
     if (solo.local.failed()) return out.items;
-    probeSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.io, cx.s.targets[cx.groups[g][0]], "probing its batch", e);
+    probeSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.targets[cx.groups[g][0]], "probing its batch", e);
     return out.items;
 }
 
@@ -122,7 +122,7 @@ fn runGroup(cx: BatchCtx, g: usize) []Verdict {
     const a = std.heap.page_allocator; // zsnag:ok — R009: thread-safe per-lane allocator (parMap worker)
     var out: std.ArrayList(Verdict) = .empty;
     if (solo.local.failed()) return out.items;
-    runSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.io, cx.s.targets[cx.groups[g][0]], "running its batch", e);
+    runSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.targets[cx.groups[g][0]], "running its batch", e);
     return out.items;
 }
 

@@ -65,7 +65,7 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
                 .adaptive, .direct => r.adaptive(ch.set, &good, &bad),
             }) catch |e| {
                 // a compile Zig refused never errors here: this is the machine (C9)
-                solo.local.note(r.cx.io, r.path, "searching its decls", e);
+                solo.local.note(r.path, "searching its decls", e);
                 return .{ .good = &.{}, .bad = &.{}, .ok = false };
             };
             return .{ .good = good.items, .bad = bad.items, .ok = true };
@@ -106,7 +106,7 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             const rows = r.reflect(x.goods[k].items) orelse return null;
             const bad = x.bads[k].items;
             const status = r.a.print("{s}\t{s}\t{d}", .{ r.path, if (bad.len > 0) "partial" else "resolved", rows.len }) catch |e| {
-                solo.local.note(r.cx.io, r.path, "recording its status", e);
+                solo.local.note(r.path, "recording its status", e);
                 return null;
             };
             return .{ .status = status, .resolved = rows, .poison = null, .decl_poison = bad };
@@ -207,7 +207,7 @@ const Rescue = struct {
     /// Null too when this machine fails (recorded in `solo.local`; the sweep then stops).
     fn declNames(r: *Rescue) ?[]const []const u8 {
         return r.declNamesOrErr() catch |e| {
-            solo.local.note(r.cx.io, r.path, "listing its decls", e);
+            solo.local.note(r.path, "listing its decls", e);
             return null;
         };
     }
@@ -298,7 +298,7 @@ const Rescue = struct {
     /// Null too when this machine fails (recorded in `solo.local`; the sweep then stops).
     fn reflect(r: *Rescue, set: []const []const u8) ?[]const []const u8 {
         return r.reflectOrErr(set) catch |e| {
-            solo.local.note(r.cx.io, r.path, "reflecting its clean decls", e);
+            solo.local.note(r.path, "reflecting its clean decls", e);
             return null;
         };
     }
