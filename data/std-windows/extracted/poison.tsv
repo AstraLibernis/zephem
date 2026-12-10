@@ -1,6 +1,6 @@
 path	reason
 std.builtin	std/lang.zig:1165:29: error: disabled due to miscompilations
-std.Build.package_map	std/Build.zig:1996:33: error: root source file struct 'x-2-12-7' has no member named 'dependencies'
+std.Build.package_map	std/Build.zig:1996:33: error: root source file struct '<gen>' has no member named 'dependencies'
 std.Io.Dispatch	std/debug.zig:442:14: error: reached unreachable code
 std.Io.Dispatch.InitOptions	std/debug.zig:442:14: error: reached unreachable code
 std.Io.Uring	std/os/windows.zig:3716:20: error: unable to evaluate comptime expression

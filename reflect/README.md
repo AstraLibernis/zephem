@@ -65,11 +65,19 @@ ride the *same* per-container pass (reflect once, emit more) rather than adding 
 **① Batches, with a solo base case.** `resolve.zig` is a *template*. `zephem depth` reuses its
 reflection helpers in generated files: first ~50 `export fn` probes per object file, analysis only,
 to find the containers that fail (each failing probe reports its own error, attributed by line
-range; a batch with an error inside std is split in half); then ~50 clean containers per binary,
+range; a batch with an error inside std is split in half); then ~200 clean containers per binary,
 each introduced by a `#zephem-target` line. Any batch that cannot be settled splits down to one
 container, handled the original way: the template's `TARGET_PATH` / `TARGET` / `SKIP` lines
 rewritten for it, compiled and run alone (`--solo` runs every container that way). Both paths
 produce byte-identical datasets.
+
+The analysis-only checks (the probes, and the rescue's per-decl checks) go to one kept-running
+compiler per lane (`zig build-obj -fno-emit-bin -fincremental --listen=-`): it re-checks a
+rewritten file without re-analysing std, and is restarted when it moves to another job, since it
+slows as it accumulates. `--cold` uses a fresh compiler per check instead; both give the same
+bytes. Binaries are always built with Zig's default code generator: another one changes what
+some decls report (`std.lang.VaList` is disabled only under LLVM), and the map records what a
+default compile says.
 
 **② Read the type with `@typeInfo`.** For the target type it walks `@typeInfo(T).…decls`, and for
 each public decl reads `@TypeOf`/`@field`/`@typeName` — emitting a resolved value (`const_int`,

@@ -272,7 +272,8 @@ ship today, all self-verifying and byte-identical on rerun:
 
 - **`data/std/extracted/resolved.tsv`** (L5 resolved depth) — `path · kind · detail` from
   `reflect/resolve.zig`, driven by `zephem depth`: containers are probed in batches to find the
-  ones that fail to compile, the rest reflected ~50 per binary, so a poison decl never kills the
+  ones that fail to compile (on one kept-running compiler per lane), the rest reflected ~200 per
+  binary with Zig's default code generator, so a poison decl never kills the
   sweep; inside a container that fails, the decls that fail on their own are found and the rest
   reflected. On @@ZIG@@: @@N_INDEX@@ containers swept → **@@N_RES_CONT@@ resolved + @@N_PARTIAL@@
   partial (@@N_RESOLVED@@ rows) / @@N_POISON_CONT@@ poison containers + @@N_DECL_POISON@@ failing
