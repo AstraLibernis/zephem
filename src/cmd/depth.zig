@@ -40,7 +40,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
         \\                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
         \\                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
-        \\                    [--rescue-dump FILE]
+        \\                    [--rescue halves|adaptive] [--rescue-dump FILE]
         \\
         \\  run the L5 reflection sweep: containers are probed ~50 per object file on one
         \\  kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -53,6 +53,9 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\  --cold     a fresh compiler for every check instead of kept-running ones (the
         \\             previous engine, kept to re-prove the same bytes)
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+        \\  --rescue S how a failing container's bad decls are found: adaptive (default; group
+        \\             size follows the failure rate seen, lab E79) or halves (chunks of 16,
+        \\             halved: the previous search, kept to re-prove the same bytes)
         \\  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
         \\  --run-batch N  containers per run binary (default 200)
         \\  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
@@ -77,6 +80,9 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             jobs = argv.intValue(c, usize, args, &i, "--jobs", usage);
         } else if (std.mem.eql(u8, arg, "--out")) {
             out = argv.value(c, args, &i, "--out", usage);
+        } else if (std.mem.eql(u8, arg, "--rescue")) {
+            const s = argv.value(c, args, &i, "--rescue", usage);
+            rescue.strategy = std.meta.stringToEnum(rescue.Strategy, s) orelse argv.reject(c, s, usage);
         } else if (std.mem.eql(u8, arg, "--rescue-dump")) {
             rescue_dump = argv.value(c, args, &i, "--rescue-dump", usage);
         } else if (std.mem.eql(u8, arg, "--log")) {

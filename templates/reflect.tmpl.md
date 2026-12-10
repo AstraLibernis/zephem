@@ -34,7 +34,8 @@ path · kind · detail
 
 Every container in the map is swept, with one of five outcomes — it **resolved**; it is
 **partial** (some of its decls fail on their own: they are found by analysing the decls in
-halves, and the rest are reflected); it's **poison** (the container itself fails); it's
+groups sized from the failure rate seen so far, one at a time where most fail, and the rest are
+reflected); it's **poison** (the container itself fails); it's
 **private** (reachable only through a private decl, so not reflectable from outside its file);
 or it's **skipped** (an uninstantiated `()` factory: no type args, so there is nothing to reflect
 yet; a `[…]` switch/if variant: one platform's arm, while the const itself is reflected for this

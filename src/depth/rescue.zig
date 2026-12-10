@@ -44,7 +44,11 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
     var chunks: std.ArrayList(Chunk) = .empty;
     for (names, 0..) |maybe, k| if (maybe) |ns| {
         var s: usize = 0;
-        while (s < ns.len) : (s += rescue_chunk) try chunks.append(a, .{ .k = k, .set = ns[s..@min(s + rescue_chunk, ns.len)] });
+        const step: usize = switch (strategy) {
+            .halves => rescue_chunk,
+            .adaptive => adaptive_segment,
+        };
+        while (s < ns.len) : (s += step) try chunks.append(a, .{ .k = k, .set = ns[s..@min(s + step, ns.len)] });
     };
     const Split = struct { good: []const []const u8, bad: []const []const u8, ok: bool };
     const Ctx2 = struct { sctx: SweepCtx, idx: []const usize, chunks: []const Chunk };
@@ -54,7 +58,10 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             var r = Rescue.init(x.sctx, x.idx[ch.k], j + 1);
             var good: std.ArrayList([]const u8) = .empty;
             var bad: std.ArrayList([]const u8) = .empty;
-            r.bisect(ch.set, &good, &bad) catch return .{ .good = &.{}, .bad = &.{}, .ok = false };
+            (switch (strategy) {
+                .halves => r.bisect(ch.set, &good, &bad),
+                .adaptive => r.adaptive(ch.set, &good, &bad),
+            }) catch return .{ .good = &.{}, .bad = &.{}, .ok = false };
             return .{ .good = good.items, .bad = bad.items, .ok = true };
         }
     }.go);
@@ -109,6 +116,17 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
 pub var dump_on = false;
 pub var dump_lines: std.ArrayList(u8) = .empty;
 
+/// How the rescue searches a container for its failing decls (`zephem depth --rescue S`):
+/// `adaptive` (default), segments of 64 walked in groups sized from the failure rate seen;
+/// `halves`, chunks of 16 halved on failure, kept to re-prove the same bytes. On the 33 Windows
+/// containers that need a rescue: 1,612 compiles vs 2,194 and ~30% less lane time, output
+/// identical; a full Windows sweep with it is byte-identical to the committed map (lab E79).
+pub const Strategy = enum { halves, adaptive };
+pub var strategy: Strategy = .adaptive;
+
+/// Decls per adaptive segment: the unit handed to a lane (E78: 32, 64 and 128 model the same).
+const adaptive_segment = 64;
+
 /// Decls per rescue chunk: small enough that a chunk of libc externs bisects in a few seconds,
 /// large enough that a clean chunk costs one compile.
 const rescue_chunk = 16;
@@ -149,20 +167,70 @@ const Rescue = struct {
         return names.items;
     }
 
-    /// Analyse `set`; when it fails, split it, down to single decls, which become poison rows.
-    fn bisect(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !void {
-        if (set.len == 0) return;
+    /// Analyse `set`: true when it fails. A set that passes is recorded good; a single decl that
+    /// fails becomes a poison row (none for a map container: its own status row says it).
+    fn tryset(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !bool {
         const body = try gen.rescueProbe(r.a, try r.source(set));
         const out = try r.compile(.analyse, body);
-        if (out.exit_code == 0) return good.appendSlice(r.a, set);
+        if (out.exit_code == 0) {
+            try good.appendSlice(r.a, set);
+            return false;
+        }
         if (set.len == 1) {
-            for (r.skip) |c| if (std.mem.eql(u8, gen.bareName(c), set[0])) return; // a map container: its own status row says it
+            for (r.skip) |c| if (std.mem.eql(u8, gen.bareName(c), set[0])) return true;
             const why = if (out.exit_code == 124)
                 try r.a.print("timeout after {d}s", .{r.cx.timeout_s})
             else
                 norm.normReason(r.a, norm.firstErrorLine(out.stderr), r.cx.std_dir, r.last);
-            return bad.append(r.a, try r.a.print("{s}.{s}\t{s}", .{ r.path, try gen.quoteDecl(r.a, set[0]), if (why.len > 0) why else "compile failed" }));
+            try bad.append(r.a, try r.a.print("{s}.{s}\t{s}", .{ r.path, try gen.quoteDecl(r.a, set[0]), if (why.len > 0) why else "compile failed" }));
         }
+        return true;
+    }
+
+    /// The adaptive search (lab E78, H-2026-12-10-6): walk `set` in groups sized from the
+    /// failure rate seen so far in it (about one failure per group: ~0.7/p decls, 2 to 64), and
+    /// one decl at a time once 30% or more fail. A failing group is searched by `quarters`.
+    /// Finds the same failing decls as `bisect`, in the same order.
+    fn adaptive(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !void {
+        var seen: usize = 0;
+        var fails: usize = 0;
+        var i: usize = 0;
+        while (i < set.len) {
+            // smoothed rate p = (fails+1)/(seen+2); dense when p >= 0.3
+            const dense = (fails + 1) * 10 >= (seen + 2) * 3;
+            const size: usize = if (dense) 1 else std.math.clamp((7 * (seen + 2) + 5 * (fails + 1)) / (10 * (fails + 1)), 2, 64);
+            const group = set[i..@min(i + size, set.len)];
+            if (try r.tryset(group, good, bad)) fails += if (group.len == 1) 1 else try r.quarters(group, good, bad);
+            seen += group.len;
+            i += group.len;
+        }
+    }
+
+    /// `set` (2+ decls) failed as a whole: test its quarters, and search each failing one the
+    /// same way. When every quarter but the last passed, the last must hold the failure, so it is
+    /// split without being tested whole (a single decl is always tested: its compile gives the
+    /// reason). Returns the failing decls found.
+    fn quarters(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !usize {
+        const parts = @min(4, set.len);
+        const size = (set.len + parts - 1) / parts;
+        var found: usize = 0;
+        var s: usize = 0;
+        while (s < set.len) : (s += size) {
+            const part = set[s..@min(s + size, set.len)];
+            const last = s + size >= set.len;
+            if (last and found == 0 and part.len > 1) {
+                found += try r.quarters(part, good, bad);
+            } else if (try r.tryset(part, good, bad)) {
+                found += if (part.len == 1) 1 else try r.quarters(part, good, bad);
+            }
+        }
+        return found;
+    }
+
+    /// Analyse `set`; when it fails, split it, down to single decls, which become poison rows.
+    fn bisect(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !void {
+        if (set.len == 0) return;
+        if (!try r.tryset(set, good, bad) or set.len == 1) return;
         const mid = set.len / 2;
         try r.bisect(set[0..mid], good, bad);
         try r.bisect(set[mid..], good, bad);
