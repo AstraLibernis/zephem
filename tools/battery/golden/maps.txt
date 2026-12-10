@@ -84,6 +84,34 @@ f5a4950017a106d55fb259e166572006799e7dac58ffaccccc8b822ebf75d038  data/std-windo
 99b5a7b65022b28d14ffef916862795e36450c92c52c4daef4da361acfc3a512  data/std-windows/extracted/resolved.tsv
 bab69f01d54f5049531931882295ab32ef0775882d74966274f60ee9604e5978  data/std-windows/extracted/status.tsv
 79856ede893252e58490f2283db8e44125a619ab30fe911ab0dcdf15f0dc2029  data/std-windows/derived/index.tsv
+=== run deps $FIX/proj2 (exit 1)
+--- stdout
+  twin → module twin: 2 declarations  ✓ self-check
+  carrier: no build.zig — nothing exported to map
+  badzon: ✗ its build.zig.zon cannot be parsed (ManifestUnparsable) — its own dependencies are not mapped
+  badzon → module badzon: 2 declarations  ✓ self-check
+  badbuild: ✗ its build.zig cannot be parsed (BuildScriptUnparsable) — not mapped
+  twin: ⚠ a second package with this name (local-twin-05d025b1, beside local-twin-e1932cb6) — both are mapped; their module paths may answer from either
+  twin → module twin: 2 declarations  ✓ self-check
+deps: 3 module(s) mapped into .\data\deps — see the problems above
+      `zephem look` / `zephem map` now include them (paths start with the module name).
+--- stderr
+=== run deps $FIX/proj2 (exit 1)
+--- stdout
+  twin → module twin: 2 declarations  ✓ self-check
+  carrier: no build.zig — nothing exported to map
+  badzon: ✗ its build.zig.zon cannot be parsed (ManifestUnparsable) — its own dependencies are not mapped
+  badzon → module badzon: 2 declarations  ✓ self-check
+  badbuild: ✗ its build.zig cannot be parsed (BuildScriptUnparsable) — not mapped
+  twin: ⚠ a second package with this name (local-twin-05d025b1, beside local-twin-e1932cb6) — both are mapped; their module paths may answer from either
+  twin → module twin: 2 declarations  ✓ self-check
+deps: 3 module(s) mapped into .\data\deps — see the problems above
+      `zephem look` / `zephem map` now include them (paths start with the module name).
+--- stderr
+=== ls data/deps
+local-badzon-fa94bcae/
+local-twin-05d025b1/
+local-twin-e1932cb6/
 === run deps $FIX/proj (exit 1)
 --- stdout
   alpha → module alpha: 7 declarations  ✓ self-check
@@ -96,19 +124,19 @@ deps: 2 module(s) mapped into .\data\deps — see the problems above
 --- stderr
 === run deps $FIX/proj (exit 1)
 --- stdout
-  alpha: replaced the map of an older version (oldalpha)
   alpha → module alpha: 7 declarations  ✓ self-check
   zig-beta: its build.zig exports no module with a literal name and root (b.addModule("name", .{ .root_source_file = b.path("…") }))
   gamma: no build.zig — nothing exported to map
-  fetched: replaced the map of an older version (oldhash999)
   fetched → module fetched: 3 declarations  ✓ self-check
   missing: not fetched — run `zig build --fetch` in <work>\fix/proj
+  alpha: replaced the map of an older version (oldalpha)
+  fetched: replaced the map of an older version (oldhash999)
 deps: 2 module(s) mapped into .\data\deps — see the problems above
       `zephem look` / `zephem map` now include them (paths start with the module name).
 --- stderr
 === ls data/deps
 fakehash123/
-local-alpha/
+local-alpha-fb95d923/
 stray/
 === run deps $FIX/alpha (exit 0)
 --- stdout
@@ -122,12 +150,12 @@ bd44dbe2893fb772bbc1232a3d1ffa71c750c27d2d37315dd6c07afe4f46722b  data/deps/fake
 35b09e3595783ecfcbce118ef184e5d16256bd594e6942a6e48a22da48095191  data/deps/fakehash123/fetched/extracted/attrs.tsv
 06a844582ac14550f5878d4c664fd997e96ecdabc4d675cc65ccf087b054b138  data/deps/fakehash123/fetched/extracted/edges.tsv
 9eaab221ba7958388bf7e69468190e84157ad92ef5989102cfe0ac57c280d5c5  data/deps/fakehash123/fetched/extracted/nodes.tsv
-893ab5011475bfba8bd87ca2fb4d9d85aaed21fd1f0926148d58ea6cdef59e1a  data/deps/local-alpha/alpha/SHA256SUMS
-9572d237cee223bc62b41628b2d500b7ea7d5ddf5e713c666a26c1857148dcfa  data/deps/local-alpha/alpha/SOURCE
-aa8c2d0e819bb44121806254a23fd25cfb2218635b140e0fb7587cabd7cb02a2  data/deps/local-alpha/alpha/derived/index.tsv
-ccb0fa1a8b6e96fe69193ef1b8097db6446d2d100e82992b4c72e24ff302bf4e  data/deps/local-alpha/alpha/extracted/attrs.tsv
-a06b6c35aa3661ee46e7b50043aadc81fabb85aaf0c171d34f048cc1280c79c6  data/deps/local-alpha/alpha/extracted/edges.tsv
-9b667bfcb2223a16fbb42dc7126e3c541876deac35f35560f03bc8d1481292c8  data/deps/local-alpha/alpha/extracted/nodes.tsv
+893ab5011475bfba8bd87ca2fb4d9d85aaed21fd1f0926148d58ea6cdef59e1a  data/deps/local-alpha-fb95d923/alpha/SHA256SUMS
+9572d237cee223bc62b41628b2d500b7ea7d5ddf5e713c666a26c1857148dcfa  data/deps/local-alpha-fb95d923/alpha/SOURCE
+aa8c2d0e819bb44121806254a23fd25cfb2218635b140e0fb7587cabd7cb02a2  data/deps/local-alpha-fb95d923/alpha/derived/index.tsv
+ccb0fa1a8b6e96fe69193ef1b8097db6446d2d100e82992b4c72e24ff302bf4e  data/deps/local-alpha-fb95d923/alpha/extracted/attrs.tsv
+a06b6c35aa3661ee46e7b50043aadc81fabb85aaf0c171d34f048cc1280c79c6  data/deps/local-alpha-fb95d923/alpha/extracted/edges.tsv
+9b667bfcb2223a16fbb42dc7126e3c541876deac35f35560f03bc8d1481292c8  data/deps/local-alpha-fb95d923/alpha/extracted/nodes.tsv
 === run lookup (exit 0)
 --- stdout
 lookup: 89932 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)

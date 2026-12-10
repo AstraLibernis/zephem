@@ -262,7 +262,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| W8 | `deps` | G4, G5 | `pkg.zig` |
 | R4 | The datasheet: table, module pages, `canon` column | D2, G17 | `lookup.zig`, a page writer, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
@@ -286,7 +285,12 @@ before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code. W7 is done (E63): `manifest.install` hashes the
 staged files, deletes the old `SHA256SUMS`, replaces each file whole and writes the manifest
 last, so an interrupted install leaves no manifest (which `std --check` reports) instead of one
-describing the previous files (G7).
+describing the previous files (G7). W8 is done (E64): `deps` reports an unparsable
+`build.zig.zon` or `build.zig` (or one it cannot read) as a problem, exit 1, instead of dropping
+the package's dependencies or calling it "exports no module" (G4); a local package is keyed
+`local-<name>-<8 hex of its project-relative path>`, so two local packages with one name are
+both kept, with a warning, and older versions are pruned only after the whole graph is mapped
+(G5).
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
@@ -297,13 +301,10 @@ describing the previous files (G7).
   Record them as data (found while removing the dead display splitter, E61).
 - **G1 `zephem std --depth N` does nothing**: parsed, validated and printed, never passed to the
   extractor. Remove the flag (and the "depth 24" in the output) or wire it.
-- **G5 Two local packages with the same name collide in `deps`** (both keyed `local-<name>`).
 ### Phase 3 — failures that are silent, misleading or crash
 
 - **C5** a probe or run batch that hits OOM or a scratch-write error panics the whole sweep
   instead of falling back to solo. Return errors.
-- **G4** `deps` skips an unparsable dependency manifest silently (its dependencies vanish) and
-  reports an unparsable `build.zig` as "exports no module".
 - **G3** (the rest; the bare error is fixed, E62) with `$ZEPHEM_DATA` set, the docs read one map
   and are written under `data/std/`. Part of R5 (docs from the host's map).
 - **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch

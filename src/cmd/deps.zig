@@ -64,10 +64,17 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
 
     // Breadth-first over the dependency graph: a package's own manifest lists ITS dependencies,
     // all unpacked into the top project's zig-pkg/. Each package directory is visited once.
-    const Pending = struct { dep: pkg.Dep, manifest_dir: []const u8 };
+    // `rel`: the manifest's directory relative to the project, `/`-separated ("" for the project).
+    const Pending = struct { dep: pkg.Dep, rel: []const u8 };
     var queue: std.ArrayList(Pending) = .empty;
-    for (try pkg.depsOf(a, zon)) |d| try queue.append(a, .{ .dep = d, .manifest_dir = project });
+    const top_deps = pkg.depsOf(a, zon) catch |e| switch (e) {
+        error.OutOfMemory => return e,
+        else => argv.unavailable(c, "zephem deps: ✗ {s} cannot be parsed ({s})\n", .{ zon_path, @errorName(e) }),
+    };
+    for (top_deps) |d| try queue.append(a, .{ .dep = d, .rel = "" });
     var seen = std.StringHashMap(void).init(a);
+    // The package directories mapped by this run, in order: never pruned as "an older version".
+    var mapped_keys: std.ArrayList(Mapped) = .empty;
 
     var mapped: usize = 0;
     var problems: usize = 0;
@@ -75,10 +82,13 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     if (queue.items.len == 0) try w.print("{s} has no dependencies.\n", .{zon_path});
     while (head < queue.items.len) : (head += 1) {
         const p = queue.items[head];
-        const dir = if (p.dep.hash) |h|
-            try std.Io.Dir.path.join(a, &.{ project, "zig-pkg", h })
+        // A fetched package lives in the project's zig-pkg/; a local one at its path, relative
+        // to the manifest that names it.
+        const rel = if (p.dep.hash) |h|
+            try a.print("zig-pkg/{s}", .{h})
         else
-            try std.Io.Dir.path.resolveAlloc(a, &.{ p.manifest_dir, p.dep.path.? });
+            try std.Io.Dir.path.resolveAllocPosix(a, &.{ p.rel, try slashes(a, p.dep.path.?) });
+        const dir = try std.Io.Dir.path.resolveAlloc(a, &.{ project, rel });
         if ((try seen.getOrPut(dir)).found_existing) continue;
 
         if (!util.exists(c.io, dir)) {
@@ -86,30 +96,59 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             problems += 1;
             continue;
         }
-        // its own dependencies
+        // its own dependencies (a package without a build.zig.zon has none)
         const sub_zon = try join(a, dir, "build.zig.zon");
         if (std.Io.Dir.cwd().readFileAllocOptions(c.io, sub_zon, a, .unlimited, .of(u8), 0)) |bytes| {
-            for (pkg.depsOf(a, bytes) catch &.{}) |d| try queue.append(a, .{ .dep = d, .manifest_dir = dir });
-        } else |_| {}
+            if (pkg.depsOf(a, bytes)) |sub| {
+                for (sub) |d| try queue.append(a, .{ .dep = d, .rel = rel });
+            } else |e| switch (e) {
+                error.OutOfMemory => return e,
+                else => {
+                    try w.print("  {s}: ✗ its build.zig.zon cannot be parsed ({s}) — its own dependencies are not mapped\n", .{ p.dep.name, @errorName(e) });
+                    problems += 1;
+                },
+            }
+        } else |e| switch (e) {
+            error.FileNotFound => {},
+            else => {
+                try w.print("  {s}: ✗ cannot read its build.zig.zon ({s}) — its own dependencies are not mapped\n", .{ p.dep.name, @errorName(e) });
+                problems += 1;
+            },
+        }
 
         const build_zig = try join(a, dir, "build.zig");
-        const build_src = std.Io.Dir.cwd().readFileAllocOptions(c.io, build_zig, a, .unlimited, .of(u8), 0) catch {
-            try w.print("  {s}: no build.zig — nothing exported to map\n", .{p.dep.name});
-            continue;
+        const build_src = std.Io.Dir.cwd().readFileAllocOptions(c.io, build_zig, a, .unlimited, .of(u8), 0) catch |e| switch (e) {
+            error.FileNotFound => {
+                try w.print("  {s}: no build.zig — nothing exported to map\n", .{p.dep.name});
+                continue;
+            },
+            else => {
+                try w.print("  {s}: ✗ cannot read its build.zig ({s}) — not mapped\n", .{ p.dep.name, @errorName(e) });
+                problems += 1;
+                continue;
+            },
         };
-        const modules = pkg.modulesOf(a, build_src) catch &.{};
+        const modules = pkg.modulesOf(a, build_src) catch |e| switch (e) {
+            error.OutOfMemory => return e,
+            else => {
+                try w.print("  {s}: ✗ its build.zig cannot be parsed ({s}) — not mapped\n", .{ p.dep.name, @errorName(e) });
+                problems += 1;
+                continue;
+            },
+        };
         if (modules.len == 0) {
             try w.print("  {s}: its build.zig exports no module with a literal name and root (b.addModule(\"name\", .{{ .root_source_file = b.path(\"…\") }}))\n", .{p.dep.name});
             continue;
         }
-        const key = p.dep.hash orelse try a.print("local-{s}", .{p.dep.name});
-        // One version per package: a map of the same package under another hash (an older
-        // fetch) would answer for the same paths (`clap.parse`) and `map doc` would pick one
-        // silently. It is replaced.
-        for (try otherVersions(c, p.dep.name, key)) |old| {
-            try std.Io.Dir.cwd().deleteTree(c.io, try join(a, out_root, old));
-            try w.print("  {s}: replaced the map of an older version ({s})\n", .{ p.dep.name, old });
-        }
+        // A local package is keyed by its name and where it is (G5): two local packages with
+        // the same name in one project used to share `local-<name>` and overwrite each other.
+        const key = p.dep.hash orelse try localKey(a, p.dep.name, rel);
+        // Two different packages with one name in this project: both are kept, and their
+        // module paths may answer from either.
+        for (mapped_keys.items) |k| if (!std.mem.eql(u8, k.key, key) and std.mem.eql(u8, k.name, p.dep.name)) {
+            try w.print("  {s}: ⚠ a second package with this name ({s}, beside {s}) — both are mapped; their module paths may answer from either\n", .{ p.dep.name, key, k.key });
+        };
+        try mapped_keys.append(a, .{ .key = key, .name = p.dep.name });
         for (modules) |m| {
             const out = try std.Io.Dir.path.join(a, &.{ out_root, key, m.name });
             const root = try join(a, dir, m.root);
@@ -130,6 +169,17 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             }
         }
         try w.flush();
+    }
+    // One version per package: a map of the same package under another hash (an older fetch)
+    // would answer for the same paths (`clap.parse`) and `map doc` would pick one silently. It
+    // is replaced. Pruned only after the whole graph is mapped, so a package this run mapped is
+    // never taken for an older version of another package with its name.
+    names: for (mapped_keys.items, 0..) |k, i| {
+        for (mapped_keys.items[0..i]) |prev| if (std.mem.eql(u8, prev.name, k.name)) continue :names; // each name once
+        for (try otherVersions(c, k.name, mapped_keys.items)) |old| {
+            try std.Io.Dir.cwd().deleteTree(c.io, try join(a, out_root, old));
+            try w.print("  {s}: replaced the map of an older version ({s})\n", .{ k.name, old });
+        }
     }
     try w.print("deps: {d} module(s) mapped into {s}{s}\n", .{ mapped, out_root, if (problems > 0) " — see the problems above" else "" });
     if (mapped > 0) try w.writeAll("      `zephem look` / `zephem map` now include them (paths start with the module name).\n");
@@ -156,19 +206,37 @@ fn mapModule(c: Ctx, name: []const u8, root: []const u8, out: []const u8) !?usiz
     return stats.nodes;
 }
 
-/// Package directories under the deps dir (other than `keep`) whose modules record
+/// A package directory this run mapped: its key (the directory name) and package name.
+const Mapped = struct { key: []const u8, name: []const u8 };
+
+/// Package directories under the deps dir, other than the ones in `keep`, whose modules record
 /// `package <name>`, each once, in directory order.
-fn otherVersions(c: Ctx, name: []const u8, keep: []const u8) ![]const []const u8 {
+fn otherVersions(c: Ctx, name: []const u8, keep: []const Mapped) ![]const []const u8 {
     const a = c.a;
     var out: std.ArrayList([]const u8) = .empty;
     const want = try a.print("package {s}\n", .{name});
-    for (try vars.depModuleDirs(c)) |m| {
-        if (std.mem.eql(u8, m.pkg, keep)) continue;
+    next: for (try vars.depModuleDirs(c)) |m| {
+        for (keep) |k| if (std.mem.eql(u8, m.pkg, k.key)) continue :next;
         if (out.items.len > 0 and std.mem.eql(u8, out.items[out.items.len - 1], m.pkg)) continue; // already matched
         const source = std.Io.Dir.cwd().readFileAlloc(c.io, try join(a, m.dir, "SOURCE"), a, .unlimited) catch continue;
         if (std.mem.startsWith(u8, source, want)) try out.append(a, m.pkg);
     }
     return out.items;
+}
+
+/// The data directory of a local package: `local-<name>-<8 hex>`, the hex from the SHA256 of
+/// its `/`-separated path relative to the project, so the key is the same on every machine
+/// and every checkout.
+pub fn localKey(a: std.mem.Allocator, name: []const u8, rel: []const u8) ![]const u8 {
+    const hex = manifest.sha256Hex(rel);
+    return a.print("local-{s}-{s}", .{ name, hex[0..8] });
+}
+
+/// `p` with every `\` as `/` (a manifest written on Windows may use either).
+fn slashes(a: std.mem.Allocator, p: []const u8) ![]const u8 {
+    const out = try a.dupe(u8, p);
+    std.mem.replaceScalar(u8, out, '\\', '/');
+    return out;
 }
 
 const join = util.join;

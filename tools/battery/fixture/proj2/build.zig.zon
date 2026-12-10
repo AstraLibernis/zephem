@@ -1,0 +1,11 @@
+.{
+    .name = .proj2,
+    .version = "0.0.0",
+    .dependencies = .{
+        .twin = .{ .path = "../twin-a" },
+        .carrier = .{ .path = "../carrier" },
+        .badzon = .{ .path = "../badzon" },
+        .badbuild = .{ .path = "../badbuild" },
+    },
+    .paths = .{""},
+}

@@ -8,11 +8,17 @@ run std --check
 run std
 git-status data
 hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
+# W8: two local packages named `twin` both kept (G5); an unparsable build.zig.zon and build.zig
+# reported as problems, exit 1 (G4); a second run keeps the same directories
+rm data/deps
+run deps $FIX/proj2
+run deps $FIX/proj2
+ls data/deps
 # deps on the fixture project; then stale and stray maps it must prune
 rm data/deps
 run deps $FIX/proj
 cp data/deps/fakehash123 data/deps/oldhash999
-cp data/deps/local-alpha data/deps/oldalpha
+cp data/deps/local-alpha-fb95d923 data/deps/oldalpha
 mkdir data/deps/stray/x
 run deps $FIX/proj
 ls data/deps
