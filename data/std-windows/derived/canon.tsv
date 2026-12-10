@@ -1,26 +1,4 @@
 path	canon
-std.Io.Dir.Handle	*anyopaque
-std.Io.File.Handle	*anyopaque
-std.Io.File.MemoryMap.Section	*anyopaque
-std.Io.net.Socket.Handle	*anyopaque
-std.Thread.Handle	*anyopaque
-std.c.fd_t	*anyopaque
-std.c.pid_t	*anyopaque
-std.os.emscripten.fd_t	*anyopaque
-std.os.windows.HANDLE	*anyopaque
-std.os.windows.LPVOID	*anyopaque
-std.os.windows.PVOID	*anyopaque
-std.os.windows.TDI.CONNECTION.CONTEXT	*anyopaque
-std.posix.fd_t	*anyopaque
-std.posix.pid_t	*anyopaque
-std.posix.socket_t	*anyopaque
-std.process.Child.Id	*anyopaque
-std.os.emscripten.em_callback_func	?*const fn () callconv(.c) void
-std.os.windows.PPS_POST_PROCESS_INIT_ROUTINE	?*const fn () callconv(.c) void
-std.os.emscripten.em_dlopen_callback	?*const fn (?*anyopaque, ?*anyopaque) callconv(.c) void
-std.os.emscripten.em_scan_func	?*const fn (?*anyopaque, ?*anyopaque) callconv(.c) void
-std.os.emscripten.em_async_wget_onload_func	?*const fn (?*anyopaque, ?*anyopaque, c_int) callconv(.c) void
-std.os.emscripten.em_idb_onload_func	?*const fn (?*anyopaque, ?*anyopaque, c_int) callconv(.c) void
 std.Build.Configuration.Step.Compile.Kind	Build.Configuration.Step.Compile.Kind
 std.Build.Step.Compile.Kind	Build.Configuration.Step.Compile.Kind
 std.Build.Configuration.Step.ObjCopy.SectionFlags	Build.Configuration.Step.ObjCopy.SectionFlags
@@ -84,25 +62,6 @@ std.Target.or1k.cpu	Target.generic.cpu
 std.Target.sh.cpu	Target.generic.cpu
 std.Target.spork8.cpu	Target.generic.cpu
 std.Target.z80.cpu	Target.generic.cpu
-std.os.windows.LPCWSTR	[*:0]const u16
-std.os.windows.PCWSTR	[*:0]const u16
-std.os.windows.BSTR	[*:0]u16
-std.os.windows.LPWSTR	[*:0]u16
-std.os.windows.PWSTR	[*:0]u16
-std.Build.Cache.BinDigest	[16]u8
-std.os.uefi.protocol.Ip6.Address	[16]u8
-std.zig.SrcHash	[16]u8
-std.os.emscripten.cpu_set_t	[16]usize
-std.os.linux.cpu_set_t	[16]usize
-std.os.linux.fsid_t	[2]i32
-std.os.linux.kernel_fsid_t	[2]i32
-std.Build.Cache.HexDigest	[32]u8
-std.crypto.ecc.Curve25519.scalar.CompressedScalar	[32]u8
-std.crypto.ecc.Edwards25519.scalar.CompressedScalar	[32]u8
-std.crypto.ecc.P256.scalar.CompressedScalar	[32]u8
-std.crypto.ecc.Ristretto255.scalar.CompressedScalar	[32]u8
-std.crypto.ecc.Secp256k1.scalar.CompressedScalar	[32]u8
-std.os.uefi.protocol.SimpleNetwork.MacAddress	[32]u8
 std.DynamicBitSetUnmanaged	bit_set.Dynamic
 std.bit_set.Dynamic	bit_set.Dynamic
 std.bit_set.DynamicBitSetUnmanaged	bit_set.Dynamic

@@ -8,9 +8,13 @@ const Ctx = @import("../ctx.zig").Ctx;
 const rel = @import("../relation.zig");
 const join = @import("common.zig").join;
 
-/// A nominal/relocatable identity worth deduping — excludes bare primitives, error sets, anon markers.
-fn nominal(id: []const u8) bool {
+/// A nominal/relocatable identity worth deduping — excludes bare primitives, error sets, anon
+/// markers, and shapes: a pointer, optional, array, slice, function or vector type describes
+/// its form, not one type, so unrelated paths share it (16 handles are `*anyopaque`; D2).
+pub fn nominal(id: []const u8) bool {
     if (std.mem.startsWith(u8, id, "error{")) return false;
+    if (id.len > 0 and (id[0] == '*' or id[0] == '?' or id[0] == '[')) return false;
+    if (std.mem.startsWith(u8, id, "fn ") or std.mem.startsWith(u8, id, "fn(") or std.mem.startsWith(u8, id, "@Vector(")) return false;
     inline for (.{ "__struct", "__enum", "__union", "__opaque" }) |m| {
         if (std.mem.find(u8, id, m) != null) return false;
     }
