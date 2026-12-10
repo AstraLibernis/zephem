@@ -22,6 +22,8 @@ pub const Warm = struct {
     file: []const u8 = "",
     /// Its own local cache, so lanes' incremental compilers never share state.
     cache: []const u8 = "",
+    /// The job it is warm for (Pool.check); "" before its first.
+    job: []const u8 = "",
     alive: bool = false,
 
     fn start(w: *Warm, io: Io, zig_exe: []const u8) !void {
@@ -107,10 +109,19 @@ pub const Pool = struct {
 
     /// Analyse `body` on a free compiler. `file` is set to the root file it was written to (the
     /// error locations name it). Falls back to a fresh compile if the kept one crashes.
-    pub fn check(p: Pool, a: std.mem.Allocator, io: Io, zig_exe: []const u8, body: []const u8, timeout_s: u32, file: *[]const u8) !proc.Output {
-        const k = p.take();
+    ///
+    /// `job` names the work (the probe, or one rescued container): a compiler keeps everything it
+    /// has analysed, and in a full sweep one carried from job to job slowed from ~100 ms to ~390
+    /// ms per check (lab E77), so a compiler moving to another job is restarted, and a check
+    /// prefers a free compiler already on its job.
+    pub fn check(p: Pool, a: std.mem.Allocator, io: Io, zig_exe: []const u8, job: []const u8, body: []const u8, timeout_s: u32, file: *[]const u8) !proc.Output {
+        const k = p.take(job);
         defer p.busy[k].store(false, .release);
         const w = &p.slots[k];
+        if (!std.mem.eql(u8, w.job, job)) {
+            w.stop(io);
+            w.job = try std.heap.page_allocator.dupe(u8, job); // zsnag:ok — R009: any lane; a few dozen jobs per sweep
+        }
         file.* = w.file;
         return w.check(a, io, zig_exe, body, timeout_s) catch |err| switch (err) {
             error.Crashed => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", w.file }, timeout_s),
@@ -118,8 +129,14 @@ pub const Pool = struct {
         };
     }
 
-    fn take(p: Pool) usize {
+    fn take(p: Pool, job: []const u8) usize {
         while (true) {
+            // a slot's `job` is only read while holding it (its holder may be rewriting it)
+            for (p.busy, p.slots, 0..) |*b, s, k| {
+                if (b.cmpxchgStrong(false, true, .acquire, .monotonic) != null) continue;
+                if (std.mem.eql(u8, s.job, job)) return k;
+                b.store(false, .release);
+            }
             for (p.busy, 0..) |*b, k| {
                 if (b.cmpxchgStrong(false, true, .acquire, .monotonic) == null) return k;
             }
@@ -128,5 +145,8 @@ pub const Pool = struct {
     }
 };
 
-/// The sweep's pool, set by `zephem depth --warm` for the run of one sweep (like `compile_log`).
+/// Whether a batched sweep uses kept-running compilers (default; `zephem depth --cold` turns it
+/// off to re-prove the fresh-compiler engine gives the same bytes).
+pub var enabled = true;
+/// The pool of the sweep in progress (set and cleared by `depth.sweep`).
 pub var pool: ?Pool = null;

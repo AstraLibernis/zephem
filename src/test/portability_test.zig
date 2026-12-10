@@ -40,6 +40,17 @@ test "normReason: Windows error lines give the Linux rows; the message is untouc
     );
 }
 
+test "normReason: the generated file's own struct name is ours, written '<gen>' on both hosts" {
+    var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const want = "std/Build.zig:1996:33: error: root source file struct '<gen>' has no member named 'dependencies'";
+    try std.testing.expectEqualStrings(want, depth.normReason(a, "/home/dev/zig/lib/std/Build.zig:1996:33: error: root source file struct 'x-2-6-7' has no member named 'dependencies'", "/home/dev/zig/lib/std", ".zig-cache/zephem-depth/scratch/x-2-6-7.zig"));
+    try std.testing.expectEqualStrings(want, depth.normReason(a, "C:\\zig\\lib\\std\\Build.zig:1996:33: error: root source file struct 'x-warm-3' has no member named 'dependencies'", "C:\\zig\\lib\\std", ".zig-cache\\zephem-depth\\scratch/x-warm-3.zig"));
+    // a quoted name that is not the generated file's stays as the compiler wrote it
+    try std.testing.expectEqualStrings("<gen>: error: 'x-2-6-7' is not marked 'pub'", depth.normReason(a, ".zig-cache/zephem-depth/scratch/x-1-1-1.zig:3:4: error: 'x-2-6-7' is not marked 'pub'", "/z/lib/std", ".zig-cache/zephem-depth/scratch/x-1-1-1.zig"));
+}
+
 test "scanField reads plain `zig env` fields (Linux-style paths, no escapes)" {
     var ar = std.heap.ArenaAllocator.init(std.testing.allocator);
     defer ar.deinit();

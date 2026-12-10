@@ -39,11 +39,13 @@ test "a warm check reports what a fresh compile reports, survives a hang, and re
     defer pool.deinit(io);
     var file: []const u8 = "";
 
-    const ok = try pool.check(a, io, "zig", clean, 60, &file);
+    const ok = try pool.check(a, io, "zig", "job-a", clean, 60, &file);
     try testing.expectEqual(@as(u8, 0), ok.exit_code);
+    const first = pool.slots[0].child.id;
 
     // every failing function is reported, as the CLI renders it
-    const bad = try pool.check(a, io, "zig", broken, 60, &file);
+    const bad = try pool.check(a, io, "zig", "job-a", broken, 60, &file);
+    try testing.expectEqual(first, pool.slots[0].child.id); // same job: the same compiler
     try testing.expectEqual(@as(u8, 1), bad.exit_code);
     try testing.expect(std.mem.find(u8, bad.stderr, "no_such_one") != null);
     try testing.expect(std.mem.find(u8, bad.stderr, "no_such_two") != null);
@@ -51,9 +53,14 @@ test "a warm check reports what a fresh compile reports, survives a hang, and re
     try testing.expect(cold.exit_code != 0);
     try testing.expectEqualStrings(cold.stderr, bad.stderr);
 
+    // another job gets a fresh compiler (a kept one slows as it accumulates, lab E77)
+    const other = try pool.check(a, io, "zig", "job-b", clean, 60, &file);
+    try testing.expectEqual(@as(u8, 0), other.exit_code);
+    try testing.expect(first != pool.slots[0].child.id);
+
     // a compiler that hangs is killed: a timeout, then the next check runs on a new one
-    const hung = try pool.check(a, io, "zig", hangs, 2, &file);
+    const hung = try pool.check(a, io, "zig", "job-b", hangs, 2, &file);
     try testing.expectEqual(@as(u8, 124), hung.exit_code);
-    const again = try pool.check(a, io, "zig", clean, 60, &file);
+    const again = try pool.check(a, io, "zig", "job-b", clean, 60, &file);
     try testing.expectEqual(@as(u8, 0), again.exit_code);
 }

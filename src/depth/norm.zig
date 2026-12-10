@@ -58,11 +58,18 @@ pub fn firstErrorLine(stderr: []const u8) []const u8 {
 /// Render a poison reason location-independent: the scratch file → `<gen>`, the std dir → `std/`.
 /// Separators are compared and written as `/`, so a Windows sweep (`C:\…\std\x.zig:1:2: error`)
 /// yields the same rows as a Linux one; only the leading location is touched, never the message.
+/// The generated file's own struct name (`root source file struct 'x-2-12-7'`) is ours too: it
+/// moved with the rescue's chunk numbering (Windows `x-2-12-7`, Linux `x-2-6-7` for one fact)
+/// and with the warm compiler that ran it, so it is written `'<gen>'` as well (lab E77).
 pub fn normReason(a: std.mem.Allocator, reason: []const u8, std_dir: []const u8, rfile: []const u8) []const u8 {
     const r0 = slashLocation(a, reason);
     const std_prefix = a.print("{s}/", .{slashed(a, std_dir)}) catch return r0;
     const s1 = util.replaceAll(a, r0, slashed(a, rfile), "<gen>") catch r0;
-    return dropGenLocation(a, util.replaceAll(a, s1, std_prefix, "std/") catch s1);
+    const base = std.Io.Dir.path.basename(slashed(a, rfile));
+    const stem = if (std.mem.endsWith(u8, base, ".zig")) base[0 .. base.len - 4] else base;
+    const quoted = a.print("'{s}'", .{stem}) catch return dropGenLocation(a, util.replaceAll(a, s1, std_prefix, "std/") catch s1);
+    const s2 = if (stem.len > 0) util.replaceAll(a, s1, quoted, "'<gen>'") catch s1 else s1;
+    return dropGenLocation(a, util.replaceAll(a, s2, std_prefix, "std/") catch s2);
 }
 
 /// The line of a compiler error location `loc` (`<path>:L:C`, everything before `": error: "`)

@@ -31,27 +31,26 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     var jobs: usize = 0;
     var out: ?[]const u8 = null;
     var log: ?[]const u8 = null;
-    var warm_on = false;
     var commit = false;
     var check = false;
     var mode: depth.Mode = .batched;
     const usage =
         \\usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
         \\                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-        \\                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
-        \\                    [--run-cache DIR]
+        \\                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
         \\
-        \\  run the L5 reflection sweep: containers are probed ~50 per object file, then the
-        \\  clean ones reflected ~50 per binary (see src/depth.zig)
+        \\  run the L5 reflection sweep: containers are probed ~50 per object file on one
+        \\  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+        \\  (see src/depth.zig)
         \\
+        \\  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+        \\             compiler of ~0.5 GB)
         \\  --solo     the reference sweep: one `zig run` per container (minutes); produces
         \\             byte-identical datasets, kept to re-prove the batched one
+        \\  --cold     a fresh compiler for every check instead of kept-running ones (the
+        \\             previous engine, kept to re-prove the same bytes)
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
-        \\  --warm     the probe's and rescue's analyse checks go to one kept-running compiler
-        \\             per lane (experimental: lab E75)
-        \\  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
-        \\             (experimental: lab E76)
-        \\  --run-batch N  containers per run binary (default 50)
+        \\  --run-batch N  containers per run binary (default 200)
         \\  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
         \\
     ;
@@ -76,10 +75,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             out = argv.value(c, args, &i, "--out", usage);
         } else if (std.mem.eql(u8, arg, "--log")) {
             log = argv.value(c, args, &i, "--log", usage);
-        } else if (std.mem.eql(u8, arg, "--warm")) {
-            warm_on = true;
-        } else if (std.mem.eql(u8, arg, "--self-hosted")) {
-            solo.run_options.self_hosted = true;
+        } else if (std.mem.eql(u8, arg, "--cold")) {
+            warm.enabled = false;
         } else if (std.mem.eql(u8, arg, "--run-batch")) {
             batch.run_batch = argv.intValue(c, usize, args, &i, "--run-batch", usage);
             if (batch.run_batch < 1) argv.reject(c, arg, usage);
@@ -99,7 +96,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const index = try rel.load(a, c.io, index_path);
     const template = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.repoFile(c, "reflect/resolve.zig"), a, .unlimited);
     const env = try toolchain.probe(c);
-    const jcount = if (jobs > 0) jobs else @import("../proc.zig").ncpu();
+    const jcount = if (jobs > 0) jobs else defaultLanes();
 
     var ow = stdio.stdout().writerStreaming(c.io, try a.alloc(u8, 4096));
     const w = &ow.interface;
@@ -130,15 +127,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     // rejected sweep leaves the committed overlay untouched.
     const outdir = if (commit) try std.Io.Dir.path.join(a, &.{ scratch_root, "commit" }) else (out orelse try std.Io.Dir.path.join(a, &.{ scratch_root, "out" }));
 
-    try w.print("[L5] reflecting {d} container(s) — {s}, {d} lanes, {d}s timeout per compile\n", .{ all_targets.len, @tagName(mode), jcount, timeout_s });
+    const engine = if (mode == .solo) "solo" else if (warm.enabled) "batched, kept-running compilers" else "batched, cold";
+    try w.print("[L5] reflecting {d} container(s) — {s}, {d} lanes, {d}s timeout per compile\n", .{ all_targets.len, engine, jcount, timeout_s });
     if (log != null) solo.compile_log.on = true;
-    const scratch = try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" });
-    if (warm_on) warm.pool = try warm.Pool.init(a, jcount, scratch);
-    const counts = try depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, scratch, outdir, timeout_s, jcount, mode);
-    if (warm.pool) |p| {
-        p.deinit(c.io);
-        warm.pool = null;
-    }
+    const counts = try depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" }), outdir, timeout_s, jcount, mode);
     if (log) |path| {
         var body: std.ArrayList(u8) = .empty;
         try body.appendSlice(a, "phase\thow\titems\twall_ms\texit\tfile\n");
@@ -165,6 +157,16 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         try writeManifest(c, data_dir, try std.Io.Dir.path.join(a, &.{ data_dir, "SHA256SUMS.depth" }));
         try w.writeAll("[L5] manifest → SHA256SUMS.depth  (run --check to prove it rebuilds — SLOW)\n");
     }
+}
+
+/// Lanes when `--jobs` is not given: the CPUs, but at most one per 2 GB of RAM — each lane keeps
+/// a compiler of ~0.5 GB (lab E75: four on an 8 GB tablet peaked at ~2 GB), and this tablet has
+/// hard-stopped under all-core load before.
+fn defaultLanes() usize {
+    const cpus = @import("../proc.zig").ncpu();
+    const ram = std.process.totalSystemMemory() catch return @min(cpus, 2);
+    const by_ram: usize = @intCast(@max(1, ram / (2 << 30))); // zsnag:ok — R007: GB-count of RAM fits usize
+    return @min(cpus, by_ram);
 }
 
 fn proveReproducible(c: Ctx, index: rel.Table, kids: Kids, env: toolchain.Env, template: []const u8, data_dir: []const u8, timeout_s: u32, jcount: usize, mode: depth.Mode, w: *std.Io.Writer) !void {

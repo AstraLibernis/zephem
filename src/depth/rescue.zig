@@ -162,10 +162,10 @@ const Rescue = struct {
     }
 
     /// Write `body` to a fresh scratch file and compile it.
-    /// Analyse-only checks go to a kept-running compiler when the sweep has a pool (`--warm`).
+    /// Analyse-only checks go to a kept-running compiler when the sweep has a pool (the default; not with `--cold`).
     fn compile(r: *Rescue, how: solo.How, body: []const u8) !proc.Output {
         _ = solo.compiles_rescue.fetchAdd(1, .monotonic);
-        if (how == .analyse) return solo.analyse(r.a, r.cx.io, r.cx.zig_exe, try r.scratch(), body, r.cx.timeout_s, &r.last);
+        if (how == .analyse) return solo.analyse(r.a, r.cx.io, r.cx.zig_exe, r.path, try r.scratch(), body, r.cx.timeout_s, &r.last);
         const file = try r.scratch();
         r.last = file;
         try util.writeFile(r.cx.io, file, body);

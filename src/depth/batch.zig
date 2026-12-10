@@ -37,8 +37,9 @@ const SweepCtx = solo.SweepCtx;
 
 const batch_size = 50;
 /// Containers per run binary (`zephem depth --run-batch N`): each new binary pays a first-launch
-/// scan (~0.6-1.5 s on Windows, lab E76) besides its build, so fewer, larger binaries may win.
-pub var run_batch: usize = batch_size;
+/// scan (~0.6-1.5 s on Windows) besides its build; 200 per binary ran the sample's run phase in
+/// 7.4-7.7 s against 9.7-11.6 s at 50, byte-identical (lab E76, E77).
+pub var run_batch: usize = 200;
 
 pub const Phases = struct { probe_ms: u64 = 0, run_ms: u64 = 0 };
 
@@ -147,7 +148,7 @@ fn probeSet(a: std.mem.Allocator, s: SweepCtx, set: []const usize, g: usize, dep
     }
     var file: []const u8 = undefined; // the file compiled: error locations name it
     _ = solo.compiles_probe.fetchAdd(1, .monotonic);
-    const res = solo.analyse(a, s.io, s.zig_exe, try scratchName(a, s, "p", g, depth, set[0]), w.written(), s.timeout_s, &file) catch return split(a, s, set, g, depth, out, probeSet);
+    const res = solo.analyse(a, s.io, s.zig_exe, "probe", try scratchName(a, s, "p", g, depth, set[0]), w.written(), s.timeout_s, &file) catch return split(a, s, set, g, depth, out, probeSet);
     if (res.exit_code == 0) {
         for (set) |i| try out.append(a, .{ .i = i, .what = .clean });
         return;

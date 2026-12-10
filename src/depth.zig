@@ -27,6 +27,7 @@ const util = @import("util.zig");
 pub const solo = @import("depth/solo.zig");
 const batch = @import("depth/batch.zig");
 const rescue = @import("depth/rescue.zig");
+const warm = @import("depth/warm.zig");
 const gen = @import("depth/gen.zig");
 const norm = @import("depth/norm.zig");
 
@@ -94,6 +95,14 @@ pub fn sweep(
         .skips = skips,
         .values = values,
     };
+    // analyse-only checks go to one kept-running compiler per lane (lab E75-E77), unless the
+    // sweep was asked for the cold engine (`--cold`) or is the solo reference
+    if (warm.enabled and mode == .batched) warm.pool = try warm.Pool.init(c.a, jobs, scratch_dir);
+    defer if (warm.pool) |p| {
+        p.deinit(c.io);
+        warm.pool = null;
+    };
+
     var phases: batch.Phases = .{};
     const results = switch (mode) {
         // the reference path: one `zig run` per container

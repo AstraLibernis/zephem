@@ -57,17 +57,17 @@ pub fn resetCompiles() void {
 /// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
 pub const How = enum { run, analyse };
 
-/// How `zig run` builds (the sweep study, lab E76). `self_hosted`: Zig's own code generator
-/// (`-fno-llvm`), ~4x quicker to build than LLVM with identical rows once `norm` strips the
-/// anonymous-type counters. `cache_dir`: a cache of the sweep's own, so it can be cleared to
-/// measure a cold run (unset: Zig's default cache).
-pub const RunOptions = struct { self_hosted: bool = false, cache_dir: ?[]const u8 = null };
+/// How `zig run` builds. Always Zig's default code generator: `-fno-llvm` builds ~4x quicker
+/// but changes facts (std.lang.VaList is "disabled due to miscompilations" only under LLVM;
+/// std.os.wasi links only without LLD), and the map records what a default compile says (lab
+/// E77). `cache_dir`: a cache of the sweep's own, so it can be cleared to measure a cold run
+/// (unset: Zig's default cache).
+pub const RunOptions = struct { cache_dir: ?[]const u8 = null };
 pub var run_options: RunOptions = .{};
 
 fn runArgv(a: std.mem.Allocator, zig_exe: []const u8, file: []const u8) ![]const []const u8 {
     var argv: std.ArrayList([]const u8) = .empty;
     try argv.appendSlice(a, &.{ zig_exe, "run" });
-    if (run_options.self_hosted) try argv.append(a, "-fno-llvm");
     if (run_options.cache_dir) |d| try argv.appendSlice(a, &.{ "--cache-dir", d });
     try argv.append(a, file);
     return argv.items;
@@ -83,13 +83,13 @@ pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, 
     return out;
 }
 
-/// Analyse `body` (no binary): on a kept-running compiler when the sweep has a pool (`--warm`),
+/// Analyse `body` (no binary): on a kept-running compiler when the sweep has a pool (the default; not with `--cold`),
 /// else written to `name` and compiled fresh. `used` is set to the file actually compiled —
 /// the one the compiler's error locations name.
-pub fn analyse(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, name: []const u8, body: []const u8, timeout_s: u32, used: *[]const u8) !proc.Output {
+pub fn analyse(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, job: []const u8, name: []const u8, body: []const u8, timeout_s: u32, used: *[]const u8) !proc.Output {
     if (warm.pool) |p| {
         const t = std.Io.Clock.awake.now(io);
-        const out = p.check(a, io, zig_exe, body, timeout_s, used);
+        const out = p.check(a, io, zig_exe, job, body, timeout_s, used);
         if (compile_log.on) compile_log.add(io, .analyse, name, body, t, if (out) |o| o.exit_code else |_| -1);
         return out;
     }
