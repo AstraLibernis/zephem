@@ -57,8 +57,8 @@ pub fn resetCompiles() void {
 /// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
 pub const How = enum { run, analyse };
 
-/// How `zig run` builds. Always Zig's default code generator: `-fno-llvm` builds ~4x quicker
-/// but changes facts (std.lang.VaList is "disabled due to miscompilations" only under LLVM;
+/// How `zig run` builds. Always Zig's default code generator: `-fno-llvm` builds quicker but
+/// changes facts (std.lang.VaList is "disabled due to miscompilations" only under LLVM;
 /// std.os.wasi links only without LLD), and the map records what a default compile says (lab
 /// E77). `cache_dir`: a cache of the sweep's own, so it can be cleared to measure a cold run
 /// (unset: Zig's default cache).
@@ -148,25 +148,67 @@ pub fn reflectOne(cx: SweepCtx, i: usize) One {
     // Skip it structurally (no compile, no wasted process) — its real members are Phase D
     // (instantiate the generic, then reflect). Provably safe: no `()` container resolves.
     if (notAnExpression(path) or cx.values[i]) return skippedOne(a, path);
+    if (local.failed()) return local.fail(cx.io, path, "", error.Unexpected); // the sweep is failing: stop taking work
 
-    const rfile = a.print("{s}/r-{d}.zig", .{ cx.scratch_dir, i }) catch return poisonOne(a, path, "scratch alloc failed");
+    const rfile = a.print("{s}/r-{d}.zig", .{ cx.scratch_dir, i }) catch |e| return local.fail(cx.io, path, "naming its scratch file", e);
     return soloReflect(a, cx.io, cx.zig_exe, cx.template, cx.std_dir, cx.timeout_s, path, skip, rfile);
 }
+
+/// A failure of this machine during a sweep, not of Zig: out of memory, a scratch file that
+/// cannot be written, a compiler that cannot be started. Any lane records it (the first one
+/// wins); the other lanes stop taking work (`local.failed()`), and the sweep returns
+/// `error.LocalFailure`, which `zephem depth` reports with this cause, exit 3, writing nothing.
+/// Before (C5, C9) a batch panicked the whole process, the solo path wrote a poison row such as
+/// `spawn failed` as if std had failed to compile, and the rescue silently left its container
+/// poison.
+pub const Local = struct {
+    mutex: std.Io.Mutex = .init,
+    is_set: std.atomic.Value(bool) = .init(false),
+    path: []const u8 = "",
+    what: []const u8 = "",
+    err: anyerror = error.Unexpected,
+
+    /// Record the failure (if it is the first) and return a placeholder verdict for `path`: the
+    /// sweep fails, so it is never written.
+    pub fn fail(l: *Local, io: std.Io, path: []const u8, what: []const u8, err: anyerror) One {
+        l.note(io, path, what, err);
+        return .{ .status = path, .resolved = &.{}, .poison = null };
+    }
+
+    pub fn note(l: *Local, io: std.Io, path: []const u8, what: []const u8, err: anyerror) void {
+        l.mutex.lockUncancelable(io);
+        defer l.mutex.unlock(io);
+        if (l.is_set.load(.acquire)) return;
+        l.path = path;
+        l.what = what;
+        l.err = err;
+        l.is_set.store(true, .release);
+    }
+
+    pub fn failed(l: *Local) bool {
+        return l.is_set.load(.acquire);
+    }
+
+    pub fn reset(l: *Local) void {
+        l.* = .{};
+    }
+};
+pub var local: Local = .{};
 
 /// Reflect ONE container via the solo `resolve.zig` template — the canonical path. Shared by the
 /// solo sweep and by the batch sweep's size-1 bisect base case / special-path fallback, so a
 /// container reflected alone here produces byte-identical output regardless of which sweep drove it.
 fn soloReflect(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, template: []const u8, std_dir: []const u8, timeout_s: u32, path: []const u8, skip: []const []const u8, rfile: []const u8) One {
-    const src = gen.genSource(a, template, path, skip) catch return poisonOne(a, path, "gen failed");
-    util.writeFile(io, rfile, src) catch return poisonOne(a, path, "scratch write failed");
-    const out = compile(a, io, zig_exe, .run, rfile, timeout_s) catch return poisonOne(a, path, "spawn failed");
+    // A failure of this machine is never a poison row (C9): it fails the sweep with its cause.
+    const src = gen.genSource(a, template, path, skip) catch |e| return local.fail(io, path, "writing its source", e);
+    util.writeFile(io, rfile, src) catch |e| return local.fail(io, path, "writing its scratch file", e);
+    const out = compile(a, io, zig_exe, .run, rfile, timeout_s) catch |e| return local.fail(io, path, "starting the compiler", e);
 
     if (out.exit_code == 0) {
-        const status = a.print("{s}\tresolved\t{d}", .{ path, 0 }) catch path;
-        // Out of memory here must not produce a container marked `resolved` with rows missing —
-        // it is recorded like any other failure: not resolved, with the reason.
-        const rows = parseRows(a, out.stdout, true) catch return poisonOne(a, path, "out of memory reading resolver output");
-        return .{ .status = a.print("{s}\tresolved\t{d}", .{ path, rows.len }) catch status, .resolved = rows, .poison = null };
+        // Out of memory here must not produce a container marked `resolved` with rows missing.
+        const rows = parseRows(a, out.stdout, true) catch |e| return local.fail(io, path, "reading the resolver's output", e);
+        const status = a.print("{s}\tresolved\t{d}", .{ path, rows.len }) catch |e| return local.fail(io, path, "recording its status", e);
+        return .{ .status = status, .resolved = rows, .poison = null };
     }
     if (out.exit_code == 124) {
         return poisonOne(a, path, a.print("timeout after {d}s", .{timeout_s}) catch "timeout");

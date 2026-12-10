@@ -182,7 +182,7 @@ pub fn rescueProbe(a: std.mem.Allocator, src: []const u8) ![]const u8 {
 /// failing decl's own error (lab E80): an error in its body falls in its line range, one inside
 /// std names `zephem_d<k>` in its reference trace. `ranges` gets each function's first and last
 /// line (1-based). The direct `@field` also skips the ONLY filter's scan of every decl of the
-/// container, ~3x cheaper per decl.
+/// container, which makes each decl cheaper to check (E80).
 pub fn perDeclProbe(a: std.mem.Allocator, src: []const u8, names: []const []const u8, ranges: [][2]usize) ![]const u8 {
     var w: std.Io.Writer.Allocating = .init(a);
     try w.writer.writeAll(src);

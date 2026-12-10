@@ -2,10 +2,10 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! depth/warm.zig — kept-running compilers for the sweep's analyse-only checks (lab E73, E74).
-//! A fresh `zig build-obj -fno-emit-bin` pays ~250 ms of start-up (re-analysing std) before it
+//! A fresh `zig build-obj -fno-emit-bin` pays a fixed start-up (re-analysing std) before it
 //! looks at the file; one compiler kept running with `-fincremental --listen=-` re-checks an
-//! edited file in ~10 ms. Each lane takes one compiler from the pool, rewrites that compiler's
-//! root file, sends `update` (std/zig/Client.zig) and reads messages until the `error_bundle`
+//! edited file without it (timings in the lab book). Each lane takes one compiler from the
+//! pool, rewrites that compiler's root file, sends `update` (std/zig/Client.zig) and reads messages until the `error_bundle`
 //! that ends every update (std/zig/Server.zig; empty on success). The bundle is rendered as the
 //! CLI would print it, so a check returns the same `proc.Output` a fresh compile does.
 const std = @import("std");
@@ -116,8 +116,8 @@ pub const Pool = struct {
     /// error locations name it). Falls back to a fresh compile if the kept one crashes.
     ///
     /// `job` names the work (the probe, or one rescued container): a compiler keeps everything it
-    /// has analysed, and in a full sweep one carried from job to job slowed from ~100 ms to ~390
-    /// ms per check (lab E77), so a compiler moving to another job is restarted, and a check
+    /// has analysed, and in a full sweep one carried from job to job got several times slower per
+    /// check (lab E77), so a compiler moving to another job is restarted, and a check
     /// prefers a free compiler already on its job.
     pub fn check(p: Pool, a: std.mem.Allocator, io: Io, zig_exe: []const u8, job: []const u8, body: []const u8, timeout_s: u32, file: *[]const u8) !proc.Output {
         const k = p.take(job);

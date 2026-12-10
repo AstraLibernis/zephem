@@ -116,3 +116,30 @@ test "a sweep is needed only when its inputs change: PINNED, nodes.tsv, index.ts
     try tmp.dir.writeFile(io, .{ .sub_path = "SHA256SUMS", .data = "core v2\n" });
     try testing.expect((try sweepNeeded(c, dir)) != null);
 }
+
+test "a failure of this machine stops the sweep with its cause; it is never a poison row (C5, C9)" {
+    var ar = std.heap.ArenaAllocator.init(testing.allocator);
+    defer ar.deinit();
+    const a = ar.allocator();
+    const io = testing.io;
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    const base = try tmp.dir.realPathFileAlloc(io, ".", a);
+    var env: std.process.Environ.Map = .init(a);
+    const c: Ctx = .{ .a = a, .io = io, .env = &env };
+    // a compiler that cannot be started: before C9 the solo path recorded `spawn failed` as the
+    // container's poison reason and the sweep wrote it out as a fact about std
+    const no_zig = try std.Io.Dir.path.join(a, &.{ base, "no-such-zig.exe" });
+    const targets = [_][]const u8{"std.mem"};
+    const skips = [_][]const []const u8{&.{}};
+    const values = [_]bool{false};
+    for ([_]depth.Mode{ .solo, .batched }) |mode| {
+        const out = try std.Io.Dir.path.join(a, &.{ base, @tagName(mode) });
+        const got = depth.sweep(c, &targets, &skips, &values, no_zig, "", "", try std.Io.Dir.path.join(a, &.{ base, "scratch" }), out, 90, 1, mode);
+        try testing.expectError(error.LocalFailure, got);
+        try testing.expect(depth.solo.local.failed());
+        try testing.expect(depth.solo.local.err != error.Unexpected); // the real cause is kept
+        // nothing was written
+        try testing.expectError(error.FileNotFound, std.Io.Dir.cwd().statFile(io, try std.Io.Dir.path.join(a, &.{ out, "extracted/poison.tsv" }), .{}));
+    }
+}

@@ -39,6 +39,7 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             return r.declNames();
         }
     }.go);
+    if (solo.local.failed()) return error.LocalFailure;
 
     const Chunk = struct { k: usize, set: []const []const u8 };
     var chunks: std.ArrayList(Chunk) = .empty;
@@ -58,13 +59,19 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             var r = Rescue.init(x.sctx, x.idx[ch.k], j + 1);
             var good: std.ArrayList([]const u8) = .empty;
             var bad: std.ArrayList([]const u8) = .empty;
+            if (solo.local.failed()) return .{ .good = &.{}, .bad = &.{}, .ok = false };
             (switch (strategy) {
                 .halves => r.bisect(ch.set, &good, &bad),
                 .adaptive, .direct => r.adaptive(ch.set, &good, &bad),
-            }) catch return .{ .good = &.{}, .bad = &.{}, .ok = false };
+            }) catch |e| {
+                // a compile Zig refused never errors here: this is the machine (C9)
+                solo.local.note(r.cx.io, r.path, "searching its decls", e);
+                return .{ .good = &.{}, .bad = &.{}, .ok = false };
+            };
             return .{ .good = good.items, .bad = bad.items, .ok = true };
         }
     }.go);
+    if (solo.local.failed()) return error.LocalFailure;
 
     // merge the chunks per container, in decl order (chunks were cut in order)
     const goods = try a.alloc(std.ArrayList([]const u8), failed.items.len);
@@ -98,14 +105,14 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             var r = Rescue.init(x.sctx, x.idx[k], std.math.maxInt(u32));
             const rows = r.reflect(x.goods[k].items) orelse return null;
             const bad = x.bads[k].items;
-            return .{
-                .status = r.a.print("{s}\t{s}\t{d}", .{ r.path, if (bad.len > 0) "partial" else "resolved", rows.len }) catch return null,
-                .resolved = rows,
-                .poison = null,
-                .decl_poison = bad,
+            const status = r.a.print("{s}\t{s}\t{d}", .{ r.path, if (bad.len > 0) "partial" else "resolved", rows.len }) catch |e| {
+                solo.local.note(r.cx.io, r.path, "recording its status", e);
+                return null;
             };
+            return .{ .status = status, .resolved = rows, .poison = null, .decl_poison = bad };
         }
     }.go);
+    if (solo.local.failed()) return error.LocalFailure;
     for (failed.items, rescued) |i, maybe| if (maybe) |one| {
         results[i] = one;
     };
@@ -197,13 +204,21 @@ const Rescue = struct {
     }
 
     /// The container's decl names as the compiler lists them, or null if that does not compile.
+    /// Null too when this machine fails (recorded in `solo.local`; the sweep then stops).
     fn declNames(r: *Rescue) ?[]const []const u8 {
-        const body = gen.declNamesMain(r.a, r.source(null) catch return null) catch return null;
-        const out = r.compile(.run, body) catch return null;
-        if (out.exit_code != 0) return null;
+        return r.declNamesOrErr() catch |e| {
+            solo.local.note(r.cx.io, r.path, "listing its decls", e);
+            return null;
+        };
+    }
+
+    fn declNamesOrErr(r: *Rescue) !?[]const []const u8 {
+        const body = try gen.declNamesMain(r.a, try r.source(null));
+        const out = try r.compile(.run, body);
+        if (out.exit_code != 0) return null; // the compiler's answer: the names cannot be listed
         var names: std.ArrayList([]const u8) = .empty;
         var lines = std.mem.splitScalar(u8, out.stdout, '\n');
-        while (lines.next()) |ln| if (ln.len > 0) names.append(r.a, ln) catch return null;
+        while (lines.next()) |ln| if (ln.len > 0) try names.append(r.a, ln);
         return names.items;
     }
 
@@ -280,11 +295,19 @@ const Rescue = struct {
     }
 
     /// Reflect `set` (decls that analyse cleanly) in one run: their rows, or null if it fails.
+    /// Null too when this machine fails (recorded in `solo.local`; the sweep then stops).
     fn reflect(r: *Rescue, set: []const []const u8) ?[]const []const u8 {
-        const body = gen.reflectMain(r.a, r.source(set) catch return null) catch return null;
-        const out = r.compile(.run, body) catch return null;
-        if (out.exit_code != 0) return null;
-        return solo.parseRows(r.a, out.stdout, false) catch null;
+        return r.reflectOrErr(set) catch |e| {
+            solo.local.note(r.cx.io, r.path, "reflecting its clean decls", e);
+            return null;
+        };
+    }
+
+    fn reflectOrErr(r: *Rescue, set: []const []const u8) !?[]const []const u8 {
+        const body = try gen.reflectMain(r.a, try r.source(set));
+        const out = try r.compile(.run, body);
+        if (out.exit_code != 0) return null; // the compiler's answer: the container stays poison
+        return try solo.parseRows(r.a, out.stdout, false);
     }
 
     /// Write `body` to a fresh scratch file and compile it.

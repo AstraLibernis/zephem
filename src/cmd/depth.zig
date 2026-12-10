@@ -144,7 +144,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     try w.print("[L5] reflecting {d} container(s) — {s}, {d} lanes, {d}s timeout per compile\n", .{ all_targets.len, engine, jcount, timeout_s });
     if (log != null) solo.compile_log.on = true;
     if (rescue_dump != null) rescue.dump_on = true;
-    const counts = try depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" }), outdir, timeout_s, jcount, mode);
+    const counts = depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" }), outdir, timeout_s, jcount, mode) catch |e| return failedSweep(c, e);
     if (log) |path| {
         var body: std.ArrayList(u8) = .empty;
         try body.appendSlice(a, "phase\thow\titems\twall_ms\texit\tfile\n");
@@ -180,6 +180,14 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     }
 }
 
+/// A sweep that stopped on a failure of this machine (`solo.local`, C5/C9) says so, with the
+/// cause, and exits 3 ("could not run"): it is not a compile error in std, and nothing was
+/// written. Any other error goes on to the one handler in `main`.
+fn failedSweep(c: Ctx, e: anyerror) anyerror {
+    if (e == error.LocalFailure) argv.unavailable(c, "zephem depth: ✗ the sweep stopped: {s} for {s} failed on this machine ({t}); nothing was written. This is not a compile error in std.\n", .{ solo.local.what, solo.local.path, solo.local.err });
+    return e;
+}
+
 /// Lanes when `--jobs` is not given: the CPUs, but at most one per 2 GB of RAM — each lane keeps
 /// a compiler of ~0.5 GB (lab E75: four on an 8 GB tablet peaked at ~2 GB), and this tablet has
 /// hard-stopped under all-core load before.
@@ -208,8 +216,8 @@ fn proveReproducible(c: Ctx, index: rel.Table, kids: Kids, env: toolchain.Env, t
     const values = try valuesFor(a, targets, index);
     const dir_a = try std.Io.Dir.path.join(a, &.{ scratch_root, "check-a" });
     const dir_b = try std.Io.Dir.path.join(a, &.{ scratch_root, "check-b" });
-    _ = try depth.sweep(c, targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "sa" }), dir_a, timeout_s, jcount, mode);
-    _ = try depth.sweep(c, targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "sb" }), dir_b, timeout_s, jcount, mode);
+    _ = depth.sweep(c, targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "sa" }), dir_a, timeout_s, jcount, mode) catch |e| return failedSweep(c, e);
+    _ = depth.sweep(c, targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "sb" }), dir_b, timeout_s, jcount, mode) catch |e| return failedSweep(c, e);
 
     var ok = true;
     for (names, 0..) |name, k| {

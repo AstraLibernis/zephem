@@ -103,12 +103,16 @@ pub fn sweep(
         warm.pool = null;
     };
 
+    solo.local.reset();
     var phases: batch.Phases = .{};
     const results = switch (mode) {
         // the reference path: one `zig run` per container
         .solo => try proc.parMap(One, c.a, jobs, targets.len, sctx, solo.reflectOne),
         .batched => try batch.sweepBatched(c.a, c.io, sctx, jobs, &phases),
     };
+    // a failure of this machine (out of memory, a scratch write, a compiler that cannot start)
+    // stops the sweep before anything is written; `zephem depth` reports its cause (C5, C9)
+    if (solo.local.failed()) return error.LocalFailure;
 
     // rescue the containers a compile error failed (not a timeout): one bad decl must not
     // blank the rest. Results replace the poison in place.

@@ -36,9 +36,9 @@ const One = solo.One;
 const SweepCtx = solo.SweepCtx;
 
 const batch_size = 50;
-/// Containers per run binary (`zephem depth --run-batch N`): each new binary pays a first-launch
-/// scan (~0.6-1.5 s on Windows) besides its build; 200 per binary ran the sample's run phase in
-/// 7.4-7.7 s against 9.7-11.6 s at 50, byte-identical (lab E76, E77).
+/// Containers per run binary (`zephem depth --run-batch N`): each new binary pays a scan on its
+/// first launch on Windows besides its build; 200 per binary ran the sample's run phase faster
+/// than 50, byte-identical (timings in lab E76, E77).
 pub var run_batch: usize = 200;
 
 pub const Phases = struct { probe_ms: u64 = 0, run_ms: u64 = 0 };
@@ -77,6 +77,7 @@ pub fn sweepBatched(a: std.mem.Allocator, io: std.Io, sctx: SweepCtx, jobs: usiz
     std.mem.sort(usize, clean.items, {}, std.sort.asc(usize)); // keep target order within run batches
 
     phases.probe_ms = msSince(io, t);
+    if (solo.local.failed()) return error.LocalFailure;
 
     // 2. run
     t = std.Io.Clock.awake.now(io);
@@ -88,6 +89,7 @@ pub fn sweepBatched(a: std.mem.Allocator, io: std.Io, sctx: SweepCtx, jobs: usiz
     };
 
     phases.run_ms = msSince(io, t);
+    if (solo.local.failed()) return error.LocalFailure;
 
     for (settled, 0..) |ok, i| if (!ok) std.debug.panic("depth: container {d} ({s}) was never settled", .{ i, sctx.targets[i] });
     return results;
@@ -106,17 +108,21 @@ fn chunk(a: std.mem.Allocator, xs: []const usize, size: usize) ![]const []const 
     return out.items;
 }
 
+/// A batch that cannot be built or written on this machine (out of memory, a scratch write) is a
+/// local failure: the sweep stops with its cause (C5; it used to panic the whole process).
 fn probeGroup(cx: BatchCtx, g: usize) []Verdict {
     const a = std.heap.page_allocator; // zsnag:ok — R009: thread-safe per-lane allocator (parMap worker)
     var out: std.ArrayList(Verdict) = .empty;
-    probeSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| std.debug.panic("depth: probe batch {d} failed: {s}", .{ g, @errorName(e) });
+    if (solo.local.failed()) return out.items;
+    probeSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.io, cx.s.targets[cx.groups[g][0]], "probing its batch", e);
     return out.items;
 }
 
 fn runGroup(cx: BatchCtx, g: usize) []Verdict {
     const a = std.heap.page_allocator; // zsnag:ok — R009: thread-safe per-lane allocator (parMap worker)
     var out: std.ArrayList(Verdict) = .empty;
-    runSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| std.debug.panic("depth: run batch {d} failed: {s}", .{ g, @errorName(e) });
+    if (solo.local.failed()) return out.items;
+    runSet(a, cx.s, cx.groups[g], g, 0, &out) catch |e| solo.local.note(cx.s.io, cx.s.targets[cx.groups[g][0]], "running its batch", e);
     return out.items;
 }
 
