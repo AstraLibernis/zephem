@@ -10,7 +10,6 @@ const proc = @import("../proc.zig");
 const gen = @import("gen.zig");
 const norm = @import("norm.zig");
 const solo = @import("solo.zig");
-const warm = @import("warm.zig");
 const util = @import("../util.zig");
 
 const One = solo.One;
@@ -166,12 +165,7 @@ const Rescue = struct {
     /// Analyse-only checks go to a kept-running compiler when the sweep has a pool (`--warm`).
     fn compile(r: *Rescue, how: solo.How, body: []const u8) !proc.Output {
         _ = solo.compiles_rescue.fetchAdd(1, .monotonic);
-        if (how == .analyse) if (warm.pool) |p| {
-            const t = std.Io.Clock.awake.now(r.cx.io);
-            const out = p.check(r.a, r.cx.io, r.cx.zig_exe, body, r.cx.timeout_s, &r.last);
-            if (solo.compile_log.on) solo.compile_log.add(r.cx.io, how, r.last, t, if (out) |o| o.exit_code else |_| -1);
-            return out;
-        };
+        if (how == .analyse) return solo.analyse(r.a, r.cx.io, r.cx.zig_exe, try r.scratch(), body, r.cx.timeout_s, &r.last);
         const file = try r.scratch();
         r.last = file;
         try util.writeFile(r.cx.io, file, body);

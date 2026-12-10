@@ -142,10 +142,9 @@ fn probeSet(a: std.mem.Allocator, s: SweepCtx, set: []const usize, g: usize, dep
         line += nl;
         try w.writer.writeAll(body);
     }
-    const file = try scratchName(a, s, "p", g, depth, set[0]);
-    try util.writeFile(s.io, file, w.written());
+    var file: []const u8 = undefined; // the file compiled: error locations name it
     _ = solo.compiles_probe.fetchAdd(1, .monotonic);
-    const res = solo.compile(a, s.io, s.zig_exe, .analyse, file, s.timeout_s) catch return split(a, s, set, g, depth, out, probeSet);
+    const res = solo.analyse(a, s.io, s.zig_exe, try scratchName(a, s, "p", g, depth, set[0]), w.written(), s.timeout_s, &file) catch return split(a, s, set, g, depth, out, probeSet);
     if (res.exit_code == 0) {
         for (set) |i| try out.append(a, .{ .i = i, .what = .clean });
         return;

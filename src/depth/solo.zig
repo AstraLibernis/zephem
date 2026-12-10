@@ -11,6 +11,7 @@ const proc = @import("../proc.zig");
 const gen = @import("gen.zig");
 const norm = @import("norm.zig");
 const util = @import("../util.zig");
+const warm = @import("warm.zig");
 
 /// One container's verdict. Slices are page_allocator-owned (built on a worker thread).
 pub const One = struct {
@@ -62,8 +63,23 @@ pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, 
         .run => proc.runTimed(a, io, &.{ zig_exe, "run", file }, timeout_s),
         .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", file }, timeout_s),
     };
-    if (compile_log.on) compile_log.add(io, how, file, t, if (out) |o| o.exit_code else |_| -1);
+    if (compile_log.on) compile_log.add(io, how, file, null, t, if (out) |o| o.exit_code else |_| -1);
     return out;
+}
+
+/// Analyse `body` (no binary): on a kept-running compiler when the sweep has a pool (`--warm`),
+/// else written to `name` and compiled fresh. `used` is set to the file actually compiled —
+/// the one the compiler's error locations name.
+pub fn analyse(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, name: []const u8, body: []const u8, timeout_s: u32, used: *[]const u8) !proc.Output {
+    if (warm.pool) |p| {
+        const t = std.Io.Clock.awake.now(io);
+        const out = p.check(a, io, zig_exe, body, timeout_s, used);
+        if (compile_log.on) compile_log.add(io, .analyse, name, body, t, if (out) |o| o.exit_code else |_| -1);
+        return out;
+    }
+    used.* = name;
+    try util.writeFile(io, name, body);
+    return compile(a, io, zig_exe, .analyse, name, timeout_s);
 }
 
 /// The compile log (`zephem depth --log FILE`), an instrument for the sweep study: one line per
@@ -76,15 +92,19 @@ pub const Log = struct {
     mutex: std.Io.Mutex = .init,
     lines: std.ArrayList(u8) = .empty,
 
-    pub fn add(l: *Log, io: std.Io, how: How, file: []const u8, start: std.Io.Timestamp, exit: i64) void {
+    /// `name` is the scratch name that says the phase; `src` the compiled source (read from
+    /// `name` when null — a warm check writes its compiler's root file instead, which another
+    /// lane may already have rewritten).
+    pub fn add(l: *Log, io: std.Io, how: How, name: []const u8, src_in: ?[]const u8, start: std.Io.Timestamp, exit: i64) void {
         const ms = @divTrunc(start.durationTo(std.Io.Clock.awake.now(io)).nanoseconds, std.time.ns_per_ms);
-        const base = std.Io.Dir.path.basename(file);
+        const base = std.Io.Dir.path.basename(name);
         const dashes = std.mem.count(u8, base, "-");
         const phase = if (std.mem.startsWith(u8, base, "p-")) "probe" else if (std.mem.startsWith(u8, base, "x-")) "rescue" else if (dashes == 1) "solo" else "run";
         const a = std.heap.page_allocator; // zsnag:ok — R009: called from any lane; the log outlives the sweep
         var items: usize = 1;
-        if (std.Io.Dir.cwd().readFileAlloc(io, file, a, .unlimited)) |src| {
-            defer a.free(src);
+        const read = if (src_in == null) std.Io.Dir.cwd().readFileAlloc(io, name, a, .unlimited) catch null else null;
+        defer if (read) |r| a.free(r);
+        if (src_in orelse read) |src| {
             const n = std.mem.count(u8, src, "\nexport fn ") + std.mem.count(u8, src, "#zephem-target");
             if (n > 0) items = n;
             // a rescue compile analyses or reflects the decls named in its ONLY list
@@ -92,7 +112,7 @@ pub const Log = struct {
                 const end = std.mem.findScalarPos(u8, src, k, '\n') orelse src.len;
                 items = std.mem.count(u8, src[k..end], "\"") / 2;
             }
-        } else |_| {}
+        }
         l.mutex.lockUncancelable(io);
         defer l.mutex.unlock(io);
         l.lines.print(a, "{s}\t{s}\t{d}\t{d}\t{d}\t{s}\n", .{ phase, @tagName(how), items, ms, exit, base }) catch {}; // zsnag:ok — an instrument line lost to OOM must not stop the sweep

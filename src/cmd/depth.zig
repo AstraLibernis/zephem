@@ -45,8 +45,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\  --solo     the reference sweep: one `zig run` per container (minutes); produces
         \\             byte-identical datasets, kept to re-prove the batched one
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
-        \\  --warm     the rescue's analyse checks go to one kept-running compiler per lane
-        \\             (experimental: lab E74)
+        \\  --warm     the probe's and rescue's analyse checks go to one kept-running compiler
+        \\             per lane (experimental: lab E75)
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;
