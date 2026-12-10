@@ -41,7 +41,7 @@ reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snap
 --- stdout
 [forward]  scanning <zig-lib>\std\std.zig  (zig 0.17.1, depth 24)
            rows: 88479   files: 533   private: 9080
-[attrs]    190535 rows — doc 15911 · sig 12832 · value 44745 · example 1938
+[attrs]    190631 rows — doc 15911 · sig 12832 · value 44745 · example 1938 · paramdoc 96
 [builtins] 128 builtins — 124 documented in langref · 19 with an example
 [backward] re-reading the datasets — must reconcile...
 build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
@@ -61,7 +61,7 @@ index:      6441 containers
   ✓ every line and span a number
   ✓ every block is exactly its container's subtree
   ✓ root span == total rows
-attrs:      190535 rows
+attrs:      190631 rows
   ✓ every attr keys onto a real node
   ✓ every attr a known kind (doc/sig/value/type/when/loc/example/mod/errmember)
   ✓ every single-valued attr at most once per node
@@ -75,8 +75,8 @@ VERDICT: ✓ all integrity checks pass
 === git-status data
 === hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
 0afd4b5e8e82444a99cd1bfa7068abdfb50368310f142d92698ca4177a21e408  data/std-windows/PINNED
-0dc536a05964ddd3fafd727a0dad8b1e7eff9c0b499ee77167b57d396ff36325  data/std-windows/SHA256SUMS
-6e9057233e52ed828baa7db7e78b5914eac4e292bbee1c691afe40513acb2103  data/std-windows/extracted/attrs.tsv
+436338e41a6a95235325684e0e7cbe55ef59e426f374274eb1d4b784decf5302  data/std-windows/SHA256SUMS
+4a91edd546916a08fbd3a23e10e50e6c899fc81edd3880031cf3a97e26824897  data/std-windows/extracted/attrs.tsv
 0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std-windows/extracted/builtins.tsv
 d10b217d7ee5cadebaf633a02f8667cfe70e86d76208a0858334b264482babad  data/std-windows/extracted/edges.tsv
 df2eee4d72404c300d8e8ee1f42e9972434be03050192a3584a74b1e9b05b4c8  data/std-windows/extracted/nodes.tsv
