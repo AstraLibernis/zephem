@@ -2,6 +2,7 @@
 # parse all of std. The committed map and docs must come back unchanged (git-status empty,
 # hashes as before); data/deps is built from the fixture and deleted at the end.
 run docs --check
+run datasheet --check
 run docs
 git-status data docs README.md PLAN.md parse/README.md reflect/README.md
 run std --check

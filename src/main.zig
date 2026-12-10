@@ -16,6 +16,7 @@ const cmd_docs = @import("docs.zig");
 const cmd_lookup = @import("lookup.zig");
 const cmd_test = @import("cmd/test.zig");
 const cmd_deps = @import("cmd/deps.zig");
+const cmd_datasheet = @import("cmd/datasheet.zig");
 const zlook = @import("zlook.zig");
 const zmap = @import("zmap.zig");
 const Outcome = @import("query.zig").Outcome;
@@ -27,6 +28,7 @@ const usage =
     \\  std        regenerate the core std map (parse + index + verify + manifest)
     \\  depth      run the L5 reflection sweep (slow)
     \\  overlays   rebuild the derived overlays
+    \\  datasheet  write the map's datasheet: every declaration, one page per module
     \\  docs       regenerate the markdown docs from templates/
     \\  deps       map a project's dependencies so look/map cover them
     \\  lookup     bake the denormalized lookup table zlook searches
@@ -57,6 +59,7 @@ fn dispatch(c: Ctx, cmd: []const u8, rest: []const []const u8) !void {
     if (std.mem.eql(u8, cmd, "depth")) return cmd_depth.run(c, rest);
     if (std.mem.eql(u8, cmd, "overlays")) return cmd_overlays.run(c, rest);
     if (std.mem.eql(u8, cmd, "docs")) return cmd_docs.run(c, rest);
+    if (std.mem.eql(u8, cmd, "datasheet")) return cmd_datasheet.run(c, rest);
     if (std.mem.eql(u8, cmd, "lookup")) return cmd_lookup.run(c, rest);
     if (std.mem.eql(u8, cmd, "deps")) return cmd_deps.run(c, rest);
     if (std.mem.eql(u8, cmd, "look")) return runWithStdout(c, zlook.run, rest);

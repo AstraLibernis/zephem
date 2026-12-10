@@ -20,6 +20,19 @@ pub fn match(id: []const u8) []const u8 {
     return "named";
 }
 
+/// The datasheet's `related` label for a type the compiler reports: `primitive` (`u8`,
+/// `usize`, `c_int`, `anyopaque`, …), `error set`, `anonymous` (a struct/enum/union/opaque with
+/// no name of its own), `shape` or `named` (see `match`). Every type gets one; it describes the
+/// type Zig reported and never replaces it.
+pub fn related(id: []const u8) []const u8 {
+    if (std.mem.startsWith(u8, id, "error{")) return "error set";
+    inline for (.{ "__struct", "__enum", "__union", "__opaque" }) |m| {
+        if (std.mem.find(u8, id, m) != null) return "anonymous";
+    }
+    if (isPrimitiveId(id)) return "primitive";
+    return match(id);
+}
+
 /// A nominal/relocatable identity worth deduping — excludes bare primitives, error sets, anon markers.
 pub fn nominal(id: []const u8) bool {
     if (std.mem.startsWith(u8, id, "error{")) return false;

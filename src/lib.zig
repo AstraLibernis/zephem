@@ -25,3 +25,4 @@ pub const verify_std = @import("verify/std.zig");
 pub const verify_depth = @import("verify/depth.zig");
 pub const derive_index = @import("derive");
 pub const canon = @import("overlays/canon.zig");
+pub const datasheet = @import("datasheet.zig");

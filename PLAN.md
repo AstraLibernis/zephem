@@ -270,7 +270,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| R4 | The datasheet: table, module pages, `canon` column | (D2 done, E66; G17 done, E67) | `lookup.zig`, a page writer, `docs.zig` |
+| R4 | The datasheet: table, module pages, `canon` column | (D2 done, E66; G17 done, E67; `zephem datasheet` built, E68) — left: retire `canon.tsv`, the pages over GitHub's display size | `lookup.zig`, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |

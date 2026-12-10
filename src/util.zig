@@ -49,6 +49,7 @@ pub fn replaceAll(a: std.mem.Allocator, hay: []const u8, needle: []const u8, wit
 const path_text = @import("parse").text;
 pub const dottedParent = path_text.dottedParent;
 pub const lastSeg = path_text.lastSeg;
+pub const parent = path_text.parent;
 pub const pathDepth = path_text.pathDepth;
 
 /// A ✓ / ✗ marker for the reproducibility `--check` reports.

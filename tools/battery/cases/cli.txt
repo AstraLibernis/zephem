@@ -14,6 +14,7 @@ run overlays --help
 run docs -h
 run docs --help
 run deps -h
+run datasheet -h
 run deps --help
 run lookup -h
 run lookup --help
@@ -36,6 +37,7 @@ run test extra
 run lookup --bogus
 run overlays --bogus
 run deps --bogus
+run datasheet --bogus
 run deps a b
 run deps no/such/dir
 run depth --only --commit
