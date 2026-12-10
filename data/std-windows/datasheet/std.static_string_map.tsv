@@ -1,0 +1,26 @@
+path	kind	signature	source	status	summary
+std.static_string_map	ns	static_string_map	std.zig:76	verified	
+std.static_string_map.StaticStringMap	fn	fn StaticStringMap(comptime V: type) type	static_string_map.zig:7	verified	Static string map optimized for small sets of disparate string keys.
+std.static_string_map.defaultEql	fn	fn defaultEql(a: []const u8, b: []const u8) bool	static_string_map.zig:13	verified	Like `std.mem.eql`, but takes advantage of the fact that the lengths of `a` and `b` are known to be equal.
+std.static_string_map.eqlAsciiIgnoreCase	fn	fn eqlAsciiIgnoreCase(a: []const u8, b: []const u8) bool	static_string_map.zig:23	verified	Like `std.ascii.eqlIgnoreCase` but takes advantage of the fact that the lengths of `a` and `b` are known to be equal.
+std.static_string_map.StaticStringMapWithEql	fn	fn StaticStringMapWithEql( comptime V: type, comptime eql: fn (a: []const u8, b: []const u8) bool, ) type	static_string_map.zig:35	verified	StaticStringMap, but accepts an equality function (`eql`).
+std.static_string_map.StaticStringMapWithEql()	struct		static_string_map.zig:39	unchecked here	
+std.static_string_map.StaticStringMapWithEql().kvs	field	*const KVs	static_string_map.zig:40	unchecked here	
+std.static_string_map.StaticStringMapWithEql().len_indexes	field	[*]const u32	static_string_map.zig:41	unchecked here	
+std.static_string_map.StaticStringMapWithEql().len_indexes_len	field	u32	static_string_map.zig:42	unchecked here	
+std.static_string_map.StaticStringMapWithEql().min_len	field	u32	static_string_map.zig:43	unchecked here	
+std.static_string_map.StaticStringMapWithEql().max_len	field	u32	static_string_map.zig:44	unchecked here	
+std.static_string_map.StaticStringMapWithEql().KV	struct		static_string_map.zig:46	unchecked here	
+std.static_string_map.StaticStringMapWithEql().KV.key	field	[]const u8	static_string_map.zig:47	unchecked here	
+std.static_string_map.StaticStringMapWithEql().KV.value	field	V	static_string_map.zig:48	unchecked here	
+std.static_string_map.StaticStringMapWithEql().initComptime	fn	fn initComptime(comptime kvs_list: anytype) Self	static_string_map.zig:71	unchecked here	Returns a map backed by static, comptime allocated memory.
+std.static_string_map.StaticStringMapWithEql().initEnum	fn	fn initEnum() Self	static_string_map.zig:106	unchecked here	Returns a map backed by static, comptime allocated memory.
+std.static_string_map.StaticStringMapWithEql().init	fn	fn init(kvs_list: anytype, allocator: mem.Allocator) !Self	static_string_map.zig:152	unchecked here	Returns a map backed by memory allocated with `allocator`.
+std.static_string_map.StaticStringMapWithEql().deinit	fn	fn deinit(self: Self, allocator: mem.Allocator) void	static_string_map.zig:180	unchecked here	this method should only be used with init() and not with initComptime().
+std.static_string_map.StaticStringMapWithEql().has	fn	fn has(self: Self, str: []const u8) bool	static_string_map.zig:232	unchecked here	Checks if the map has a value for the key.
+std.static_string_map.StaticStringMapWithEql().get	fn	fn get(self: Self, str: []const u8) ?V	static_string_map.zig:237	unchecked here	Returns the value for the key if any, else null.
+std.static_string_map.StaticStringMapWithEql().getIndex	fn	fn getIndex(self: Self, str: []const u8) ?usize	static_string_map.zig:247	unchecked here	Returns the index corresponding to the `str` within the generated `kvs`, or `null` if `str` was not found.
+std.static_string_map.StaticStringMapWithEql().getLongestPrefix	fn	fn getLongestPrefix(self: Self, str: []const u8) ?KV	static_string_map.zig:274	unchecked here	Returns the key-value pair where key is the longest prefix of `str` else null.
+std.static_string_map.StaticStringMapWithEql().getLongestPrefixIndex	fn	fn getLongestPrefixIndex(self: Self, str: []const u8) ?usize	static_string_map.zig:293	unchecked here	Returns the index within the generated `kvs` corresponding to the key-value pair where key is the longest prefix of `str`, or `null` if no such key-value pair was found.
+std.static_string_map.StaticStringMapWithEql().keys	fn	fn keys(self: Self) []const []const u8	static_string_map.zig:310	unchecked here	Returns the slice of keys from the generated `kvs`, which may be in a different order than the input `kvs_list`.
+std.static_string_map.StaticStringMapWithEql().values	fn	fn values(self: Self) []const V	static_string_map.zig:317	unchecked here	Returns the slice of values from the generated `kvs`, which may be in a different order than the input `kvs_list`.

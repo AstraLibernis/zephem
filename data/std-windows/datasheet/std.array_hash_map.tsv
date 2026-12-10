@@ -1,0 +1,149 @@
+path	kind	signature	source	status	summary
+std.array_hash_map	ns	array_hash_map	std.zig:64	verified	
+std.array_hash_map.Auto	fn	fn Auto(comptime K: type, comptime V: type) type	array_hash_map.zig:15	verified	An `ArrayHashMap` with default hash and equal functions.
+std.array_hash_map.String	fn	fn String(comptime V: type) type	array_hash_map.zig:20	verified	An `ArrayHashMap` with strings as keys.
+std.array_hash_map.StringContext	struct	array_hash_map.StringContext	array_hash_map.zig:24	verified	
+std.array_hash_map.StringContext.hash	fn	fn hash(self: @This(), s: []const u8) u32	array_hash_map.zig:25	verified	
+std.array_hash_map.StringContext.eql	fn	fn eql(self: @This(), a: []const u8, b: []const u8, b_index: usize) bool	array_hash_map.zig:29	verified	
+std.array_hash_map.eqlString	fn	fn eqlString(a: []const u8, b: []const u8) bool	array_hash_map.zig:36	verified	
+std.array_hash_map.hashString	fn	fn hashString(s: []const u8) u32	array_hash_map.zig:40	verified	
+std.array_hash_map.ArrayHashMap	alias	= std.array_hash_map.Custom	array_hash_map.zig:45	deprecated	Deprecated; use `Custom`.
+std.array_hash_map.Custom	fn	fn Custom( comptime K: type, comptime V: type, comptime Context: type, comptime store_hash: bool, ) type	array_hash_map.zig:70	verified	A hash table of keys and values, each stored sequentially.
+std.array_hash_map.Custom()	struct		array_hash_map.zig:87	unchecked here	
+std.array_hash_map.Custom().entries	field	DataList	array_hash_map.zig:90	unchecked here	It is permitted to access this field directly.
+std.array_hash_map.Custom().index_header	field	?*IndexHeader	array_hash_map.zig:96	unchecked here	When entries length is less than `linear_scan_max`, this remains `null`.
+std.array_hash_map.Custom().pointer_stability	field	std.debug.SafetyLock	array_hash_map.zig:99	unchecked here	Used to detect memory safety violations.
+std.array_hash_map.Custom().empty	const	Self	array_hash_map.zig:102	unchecked here	A map containing no keys or values.
+std.array_hash_map.Custom().Entry	struct		array_hash_map.zig:111	unchecked here	Modifying the key is allowed only if it does not change the hash.
+std.array_hash_map.Custom().Entry.key_ptr	field	*K	array_hash_map.zig:112	unchecked here	
+std.array_hash_map.Custom().Entry.value_ptr	field	*V	array_hash_map.zig:113	unchecked here	
+std.array_hash_map.Custom().KV	struct		array_hash_map.zig:117	unchecked here	A KV pair which has been copied out of the backing store
+std.array_hash_map.Custom().KV.key	field	K	array_hash_map.zig:118	unchecked here	
+std.array_hash_map.Custom().KV.value	field	V	array_hash_map.zig:119	unchecked here	
+std.array_hash_map.Custom().Data	struct		array_hash_map.zig:123	unchecked here	The Data type used for the MultiArrayList backing this map
+std.array_hash_map.Custom().Data.hash	field	Hash	array_hash_map.zig:124	unchecked here	
+std.array_hash_map.Custom().Data.key	field	K	array_hash_map.zig:125	unchecked here	
+std.array_hash_map.Custom().Data.value	field	V	array_hash_map.zig:126	unchecked here	
+std.array_hash_map.Custom().DataList	const	std.MultiArrayList(Data)	array_hash_map.zig:130	unchecked here	The MultiArrayList type backing this map
+std.array_hash_map.Custom().Hash	const	if (store_hash) u32 else void	array_hash_map.zig:133	unchecked here	The stored hash type, either u32 or void.
+std.array_hash_map.Custom().Hash.[then]	alias	= u32	array_hash_map.zig:133	unchecked here	
+std.array_hash_map.Custom().Hash.[else]	alias	= void	array_hash_map.zig:133	unchecked here	
+std.array_hash_map.Custom().GetOrPutResult	struct		array_hash_map.zig:142	unchecked here	getOrPut variants return this structure, with pointers to the backing store and a flag to indicate whether an existing entry was found.
+std.array_hash_map.Custom().GetOrPutResult.key_ptr	field	*K	array_hash_map.zig:143	unchecked here	
+std.array_hash_map.Custom().GetOrPutResult.value_ptr	field	*V	array_hash_map.zig:144	unchecked here	
+std.array_hash_map.Custom().GetOrPutResult.found_existing	field	bool	array_hash_map.zig:145	unchecked here	
+std.array_hash_map.Custom().GetOrPutResult.index	field	usize	array_hash_map.zig:146	unchecked here	
+std.array_hash_map.Custom().init	fn	fn init(gpa: Allocator, key_list: []const K, value_list: []const V) Oom!Self	array_hash_map.zig:167	unchecked here	
+std.array_hash_map.Custom().reinit	fn	fn reinit(self: *Self, gpa: Allocator, key_list: []const K, value_list: []const V) Oom!void	array_hash_map.zig:175	unchecked here	An empty `value_list` may be passed, in which case the values array becomes `undefined`.
+std.array_hash_map.Custom().deinit	fn	fn deinit(self: *Self, gpa: Allocator) void	array_hash_map.zig:190	unchecked here	Frees the backing allocation and leaves the map in an undefined state.
+std.array_hash_map.Custom().lockPointers	fn	fn lockPointers(self: *Self) void	array_hash_map.zig:208	unchecked here	Puts the hash map into a state where any method call that would cause an existing key or value pointer to become invalidated will instead trigger an assertion.
+std.array_hash_map.Custom().unlockPointers	fn	fn unlockPointers(self: *Self) void	array_hash_map.zig:213	unchecked here	Undoes one call to `lockPointers`.
+std.array_hash_map.Custom().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	array_hash_map.zig:218	unchecked here	Clears the map but retains the backing allocation for future use.
+std.array_hash_map.Custom().clearAndFree	fn	fn clearAndFree(self: *Self, gpa: Allocator) void	array_hash_map.zig:233	unchecked here	Clears the map and releases the backing allocation
+std.array_hash_map.Custom().count	fn	fn count(self: Self) usize	array_hash_map.zig:245	unchecked here	Returns the number of KV pairs stored in this map.
+std.array_hash_map.Custom().keys	fn	fn keys(self: Self) []K	array_hash_map.zig:253	unchecked here	Returns the backing array of keys in this map.
+std.array_hash_map.Custom().values	fn	fn values(self: Self) []V	array_hash_map.zig:259	unchecked here	Returns the backing array of values in this map.
+std.array_hash_map.Custom().iterator	fn	fn iterator(self: Self) Iterator	array_hash_map.zig:265	unchecked here	Returns an iterator over the pairs in this map.
+std.array_hash_map.Custom().Iterator	struct		array_hash_map.zig:273	unchecked here	
+std.array_hash_map.Custom().Iterator.keys	field	[*]K	array_hash_map.zig:274	unchecked here	
+std.array_hash_map.Custom().Iterator.values	field	[*]V	array_hash_map.zig:275	unchecked here	
+std.array_hash_map.Custom().Iterator.len	field	u32	array_hash_map.zig:276	unchecked here	
+std.array_hash_map.Custom().Iterator.index	field	u32	array_hash_map.zig:277	unchecked here	
+std.array_hash_map.Custom().Iterator.next	fn	fn next(it: *Iterator) ?Entry	array_hash_map.zig:279	unchecked here	
+std.array_hash_map.Custom().Iterator.reset	fn	fn reset(it: *Iterator) void	array_hash_map.zig:290	unchecked here	Reset the iterator to the initial index
+std.array_hash_map.Custom().getOrPut	fn	fn getOrPut(self: *Self, gpa: Allocator, key: K) Oom!GetOrPutResult	array_hash_map.zig:301	unchecked here	If key exists this function cannot fail.
+std.array_hash_map.Custom().getOrPutContext	fn	fn getOrPutContext(self: *Self, gpa: Allocator, key: K, ctx: Context) Oom!GetOrPutResult	array_hash_map.zig:306	unchecked here	
+std.array_hash_map.Custom().getOrPutAdapted	fn	fn getOrPutAdapted(self: *Self, gpa: Allocator, key: anytype, key_ctx: anytype) Oom!GetOrPutResult	array_hash_map.zig:313	unchecked here	
+std.array_hash_map.Custom().getOrPutContextAdapted	fn	fn getOrPutContextAdapted(self: *Self, gpa: Allocator, key: anytype, key_ctx: anytype, ctx: Context) Oom!GetOrPutResult	array_hash_map.zig:318	unchecked here	
+std.array_hash_map.Custom().getOrPutAssumeCapacity	fn	fn getOrPutAssumeCapacity(self: *Self, key: K) GetOrPutResult	array_hash_map.zig:340	unchecked here	If there is an existing item with `key`, then the result `Entry` pointer points to it, and found_existing is true.
+std.array_hash_map.Custom().getOrPutAssumeCapacityContext	fn	fn getOrPutAssumeCapacityContext(self: *Self, key: K, ctx: Context) GetOrPutResult	array_hash_map.zig:345	unchecked here	
+std.array_hash_map.Custom().getOrPutAssumeCapacityAdapted	fn	fn getOrPutAssumeCapacityAdapted(self: *Self, key: anytype, ctx: anytype) GetOrPutResult	array_hash_map.zig:359	unchecked here	If there is an existing item with `key`, then the result `Entry` pointers point to it, and found_existing is true.
+std.array_hash_map.Custom().getOrPutValue	fn	fn getOrPutValue(self: *Self, gpa: Allocator, key: K, value: V) Oom!GetOrPutResult	array_hash_map.zig:396	unchecked here	
+std.array_hash_map.Custom().getOrPutValueContext	fn	fn getOrPutValueContext(self: *Self, gpa: Allocator, key: K, value: V, ctx: Context) Oom!GetOrPutResult	array_hash_map.zig:401	unchecked here	
+std.array_hash_map.Custom().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, gpa: Allocator, new_capacity: usize) Oom!void	array_hash_map.zig:412	unchecked here	Increases capacity, guaranteeing that insertions up until the `expected_count` will not cause an allocation, and therefore cannot fail.
+std.array_hash_map.Custom().ensureTotalCapacityContext	fn	fn ensureTotalCapacityContext(self: *Self, gpa: Allocator, new_capacity: usize, ctx: Context) Oom!void	array_hash_map.zig:417	unchecked here	
+std.array_hash_map.Custom().ensureUnusedCapacity	fn	fn ensureUnusedCapacity( self: *Self, gpa: Allocator, additional_capacity: usize, ) Oom!void	array_hash_map.zig:436	unchecked here	Increases capacity, guaranteeing that insertions up until `additional_count` **more** items will not cause an allocation, and therefore cannot fail.
+std.array_hash_map.Custom().ensureUnusedCapacityContext	fn	fn ensureUnusedCapacityContext( self: *Self, gpa: Allocator, additional_capacity: usize, ctx: Context, ) Oom!void	array_hash_map.zig:445	unchecked here	
+std.array_hash_map.Custom().capacity	fn	fn capacity(self: Self) usize	array_hash_map.zig:456	unchecked here	Returns the number of total elements which may be present before it is no longer guaranteed that no allocations will be performed.
+std.array_hash_map.Custom().put	fn	fn put(self: *Self, gpa: Allocator, key: K, value: V) Oom!void	array_hash_map.zig:465	unchecked here	Clobbers any existing data.
+std.array_hash_map.Custom().putContext	fn	fn putContext(self: *Self, gpa: Allocator, key: K, value: V, ctx: Context) Oom!void	array_hash_map.zig:470	unchecked here	
+std.array_hash_map.Custom().putNoClobber	fn	fn putNoClobber(self: *Self, gpa: Allocator, key: K, value: V) Oom!void	array_hash_map.zig:477	unchecked here	Inserts a key-value pair into the hash map, asserting that no previous entry with the same key is already present
+std.array_hash_map.Custom().putNoClobberContext	fn	fn putNoClobberContext(self: *Self, gpa: Allocator, key: K, value: V, ctx: Context) Oom!void	array_hash_map.zig:482	unchecked here	
+std.array_hash_map.Custom().putAssumeCapacity	fn	fn putAssumeCapacity(self: *Self, key: K, value: V) void	array_hash_map.zig:491	unchecked here	Asserts there is enough capacity to store the new key-value pair.
+std.array_hash_map.Custom().putAssumeCapacityContext	fn	fn putAssumeCapacityContext(self: *Self, key: K, value: V, ctx: Context) void	array_hash_map.zig:496	unchecked here	
+std.array_hash_map.Custom().putAssumeCapacityNoClobber	fn	fn putAssumeCapacityNoClobber(self: *Self, key: K, value: V) void	array_hash_map.zig:504	unchecked here	Asserts there is enough capacity to store the new key-value pair.
+std.array_hash_map.Custom().putAssumeCapacityNoClobberContext	fn	fn putAssumeCapacityNoClobberContext(self: *Self, key: K, value: V, ctx: Context) void	array_hash_map.zig:509	unchecked here	
+std.array_hash_map.Custom().fetchPut	fn	fn fetchPut(self: *Self, gpa: Allocator, key: K, value: V) Oom!?KV	array_hash_map.zig:516	unchecked here	Inserts a new `Entry` into the hash map, returning the previous one, if any.
+std.array_hash_map.Custom().fetchPutContext	fn	fn fetchPutContext(self: *Self, gpa: Allocator, key: K, value: V, ctx: Context) Oom!?KV	array_hash_map.zig:521	unchecked here	
+std.array_hash_map.Custom().fetchPutAssumeCapacity	fn	fn fetchPutAssumeCapacity(self: *Self, key: K, value: V) ?KV	array_hash_map.zig:536	unchecked here	Inserts a new `Entry` into the hash map, returning the previous one, if any.
+std.array_hash_map.Custom().fetchPutAssumeCapacityContext	fn	fn fetchPutAssumeCapacityContext(self: *Self, key: K, value: V, ctx: Context) ?KV	array_hash_map.zig:541	unchecked here	
+std.array_hash_map.Custom().getEntry	fn	fn getEntry(self: Self, key: K) ?Entry	array_hash_map.zig:555	unchecked here	Finds pointers to the key and value storage associated with a key.
+std.array_hash_map.Custom().getEntryContext	fn	fn getEntryContext(self: Self, key: K, ctx: Context) ?Entry	array_hash_map.zig:560	unchecked here	
+std.array_hash_map.Custom().getEntryAdapted	fn	fn getEntryAdapted(self: Self, key: anytype, ctx: anytype) ?Entry	array_hash_map.zig:563	unchecked here	
+std.array_hash_map.Custom().getIndex	fn	fn getIndex(self: Self, key: K) ?usize	array_hash_map.zig:573	unchecked here	Finds the index in the `entries` array where a key is stored
+std.array_hash_map.Custom().getIndexContext	fn	fn getIndexContext(self: Self, key: K, ctx: Context) ?usize	array_hash_map.zig:578	unchecked here	
+std.array_hash_map.Custom().getIndexAdapted	fn	fn getIndexAdapted(self: Self, key: anytype, ctx: anytype) ?usize	array_hash_map.zig:581	unchecked here	
+std.array_hash_map.Custom().get	fn	fn get(self: Self, key: K) ?V	array_hash_map.zig:608	unchecked here	Find the value associated with a key
+std.array_hash_map.Custom().getContext	fn	fn getContext(self: Self, key: K, ctx: Context) ?V	array_hash_map.zig:613	unchecked here	
+std.array_hash_map.Custom().getAdapted	fn	fn getAdapted(self: Self, key: anytype, ctx: anytype) ?V	array_hash_map.zig:616	unchecked here	
+std.array_hash_map.Custom().getPtr	fn	fn getPtr(self: Self, key: K) ?*V	array_hash_map.zig:622	unchecked here	Find a pointer to the value associated with a key
+std.array_hash_map.Custom().getPtrContext	fn	fn getPtrContext(self: Self, key: K, ctx: Context) ?*V	array_hash_map.zig:627	unchecked here	
+std.array_hash_map.Custom().getPtrAdapted	fn	fn getPtrAdapted(self: Self, key: anytype, ctx: anytype) ?*V	array_hash_map.zig:630	unchecked here	
+std.array_hash_map.Custom().getKey	fn	fn getKey(self: Self, key: K) ?K	array_hash_map.zig:636	unchecked here	Find the actual key associated with an adapted key
+std.array_hash_map.Custom().getKeyContext	fn	fn getKeyContext(self: Self, key: K, ctx: Context) ?K	array_hash_map.zig:641	unchecked here	
+std.array_hash_map.Custom().getKeyAdapted	fn	fn getKeyAdapted(self: Self, key: anytype, ctx: anytype) ?K	array_hash_map.zig:644	unchecked here	
+std.array_hash_map.Custom().getKeyPtr	fn	fn getKeyPtr(self: Self, key: K) ?*K	array_hash_map.zig:650	unchecked here	Find a pointer to the actual key associated with an adapted key
+std.array_hash_map.Custom().getKeyPtrContext	fn	fn getKeyPtrContext(self: Self, key: K, ctx: Context) ?*K	array_hash_map.zig:655	unchecked here	
+std.array_hash_map.Custom().getKeyPtrAdapted	fn	fn getKeyPtrAdapted(self: Self, key: anytype, ctx: anytype) ?*K	array_hash_map.zig:658	unchecked here	
+std.array_hash_map.Custom().contains	fn	fn contains(self: Self, key: K) bool	array_hash_map.zig:664	unchecked here	Check whether a key is stored in the map
+std.array_hash_map.Custom().containsContext	fn	fn containsContext(self: Self, key: K, ctx: Context) bool	array_hash_map.zig:669	unchecked here	
+std.array_hash_map.Custom().containsAdapted	fn	fn containsAdapted(self: Self, key: anytype, ctx: anytype) bool	array_hash_map.zig:672	unchecked here	
+std.array_hash_map.Custom().fetchSwapRemove	fn	fn fetchSwapRemove(self: *Self, key: K) ?KV	array_hash_map.zig:680	unchecked here	If there is an `Entry` with a matching key, it is deleted from the hash map, and then returned from this function.
+std.array_hash_map.Custom().fetchSwapRemoveContext	fn	fn fetchSwapRemoveContext(self: *Self, key: K, ctx: Context) ?KV	array_hash_map.zig:685	unchecked here	
+std.array_hash_map.Custom().fetchSwapRemoveAdapted	fn	fn fetchSwapRemoveAdapted(self: *Self, key: anytype, ctx: anytype) ?KV	array_hash_map.zig:688	unchecked here	
+std.array_hash_map.Custom().fetchSwapRemoveContextAdapted	fn	fn fetchSwapRemoveContextAdapted(self: *Self, key: anytype, key_ctx: anytype, ctx: Context) ?KV	array_hash_map.zig:693	unchecked here	
+std.array_hash_map.Custom().fetchOrderedRemove	fn	fn fetchOrderedRemove(self: *Self, key: K) ?KV	array_hash_map.zig:704	unchecked here	If there is an `Entry` with a matching key, it is deleted from the hash map, and then returned from this function.
+std.array_hash_map.Custom().fetchOrderedRemoveContext	fn	fn fetchOrderedRemoveContext(self: *Self, key: K, ctx: Context) ?KV	array_hash_map.zig:709	unchecked here	
+std.array_hash_map.Custom().fetchOrderedRemoveAdapted	fn	fn fetchOrderedRemoveAdapted(self: *Self, key: anytype, ctx: anytype) ?KV	array_hash_map.zig:712	unchecked here	
+std.array_hash_map.Custom().fetchOrderedRemoveContextAdapted	fn	fn fetchOrderedRemoveContextAdapted(self: *Self, key: anytype, key_ctx: anytype, ctx: Context) ?KV	array_hash_map.zig:717	unchecked here	
+std.array_hash_map.Custom().swapRemove	fn	fn swapRemove(self: *Self, key: K) bool	array_hash_map.zig:728	unchecked here	If there is an `Entry` with a matching key, it is deleted from the hash map.
+std.array_hash_map.Custom().swapRemoveContext	fn	fn swapRemoveContext(self: *Self, key: K, ctx: Context) bool	array_hash_map.zig:733	unchecked here	
+std.array_hash_map.Custom().swapRemoveAdapted	fn	fn swapRemoveAdapted(self: *Self, key: anytype, ctx: anytype) bool	array_hash_map.zig:736	unchecked here	
+std.array_hash_map.Custom().swapRemoveContextAdapted	fn	fn swapRemoveContextAdapted(self: *Self, key: anytype, key_ctx: anytype, ctx: Context) bool	array_hash_map.zig:741	unchecked here	
+std.array_hash_map.Custom().orderedRemove	fn	fn orderedRemove(self: *Self, key: K) bool	array_hash_map.zig:752	unchecked here	If there is an `Entry` with a matching key, it is deleted from the hash map.
+std.array_hash_map.Custom().orderedRemoveContext	fn	fn orderedRemoveContext(self: *Self, key: K, ctx: Context) bool	array_hash_map.zig:757	unchecked here	
+std.array_hash_map.Custom().orderedRemoveAdapted	fn	fn orderedRemoveAdapted(self: *Self, key: anytype, ctx: anytype) bool	array_hash_map.zig:760	unchecked here	
+std.array_hash_map.Custom().orderedRemoveContextAdapted	fn	fn orderedRemoveContextAdapted(self: *Self, key: anytype, key_ctx: anytype, ctx: Context) bool	array_hash_map.zig:765	unchecked here	
+std.array_hash_map.Custom().swapRemoveAt	fn	fn swapRemoveAt(self: *Self, index: usize) void	array_hash_map.zig:775	unchecked here	Deletes the item at the specified index in `entries` from the hash map.
+std.array_hash_map.Custom().swapRemoveAtContext	fn	fn swapRemoveAtContext(self: *Self, index: usize, ctx: Context) void	array_hash_map.zig:780	unchecked here	
+std.array_hash_map.Custom().orderedRemoveAt	fn	fn orderedRemoveAt(self: *Self, index: usize) void	array_hash_map.zig:791	unchecked here	Deletes the item at the specified index in `entries` from the hash map.
+std.array_hash_map.Custom().orderedRemoveAtContext	fn	fn orderedRemoveAtContext(self: *Self, index: usize, ctx: Context) void	array_hash_map.zig:796	unchecked here	
+std.array_hash_map.Custom().orderedRemoveAtMany	fn	fn orderedRemoveAtMany(self: *Self, gpa: Allocator, sorted_indexes: []const usize) Oom!void	array_hash_map.zig:811	unchecked here	Remove the entries indexed by `sorted_indexes`.
+std.array_hash_map.Custom().orderedRemoveAtManyContext	fn	fn orderedRemoveAtManyContext( self: *Self, gpa: Allocator, sorted_indexes: []const usize, ctx: Context, ) Oom!void	array_hash_map.zig:817	unchecked here	
+std.array_hash_map.Custom().clone	fn	fn clone(self: Self, gpa: Allocator) Oom!Self	array_hash_map.zig:833	unchecked here	Create a copy of the hash map which can be modified separately.
+std.array_hash_map.Custom().cloneContext	fn	fn cloneContext(self: Self, gpa: Allocator, ctx: Context) Oom!Self	array_hash_map.zig:838	unchecked here	
+std.array_hash_map.Custom().move	fn	fn move(self: *Self) Self	array_hash_map.zig:855	unchecked here	Set the map to an empty state, making deinitialization a no-op, and returning a copy of the original.
+std.array_hash_map.Custom().reIndex	fn	fn reIndex(self: *Self, gpa: Allocator) Oom!void	array_hash_map.zig:872	unchecked here	Recomputes stored hashes and rebuilds the key indexes.
+std.array_hash_map.Custom().reIndexContext	fn	fn reIndexContext(self: *Self, gpa: Allocator, ctx: Context) Oom!void	array_hash_map.zig:878	unchecked here	
+std.array_hash_map.Custom().setKey	fn	fn setKey(self: *Self, index: usize, new_key: K) void	array_hash_map.zig:890	unchecked here	Modify an entry's key without reordering any entries.
+std.array_hash_map.Custom().setKeyContext	fn	fn setKeyContext(self: *Self, index: usize, new_key: K, ctx: Context) void	array_hash_map.zig:896	unchecked here	
+std.array_hash_map.Custom().sort	fn	fn sort(self: *Self, sort_ctx: anytype) void	array_hash_map.zig:927	unchecked here	Sorts the entries and then rebuilds the index.
+std.array_hash_map.Custom().sortUnstable	fn	fn sortUnstable(self: *Self, sort_ctx: anytype) void	array_hash_map.zig:937	unchecked here	Sorts the entries and then rebuilds the index.
+std.array_hash_map.Custom().sortContext	fn	fn sortContext(self: *Self, sort_ctx: anytype, ctx: Context) void	array_hash_map.zig:943	unchecked here	
+std.array_hash_map.Custom().sortUnstableContext	fn	fn sortUnstableContext(self: *Self, sort_ctx: anytype, ctx: Context) void	array_hash_map.zig:947	unchecked here	
+std.array_hash_map.Custom().shrinkRetainingCapacity	fn	fn shrinkRetainingCapacity(self: *Self, new_len: usize) void	array_hash_map.zig:975	unchecked here	Shrinks the underlying `Entry` array to `new_len` elements and discards any associated index entries.
+std.array_hash_map.Custom().shrinkRetainingCapacityContext	fn	fn shrinkRetainingCapacityContext(self: *Self, new_len: usize, ctx: Context) void	array_hash_map.zig:987	unchecked here	Shrinks the underlying `Entry` array to `new_len` elements and discards any associated index entries.
+std.array_hash_map.Custom().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, gpa: Allocator, new_len: usize) void	array_hash_map.zig:1009	unchecked here	Shrinks the underlying `Entry` array to `new_len` elements and discards any associated index entries.
+std.array_hash_map.Custom().shrinkAndFreeContext	fn	fn shrinkAndFreeContext(self: *Self, gpa: Allocator, new_len: usize, ctx: Context) void	array_hash_map.zig:1023	unchecked here	Shrinks the underlying `Entry` array to `new_len` elements and discards any associated index entries.
+std.array_hash_map.Custom().pop	fn	fn pop(self: *Self) ?KV	array_hash_map.zig:1040	unchecked here	Removes the last inserted `Entry` in the hash map and returns it.
+std.array_hash_map.Custom().popContext	fn	fn popContext(self: *Self, ctx: Context) ?KV	array_hash_map.zig:1045	unchecked here	
+std.array_hash_map.getHashPtrAddrFn	fn	fn getHashPtrAddrFn(comptime K: type, comptime Context: type) (fn (Context, K) u32)	array_hash_map.zig:2199	verified	
+std.array_hash_map.getTrivialEqlFn	fn	fn getTrivialEqlFn(comptime K: type, comptime Context: type) (fn (Context, K, K) bool)	array_hash_map.zig:2208	verified	
+std.array_hash_map.AutoContext	fn	fn AutoContext(comptime K: type) type	array_hash_map.zig:2217	verified	
+std.array_hash_map.AutoContext()	struct		array_hash_map.zig:2218	unchecked here	
+std.array_hash_map.AutoContext().hash	const	getAutoHashFn(K, @This())	array_hash_map.zig:2219	unchecked here	
+std.array_hash_map.AutoContext().eql	const	getAutoEqlFn(K, @This())	array_hash_map.zig:2220	unchecked here	
+std.array_hash_map.getAutoHashFn	fn	fn getAutoHashFn(comptime K: type, comptime Context: type) (fn (Context, K) u32)	array_hash_map.zig:2224	verified	
+std.array_hash_map.getAutoEqlFn	fn	fn getAutoEqlFn(comptime K: type, comptime Context: type) (fn (Context, K, K, usize) bool)	array_hash_map.zig:2239	verified	
+std.array_hash_map.autoEqlIsCheap	fn	fn autoEqlIsCheap(comptime K: type) bool	array_hash_map.zig:2249	verified	
+std.array_hash_map.getAutoHashStratFn	fn	fn getAutoHashStratFn(comptime K: type, comptime Context: type, comptime strategy: std.hash.Strategy) (fn (Context, K) u32)	array_hash_map.zig:2267	verified	

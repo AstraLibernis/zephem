@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! cmd/datasheet.zig — the `zephem datasheet` subcommand: write the map's datasheet
-//! (`src/datasheet.zig`) into `<map>/datasheet/`, recorded in `SHA256SUMS.datasheet`, or with
-//! `--check` prove the committed one is exactly what the map produces now.
+//! cmd/datasheet.zig — the `zephem datasheet` subcommand: write the map's datasheet, the index
+//! of every usable command (`src/datasheet.zig`), into `<map>/datasheet/`, recorded in
+//! `SHA256SUMS.datasheet`, or with `--check` prove the committed one is exactly what the map
+//! produces now.
 const std = @import("std");
 const stdio = @import("../stdio.zig");
 const argv = @import("../args.zig");
 const Ctx = @import("../ctx.zig").Ctx;
 const vars = @import("../vars.zig");
 const manifest = @import("../manifest.zig");
-const rel = @import("../relation.zig");
 const util = @import("../util.zig");
 const datasheet = @import("../datasheet.zig");
 
@@ -20,8 +20,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
         \\usage: zephem datasheet [--check]
         \\
-        \\  write this map's datasheet into <map>/datasheet/: table.tsv (every declaration),
-        \\  one page per public top-level module, README.md
+        \\  write this map's datasheet into <map>/datasheet/: the index of every usable
+        \\  command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
         \\
         \\  --check    prove the committed datasheet is exactly what the map produces now
         \\
@@ -38,12 +38,9 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const w = &ow.interface;
 
     const sheet = try datasheet.build(c, dir);
-    var aw: std.Io.Writer.Allocating = .init(a);
-    try rel.writeTsv(sheet.table, &aw.writer);
-    // every file, as `datasheet/<name>` (the manifest's keys); table.tsv first
+    // every file, as `datasheet/<name>` (the manifest's keys)
     var files: std.ArrayList([2][]const u8) = .empty;
-    try files.append(a, .{ "datasheet/table.tsv", aw.writer.buffered() });
-    for (sheet.pages) |p| try files.append(a, .{ try a.print("datasheet/{s}", .{p.name}), p.body });
+    for (sheet.files) |f| try files.append(a, .{ try a.print("datasheet/{s}", .{f.name}), f.body });
 
     if (check) {
         var ok = true;
@@ -69,7 +66,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             try w.print("  ✗ the manifest records {d} files, the map produces {d}\n", .{ recorded.len, files.items.len });
         }
         if (ok) {
-            try w.print("datasheet: ✓ the committed datasheet is what the map produces ({d} rows, {d} files)\n", .{ sheet.table.rows.len, files.items.len });
+            try w.print("datasheet: ✓ the committed datasheet is what the map produces ({d} commands, {d} files)\n", .{ sheet.commands, files.items.len });
             try w.flush();
             return;
         }
@@ -111,8 +108,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             removed += 1;
         }
     }
-    try w.print("datasheet: {d} rows → {s}/datasheet/table.tsv, {d} pages + README.md  (manifest → {s}){s}\n", .{
-        sheet.table.rows.len, dir, sheet.pages.len - 1, manifest_name, if (removed > 0) try a.print("; {d} stale file(s) removed", .{removed}) else "",
+    var bytes: usize = 0;
+    for (files.items) |f| bytes += f[1].len;
+    try w.print("datasheet: {d} usable commands → {s}/datasheet/ ({d} files, {d} KB)  (manifest → {s}){s}\n", .{
+        sheet.commands, dir, files.items.len, bytes / 1024, manifest_name, if (removed > 0) try a.print("; {d} stale file(s) removed", .{removed}) else "",
     });
     try w.flush();
 }

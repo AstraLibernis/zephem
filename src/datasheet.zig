@@ -1,97 +1,90 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! datasheet.zig — the map's datasheet: what is literally inside Zig's std, readable without
-//! running zephem (the owner's decision 1, R4).
+//! datasheet.zig — the map's datasheet: the index of every usable command in this Zig, for an
+//! LLM first and a person second (the owner's purpose, 2026-12-10).
 //!
-//!   table.tsv    one row per declaration, private ones included, in source-tree order, then one
-//!                row per path the compiler resolved that no declaration in the source reaches
-//!   <module>.md  one page per public top-level module (and `std.md` for the root's own public
-//!                members): its public declarations, in source order
-//!   README.md    the index of the pages and what each column means
+//!   README.md       for an LLM: what the index is, how to read a line, and the file list
+//!   <module>.tsv    one line per usable command (public, reachable from the root), in source
+//!                   order: path · kind · signature · source · status · summary. A module too
+//!                   big for one file is split into one file per sub-namespace.
+//!   builtins.tsv    the `@` builtins, from the compiler's own table
+//!   OVERVIEW.md     for a person: Zig's own module tree, each module's first doc sentence
+//!                   and how many commands of each kind it holds
 //!
-//! The owner's rule: what Zig reports is the fact. Columns that come from Zig (the source or
-//! the compiler) are never filtered or rewritten; our own grouping is a separate, labelled
-//! column beside them (`same_as`, `related`).
-//!
-//! Columns of table.tsv:
-//!   path · kind · name · vis      the declaration as the source names it (nodes.tsv)
-//!   module                        the top-level module it sits in (`std` for the root's own)
-//!   loc · sig · doc · paramdoc    from the source (attrs.tsv); paramdoc entries joined by ` ¶ `
-//!   zig_kind · zig_reports        what the compiler reports for it (resolved.tsv)
-//!   same_as                       OURS: the other paths the compiler reports as this very type
-//!                                 (types with a name or a shape only; see `related`)
-//!   related                       OURS: what kind of type the compiler reported — named, shape,
-//!                                 primitive, error set or anonymous
-//!   compiler                      the depth sweep's status for the nearest swept container
+//! A pointer, not a copy: `source` is the file and line in this Zig's `lib/std/`, where the
+//! full signature and doc are; the line carries only the signature and the doc's first
+//! sentence. Both are Zig's own text. `status` is what the compiler measured.
 const std = @import("std");
 const Ctx = @import("ctx.zig").Ctx;
 const rel = @import("relation.zig");
 const util = @import("util.zig");
-const canon = @import("overlays/canon.zig");
 
-pub const columns = [_][]const u8{ "path", "kind", "name", "vis", "module", "loc", "sig", "doc", "paramdoc", "zig_kind", "zig_reports", "same_as", "related", "compiler" };
+pub const columns = [_][]const u8{ "path", "kind", "signature", "source", "status", "summary" };
 
-/// The separator between several values in one cell (paramdoc entries).
-pub const multi_sep = " ¶ ";
+/// A module file bigger than this is split into one file per sub-namespace,
+pub const split_bytes: usize = 512 * 1024;
+/// except a sub-namespace smaller than this, which stays in its parent's file.
+pub const min_part_bytes: usize = 32 * 1024;
 
-pub const Page = struct { name: []const u8, body: []const u8 };
+pub const File = struct { name: []const u8, body: []const u8 };
 
 pub const Sheet = struct {
-    table: rel.Table,
-    /// in page-name order; `README.md` first
-    pages: []const Page,
+    /// README.md first, then OVERVIEW.md, builtins.tsv and the module files in source order
+    files: []const File,
+    /// usable commands written (builtins not included)
+    commands: usize,
 };
 
-/// Build the datasheet for the map in `dir`.
+/// One usable command.
+const Cmd = struct { path: []const u8, kind: []const u8, signature: []const u8, source: []const u8, status: []const u8, summary: []const u8 };
+
 pub fn build(c: Ctx, dir: []const u8) !Sheet {
     const a = c.a;
     const nodes = try rel.load(a, c.io, try util.join(a, dir, "extracted/nodes.tsv"));
     const attrs = try rel.load(a, c.io, try util.join(a, dir, "extracted/attrs.tsv"));
+    const edges = try loadOr(c, dir, "extracted/edges.tsv", &.{ "src", "type", "target", "scope" });
     const resolved = try loadOr(c, dir, "extracted/resolved.tsv", &.{ "path", "kind", "detail" });
     const status = try loadOr(c, dir, "extracted/status.tsv", &.{ "path", "status", "n_rows" });
+    const builtins = try loadOr(c, dir, "extracted/builtins.tsv", &.{ "name", "params", "sig", "doc", "example" });
+    const pinned = std.Io.Dir.cwd().readFileAlloc(c.io, try util.join(a, dir, "PINNED"), a, .unlimited) catch "";
 
-    // the source facts, one value per path (paramdoc: every value, in order)
-    var loc = std.StringHashMap([]const u8).init(a);
-    var sig = std.StringHashMap([]const u8).init(a);
-    var doc = std.StringHashMap([]const u8).init(a);
-    var paramdoc = std.StringHashMap([]const u8).init(a);
+    // the source facts, first value per path
+    const attr_names = [_][]const u8{ "loc", "sig", "doc", "type", "value" };
+    var facts: [attr_names.len]std.StringHashMap([]const u8) = undefined;
+    for (&facts) |*m| m.* = .init(a);
     {
         const ap = attrs.col("path");
         const aa = attrs.col("attr");
         const av = attrs.col("value");
-        for (attrs.rows) |r| {
-            const m: ?*std.StringHashMap([]const u8) = if (std.mem.eql(u8, r[aa], "loc")) &loc else if (std.mem.eql(u8, r[aa], "sig")) &sig else if (std.mem.eql(u8, r[aa], "doc")) &doc else null;
-            if (m) |map| {
-                const g = try map.getOrPut(r[ap]);
-                if (!g.found_existing) g.value_ptr.* = r[av];
-            } else if (std.mem.eql(u8, r[aa], "paramdoc")) {
-                const g = try paramdoc.getOrPut(r[ap]);
-                g.value_ptr.* = if (g.found_existing) try a.print("{s}{s}{s}", .{ g.value_ptr.*, multi_sep, r[av] }) else r[av];
-            }
-        }
+        for (attrs.rows) |r| for (attr_names, 0..) |n, k| if (std.mem.eql(u8, r[aa], n)) {
+            const g = try facts[k].getOrPut(r[ap]);
+            if (!g.found_existing) g.value_ptr.* = r[av];
+        };
     }
+    const loc, const sig, const doc, const typ, const val = facts;
 
-    // what the compiler reports, first occurrence per path; and the families of shared types
-    const Reported = struct { kind: []const u8, detail: []const u8 };
-    var reported = std.StringHashMap(Reported).init(a);
-    var families = std.StringHashMap(std.ArrayList([]const u8)).init(a);
+    // an alias's or delegate's target, the first one per path
+    var target = std.StringHashMap([]const u8).init(a);
+    {
+        const es = edges.col("src");
+        const et = edges.col("type");
+        const eg = edges.col("target");
+        for (edges.rows) |r| if (std.mem.eql(u8, r[et], "alias") or std.mem.eql(u8, r[et], "delegates")) {
+            const g = try target.getOrPut(r[es]);
+            if (!g.found_existing) g.value_ptr.* = r[eg];
+        };
+    }
+    // what the compiler reports, first per path
+    var reported = std.StringHashMap([]const u8).init(a);
     {
         const rp = resolved.col("path");
-        const rk = resolved.col("kind");
         const rd = resolved.col("detail");
         for (resolved.rows) |r| {
             const g = try reported.getOrPut(r[rp]);
-            if (g.found_existing) continue;
-            g.value_ptr.* = .{ .kind = r[rk], .detail = r[rd] };
-            if (std.mem.eql(u8, r[rk], "type") and canon.nominal(r[rd])) {
-                const f = try families.getOrPut(r[rd]);
-                if (!f.found_existing) f.value_ptr.* = .empty;
-                try f.value_ptr.append(a, r[rp]);
-            }
+            if (!g.found_existing) g.value_ptr.* = r[rd];
         }
     }
-
     var swept = std.StringHashMap([]const u8).init(a);
     {
         const sp = status.col("path");
@@ -101,113 +94,248 @@ pub fn build(c: Ctx, dir: []const u8) !Sheet {
 
     const np = nodes.col("path");
     const nk = nodes.col("kind");
-    const nn = nodes.col("name");
     const nv = nodes.col("vis");
     const root = if (nodes.rows.len > 0) nodes.rows[0][np] else "std";
+    var vis = std.StringHashMap(bool).init(a);
+    var kind_of = std.StringHashMap([]const u8).init(a);
+    for (nodes.rows) |r| {
+        try vis.put(r[np], std.mem.eql(u8, r[nv], "pub"));
+        try kind_of.put(r[np], r[nk]);
+    }
 
-    // the top-level modules: the root's children that are a file or struct, or a fn that
-    // returns a type (`std.Deque`, whose members are under `std.Deque()`)
-    var modules = std.StringHashMap(void).init(a);
-    {
-        var paths = std.StringHashMap(void).init(a);
-        for (nodes.rows) |r| try paths.put(r[np], {});
-        for (nodes.rows) |r| {
-            if (!std.mem.eql(u8, util.parent(r[np]), root)) continue;
-            const k = r[nk];
-            const factory = std.mem.eql(u8, k, "fn") and paths.contains(try a.print("{s}()", .{r[np]}));
-            if (std.mem.eql(u8, k, "ns") or std.mem.eql(u8, k, "struct") or factory) try modules.put(r[np], {});
+    // the top-level modules: a child of the root that is a file or struct, or a fn returning a
+    // type (`std.Deque`, whose members are under `std.Deque()`)
+    var modules: std.ArrayList([]const u8) = .empty;
+    var is_module = std.StringHashMap(void).init(a);
+    for (nodes.rows) |r| {
+        if (!std.mem.eql(u8, util.parent(r[np]), root) or !std.mem.eql(u8, r[nv], "pub")) continue;
+        const k = r[nk];
+        const factory = std.mem.eql(u8, k, "fn") and kind_of.contains(try a.print("{s}()", .{r[np]}));
+        if (std.mem.eql(u8, k, "ns") or std.mem.eql(u8, k, "struct") or factory) {
+            try modules.append(a, r[np]);
+            try is_module.put(r[np], {});
         }
     }
 
-    var out: rel.Builder = .init(a, &columns);
-    var nodeset = std.StringHashMap(void).init(a);
+    // the usable commands, in source order, then the compiler-only paths
+    var cmds: std.ArrayList(Cmd) = .empty;
     for (nodes.rows) |r| {
-        try nodeset.put(r[np], {});
-        try out.add(try rowFor(a, .{
-            .path = r[np],
+        const p = r[np];
+        if (std.mem.eql(u8, p, root) or !reachable(&vis, p, root)) continue;
+        const d = doc.get(p) orelse "";
+        try cmds.append(a, .{
+            .path = p,
             .kind = r[nk],
-            .name = r[nn],
-            .vis = r[nv],
-            .root = root,
-            .loc = loc.get(r[np]) orelse "",
-            .sig = sig.get(r[np]) orelse "",
-            .doc = doc.get(r[np]) orelse "",
-            .paramdoc = paramdoc.get(r[np]) orelse "",
-            .reported = if (reported.get(r[np])) |x| .{ x.kind, x.detail } else null,
-            .families = &families,
-            .swept = &swept,
-            .modules = &modules,
-        }));
+            .signature = try signatureOf(a, r[nk], sig.get(p), target.get(p), typ.get(p), reported.get(p), val.get(p)),
+            .source = loc.get(p) orelse "",
+            .status = statusOf(&swept, &reported, p, d),
+            .summary = try firstSentence(a, d),
+        });
     }
-    // paths the compiler resolved that no declaration reaches (an arm of a per-platform const):
-    // Zig reports them, so they are rows too, kind `resolved`, in the compiler's order
     {
         const rp = resolved.col("path");
         var seen = std.StringHashMap(void).init(a);
         for (resolved.rows) |r| {
-            const path = r[rp];
-            if (nodeset.contains(path) or (try seen.getOrPut(path)).found_existing) continue;
-            const x = reported.get(path).?;
-            try out.add(try rowFor(a, .{
-                .path = path,
-                .kind = "resolved",
-                .name = util.lastSeg(path),
-                .vis = "pub",
-                .root = root,
-                .loc = "",
-                .sig = "",
-                .doc = "",
-                .paramdoc = "",
-                .reported = .{ x.kind, x.detail },
-                .families = &families,
-                .swept = &swept,
-                .modules = &modules,
-            }));
+            const p = r[rp];
+            if (kind_of.contains(p) or (try seen.getOrPut(p)).found_existing) continue;
+            if (!reachable(&vis, p, root)) continue;
+            try cmds.append(a, .{ .path = p, .kind = "resolved", .signature = try oneLine(a, reported.get(p).?), .source = "", .status = "verified", .summary = "" });
         }
     }
-    const table = try out.table();
-    return .{ .table = table, .pages = try pages(a, table, root, &modules) };
-}
 
-const RowIn = struct {
-    path: []const u8,
-    kind: []const u8,
-    name: []const u8,
-    vis: []const u8,
-    root: []const u8,
-    loc: []const u8,
-    sig: []const u8,
-    doc: []const u8,
-    paramdoc: []const u8,
-    reported: ?[2][]const u8,
-    families: *const std.StringHashMap(std.ArrayList([]const u8)),
-    swept: *const std.StringHashMap([]const u8),
-    modules: *const std.StringHashMap(void),
-};
-
-fn rowFor(a: std.mem.Allocator, in: RowIn) ![]const []const u8 {
-    const zk = if (in.reported) |x| x[0] else "";
-    const zr = if (in.reported) |x| x[1] else "";
-    // `related` describes a TYPE the compiler reported: the type a declaration is, or a field's
-    var related: []const u8 = "";
-    var same_as: []const u8 = "";
-    if (std.mem.eql(u8, zk, "type") or std.mem.eql(u8, zk, "field")) related = canon.related(zr);
-    if (std.mem.eql(u8, zk, "type")) {
-        if (in.families.get(zr)) |fam| if (fam.items.len > 1) {
-            var buf: std.ArrayList(u8) = .empty;
-            for (fam.items) |p| {
-                if (std.mem.eql(u8, p, in.path)) continue;
-                try buf.print(a, "{s}{s}", .{ if (buf.items.len > 0) ", " else "", p });
-            }
-            same_as = buf.items;
-        };
+    // group by module; the root's own members go to the root's file
+    var groups = std.StringHashMap(std.ArrayList(Cmd)).init(a);
+    var order: std.ArrayList([]const u8) = .empty;
+    try order.append(a, root);
+    try groups.put(root, .empty);
+    for (modules.items) |m| {
+        try order.append(a, m);
+        try groups.put(m, .empty);
     }
-    return a.dupe([]const u8, &.{ in.path, in.kind, in.name, in.vis, moduleOf(in.path, in.root, in.modules), in.loc, in.sig, in.doc, in.paramdoc, zk, zr, same_as, related, sweptStatus(in.swept, in.path) });
+    for (cmds.items) |cmd| {
+        const m = moduleOf(cmd.path, root, &is_module);
+        try groups.getPtr(m).?.append(a, cmd);
+    }
+
+    var files: std.ArrayList(File) = .empty;
+    var index: std.ArrayList(u8) = .empty;
+    for (order.items) |m| try emit(a, &files, &index, m, groups.get(m).?.items, &kind_of);
+
+    // builtins, from the compiler's own table
+    var bt: std.ArrayList(u8) = .empty;
+    try bt.appendSlice(a, "name\tkind\tsignature\tsource\tstatus\tsummary\n");
+    {
+        const bn = builtins.col("name");
+        const bs = builtins.col("sig");
+        const bd = builtins.col("doc");
+        for (builtins.rows) |r| try bt.print(a, "{s}\tbuiltin\t{s}\tlangref\tbuiltin\t{s}\n", .{ r[bn], r[bs], try firstSentence(a, r[bd]) });
+    }
+
+    const zig_version = firstLine(pinned);
+    var out: std.ArrayList(File) = .empty;
+    try out.append(a, .{ .name = "README.md", .body = try readme(a, zig_version, cmds.items.len, builtins.rows.len, index.items, try kindLegend(a, cmds.items)) });
+    try out.append(a, .{ .name = "OVERVIEW.md", .body = try overview(a, zig_version, root, order.items, &groups, &doc) });
+    try out.append(a, .{ .name = "builtins.tsv", .body = bt.items });
+    try out.appendSlice(a, files.items);
+    return .{ .files = out.items, .commands = cmds.items.len };
 }
 
-/// The top-level module `path` sits in: its ancestor that is a direct child of `root` when
-/// that child is a module (`modules`), otherwise `root` (the root's own members: aliases, fns,
-/// consts).
+/// Write `items` (the commands under `key`) as `<key>.tsv`; when that is over `split_bytes`,
+/// `key`'s own members (and its small sub-namespaces) stay in its file and each larger
+/// sub-namespace gets its own, split again while it is too big. A part with no sub-namespace to
+/// split by stays whole.
+fn emit(a: std.mem.Allocator, files: *std.ArrayList(File), index: *std.ArrayList(u8), key: []const u8, items: []const Cmd, kind_of: *const std.StringHashMap([]const u8)) !void {
+    const whole = try tsv(a, items);
+    var parts = std.StringHashMap(std.ArrayList(Cmd)).init(a);
+    var part_order: std.ArrayList([]const u8) = .empty;
+    if (whole.len > split_bytes) {
+        try parts.put(key, .empty);
+        try part_order.append(a, key);
+        for (items) |cmd| {
+            const k = subKey(cmd.path, key, kind_of);
+            const gp = try parts.getOrPut(k);
+            if (!gp.found_existing) {
+                gp.value_ptr.* = .empty;
+                try part_order.append(a, k);
+            }
+            try gp.value_ptr.append(a, cmd);
+        }
+    }
+    // a small sub-namespace stays with its parent, in source order
+    var own: std.ArrayList([]const u8) = .empty;
+    if (part_order.items.len > 1) {
+        var small = std.StringHashMap(void).init(a);
+        for (part_order.items[1..]) |k| if ((try tsv(a, parts.get(k).?.items)).len < min_part_bytes) try small.put(k, {});
+        var kept: std.ArrayList(Cmd) = .empty;
+        for (items) |cmd| {
+            const k = subKey(cmd.path, key, kind_of);
+            if (std.mem.eql(u8, k, key) or small.contains(k)) try kept.append(a, cmd);
+        }
+        parts.getPtr(key).?.* = kept;
+        for (part_order.items) |k| if (!small.contains(k)) try own.append(a, k);
+    }
+    part_order = own;
+    if (part_order.items.len <= 1) { // small enough, or nothing (big) to split by
+        const name = try a.print("{s}.tsv", .{key});
+        try files.append(a, .{ .name = name, .body = whole });
+        try index.print(a, "| [{s}]({s}) | {d} |\n", .{ key, name, items.len });
+        return;
+    }
+    for (part_order.items) |k| {
+        const sub = parts.get(k).?.items;
+        if (std.mem.eql(u8, k, key)) {
+            const name = try a.print("{s}.tsv", .{key});
+            try files.append(a, .{ .name = name, .body = try tsv(a, sub) });
+            try index.print(a, "| [{s}]({s}) | {d} |\n", .{ key, name, sub.len });
+        } else try emit(a, files, index, k, sub, kind_of);
+    }
+}
+
+/// What each `kind` found means, for README: every kind present, most frequent first, with its
+/// count. A kind zephem has no description for (a future Zig's) is still listed.
+fn kindLegend(a: std.mem.Allocator, cmds: []const Cmd) ![]const u8 {
+    const known = [_][2][]const u8{
+        .{ "fn", "a function (a `fn` returning `type` is a generic type: call it with the type arguments)" },
+        .{ "struct", "a struct type" },
+        .{ "enum", "an enum type" },
+        .{ "union", "a union type" },
+        .{ "opaque", "an opaque type" },
+        .{ "ns", "a namespace: a file imported as a struct" },
+        .{ "nsref", "a namespace reached through another name" },
+        .{ "const", "a constant" },
+        .{ "field", "a field of a struct or union; the signature is its type" },
+        .{ "tag", "a value of an enum (or a tagged union's tag)" },
+        .{ "alias", "another name for something: the signature says `= target`" },
+        .{ "resolved", "a value or type the compiler chose for this target (one arm of a per-platform choice); no source line" },
+    };
+    var counts: std.array_hash_map.String(usize) = .empty; // arena-backed: no deinit
+    for (cmds) |x| {
+        const g = try counts.getOrPut(a, x.kind);
+        if (!g.found_existing) g.value_ptr.* = 0;
+        g.value_ptr.* += 1;
+    }
+    const Ctx2 = struct {
+        vals: []const usize,
+        pub fn lessThan(c: @This(), i: usize, j: usize) bool {
+            return c.vals[i] > c.vals[j];
+        }
+    };
+    counts.sort(Ctx2{ .vals = counts.values() });
+    var b: std.ArrayList(u8) = .empty;
+    try b.appendSlice(a, "\nThe kinds in this version:\n\n| kind | commands | meaning |\n|---|---|---|\n");
+    for (counts.keys(), counts.values()) |k, n| {
+        var meaning: []const u8 = "(a kind zephem has no description for yet: read the source)";
+        for (known) |kv| if (std.mem.eql(u8, kv[0], k)) {
+            meaning = kv[1];
+        };
+        try b.print(a, "| `{s}` | {d} | {s} |\n", .{ k, n, meaning });
+    }
+    return b.items;
+}
+
+/// The signature column: a fn's signature as written; `= target` for an alias; a field's or
+/// const's type as written, else what the compiler reports, else its value as written.
+fn signatureOf(a: std.mem.Allocator, kind: []const u8, sig: ?[]const u8, target: ?[]const u8, typ: ?[]const u8, reported: ?[]const u8, value: ?[]const u8) ![]const u8 {
+    if (sig) |s| return s;
+    if (std.mem.eql(u8, kind, "alias")) if (target) |t| return a.print("= {s}", .{t});
+    if (typ) |t| return t;
+    if (reported) |r| return oneLine(a, r);
+    if (value) |v| return clip(a, v, 160);
+    return "";
+}
+
+/// `deprecated` when Zig's own doc says so; `verified` when the compiler reported this path;
+/// otherwise by its nearest swept container: `compiles here` when that compiled on this target
+/// (the compiler does not report every member on its own, an enum's values for one), `fails
+/// here` when it did not, `unchecked here` when it was not compiled (another target's code, a
+/// container the sweep skipped).
+fn statusOf(swept: *const std.StringHashMap([]const u8), reported: *const std.StringHashMap([]const u8), path: []const u8, doc: []const u8) []const u8 {
+    if (std.mem.startsWith(u8, doc, "Deprecated")) return "deprecated";
+    if (reported.contains(path)) return "verified";
+    var p = path;
+    while (p.len > 0) : (p = util.parent(p)) {
+        if (swept.get(p)) |s| {
+            if (std.mem.eql(u8, s, "resolved")) return "compiles here";
+            if (std.mem.eql(u8, s, "poison")) return "fails here";
+            return "unchecked here";
+        }
+    }
+    return "unchecked here";
+}
+
+/// The doc's first sentence: up to the first `. ` (or the end), at most 200 bytes.
+pub fn firstSentence(a: std.mem.Allocator, doc: []const u8) ![]const u8 {
+    const end = if (std.mem.find(u8, doc, ". ")) |k| k + 1 else doc.len;
+    return clip(a, doc[0..end], 200);
+}
+
+fn clip(a: std.mem.Allocator, s: []const u8, max: usize) ![]const u8 {
+    if (s.len <= max) return s;
+    var cut = max;
+    while (cut > 0 and (s[cut] & 0xC0) == 0x80) cut -= 1; // not inside a UTF-8 sequence
+    return a.print("{s}…", .{s[0..cut]});
+}
+
+/// A compiler report on one line (tabs and newlines would break the TSV).
+fn oneLine(a: std.mem.Allocator, s: []const u8) ![]const u8 {
+    if (std.mem.findAny(u8, s, "\t\n") == null) return s;
+    const out = try a.dupe(u8, s);
+    for (out) |*ch| if (ch.* == '\t' or ch.* == '\n') {
+        ch.* = ' ';
+    };
+    return out;
+}
+
+/// `path` and each ancestor below `root` are public (a path with no row, a `()` level, does not hide).
+fn reachable(vis: *const std.StringHashMap(bool), path: []const u8, root: []const u8) bool {
+    var p = path;
+    while (p.len > 0 and !std.mem.eql(u8, p, root)) : (p = util.parent(p)) {
+        if (!(vis.get(p) orelse true)) return false;
+    }
+    return true;
+}
+
+/// The top-level module `path` sits in, or `root` for the root's own members.
 pub fn moduleOf(path: []const u8, root: []const u8, modules: *const std.StringHashMap(void)) []const u8 {
     var p = path;
     while (true) {
@@ -218,13 +346,27 @@ pub fn moduleOf(path: []const u8, root: []const u8, modules: *const std.StringHa
     }
 }
 
-/// The depth sweep's status of `path` or its nearest swept ancestor, "" when none was swept.
-fn sweptStatus(swept: *const std.StringHashMap([]const u8), path: []const u8) []const u8 {
+/// Within a split module `m`: the sub-namespace (a child of `m` that is a container) that
+/// `path` sits in, or `m` for its other members.
+fn subKey(path: []const u8, m: []const u8, kind_of: *const std.StringHashMap([]const u8)) []const u8 {
     var p = path;
-    while (p.len > 0) : (p = util.parent(p)) {
-        if (swept.get(p)) |s| return s;
+    while (true) {
+        const up = util.parent(p);
+        if (up.len == 0) return m;
+        if (std.mem.eql(u8, up, m)) {
+            const k = kind_of.get(p) orelse return m;
+            const container = std.mem.eql(u8, k, "ns") or std.mem.eql(u8, k, "struct") or std.mem.eql(u8, k, "union") or std.mem.eql(u8, k, "enum") or std.mem.eql(u8, k, "opaque");
+            return if (container and !std.mem.eql(u8, p, path)) p else m;
+        }
+        p = up;
     }
-    return "";
+}
+
+fn tsv(a: std.mem.Allocator, items: []const Cmd) ![]const u8 {
+    var b: std.ArrayList(u8) = .empty;
+    try b.appendSlice(a, "path\tkind\tsignature\tsource\tstatus\tsummary\n");
+    for (items) |x| try b.print(a, "{s}\t{s}\t{s}\t{s}\t{s}\t{s}\n", .{ x.path, x.kind, x.signature, x.source, x.status, x.summary });
+    return b.items;
 }
 
 fn loadOr(c: Ctx, dir: []const u8, name: []const u8, cols: []const []const u8) !rel.Table {
@@ -234,120 +376,74 @@ fn loadOr(c: Ctx, dir: []const u8, name: []const u8, cols: []const []const u8) !
     };
 }
 
-// ── pages ────────────────────────────────────────────────────────────────────
-
-/// A page per public top-level module (a direct child of the root, public, a file or struct),
-/// one for the root's own public members, and README.md. A page lists the public declarations
-/// that can be reached from outside: the row and every ancestor up to the module are public.
-fn pages(a: std.mem.Allocator, t: rel.Table, root: []const u8, modules: *const std.StringHashMap(void)) ![]const Page {
-    const pc = t.col("path");
-    const vc = t.col("vis");
-    const mc = t.col("module");
-
-    var vis = std.StringHashMap(bool).init(a);
-    for (t.rows) |r| try vis.put(r[pc], std.mem.eql(u8, r[vc], "pub"));
-
-    // the modules with their own page, in source order; the root's page first
-    var names: std.ArrayList([]const u8) = .empty;
-    try names.append(a, root);
-    var has_page = std.StringHashMap(void).init(a);
-    try has_page.put(root, {});
-    for (t.rows) |r| {
-        if (!modules.contains(r[pc]) or !std.mem.eql(u8, r[vc], "pub")) continue;
-        try names.append(a, r[pc]);
-        try has_page.put(r[pc], {});
-    }
-
-    var bodies = std.StringHashMap(std.ArrayList(u8)).init(a);
-    var counts = std.StringHashMap(usize).init(a);
-    for (names.items) |n| {
-        try bodies.put(n, .empty);
-        try counts.put(n, 0);
-    }
-    for (t.rows) |r| {
-        if (std.mem.eql(u8, r[pc], root)) continue;
-        if (!reachable(&vis, r[pc], root)) continue;
-        // the module's own row heads its page; the root page takes the root's other members
-        if (has_page.contains(r[pc])) continue; // a module: its page, listed in the index
-        const page = if (has_page.contains(r[mc])) r[mc] else root;
-        const body = bodies.getPtr(page).?;
-        try entry(a, body, t, r);
-        counts.getPtr(page).?.* += 1;
-    }
-
-    var out: std.ArrayList(Page) = .empty;
-    var index: std.ArrayList(u8) = .empty;
-    try index.appendSlice(a, readme_head);
-    for (names.items) |n| {
-        const file = try a.print("{s}.md", .{n});
-        try index.print(a, "| [`{s}`]({s}) | {d} |\n", .{ n, file, counts.get(n).? });
-        var page: std.ArrayList(u8) = .empty;
-        try page.print(a, "# `{s}`\n\n{d} public declarations, in source order. Generated by `zephem datasheet` from this map; every column is in [table.tsv](table.tsv) ([README](README.md)).\n\n", .{ n, counts.get(n).? });
-        try page.appendSlice(a, bodies.get(n).?.items);
-        try out.append(a, .{ .name = file, .body = page.items });
-    }
-    try out.insert(a, 0, .{ .name = "README.md", .body = index.items });
-    return out.items;
+fn firstLine(s: []const u8) []const u8 {
+    const line = s[0 .. std.mem.findScalar(u8, s, '\n') orelse s.len];
+    return if (std.mem.startsWith(u8, line, "zig ")) line[4..] else line;
 }
 
-/// `path` and each ancestor below `root` are public.
-fn reachable(vis: *const std.StringHashMap(bool), path: []const u8, root: []const u8) bool {
-    var p = path;
-    while (p.len > 0 and !std.mem.eql(u8, p, root)) : (p = util.parent(p)) {
-        if (!(vis.get(p) orelse true)) return false; // a path with no row (a `()` level) does not hide
-    }
-    return true;
+fn readme(a: std.mem.Allocator, zig_version: []const u8, n_cmds: usize, n_builtins: usize, index: []const u8, kinds: []const u8) ![]const u8 {
+    var b: std.ArrayList(u8) = .empty;
+    try b.print(a,
+        \\# Everything you can use in Zig {s}
+        \\
+        \\This is the complete, compiler-measured index of every usable command in Zig {s}'s standard
+        \\library ({d} commands) and its `@` builtins ({d}). **If a name is not here, it does not exist in
+        \\this version**: do not write it. Generated by `zephem datasheet` from this map.
+        \\
+        \\## How to read a line
+        \\
+        \\Each `.tsv` file has one line per command, in source order, tab-separated:
+        \\
+        \\| column | meaning |
+        \\|---|---|
+        \\| `path` | the full name to write (`std.mem.copyForwards`) |
+        \\| `kind` | what it is: see the kinds below |
+        \\| `signature` | Zig's own text: a fn's signature as written, a field's or const's type, or what the compiler reports |
+        \\| `source` | file:line in this Zig's `lib/std/`: **read it there for the full signature and doc** |
+        \\| `status` | `verified` (the compiler reported it on this target), `compiles here` (its type or module compiled on this target; the compiler does not report this member on its own), `deprecated` (Zig's doc says so: avoid it), `unchecked here` (not compiled on this target, e.g. code for another OS), `fails here` (does not compile on this target) |
+        \\| `summary` | the first sentence of Zig's own doc comment, empty when Zig has none |
+        \\
+        \\{s}
+        \\`builtins.tsv` lists the `@` builtins the same way. For a person, [OVERVIEW.md](OVERVIEW.md) groups the modules.
+        \\
+        \\## Files
+        \\
+        \\| module | commands |
+        \\|---|---|
+        \\
+    , .{ zig_version, zig_version, n_cmds, n_builtins, kinds });
+    try b.print(a, "| [@builtins](builtins.tsv) | {d} |\n", .{n_builtins});
+
+    try b.appendSlice(a, index);
+    return b.items;
 }
 
-fn entry(a: std.mem.Allocator, b: *std.ArrayList(u8), t: rel.Table, r: rel.Row) !void {
-    const v = struct {
-        fn of(tt: rel.Table, rr: rel.Row, name: []const u8) []const u8 {
-            return rr[tt.col(name)];
+/// For a person: Zig's own module tree, each module's first doc sentence and its counts.
+fn overview(a: std.mem.Allocator, zig_version: []const u8, root: []const u8, order: []const []const u8, groups: *const std.StringHashMap(std.ArrayList(Cmd)), doc: *const std.StringHashMap([]const u8)) ![]const u8 {
+    var b: std.ArrayList(u8) = .empty;
+    try b.print(a,
+        \\# Zig {s} at a glance
+        \\
+        \\The standard library as Zig arranges it: each module, what it says it is for, and how much
+        \\it holds. Every command is listed in the module files ([README.md](README.md)).
+        \\
+        \\| module | what it is for (Zig's own words) | functions | types | constants | fields & values | other names |
+        \\|---|---|---|---|---|---|---|
+        \\
+    , .{zig_version});
+    for (order) |m| {
+        var n_fn: usize = 0;
+        var n_type: usize = 0;
+        var n_const: usize = 0;
+        var n_field: usize = 0;
+        var n_alias: usize = 0;
+        for (groups.get(m).?.items) |x| {
+            const k = x.kind;
+            if (std.mem.eql(u8, k, "fn")) n_fn += 1 else if (std.mem.eql(u8, k, "struct") or std.mem.eql(u8, k, "enum") or std.mem.eql(u8, k, "union") or std.mem.eql(u8, k, "opaque") or std.mem.eql(u8, k, "ns")) n_type += 1 else if (std.mem.eql(u8, k, "const") or std.mem.eql(u8, k, "resolved")) n_const += 1 else if (std.mem.eql(u8, k, "field") or std.mem.eql(u8, k, "tag")) n_field += 1 else n_alias += 1;
         }
-    }.of;
-    try b.print(a, "### `{s}` · {s}\n\n", .{ v(t, r, "path"), v(t, r, "kind") });
-    if (v(t, r, "sig").len > 0) try b.print(a, "```zig\n{s}\n```\n\n", .{v(t, r, "sig")});
-    if (v(t, r, "doc").len > 0) try b.print(a, "{s}\n\n", .{v(t, r, "doc")});
-    const pd = v(t, r, "paramdoc");
-    if (pd.len > 0) {
-        var it = std.mem.splitSequence(u8, pd, multi_sep);
-        while (it.next()) |p| {
-            const colon = std.mem.find(u8, p, ": ") orelse p.len;
-            try b.print(a, "- `{s}`{s}\n", .{ p[0..colon], p[colon..] });
-        }
-        try b.appendSlice(a, "\n");
+        const what = try util.replaceAll(a, try firstSentence(a, doc.get(m) orelse ""), "|", "\\|"); // a `|` would end the table cell
+        const label = if (std.mem.eql(u8, m, root)) try a.print("`{s}` (its own members)", .{m}) else try a.print("`{s}`", .{m});
+        try b.print(a, "| {s} | {s} | {d} | {d} | {d} | {d} | {d} |\n", .{ label, what, n_fn, n_type, n_const, n_field, n_alias });
     }
-    var facts: std.ArrayList(u8) = .empty;
-    if (v(t, r, "zig_kind").len > 0) try facts.print(a, "Zig reports: {s} `{s}`", .{ v(t, r, "zig_kind"), v(t, r, "zig_reports") });
-    if (v(t, r, "related").len > 0) try facts.print(a, " · related: {s}", .{v(t, r, "related")});
-    if (v(t, r, "same_as").len > 0) try facts.print(a, " · same as: {s}", .{v(t, r, "same_as")});
-    if (v(t, r, "loc").len > 0) try facts.print(a, "{s}source: {s}", .{ if (facts.items.len > 0) " · " else "", v(t, r, "loc") });
-    if (facts.items.len > 0) try b.print(a, "{s}\n\n", .{facts.items});
+    return b.items;
 }
-
-const readme_head =
-    \\# The datasheet of this map
-    \\
-    \\What is literally inside this Zig std, generated by `zephem datasheet` from the map beside
-    \\it. Every row of [table.tsv](table.tsv) is a declaration (private ones too) or a path the
-    \\compiler resolved for this target. **Zig's own report is the fact**: the columns from the
-    \\source and the compiler are never filtered or rewritten. Our own grouping sits beside them
-    \\in two labelled columns, `same_as` and `related`.
-    \\
-    \\| column | from | meaning |
-    \\|---|---|---|
-    \\| `path`, `kind`, `name`, `vis` | source | the declaration as the source names it; `vis` is `pub` or `priv` |
-    \\| `module` | source | the top-level module it sits in |
-    \\| `loc`, `sig`, `doc` | source | file:line, the signature as written, the `///` doc |
-    \\| `paramdoc` | source | `///` docs inside the parameter list, `name: doc`, several joined by ` ¶ ` |
-    \\| `zig_kind`, `zig_reports` | compiler | what the compiler reports: a type, a fn type, a field's type, a value |
-    \\| `same_as` | ours | other paths the compiler reports as this very type (named and shape types only) |
-    \\| `related` | ours | the kind of type reported: `named`, `shape`, `primitive`, `error set`, `anonymous` |
-    \\| `compiler` | depth sweep | status of the nearest swept container: `resolved`, `partial`, `poison`, `private`, `skipped` |
-    \\
-    \\One page per public top-level module lists its public declarations in source order:
-    \\
-    \\| page | public declarations |
-    \\|---|---|
-    \\
-;

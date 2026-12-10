@@ -1,0 +1,31 @@
+path	kind	signature	source	status	summary
+std.atomic	ns	atomic	std.zig:65	verified	
+std.atomic.Value	fn	fn Value(comptime T: type) type	atomic.zig:9	verified	This is a thin wrapper around a primitive value to prevent accidental data races.
+std.atomic.Value()	struct		atomic.zig:10	unchecked here	
+std.atomic.Value().raw	field	T	atomic.zig:12	unchecked here	Care must be taken to avoid data races when interacting with this field directly.
+std.atomic.Value().init	fn	fn init(value: T) Self	atomic.zig:16	unchecked here	
+std.atomic.Value().load	fn	fn load(self: *const Self, comptime order: AtomicOrder) T	atomic.zig:20	unchecked here	
+std.atomic.Value().store	fn	fn store(self: *Self, value: T, comptime order: AtomicOrder) void	atomic.zig:24	unchecked here	
+std.atomic.Value().swap	fn	fn swap(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:28	unchecked here	
+std.atomic.Value().cmpxchgWeak	fn	fn cmpxchgWeak( self: *Self, expected_value: T, new_value: T, comptime success_order: AtomicOrder, comptime fail_order: AtomicOrder, ) ?T	atomic.zig:32	unchecked here	
+std.atomic.Value().cmpxchgStrong	fn	fn cmpxchgStrong( self: *Self, expected_value: T, new_value: T, comptime success_order: AtomicOrder, comptime fail_order: AtomicOrder, ) ?T	atomic.zig:42	unchecked here	
+std.atomic.Value().fetchAdd	fn	fn fetchAdd(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:52	unchecked here	
+std.atomic.Value().fetchSub	fn	fn fetchSub(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:56	unchecked here	
+std.atomic.Value().fetchMin	fn	fn fetchMin(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:60	unchecked here	
+std.atomic.Value().fetchMax	fn	fn fetchMax(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:64	unchecked here	
+std.atomic.Value().fetchAnd	fn	fn fetchAnd(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:68	unchecked here	
+std.atomic.Value().fetchNand	fn	fn fetchNand(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:72	unchecked here	
+std.atomic.Value().fetchXor	fn	fn fetchXor(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:76	unchecked here	
+std.atomic.Value().fetchOr	fn	fn fetchOr(self: *Self, operand: T, comptime order: AtomicOrder) T	atomic.zig:80	unchecked here	
+std.atomic.Value().rmw	fn	fn rmw( self: *Self, comptime op: std.builtin.AtomicRmwOp, operand: T, comptime order: AtomicOrder, ) T	atomic.zig:84	unchecked here	
+std.atomic.Value().bitSet	fn	fn bitSet(self: *Self, bit: Bit, comptime order: AtomicOrder) u1	atomic.zig:98	unchecked here	Marked `inline` so that if `bit` is comptime-known, the instruction can be lowered to a more efficient machine code instruction if possible.
+std.atomic.Value().bitReset	fn	fn bitReset(self: *Self, bit: Bit, comptime order: AtomicOrder) u1	atomic.zig:107	unchecked here	Marked `inline` so that if `bit` is comptime-known, the instruction can be lowered to a more efficient machine code instruction if possible.
+std.atomic.Value().bitToggle	fn	fn bitToggle(self: *Self, bit: Bit, comptime order: AtomicOrder) u1	atomic.zig:116	unchecked here	Marked `inline` so that if `bit` is comptime-known, the instruction can be lowered to a more efficient machine code instruction if possible.
+std.atomic.spinLoopHint	fn	fn spinLoopHint() void	atomic.zig:355	verified	Signals to the processor that the caller is inside a busy-wait spin-loop.
+std.atomic.cacheLineForCpu	fn	fn cacheLineForCpu(cpu: std.Target.Cpu) u16	atomic.zig:430	verified	
+std.atomic.cache_line	const	comptime_int	atomic.zig:519	verified	The estimated size of the CPU's cache line when atomically updating memory.
+std.atomic.Mutex	enum	atomic.Mutex	atomic.zig:526	verified	A lock-free single-owner resource.
+std.atomic.Mutex.unlocked	tag		atomic.zig:527	compiles here	
+std.atomic.Mutex.locked	tag		atomic.zig:528	compiles here	
+std.atomic.Mutex.tryLock	fn	fn tryLock(m: *Mutex) bool	atomic.zig:530	verified	
+std.atomic.Mutex.unlock	fn	fn unlock(m: *Mutex) void	atomic.zig:534	verified	

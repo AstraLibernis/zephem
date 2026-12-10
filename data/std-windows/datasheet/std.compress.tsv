@@ -1,0 +1,432 @@
+path	kind	signature	source	status	summary
+std.compress	ns	compress	std.zig:75	verified	Compression algorithms.
+std.compress.flate	ns	compress.flate	compress.zig:4	verified	gzip and zlib are here.
+std.compress.flate.max_window_len	const	65536	compress/flate.zig:5	verified	When compressing and decompressing, the provided buffer is used as the history window, so it must be at least this size.
+std.compress.flate.history_len	const	32768	compress/flate.zig:7	verified	
+std.compress.flate.Compress	ns	compress.flate.Compress	compress/flate.zig:11	verified	Deflate is a lossless data compression file format that uses a combination of LZ77 and Huffman coding.
+std.compress.flate.Compress.writer	field	Writer	compress/flate/Compress.zig:48	verified	After `finish` is called, all vtable calls with result in `error.WriteFailed`.
+std.compress.flate.Compress.history_len	field	u16	compress/flate/Compress.zig:49	verified	
+std.compress.flate.Compress.history_end_unhashed	field	bool	compress/flate/Compress.zig:50	verified	
+std.compress.flate.Compress.bit_writer	field	BitWriter	compress/flate/Compress.zig:51	verified	
+std.compress.flate.Compress.buffered_tokens	field	struct { /// List of `TokenBufferEntryHeader`s and their trailing data. list: [@as(usize, block_tokens) * 3]u8, pos: u32, n: u16, lit_freqs: [286]u16, dist_freqs: [30]u16, pub const empty: @This() = .{ .list = undefined, .pos = 0, .n = 0, .lit_freqs = @splat(0), .dist_freqs = @splat(0), }; }	compress/flate/Compress.zig:52	verified	
+std.compress.flate.Compress.buffered_tokens.list	field	[@as(usize, block_tokens) * 3]u8	compress/flate/Compress.zig:54	unchecked here	List of `TokenBufferEntryHeader`s and their trailing data.
+std.compress.flate.Compress.buffered_tokens.pos	field	u32	compress/flate/Compress.zig:55	unchecked here	
+std.compress.flate.Compress.buffered_tokens.n	field	u16	compress/flate/Compress.zig:56	unchecked here	
+std.compress.flate.Compress.buffered_tokens.lit_freqs	field	[286]u16	compress/flate/Compress.zig:57	unchecked here	
+std.compress.flate.Compress.buffered_tokens.dist_freqs	field	[30]u16	compress/flate/Compress.zig:58	unchecked here	
+std.compress.flate.Compress.buffered_tokens.empty	const	@This()	compress/flate/Compress.zig:60	unchecked here	
+std.compress.flate.Compress.lookup	field	struct { /// Indexes are the hashes of four-bytes sequences. /// /// Values are the positions in `chain` of the previous four bytes with the same hash. head: [1 << lookup_hash_bits]PackedOptionalU15, /// Values are the non-zero number of bytes backwards in the history with the same hash. /// /// The relationship of chain indexes and bytes relative to the latest history byte is /// `chain_pos -% chain_index = history_index`. chain: [32768]PackedOptionalU15, /// The index in `chain` which is of the newest byte of the history. chain_pos: u15, }	compress/flate/Compress.zig:68	verified	
+std.compress.flate.Compress.lookup.head	field	[1 << lookup_hash_bits]PackedOptionalU15	compress/flate/Compress.zig:72	unchecked here	Indexes are the hashes of four-bytes sequences.
+std.compress.flate.Compress.lookup.chain	field	[32768]PackedOptionalU15	compress/flate/Compress.zig:77	unchecked here	Values are the non-zero number of bytes backwards in the history with the same hash.
+std.compress.flate.Compress.lookup.chain_pos	field	u15	compress/flate/Compress.zig:79	unchecked here	The index in `chain` which is of the newest byte of the history.
+std.compress.flate.Compress.container	field	flate.Container	compress/flate/Compress.zig:81	verified	
+std.compress.flate.Compress.hasher	field	flate.Container.Hasher	compress/flate/Compress.zig:82	verified	
+std.compress.flate.Compress.opts	field	Options	compress/flate/Compress.zig:83	verified	
+std.compress.flate.Compress.Options	struct	compress.flate.Compress.Options	compress/flate/Compress.zig:275	verified	Trades between speed and compression size.
+std.compress.flate.Compress.Options.good	field	u16	compress/flate/Compress.zig:277	verified	Perform less lookups when a match of at least this length has been found.
+std.compress.flate.Compress.Options.nice	field	u16	compress/flate/Compress.zig:279	verified	Stop when a match of at least this length has been found.
+std.compress.flate.Compress.Options.lazy	field	u16	compress/flate/Compress.zig:281	verified	Don't attempt a lazy match find when a match of at least this length has been found.
+std.compress.flate.Compress.Options.chain	field	u16	compress/flate/Compress.zig:283	verified	Check this many previous locations with the same hash for longer matches.
+std.compress.flate.Compress.Options.level_1	const	Options	compress/flate/Compress.zig:286	verified	
+std.compress.flate.Compress.Options.level_2	const	Options	compress/flate/Compress.zig:287	verified	
+std.compress.flate.Compress.Options.level_3	const	Options	compress/flate/Compress.zig:288	verified	
+std.compress.flate.Compress.Options.level_4	const	Options	compress/flate/Compress.zig:289	verified	
+std.compress.flate.Compress.Options.level_5	const	Options	compress/flate/Compress.zig:290	verified	
+std.compress.flate.Compress.Options.level_6	const	Options	compress/flate/Compress.zig:291	verified	
+std.compress.flate.Compress.Options.level_7	const	Options	compress/flate/Compress.zig:292	verified	
+std.compress.flate.Compress.Options.level_8	const	Options	compress/flate/Compress.zig:293	verified	
+std.compress.flate.Compress.Options.level_9	const	Options	compress/flate/Compress.zig:294	verified	
+std.compress.flate.Compress.Options.fastest	alias	= std.compress.flate.Compress.Options.level_1	compress/flate/Compress.zig:296	verified	
+std.compress.flate.Compress.Options.default	alias	= std.compress.flate.Compress.Options.level_6	compress/flate/Compress.zig:297	verified	
+std.compress.flate.Compress.Options.best	alias	= std.compress.flate.Compress.Options.level_9	compress/flate/Compress.zig:298	verified	
+std.compress.flate.Compress.init	fn	fn init( output: *Writer, buffer: []u8, container: flate.Container, opts: Options, ) Writer.Error!Compress	compress/flate/Compress.zig:303	verified	It is asserted `buffer` is least `flate.max_window_len` bytes.
+std.compress.flate.Compress.finish	fn	fn finish(c: *Compress) Writer.Error!void	compress/flate/Compress.zig:363	verified	
+std.compress.flate.Compress.rebase_min_preserve	alias	= std.compress.flate.history_len	compress/flate/Compress.zig:376	verified	
+std.compress.flate.Compress.rebase_reserved_capacity	const	262	compress/flate/Compress.zig:377	verified	
+std.compress.flate.Compress.Raw	struct	compress.flate.Compress.Raw	compress/flate/Compress.zig:1598	verified	Does not compress data
+std.compress.flate.Compress.Raw.writer	field	Writer	compress/flate/Compress.zig:1600	verified	After `finish` is called, all vtable calls with result in `error.WriteFailed`.
+std.compress.flate.Compress.Raw.output	field	*Writer	compress/flate/Compress.zig:1601	verified	
+std.compress.flate.Compress.Raw.hasher	field	flate.Container.Hasher	compress/flate/Compress.zig:1602	verified	
+std.compress.flate.Compress.Raw.init	fn	fn init(output: *Writer, buffer: []u8, container: flate.Container) Writer.Error!Raw	compress/flate/Compress.zig:1615	verified	While there is no minimum buffer size, it is recommended to be at least `flate.max_window_len` for optimal output.
+std.compress.flate.Compress.Raw.finish	fn	fn finish(r: *Raw) Writer.Error!void	compress/flate/Compress.zig:1746	verified	
+std.compress.flate.Compress.Huffman	struct	compress.flate.Compress.Huffman	compress/flate/Compress.zig:2096	verified	Only performs huffman compression on data, does no matching.
+std.compress.flate.Compress.Huffman.writer	field	Writer	compress/flate/Compress.zig:2098	verified	After `finish` is called, all vtable calls with result in `error.WriteFailed`.
+std.compress.flate.Compress.Huffman.bit_writer	field	BitWriter	compress/flate/Compress.zig:2099	verified	
+std.compress.flate.Compress.Huffman.hasher	field	flate.Container.Hasher	compress/flate/Compress.zig:2100	verified	
+std.compress.flate.Compress.Huffman.init	fn	fn init(output: *Writer, buffer: []u8, container: flate.Container) Writer.Error!Huffman	compress/flate/Compress.zig:2108	verified	While there is no minimum buffer size, it is recommended to be at least `flate.max_window_len` to improve compression.
+std.compress.flate.Compress.Huffman.finish	fn	fn finish(h: *Huffman) Writer.Error!void	compress/flate/Compress.zig:2339	verified	
+std.compress.flate.Decompress	ns	compress.flate.Decompress	compress/flate.zig:15	verified	Inflate is the decoding process that consumes a Deflate bitstream and produces the original full-size data.
+std.compress.flate.Decompress.input	field	*Reader	compress/flate/Decompress.zig:12	verified	
+std.compress.flate.Decompress.consumed_bits	field	u3	compress/flate/Decompress.zig:13	verified	
+std.compress.flate.Decompress.reader	field	Reader	compress/flate/Decompress.zig:15	verified	
+std.compress.flate.Decompress.container_metadata	field	Container.Metadata	compress/flate/Decompress.zig:17	verified	
+std.compress.flate.Decompress.lit_dec	field	LiteralDecoder	compress/flate/Decompress.zig:19	verified	
+std.compress.flate.Decompress.dst_dec	field	DistanceDecoder	compress/flate/Decompress.zig:20	verified	
+std.compress.flate.Decompress.final_block	field	bool	compress/flate/Decompress.zig:22	verified	
+std.compress.flate.Decompress.state	field	State	compress/flate/Decompress.zig:23	verified	
+std.compress.flate.Decompress.err	field	?Error	compress/flate/Decompress.zig:25	verified	
+std.compress.flate.Decompress.Error	const	error{BadGzipHeader,BadZlibHeader,EndOfStream,IncompleteHuffmanTree,InvalidBlockType,InvalidCode,InvalidDynamicBlockHeader,InvalidMatch,MissingEndOfBlockCode,OversubscribedHuffmanTree,ReadFailed,WrongGzipChecksum,WrongGzipSize,WrongStoredBlockNlen,WrongZlibChecksum}	compress/flate/Decompress.zig:54	verified	
+std.compress.flate.Decompress.init	fn	fn init(input: *Reader, container: Container, buffer: []u8) Decompress	compress/flate/Decompress.zig:85	verified	`input` buffer is asserted to be at least 10 bytes, or EOF before then.
+std.compress.flate.Decompress.Symbol	struct	compress.flate.Decompress.Symbol	compress/flate/Decompress.zig:635	verified	
+std.compress.flate.Decompress.Symbol.value	field	u12	compress/flate/Decompress.zig:636	verified	
+std.compress.flate.Decompress.Symbol.code_bits	field	u4	compress/flate/Decompress.zig:637	verified	
+std.compress.flate.Decompress.LiteralDecoder	const	compress.flate.Decompress.HuffmanDecoder(286,15,9)	compress/flate/Decompress.zig:640	verified	
+std.compress.flate.Decompress.DistanceDecoder	const	compress.flate.Decompress.HuffmanDecoder(30,15,9)	compress/flate/Decompress.zig:641	verified	
+std.compress.flate.Decompress.CodegenDecoder	const	compress.flate.Decompress.HuffmanDecoder(19,7,7)	compress/flate/Decompress.zig:642	verified	
+std.compress.flate.Container	enum	compress.flate.Container	compress/flate.zig:29	verified	Container of the deflate bit stream body.
+std.compress.flate.Container.raw	tag		compress/flate.zig:30	compiles here	
+std.compress.flate.Container.gzip	tag		compress/flate.zig:31	compiles here	
+std.compress.flate.Container.zlib	tag		compress/flate.zig:32	compiles here	
+std.compress.flate.Container.size	fn	fn size(w: Container) usize	compress/flate.zig:34	verified	
+std.compress.flate.Container.headerSize	fn	fn headerSize(w: Container) usize	compress/flate.zig:38	verified	
+std.compress.flate.Container.footerSize	fn	fn footerSize(w: Container) usize	compress/flate.zig:42	verified	
+std.compress.flate.Container.list	const	[3]compress.flate.Container	compress/flate.zig:50	verified	
+std.compress.flate.Container.Error	const	error{BadGzipHeader,BadZlibHeader,WrongGzipChecksum,WrongGzipSize,WrongZlibChecksum}	compress/flate.zig:52	verified	
+std.compress.flate.Container.header	fn	fn header(container: Container) []const u8	compress/flate.zig:60	verified	
+std.compress.flate.Container.Hasher	union	compress.flate.Container.Hasher	compress/flate.zig:86	verified	
+std.compress.flate.Container.Hasher.raw	field	void	compress/flate.zig:87	verified	
+std.compress.flate.Container.Hasher.gzip	field	struct { crc: std.hash.Crc32 = .init(), count: u32 = 0, }	compress/flate.zig:88	verified	
+std.compress.flate.Container.Hasher.gzip.crc	field	std.hash.Crc32	compress/flate.zig:89	unchecked here	
+std.compress.flate.Container.Hasher.gzip.count	field	u32	compress/flate.zig:90	unchecked here	
+std.compress.flate.Container.Hasher.zlib	field	std.hash.Adler32	compress/flate.zig:92	verified	
+std.compress.flate.Container.Hasher.init	fn	fn init(containter: Container) Hasher	compress/flate.zig:94	verified	
+std.compress.flate.Container.Hasher.container	fn	fn container(h: Hasher) Container	compress/flate.zig:102	verified	
+std.compress.flate.Container.Hasher.update	fn	fn update(h: *Hasher, buf: []const u8) void	compress/flate.zig:106	verified	
+std.compress.flate.Container.Hasher.writeFooter	fn	fn writeFooter(hasher: *Hasher, writer: *std.Io.Writer) std.Io.Writer.Error!void	compress/flate.zig:119	verified	
+std.compress.flate.Container.Metadata	union	compress.flate.Container.Metadata	compress/flate.zig:142	verified	
+std.compress.flate.Container.Metadata.raw	field	void	compress/flate.zig:143	verified	
+std.compress.flate.Container.Metadata.gzip	field	struct { crc: u32 = 0, count: u32 = 0, }	compress/flate.zig:144	verified	
+std.compress.flate.Container.Metadata.gzip.crc	field	u32	compress/flate.zig:145	unchecked here	
+std.compress.flate.Container.Metadata.gzip.count	field	u32	compress/flate.zig:146	unchecked here	
+std.compress.flate.Container.Metadata.zlib	field	struct { adler: u32 = 0, }	compress/flate.zig:148	verified	
+std.compress.flate.Container.Metadata.zlib.adler	field	u32	compress/flate.zig:149	unchecked here	
+std.compress.flate.Container.Metadata.init	fn	fn init(containter: Container) Metadata	compress/flate.zig:152	verified	
+std.compress.flate.Container.Metadata.container	fn	fn container(m: Metadata) Container	compress/flate.zig:160	verified	
+std.compress.lzma	ns	compress.lzma	compress.zig:5	verified	
+std.compress.lzma.RangeDecoder	struct	compress.lzma.RangeDecoder	compress/lzma.zig:10	verified	
+std.compress.lzma.RangeDecoder.range	field	u32	compress/lzma.zig:11	verified	
+std.compress.lzma.RangeDecoder.code	field	u32	compress/lzma.zig:12	verified	
+std.compress.lzma.RangeDecoder.init	fn	fn init(reader: *Reader) !RangeDecoder	compress/lzma.zig:14	verified	
+std.compress.lzma.RangeDecoder.initCounting	fn	fn initCounting(reader: *Reader, n_read: *u64) !RangeDecoder	compress/lzma.zig:19	verified	
+std.compress.lzma.RangeDecoder.isFinished	fn	fn isFinished(self: RangeDecoder) bool	compress/lzma.zig:31	verified	
+std.compress.lzma.RangeDecoder.get	fn	fn get(self: *RangeDecoder, reader: *Reader, count: usize, n_read: *u64) !u32	compress/lzma.zig:53	verified	
+std.compress.lzma.RangeDecoder.decodeBit	fn	fn decodeBit(self: *RangeDecoder, reader: *Reader, prob: *u16, n_read: *u64) !bool	compress/lzma.zig:61	verified	
+std.compress.lzma.RangeDecoder.parseReverseBitTree	fn	fn parseReverseBitTree( self: *RangeDecoder, reader: *Reader, num_bits: u5, probs: []u16, offset: usize, n_read: *u64, ) !u32	compress/lzma.zig:96	verified	
+std.compress.lzma.Decode	struct	compress.lzma.Decode	compress/lzma.zig:116	verified	
+std.compress.lzma.Decode.properties	field	Properties	compress/lzma.zig:117	verified	
+std.compress.lzma.Decode.literal_probs	field	Vec2d	compress/lzma.zig:118	verified	
+std.compress.lzma.Decode.pos_slot_decoder	field	[4]BitTree(6)	compress/lzma.zig:119	verified	
+std.compress.lzma.Decode.align_decoder	field	BitTree(4)	compress/lzma.zig:120	verified	
+std.compress.lzma.Decode.pos_decoders	field	[115]u16	compress/lzma.zig:121	verified	
+std.compress.lzma.Decode.is_match	field	[192]u16	compress/lzma.zig:122	verified	
+std.compress.lzma.Decode.is_rep	field	[12]u16	compress/lzma.zig:123	verified	
+std.compress.lzma.Decode.is_rep_g0	field	[12]u16	compress/lzma.zig:124	verified	
+std.compress.lzma.Decode.is_rep_g1	field	[12]u16	compress/lzma.zig:125	verified	
+std.compress.lzma.Decode.is_rep_g2	field	[12]u16	compress/lzma.zig:126	verified	
+std.compress.lzma.Decode.is_rep_0long	field	[192]u16	compress/lzma.zig:127	verified	
+std.compress.lzma.Decode.state	field	usize	compress/lzma.zig:128	verified	
+std.compress.lzma.Decode.rep	field	[4]usize	compress/lzma.zig:129	verified	
+std.compress.lzma.Decode.len_decoder	field	LenDecoder	compress/lzma.zig:130	verified	
+std.compress.lzma.Decode.rep_len_decoder	field	LenDecoder	compress/lzma.zig:131	verified	
+std.compress.lzma.Decode.init	fn	fn init(gpa: Allocator, properties: Properties) !Decode	compress/lzma.zig:133	verified	
+std.compress.lzma.Decode.deinit	fn	fn deinit(self: *Decode, gpa: Allocator) void	compress/lzma.zig:153	verified	
+std.compress.lzma.Decode.resetState	fn	fn resetState(self: *Decode, gpa: Allocator, new_props: Properties) !void	compress/lzma.zig:158	verified	
+std.compress.lzma.Decode.process	fn	fn process( self: *Decode, reader: *Reader, allocating: *Writer.Allocating, buffer: anytype, decoder: *RangeDecoder, n_read: *u64, ) !ProcessingStatus	compress/lzma.zig:183	verified	
+std.compress.lzma.Decode.CircularBuffer	struct	compress.lzma.Decode.CircularBuffer	compress/lzma.zig:338	verified	A circular buffer for LZ sequences
+std.compress.lzma.Decode.CircularBuffer.buf	field	ArrayList(u8)	compress/lzma.zig:340	verified	Circular buffer
+std.compress.lzma.Decode.CircularBuffer.dict_size	field	usize	compress/lzma.zig:342	verified	Length of the buffer
+std.compress.lzma.Decode.CircularBuffer.mem_limit	field	usize	compress/lzma.zig:344	verified	Buffer memory limit
+std.compress.lzma.Decode.CircularBuffer.cursor	field	usize	compress/lzma.zig:346	verified	Current position
+std.compress.lzma.Decode.CircularBuffer.len	field	usize	compress/lzma.zig:348	verified	Total number of bytes sent through the buffer
+std.compress.lzma.Decode.CircularBuffer.init	fn	fn init(dict_size: usize, mem_limit: usize) CircularBuffer	compress/lzma.zig:350	verified	
+std.compress.lzma.Decode.CircularBuffer.get	fn	fn get(self: CircularBuffer, index: usize) u8	compress/lzma.zig:360	verified	
+std.compress.lzma.Decode.CircularBuffer.set	fn	fn set(self: *CircularBuffer, gpa: Allocator, index: usize, value: u8) !void	compress/lzma.zig:364	verified	
+std.compress.lzma.Decode.CircularBuffer.lastOr	fn	fn lastOr(self: CircularBuffer, lit: u8) u8	compress/lzma.zig:376	verified	Retrieve the last byte or return a default
+std.compress.lzma.Decode.CircularBuffer.lastN	fn	fn lastN(self: CircularBuffer, dist: usize) !u8	compress/lzma.zig:384	verified	Retrieve the n-th last byte
+std.compress.lzma.Decode.CircularBuffer.appendLiteral	fn	fn appendLiteral( self: *CircularBuffer, gpa: Allocator, lit: u8, writer: *Writer, ) !void	compress/lzma.zig:394	verified	Append a literal
+std.compress.lzma.Decode.CircularBuffer.appendLz	fn	fn appendLz( self: *CircularBuffer, gpa: Allocator, len: usize, dist: usize, writer: *Writer, ) !void	compress/lzma.zig:412	verified	Fetch an LZ sequence (length, distance) from inside the buffer
+std.compress.lzma.Decode.CircularBuffer.finish	fn	fn finish(self: *CircularBuffer, writer: *Writer) !void	compress/lzma.zig:435	verified	
+std.compress.lzma.Decode.CircularBuffer.deinit	fn	fn deinit(self: *CircularBuffer, gpa: Allocator) void	compress/lzma.zig:442	verified	
+std.compress.lzma.Decode.BitTree	fn	fn BitTree(comptime num_bits: usize) type	compress/lzma.zig:448	verified	
+std.compress.lzma.Decode.BitTree()	struct		compress/lzma.zig:449	unchecked here	
+std.compress.lzma.Decode.BitTree().probs	field	[1 << num_bits]u16	compress/lzma.zig:450	unchecked here	
+std.compress.lzma.Decode.BitTree().parse	fn	fn parse(self: *@This(), reader: *Reader, decoder: *RangeDecoder, n_read: *u64) !u32	compress/lzma.zig:452	unchecked here	
+std.compress.lzma.Decode.BitTree().parseReverse	fn	fn parseReverse( self: *@This(), reader: *Reader, decoder: *RangeDecoder, n_read: *u64, ) !u32	compress/lzma.zig:456	unchecked here	
+std.compress.lzma.Decode.BitTree().reset	fn	fn reset(self: *@This()) void	compress/lzma.zig:465	unchecked here	
+std.compress.lzma.Decode.LenDecoder	struct	compress.lzma.Decode.LenDecoder	compress/lzma.zig:471	verified	
+std.compress.lzma.Decode.LenDecoder.choice	field	u16	compress/lzma.zig:472	verified	
+std.compress.lzma.Decode.LenDecoder.choice2	field	u16	compress/lzma.zig:473	verified	
+std.compress.lzma.Decode.LenDecoder.low_coder	field	[16]BitTree(3)	compress/lzma.zig:474	verified	
+std.compress.lzma.Decode.LenDecoder.mid_coder	field	[16]BitTree(3)	compress/lzma.zig:475	verified	
+std.compress.lzma.Decode.LenDecoder.high_coder	field	BitTree(8)	compress/lzma.zig:476	verified	
+std.compress.lzma.Decode.LenDecoder.decode	fn	fn decode( self: *LenDecoder, reader: *Reader, decoder: *RangeDecoder, pos_state: usize, n_read: *u64, ) !usize	compress/lzma.zig:478	verified	
+std.compress.lzma.Decode.LenDecoder.reset	fn	fn reset(self: *LenDecoder) void	compress/lzma.zig:494	verified	
+std.compress.lzma.Decode.Vec2d	struct	compress.lzma.Decode.Vec2d	compress/lzma.zig:503	verified	
+std.compress.lzma.Decode.Vec2d.data	field	[]u16	compress/lzma.zig:504	verified	
+std.compress.lzma.Decode.Vec2d.cols	field	usize	compress/lzma.zig:505	verified	
+std.compress.lzma.Decode.Vec2d.init	fn	fn init(gpa: Allocator, value: u16, w: usize, h: usize) !Vec2d	compress/lzma.zig:507	verified	
+std.compress.lzma.Decode.Vec2d.deinit	fn	fn deinit(v: *Vec2d, gpa: Allocator) void	compress/lzma.zig:517	verified	
+std.compress.lzma.Decode.Vec2d.fill	fn	fn fill(v: *Vec2d, value: u16) void	compress/lzma.zig:522	verified	
+std.compress.lzma.Decode.Options	struct	compress.lzma.Decode.Options	compress/lzma.zig:533	verified	
+std.compress.lzma.Decode.Options.unpacked_size	field	UnpackedSize	compress/lzma.zig:534	verified	
+std.compress.lzma.Decode.Options.mem_limit	field	?usize	compress/lzma.zig:535	verified	
+std.compress.lzma.Decode.Options.allow_incomplete	field	bool	compress/lzma.zig:536	verified	
+std.compress.lzma.Decode.UnpackedSize	union	compress.lzma.Decode.UnpackedSize	compress/lzma.zig:539	verified	
+std.compress.lzma.Decode.UnpackedSize.read_from_header	field	void	compress/lzma.zig:540	verified	
+std.compress.lzma.Decode.UnpackedSize.read_header_but_use_provided	field	?u64	compress/lzma.zig:541	verified	
+std.compress.lzma.Decode.UnpackedSize.use_provided	field	?u64	compress/lzma.zig:542	verified	
+std.compress.lzma.Decode.Properties	struct	compress.lzma.Decode.Properties	compress/lzma.zig:550	verified	
+std.compress.lzma.Decode.Properties.lc	field	u4	compress/lzma.zig:551	verified	
+std.compress.lzma.Decode.Properties.lp	field	u3	compress/lzma.zig:552	verified	
+std.compress.lzma.Decode.Properties.pb	field	u3	compress/lzma.zig:553	verified	
+std.compress.lzma.Decode.Params	struct	compress.lzma.Decode.Params	compress/lzma.zig:562	verified	
+std.compress.lzma.Decode.Params.properties	field	Properties	compress/lzma.zig:563	verified	
+std.compress.lzma.Decode.Params.dict_size	field	u32	compress/lzma.zig:564	verified	
+std.compress.lzma.Decode.Params.unpacked_size	field	?u64	compress/lzma.zig:565	verified	
+std.compress.lzma.Decode.Params.readHeader	fn	fn readHeader(reader: *Reader, options: Options) !Params	compress/lzma.zig:567	verified	
+std.compress.lzma.Decompress	struct	compress.lzma.Decompress	compress/lzma.zig:602	verified	
+std.compress.lzma.Decompress.gpa	field	Allocator	compress/lzma.zig:603	verified	
+std.compress.lzma.Decompress.input	field	*Reader	compress/lzma.zig:604	verified	
+std.compress.lzma.Decompress.reader	field	Reader	compress/lzma.zig:605	verified	
+std.compress.lzma.Decompress.buffer	field	Decode.CircularBuffer	compress/lzma.zig:606	verified	
+std.compress.lzma.Decompress.range_decoder	field	RangeDecoder	compress/lzma.zig:607	verified	
+std.compress.lzma.Decompress.decode	field	Decode	compress/lzma.zig:608	verified	
+std.compress.lzma.Decompress.err	field	?Error	compress/lzma.zig:609	verified	
+std.compress.lzma.Decompress.unpacked_size	field	?u64	compress/lzma.zig:610	verified	
+std.compress.lzma.Decompress.Error	const	error{CorruptInput,DecompressedSizeMismatch,EndOfStream,OutOfMemory,Overflow,ReadFailed}	compress/lzma.zig:612	verified	
+std.compress.lzma.Decompress.initParams	fn	fn initParams( input: *Reader, gpa: Allocator, buffer: []u8, params: Decode.Params, mem_limit: usize, ) !Decompress	compress/lzma.zig:626	verified	Takes ownership of `buffer` which may be resized with `gpa`.
+std.compress.lzma.Decompress.initOptions	fn	fn initOptions( input: *Reader, gpa: Allocator, buffer: []u8, options: Decode.Options, mem_limit: usize, ) !Decompress	compress/lzma.zig:659	verified	Takes ownership of `buffer` which may be resized with `gpa`.
+std.compress.lzma.Decompress.takeBuffer	fn	fn takeBuffer(d: *Decompress) []u8	compress/lzma.zig:671	verified	Reclaim ownership of the buffer passed to `init`.
+std.compress.lzma.Decompress.deinit	fn	fn deinit(d: *Decompress) void	compress/lzma.zig:677	verified	
+std.compress.lzma2	ns	compress.lzma2	compress.zig:6	verified	
+std.compress.lzma2.AccumBuffer	struct	compress.lzma2.AccumBuffer	compress/lzma2.zig:9	verified	An accumulating buffer for LZ sequences
+std.compress.lzma2.AccumBuffer.buf	field	ArrayList(u8)	compress/lzma2.zig:11	verified	Buffer
+std.compress.lzma2.AccumBuffer.memlimit	field	usize	compress/lzma2.zig:13	verified	Buffer memory limit
+std.compress.lzma2.AccumBuffer.len	field	usize	compress/lzma2.zig:15	verified	Total number of bytes sent through the buffer
+std.compress.lzma2.AccumBuffer.init	fn	fn init(memlimit: usize) AccumBuffer	compress/lzma2.zig:17	verified	
+std.compress.lzma2.AccumBuffer.appendByte	fn	fn appendByte(self: *AccumBuffer, allocator: Allocator, byte: u8) !void	compress/lzma2.zig:25	verified	
+std.compress.lzma2.AccumBuffer.reset	fn	fn reset(self: *AccumBuffer, writer: *Writer) !void	compress/lzma2.zig:31	verified	Reset the internal dictionary
+std.compress.lzma2.AccumBuffer.lastOr	fn	fn lastOr(self: AccumBuffer, lit: u8) u8	compress/lzma2.zig:38	verified	Retrieve the last byte or return a default
+std.compress.lzma2.AccumBuffer.lastN	fn	fn lastN(self: AccumBuffer, dist: usize) !u8	compress/lzma2.zig:47	verified	Retrieve the n-th last byte
+std.compress.lzma2.AccumBuffer.appendLiteral	fn	fn appendLiteral( self: *AccumBuffer, allocator: Allocator, lit: u8, writer: *Writer, ) !void	compress/lzma2.zig:57	verified	Append a literal
+std.compress.lzma2.AccumBuffer.appendLz	fn	fn appendLz( self: *AccumBuffer, allocator: Allocator, len: usize, dist: usize, writer: *Writer, ) !void	compress/lzma2.zig:72	verified	Fetch an LZ sequence (length, distance) from inside the buffer
+std.compress.lzma2.AccumBuffer.finish	fn	fn finish(self: *AccumBuffer, writer: *Writer) !void	compress/lzma2.zig:97	verified	
+std.compress.lzma2.AccumBuffer.deinit	fn	fn deinit(self: *AccumBuffer, allocator: Allocator) void	compress/lzma2.zig:102	verified	
+std.compress.lzma2.Decode	struct	compress.lzma2.Decode	compress/lzma2.zig:108	verified	
+std.compress.lzma2.Decode.lzma_decode	field	lzma.Decode	compress/lzma2.zig:109	verified	
+std.compress.lzma2.Decode.init	fn	fn init(gpa: Allocator) !Decode	compress/lzma2.zig:111	verified	
+std.compress.lzma2.Decode.deinit	fn	fn deinit(self: *Decode, gpa: Allocator) void	compress/lzma2.zig:115	verified	
+std.compress.lzma2.Decode.decompress	fn	fn decompress(d: *Decode, reader: *Reader, allocating: *Writer.Allocating) !u64	compress/lzma2.zig:121	verified	Returns how many compressed bytes were consumed.
+std.compress.xz	ns	compress.xz	compress.zig:7	verified	
+std.compress.xz.Decompress	ns	compress.xz.Decompress	compress/xz.zig:1	verified	
+std.compress.xz.Decompress.input	field	*Reader	compress/xz/Decompress.zig:14	verified	Underlying compressed data stream to pull bytes from.
+std.compress.xz.Decompress.reader	field	Reader	compress/xz/Decompress.zig:16	verified	Uncompressed bytes output by this stream implementation.
+std.compress.xz.Decompress.gpa	field	Allocator	compress/xz/Decompress.zig:17	verified	
+std.compress.xz.Decompress.check	field	Check	compress/xz/Decompress.zig:18	verified	
+std.compress.xz.Decompress.block_count	field	usize	compress/xz/Decompress.zig:19	verified	
+std.compress.xz.Decompress.err	field	?Error	compress/xz/Decompress.zig:20	verified	
+std.compress.xz.Decompress.Error	const	error{CompressedSizeMismatch,CorruptInput,DecompressedSizeMismatch,EndOfStream,InvalidRangeCode,OutOfMemory,Overflow,ReadFailed,Unsupported,WrongChecksum}	compress/xz/Decompress.zig:22	verified	
+std.compress.xz.Decompress.Check	enum	compress.xz.Decompress.Check	compress/xz/Decompress.zig:35	verified	
+std.compress.xz.Decompress.Check.none	tag	0x00	compress/xz/Decompress.zig:36	compiles here	
+std.compress.xz.Decompress.Check.crc32	tag	0x01	compress/xz/Decompress.zig:37	compiles here	
+std.compress.xz.Decompress.Check.crc64	tag	0x04	compress/xz/Decompress.zig:38	compiles here	
+std.compress.xz.Decompress.Check.sha256	tag	0x0A	compress/xz/Decompress.zig:39	compiles here	
+std.compress.xz.Decompress.Check._	tag		compress/xz/Decompress.zig:40	compiles here	
+std.compress.xz.Decompress.StreamFlags	struct	compress.xz.Decompress.StreamFlags	compress/xz/Decompress.zig:43	verified	
+std.compress.xz.Decompress.StreamFlags.null	field	u8	compress/xz/Decompress.zig:44	compiles here	
+std.compress.xz.Decompress.StreamFlags.check	field	Check	compress/xz/Decompress.zig:45	verified	
+std.compress.xz.Decompress.StreamFlags.reserved	field	u4	compress/xz/Decompress.zig:46	verified	
+std.compress.xz.Decompress.InitError	const	error{NotXzStream,WrongChecksum}	compress/xz/Decompress.zig:49	verified	
+std.compress.xz.Decompress.init	fn	fn init( input: *Reader, gpa: Allocator, buffer: []u8, ) !Decompress	compress/xz/Decompress.zig:57	verified	XZ uses a series of LZMA2 blocks which each specify a dictionary size anywhere from 4K to 4G.
+std.compress.xz.Decompress.takeBuffer	fn	fn takeBuffer(d: *Decompress) []u8	compress/xz/Decompress.zig:92	verified	Reclaim ownership of the buffer passed to `init`.
+std.compress.xz.Decompress.deinit	fn	fn deinit(d: *Decompress) void	compress/xz/Decompress.zig:98	verified	
+std.compress.zstd	ns	compress.zstd	compress.zig:8	verified	
+std.compress.zstd.Decompress	ns	compress.zstd.Decompress	compress/zstd.zig:4	verified	
+std.compress.zstd.Decompress.input	field	*Reader	compress/zstd/Decompress.zig:9	verified	
+std.compress.zstd.Decompress.reader	field	Reader	compress/zstd/Decompress.zig:10	verified	
+std.compress.zstd.Decompress.state	field	State	compress/zstd/Decompress.zig:11	verified	
+std.compress.zstd.Decompress.verify_checksum	field	bool	compress/zstd/Decompress.zig:12	verified	
+std.compress.zstd.Decompress.window_len	field	u32	compress/zstd/Decompress.zig:13	verified	
+std.compress.zstd.Decompress.err	field	?Error	compress/zstd/Decompress.zig:14	verified	
+std.compress.zstd.Decompress.Options	struct	compress.zstd.Decompress.Options	compress/zstd/Decompress.zig:29	verified	
+std.compress.zstd.Decompress.Options.verify_checksum	field	bool	compress/zstd/Decompress.zig:32	verified	Verifying checksums is not implemented yet and will cause a panic if you set this to true.
+std.compress.zstd.Decompress.Options.window_len	field	u32	compress/zstd/Decompress.zig:39	verified	The output buffer is asserted to have capacity for `window_len` plus `zstd.block_size_max`.
+std.compress.zstd.Decompress.Error	const	error{BadMagic,BlockOversize,ChecksumFailure,ContentOversize,DictionaryIdFlagUnsupported,EndOfStream,HuffmanTreeIncomplete,InputBufferUndersize,InvalidBitStream,MalformedAccuracyLog,MalformedBlock,MalformedCompressedBlock,MalformedFrame,MalformedFseBits,MalformedFseTable,MalformedHuffmanTree,MalformedLiteralsHeader,MalformedLiteralsLength,MalformedLiteralsSection,MalformedSequence,MissingStartBit,OutputBufferUndersize,ReadFailed,RepeatModeFirst,ReservedBitSet,ReservedBlock,SequenceBufferUndersize,TreelessLiteralsFirst,UnexpectedEndOfLiteralStream,WindowOversize,WindowSizeUnknown}	compress/zstd/Decompress.zig:42	verified	
+std.compress.zstd.Decompress.init	fn	fn init(input: *Reader, buffer: []u8, options: Options) Decompress	compress/zstd/Decompress.zig:94	verified	When connecting `reader` to a `Writer`, `buffer` should be empty, and `Writer.buffer` capacity has requirements based on `Options.window_len`.
+std.compress.zstd.Decompress.Frame	struct	compress.zstd.Decompress.Frame	compress/zstd/Decompress.zig:400	verified	
+std.compress.zstd.Decompress.Frame.hasher_opt	field	?std.hash.XxHash64	compress/zstd/Decompress.zig:401	verified	
+std.compress.zstd.Decompress.Frame.window_size	field	usize	compress/zstd/Decompress.zig:402	verified	
+std.compress.zstd.Decompress.Frame.has_checksum	field	bool	compress/zstd/Decompress.zig:403	verified	
+std.compress.zstd.Decompress.Frame.block_size_max	field	usize	compress/zstd/Decompress.zig:404	verified	
+std.compress.zstd.Decompress.Frame.content_size	field	?usize	compress/zstd/Decompress.zig:405	verified	
+std.compress.zstd.Decompress.Frame.Magic	enum	compress.zstd.Decompress.Frame.Magic	compress/zstd/Decompress.zig:407	verified	
+std.compress.zstd.Decompress.Frame.Magic.zstandard	tag	0xFD2FB528	compress/zstd/Decompress.zig:408	compiles here	
+std.compress.zstd.Decompress.Frame.Magic._	tag		compress/zstd/Decompress.zig:409	compiles here	
+std.compress.zstd.Decompress.Frame.Magic.kind	fn	fn kind(m: Magic) ?Kind	compress/zstd/Decompress.zig:411	verified	
+std.compress.zstd.Decompress.Frame.Magic.isSkippable	fn	fn isSkippable(m: Magic) bool	compress/zstd/Decompress.zig:419	verified	
+std.compress.zstd.Decompress.Frame.Kind	enum	compress.zstd.Decompress.Frame.Kind	compress/zstd/Decompress.zig:427	verified	
+std.compress.zstd.Decompress.Frame.Kind.zstandard	tag		compress/zstd/Decompress.zig:427	compiles here	
+std.compress.zstd.Decompress.Frame.Kind.skippable	tag		compress/zstd/Decompress.zig:427	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard	struct	compress.zstd.Decompress.Frame.Zstandard	compress/zstd/Decompress.zig:429	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.magic	const	Magic	compress/zstd/Decompress.zig:430	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.header	field	Header	compress/zstd/Decompress.zig:432	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.data_blocks	field	[]Block	compress/zstd/Decompress.zig:433	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.checksum	field	?u32	compress/zstd/Decompress.zig:434	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header	struct	compress.zstd.Decompress.Frame.Zstandard.Header	compress/zstd/Decompress.zig:436	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.descriptor	field	Descriptor	compress/zstd/Decompress.zig:437	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.window_descriptor	field	?u8	compress/zstd/Decompress.zig:438	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.dictionary_id	field	?u32	compress/zstd/Decompress.zig:439	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.content_size	field	?u64	compress/zstd/Decompress.zig:440	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor	struct	compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor	compress/zstd/Decompress.zig:442	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.dictionary_id_flag	field	u2	compress/zstd/Decompress.zig:443	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.content_checksum_flag	field	bool	compress/zstd/Decompress.zig:444	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.reserved	field	bool	compress/zstd/Decompress.zig:445	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.unused	field	bool	compress/zstd/Decompress.zig:446	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.single_segment_flag	field	bool	compress/zstd/Decompress.zig:447	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.Descriptor.content_size_flag	field	u2	compress/zstd/Decompress.zig:448	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.DecodeError	const	error{EndOfStream,ReadFailed,ReservedBitSet}	compress/zstd/Decompress.zig:451	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.decode	fn	fn decode(in: *Reader) DecodeError!Header	compress/zstd/Decompress.zig:453	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Header.windowSize	fn	fn windowSize(header: Header) ?u64	compress/zstd/Decompress.zig:482	verified	Returns the window size required to decompress a frame, or `null` if it cannot be determined (which indicates a malformed frame header).
+std.compress.zstd.Decompress.Frame.Zstandard.Block	struct	compress.zstd.Decompress.Frame.Zstandard.Block	compress/zstd/Decompress.zig:494	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Header	struct	compress.zstd.Decompress.Frame.Zstandard.Block.Header	compress/zstd/Decompress.zig:495	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Header.last	field	bool	compress/zstd/Decompress.zig:496	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Header.type	field	Type	compress/zstd/Decompress.zig:497	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Header.size	field	u21	compress/zstd/Decompress.zig:498	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Type	enum	compress.zstd.Decompress.Frame.Zstandard.Block.Type	compress/zstd/Decompress.zig:501	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Type.raw	tag		compress/zstd/Decompress.zig:502	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Type.rle	tag		compress/zstd/Decompress.zig:503	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Type.compressed	tag		compress/zstd/Decompress.zig:504	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Type.reserved	tag		compress/zstd/Decompress.zig:505	compiles here	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode	struct	compress.zstd.Decompress.Frame.Zstandard.Decode	compress/zstd/Decompress.zig:509	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.repeat_offsets	field	[3]u32	compress/zstd/Decompress.zig:510	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.offset	field	StateData(8)	compress/zstd/Decompress.zig:512	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.match	field	StateData(9)	compress/zstd/Decompress.zig:513	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal	field	StateData(9)	compress/zstd/Decompress.zig:514	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_fse_buffer	field	[zstd.table_size_max.literal]Table.Fse	compress/zstd/Decompress.zig:516	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.match_fse_buffer	field	[zstd.table_size_max.match]Table.Fse	compress/zstd/Decompress.zig:517	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.offset_fse_buffer	field	[zstd.table_size_max.offset]Table.Fse	compress/zstd/Decompress.zig:518	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.fse_tables_undefined	field	bool	compress/zstd/Decompress.zig:520	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_stream_reader	field	ReverseBitReader	compress/zstd/Decompress.zig:522	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_stream_index	field	usize	compress/zstd/Decompress.zig:523	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_streams	field	LiteralsSection.Streams	compress/zstd/Decompress.zig:524	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_header	field	LiteralsSection.Header	compress/zstd/Decompress.zig:525	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.huffman_tree	field	?LiteralsSection.HuffmanTree	compress/zstd/Decompress.zig:526	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.literal_written_count	field	usize	compress/zstd/Decompress.zig:528	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.PrepareError	const	error{EndOfStream,InputBufferUndersize,MalformedAccuracyLog,MalformedFseTable,MissingStartBit,ReadFailed,RepeatModeFirst,TreelessLiteralsFirst}	compress/zstd/Decompress.zig:565	verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.prepare	fn	fn prepare( self: *Decode, in: *Reader, remaining: *Limit, literals: LiteralsSection, sequences_header: SequencesSection.Header, ) PrepareError!void	compress/zstd/Decompress.zig:586	verified	Prepare the decoder to decode a compressed block.
+std.compress.zstd.Decompress.Frame.Zstandard.Decode.readInitialFseState	fn	fn readInitialFseState(self: *Decode, bit_reader: *ReverseBitReader) error{EndOfStream}!void	compress/zstd/Decompress.zig:623	verified	Read initial FSE states for sequence decoding.
+std.compress.zstd.Decompress.Frame.Skippable	struct	compress.zstd.Decompress.Frame.Skippable	compress/zstd/Decompress.zig:904	verified	
+std.compress.zstd.Decompress.Frame.Skippable.magic_min	const	Magic	compress/zstd/Decompress.zig:905	verified	
+std.compress.zstd.Decompress.Frame.Skippable.magic_max	const	Magic	compress/zstd/Decompress.zig:906	verified	
+std.compress.zstd.Decompress.Frame.Skippable.Header	struct	compress.zstd.Decompress.Frame.Skippable.Header	compress/zstd/Decompress.zig:908	verified	
+std.compress.zstd.Decompress.Frame.Skippable.Header.magic_number	field	u32	compress/zstd/Decompress.zig:909	verified	
+std.compress.zstd.Decompress.Frame.Skippable.Header.frame_size	field	u32	compress/zstd/Decompress.zig:910	verified	
+std.compress.zstd.Decompress.Frame.init	fn	fn init( frame_header: Frame.Zstandard.Header, window_size_max: usize, verify_checksum: bool, ) InitError!Frame	compress/zstd/Decompress.zig:926	verified	Validates `frame_header` and returns the associated `Frame`.
+std.compress.zstd.Decompress.LiteralsSection	struct	compress.zstd.Decompress.LiteralsSection	compress/zstd/Decompress.zig:958	verified	
+std.compress.zstd.Decompress.LiteralsSection.header	field	Header	compress/zstd/Decompress.zig:959	verified	
+std.compress.zstd.Decompress.LiteralsSection.huffman_tree	field	?HuffmanTree	compress/zstd/Decompress.zig:960	verified	
+std.compress.zstd.Decompress.LiteralsSection.streams	field	Streams	compress/zstd/Decompress.zig:961	verified	
+std.compress.zstd.Decompress.LiteralsSection.Streams	union	compress.zstd.Decompress.LiteralsSection.Streams	compress/zstd/Decompress.zig:963	verified	
+std.compress.zstd.Decompress.LiteralsSection.Streams.one	field	[]const u8	compress/zstd/Decompress.zig:964	verified	
+std.compress.zstd.Decompress.LiteralsSection.Streams.four	field	[4][]const u8	compress/zstd/Decompress.zig:965	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header	struct	compress.zstd.Decompress.LiteralsSection.Header	compress/zstd/Decompress.zig:994	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header.block_type	field	BlockType	compress/zstd/Decompress.zig:995	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header.size_format	field	u2	compress/zstd/Decompress.zig:996	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header.regenerated_size	field	u20	compress/zstd/Decompress.zig:997	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header.compressed_size	field	?u18	compress/zstd/Decompress.zig:998	verified	
+std.compress.zstd.Decompress.LiteralsSection.Header.decode	fn	fn decode(in: *Reader, remaining: *Limit) !Header	compress/zstd/Decompress.zig:1001	verified	Decode a literals section header.
+std.compress.zstd.Decompress.LiteralsSection.BlockType	enum	compress.zstd.Decompress.LiteralsSection.BlockType	compress/zstd/Decompress.zig:1060	verified	
+std.compress.zstd.Decompress.LiteralsSection.BlockType.raw	tag		compress/zstd/Decompress.zig:1061	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.BlockType.rle	tag		compress/zstd/Decompress.zig:1062	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.BlockType.compressed	tag		compress/zstd/Decompress.zig:1063	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.BlockType.treeless	tag		compress/zstd/Decompress.zig:1064	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree	struct	compress.zstd.Decompress.LiteralsSection.HuffmanTree	compress/zstd/Decompress.zig:1067	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.max_bit_count	field	u4	compress/zstd/Decompress.zig:1068	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.symbol_count_minus_one	field	u8	compress/zstd/Decompress.zig:1069	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.nodes	field	[256]PrefixedSymbol	compress/zstd/Decompress.zig:1070	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.PrefixedSymbol	struct	compress.zstd.Decompress.LiteralsSection.HuffmanTree.PrefixedSymbol	compress/zstd/Decompress.zig:1072	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.PrefixedSymbol.symbol	field	u8	compress/zstd/Decompress.zig:1073	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.PrefixedSymbol.prefix	field	u16	compress/zstd/Decompress.zig:1074	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.PrefixedSymbol.weight	field	u4	compress/zstd/Decompress.zig:1075	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.Result	union	compress.zstd.Decompress.LiteralsSection.HuffmanTree.Result	compress/zstd/Decompress.zig:1078	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.Result.symbol	field	u8	compress/zstd/Decompress.zig:1079	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.Result.index	field	usize	compress/zstd/Decompress.zig:1080	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.query	fn	fn query(self: HuffmanTree, index: usize, prefix: u16) error{HuffmanTreeIncomplete}!Result	compress/zstd/Decompress.zig:1083	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.weightToBitCount	fn	fn weightToBitCount(weight: u4, max_bit_count: u4) u4	compress/zstd/Decompress.zig:1096	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.DecodeError	const	error{EndOfStream,MalformedAccuracyLog,MalformedFseTable,MalformedHuffmanTree,MissingStartBit,ReadFailed}	compress/zstd/Decompress.zig:1100	verified	
+std.compress.zstd.Decompress.LiteralsSection.HuffmanTree.decode	fn	fn decode(in: *Reader, remaining: *Limit) HuffmanTree.DecodeError!HuffmanTree	compress/zstd/Decompress.zig:1108	verified	
+std.compress.zstd.Decompress.LiteralsSection.StreamCount	enum	compress.zstd.Decompress.LiteralsSection.StreamCount	compress/zstd/Decompress.zig:1280	verified	
+std.compress.zstd.Decompress.LiteralsSection.StreamCount.one	tag		compress/zstd/Decompress.zig:1280	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.StreamCount.four	tag		compress/zstd/Decompress.zig:1280	compiles here	
+std.compress.zstd.Decompress.LiteralsSection.streamCount	fn	fn streamCount(size_format: u2, block_type: BlockType) StreamCount	compress/zstd/Decompress.zig:1281	verified	
+std.compress.zstd.Decompress.LiteralsSection.DecodeError	const	error{EndOfStream,MalformedAccuracyLog,MalformedFseTable,MalformedHuffmanTree,MalformedLiteralsHeader,MalformedLiteralsSection,MissingStartBit,ReadFailed}	compress/zstd/Decompress.zig:1288	verified	
+std.compress.zstd.Decompress.LiteralsSection.decode	fn	fn decode(in: *Reader, remaining: *Limit, buffer: []u8) DecodeError!LiteralsSection	compress/zstd/Decompress.zig:1305	verified	
+std.compress.zstd.Decompress.SequencesSection	struct	compress.zstd.Decompress.SequencesSection	compress/zstd/Decompress.zig:1351	verified	
+std.compress.zstd.Decompress.SequencesSection.header	field	Header	compress/zstd/Decompress.zig:1352	verified	
+std.compress.zstd.Decompress.SequencesSection.literals_length_table	field	Table	compress/zstd/Decompress.zig:1353	verified	
+std.compress.zstd.Decompress.SequencesSection.offset_table	field	Table	compress/zstd/Decompress.zig:1354	verified	
+std.compress.zstd.Decompress.SequencesSection.match_length_table	field	Table	compress/zstd/Decompress.zig:1355	verified	
+std.compress.zstd.Decompress.SequencesSection.Header	struct	compress.zstd.Decompress.SequencesSection.Header	compress/zstd/Decompress.zig:1357	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.sequence_count	field	u24	compress/zstd/Decompress.zig:1358	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.match_lengths	field	Mode	compress/zstd/Decompress.zig:1359	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.offsets	field	Mode	compress/zstd/Decompress.zig:1360	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.literal_lengths	field	Mode	compress/zstd/Decompress.zig:1361	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.Mode	enum	compress.zstd.Decompress.SequencesSection.Header.Mode	compress/zstd/Decompress.zig:1363	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.Mode.predefined	tag		compress/zstd/Decompress.zig:1364	compiles here	
+std.compress.zstd.Decompress.SequencesSection.Header.Mode.rle	tag		compress/zstd/Decompress.zig:1365	compiles here	
+std.compress.zstd.Decompress.SequencesSection.Header.Mode.fse	tag		compress/zstd/Decompress.zig:1366	compiles here	
+std.compress.zstd.Decompress.SequencesSection.Header.Mode.repeat	tag		compress/zstd/Decompress.zig:1367	compiles here	
+std.compress.zstd.Decompress.SequencesSection.Header.DecodeError	const	error{EndOfStream,ReadFailed,ReservedBitSet}	compress/zstd/Decompress.zig:1370	verified	
+std.compress.zstd.Decompress.SequencesSection.Header.decode	fn	fn decode(in: *Reader, remaining: *Limit) DecodeError!Header	compress/zstd/Decompress.zig:1376	verified	
+std.compress.zstd.Decompress.Table	union	compress.zstd.Decompress.Table	compress/zstd/Decompress.zig:1416	verified	
+std.compress.zstd.Decompress.Table.fse	field	[]const Fse	compress/zstd/Decompress.zig:1417	verified	
+std.compress.zstd.Decompress.Table.rle	field	u8	compress/zstd/Decompress.zig:1418	verified	
+std.compress.zstd.Decompress.Table.Fse	struct	compress.zstd.Decompress.Table.Fse	compress/zstd/Decompress.zig:1420	verified	
+std.compress.zstd.Decompress.Table.Fse.symbol	field	u8	compress/zstd/Decompress.zig:1421	verified	
+std.compress.zstd.Decompress.Table.Fse.baseline	field	u16	compress/zstd/Decompress.zig:1422	verified	
+std.compress.zstd.Decompress.Table.Fse.bits	field	u8	compress/zstd/Decompress.zig:1423	verified	
+std.compress.zstd.Decompress.Table.decode	fn	fn decode( bit_reader: *BitReader, expected_symbol_count: usize, max_accuracy_log: u4, entries: []Table.Fse, ) !usize	compress/zstd/Decompress.zig:1426	verified	
+std.compress.zstd.Decompress.Table.build	fn	fn build(values: []const u16, entries: []Table.Fse) !void	compress/zstd/Decompress.zig:1490	verified	
+std.compress.zstd.Decompress.Table.predefined_literal	const	Table	compress/zstd/Decompress.zig:1574	verified	
+std.compress.zstd.Decompress.Table.predefined_match	const	Table	compress/zstd/Decompress.zig:1643	verified	
+std.compress.zstd.Decompress.Table.predefined_offset	const	Table	compress/zstd/Decompress.zig:1712	verified	
+std.compress.zstd.default_window_len	const	8388608	compress/zstd.zig:8	verified	Recommended amount by the standard.
+std.compress.zstd.block_size_max	const	131072	compress/zstd.zig:9	verified	
+std.compress.zstd.literals_length_default_distribution	const	[36]i16	compress/zstd.zig:11	verified	
+std.compress.zstd.match_lengths_default_distribution	const	[53]i16	compress/zstd.zig:17	verified	
+std.compress.zstd.offset_codes_default_distribution	const	[29]i16	compress/zstd.zig:24	verified	
+std.compress.zstd.start_repeated_offset_1	const	1	compress/zstd.zig:29	verified	
+std.compress.zstd.start_repeated_offset_2	const	4	compress/zstd.zig:30	verified	
+std.compress.zstd.start_repeated_offset_3	const	8	compress/zstd.zig:31	verified	
+std.compress.zstd.literals_length_code_table	const	[36]struct { u32, u5 }	compress/zstd.zig:33	verified	
+std.compress.zstd.match_length_code_table	const	[53]struct { u32, u5 }	compress/zstd.zig:45	verified	
+std.compress.zstd.table_accuracy_log_max	struct	compress.zstd.table_accuracy_log_max	compress/zstd.zig:57	verified	
+std.compress.zstd.table_accuracy_log_max.literal	const	9	compress/zstd.zig:58	verified	
+std.compress.zstd.table_accuracy_log_max.match	const	9	compress/zstd.zig:59	verified	
+std.compress.zstd.table_accuracy_log_max.offset	const	8	compress/zstd.zig:60	verified	
+std.compress.zstd.table_symbol_count_max	struct	compress.zstd.table_symbol_count_max	compress/zstd.zig:63	verified	
+std.compress.zstd.table_symbol_count_max.literal	const	36	compress/zstd.zig:64	verified	
+std.compress.zstd.table_symbol_count_max.match	const	53	compress/zstd.zig:65	verified	
+std.compress.zstd.table_symbol_count_max.offset	const	32	compress/zstd.zig:66	verified	
+std.compress.zstd.default_accuracy_log	struct	compress.zstd.default_accuracy_log	compress/zstd.zig:69	verified	
+std.compress.zstd.default_accuracy_log.literal	const	6	compress/zstd.zig:70	verified	
+std.compress.zstd.default_accuracy_log.match	const	6	compress/zstd.zig:71	verified	
+std.compress.zstd.default_accuracy_log.offset	const	5	compress/zstd.zig:72	verified	
+std.compress.zstd.table_size_max	struct	compress.zstd.table_size_max	compress/zstd.zig:74	verified	
+std.compress.zstd.table_size_max.literal	const	512	compress/zstd.zig:75	verified	
+std.compress.zstd.table_size_max.match	const	512	compress/zstd.zig:76	verified	
+std.compress.zstd.table_size_max.offset	const	256	compress/zstd.zig:77	verified	
+std.compress.flate.Decompress.LiteralDecoder.lookup	resolved	[512]compress.flate.Decompress.Symbol		verified	
+std.compress.flate.Decompress.LiteralDecoder.linked	resolved	[286]compress.flate.Decompress.HuffmanDecoder(286,15,9)__struct		verified	
+std.compress.flate.Decompress.LiteralDecoder.generate	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(286,15,9), []const u4) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(286,15,9).generate)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.compress.flate.Decompress.LiteralDecoder.find	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(286,15,9), u16) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(286,15,9).find)).@"fn".return_type.?).error_union.error_set!compress.flate.Decompress.Symbol		verified	
+std.compress.flate.Decompress.DistanceDecoder.lookup	resolved	[512]compress.flate.Decompress.Symbol		verified	
+std.compress.flate.Decompress.DistanceDecoder.linked	resolved	[30]compress.flate.Decompress.HuffmanDecoder(286,15,9)__struct		verified	
+std.compress.flate.Decompress.DistanceDecoder.generate	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(30,15,9), []const u4) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(30,15,9).generate)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.compress.flate.Decompress.DistanceDecoder.find	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(30,15,9), u16) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(30,15,9).find)).@"fn".return_type.?).error_union.error_set!compress.flate.Decompress.Symbol		verified	
+std.compress.flate.Decompress.CodegenDecoder.lookup	resolved	[128]compress.flate.Decompress.Symbol		verified	
+std.compress.flate.Decompress.CodegenDecoder.linked	resolved	void		verified	
+std.compress.flate.Decompress.CodegenDecoder.generate	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(19,7,7), []const u4) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(19,7,7).generate)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.compress.flate.Decompress.CodegenDecoder.find	resolved	fn (*compress.flate.Decompress.HuffmanDecoder(19,7,7), u16) @typeInfo(@typeInfo(@TypeOf(compress.flate.Decompress.HuffmanDecoder(19,7,7).find)).@"fn".return_type.?).error_union.error_set!compress.flate.Decompress.Symbol		verified	
+std.compress.xz.Decompress.StreamFlags.@"null"	resolved	u8		verified	
+std.compress.zstd.Decompress.Frame.Zstandard.Block.Header.@"type"	resolved	compress.zstd.Decompress.Frame.Zstandard.Block.Type		verified	

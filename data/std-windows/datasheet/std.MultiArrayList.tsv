@@ -1,0 +1,56 @@
+path	kind	signature	source	status	summary
+std.MultiArrayList	fn	fn MultiArrayList(comptime T: type) type	multi_array_list.zig:20	verified	A MultiArrayList stores a list of a struct or tagged union type.
+std.MultiArrayList()	struct		multi_array_list.zig:21	unchecked here	
+std.MultiArrayList().bytes	field	[*]u8	multi_array_list.zig:26	unchecked here	This pointer is always aligned to the boundary `sizes.big_align`; this is not specified in the type to avoid `MultiArrayList(T)` depending on the alignment of `T` because this can lead to dependency l…
+std.MultiArrayList().len	field	usize	multi_array_list.zig:27	unchecked here	
+std.MultiArrayList().capacity	field	usize	multi_array_list.zig:28	unchecked here	
+std.MultiArrayList().empty	const	Self	multi_array_list.zig:30	unchecked here	
+std.MultiArrayList().initCapacity	fn	fn initCapacity(gpa: Allocator, num: usize) Allocator.Error!Self	multi_array_list.zig:38	unchecked here	Initialize with capacity to hold exactly `num` elements.
+std.MultiArrayList().Field	const	meta.FieldEnum(Elem)	multi_array_list.zig:71	unchecked here	
+std.MultiArrayList().Slice	struct		multi_array_list.zig:77	unchecked here	A MultiArrayList.Slice contains cached start pointers for each field in the list.
+std.MultiArrayList().Slice.ptrs	field	[field_names.len][*]u8	multi_array_list.zig:80	unchecked here	This array is indexed by the field index which can be obtained by using @intFromEnum() on the Field enum
+std.MultiArrayList().Slice.len	field	usize	multi_array_list.zig:81	unchecked here	
+std.MultiArrayList().Slice.capacity	field	usize	multi_array_list.zig:82	unchecked here	
+std.MultiArrayList().Slice.empty	const	Slice	multi_array_list.zig:84	unchecked here	
+std.MultiArrayList().Slice.items	fn	fn items(self: Slice, comptime field: Field) []FieldType(field)	multi_array_list.zig:90	unchecked here	
+std.MultiArrayList().Slice.set	fn	fn set(self: *Slice, index: usize, elem: T) void	multi_array_list.zig:103	unchecked here	
+std.MultiArrayList().Slice.get	fn	fn get(self: Slice, index: usize) T	multi_array_list.zig:114	unchecked here	
+std.MultiArrayList().Slice.swap	fn	fn swap(self: Slice, a: usize, b: usize) void	multi_array_list.zig:126	unchecked here	
+std.MultiArrayList().Slice.toMultiArrayList	fn	fn toMultiArrayList(self: Slice) Self	multi_array_list.zig:133	unchecked here	
+std.MultiArrayList().Slice.deinit	fn	fn deinit(self: *Slice, gpa: Allocator) void	multi_array_list.zig:144	unchecked here	
+std.MultiArrayList().Slice.subslice	fn	fn subslice(s: Slice, off: usize, len: usize) Slice	multi_array_list.zig:153	unchecked here	Returns a `Slice` representing a range of elements in `s`, analagous to `arr[off..len]`.
+std.MultiArrayList().deinit	fn	fn deinit(self: *Self, gpa: Allocator) void	multi_array_list.zig:222	unchecked here	Release all allocated memory.
+std.MultiArrayList().toOwnedSlice	fn	fn toOwnedSlice(self: *Self) Slice	multi_array_list.zig:228	unchecked here	The caller owns the returned memory.
+std.MultiArrayList().slice	fn	fn slice(self: Self) Slice	multi_array_list.zig:237	unchecked here	Compute pointers to the start of each field of the array.
+std.MultiArrayList().items	fn	fn items(self: Self, comptime field: Field) []FieldType(field)	multi_array_list.zig:254	unchecked here	Get the slice of values for a specified field.
+std.MultiArrayList().set	fn	fn set(self: *Self, index: usize, elem: T) void	multi_array_list.zig:259	unchecked here	Overwrite one array element with new data.
+std.MultiArrayList().get	fn	fn get(self: Self, index: usize) T	multi_array_list.zig:265	unchecked here	Obtain all the data for one array element.
+std.MultiArrayList().swap	fn	fn swap(self: Self, a: usize, b: usize) void	multi_array_list.zig:269	unchecked here	
+std.MultiArrayList().append	fn	fn append(self: *Self, gpa: Allocator, elem: T) Allocator.Error!void	multi_array_list.zig:276	unchecked here	Extend the list by 1 element.
+std.MultiArrayList().appendAssumeCapacity	fn	fn appendAssumeCapacity(self: *Self, elem: T) void	multi_array_list.zig:284	unchecked here	Extend the list by 1 element.
+std.MultiArrayList().appendBounded	fn	fn appendBounded(self: *Self, elem: T) error{OutOfMemory}!void	multi_array_list.zig:294	unchecked here	Extend the list by 1 element.
+std.MultiArrayList().addOne	fn	fn addOne(self: *Self, gpa: Allocator) Allocator.Error!usize	multi_array_list.zig:303	unchecked here	Extend the list by 1 element, returning the newly reserved index with uninitialized data.
+std.MultiArrayList().addOneAssumeCapacity	fn	fn addOneAssumeCapacity(self: *Self) usize	multi_array_list.zig:312	unchecked here	Extend the list by 1 element, returning the newly reserved index with uninitialized data.
+std.MultiArrayList().addOneBounded	fn	fn addOneBounded(self: *Self) error{OutOfMemory}!usize	multi_array_list.zig:324	unchecked here	Extend the list by 1 element, returning the newly reserved index with uninitialized data.
+std.MultiArrayList().pop	fn	fn pop(self: *Self) ?T	multi_array_list.zig:331	unchecked here	Remove and return the last element from the list, or return `null` if list is empty.
+std.MultiArrayList().insert	fn	fn insert(self: *Self, gpa: Allocator, index: usize, elem: T) !void	multi_array_list.zig:343	unchecked here	Inserts an item into the list.
+std.MultiArrayList().insertAssumeCapacity	fn	fn insertAssumeCapacity(self: *Self, index: usize, elem: T) void	multi_array_list.zig:353	unchecked here	Inserts an item into the list.
+std.MultiArrayList().insertBounded	fn	fn insertBounded(self: *Self, index: usize, elem: T) error{OutOfMemory}!void	multi_array_list.zig:379	unchecked here	Inserts an item into the list.
+std.MultiArrayList().swapRemove	fn	fn swapRemove(self: *Self, index: usize) void	multi_array_list.zig:387	unchecked here	Remove the specified item from the list, swapping the last item in the list into its position.
+std.MultiArrayList().orderedRemove	fn	fn orderedRemove(self: *Self, index: usize) void	multi_array_list.zig:399	unchecked here	Remove the specified item from the list, shifting items after it to preserve order.
+std.MultiArrayList().orderedRemoveMany	fn	fn orderedRemoveMany(self: *Self, sorted_indexes: []const usize) void	multi_array_list.zig:424	unchecked here	Remove the elements indexed by `sorted_indexes`.
+std.MultiArrayList().resize	fn	fn resize(self: *Self, gpa: Allocator, new_len: usize) Allocator.Error!void	multi_array_list.zig:450	unchecked here	Adjust the list's length to `new_len`.
+std.MultiArrayList().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, gpa: Allocator, new_len: usize) void	multi_array_list.zig:458	unchecked here	Attempt to reduce allocated capacity to `new_len`.
+std.MultiArrayList().clearAndFree	fn	fn clearAndFree(self: *Self, gpa: Allocator) void	multi_array_list.zig:497	unchecked here	
+std.MultiArrayList().shrinkRetainingCapacity	fn	fn shrinkRetainingCapacity(self: *Self, new_len: usize) void	multi_array_list.zig:505	unchecked here	Reduce length to `new_len`.
+std.MultiArrayList().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	multi_array_list.zig:510	unchecked here	Invalidates all element pointers.
+std.MultiArrayList().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	multi_array_list.zig:517	unchecked here	Modify the array so that it can hold at least `new_capacity` items.
+std.MultiArrayList().growCapacity	fn	fn growCapacity(minimum: usize) usize	multi_array_list.zig:530	unchecked here	Given a lower bound of required memory capacity, returns a larger value with super-linear growth.
+std.MultiArrayList().ensureUnusedCapacity	fn	fn ensureUnusedCapacity(self: *Self, gpa: Allocator, additional_count: usize) Allocator.Error!void	multi_array_list.zig:536	unchecked here	Modify the array so that it can hold at least `additional_count` **more** items.
+std.MultiArrayList().setCapacity	fn	fn setCapacity(self: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	multi_array_list.zig:543	unchecked here	Modify the array so that it can hold exactly `new_capacity` items.
+std.MultiArrayList().clone	fn	fn clone(self: Self, gpa: Allocator) Allocator.Error!Self	multi_array_list.zig:571	unchecked here	Create a copy of this list with a new backing store, using the specified allocator.
+std.MultiArrayList().sort	fn	fn sort(self: Self, ctx: anytype) void	multi_array_list.zig:623	unchecked here	This function guarantees a stable sort, i.e the relative order of equal elements is preserved during sorting.
+std.MultiArrayList().sortSpan	fn	fn sortSpan(self: Self, a: usize, b: usize, ctx: anytype) void	multi_array_list.zig:633	unchecked here	Sorts only the subsection of items between indices `a` and `b` (excluding `b`) This function guarantees a stable sort, i.e the relative order of equal elements is preserved during sorting.
+std.MultiArrayList().sortUnstable	fn	fn sortUnstable(self: Self, ctx: anytype) void	multi_array_list.zig:642	unchecked here	This function does NOT guarantee a stable sort, i.e the relative order of equal elements may change during sorting.
+std.MultiArrayList().sortSpanUnstable	fn	fn sortSpanUnstable(self: Self, a: usize, b: usize, ctx: anytype) void	multi_array_list.zig:652	unchecked here	Sorts only the subsection of items between indices `a` and `b` (excluding `b`) This function does NOT guarantee a stable sort, i.e the relative order of equal elements may change during sorting.
+std.MultiArrayList().capacityInBytes	fn	fn capacityInBytes(capacity: usize) usize	multi_array_list.zig:656	unchecked here	

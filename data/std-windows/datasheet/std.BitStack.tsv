@@ -1,0 +1,13 @@
+path	kind	signature	source	status	summary
+std.BitStack	ns	BitStack	std.zig:3	verified	Effectively a stack of u1 values implemented using ArrayList(u8).
+std.BitStack.bytes	field	std.array_list.Managed(u8)	BitStack.zig:9	verified	
+std.BitStack.bit_len	field	usize	BitStack.zig:10	verified	
+std.BitStack.init	fn	fn init(allocator: Allocator) @This()	BitStack.zig:12	verified	
+std.BitStack.deinit	fn	fn deinit(self: *@This()) void	BitStack.zig:18	verified	
+std.BitStack.ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *@This(), bit_capacity: usize) Allocator.Error!void	BitStack.zig:23	verified	
+std.BitStack.push	fn	fn push(self: *@This(), b: u1) Allocator.Error!void	BitStack.zig:28	verified	
+std.BitStack.peek	fn	fn peek(self: *const @This()) u1	BitStack.zig:37	verified	
+std.BitStack.pop	fn	fn pop(self: *@This()) u1	BitStack.zig:41	verified	
+std.BitStack.pushWithStateAssumeCapacity	fn	fn pushWithStateAssumeCapacity(buf: []u8, bit_len: *usize, b: u1) void	BitStack.zig:46	verified	Standalone function for working with a fixed-size buffer.
+std.BitStack.peekWithState	fn	fn peekWithState(buf: []const u8, bit_len: usize) u1	BitStack.zig:57	verified	Standalone function for working with a fixed-size buffer.
+std.BitStack.popWithState	fn	fn popWithState(buf: []const u8, bit_len: *usize) u1	BitStack.zig:64	verified	Standalone function for working with a fixed-size buffer.

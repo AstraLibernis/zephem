@@ -1,0 +1,2222 @@
+path	kind	signature	source	status	summary
+std.elf	ns	elf	std.zig:80	verified	Executable and Linkable Format.
+std.elf.AT	const	elf.AT__struct	elf.zig:14	verified	
+std.elf.AT.[dragonfly]	struct		elf.zig:15	unchecked here	
+std.elf.AT.[dragonfly].NULL	const	0	elf.zig:16	unchecked here	
+std.elf.AT.[dragonfly].IGNORE	const	1	elf.zig:17	unchecked here	
+std.elf.AT.[dragonfly].EXECFD	const	2	elf.zig:18	unchecked here	
+std.elf.AT.[dragonfly].PHDR	const	3	elf.zig:19	unchecked here	
+std.elf.AT.[dragonfly].PHENT	const	4	elf.zig:20	unchecked here	
+std.elf.AT.[dragonfly].PHNUM	const	5	elf.zig:21	unchecked here	
+std.elf.AT.[dragonfly].PAGESZ	const	6	elf.zig:22	unchecked here	
+std.elf.AT.[dragonfly].BASE	const	7	elf.zig:23	unchecked here	
+std.elf.AT.[dragonfly].FLAGS	const	8	elf.zig:24	unchecked here	
+std.elf.AT.[dragonfly].ENTRY	const	9	elf.zig:25	unchecked here	
+std.elf.AT.[dragonfly].NOTELF	const	10	elf.zig:26	unchecked here	
+std.elf.AT.[dragonfly].UID	const	11	elf.zig:27	unchecked here	
+std.elf.AT.[dragonfly].EUID	const	12	elf.zig:28	unchecked here	
+std.elf.AT.[dragonfly].GID	const	13	elf.zig:29	unchecked here	
+std.elf.AT.[dragonfly].EGID	const	14	elf.zig:30	unchecked here	
+std.elf.AT.[dragonfly].EXECPATH	const	15	elf.zig:31	unchecked here	
+std.elf.AT.[dragonfly].CANARY	const	16	elf.zig:32	unchecked here	
+std.elf.AT.[dragonfly].CANARYLEN	const	17	elf.zig:33	unchecked here	
+std.elf.AT.[dragonfly].OSRELDATE	const	18	elf.zig:34	unchecked here	
+std.elf.AT.[dragonfly].NCPUS	const	19	elf.zig:35	unchecked here	
+std.elf.AT.[dragonfly].PAGESIZES	const	20	elf.zig:36	unchecked here	
+std.elf.AT.[dragonfly].PAGESIZESLEN	const	21	elf.zig:37	unchecked here	
+std.elf.AT.[dragonfly].STACKPROT	const	23	elf.zig:38	unchecked here	
+std.elf.AT.[freebsd]	struct		elf.zig:40	unchecked here	
+std.elf.AT.[freebsd].NULL	const	0	elf.zig:41	unchecked here	
+std.elf.AT.[freebsd].IGNORE	const	1	elf.zig:42	unchecked here	
+std.elf.AT.[freebsd].EXECFD	const	2	elf.zig:43	unchecked here	
+std.elf.AT.[freebsd].PHDR	const	3	elf.zig:44	unchecked here	
+std.elf.AT.[freebsd].PHENT	const	4	elf.zig:45	unchecked here	
+std.elf.AT.[freebsd].PHNUM	const	5	elf.zig:46	unchecked here	
+std.elf.AT.[freebsd].PAGESZ	const	6	elf.zig:47	unchecked here	
+std.elf.AT.[freebsd].BASE	const	7	elf.zig:48	unchecked here	
+std.elf.AT.[freebsd].FLAGS	const	8	elf.zig:49	unchecked here	
+std.elf.AT.[freebsd].ENTRY	const	9	elf.zig:50	unchecked here	
+std.elf.AT.[freebsd].NOTELF	const	10	elf.zig:51	unchecked here	
+std.elf.AT.[freebsd].UID	const	11	elf.zig:52	unchecked here	
+std.elf.AT.[freebsd].EUID	const	12	elf.zig:53	unchecked here	
+std.elf.AT.[freebsd].GID	const	13	elf.zig:54	unchecked here	
+std.elf.AT.[freebsd].EGID	const	14	elf.zig:55	unchecked here	
+std.elf.AT.[freebsd].EXECPATH	const	15	elf.zig:56	unchecked here	
+std.elf.AT.[freebsd].CANARY	const	16	elf.zig:57	unchecked here	
+std.elf.AT.[freebsd].CANARYLEN	const	17	elf.zig:58	unchecked here	
+std.elf.AT.[freebsd].OSRELDATE	const	18	elf.zig:59	unchecked here	
+std.elf.AT.[freebsd].NCPUS	const	19	elf.zig:60	unchecked here	
+std.elf.AT.[freebsd].PAGESIZES	const	20	elf.zig:61	unchecked here	
+std.elf.AT.[freebsd].PAGESIZESLEN	const	21	elf.zig:62	unchecked here	
+std.elf.AT.[freebsd].TIMEKEEP	const	22	elf.zig:63	unchecked here	
+std.elf.AT.[freebsd].STACKPROT	const	23	elf.zig:64	unchecked here	
+std.elf.AT.[freebsd].EHDRFLAGS	const	24	elf.zig:65	unchecked here	
+std.elf.AT.[freebsd].HWCAP	const	25	elf.zig:66	unchecked here	
+std.elf.AT.[freebsd].HWCAP2	const	26	elf.zig:67	unchecked here	
+std.elf.AT.[freebsd].BSDFLAGS	const	27	elf.zig:68	unchecked here	
+std.elf.AT.[freebsd].ARGC	const	28	elf.zig:69	unchecked here	
+std.elf.AT.[freebsd].ARGV	const	29	elf.zig:70	unchecked here	
+std.elf.AT.[freebsd].ENVC	const	30	elf.zig:71	unchecked here	
+std.elf.AT.[freebsd].ENVV	const	31	elf.zig:72	unchecked here	
+std.elf.AT.[freebsd].PS_STRINGS	const	32	elf.zig:73	unchecked here	
+std.elf.AT.[freebsd].FXRNG	const	33	elf.zig:74	unchecked here	
+std.elf.AT.[freebsd].KPRELOAD	const	34	elf.zig:75	unchecked here	
+std.elf.AT.[freebsd].USRSTACKBASE	const	35	elf.zig:76	unchecked here	
+std.elf.AT.[freebsd].USRSTACKLIM	const	36	elf.zig:77	unchecked here	
+std.elf.AT.[freebsd].CHERI_STATS	const	37	elf.zig:78	unchecked here	
+std.elf.AT.[freebsd].HWCAP3	const	38	elf.zig:79	unchecked here	
+std.elf.AT.[freebsd].HWCAP4	const	39	elf.zig:80	unchecked here	
+std.elf.AT.[illumos]	struct		elf.zig:82	unchecked here	
+std.elf.AT.[illumos].NULL	const	0	elf.zig:83	unchecked here	
+std.elf.AT.[illumos].IGNORE	const	1	elf.zig:84	unchecked here	
+std.elf.AT.[illumos].EXECFD	const	2	elf.zig:85	unchecked here	
+std.elf.AT.[illumos].PHDR	const	3	elf.zig:86	unchecked here	
+std.elf.AT.[illumos].PHENT	const	4	elf.zig:87	unchecked here	
+std.elf.AT.[illumos].PHNUM	const	5	elf.zig:88	unchecked here	
+std.elf.AT.[illumos].PAGESZ	const	6	elf.zig:89	unchecked here	
+std.elf.AT.[illumos].BASE	const	7	elf.zig:90	unchecked here	
+std.elf.AT.[illumos].FLAGS	const	8	elf.zig:91	unchecked here	
+std.elf.AT.[illumos].ENTRY	const	9	elf.zig:92	unchecked here	
+std.elf.AT.[illumos].NOTELF	const	10	elf.zig:93	unchecked here	
+std.elf.AT.[illumos].UID	const	11	elf.zig:94	unchecked here	
+std.elf.AT.[illumos].EUID	const	12	elf.zig:95	unchecked here	
+std.elf.AT.[illumos].GID	const	13	elf.zig:96	unchecked here	
+std.elf.AT.[illumos].EGID	const	14	elf.zig:97	unchecked here	
+std.elf.AT.[illumos].EXECPATH	const	15	elf.zig:98	unchecked here	
+std.elf.AT.[illumos].CANARY	const	16	elf.zig:99	unchecked here	
+std.elf.AT.[illumos].CANARYLEN	const	17	elf.zig:100	unchecked here	
+std.elf.AT.[illumos].OSRELDATE	const	18	elf.zig:101	unchecked here	
+std.elf.AT.[illumos].NCPUS	const	19	elf.zig:102	unchecked here	
+std.elf.AT.[illumos].PAGESIZES	const	20	elf.zig:103	unchecked here	
+std.elf.AT.[illumos].PAGESIZESLEN	const	21	elf.zig:104	unchecked here	
+std.elf.AT.[illumos].TIMEKEEP	const	22	elf.zig:105	unchecked here	
+std.elf.AT.[illumos].STACKPROT	const	23	elf.zig:106	unchecked here	
+std.elf.AT.[linux]	struct		elf.zig:108	unchecked here	
+std.elf.AT.[linux].NULL	const	0	elf.zig:109	unchecked here	
+std.elf.AT.[linux].IGNORE	const	1	elf.zig:110	unchecked here	
+std.elf.AT.[linux].EXECFD	const	2	elf.zig:111	unchecked here	
+std.elf.AT.[linux].PHDR	const	3	elf.zig:112	unchecked here	
+std.elf.AT.[linux].PHENT	const	4	elf.zig:113	unchecked here	
+std.elf.AT.[linux].PHNUM	const	5	elf.zig:114	unchecked here	
+std.elf.AT.[linux].PAGESZ	const	6	elf.zig:115	unchecked here	
+std.elf.AT.[linux].BASE	const	7	elf.zig:116	unchecked here	
+std.elf.AT.[linux].FLAGS	const	8	elf.zig:117	unchecked here	
+std.elf.AT.[linux].ENTRY	const	9	elf.zig:118	unchecked here	
+std.elf.AT.[linux].NOTELF	const	10	elf.zig:119	unchecked here	
+std.elf.AT.[linux].UID	const	11	elf.zig:120	unchecked here	
+std.elf.AT.[linux].EUID	const	12	elf.zig:121	unchecked here	
+std.elf.AT.[linux].GID	const	13	elf.zig:122	unchecked here	
+std.elf.AT.[linux].EGID	const	14	elf.zig:123	unchecked here	
+std.elf.AT.[linux].CLKTCK	const	17	elf.zig:124	unchecked here	
+std.elf.AT.[linux].PLATFORM	const	15	elf.zig:125	unchecked here	
+std.elf.AT.[linux].HWCAP	const	16	elf.zig:126	unchecked here	
+std.elf.AT.[linux].FPUCW	const	18	elf.zig:127	unchecked here	
+std.elf.AT.[linux].DCACHEBSIZE	const	19	elf.zig:128	unchecked here	
+std.elf.AT.[linux].ICACHEBSIZE	const	20	elf.zig:129	unchecked here	
+std.elf.AT.[linux].UCACHEBSIZE	const	21	elf.zig:130	unchecked here	
+std.elf.AT.[linux].IGNOREPPC	const	22	elf.zig:131	unchecked here	
+std.elf.AT.[linux].SECURE	const	23	elf.zig:132	unchecked here	
+std.elf.AT.[linux].BASE_PLATFORM	const	24	elf.zig:133	unchecked here	
+std.elf.AT.[linux].RANDOM	const	25	elf.zig:134	unchecked here	
+std.elf.AT.[linux].HWCAP2	const	26	elf.zig:135	unchecked here	
+std.elf.AT.[linux].RSEQ_FEATURE_SIZE	const	27	elf.zig:136	unchecked here	
+std.elf.AT.[linux].RSEQ_ALIGN	const	28	elf.zig:137	unchecked here	
+std.elf.AT.[linux].HWCAP3	const	29	elf.zig:138	unchecked here	
+std.elf.AT.[linux].HWCAP4	const	30	elf.zig:139	unchecked here	
+std.elf.AT.[linux].EXECFN	const	31	elf.zig:140	unchecked here	
+std.elf.AT.[linux].SYSINFO	const	32	elf.zig:141	unchecked here	
+std.elf.AT.[linux].SYSINFO_EHDR	const	33	elf.zig:142	unchecked here	
+std.elf.AT.[linux].L1I_CACHESHAPE	const	34	elf.zig:143	unchecked here	
+std.elf.AT.[linux].L1D_CACHESHAPE	const	35	elf.zig:144	unchecked here	
+std.elf.AT.[linux].L2_CACHESHAPE	const	36	elf.zig:145	unchecked here	
+std.elf.AT.[linux].L3_CACHESHAPE	const	37	elf.zig:146	unchecked here	
+std.elf.AT.[linux].L1I_CACHESIZE	const	40	elf.zig:147	unchecked here	
+std.elf.AT.[linux].L1I_CACHEGEOMETRY	const	41	elf.zig:148	unchecked here	
+std.elf.AT.[linux].L1D_CACHESIZE	const	42	elf.zig:149	unchecked here	
+std.elf.AT.[linux].L1D_CACHEGEOMETRY	const	43	elf.zig:150	unchecked here	
+std.elf.AT.[linux].L2_CACHESIZE	const	44	elf.zig:151	unchecked here	
+std.elf.AT.[linux].L2_CACHEGEOMETRY	const	45	elf.zig:152	unchecked here	
+std.elf.AT.[linux].L3_CACHESIZE	const	46	elf.zig:153	unchecked here	
+std.elf.AT.[linux].L3_CACHEGEOMETRY	const	47	elf.zig:154	unchecked here	
+std.elf.AT.[linux].MINSIGSTKSZ	const	51	elf.zig:155	unchecked here	
+std.elf.AT.[netbsd]	struct		elf.zig:157	unchecked here	
+std.elf.AT.[netbsd].NULL	const	0	elf.zig:158	unchecked here	
+std.elf.AT.[netbsd].IGNORE	const	1	elf.zig:159	unchecked here	
+std.elf.AT.[netbsd].EXECFD	const	2	elf.zig:160	unchecked here	
+std.elf.AT.[netbsd].PHDR	const	3	elf.zig:161	unchecked here	
+std.elf.AT.[netbsd].PHENT	const	4	elf.zig:162	unchecked here	
+std.elf.AT.[netbsd].PHNUM	const	5	elf.zig:163	unchecked here	
+std.elf.AT.[netbsd].PAGESZ	const	6	elf.zig:164	unchecked here	
+std.elf.AT.[netbsd].BASE	const	7	elf.zig:165	unchecked here	
+std.elf.AT.[netbsd].FLAGS	const	8	elf.zig:166	unchecked here	
+std.elf.AT.[netbsd].ENTRY	const	9	elf.zig:167	unchecked here	
+std.elf.AT.[netbsd].MIPS_NOTELF	const	10	elf.zig:168	unchecked here	
+std.elf.AT.[netbsd].DCACHEBSIZE	const	10	elf.zig:169	unchecked here	
+std.elf.AT.[netbsd].ICACHEBSIZE	const	11	elf.zig:170	unchecked here	
+std.elf.AT.[netbsd].UCACHEBSIZE	const	12	elf.zig:171	unchecked here	
+std.elf.AT.[netbsd].STACKBASE	const	13	elf.zig:172	unchecked here	
+std.elf.AT.[netbsd].EUID	const	2000	elf.zig:173	unchecked here	
+std.elf.AT.[netbsd].RUID	const	2001	elf.zig:174	unchecked here	
+std.elf.AT.[netbsd].EGID	const	2002	elf.zig:175	unchecked here	
+std.elf.AT.[netbsd].RGID	const	2003	elf.zig:176	unchecked here	
+std.elf.AT.[netbsd].SUN_LDELF	const	2004	elf.zig:177	unchecked here	
+std.elf.AT.[netbsd].SUN_LDSHDR	const	2005	elf.zig:178	unchecked here	
+std.elf.AT.[netbsd].SUN_LDNAME	const	2006	elf.zig:179	unchecked here	
+std.elf.AT.[netbsd].SUN_LPGSIZE	const	2007	elf.zig:180	unchecked here	
+std.elf.AT.[netbsd].SUN_PLATFORM	const	2008	elf.zig:181	unchecked here	
+std.elf.AT.[netbsd].SUN_HWCAP	const	2009	elf.zig:182	unchecked here	
+std.elf.AT.[netbsd].SUN_IFLUSH	const	2010	elf.zig:183	unchecked here	
+std.elf.AT.[netbsd].SUN_CPU	const	2011	elf.zig:184	unchecked here	
+std.elf.AT.[netbsd].SUN_EMUL_ENTRY	const	2012	elf.zig:185	unchecked here	
+std.elf.AT.[netbsd].SUN_EMUL_EXECFD	const	2013	elf.zig:186	unchecked here	
+std.elf.AT.[netbsd].SUN_EXECNAME	const	2014	elf.zig:187	unchecked here	
+std.elf.AT.[openbsd]	struct		elf.zig:189	unchecked here	
+std.elf.AT.[openbsd].NULL	const	0	elf.zig:190	unchecked here	
+std.elf.AT.[openbsd].IGNORE	const	1	elf.zig:191	unchecked here	
+std.elf.AT.[openbsd].PAGESZ	const	6	elf.zig:192	unchecked here	
+std.elf.AT.[openbsd].HWCAP	const	25	elf.zig:193	unchecked here	
+std.elf.AT.[openbsd].HWCAP2	const	26	elf.zig:194	unchecked here	
+std.elf.AT.[serenity]	struct		elf.zig:196	unchecked here	
+std.elf.AT.[serenity].NULL	const	0	elf.zig:197	unchecked here	
+std.elf.AT.[serenity].IGNORE	const	1	elf.zig:198	unchecked here	
+std.elf.AT.[serenity].EXECFD	const	2	elf.zig:199	unchecked here	
+std.elf.AT.[serenity].PHDR	const	3	elf.zig:200	unchecked here	
+std.elf.AT.[serenity].PHENT	const	4	elf.zig:201	unchecked here	
+std.elf.AT.[serenity].PHNUM	const	5	elf.zig:202	unchecked here	
+std.elf.AT.[serenity].PAGESZ	const	6	elf.zig:203	unchecked here	
+std.elf.AT.[serenity].BASE	const	7	elf.zig:204	unchecked here	
+std.elf.AT.[serenity].FLAGS	const	8	elf.zig:205	unchecked here	
+std.elf.AT.[serenity].ENTRY	const	9	elf.zig:206	unchecked here	
+std.elf.AT.[serenity].NOTELF	const	10	elf.zig:207	unchecked here	
+std.elf.AT.[serenity].UID	const	11	elf.zig:208	unchecked here	
+std.elf.AT.[serenity].EUID	const	12	elf.zig:209	unchecked here	
+std.elf.AT.[serenity].GID	const	13	elf.zig:210	unchecked here	
+std.elf.AT.[serenity].PLATFORM	const	15	elf.zig:211	unchecked here	
+std.elf.AT.[serenity].HWCAP	const	16	elf.zig:212	unchecked here	
+std.elf.AT.[serenity].CLKTCK	const	17	elf.zig:213	unchecked here	
+std.elf.AT.[serenity].SECURE	const	23	elf.zig:214	unchecked here	
+std.elf.AT.[serenity].BASE_PLATFORM	const	24	elf.zig:215	unchecked here	
+std.elf.AT.[serenity].RANDOM	const	25	elf.zig:216	unchecked here	
+std.elf.AT.[serenity].HWCAP2	const	26	elf.zig:217	unchecked here	
+std.elf.AT.[serenity].EXECFN	const	31	elf.zig:218	unchecked here	
+std.elf.AT.[serenity].EXE_BASE	const	32	elf.zig:219	unchecked here	
+std.elf.AT.[serenity].EXE_SIZE	const	33	elf.zig:220	unchecked here	
+std.elf.AT.[else]	struct		elf.zig:222	unchecked here	
+std.elf.AT.[else].NULL	const	0	elf.zig:223	unchecked here	
+std.elf.AT.[else].IGNORE	const	1	elf.zig:224	unchecked here	
+std.elf.AT.[else].EXECFD	const	2	elf.zig:225	unchecked here	
+std.elf.AT.[else].PHDR	const	3	elf.zig:226	unchecked here	
+std.elf.AT.[else].PHENT	const	4	elf.zig:227	unchecked here	
+std.elf.AT.[else].PHNUM	const	5	elf.zig:228	unchecked here	
+std.elf.AT.[else].PAGESZ	const	6	elf.zig:229	unchecked here	
+std.elf.AT.[else].BASE	const	7	elf.zig:230	unchecked here	
+std.elf.AT.[else].FLAGS	const	8	elf.zig:231	unchecked here	
+std.elf.AT.[else].ENTRY	const	9	elf.zig:232	unchecked here	
+std.elf.AT.[else].NOTELF	const	10	elf.zig:233	unchecked here	
+std.elf.DT_NULL	const	0	elf.zig:237	verified	
+std.elf.DT_NEEDED	const	1	elf.zig:238	verified	
+std.elf.DT_PLTRELSZ	const	2	elf.zig:239	verified	
+std.elf.DT_PLTGOT	const	3	elf.zig:240	verified	
+std.elf.DT_HASH	const	4	elf.zig:241	verified	
+std.elf.DT_STRTAB	const	5	elf.zig:242	verified	
+std.elf.DT_SYMTAB	const	6	elf.zig:243	verified	
+std.elf.DT_RELA	const	7	elf.zig:244	verified	
+std.elf.DT_RELASZ	const	8	elf.zig:245	verified	
+std.elf.DT_RELAENT	const	9	elf.zig:246	verified	
+std.elf.DT_STRSZ	const	10	elf.zig:247	verified	
+std.elf.DT_SYMENT	const	11	elf.zig:248	verified	
+std.elf.DT_INIT	const	12	elf.zig:249	verified	
+std.elf.DT_FINI	const	13	elf.zig:250	verified	
+std.elf.DT_SONAME	const	14	elf.zig:251	verified	
+std.elf.DT_RPATH	const	15	elf.zig:252	verified	
+std.elf.DT_SYMBOLIC	const	16	elf.zig:253	verified	
+std.elf.DT_REL	const	17	elf.zig:254	verified	
+std.elf.DT_RELSZ	const	18	elf.zig:255	verified	
+std.elf.DT_RELENT	const	19	elf.zig:256	verified	
+std.elf.DT_PLTREL	const	20	elf.zig:257	verified	
+std.elf.DT_DEBUG	const	21	elf.zig:258	verified	
+std.elf.DT_TEXTREL	const	22	elf.zig:259	verified	
+std.elf.DT_JMPREL	const	23	elf.zig:260	verified	
+std.elf.DT_BIND_NOW	const	24	elf.zig:261	verified	
+std.elf.DT_INIT_ARRAY	const	25	elf.zig:262	verified	
+std.elf.DT_FINI_ARRAY	const	26	elf.zig:263	verified	
+std.elf.DT_INIT_ARRAYSZ	const	27	elf.zig:264	verified	
+std.elf.DT_FINI_ARRAYSZ	const	28	elf.zig:265	verified	
+std.elf.DT_RUNPATH	const	29	elf.zig:266	verified	
+std.elf.DT_FLAGS	const	30	elf.zig:267	verified	
+std.elf.DT_ENCODING	const	32	elf.zig:268	verified	
+std.elf.DT_PREINIT_ARRAY	const	32	elf.zig:269	verified	
+std.elf.DT_PREINIT_ARRAYSZ	const	33	elf.zig:270	verified	
+std.elf.DT_SYMTAB_SHNDX	const	34	elf.zig:271	verified	
+std.elf.DT_RELRSZ	const	35	elf.zig:272	verified	
+std.elf.DT_RELR	const	36	elf.zig:273	verified	
+std.elf.DT_RELRENT	const	37	elf.zig:274	verified	
+std.elf.DT_NUM	const	38	elf.zig:275	verified	
+std.elf.DT_LOOS	const	1610612749	elf.zig:276	verified	
+std.elf.DT_HIOS	const	1879044096	elf.zig:277	verified	
+std.elf.DT_LOPROC	const	1879048192	elf.zig:278	verified	
+std.elf.DT_HIPROC	const	2147483647	elf.zig:279	verified	
+std.elf.DT_PROCNUM	alias	= std.elf.DT_MIPS_NUM	elf.zig:280	verified	
+std.elf.DT_VALRNGLO	const	1879047424	elf.zig:282	verified	
+std.elf.DT_GNU_PRELINKED	const	1879047669	elf.zig:283	verified	
+std.elf.DT_GNU_CONFLICTSZ	const	1879047670	elf.zig:284	verified	
+std.elf.DT_GNU_LIBLISTSZ	const	1879047671	elf.zig:285	verified	
+std.elf.DT_CHECKSUM	const	1879047672	elf.zig:286	verified	
+std.elf.DT_PLTPADSZ	const	1879047673	elf.zig:287	verified	
+std.elf.DT_MOVEENT	const	1879047674	elf.zig:288	verified	
+std.elf.DT_MOVESZ	const	1879047675	elf.zig:289	verified	
+std.elf.DT_FEATURE_1	const	1879047676	elf.zig:290	verified	
+std.elf.DT_POSFLAG_1	const	1879047677	elf.zig:291	verified	
+std.elf.DT_SYMINSZ	const	1879047678	elf.zig:293	verified	
+std.elf.DT_SYMINENT	const	1879047679	elf.zig:294	verified	
+std.elf.DT_VALRNGHI	const	1879047679	elf.zig:295	verified	
+std.elf.DT_VALNUM	const	12	elf.zig:296	verified	
+std.elf.DT_ADDRRNGLO	const	1879047680	elf.zig:298	verified	
+std.elf.DT_GNU_HASH	const	1879047925	elf.zig:299	verified	
+std.elf.DT_TLSDESC_PLT	const	1879047926	elf.zig:300	verified	
+std.elf.DT_TLSDESC_GOT	const	1879047927	elf.zig:301	verified	
+std.elf.DT_GNU_CONFLICT	const	1879047928	elf.zig:302	verified	
+std.elf.DT_GNU_LIBLIST	const	1879047929	elf.zig:303	verified	
+std.elf.DT_CONFIG	const	1879047930	elf.zig:304	verified	
+std.elf.DT_DEPAUDIT	const	1879047931	elf.zig:305	verified	
+std.elf.DT_AUDIT	const	1879047932	elf.zig:306	verified	
+std.elf.DT_PLTPAD	const	1879047933	elf.zig:307	verified	
+std.elf.DT_MOVETAB	const	1879047934	elf.zig:308	verified	
+std.elf.DT_SYMINFO	const	1879047935	elf.zig:309	verified	
+std.elf.DT_ADDRRNGHI	const	1879047935	elf.zig:310	verified	
+std.elf.DT_ADDRNUM	const	11	elf.zig:311	verified	
+std.elf.DT_VERSYM	const	1879048176	elf.zig:313	verified	
+std.elf.DT_RELACOUNT	const	1879048185	elf.zig:315	verified	
+std.elf.DT_RELCOUNT	const	1879048186	elf.zig:316	verified	
+std.elf.DT_FLAGS_1	const	1879048187	elf.zig:318	verified	
+std.elf.DT_VERDEF	const	1879048188	elf.zig:319	verified	
+std.elf.DT_VERDEFNUM	const	1879048189	elf.zig:321	verified	
+std.elf.DT_VERNEED	const	1879048190	elf.zig:322	verified	
+std.elf.DT_VERNEEDNUM	const	1879048191	elf.zig:324	verified	
+std.elf.DT_VERSIONTAGNUM	const	16	elf.zig:325	verified	
+std.elf.DT_AUXILIARY	const	2147483645	elf.zig:327	verified	
+std.elf.DT_FILTER	const	2147483647	elf.zig:328	verified	
+std.elf.DT_EXTRANUM	const	3	elf.zig:329	verified	
+std.elf.DT_SPARC_REGISTER	const	1879048193	elf.zig:331	verified	
+std.elf.DT_SPARC_NUM	const	2	elf.zig:332	verified	
+std.elf.DT_MIPS_RLD_VERSION	const	1879048193	elf.zig:334	verified	
+std.elf.DT_MIPS_TIME_STAMP	const	1879048194	elf.zig:335	verified	
+std.elf.DT_MIPS_ICHECKSUM	const	1879048195	elf.zig:336	verified	
+std.elf.DT_MIPS_IVERSION	const	1879048196	elf.zig:337	verified	
+std.elf.DT_MIPS_FLAGS	const	1879048197	elf.zig:338	verified	
+std.elf.DT_MIPS_BASE_ADDRESS	const	1879048198	elf.zig:339	verified	
+std.elf.DT_MIPS_MSYM	const	1879048199	elf.zig:340	verified	
+std.elf.DT_MIPS_CONFLICT	const	1879048200	elf.zig:341	verified	
+std.elf.DT_MIPS_LIBLIST	const	1879048201	elf.zig:342	verified	
+std.elf.DT_MIPS_LOCAL_GOTNO	const	1879048202	elf.zig:343	verified	
+std.elf.DT_MIPS_CONFLICTNO	const	1879048203	elf.zig:344	verified	
+std.elf.DT_MIPS_LIBLISTNO	const	1879048208	elf.zig:345	verified	
+std.elf.DT_MIPS_SYMTABNO	const	1879048209	elf.zig:346	verified	
+std.elf.DT_MIPS_UNREFEXTNO	const	1879048210	elf.zig:347	verified	
+std.elf.DT_MIPS_GOTSYM	const	1879048211	elf.zig:348	verified	
+std.elf.DT_MIPS_HIPAGENO	const	1879048212	elf.zig:349	verified	
+std.elf.DT_MIPS_RLD_MAP	const	1879048214	elf.zig:350	verified	
+std.elf.DT_MIPS_DELTA_CLASS	const	1879048215	elf.zig:351	verified	
+std.elf.DT_MIPS_DELTA_CLASS_NO	const	1879048216	elf.zig:352	verified	
+std.elf.DT_MIPS_DELTA_INSTANCE	const	1879048217	elf.zig:354	verified	
+std.elf.DT_MIPS_DELTA_INSTANCE_NO	const	1879048218	elf.zig:355	verified	
+std.elf.DT_MIPS_DELTA_RELOC	const	1879048219	elf.zig:357	verified	
+std.elf.DT_MIPS_DELTA_RELOC_NO	const	1879048220	elf.zig:358	verified	
+std.elf.DT_MIPS_DELTA_SYM	const	1879048221	elf.zig:360	verified	
+std.elf.DT_MIPS_DELTA_SYM_NO	const	1879048222	elf.zig:362	verified	
+std.elf.DT_MIPS_DELTA_CLASSSYM	const	1879048224	elf.zig:364	verified	
+std.elf.DT_MIPS_DELTA_CLASSSYM_NO	const	1879048225	elf.zig:366	verified	
+std.elf.DT_MIPS_CXX_FLAGS	const	1879048226	elf.zig:368	verified	
+std.elf.DT_MIPS_PIXIE_INIT	const	1879048227	elf.zig:369	verified	
+std.elf.DT_MIPS_SYMBOL_LIB	const	1879048228	elf.zig:370	verified	
+std.elf.DT_MIPS_LOCALPAGE_GOTIDX	const	1879048229	elf.zig:371	verified	
+std.elf.DT_MIPS_LOCAL_GOTIDX	const	1879048230	elf.zig:372	verified	
+std.elf.DT_MIPS_HIDDEN_GOTIDX	const	1879048231	elf.zig:373	verified	
+std.elf.DT_MIPS_PROTECTED_GOTIDX	const	1879048232	elf.zig:374	verified	
+std.elf.DT_MIPS_OPTIONS	const	1879048233	elf.zig:375	verified	
+std.elf.DT_MIPS_INTERFACE	const	1879048234	elf.zig:376	verified	
+std.elf.DT_MIPS_DYNSTR_ALIGN	const	1879048235	elf.zig:377	verified	
+std.elf.DT_MIPS_INTERFACE_SIZE	const	1879048236	elf.zig:378	verified	
+std.elf.DT_MIPS_RLD_TEXT_RESOLVE_ADDR	const	1879048237	elf.zig:379	verified	
+std.elf.DT_MIPS_PERF_SUFFIX	const	1879048238	elf.zig:381	verified	
+std.elf.DT_MIPS_COMPACT_SIZE	const	1879048239	elf.zig:383	verified	
+std.elf.DT_MIPS_GP_VALUE	const	1879048240	elf.zig:384	verified	
+std.elf.DT_MIPS_AUX_DYNAMIC	const	1879048241	elf.zig:385	verified	
+std.elf.DT_MIPS_PLTGOT	const	1879048242	elf.zig:387	verified	
+std.elf.DT_MIPS_RWPLT	const	1879048244	elf.zig:389	verified	
+std.elf.DT_MIPS_RLD_MAP_REL	const	1879048245	elf.zig:390	verified	
+std.elf.DT_MIPS_NUM	const	54	elf.zig:391	verified	
+std.elf.DT_ALPHA_PLTRO	const	1879048192	elf.zig:393	verified	
+std.elf.DT_ALPHA_NUM	const	1	elf.zig:394	verified	
+std.elf.DT_PPC_GOT	const	1879048192	elf.zig:396	verified	
+std.elf.DT_PPC_OPT	const	1879048193	elf.zig:397	verified	
+std.elf.DT_PPC_NUM	const	2	elf.zig:398	verified	
+std.elf.DT_PPC64_GLINK	const	1879048192	elf.zig:400	verified	
+std.elf.DT_PPC64_OPD	const	1879048193	elf.zig:401	verified	
+std.elf.DT_PPC64_OPDSZ	const	1879048194	elf.zig:402	verified	
+std.elf.DT_PPC64_OPT	const	1879048195	elf.zig:403	verified	
+std.elf.DT_PPC64_NUM	const	4	elf.zig:404	verified	
+std.elf.DT_IA_64_PLT_RESERVE	const	1879048192	elf.zig:406	verified	
+std.elf.DT_IA_64_NUM	const	1	elf.zig:407	verified	
+std.elf.DT_XTENSA_GOT_LOC_OFF	const	1879048192	elf.zig:409	verified	
+std.elf.DT_XTENSA_GOT_LOC_SZ	const	1879048193	elf.zig:410	verified	
+std.elf.DT_NIOS2_GP	const	1879048194	elf.zig:412	verified	
+std.elf.DF_ORIGIN	const	1	elf.zig:414	verified	
+std.elf.DF_SYMBOLIC	const	2	elf.zig:415	verified	
+std.elf.DF_TEXTREL	const	4	elf.zig:416	verified	
+std.elf.DF_BIND_NOW	const	8	elf.zig:417	verified	
+std.elf.DF_STATIC_TLS	const	16	elf.zig:418	verified	
+std.elf.DF_1_NOW	const	1	elf.zig:420	verified	
+std.elf.DF_1_GLOBAL	const	2	elf.zig:421	verified	
+std.elf.DF_1_GROUP	const	4	elf.zig:422	verified	
+std.elf.DF_1_NODELETE	const	8	elf.zig:423	verified	
+std.elf.DF_1_LOADFLTR	const	16	elf.zig:424	verified	
+std.elf.DF_1_INITFIRST	const	32	elf.zig:425	verified	
+std.elf.DF_1_NOOPEN	const	64	elf.zig:426	verified	
+std.elf.DF_1_ORIGIN	const	128	elf.zig:427	verified	
+std.elf.DF_1_DIRECT	const	256	elf.zig:428	verified	
+std.elf.DF_1_TRANS	const	512	elf.zig:429	verified	
+std.elf.DF_1_INTERPOSE	const	1024	elf.zig:430	verified	
+std.elf.DF_1_NODEFLIB	const	2048	elf.zig:431	verified	
+std.elf.DF_1_NODUMP	const	4096	elf.zig:432	verified	
+std.elf.DF_1_CONFALT	const	8192	elf.zig:433	verified	
+std.elf.DF_1_ENDFILTEE	const	16384	elf.zig:434	verified	
+std.elf.DF_1_DISPRELDNE	const	32768	elf.zig:435	verified	
+std.elf.DF_1_DISPRELPND	const	65536	elf.zig:436	verified	
+std.elf.DF_1_NODIRECT	const	131072	elf.zig:437	verified	
+std.elf.DF_1_IGNMULDEF	const	262144	elf.zig:438	verified	
+std.elf.DF_1_NOKSYMS	const	524288	elf.zig:439	verified	
+std.elf.DF_1_NOHDR	const	1048576	elf.zig:440	verified	
+std.elf.DF_1_EDITED	const	2097152	elf.zig:441	verified	
+std.elf.DF_1_NORELOC	const	4194304	elf.zig:442	verified	
+std.elf.DF_1_SYMINTPOSE	const	8388608	elf.zig:443	verified	
+std.elf.DF_1_GLOBAUDIT	const	16777216	elf.zig:444	verified	
+std.elf.DF_1_SINGLETON	const	33554432	elf.zig:445	verified	
+std.elf.DF_1_STUB	const	67108864	elf.zig:446	verified	
+std.elf.DF_1_PIE	const	134217728	elf.zig:447	verified	
+std.elf.Versym	struct	elf.Versym	elf.zig:449	verified	
+std.elf.Versym.VERSION	field	u15	elf.zig:450	verified	
+std.elf.Versym.HIDDEN	field	bool	elf.zig:451	verified	
+std.elf.Versym.LOCAL	const	Versym	elf.zig:453	verified	
+std.elf.Versym.GLOBAL	const	Versym	elf.zig:454	verified	
+std.elf.VER_NDX	enum	elf.VER_NDX	elf.zig:457	verified	
+std.elf.VER_NDX.LOCAL	tag	0	elf.zig:459	compiles here	Symbol is local
+std.elf.VER_NDX.GLOBAL	tag	1	elf.zig:461	compiles here	Symbol is global
+std.elf.VER_NDX.LORESERVE	tag	0xff00	elf.zig:463	compiles here	Beginning of reserved entries
+std.elf.VER_NDX.ELIMINATE	tag	0xff01	elf.zig:465	compiles here	Symbol is to be eliminated
+std.elf.VER_NDX.UNSPECIFIED	tag	0xffff	elf.zig:466	compiles here	
+std.elf.VER_NDX._	tag		elf.zig:467	compiles here	
+std.elf.VER_FLG_BASE	const	1	elf.zig:471	verified	Version definition of the file itself
+std.elf.VER_FLG_WEAK	const	2	elf.zig:473	verified	Weak version identifier
+std.elf.PN_XNUM	const	65535	elf.zig:475	verified	
+std.elf.SHT_NULL	const	0	elf.zig:478	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.NULL)`
+std.elf.SHT_PROGBITS	const	1	elf.zig:480	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.PROGBITS)`
+std.elf.SHT_SYMTAB	const	2	elf.zig:482	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.SYMTAB)`
+std.elf.SHT_STRTAB	const	3	elf.zig:484	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.STRTAB)`
+std.elf.SHT_RELA	const	4	elf.zig:486	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.RELA)`
+std.elf.SHT_HASH	const	5	elf.zig:488	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.HASH)`
+std.elf.SHT_DYNAMIC	const	6	elf.zig:490	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.DYNAMIC)`
+std.elf.SHT_NOTE	const	7	elf.zig:492	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.NOTE)`
+std.elf.SHT_NOBITS	const	8	elf.zig:494	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.NOBITS)`
+std.elf.SHT_REL	const	9	elf.zig:496	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.REL)`
+std.elf.SHT_SHLIB	const	10	elf.zig:498	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.SHLIB)`
+std.elf.SHT_DYNSYM	const	11	elf.zig:500	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.DYNSYM)`
+std.elf.SHT_INIT_ARRAY	const	14	elf.zig:502	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.INIT_ARRAY)`
+std.elf.SHT_FINI_ARRAY	const	15	elf.zig:504	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.FINI_ARRAY)`
+std.elf.SHT_PREINIT_ARRAY	const	16	elf.zig:506	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.PREINIT_ARRAY)`
+std.elf.SHT_GROUP	const	17	elf.zig:508	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.GROUP)`
+std.elf.SHT_SYMTAB_SHNDX	const	18	elf.zig:510	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.SYMTAB_SHNDX)`
+std.elf.SHT_RELR	const	19	elf.zig:512	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.RELR)`
+std.elf.SHT_NUM	alias	= std.elf.SHT.NUM	elf.zig:514	deprecated	Deprecated, use `std.elf.SHT.NUM`.
+std.elf.SHT_LOOS	const	1610612736	elf.zig:516	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.LOOS)`
+std.elf.SHT_LLVM_ADDRSIG	const	1879002115	elf.zig:518	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.LLVM_ADDRSIG)`
+std.elf.SHT_GNU_HASH	const	1879048182	elf.zig:520	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.GNU_HASH)`
+std.elf.SHT_GNU_VERDEF	const	1879048189	elf.zig:522	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.GNU_VERDEF)`
+std.elf.SHT_GNU_VERNEED	const	1879048190	elf.zig:524	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.GNU_VERNEED)`
+std.elf.SHT_GNU_VERSYM	const	1879048191	elf.zig:526	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.GNU_VERSYM)`
+std.elf.SHT_HIOS	const	1879048191	elf.zig:528	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.HIOS)`
+std.elf.SHT_LOPROC	const	1879048192	elf.zig:530	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.LOPROC)`
+std.elf.SHT_X86_64_UNWIND	const	1879048193	elf.zig:532	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.X86_64_UNWIND)`
+std.elf.SHT_HIPROC	const	2147483647	elf.zig:534	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.HIPROC)`
+std.elf.SHT_LOUSER	const	2147483648	elf.zig:536	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.LOUSER)`
+std.elf.SHT_HIUSER	const	4294967295	elf.zig:538	deprecated	Deprecated, use `@intFromEnum(std.elf.SHT.HIUSER)`
+std.elf.NT_GNU_BUILD_ID	const	3	elf.zig:541	verified	
+std.elf.STB_LOCAL	const	0	elf.zig:544	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.LOCAL)`
+std.elf.STB_GLOBAL	const	1	elf.zig:546	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.GLOBAL)`
+std.elf.STB_WEAK	const	2	elf.zig:548	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.WEAK)`
+std.elf.STB_NUM	alias	= std.elf.STB.NUM	elf.zig:550	deprecated	Deprecated, use `std.elf.STB.NUM`
+std.elf.STB_LOOS	const	10	elf.zig:552	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.LOOS)`
+std.elf.STB_GNU_UNIQUE	const	10	elf.zig:554	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.GNU_UNIQUE)`
+std.elf.STB_HIOS	const	12	elf.zig:556	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.HIOS)`
+std.elf.STB_LOPROC	const	13	elf.zig:558	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.LOPROC)`
+std.elf.STB_HIPROC	const	15	elf.zig:560	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.HIPROC)`
+std.elf.STB_MIPS_SPLIT_COMMON	const	@backingInt(STB.MIBS_SPLIT_COMMON)	elf.zig:563	deprecated	Deprecated, use `@intFromEnum(std.elf.STB.MIPS_SPLIT_COMMON)`
+std.elf.STT_NOTYPE	const	0	elf.zig:566	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.NOTYPE)`
+std.elf.STT_OBJECT	const	1	elf.zig:568	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.OBJECT)`
+std.elf.STT_FUNC	const	2	elf.zig:570	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.FUNC)`
+std.elf.STT_SECTION	const	3	elf.zig:572	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.SECTION)`
+std.elf.STT_FILE	const	4	elf.zig:574	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.FILE)`
+std.elf.STT_COMMON	const	5	elf.zig:576	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.COMMON)`
+std.elf.STT_TLS	const	6	elf.zig:578	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.TLS)`
+std.elf.STT_NUM	alias	= std.elf.STT.NUM	elf.zig:580	deprecated	Deprecated, use `std.elf.STT.NUM`
+std.elf.STT_LOOS	const	10	elf.zig:582	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.LOOS)`
+std.elf.STT_GNU_IFUNC	const	10	elf.zig:584	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.GNU_IFUNC)`
+std.elf.STT_HIOS	const	12	elf.zig:586	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.HIOS)`
+std.elf.STT_LOPROC	const	13	elf.zig:588	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.LOPROC)`
+std.elf.STT_HIPROC	const	15	elf.zig:590	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.HIPROC)`
+std.elf.STT_SPARC_REGISTER	const	13	elf.zig:593	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.SPARC_REGISTER)`
+std.elf.STT_PARISC_MILLICODE	const	13	elf.zig:596	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.PARISC_MILLICODE)`
+std.elf.STT_HP_OPAQUE	const	11	elf.zig:599	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.HP_OPAQUE)`
+std.elf.STT_HP_STUB	const	12	elf.zig:601	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.HP_STUB)`
+std.elf.STT_ARM_TFUNC	const	13	elf.zig:604	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.ARM_TFUNC)`
+std.elf.STT_ARM_16BIT	const	@backingInt(STT.ARM_16BIT)	elf.zig:606	deprecated	Deprecated, use `@intFromEnum(std.elf.STT.ARM_16BIT)`
+std.elf.PT	enum	elf.PT	elf.zig:608	verified	
+std.elf.PT.NULL	tag	0	elf.zig:610	compiles here	Program header table entry unused
+std.elf.PT.LOAD	tag	1	elf.zig:612	compiles here	Loadable program segment
+std.elf.PT.DYNAMIC	tag	2	elf.zig:614	compiles here	Dynamic linking information
+std.elf.PT.INTERP	tag	3	elf.zig:616	compiles here	Program interpreter
+std.elf.PT.NOTE	tag	4	elf.zig:618	compiles here	Auxiliary information
+std.elf.PT.SHLIB	tag	5	elf.zig:620	compiles here	Reserved
+std.elf.PT.PHDR	tag	6	elf.zig:622	compiles here	Entry for header table itself
+std.elf.PT.TLS	tag	7	elf.zig:624	compiles here	Thread-local storage segment
+std.elf.PT._	tag		elf.zig:625	compiles here	
+std.elf.PT.NUM	const	8	elf.zig:628	verified	Number of defined types
+std.elf.PT.LOOS	const	PT	elf.zig:631	verified	Start of OS-specific
+std.elf.PT.HIOS	const	PT	elf.zig:633	verified	End of OS-specific
+std.elf.PT.GNU_EH_FRAME	const	PT	elf.zig:636	verified	GCC .eh_frame_hdr segment
+std.elf.PT.GNU_STACK	const	PT	elf.zig:638	verified	Indicates stack executability
+std.elf.PT.GNU_RELRO	const	PT	elf.zig:640	verified	Read-only after relocation
+std.elf.PT.LOSUNW	const	PT	elf.zig:642	verified	
+std.elf.PT.HISUNW	const	PT	elf.zig:643	verified	
+std.elf.PT.SUNWBSS	const	PT	elf.zig:646	verified	Sun specific segment
+std.elf.PT.SUNWSTACK	const	PT	elf.zig:648	verified	Stack segment
+std.elf.PT.LOPROC	const	PT	elf.zig:651	verified	Start of processor-specific
+std.elf.PT.HIPROC	const	PT	elf.zig:653	verified	End of processor-specific
+std.elf.SHT	enum	elf.SHT	elf.zig:656	verified	
+std.elf.SHT.NULL	tag	0	elf.zig:658	compiles here	Section header table entry unused
+std.elf.SHT.PROGBITS	tag	1	elf.zig:660	compiles here	Program data
+std.elf.SHT.SYMTAB	tag	2	elf.zig:662	compiles here	Symbol table
+std.elf.SHT.STRTAB	tag	3	elf.zig:664	compiles here	String table
+std.elf.SHT.RELA	tag	4	elf.zig:666	compiles here	Relocation entries with addends
+std.elf.SHT.HASH	tag	5	elf.zig:668	compiles here	Symbol hash table
+std.elf.SHT.DYNAMIC	tag	6	elf.zig:670	compiles here	Dynamic linking information
+std.elf.SHT.NOTE	tag	7	elf.zig:672	compiles here	Notes
+std.elf.SHT.NOBITS	tag	8	elf.zig:674	compiles here	Program space with no data (bss)
+std.elf.SHT.REL	tag	9	elf.zig:676	compiles here	Relocation entries, no addends
+std.elf.SHT.SHLIB	tag	10	elf.zig:678	compiles here	Reserved
+std.elf.SHT.DYNSYM	tag	11	elf.zig:680	compiles here	Dynamic linker symbol table
+std.elf.SHT.INIT_ARRAY	tag	14	elf.zig:682	compiles here	Array of constructors
+std.elf.SHT.FINI_ARRAY	tag	15	elf.zig:684	compiles here	Array of destructors
+std.elf.SHT.PREINIT_ARRAY	tag	16	elf.zig:686	compiles here	Array of pre-constructors
+std.elf.SHT.GROUP	tag	17	elf.zig:688	compiles here	Section group
+std.elf.SHT.SYMTAB_SHNDX	tag	18	elf.zig:690	compiles here	Extended section indices
+std.elf.SHT.RELR	tag	19	elf.zig:692	compiles here	RELR relative relocations
+std.elf.SHT._	tag		elf.zig:693	compiles here	
+std.elf.SHT.NUM	const	18	elf.zig:696	verified	Number of defined types
+std.elf.SHT.LOOS	const	SHT	elf.zig:699	verified	Start of OS-specific
+std.elf.SHT.HIOS	const	SHT	elf.zig:701	verified	End of OS-specific
+std.elf.SHT.LLVM_ADDRSIG	const	SHT	elf.zig:704	verified	LLVM address-significance table
+std.elf.SHT.GNU_HASH	const	SHT	elf.zig:707	verified	GNU hash table
+std.elf.SHT.GNU_VERDEF	const	SHT	elf.zig:709	verified	GNU version definition table
+std.elf.SHT.GNU_VERNEED	const	SHT	elf.zig:711	verified	GNU needed versions table
+std.elf.SHT.GNU_VERSYM	const	SHT	elf.zig:713	verified	GNU symbol version table
+std.elf.SHT.LOPROC	const	SHT	elf.zig:716	verified	Start of processor-specific
+std.elf.SHT.HIPROC	const	SHT	elf.zig:718	verified	End of processor-specific
+std.elf.SHT.X86_64_UNWIND	const	SHT	elf.zig:721	verified	Unwind information
+std.elf.SHT.LOUSER	const	SHT	elf.zig:724	verified	Start of application-specific
+std.elf.SHT.HIUSER	const	SHT	elf.zig:726	verified	End of application-specific
+std.elf.STB	enum	elf.STB	elf.zig:729	verified	
+std.elf.STB.LOCAL	tag	0	elf.zig:731	compiles here	Local symbol
+std.elf.STB.GLOBAL	tag	1	elf.zig:733	compiles here	Global symbol
+std.elf.STB.WEAK	tag	2	elf.zig:735	compiles here	Weak symbol
+std.elf.STB._	tag		elf.zig:736	compiles here	
+std.elf.STB.NUM	const	3	elf.zig:739	verified	Number of defined types
+std.elf.STB.LOOS	const	STB	elf.zig:742	verified	Start of OS-specific
+std.elf.STB.HIOS	const	STB	elf.zig:744	verified	End of OS-specific
+std.elf.STB.GNU_UNIQUE	const	STB	elf.zig:747	verified	Unique symbol
+std.elf.STB.LOPROC	const	STB	elf.zig:750	verified	Start of processor-specific
+std.elf.STB.HIPROC	const	STB	elf.zig:752	verified	End of processor-specific
+std.elf.STB.MIPS_SPLIT_COMMON	const	STB	elf.zig:754	verified	
+std.elf.STT	enum	elf.STT	elf.zig:757	verified	
+std.elf.STT.NOTYPE	tag	0	elf.zig:759	unchecked here	Symbol type is unspecified
+std.elf.STT.OBJECT	tag	1	elf.zig:761	unchecked here	Symbol is a data object
+std.elf.STT.FUNC	tag	2	elf.zig:763	unchecked here	Symbol is a code object
+std.elf.STT.SECTION	tag	3	elf.zig:765	unchecked here	Symbol associated with a section
+std.elf.STT.FILE	tag	4	elf.zig:767	unchecked here	Symbol's name is file name
+std.elf.STT.COMMON	tag	5	elf.zig:769	unchecked here	Symbol is a common data object
+std.elf.STT.TLS	tag	6	elf.zig:771	unchecked here	Symbol is thread-local data object
+std.elf.STT._	tag		elf.zig:772	unchecked here	
+std.elf.STT.NUM	const	7	elf.zig:775	verified	Number of defined types
+std.elf.STT.LOOS	const	STT	elf.zig:778	verified	Start of OS-specific
+std.elf.STT.HIOS	const	STT	elf.zig:780	verified	End of OS-specific
+std.elf.STT.GNU_IFUNC	const	STT	elf.zig:783	verified	Symbol is indirect code object
+std.elf.STT.HP_OPAQUE	const	STT	elf.zig:785	verified	
+std.elf.STT.HP_STUB	const	STT	elf.zig:786	verified	
+std.elf.STT.LOPROC	const	STT	elf.zig:789	verified	Start of processor-specific
+std.elf.STT.HIPROC	const	STT	elf.zig:791	verified	End of processor-specific
+std.elf.STT.SPARC_REGISTER	const	STT	elf.zig:793	verified	
+std.elf.STT.PARISC_MILLICODE	const	STT	elf.zig:795	verified	
+std.elf.STT.ARM_TFUNC	const	STT	elf.zig:797	verified	
+std.elf.STT.ARM_16BIT	const	STT	elf.zig:798	unchecked here	
+std.elf.STV	enum	elf.STV	elf.zig:801	verified	
+std.elf.STV.DEFAULT	tag	0	elf.zig:802	compiles here	
+std.elf.STV.INTERNAL	tag	1	elf.zig:803	compiles here	
+std.elf.STV.HIDDEN	tag	2	elf.zig:804	compiles here	
+std.elf.STV.PROTECTED	tag	3	elf.zig:805	compiles here	
+std.elf.MAGIC	const	*const [4:0]u8	elf.zig:808	verified	
+std.elf.ET	enum	elf.ET	elf.zig:811	verified	File types
+std.elf.ET.NONE	tag	0	elf.zig:813	compiles here	No file type
+std.elf.ET.REL	tag	1	elf.zig:816	compiles here	Relocatable file
+std.elf.ET.EXEC	tag	2	elf.zig:819	compiles here	Executable file
+std.elf.ET.DYN	tag	3	elf.zig:822	compiles here	Shared object file
+std.elf.ET.CORE	tag	4	elf.zig:825	compiles here	Core file
+std.elf.ET._	tag		elf.zig:827	compiles here	
+std.elf.ET.LOOS	const	65024	elf.zig:830	verified	Beginning of OS-specific codes
+std.elf.ET.HIOS	const	65279	elf.zig:833	verified	End of OS-specific codes
+std.elf.ET.LOPROC	const	65280	elf.zig:836	verified	Beginning of processor-specific codes
+std.elf.ET.HIPROC	const	65535	elf.zig:839	verified	End of processor-specific codes
+std.elf.Header	struct	elf.Header	elf.zig:843	verified	All integers are native endian.
+std.elf.Header.is_64	field	bool	elf.zig:844	verified	
+std.elf.Header.endian	field	Endian	elf.zig:845	verified	
+std.elf.Header.os_abi	field	OSABI	elf.zig:846	verified	
+std.elf.Header.abi_version	field	u8	elf.zig:848	verified	The meaning of this value depends on `os_abi`.
+std.elf.Header.type	field	ET	elf.zig:849	compiles here	
+std.elf.Header.machine	field	EM	elf.zig:850	verified	
+std.elf.Header.entry	field	u64	elf.zig:851	verified	
+std.elf.Header.phoff	field	u64	elf.zig:852	verified	
+std.elf.Header.shoff	field	u64	elf.zig:853	verified	
+std.elf.Header.phentsize	field	u16	elf.zig:854	verified	
+std.elf.Header.phnum	field	u16	elf.zig:855	verified	
+std.elf.Header.shentsize	field	u16	elf.zig:856	verified	
+std.elf.Header.shnum	field	u16	elf.zig:857	verified	
+std.elf.Header.shstrndx	field	u16	elf.zig:858	verified	
+std.elf.Header.iterateProgramHeaders	fn	fn iterateProgramHeaders(h: *const Header, file_reader: *Io.File.Reader) ProgramHeaderIterator	elf.zig:860	verified	
+std.elf.Header.iterateProgramHeadersBuffer	fn	fn iterateProgramHeadersBuffer(h: *const Header, buf: []const u8) ProgramHeaderBufferIterator	elf.zig:870	verified	
+std.elf.Header.iterateSectionHeaders	fn	fn iterateSectionHeaders(h: *const Header, file_reader: *Io.File.Reader) SectionHeaderIterator	elf.zig:880	verified	
+std.elf.Header.iterateSectionHeadersBuffer	fn	fn iterateSectionHeadersBuffer(h: *const Header, buf: []const u8) SectionHeaderBufferIterator	elf.zig:890	verified	
+std.elf.Header.iterateDynamicSection	fn	fn iterateDynamicSection( h: *const Header, file_reader: *Io.File.Reader, offset: u64, size: u64, ) DynamicSectionIterator	elf.zig:900	verified	
+std.elf.Header.iterateDynamicSectionBuffer	fn	fn iterateDynamicSectionBuffer( h: *const Header, buf: []const u8, offset: u64, size: u64, ) DynamicSectionBufferIterator	elf.zig:915	verified	
+std.elf.Header.ReadError	const	error{EndOfStream,InvalidElfClass,InvalidElfEndian,InvalidElfMagic,InvalidElfVersion,ReadFailed}	elf.zig:930	verified	
+std.elf.Header.read	fn	fn read(r: *Io.Reader) ReadError!Header	elf.zig:938	verified	If this function fails, seek position of `r` is unchanged.
+std.elf.Header.init	fn	fn init(hdr: anytype, endian: Endian) Header	elf.zig:957	verified	
+std.elf.ProgramHeaderIterator	struct	elf.ProgramHeaderIterator	elf.zig:983	verified	
+std.elf.ProgramHeaderIterator.is_64	field	bool	elf.zig:984	verified	
+std.elf.ProgramHeaderIterator.endian	field	Endian	elf.zig:985	verified	
+std.elf.ProgramHeaderIterator.phnum	field	u16	elf.zig:986	verified	
+std.elf.ProgramHeaderIterator.phoff	field	u64	elf.zig:987	verified	
+std.elf.ProgramHeaderIterator.file_reader	field	*Io.File.Reader	elf.zig:989	verified	
+std.elf.ProgramHeaderIterator.index	field	usize	elf.zig:990	verified	
+std.elf.ProgramHeaderIterator.next	fn	fn next(it: *ProgramHeaderIterator) !?Elf64.Phdr	elf.zig:992	verified	
+std.elf.ProgramHeaderBufferIterator	struct	elf.ProgramHeaderBufferIterator	elf.zig:1004	verified	
+std.elf.ProgramHeaderBufferIterator.is_64	field	bool	elf.zig:1005	verified	
+std.elf.ProgramHeaderBufferIterator.endian	field	Endian	elf.zig:1006	verified	
+std.elf.ProgramHeaderBufferIterator.phnum	field	u16	elf.zig:1007	verified	
+std.elf.ProgramHeaderBufferIterator.phoff	field	u64	elf.zig:1008	verified	
+std.elf.ProgramHeaderBufferIterator.buf	field	[]const u8	elf.zig:1010	verified	
+std.elf.ProgramHeaderBufferIterator.index	field	usize	elf.zig:1011	verified	
+std.elf.ProgramHeaderBufferIterator.next	fn	fn next(it: *ProgramHeaderBufferIterator) !?Elf64.Phdr	elf.zig:1013	verified	
+std.elf.takeProgramHeader	fn	fn takeProgramHeader(reader: *Io.Reader, is_64: bool, endian: Endian) !Elf64.Phdr	elf.zig:1025	verified	
+std.elf.SectionHeaderIterator	struct	elf.SectionHeaderIterator	elf.zig:1044	verified	
+std.elf.SectionHeaderIterator.is_64	field	bool	elf.zig:1045	verified	
+std.elf.SectionHeaderIterator.endian	field	Endian	elf.zig:1046	verified	
+std.elf.SectionHeaderIterator.shnum	field	u16	elf.zig:1047	verified	
+std.elf.SectionHeaderIterator.shoff	field	u64	elf.zig:1048	verified	
+std.elf.SectionHeaderIterator.file_reader	field	*Io.File.Reader	elf.zig:1050	verified	
+std.elf.SectionHeaderIterator.index	field	usize	elf.zig:1051	verified	
+std.elf.SectionHeaderIterator.next	fn	fn next(it: *SectionHeaderIterator) !?Elf64_Shdr	elf.zig:1053	verified	
+std.elf.SectionHeaderBufferIterator	struct	elf.SectionHeaderBufferIterator	elf.zig:1065	verified	
+std.elf.SectionHeaderBufferIterator.is_64	field	bool	elf.zig:1066	verified	
+std.elf.SectionHeaderBufferIterator.endian	field	Endian	elf.zig:1067	verified	
+std.elf.SectionHeaderBufferIterator.shnum	field	u16	elf.zig:1068	verified	
+std.elf.SectionHeaderBufferIterator.shoff	field	u64	elf.zig:1069	verified	
+std.elf.SectionHeaderBufferIterator.buf	field	[]const u8	elf.zig:1071	verified	
+std.elf.SectionHeaderBufferIterator.index	field	usize	elf.zig:1072	verified	
+std.elf.SectionHeaderBufferIterator.next	fn	fn next(it: *SectionHeaderBufferIterator) !?Elf64_Shdr	elf.zig:1074	verified	
+std.elf.takeSectionHeader	fn	fn takeSectionHeader(reader: *Io.Reader, is_64: bool, endian: Endian) !Elf64_Shdr	elf.zig:1087	verified	
+std.elf.DynamicSectionIterator	struct	elf.DynamicSectionIterator	elf.zig:1108	verified	
+std.elf.DynamicSectionIterator.is_64	field	bool	elf.zig:1109	verified	
+std.elf.DynamicSectionIterator.endian	field	Endian	elf.zig:1110	verified	
+std.elf.DynamicSectionIterator.offset	field	u64	elf.zig:1111	verified	
+std.elf.DynamicSectionIterator.end_offset	field	u64	elf.zig:1112	verified	
+std.elf.DynamicSectionIterator.file_reader	field	*Io.File.Reader	elf.zig:1114	verified	
+std.elf.DynamicSectionIterator.next	fn	fn next(it: *DynamicSectionIterator) !?Elf64_Dyn	elf.zig:1116	verified	
+std.elf.DynamicSectionBufferIterator	struct	elf.DynamicSectionBufferIterator	elf.zig:1125	verified	
+std.elf.DynamicSectionBufferIterator.is_64	field	bool	elf.zig:1126	verified	
+std.elf.DynamicSectionBufferIterator.endian	field	Endian	elf.zig:1127	verified	
+std.elf.DynamicSectionBufferIterator.offset	field	u64	elf.zig:1128	verified	
+std.elf.DynamicSectionBufferIterator.end_offset	field	u64	elf.zig:1129	verified	
+std.elf.DynamicSectionBufferIterator.buf	field	[]const u8	elf.zig:1131	verified	
+std.elf.DynamicSectionBufferIterator.next	fn	fn next(it: *DynamicSectionBufferIterator) !?Elf64_Dyn	elf.zig:1133	verified	
+std.elf.takeDynamicSection	fn	fn takeDynamicSection(reader: *Io.Reader, is_64: bool, endian: Endian) !Elf64_Dyn	elf.zig:1142	verified	
+std.elf.EI	struct	elf.EI	elf.zig:1155	verified	
+std.elf.EI.CLASS	const	4	elf.zig:1156	verified	
+std.elf.EI.DATA	const	5	elf.zig:1157	verified	
+std.elf.EI.VERSION	const	6	elf.zig:1158	verified	
+std.elf.EI.OSABI	const	7	elf.zig:1159	verified	
+std.elf.EI.ABIVERSION	const	8	elf.zig:1160	verified	
+std.elf.EI.PAD	const	9	elf.zig:1161	verified	
+std.elf.EI.NIDENT	const	16	elf.zig:1162	verified	
+std.elf.EI_CLASS	alias	= std.elf.EI.CLASS	elf.zig:1166	deprecated	Deprecated, use `std.elf.EI.CLASS`
+std.elf.EI_DATA	alias	= std.elf.EI.DATA	elf.zig:1168	deprecated	Deprecated, use `std.elf.EI.DATA`
+std.elf.EI_VERSION	alias	= std.elf.EI.VERSION	elf.zig:1170	deprecated	Deprecated, use `std.elf.EI.VERSION`
+std.elf.EI_OSABI	alias	= std.elf.EI.OSABI	elf.zig:1172	deprecated	Deprecated, use `std.elf.EI.OSABI`
+std.elf.EI_ABIVERSION	alias	= std.elf.EI.ABIVERSION	elf.zig:1174	deprecated	Deprecated, use `std.elf.EI.ABIVERSION`
+std.elf.EI_PAD	alias	= std.elf.EI.PAD	elf.zig:1176	deprecated	Deprecated, use `std.elf.EI.PAD`
+std.elf.EI_NIDENT	alias	= std.elf.EI.NIDENT	elf.zig:1178	deprecated	Deprecated, use `std.elf.EI.NIDENT`
+std.elf.Half	alias	= u16	elf.zig:1180	verified	
+std.elf.Word	alias	= u32	elf.zig:1181	verified	
+std.elf.Sword	alias	= i32	elf.zig:1182	verified	
+std.elf.Xword	alias	= u64	elf.zig:1183	verified	
+std.elf.Sxword	alias	= i64	elf.zig:1184	verified	
+std.elf.Section	alias	= u16	elf.zig:1185	verified	
+std.elf.Elf32	struct	elf.Elf32	elf.zig:1186	verified	
+std.elf.Elf32.Addr	alias	= u32	elf.zig:1187	verified	
+std.elf.Elf32.Off	alias	= u32	elf.zig:1188	verified	
+std.elf.Elf32.Ehdr	struct	elf.Elf32.Ehdr	elf.zig:1189	verified	
+std.elf.Elf32.Ehdr.ident	field	Ident	elf.zig:1190	verified	
+std.elf.Elf32.Ehdr.type	field	ET	elf.zig:1191	compiles here	
+std.elf.Elf32.Ehdr.machine	field	EM	elf.zig:1192	verified	
+std.elf.Elf32.Ehdr.version	field	Word	elf.zig:1193	verified	
+std.elf.Elf32.Ehdr.entry	field	Elf32.Addr	elf.zig:1194	verified	
+std.elf.Elf32.Ehdr.phoff	field	Elf32.Off	elf.zig:1195	verified	
+std.elf.Elf32.Ehdr.shoff	field	Elf32.Off	elf.zig:1196	verified	
+std.elf.Elf32.Ehdr.flags	field	EhdrFlags	elf.zig:1197	verified	
+std.elf.Elf32.Ehdr.ehsize	field	Half	elf.zig:1198	verified	
+std.elf.Elf32.Ehdr.phentsize	field	Half	elf.zig:1199	verified	
+std.elf.Elf32.Ehdr.phnum	field	Half	elf.zig:1200	verified	
+std.elf.Elf32.Ehdr.shentsize	field	Half	elf.zig:1201	verified	
+std.elf.Elf32.Ehdr.shnum	field	Half	elf.zig:1202	verified	
+std.elf.Elf32.Ehdr.shstrndx	field	Half	elf.zig:1203	verified	
+std.elf.Elf32.Phdr	struct	elf.Elf32.Phdr	elf.zig:1205	verified	
+std.elf.Elf32.Phdr.type	field	PT	elf.zig:1206	compiles here	
+std.elf.Elf32.Phdr.offset	field	Elf32.Off	elf.zig:1207	verified	
+std.elf.Elf32.Phdr.vaddr	field	Elf32.Addr	elf.zig:1208	verified	
+std.elf.Elf32.Phdr.paddr	field	Elf32.Addr	elf.zig:1209	verified	
+std.elf.Elf32.Phdr.filesz	field	Word	elf.zig:1210	verified	
+std.elf.Elf32.Phdr.memsz	field	Word	elf.zig:1211	verified	
+std.elf.Elf32.Phdr.flags	field	PF	elf.zig:1212	verified	
+std.elf.Elf32.Phdr.@"align"	field	Word	elf.zig:1213	verified	
+std.elf.Elf32.Shdr	struct	elf.Elf32.Shdr	elf.zig:1215	verified	
+std.elf.Elf32.Shdr.name	field	Word	elf.zig:1216	verified	
+std.elf.Elf32.Shdr.type	field	SHT	elf.zig:1217	compiles here	
+std.elf.Elf32.Shdr.flags	field	packed struct(Word) { shf: SHF }	elf.zig:1218	verified	
+std.elf.Elf32.Shdr.flags.shf	field	SHF	elf.zig:1218	unchecked here	
+std.elf.Elf32.Shdr.addr	field	Elf32.Addr	elf.zig:1219	verified	
+std.elf.Elf32.Shdr.offset	field	Elf32.Off	elf.zig:1220	verified	
+std.elf.Elf32.Shdr.size	field	Word	elf.zig:1221	verified	
+std.elf.Elf32.Shdr.link	field	Word	elf.zig:1222	verified	
+std.elf.Elf32.Shdr.info	field	Word	elf.zig:1223	verified	
+std.elf.Elf32.Shdr.addralign	field	Word	elf.zig:1224	verified	
+std.elf.Elf32.Shdr.entsize	field	Word	elf.zig:1225	verified	
+std.elf.Elf32.Chdr	struct	elf.Elf32.Chdr	elf.zig:1227	verified	
+std.elf.Elf32.Chdr.type	field	COMPRESS	elf.zig:1228	compiles here	
+std.elf.Elf32.Chdr.size	field	Word	elf.zig:1229	verified	
+std.elf.Elf32.Chdr.addralign	field	Word	elf.zig:1230	verified	
+std.elf.Elf32.Sym	struct	elf.Elf32.Sym	elf.zig:1232	verified	
+std.elf.Elf32.Sym.name	field	Word	elf.zig:1233	verified	
+std.elf.Elf32.Sym.value	field	Elf32.Addr	elf.zig:1234	verified	
+std.elf.Elf32.Sym.size	field	Word	elf.zig:1235	verified	
+std.elf.Elf32.Sym.info	field	Info	elf.zig:1236	verified	
+std.elf.Elf32.Sym.other	field	Other	elf.zig:1237	verified	
+std.elf.Elf32.Sym.shndx	field	Section	elf.zig:1238	verified	
+std.elf.Elf32.Sym.Info	struct	elf.Elf32.Sym.Info	elf.zig:1240	verified	
+std.elf.Elf32.Sym.Info.type	field	STT	elf.zig:1241	compiles here	
+std.elf.Elf32.Sym.Info.bind	field	STB	elf.zig:1242	verified	
+std.elf.Elf32.Sym.Other	struct	elf.Elf32.Sym.Other	elf.zig:1245	verified	
+std.elf.Elf32.Sym.Other.visibility	field	STV	elf.zig:1246	verified	
+std.elf.Elf32.Sym.Other.unused	field	u5	elf.zig:1247	verified	
+std.elf.Elf32.Rel	struct	elf.Elf32.Rel	elf.zig:1250	verified	
+std.elf.Elf32.Rel.offset	field	Elf32.Addr	elf.zig:1251	verified	
+std.elf.Elf32.Rel.info	field	Info	elf.zig:1252	verified	
+std.elf.Elf32.Rel.addend	field	u0	elf.zig:1253	verified	
+std.elf.Elf32.Rel.Info	struct	elf.Elf32.Rel.Info	elf.zig:1255	verified	
+std.elf.Elf32.Rel.Info.type	field	u8	elf.zig:1256	compiles here	
+std.elf.Elf32.Rel.Info.sym	field	u24	elf.zig:1257	verified	
+std.elf.Elf32.Rela	struct	elf.Elf32.Rela	elf.zig:1260	verified	
+std.elf.Elf32.Rela.offset	field	Elf32.Addr	elf.zig:1261	verified	
+std.elf.Elf32.Rela.info	field	Info	elf.zig:1262	verified	
+std.elf.Elf32.Rela.addend	field	i32	elf.zig:1263	verified	
+std.elf.Elf32.Rela.Info	alias	= std.elf.Elf32.Rel.Info	elf.zig:1265	verified	
+std.elf.Elf64	struct	elf.Elf64	elf.zig:1276	verified	
+std.elf.Elf64.Addr	alias	= u64	elf.zig:1277	verified	
+std.elf.Elf64.Off	alias	= u64	elf.zig:1278	verified	
+std.elf.Elf64.Ehdr	struct	elf.Elf64.Ehdr	elf.zig:1279	verified	
+std.elf.Elf64.Ehdr.ident	field	Ident	elf.zig:1280	verified	
+std.elf.Elf64.Ehdr.type	field	ET	elf.zig:1281	compiles here	
+std.elf.Elf64.Ehdr.machine	field	EM	elf.zig:1282	verified	
+std.elf.Elf64.Ehdr.version	field	Word	elf.zig:1283	verified	
+std.elf.Elf64.Ehdr.entry	field	Elf64.Addr	elf.zig:1284	verified	
+std.elf.Elf64.Ehdr.phoff	field	Elf64.Off	elf.zig:1285	verified	
+std.elf.Elf64.Ehdr.shoff	field	Elf64.Off	elf.zig:1286	verified	
+std.elf.Elf64.Ehdr.flags	field	EhdrFlags	elf.zig:1287	verified	
+std.elf.Elf64.Ehdr.ehsize	field	Half	elf.zig:1288	verified	
+std.elf.Elf64.Ehdr.phentsize	field	Half	elf.zig:1289	verified	
+std.elf.Elf64.Ehdr.phnum	field	Half	elf.zig:1290	verified	
+std.elf.Elf64.Ehdr.shentsize	field	Half	elf.zig:1291	verified	
+std.elf.Elf64.Ehdr.shnum	field	Half	elf.zig:1292	verified	
+std.elf.Elf64.Ehdr.shstrndx	field	Half	elf.zig:1293	verified	
+std.elf.Elf64.Phdr	struct	elf.Elf64.Phdr	elf.zig:1295	verified	
+std.elf.Elf64.Phdr.type	field	PT	elf.zig:1296	compiles here	
+std.elf.Elf64.Phdr.flags	field	PF	elf.zig:1297	verified	
+std.elf.Elf64.Phdr.offset	field	Elf64.Off	elf.zig:1298	verified	
+std.elf.Elf64.Phdr.vaddr	field	Elf64.Addr	elf.zig:1299	verified	
+std.elf.Elf64.Phdr.paddr	field	Elf64.Addr	elf.zig:1300	verified	
+std.elf.Elf64.Phdr.filesz	field	Xword	elf.zig:1301	verified	
+std.elf.Elf64.Phdr.memsz	field	Xword	elf.zig:1302	verified	
+std.elf.Elf64.Phdr.@"align"	field	Xword	elf.zig:1303	verified	
+std.elf.Elf64.Shdr	struct	elf.Elf64.Shdr	elf.zig:1305	verified	
+std.elf.Elf64.Shdr.name	field	Word	elf.zig:1306	verified	
+std.elf.Elf64.Shdr.type	field	SHT	elf.zig:1307	compiles here	
+std.elf.Elf64.Shdr.flags	field	packed struct(Xword) { shf: SHF, unused: Word = 0 }	elf.zig:1308	verified	
+std.elf.Elf64.Shdr.flags.shf	field	SHF	elf.zig:1308	unchecked here	
+std.elf.Elf64.Shdr.flags.unused	field	Word	elf.zig:1308	unchecked here	
+std.elf.Elf64.Shdr.addr	field	Elf64.Addr	elf.zig:1309	verified	
+std.elf.Elf64.Shdr.offset	field	Elf64.Off	elf.zig:1310	verified	
+std.elf.Elf64.Shdr.size	field	Xword	elf.zig:1311	verified	
+std.elf.Elf64.Shdr.link	field	Word	elf.zig:1312	verified	
+std.elf.Elf64.Shdr.info	field	Word	elf.zig:1313	verified	
+std.elf.Elf64.Shdr.addralign	field	Xword	elf.zig:1314	verified	
+std.elf.Elf64.Shdr.entsize	field	Xword	elf.zig:1315	verified	
+std.elf.Elf64.Chdr	struct	elf.Elf64.Chdr	elf.zig:1317	verified	
+std.elf.Elf64.Chdr.type	field	COMPRESS	elf.zig:1318	compiles here	
+std.elf.Elf64.Chdr.reserved	field	Word	elf.zig:1319	verified	
+std.elf.Elf64.Chdr.size	field	Xword	elf.zig:1320	verified	
+std.elf.Elf64.Chdr.addralign	field	Xword	elf.zig:1321	verified	
+std.elf.Elf64.Sym	struct	elf.Elf64.Sym	elf.zig:1323	verified	
+std.elf.Elf64.Sym.name	field	Word	elf.zig:1324	verified	
+std.elf.Elf64.Sym.info	field	Info	elf.zig:1325	verified	
+std.elf.Elf64.Sym.other	field	Other	elf.zig:1326	verified	
+std.elf.Elf64.Sym.shndx	field	Section	elf.zig:1327	verified	
+std.elf.Elf64.Sym.value	field	Elf64.Addr	elf.zig:1328	verified	
+std.elf.Elf64.Sym.size	field	Xword	elf.zig:1329	verified	
+std.elf.Elf64.Sym.Info	alias	= std.elf.Elf32.Sym.Info	elf.zig:1331	verified	
+std.elf.Elf64.Sym.Other	alias	= std.elf.Elf32.Sym.Other	elf.zig:1332	verified	
+std.elf.Elf64.Rel	struct	elf.Elf64.Rel	elf.zig:1334	verified	
+std.elf.Elf64.Rel.offset	field	Elf64.Addr	elf.zig:1335	verified	
+std.elf.Elf64.Rel.info	field	Info	elf.zig:1336	verified	
+std.elf.Elf64.Rel.addend	field	u0	elf.zig:1337	verified	
+std.elf.Elf64.Rel.Info	struct	elf.Elf64.Rel.Info	elf.zig:1339	verified	
+std.elf.Elf64.Rel.Info.type	field	u32	elf.zig:1340	compiles here	
+std.elf.Elf64.Rel.Info.sym	field	u32	elf.zig:1341	verified	
+std.elf.Elf64.Rela	struct	elf.Elf64.Rela	elf.zig:1344	verified	
+std.elf.Elf64.Rela.offset	field	Elf64.Addr	elf.zig:1345	verified	
+std.elf.Elf64.Rela.info	field	Info	elf.zig:1346	verified	
+std.elf.Elf64.Rela.addend	field	i64	elf.zig:1347	verified	
+std.elf.Elf64.Rela.Info	alias	= std.elf.Elf64.Rel.Info	elf.zig:1349	verified	
+std.elf.ElfN	const	elf.Elf64	elf.zig:1360	verified	
+std.elf.ElfN.[arm0]	alias	= std.elf.Elf32	elf.zig:1361	unchecked here	
+std.elf.ElfN.[arm1]	alias	= std.elf.Elf64	elf.zig:1362	unchecked here	
+std.elf.ElfN.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1363	unchecked here	
+std.elf.Elf32_Xword	alias	= std.elf.Xword	elf.zig:1367	deprecated	Deprecated, use `std.elf.Xword`
+std.elf.Elf32_Sxword	alias	= std.elf.Sxword	elf.zig:1369	deprecated	Deprecated, use `std.elf.Sxword`
+std.elf.Elf64_Xword	alias	= std.elf.Xword	elf.zig:1371	deprecated	Deprecated, use `std.elf.Xword`
+std.elf.Elf64_Sxword	alias	= i64	elf.zig:1373	deprecated	Deprecated, use `std.elf.Sxword`
+std.elf.Elf32_Addr	alias	= u32	elf.zig:1375	deprecated	Deprecated, use `std.elf.Elf32.Addr`
+std.elf.Elf64_Addr	alias	= u64	elf.zig:1377	deprecated	Deprecated, use `std.elf.Elf64.Addr`
+std.elf.Elf32_Off	alias	= u32	elf.zig:1379	deprecated	Deprecated, use `std.elf.Elf32.Off`
+std.elf.Elf64_Off	alias	= u64	elf.zig:1381	deprecated	Deprecated, use `std.elf.Elf64.Off`
+std.elf.Elf32_Section	alias	= u16	elf.zig:1383	deprecated	Deprecated, use `std.elf.Section`
+std.elf.Elf64_Section	alias	= u16	elf.zig:1385	deprecated	Deprecated, use `std.elf.Section`
+std.elf.Elf32_Ehdr	struct	elf.Elf32_Ehdr	elf.zig:1387	deprecated	Deprecated, use `std.elf.Elf32.Ehdr`
+std.elf.Elf32_Ehdr.e_ident	field	[EI_NIDENT]u8	elf.zig:1388	verified	
+std.elf.Elf32_Ehdr.e_type	field	ET	elf.zig:1389	verified	
+std.elf.Elf32_Ehdr.e_machine	field	EM	elf.zig:1390	verified	
+std.elf.Elf32_Ehdr.e_version	field	Word	elf.zig:1391	verified	
+std.elf.Elf32_Ehdr.e_entry	field	Elf32_Addr	elf.zig:1392	verified	
+std.elf.Elf32_Ehdr.e_phoff	field	Elf32_Off	elf.zig:1393	verified	
+std.elf.Elf32_Ehdr.e_shoff	field	Elf32_Off	elf.zig:1394	verified	
+std.elf.Elf32_Ehdr.e_flags	field	Word	elf.zig:1395	verified	
+std.elf.Elf32_Ehdr.e_ehsize	field	Half	elf.zig:1396	verified	
+std.elf.Elf32_Ehdr.e_phentsize	field	Half	elf.zig:1397	verified	
+std.elf.Elf32_Ehdr.e_phnum	field	Half	elf.zig:1398	verified	
+std.elf.Elf32_Ehdr.e_shentsize	field	Half	elf.zig:1399	verified	
+std.elf.Elf32_Ehdr.e_shnum	field	Half	elf.zig:1400	verified	
+std.elf.Elf32_Ehdr.e_shstrndx	field	Half	elf.zig:1401	verified	
+std.elf.Elf64_Ehdr	struct	elf.Elf64_Ehdr	elf.zig:1404	deprecated	Deprecated, use `std.elf.Elf64.Ehdr`
+std.elf.Elf64_Ehdr.e_ident	field	[EI.NIDENT]u8	elf.zig:1405	verified	
+std.elf.Elf64_Ehdr.e_type	field	ET	elf.zig:1406	verified	
+std.elf.Elf64_Ehdr.e_machine	field	EM	elf.zig:1407	verified	
+std.elf.Elf64_Ehdr.e_version	field	Word	elf.zig:1408	verified	
+std.elf.Elf64_Ehdr.e_entry	field	Elf64_Addr	elf.zig:1409	verified	
+std.elf.Elf64_Ehdr.e_phoff	field	Elf64_Off	elf.zig:1410	verified	
+std.elf.Elf64_Ehdr.e_shoff	field	Elf64_Off	elf.zig:1411	verified	
+std.elf.Elf64_Ehdr.e_flags	field	Word	elf.zig:1412	verified	
+std.elf.Elf64_Ehdr.e_ehsize	field	Half	elf.zig:1413	verified	
+std.elf.Elf64_Ehdr.e_phentsize	field	Half	elf.zig:1414	verified	
+std.elf.Elf64_Ehdr.e_phnum	field	Half	elf.zig:1415	verified	
+std.elf.Elf64_Ehdr.e_shentsize	field	Half	elf.zig:1416	verified	
+std.elf.Elf64_Ehdr.e_shnum	field	Half	elf.zig:1417	verified	
+std.elf.Elf64_Ehdr.e_shstrndx	field	Half	elf.zig:1418	verified	
+std.elf.Elf32_Shdr	struct	elf.Elf32_Shdr	elf.zig:1421	deprecated	Deprecated, use `std.elf.Elf32.Shdr`
+std.elf.Elf32_Shdr.sh_name	field	Word	elf.zig:1422	verified	
+std.elf.Elf32_Shdr.sh_type	field	Word	elf.zig:1423	verified	
+std.elf.Elf32_Shdr.sh_flags	field	Word	elf.zig:1424	verified	
+std.elf.Elf32_Shdr.sh_addr	field	Elf32_Addr	elf.zig:1425	verified	
+std.elf.Elf32_Shdr.sh_offset	field	Elf32_Off	elf.zig:1426	verified	
+std.elf.Elf32_Shdr.sh_size	field	Word	elf.zig:1427	verified	
+std.elf.Elf32_Shdr.sh_link	field	Word	elf.zig:1428	verified	
+std.elf.Elf32_Shdr.sh_info	field	Word	elf.zig:1429	verified	
+std.elf.Elf32_Shdr.sh_addralign	field	Word	elf.zig:1430	verified	
+std.elf.Elf32_Shdr.sh_entsize	field	Word	elf.zig:1431	verified	
+std.elf.Elf64_Shdr	struct	elf.Elf64_Shdr	elf.zig:1434	deprecated	Deprecated, use `std.elf.Elf64.Shdr`
+std.elf.Elf64_Shdr.sh_name	field	Word	elf.zig:1435	verified	
+std.elf.Elf64_Shdr.sh_type	field	Word	elf.zig:1436	verified	
+std.elf.Elf64_Shdr.sh_flags	field	Elf64_Xword	elf.zig:1437	verified	
+std.elf.Elf64_Shdr.sh_addr	field	Elf64_Addr	elf.zig:1438	verified	
+std.elf.Elf64_Shdr.sh_offset	field	Elf64_Off	elf.zig:1439	verified	
+std.elf.Elf64_Shdr.sh_size	field	Elf64_Xword	elf.zig:1440	verified	
+std.elf.Elf64_Shdr.sh_link	field	Word	elf.zig:1441	verified	
+std.elf.Elf64_Shdr.sh_info	field	Word	elf.zig:1442	verified	
+std.elf.Elf64_Shdr.sh_addralign	field	Elf64_Xword	elf.zig:1443	verified	
+std.elf.Elf64_Shdr.sh_entsize	field	Elf64_Xword	elf.zig:1444	verified	
+std.elf.Elf32_Chdr	struct	elf.Elf32_Chdr	elf.zig:1447	deprecated	Deprecated, use `std.elf.Elf32.Chdr`
+std.elf.Elf32_Chdr.ch_type	field	COMPRESS	elf.zig:1448	verified	
+std.elf.Elf32_Chdr.ch_size	field	Word	elf.zig:1449	verified	
+std.elf.Elf32_Chdr.ch_addralign	field	Word	elf.zig:1450	verified	
+std.elf.Elf64_Chdr	struct	elf.Elf64_Chdr	elf.zig:1453	deprecated	Deprecated, use `std.elf.Elf64.Chdr`
+std.elf.Elf64_Chdr.ch_type	field	COMPRESS	elf.zig:1454	verified	
+std.elf.Elf64_Chdr.ch_reserved	field	Word	elf.zig:1455	verified	
+std.elf.Elf64_Chdr.ch_size	field	Elf64_Xword	elf.zig:1456	verified	
+std.elf.Elf64_Chdr.ch_addralign	field	Elf64_Xword	elf.zig:1457	verified	
+std.elf.Elf32_Sym	struct	elf.Elf32_Sym	elf.zig:1460	deprecated	Deprecated, use `std.elf.Elf32.Sym`
+std.elf.Elf32_Sym.st_name	field	Word	elf.zig:1461	verified	
+std.elf.Elf32_Sym.st_value	field	Elf32_Addr	elf.zig:1462	verified	
+std.elf.Elf32_Sym.st_size	field	Word	elf.zig:1463	verified	
+std.elf.Elf32_Sym.st_info	field	u8	elf.zig:1464	verified	
+std.elf.Elf32_Sym.st_other	field	u8	elf.zig:1465	verified	
+std.elf.Elf32_Sym.st_shndx	field	Elf32_Section	elf.zig:1466	verified	
+std.elf.Elf32_Sym.st_type	fn	fn st_type(self: @This()) u4	elf.zig:1468	verified	
+std.elf.Elf32_Sym.st_bind	fn	fn st_bind(self: @This()) u4	elf.zig:1471	verified	
+std.elf.Elf64_Sym	struct	elf.Elf64_Sym	elf.zig:1476	deprecated	Deprecated, use `std.elf.Elf64.Sym`
+std.elf.Elf64_Sym.st_name	field	Word	elf.zig:1477	verified	
+std.elf.Elf64_Sym.st_info	field	u8	elf.zig:1478	verified	
+std.elf.Elf64_Sym.st_other	field	u8	elf.zig:1479	verified	
+std.elf.Elf64_Sym.st_shndx	field	Elf64_Section	elf.zig:1480	verified	
+std.elf.Elf64_Sym.st_value	field	Elf64_Addr	elf.zig:1481	verified	
+std.elf.Elf64_Sym.st_size	field	Elf64_Xword	elf.zig:1482	verified	
+std.elf.Elf64_Sym.st_type	fn	fn st_type(self: @This()) u4	elf.zig:1484	verified	
+std.elf.Elf64_Sym.st_bind	fn	fn st_bind(self: @This()) u4	elf.zig:1487	verified	
+std.elf.Elf32_Syminfo	struct	elf.Elf32_Syminfo	elf.zig:1491	verified	
+std.elf.Elf32_Syminfo.si_boundto	field	Half	elf.zig:1492	verified	
+std.elf.Elf32_Syminfo.si_flags	field	Half	elf.zig:1493	verified	
+std.elf.Elf64_Syminfo	struct	elf.Elf64_Syminfo	elf.zig:1495	verified	
+std.elf.Elf64_Syminfo.si_boundto	field	Half	elf.zig:1496	verified	
+std.elf.Elf64_Syminfo.si_flags	field	Half	elf.zig:1497	verified	
+std.elf.Elf32_Rel	struct	elf.Elf32_Rel	elf.zig:1499	verified	
+std.elf.Elf32_Rel.r_offset	field	Elf32_Addr	elf.zig:1500	verified	
+std.elf.Elf32_Rel.r_info	field	Word	elf.zig:1501	verified	
+std.elf.Elf32_Rel.r_sym	fn	fn r_sym(self: @This()) u24	elf.zig:1503	verified	
+std.elf.Elf32_Rel.r_type	fn	fn r_type(self: @This()) u8	elf.zig:1506	verified	
+std.elf.Elf64_Rel	struct	elf.Elf64_Rel	elf.zig:1510	verified	
+std.elf.Elf64_Rel.r_offset	field	Elf64_Addr	elf.zig:1511	verified	
+std.elf.Elf64_Rel.r_info	field	Elf64_Xword	elf.zig:1512	verified	
+std.elf.Elf64_Rel.r_sym	fn	fn r_sym(self: @This()) u32	elf.zig:1514	verified	
+std.elf.Elf64_Rel.r_type	fn	fn r_type(self: @This()) u32	elf.zig:1517	verified	
+std.elf.Elf32_Rela	struct	elf.Elf32_Rela	elf.zig:1521	verified	
+std.elf.Elf32_Rela.r_offset	field	Elf32_Addr	elf.zig:1522	verified	
+std.elf.Elf32_Rela.r_info	field	Word	elf.zig:1523	verified	
+std.elf.Elf32_Rela.r_addend	field	Sword	elf.zig:1524	verified	
+std.elf.Elf32_Rela.r_sym	fn	fn r_sym(self: @This()) u24	elf.zig:1526	verified	
+std.elf.Elf32_Rela.r_type	fn	fn r_type(self: @This()) u8	elf.zig:1529	verified	
+std.elf.Elf64_Rela	struct	elf.Elf64_Rela	elf.zig:1533	verified	
+std.elf.Elf64_Rela.r_offset	field	Elf64_Addr	elf.zig:1534	verified	
+std.elf.Elf64_Rela.r_info	field	Elf64_Xword	elf.zig:1535	verified	
+std.elf.Elf64_Rela.r_addend	field	Elf64_Sxword	elf.zig:1536	verified	
+std.elf.Elf64_Rela.r_sym	fn	fn r_sym(self: @This()) u32	elf.zig:1538	verified	
+std.elf.Elf64_Rela.r_type	fn	fn r_type(self: @This()) u32	elf.zig:1541	verified	
+std.elf.Elf32_Relr	alias	= std.elf.Word	elf.zig:1545	verified	
+std.elf.Elf64_Relr	alias	= std.elf.Elf64_Xword	elf.zig:1546	verified	
+std.elf.Elf32_Dyn	struct	elf.Elf32_Dyn	elf.zig:1547	verified	
+std.elf.Elf32_Dyn.d_tag	field	Sword	elf.zig:1548	verified	
+std.elf.Elf32_Dyn.d_val	field	Elf32_Addr	elf.zig:1549	verified	
+std.elf.Elf64_Dyn	struct	elf.Elf64_Dyn	elf.zig:1551	verified	
+std.elf.Elf64_Dyn.d_tag	field	Elf64_Sxword	elf.zig:1552	verified	
+std.elf.Elf64_Dyn.d_val	field	Elf64_Addr	elf.zig:1553	verified	
+std.elf.Verdef	struct	elf.Verdef	elf.zig:1555	verified	
+std.elf.Verdef.version	field	Half	elf.zig:1556	verified	
+std.elf.Verdef.flags	field	Half	elf.zig:1557	verified	
+std.elf.Verdef.ndx	field	VER_NDX	elf.zig:1558	verified	
+std.elf.Verdef.cnt	field	Half	elf.zig:1559	verified	
+std.elf.Verdef.hash	field	Word	elf.zig:1560	verified	
+std.elf.Verdef.aux	field	Word	elf.zig:1561	verified	
+std.elf.Verdef.next	field	Word	elf.zig:1562	verified	
+std.elf.Verdaux	struct	elf.Verdaux	elf.zig:1564	verified	
+std.elf.Verdaux.name	field	Word	elf.zig:1565	verified	
+std.elf.Verdaux.next	field	Word	elf.zig:1566	verified	
+std.elf.Elf32_Verneed	struct	elf.Elf32_Verneed	elf.zig:1569	deprecated	Deprecated, use `std.elf.Verneed`
+std.elf.Elf32_Verneed.vn_version	field	Half	elf.zig:1570	verified	
+std.elf.Elf32_Verneed.vn_cnt	field	Half	elf.zig:1571	verified	
+std.elf.Elf32_Verneed.vn_file	field	Word	elf.zig:1572	verified	
+std.elf.Elf32_Verneed.vn_aux	field	Word	elf.zig:1573	verified	
+std.elf.Elf32_Verneed.vn_next	field	Word	elf.zig:1574	verified	
+std.elf.Elf64_Verneed	struct	elf.Elf64_Verneed	elf.zig:1577	deprecated	Deprecated, use `std.elf.Verneed`
+std.elf.Elf64_Verneed.vn_version	field	Half	elf.zig:1578	verified	
+std.elf.Elf64_Verneed.vn_cnt	field	Half	elf.zig:1579	verified	
+std.elf.Elf64_Verneed.vn_file	field	Word	elf.zig:1580	verified	
+std.elf.Elf64_Verneed.vn_aux	field	Word	elf.zig:1581	verified	
+std.elf.Elf64_Verneed.vn_next	field	Word	elf.zig:1582	verified	
+std.elf.Verneed	struct	elf.Verneed	elf.zig:1584	verified	
+std.elf.Verneed.version	field	Half	elf.zig:1585	verified	
+std.elf.Verneed.cnt	field	Half	elf.zig:1586	verified	
+std.elf.Verneed.file	field	Word	elf.zig:1587	verified	
+std.elf.Verneed.aux	field	Word	elf.zig:1588	verified	
+std.elf.Verneed.next	field	Word	elf.zig:1589	verified	
+std.elf.Vernaux	struct	elf.Vernaux	elf.zig:1591	verified	
+std.elf.Vernaux.hash	field	Word	elf.zig:1592	verified	
+std.elf.Vernaux.flags	field	Half	elf.zig:1593	verified	
+std.elf.Vernaux.other	field	Half	elf.zig:1594	verified	
+std.elf.Vernaux.name	field	Word	elf.zig:1595	verified	
+std.elf.Vernaux.next	field	Word	elf.zig:1596	verified	
+std.elf.Elf32_auxv_t	struct	elf.Elf32_auxv_t	elf.zig:1598	verified	
+std.elf.Elf32_auxv_t.a_type	field	u32	elf.zig:1599	verified	
+std.elf.Elf32_auxv_t.a_un	field	extern union { a_val: u32, }	elf.zig:1600	verified	
+std.elf.Elf32_auxv_t.a_un.a_val	field	u32	elf.zig:1601	unchecked here	
+std.elf.Elf64_auxv_t	struct	elf.Elf64_auxv_t	elf.zig:1604	verified	
+std.elf.Elf64_auxv_t.a_type	field	if (native_os == .netbsd or native_os == .openbsd) u32 else u64	elf.zig:1605	verified	
+std.elf.Elf64_auxv_t.a_un	field	extern union { a_val: u64, }	elf.zig:1606	verified	
+std.elf.Elf64_auxv_t.a_un.a_val	field	u64	elf.zig:1607	unchecked here	
+std.elf.Elf32_Nhdr	struct	elf.Elf32_Nhdr	elf.zig:1610	verified	
+std.elf.Elf32_Nhdr.n_namesz	field	Word	elf.zig:1611	verified	
+std.elf.Elf32_Nhdr.n_descsz	field	Word	elf.zig:1612	verified	
+std.elf.Elf32_Nhdr.n_type	field	Word	elf.zig:1613	verified	
+std.elf.Elf64_Nhdr	struct	elf.Elf64_Nhdr	elf.zig:1615	verified	
+std.elf.Elf64_Nhdr.n_namesz	field	Word	elf.zig:1616	verified	
+std.elf.Elf64_Nhdr.n_descsz	field	Word	elf.zig:1617	verified	
+std.elf.Elf64_Nhdr.n_type	field	Word	elf.zig:1618	verified	
+std.elf.Elf32_Move	struct	elf.Elf32_Move	elf.zig:1620	verified	
+std.elf.Elf32_Move.m_value	field	Elf32_Xword	elf.zig:1621	verified	
+std.elf.Elf32_Move.m_info	field	Word	elf.zig:1622	verified	
+std.elf.Elf32_Move.m_poffset	field	Word	elf.zig:1623	verified	
+std.elf.Elf32_Move.m_repeat	field	Half	elf.zig:1624	verified	
+std.elf.Elf32_Move.m_stride	field	Half	elf.zig:1625	verified	
+std.elf.Elf64_Move	struct	elf.Elf64_Move	elf.zig:1627	verified	
+std.elf.Elf64_Move.m_value	field	Elf64_Xword	elf.zig:1628	verified	
+std.elf.Elf64_Move.m_info	field	Elf64_Xword	elf.zig:1629	verified	
+std.elf.Elf64_Move.m_poffset	field	Elf64_Xword	elf.zig:1630	verified	
+std.elf.Elf64_Move.m_repeat	field	Half	elf.zig:1631	verified	
+std.elf.Elf64_Move.m_stride	field	Half	elf.zig:1632	verified	
+std.elf.Elf32_gptab	union	elf.Elf32_gptab	elf.zig:1634	verified	
+std.elf.Elf32_gptab.gt_header	field	extern struct { gt_current_g_value: Word, gt_unused: Word, }	elf.zig:1635	verified	
+std.elf.Elf32_gptab.gt_header.gt_current_g_value	field	Word	elf.zig:1636	unchecked here	
+std.elf.Elf32_gptab.gt_header.gt_unused	field	Word	elf.zig:1637	unchecked here	
+std.elf.Elf32_gptab.gt_entry	field	extern struct { gt_g_value: Word, gt_bytes: Word, }	elf.zig:1639	verified	
+std.elf.Elf32_gptab.gt_entry.gt_g_value	field	Word	elf.zig:1640	unchecked here	
+std.elf.Elf32_gptab.gt_entry.gt_bytes	field	Word	elf.zig:1641	unchecked here	
+std.elf.Elf32_RegInfo	struct	elf.Elf32_RegInfo	elf.zig:1644	verified	
+std.elf.Elf32_RegInfo.ri_gprmask	field	Word	elf.zig:1645	verified	
+std.elf.Elf32_RegInfo.ri_cprmask	field	[4]Word	elf.zig:1646	verified	
+std.elf.Elf32_RegInfo.ri_gp_value	field	Sword	elf.zig:1647	verified	
+std.elf.Elf_Options	struct	elf.Elf_Options	elf.zig:1649	verified	
+std.elf.Elf_Options.kind	field	u8	elf.zig:1650	verified	
+std.elf.Elf_Options.size	field	u8	elf.zig:1651	verified	
+std.elf.Elf_Options.section	field	Elf32_Section	elf.zig:1652	verified	
+std.elf.Elf_Options.info	field	Word	elf.zig:1653	verified	
+std.elf.Elf_Options_Hw	struct	elf.Elf_Options_Hw	elf.zig:1655	verified	
+std.elf.Elf_Options_Hw.hwp_flags1	field	Word	elf.zig:1656	verified	
+std.elf.Elf_Options_Hw.hwp_flags2	field	Word	elf.zig:1657	verified	
+std.elf.Elf32_Lib	struct	elf.Elf32_Lib	elf.zig:1659	verified	
+std.elf.Elf32_Lib.l_name	field	Word	elf.zig:1660	verified	
+std.elf.Elf32_Lib.l_time_stamp	field	Word	elf.zig:1661	verified	
+std.elf.Elf32_Lib.l_checksum	field	Word	elf.zig:1662	verified	
+std.elf.Elf32_Lib.l_version	field	Word	elf.zig:1663	verified	
+std.elf.Elf32_Lib.l_flags	field	Word	elf.zig:1664	verified	
+std.elf.Elf64_Lib	struct	elf.Elf64_Lib	elf.zig:1666	verified	
+std.elf.Elf64_Lib.l_name	field	Word	elf.zig:1667	verified	
+std.elf.Elf64_Lib.l_time_stamp	field	Word	elf.zig:1668	verified	
+std.elf.Elf64_Lib.l_checksum	field	Word	elf.zig:1669	verified	
+std.elf.Elf64_Lib.l_version	field	Word	elf.zig:1670	verified	
+std.elf.Elf64_Lib.l_flags	field	Word	elf.zig:1671	verified	
+std.elf.Elf32_Conflict	alias	= std.elf.Elf32_Addr	elf.zig:1673	verified	
+std.elf.Elf_MIPS_ABIFlags_v0	struct	elf.Elf_MIPS_ABIFlags_v0	elf.zig:1674	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.version	field	Half	elf.zig:1675	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.isa_level	field	u8	elf.zig:1676	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.isa_rev	field	u8	elf.zig:1677	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.gpr_size	field	u8	elf.zig:1678	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.cpr1_size	field	u8	elf.zig:1679	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.cpr2_size	field	u8	elf.zig:1680	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.fp_abi	field	u8	elf.zig:1681	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.isa_ext	field	Word	elf.zig:1682	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.ases	field	Word	elf.zig:1683	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.flags1	field	Word	elf.zig:1684	verified	
+std.elf.Elf_MIPS_ABIFlags_v0.flags2	field	Word	elf.zig:1685	verified	
+std.elf.Auxv	const	elf.Elf64_auxv_t	elf.zig:1688	verified	
+std.elf.Auxv.[arm0]	alias	= std.elf.Elf32_auxv_t	elf.zig:1689	unchecked here	
+std.elf.Auxv.[arm1]	alias	= std.elf.Elf64_auxv_t	elf.zig:1690	unchecked here	
+std.elf.Auxv.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1691	unchecked here	
+std.elf.Ehdr	const	elf.Elf64_Ehdr	elf.zig:1694	deprecated	Deprecated, use `std.elf.ElfN.Ehdr`
+std.elf.Ehdr.[arm0]	alias	= std.elf.Elf32_Ehdr	elf.zig:1695	unchecked here	
+std.elf.Ehdr.[arm1]	alias	= std.elf.Elf64_Ehdr	elf.zig:1696	unchecked here	
+std.elf.Ehdr.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1697	unchecked here	
+std.elf.Dyn	const	elf.Elf64_Dyn	elf.zig:1699	verified	
+std.elf.Dyn.[arm0]	alias	= std.elf.Elf32_Dyn	elf.zig:1700	unchecked here	
+std.elf.Dyn.[arm1]	alias	= std.elf.Elf64_Dyn	elf.zig:1701	unchecked here	
+std.elf.Dyn.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1702	unchecked here	
+std.elf.Rel	const	elf.Elf64_Rel	elf.zig:1704	verified	
+std.elf.Rel.[arm0]	alias	= std.elf.Elf32_Rel	elf.zig:1705	unchecked here	
+std.elf.Rel.[arm1]	alias	= std.elf.Elf64_Rel	elf.zig:1706	unchecked here	
+std.elf.Rel.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1707	unchecked here	
+std.elf.Rela	const	elf.Elf64_Rela	elf.zig:1709	verified	
+std.elf.Rela.[arm0]	alias	= std.elf.Elf32_Rela	elf.zig:1710	unchecked here	
+std.elf.Rela.[arm1]	alias	= std.elf.Elf64_Rela	elf.zig:1711	unchecked here	
+std.elf.Rela.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1712	unchecked here	
+std.elf.Relr	const	u64	elf.zig:1714	verified	
+std.elf.Relr.[arm0]	alias	= std.elf.Elf32_Relr	elf.zig:1715	unchecked here	
+std.elf.Relr.[arm1]	alias	= std.elf.Elf64_Relr	elf.zig:1716	unchecked here	
+std.elf.Relr.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1717	unchecked here	
+std.elf.Shdr	const	elf.Elf64_Shdr	elf.zig:1719	verified	
+std.elf.Shdr.[arm0]	alias	= std.elf.Elf32_Shdr	elf.zig:1720	unchecked here	
+std.elf.Shdr.[arm1]	alias	= std.elf.Elf64_Shdr	elf.zig:1721	unchecked here	
+std.elf.Shdr.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1722	unchecked here	
+std.elf.Chdr	const	elf.Elf64_Chdr	elf.zig:1725	deprecated	Deprecated, use `std.elf.ElfN.Chdr`
+std.elf.Chdr.[arm0]	alias	= std.elf.Elf32_Chdr	elf.zig:1726	unchecked here	
+std.elf.Chdr.[arm1]	alias	= std.elf.Elf64_Chdr	elf.zig:1727	unchecked here	
+std.elf.Chdr.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1728	unchecked here	
+std.elf.Sym	const	elf.Elf64_Sym	elf.zig:1731	deprecated	Deprecated, use `std.elf.ElfN.Sym`
+std.elf.Sym.[arm0]	alias	= std.elf.Elf32_Sym	elf.zig:1732	unchecked here	
+std.elf.Sym.[arm1]	alias	= std.elf.Elf64_Sym	elf.zig:1733	unchecked here	
+std.elf.Sym.[else]	const	@compileError("expected pointer size of 32 or 64")	elf.zig:1734	unchecked here	
+std.elf.Addr	alias	= ElfN.Addr	elf.zig:1737	deprecated	Deprecated, use `std.elf.ElfN.Addr`
+std.elf.Ident	struct	elf.Ident	elf.zig:1739	verified	
+std.elf.Ident.magic	field	[MAGIC.len]u8	elf.zig:1740	verified	
+std.elf.Ident.class	field	CLASS	elf.zig:1741	verified	
+std.elf.Ident.data	field	DATA	elf.zig:1742	verified	
+std.elf.Ident.version	field	u8	elf.zig:1743	verified	
+std.elf.Ident.osabi	field	OSABI	elf.zig:1744	verified	
+std.elf.Ident.abiversion	field	u8	elf.zig:1745	verified	
+std.elf.Ident.pad	field	[7]u8	elf.zig:1746	verified	
+std.elf.ELFCLASSNONE	const	0	elf.zig:1754	deprecated	Deprecated, use `@intFromEnum(std.elf.CLASS.NONE)`
+std.elf.ELFCLASS32	const	1	elf.zig:1756	deprecated	Deprecated, use `@intFromEnum(std.elf.CLASS.@"32")`
+std.elf.ELFCLASS64	const	2	elf.zig:1758	deprecated	Deprecated, use `@intFromEnum(std.elf.CLASS.@"64")`
+std.elf.ELFCLASSNUM	alias	= std.elf.CLASS.NUM	elf.zig:1760	deprecated	Deprecated, use `@intFromEnum(std.elf.CLASS.NUM)`
+std.elf.CLASS	enum	elf.CLASS	elf.zig:1761	verified	
+std.elf.CLASS.NONE	tag	0	elf.zig:1762	compiles here	
+std.elf.CLASS.@"32"	tag	1	elf.zig:1763	compiles here	
+std.elf.CLASS.@"64"	tag	2	elf.zig:1764	compiles here	
+std.elf.CLASS._	tag		elf.zig:1765	compiles here	
+std.elf.CLASS.NUM	const	3	elf.zig:1767	verified	
+std.elf.CLASS.size	fn	fn size(class: CLASS) u8	elf.zig:1769	verified	
+std.elf.CLASS.ElfN	fn	fn ElfN(comptime class: CLASS) type	elf.zig:1777	verified	
+std.elf.ELFDATANONE	const	0	elf.zig:1787	deprecated	Deprecated, use `@intFromEnum(std.elf.DATA.NONE)`
+std.elf.ELFDATA2LSB	const	1	elf.zig:1789	deprecated	Deprecated, use `@intFromEnum(std.elf.DATA.@"2LSB")`
+std.elf.ELFDATA2MSB	const	2	elf.zig:1791	deprecated	Deprecated, use `@intFromEnum(std.elf.DATA.@"2MSB")`
+std.elf.ELFDATANUM	alias	= std.elf.DATA.NUM	elf.zig:1793	deprecated	Deprecated, use `@intFromEnum(std.elf.DATA.NUM)`
+std.elf.DATA	enum	elf.DATA	elf.zig:1794	verified	
+std.elf.DATA.NONE	tag	0	elf.zig:1795	compiles here	
+std.elf.DATA.@"2LSB"	tag	1	elf.zig:1796	compiles here	
+std.elf.DATA.@"2MSB"	tag	2	elf.zig:1797	compiles here	
+std.elf.DATA._	tag		elf.zig:1798	compiles here	
+std.elf.DATA.NUM	const	3	elf.zig:1800	verified	
+std.elf.DATA.endian	fn	fn endian(data: DATA) std.lang.Endian	elf.zig:1802	verified	
+std.elf.OSABI	enum	elf.OSABI	elf.zig:1811	verified	
+std.elf.OSABI.NONE	tag	0	elf.zig:1813	compiles here	UNIX System V ABI
+std.elf.OSABI.HPUX	tag	1	elf.zig:1815	compiles here	HP-UX operating system
+std.elf.OSABI.NETBSD	tag	2	elf.zig:1817	compiles here	NetBSD
+std.elf.OSABI.GNU	tag	3	elf.zig:1819	compiles here	GNU (Hurd/Linux)
+std.elf.OSABI.SOLARIS	tag	6	elf.zig:1821	compiles here	Solaris
+std.elf.OSABI.AIX	tag	7	elf.zig:1823	compiles here	AIX
+std.elf.OSABI.IRIX	tag	8	elf.zig:1825	compiles here	IRIX
+std.elf.OSABI.FREEBSD	tag	9	elf.zig:1827	compiles here	FreeBSD
+std.elf.OSABI.TRU64	tag	10	elf.zig:1829	compiles here	TRU64 UNIX
+std.elf.OSABI.MODESTO	tag	11	elf.zig:1831	compiles here	Novell Modesto
+std.elf.OSABI.OPENBSD	tag	12	elf.zig:1833	compiles here	OpenBSD
+std.elf.OSABI.OPENVMS	tag	13	elf.zig:1835	compiles here	OpenVMS
+std.elf.OSABI.NSK	tag	14	elf.zig:1837	compiles here	Hewlett-Packard Non-Stop Kernel
+std.elf.OSABI.AROS	tag	15	elf.zig:1839	compiles here	AROS
+std.elf.OSABI.FENIXOS	tag	16	elf.zig:1841	compiles here	FenixOS
+std.elf.OSABI.CLOUDABI	tag	17	elf.zig:1843	compiles here	Nuxi CloudABI
+std.elf.OSABI.OPENVOS	tag	18	elf.zig:1845	compiles here	Stratus Technologies OpenVOS
+std.elf.OSABI.CUDA	tag	51	elf.zig:1847	compiles here	NVIDIA CUDA architecture (not gABI assigned)
+std.elf.OSABI.AMDGPU_HSA	tag	64	elf.zig:1849	compiles here	AMD HSA Runtime (not gABI assigned)
+std.elf.OSABI.AMDGPU_PAL	tag	65	elf.zig:1851	compiles here	AMD PAL Runtime (not gABI assigned)
+std.elf.OSABI.AMDGPU_MESA3D	tag	66	elf.zig:1853	compiles here	AMD Mesa3D Runtime (not gABI assigned)
+std.elf.OSABI.ARM	tag	97	elf.zig:1855	compiles here	ARM (not gABI assigned)
+std.elf.OSABI.STANDALONE	tag	255	elf.zig:1857	compiles here	Standalone (embedded) application (not gABI assigned)
+std.elf.OSABI._	tag		elf.zig:1859	compiles here	
+std.elf.EM	enum	elf.EM	elf.zig:1866	verified	Machine architectures.
+std.elf.EM.NONE	tag	0	elf.zig:1868	compiles here	No machine
+std.elf.EM.M32	tag	1	elf.zig:1870	compiles here	AT&T WE 32100
+std.elf.EM.SPARC	tag	2	elf.zig:1872	compiles here	SUN SPARC
+std.elf.EM.@"386"	tag	3	elf.zig:1874	compiles here	Intel 80386
+std.elf.EM.@"68K"	tag	4	elf.zig:1876	compiles here	Motorola m68k family
+std.elf.EM.@"88K"	tag	5	elf.zig:1878	compiles here	Motorola m88k family
+std.elf.EM.IAMCU	tag	6	elf.zig:1880	compiles here	Intel MCU
+std.elf.EM.@"860"	tag	7	elf.zig:1882	compiles here	Intel 80860
+std.elf.EM.MIPS	tag	8	elf.zig:1884	compiles here	MIPS R3000 (officially, big-endian only)
+std.elf.EM.S370	tag	9	elf.zig:1886	compiles here	IBM System/370
+std.elf.EM.MIPS_RS3_LE	tag	10	elf.zig:1888	compiles here	MIPS R3000 (and R4000) little-endian, Oct 4 1993 Draft (deprecated)
+std.elf.EM.OLD_SPARCV9	tag	11	elf.zig:1890	compiles here	Old version of Sparc v9, from before the ABI (not gABI assigned)
+std.elf.EM.PARISC	tag	15	elf.zig:1892	compiles here	HPPA
+std.elf.EM.VPP500	tag	17	elf.zig:1894	compiles here	Fujitsu VPP500 (also old version of PowerPC, which was not gABI assigned)
+std.elf.EM.SPARC32PLUS	tag	18	elf.zig:1896	compiles here	Sun's "v8plus"
+std.elf.EM.@"960"	tag	19	elf.zig:1898	compiles here	Intel 80960
+std.elf.EM.PPC	tag	20	elf.zig:1900	compiles here	PowerPC
+std.elf.EM.PPC64	tag	21	elf.zig:1902	compiles here	64-bit PowerPC
+std.elf.EM.S390	tag	22	elf.zig:1904	compiles here	IBM S/390
+std.elf.EM.SPU	tag	23	elf.zig:1906	compiles here	Sony/Toshiba/IBM SPU
+std.elf.EM.V800	tag	36	elf.zig:1908	compiles here	NEC V800 series
+std.elf.EM.FR20	tag	37	elf.zig:1910	compiles here	Fujitsu FR20
+std.elf.EM.RH32	tag	38	elf.zig:1912	compiles here	TRW RH32
+std.elf.EM.MCORE	tag	39	elf.zig:1914	compiles here	Motorola M*Core, aka RCE (also old Fujitsu MMA, which was not gABI assigned)
+std.elf.EM.ARM	tag	40	elf.zig:1916	compiles here	ARM
+std.elf.EM.OLD_ALPHA	tag	41	elf.zig:1918	compiles here	Digital Alpha
+std.elf.EM.SH	tag	42	elf.zig:1920	compiles here	Renesas (formerly Hitachi) / SuperH SH
+std.elf.EM.SPARCV9	tag	43	elf.zig:1922	compiles here	SPARC v9 64-bit
+std.elf.EM.TRICORE	tag	44	elf.zig:1924	compiles here	Siemens Tricore embedded processor
+std.elf.EM.ARC	tag	45	elf.zig:1926	compiles here	ARC Cores
+std.elf.EM.H8_300	tag	46	elf.zig:1928	compiles here	Renesas (formerly Hitachi) H8/300
+std.elf.EM.H8_300H	tag	47	elf.zig:1930	compiles here	Renesas (formerly Hitachi) H8/300H
+std.elf.EM.H8S	tag	48	elf.zig:1932	compiles here	Renesas (formerly Hitachi) H8S
+std.elf.EM.H8_500	tag	49	elf.zig:1934	compiles here	Renesas (formerly Hitachi) H8/500
+std.elf.EM.IA_64	tag	50	elf.zig:1936	compiles here	Intel IA-64 Processor
+std.elf.EM.MIPS_X	tag	51	elf.zig:1938	compiles here	Stanford MIPS-X
+std.elf.EM.COLDFIRE	tag	52	elf.zig:1940	compiles here	Motorola Coldfire
+std.elf.EM.@"68HC12"	tag	53	elf.zig:1942	compiles here	Motorola M68HC12
+std.elf.EM.MMA	tag	54	elf.zig:1944	compiles here	Fujitsu Multimedia Accelerator
+std.elf.EM.PCP	tag	55	elf.zig:1946	compiles here	Siemens PCP
+std.elf.EM.NCPU	tag	56	elf.zig:1948	compiles here	Sony nCPU embedded RISC processor
+std.elf.EM.NDR1	tag	57	elf.zig:1950	compiles here	Denso NDR1 microprocessor
+std.elf.EM.STARCORE	tag	58	elf.zig:1952	compiles here	Motorola Star*Core processor
+std.elf.EM.ME16	tag	59	elf.zig:1954	compiles here	Toyota ME16 processor
+std.elf.EM.ST100	tag	60	elf.zig:1956	compiles here	STMicroelectronics ST100 processor
+std.elf.EM.TINYJ	tag	61	elf.zig:1958	compiles here	Advanced Logic Corp.
+std.elf.EM.X86_64	tag	62	elf.zig:1960	compiles here	Advanced Micro Devices X86-64 processor
+std.elf.EM.PDSP	tag	63	elf.zig:1962	compiles here	Sony DSP Processor
+std.elf.EM.PDP10	tag	64	elf.zig:1964	compiles here	Digital Equipment Corp.
+std.elf.EM.PDP11	tag	65	elf.zig:1966	compiles here	Digital Equipment Corp.
+std.elf.EM.FX66	tag	66	elf.zig:1968	compiles here	Siemens FX66 microcontroller
+std.elf.EM.ST9PLUS	tag	67	elf.zig:1970	compiles here	STMicroelectronics ST9+ 8/16 bit microcontroller
+std.elf.EM.ST7	tag	68	elf.zig:1972	compiles here	STMicroelectronics ST7 8-bit microcontroller
+std.elf.EM.@"68HC16"	tag	69	elf.zig:1974	compiles here	Motorola MC68HC16 Microcontroller
+std.elf.EM.@"68HC11"	tag	70	elf.zig:1976	compiles here	Motorola MC68HC11 Microcontroller
+std.elf.EM.@"68HC08"	tag	71	elf.zig:1978	compiles here	Motorola MC68HC08 Microcontroller
+std.elf.EM.@"68HC05"	tag	72	elf.zig:1980	compiles here	Motorola MC68HC05 Microcontroller
+std.elf.EM.SVX	tag	73	elf.zig:1982	compiles here	Silicon Graphics SVx
+std.elf.EM.ST19	tag	74	elf.zig:1984	compiles here	STMicroelectronics ST19 8-bit cpu
+std.elf.EM.VAX	tag	75	elf.zig:1986	compiles here	Digital VAX
+std.elf.EM.CRIS	tag	76	elf.zig:1988	compiles here	Axis Communications 32-bit embedded processor
+std.elf.EM.JAVELIN	tag	77	elf.zig:1990	compiles here	Infineon Technologies 32-bit embedded cpu
+std.elf.EM.FIREPATH	tag	78	elf.zig:1992	compiles here	Element 14 64-bit DSP processor
+std.elf.EM.ZSP	tag	79	elf.zig:1994	compiles here	LSI Logic's 16-bit DSP processor
+std.elf.EM.MMIX	tag	80	elf.zig:1996	compiles here	Donald Knuth's educational 64-bit processor
+std.elf.EM.HUANY	tag	81	elf.zig:1998	compiles here	Harvard's machine-independent format
+std.elf.EM.PRISM	tag	82	elf.zig:2000	compiles here	SiTera Prism
+std.elf.EM.AVR	tag	83	elf.zig:2002	compiles here	Atmel AVR 8-bit microcontroller
+std.elf.EM.FR30	tag	84	elf.zig:2004	compiles here	Fujitsu FR30
+std.elf.EM.D10V	tag	85	elf.zig:2006	compiles here	Mitsubishi D10V
+std.elf.EM.D30V	tag	86	elf.zig:2008	compiles here	Mitsubishi D30V
+std.elf.EM.V850	tag	87	elf.zig:2010	compiles here	Renesas V850 (formerly NEC V850)
+std.elf.EM.M32R	tag	88	elf.zig:2012	compiles here	Renesas M32R (formerly Mitsubishi M32R)
+std.elf.EM.MN10300	tag	89	elf.zig:2014	compiles here	Matsushita MN10300
+std.elf.EM.MN10200	tag	90	elf.zig:2016	compiles here	Matsushita MN10200
+std.elf.EM.PJ	tag	91	elf.zig:2018	compiles here	picoJava
+std.elf.EM.OR1K	tag	92	elf.zig:2020	compiles here	OpenRISC 1000 32-bit embedded processor
+std.elf.EM.ARC_COMPACT	tag	93	elf.zig:2022	compiles here	ARC International ARCompact processor
+std.elf.EM.XTENSA	tag	94	elf.zig:2024	compiles here	Tensilica Xtensa Architecture
+std.elf.EM.VIDEOCORE	tag	95	elf.zig:2026	compiles here	Alphamosaic VideoCore processor (also old Sunplus S+core7 backend magic number, which was not gABI assigned)
+std.elf.EM.TMM_GPP	tag	96	elf.zig:2028	compiles here	Thompson Multimedia General Purpose Processor
+std.elf.EM.NS32K	tag	97	elf.zig:2030	compiles here	National Semiconductor 32000 series
+std.elf.EM.TPC	tag	98	elf.zig:2032	compiles here	Tenor Network TPC processor
+std.elf.EM.SNP1K	tag	99	elf.zig:2034	compiles here	Trebia SNP 1000 processor (also old value for picoJava, which was not gABI assigned)
+std.elf.EM.ST200	tag	100	elf.zig:2036	compiles here	STMicroelectronics ST200 microcontroller
+std.elf.EM.IP2K	tag	101	elf.zig:2038	compiles here	Ubicom IP2022 micro controller
+std.elf.EM.MAX	tag	102	elf.zig:2040	compiles here	MAX Processor
+std.elf.EM.CR	tag	103	elf.zig:2042	compiles here	National Semiconductor CompactRISC
+std.elf.EM.F2MC16	tag	104	elf.zig:2044	compiles here	Fujitsu F2MC16
+std.elf.EM.MSP430	tag	105	elf.zig:2046	compiles here	TI msp430 micro controller
+std.elf.EM.BLACKFIN	tag	106	elf.zig:2048	compiles here	ADI Blackfin
+std.elf.EM.SE_C33	tag	107	elf.zig:2050	compiles here	S1C33 Family of Seiko Epson processors
+std.elf.EM.SEP	tag	108	elf.zig:2052	compiles here	Sharp embedded microprocessor
+std.elf.EM.ARCA	tag	109	elf.zig:2054	compiles here	Arca RISC Microprocessor
+std.elf.EM.UNICORE	tag	110	elf.zig:2056	compiles here	Microprocessor series from PKU-Unity Ltd.
+std.elf.EM.EXCESS	tag	111	elf.zig:2058	compiles here	eXcess: 16/32/64-bit configurable embedded CPU
+std.elf.EM.DXP	tag	112	elf.zig:2060	compiles here	Icera Semiconductor Inc.
+std.elf.EM.ALTERA_NIOS2	tag	113	elf.zig:2062	compiles here	Altera Nios II soft-core processor
+std.elf.EM.CRX	tag	114	elf.zig:2064	compiles here	National Semiconductor CRX
+std.elf.EM.XGATE	tag	115	elf.zig:2066	compiles here	Motorola XGATE embedded processor (also old value for National Semiconductor CompactRISC, which was not gABI assigned)
+std.elf.EM.C166	tag	116	elf.zig:2068	compiles here	Infineon C16x/XC16x processor
+std.elf.EM.M16C	tag	117	elf.zig:2070	compiles here	Renesas M16C series microprocessors
+std.elf.EM.DSPIC30F	tag	118	elf.zig:2072	compiles here	Microchip Technology dsPIC30F Digital Signal Controller
+std.elf.EM.CE	tag	119	elf.zig:2074	compiles here	Freescale Communication Engine RISC core
+std.elf.EM.M32C	tag	120	elf.zig:2076	compiles here	Renesas M32C series microprocessors
+std.elf.EM.TSK3000	tag	131	elf.zig:2078	compiles here	Altium TSK3000 core
+std.elf.EM.RS08	tag	132	elf.zig:2080	compiles here	Freescale RS08 embedded processor
+std.elf.EM.SHARC	tag	133	elf.zig:2082	compiles here	Analog Devices SHARC family of 32-bit DSP processors
+std.elf.EM.ECOG2	tag	134	elf.zig:2084	compiles here	Cyan Technology eCOG2 microprocessor
+std.elf.EM.SCORE	tag	135	elf.zig:2086	compiles here	Sunplus S+core (and S+core7) RISC processor
+std.elf.EM.DSP24	tag	136	elf.zig:2088	compiles here	New Japan Radio (NJR) 24-bit DSP Processor
+std.elf.EM.VIDEOCORE3	tag	137	elf.zig:2090	compiles here	Broadcom VideoCore III processor
+std.elf.EM.LATTICEMICO32	tag	138	elf.zig:2092	compiles here	RISC processor for Lattice FPGA architecture
+std.elf.EM.SE_C17	tag	139	elf.zig:2094	compiles here	Seiko Epson C17 family
+std.elf.EM.TI_C6000	tag	140	elf.zig:2096	compiles here	Texas Instruments TMS320C6000 DSP family
+std.elf.EM.TI_C2000	tag	141	elf.zig:2098	compiles here	Texas Instruments TMS320C2000 DSP family
+std.elf.EM.TI_C5500	tag	142	elf.zig:2100	compiles here	Texas Instruments TMS320C55x DSP family
+std.elf.EM.TI_ARP32	tag	143	elf.zig:2102	compiles here	Texas Instruments Application Specific RISC Processor, 32bit fetch
+std.elf.EM.TI_PRU	tag	144	elf.zig:2104	compiles here	Texas Instruments Programmable Realtime Unit
+std.elf.EM.MMDSP_PLUS	tag	160	elf.zig:2106	compiles here	STMicroelectronics 64bit VLIW Data Signal Processor
+std.elf.EM.CYPRESS_M8C	tag	161	elf.zig:2108	compiles here	Cypress M8C microprocessor
+std.elf.EM.R32C	tag	162	elf.zig:2110	compiles here	Renesas R32C series microprocessors
+std.elf.EM.TRIMEDIA	tag	163	elf.zig:2112	compiles here	NXP Semiconductors TriMedia architecture family
+std.elf.EM.QDSP6	tag	164	elf.zig:2114	compiles here	QUALCOMM DSP6 Processor
+std.elf.EM.@"8051"	tag	165	elf.zig:2116	compiles here	Intel 8051 and variants
+std.elf.EM.STXP7X	tag	166	elf.zig:2118	compiles here	STMicroelectronics STxP7x family
+std.elf.EM.NDS32	tag	167	elf.zig:2120	compiles here	Andes Technology compact code size embedded RISC processor family
+std.elf.EM.ECOG1X	tag	168	elf.zig:2122	compiles here	Cyan Technology eCOG1X family
+std.elf.EM.MAXQ30	tag	169	elf.zig:2124	compiles here	Dallas Semiconductor MAXQ30 Core Micro-controllers
+std.elf.EM.XIMO16	tag	170	elf.zig:2126	compiles here	New Japan Radio (NJR) 16-bit DSP Processor
+std.elf.EM.MANIK	tag	171	elf.zig:2128	compiles here	M2000 Reconfigurable RISC Microprocessor
+std.elf.EM.CRAYNV2	tag	172	elf.zig:2130	compiles here	Cray Inc.
+std.elf.EM.RX	tag	173	elf.zig:2132	compiles here	Renesas RX family
+std.elf.EM.METAG	tag	174	elf.zig:2134	compiles here	Imagination Technologies Meta processor architecture
+std.elf.EM.MCST_ELBRUS	tag	175	elf.zig:2136	compiles here	MCST Elbrus general purpose hardware architecture
+std.elf.EM.ECOG16	tag	176	elf.zig:2138	compiles here	Cyan Technology eCOG16 family
+std.elf.EM.CR16	tag	177	elf.zig:2140	compiles here	National Semiconductor CompactRISC 16-bit processor
+std.elf.EM.ETPU	tag	178	elf.zig:2142	compiles here	Freescale Extended Time Processing Unit
+std.elf.EM.SLE9X	tag	179	elf.zig:2144	compiles here	Infineon Technologies SLE9X core
+std.elf.EM.L10M	tag	180	elf.zig:2146	compiles here	Intel L10M
+std.elf.EM.K10M	tag	181	elf.zig:2148	compiles here	Intel K10M
+std.elf.EM.AARCH64	tag	183	elf.zig:2150	compiles here	ARM 64-bit architecture
+std.elf.EM.AVR32	tag	185	elf.zig:2152	compiles here	Atmel Corporation 32-bit microprocessor family
+std.elf.EM.STM8	tag	186	elf.zig:2154	compiles here	STMicroeletronics STM8 8-bit microcontroller
+std.elf.EM.TILE64	tag	187	elf.zig:2156	compiles here	Tilera TILE64 multicore architecture family
+std.elf.EM.TILEPRO	tag	188	elf.zig:2158	compiles here	Tilera TILEPro multicore architecture family
+std.elf.EM.MICROBLAZE	tag	189	elf.zig:2160	compiles here	Xilinx MicroBlaze 32-bit RISC soft processor core
+std.elf.EM.CUDA	tag	190	elf.zig:2162	compiles here	NVIDIA CUDA architecture
+std.elf.EM.TILEGX	tag	191	elf.zig:2164	compiles here	Tilera TILE-Gx multicore architecture family
+std.elf.EM.CLOUDSHIELD	tag	192	elf.zig:2166	compiles here	CloudShield architecture family
+std.elf.EM.COREA_1ST	tag	193	elf.zig:2168	compiles here	KIPO-KAIST Core-A 1st generation processor family
+std.elf.EM.COREA_2ND	tag	194	elf.zig:2170	compiles here	KIPO-KAIST Core-A 2nd generation processor family
+std.elf.EM.ARC_COMPACT2	tag	195	elf.zig:2172	compiles here	Synopsys ARCompact V2
+std.elf.EM.OPEN8	tag	196	elf.zig:2174	compiles here	Open8 8-bit RISC soft processor core
+std.elf.EM.RL78	tag	197	elf.zig:2176	compiles here	Renesas RL78 family
+std.elf.EM.VIDEOCORE5	tag	198	elf.zig:2178	compiles here	Broadcom VideoCore V processor
+std.elf.EM.@"78K0R"	tag	199	elf.zig:2180	compiles here	Renesas 78K0R
+std.elf.EM.@"56800EX"	tag	200	elf.zig:2182	compiles here	Freescale 56800EX Digital Signal Controller (DSC)
+std.elf.EM.BA1	tag	201	elf.zig:2184	compiles here	Beyond BA1 CPU architecture
+std.elf.EM.BA2	tag	202	elf.zig:2186	compiles here	Beyond BA2 CPU architecture
+std.elf.EM.XCORE	tag	203	elf.zig:2188	compiles here	XMOS xCORE processor family
+std.elf.EM.MCHP_PIC	tag	204	elf.zig:2190	compiles here	Microchip 8-bit PIC(r) family
+std.elf.EM.INTELGT	tag	205	elf.zig:2192	compiles here	Intel Graphics Technology
+std.elf.EM.KM32	tag	210	elf.zig:2194	compiles here	KM211 KM32 32-bit processor
+std.elf.EM.KMX32	tag	211	elf.zig:2196	compiles here	KM211 KMX32 32-bit processor
+std.elf.EM.KMX16	tag	212	elf.zig:2198	compiles here	KM211 KMX16 16-bit processor
+std.elf.EM.KMX8	tag	213	elf.zig:2200	compiles here	KM211 KMX8 8-bit processor
+std.elf.EM.KVARC	tag	214	elf.zig:2202	compiles here	KM211 KVARC processor
+std.elf.EM.CDP	tag	215	elf.zig:2204	compiles here	Paneve CDP architecture family
+std.elf.EM.COGE	tag	216	elf.zig:2206	compiles here	Cognitive Smart Memory Processor
+std.elf.EM.COOL	tag	217	elf.zig:2208	compiles here	Bluechip Systems CoolEngine
+std.elf.EM.NORC	tag	218	elf.zig:2210	compiles here	Nanoradio Optimized RISC
+std.elf.EM.CSR_KALIMBA	tag	219	elf.zig:2212	compiles here	CSR Kalimba architecture family
+std.elf.EM.Z80	tag	220	elf.zig:2214	compiles here	Zilog Z80
+std.elf.EM.VISIUM	tag	221	elf.zig:2216	compiles here	Controls and Data Services VISIUMcore processor
+std.elf.EM.FT32	tag	222	elf.zig:2218	compiles here	FTDI Chip FT32 high performance 32-bit RISC architecture
+std.elf.EM.MOXIE	tag	223	elf.zig:2220	compiles here	Moxie processor family
+std.elf.EM.AMDGPU	tag	224	elf.zig:2222	compiles here	AMD GPU architecture
+std.elf.EM.RISCV	tag	243	elf.zig:2224	compiles here	RISC-V
+std.elf.EM.LANAI	tag	244	elf.zig:2226	compiles here	Lanai 32-bit processor
+std.elf.EM.CEVA	tag	245	elf.zig:2228	compiles here	CEVA Processor Architecture Family
+std.elf.EM.CEVA_X2	tag	246	elf.zig:2230	compiles here	CEVA X2 Processor Family
+std.elf.EM.BPF	tag	247	elf.zig:2232	compiles here	Linux BPF - in-kernel virtual machine
+std.elf.EM.GRAPHCORE_IPU	tag	248	elf.zig:2234	compiles here	Graphcore Intelligent Processing Unit
+std.elf.EM.IMG1	tag	249	elf.zig:2236	compiles here	Imagination Technologies
+std.elf.EM.NFP	tag	250	elf.zig:2238	compiles here	Netronome Flow Processor
+std.elf.EM.VE	tag	251	elf.zig:2240	compiles here	NEC Vector Engine
+std.elf.EM.CSKY	tag	252	elf.zig:2242	compiles here	C-SKY processor family
+std.elf.EM.ARC_COMPACT3_64	tag	253	elf.zig:2244	compiles here	Synopsys ARCv2.3 64-bit
+std.elf.EM.MCS6502	tag	254	elf.zig:2246	compiles here	MOS Technology MCS 6502 processor
+std.elf.EM.ARC_COMPACT3	tag	255	elf.zig:2248	compiles here	Synopsys ARCv2.3 32-bit
+std.elf.EM.KVX	tag	256	elf.zig:2250	compiles here	Kalray VLIW core of the MPPA processor family
+std.elf.EM.@"65816"	tag	257	elf.zig:2252	compiles here	WDC 65816/65C816
+std.elf.EM.LOONGARCH	tag	258	elf.zig:2254	compiles here	LoongArch
+std.elf.EM.KF32	tag	259	elf.zig:2256	compiles here	ChipON KungFu32
+std.elf.EM.U16_U8CORE	tag	260	elf.zig:2258	compiles here	LAPIS nX-U16/U8
+std.elf.EM.TACHYUM	tag	261	elf.zig:2260	compiles here	Tachyum
+std.elf.EM.@"56800EF"	tag	262	elf.zig:2262	compiles here	NXP 56800EF Digital Signal Controller (DSC)
+std.elf.EM.SBF	tag	263	elf.zig:2264	compiles here	Solana Bytecode Format
+std.elf.EM.AIENGINE	tag	264	elf.zig:2266	compiles here	AMD/Xilinx AIEngine architecture
+std.elf.EM.SIMA_MLA	tag	265	elf.zig:2268	compiles here	SiMa MLA
+std.elf.EM.BANG	tag	266	elf.zig:2270	compiles here	Cambricon BANG
+std.elf.EM.LOONGGPU	tag	267	elf.zig:2272	compiles here	Loongson LoongGPU
+std.elf.EM.SW64	tag	268	elf.zig:2274	compiles here	Wuxi Institute of Advanced Technology SW64
+std.elf.EM.AIECTRLCODE	tag	269	elf.zig:2276	compiles here	AMD/Xilinx AIEngine ctrlcode
+std.elf.EM.PPU	tag	270	elf.zig:2278	compiles here	T-Head PPU
+std.elf.EM.AVR_OLD	tag	0x1057	elf.zig:2280	compiles here	AVR
+std.elf.EM.MSP430_OLD	tag	0x1059	elf.zig:2282	compiles here	MSP430
+std.elf.EM.MT	tag	0x2530	elf.zig:2284	compiles here	Morpho MT
+std.elf.EM.CYGNUS_FR30	tag	0x3330	elf.zig:2286	compiles here	FR30
+std.elf.EM.WEBASSEMBLY	tag	0x4157	elf.zig:2288	compiles here	WebAssembly (as used by LLVM)
+std.elf.EM.XC16X	tag	0x4688	elf.zig:2290	compiles here	Infineon Technologies 16-bit microcontroller with C166-V2 core
+std.elf.EM.S12Z	tag	0x4def	elf.zig:2292	compiles here	Freescale S12Z
+std.elf.EM.DLX	tag	0x5aa5	elf.zig:2294	compiles here	DLX
+std.elf.EM.CYGNUS_FRV	tag	0x5441	elf.zig:2296	compiles here	FRV
+std.elf.EM.CYGNUS_D10V	tag	0x7650	elf.zig:2298	compiles here	D10V
+std.elf.EM.CYGNUS_D30V	tag	0x7676	elf.zig:2300	compiles here	D30V
+std.elf.EM.IP2K_OLD	tag	0x8217	elf.zig:2302	compiles here	Ubicom IP2xxx
+std.elf.EM.CYGNUS_POWERPC	tag	0x9025	elf.zig:2304	compiles here	Cygnus PowerPC ELF
+std.elf.EM.ALPHA	tag	0x9026	elf.zig:2306	compiles here	Alpha
+std.elf.EM.CYGNUS_M32R	tag	0x9041	elf.zig:2308	compiles here	Cygnus M32R ELF
+std.elf.EM.CYGNUS_V850	tag	0x9080	elf.zig:2310	compiles here	V850
+std.elf.EM.S390_OLD	tag	0xa390	elf.zig:2312	compiles here	Old S/390
+std.elf.EM.XTENSA_OLD	tag	0xabc7	elf.zig:2314	compiles here	Old unofficial value for Xtensa
+std.elf.EM.XSTORMY16	tag	0xad45	elf.zig:2316	compiles here	Xstormy16
+std.elf.EM.CYGNUS_MN10300	tag	0xbeef	elf.zig:2318	compiles here	MN10300
+std.elf.EM.CYGNUS_MN10200	tag	0xdead	elf.zig:2320	compiles here	MN10200
+std.elf.EM.M32C_OLD	tag	0xfeb0	elf.zig:2322	compiles here	Renesas M32C and M16C
+std.elf.EM.IQ2000	tag	0xfeba	elf.zig:2324	compiles here	Vitesse IQ2000
+std.elf.EM.NIOS32	tag	0xfebb	elf.zig:2326	compiles here	NIOS
+std.elf.EM.CYGNUS_MEP	tag	0xf00d	elf.zig:2328	compiles here	Toshiba MeP
+std.elf.EM.MOXIE_OLD	tag	0xfeed	elf.zig:2330	compiles here	Old unofficial value for Moxie
+std.elf.EM.MICROBLAZE_OLD	tag	0xbaab	elf.zig:2332	compiles here	Old MicroBlaze
+std.elf.EM.ADAPTEVA_EPIPHANY	tag	0x1223	elf.zig:2334	compiles here	Adapteva's Epiphany architecture
+std.elf.EM.PROPELLER	tag	0x5072	elf.zig:2338	compiles here	Parallax Propeller (P1) This value is an unofficial ELF value used in: https://github.com/parallaxinc/propgcc
+std.elf.EM.PROPELLER2	tag	300	elf.zig:2342	compiles here	Parallax Propeller 2 (P2) This value is an unofficial ELF value used in: https://github.com/ne75/llvm-project
+std.elf.EM._	tag		elf.zig:2344	compiles here	
+std.elf.GRP_COMDAT	const	1	elf.zig:2347	verified	
+std.elf.SHF_WRITE	const	1	elf.zig:2350	verified	Section data should be writable during execution.
+std.elf.SHF_ALLOC	const	2	elf.zig:2353	verified	Section occupies memory during program execution.
+std.elf.SHF_EXECINSTR	const	4	elf.zig:2356	verified	Section contains executable machine instructions.
+std.elf.SHF_MERGE	const	16	elf.zig:2359	verified	The data in this section may be merged.
+std.elf.SHF_STRINGS	const	32	elf.zig:2362	verified	The data in this section is null-terminated strings.
+std.elf.SHF_INFO_LINK	const	64	elf.zig:2365	verified	A field in this section holds a section header table index.
+std.elf.SHF_LINK_ORDER	const	128	elf.zig:2368	verified	Adds special ordering requirements for link editors.
+std.elf.SHF_OS_NONCONFORMING	const	256	elf.zig:2372	verified	This section requires special OS-specific processing to avoid incorrect behavior.
+std.elf.SHF_GROUP	const	512	elf.zig:2375	verified	This section is a member of a section group.
+std.elf.SHF_TLS	const	1024	elf.zig:2378	verified	This section holds Thread-Local Storage.
+std.elf.SHF_COMPRESSED	const	2048	elf.zig:2381	verified	Identifies a section containing compressed data.
+std.elf.SHF_GNU_RETAIN	const	2097152	elf.zig:2384	verified	Not to be GCed by the linker
+std.elf.SHF_EXCLUDE	const	2147483648	elf.zig:2387	verified	This section is excluded from the final executable or shared library.
+std.elf.SHF_MASKOS	const	267386880	elf.zig:2390	verified	Start of target-specific flags.
+std.elf.SHF_MASKPROC	const	4026531840	elf.zig:2393	verified	Bits indicating processor-specific flags.
+std.elf.XCORE_SHF_DP_SECTION	const	268435456	elf.zig:2398	verified	All sections with the "d" flag are grouped together by the linker to form the data section and the dp register is set to the start of the section by the boot code.
+std.elf.XCORE_SHF_CP_SECTION	const	536870912	elf.zig:2403	verified	All sections with the "c" flag are grouped together by the linker to form the constant pool and the cp register is set to the start of the constant pool by the boot code.
+std.elf.SHF_X86_64_LARGE	const	268435456	elf.zig:2412	verified	If an object file section does not have this flag set, then it may not hold more than 2GB and can be freely referred to in objects using smaller code models.
+std.elf.SHF_HEX_GPREL	const	268435456	elf.zig:2416	verified	All sections with the GPREL flag are grouped into a global data area for faster accesses
+std.elf.SHF_MIPS_NODUPES	const	16777216	elf.zig:2420	verified	Section contains text/data which may be replicated in other sections.
+std.elf.SHF_MIPS_NAMES	const	33554432	elf.zig:2423	verified	Linker must generate implicit hidden weak names.
+std.elf.SHF_MIPS_LOCAL	const	67108864	elf.zig:2426	verified	Section data local to process.
+std.elf.SHF_MIPS_NOSTRIP	const	134217728	elf.zig:2429	verified	Do not strip this section.
+std.elf.SHF_MIPS_GPREL	const	268435456	elf.zig:2432	verified	Section must be part of global data area.
+std.elf.SHF_MIPS_MERGE	const	536870912	elf.zig:2435	verified	This section should be merged.
+std.elf.SHF_MIPS_ADDR	const	1073741824	elf.zig:2438	verified	Address size to be inferred from section entry size.
+std.elf.SHF_MIPS_STRING	const	2147483648	elf.zig:2441	verified	Section data is string data by default.
+std.elf.SHF_ARM_PURECODE	const	33554432	elf.zig:2444	verified	Make code section unreadable when in execute-only mode
+std.elf.SHF	struct	elf.SHF	elf.zig:2446	verified	
+std.elf.SHF.WRITE	field	bool	elf.zig:2448	verified	Section data should be writable during execution.
+std.elf.SHF.ALLOC	field	bool	elf.zig:2450	verified	Section occupies memory during program execution.
+std.elf.SHF.EXECINSTR	field	bool	elf.zig:2452	verified	Section contains executable machine instructions.
+std.elf.SHF.unused3	field	u1	elf.zig:2453	verified	
+std.elf.SHF.MERGE	field	bool	elf.zig:2455	verified	The data in this section may be merged.
+std.elf.SHF.STRINGS	field	bool	elf.zig:2457	verified	The data in this section is null-terminated strings.
+std.elf.SHF.INFO_LINK	field	bool	elf.zig:2459	verified	A field in this section holds a section header table index.
+std.elf.SHF.LINK_ORDER	field	bool	elf.zig:2461	verified	Adds special ordering requirements for link editors.
+std.elf.SHF.OS_NONCONFORMING	field	bool	elf.zig:2463	verified	This section requires special OS-specific processing to avoid incorrect behavior.
+std.elf.SHF.GROUP	field	bool	elf.zig:2465	verified	This section is a member of a section group.
+std.elf.SHF.TLS	field	bool	elf.zig:2467	verified	This section holds Thread-Local Storage.
+std.elf.SHF.COMPRESSED	field	bool	elf.zig:2469	verified	Identifies a section containing compressed data.
+std.elf.SHF.unused12	field	u8	elf.zig:2470	verified	
+std.elf.SHF.OS	field	packed union { MASK: u8, GNU: packed struct(u8) { unused0: u1 = 0, /// Not to be GCed by the linker RETAIN: bool = false, unused2: u6 = 0, }, MIPS: packed struct(u8) { unused0: u4 = 0, /// Section contains text/data which may be replicated in other sections. /// Linker must retain only one copy. NODUPES: bool = false, /// Linker must generate implicit hidden weak names. NAMES: bool = false, /// Section data local to process. LOCAL: bool = false, /// Do not strip this section. NOSTRIP: bool = false, }, ARM: packed struct(u8) { unused0: u5 = 0, /// Make code section unreadable when in execute-only mode PURECODE: bool = false, unused6: u2 = 0, }, }	elf.zig:2471	verified	
+std.elf.SHF.OS.MASK	field	u8	elf.zig:2472	unchecked here	
+std.elf.SHF.OS.GNU	field	packed struct(u8) { unused0: u1 = 0, /// Not to be GCed by the linker RETAIN: bool = false, unused2: u6 = 0, }	elf.zig:2473	unchecked here	
+std.elf.SHF.OS.GNU.unused0	field	u1	elf.zig:2474	unchecked here	
+std.elf.SHF.OS.GNU.RETAIN	field	bool	elf.zig:2476	unchecked here	Not to be GCed by the linker
+std.elf.SHF.OS.GNU.unused2	field	u6	elf.zig:2477	unchecked here	
+std.elf.SHF.OS.MIPS	field	packed struct(u8) { unused0: u4 = 0, /// Section contains text/data which may be replicated in other sections. /// Linker must retain only one copy. NODUPES: bool = false, /// Linker must generate implicit hidden weak names. NAMES: bool = false, /// Section data local to process. LOCAL: bool = false, /// Do not strip this section. NOSTRIP: bool = false, }	elf.zig:2479	unchecked here	
+std.elf.SHF.OS.MIPS.unused0	field	u4	elf.zig:2480	unchecked here	
+std.elf.SHF.OS.MIPS.NODUPES	field	bool	elf.zig:2483	unchecked here	Section contains text/data which may be replicated in other sections.
+std.elf.SHF.OS.MIPS.NAMES	field	bool	elf.zig:2485	unchecked here	Linker must generate implicit hidden weak names.
+std.elf.SHF.OS.MIPS.LOCAL	field	bool	elf.zig:2487	unchecked here	Section data local to process.
+std.elf.SHF.OS.MIPS.NOSTRIP	field	bool	elf.zig:2489	unchecked here	Do not strip this section.
+std.elf.SHF.OS.ARM	field	packed struct(u8) { unused0: u5 = 0, /// Make code section unreadable when in execute-only mode PURECODE: bool = false, unused6: u2 = 0, }	elf.zig:2491	unchecked here	
+std.elf.SHF.OS.ARM.unused0	field	u5	elf.zig:2492	unchecked here	
+std.elf.SHF.OS.ARM.PURECODE	field	bool	elf.zig:2494	unchecked here	Make code section unreadable when in execute-only mode
+std.elf.SHF.OS.ARM.unused6	field	u2	elf.zig:2495	unchecked here	
+std.elf.SHF.PROC	field	packed union { MASK: u4, XCORE: packed struct(u4) { /// All sections with the "d" flag are grouped together by the linker to form /// the data section and the dp register is set to the start of the section by /// the boot code. DP_SECTION: bool = false, /// All sections with the "c" flag are grouped together by the linker to form /// the constant pool and the cp register is set to the start of the constant /// pool by the boot code. CP_SECTION: bool = false, unused2: u1 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }, X86_64: packed struct(u4) { /// If an object file section does not have this flag set, then it may not hold /// more than 2GB and can be freely referred to in objects using smaller code /// models. Otherwise, only objects using larger code models can refer to them. /// For example, a medium code model object can refer to data in a section that /// sets this flag besides being able to refer to data in a section that does /// not set it; likewise, a small code model object can refer only to code in a /// section that does not set this flag. LARGE: bool = false, unused1: u2 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }, HEX: packed struct(u4) { /// All sections with the GPREL flag are grouped into a global data area /// for faster accesses GPREL: bool = false, unused1: u2 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }, MIPS: packed struct(u4) { /// All sections with the GPREL flag are grouped into a global data area /// for faster accesses GPREL: bool = false, /// This section should be merged. MERGE: bool = false, /// Address size to be inferred from section entry size. ADDR: bool = false, /// Section data is string data by default. STRING: bool = false, }, }	elf.zig:2498	verified	
+std.elf.SHF.PROC.MASK	field	u4	elf.zig:2499	unchecked here	
+std.elf.SHF.PROC.XCORE	field	packed struct(u4) { /// All sections with the "d" flag are grouped together by the linker to form /// the data section and the dp register is set to the start of the section by /// the boot code. DP_SECTION: bool = false, /// All sections with the "c" flag are grouped together by the linker to form /// the constant pool and the cp register is set to the start of the constant /// pool by the boot code. CP_SECTION: bool = false, unused2: u1 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }	elf.zig:2500	unchecked here	
+std.elf.SHF.PROC.XCORE.DP_SECTION	field	bool	elf.zig:2504	unchecked here	All sections with the "d" flag are grouped together by the linker to form the data section and the dp register is set to the start of the section by the boot code.
+std.elf.SHF.PROC.XCORE.CP_SECTION	field	bool	elf.zig:2508	unchecked here	All sections with the "c" flag are grouped together by the linker to form the constant pool and the cp register is set to the start of the constant pool by the boot code.
+std.elf.SHF.PROC.XCORE.unused2	field	u1	elf.zig:2509	unchecked here	
+std.elf.SHF.PROC.XCORE.EXCLUDE	field	bool	elf.zig:2511	unchecked here	This section is excluded from the final executable or shared library.
+std.elf.SHF.PROC.X86_64	field	packed struct(u4) { /// If an object file section does not have this flag set, then it may not hold /// more than 2GB and can be freely referred to in objects using smaller code /// models. Otherwise, only objects using larger code models can refer to them. /// For example, a medium code model object can refer to data in a section that /// sets this flag besides being able to refer to data in a section that does /// not set it; likewise, a small code model object can refer only to code in a /// section that does not set this flag. LARGE: bool = false, unused1: u2 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }	elf.zig:2513	unchecked here	
+std.elf.SHF.PROC.X86_64.LARGE	field	bool	elf.zig:2521	unchecked here	If an object file section does not have this flag set, then it may not hold more than 2GB and can be freely referred to in objects using smaller code models.
+std.elf.SHF.PROC.X86_64.unused1	field	u2	elf.zig:2522	unchecked here	
+std.elf.SHF.PROC.X86_64.EXCLUDE	field	bool	elf.zig:2524	unchecked here	This section is excluded from the final executable or shared library.
+std.elf.SHF.PROC.HEX	field	packed struct(u4) { /// All sections with the GPREL flag are grouped into a global data area /// for faster accesses GPREL: bool = false, unused1: u2 = 0, /// This section is excluded from the final executable or shared library. EXCLUDE: bool = false, }	elf.zig:2526	unchecked here	
+std.elf.SHF.PROC.HEX.GPREL	field	bool	elf.zig:2529	unchecked here	All sections with the GPREL flag are grouped into a global data area for faster accesses
+std.elf.SHF.PROC.HEX.unused1	field	u2	elf.zig:2530	unchecked here	
+std.elf.SHF.PROC.HEX.EXCLUDE	field	bool	elf.zig:2532	unchecked here	This section is excluded from the final executable or shared library.
+std.elf.SHF.PROC.MIPS	field	packed struct(u4) { /// All sections with the GPREL flag are grouped into a global data area /// for faster accesses GPREL: bool = false, /// This section should be merged. MERGE: bool = false, /// Address size to be inferred from section entry size. ADDR: bool = false, /// Section data is string data by default. STRING: bool = false, }	elf.zig:2534	unchecked here	
+std.elf.SHF.PROC.MIPS.GPREL	field	bool	elf.zig:2537	unchecked here	All sections with the GPREL flag are grouped into a global data area for faster accesses
+std.elf.SHF.PROC.MIPS.MERGE	field	bool	elf.zig:2539	unchecked here	This section should be merged.
+std.elf.SHF.PROC.MIPS.ADDR	field	bool	elf.zig:2541	unchecked here	Address size to be inferred from section entry size.
+std.elf.SHF.PROC.MIPS.STRING	field	bool	elf.zig:2543	unchecked here	Section data is string data by default.
+std.elf.PF_X	const	1	elf.zig:2549	verified	Execute
+std.elf.PF_W	const	2	elf.zig:2552	verified	Write
+std.elf.PF_R	const	4	elf.zig:2555	verified	Read
+std.elf.PF_MASKOS	const	267386880	elf.zig:2558	verified	Bits for operating system-specific semantics.
+std.elf.PF_MASKPROC	const	4026531840	elf.zig:2561	verified	Bits for processor-specific semantics.
+std.elf.PF	struct	elf.PF	elf.zig:2563	verified	
+std.elf.PF.X	field	bool	elf.zig:2564	verified	
+std.elf.PF.W	field	bool	elf.zig:2565	verified	
+std.elf.PF.R	field	bool	elf.zig:2566	verified	
+std.elf.PF.unused3	field	u17	elf.zig:2567	verified	
+std.elf.PF.OS	field	packed union { MASK: u8, }	elf.zig:2568	verified	
+std.elf.PF.OS.MASK	field	u8	elf.zig:2569	unchecked here	
+std.elf.PF.PROC	field	packed union { MASK: u4, }	elf.zig:2571	verified	
+std.elf.PF.PROC.MASK	field	u4	elf.zig:2572	unchecked here	
+std.elf.SHN_UNDEF	const	0	elf.zig:2577	verified	Undefined section
+std.elf.SHN_LORESERVE	const	65280	elf.zig:2579	verified	Start of reserved indices
+std.elf.SHN_LOPROC	const	65280	elf.zig:2581	verified	Start of processor-specific
+std.elf.SHN_HIPROC	const	65311	elf.zig:2583	verified	End of processor-specific
+std.elf.SHN_LIVEPATCH	const	65312	elf.zig:2584	verified	
+std.elf.SHN_ABS	const	65521	elf.zig:2586	verified	Associated symbol is absolute
+std.elf.SHN_COMMON	const	65522	elf.zig:2588	verified	Associated symbol is common
+std.elf.SHN_HIRESERVE	const	65535	elf.zig:2590	verified	End of reserved indices
+std.elf.COMPRESS	enum	elf.COMPRESS	elf.zig:2593	verified	
+std.elf.COMPRESS.ZLIB	tag	1	elf.zig:2594	compiles here	
+std.elf.COMPRESS.ZSTD	tag	2	elf.zig:2595	compiles here	
+std.elf.COMPRESS.LOOS	tag	0x60000000	elf.zig:2596	compiles here	
+std.elf.COMPRESS.HIOS	tag	0x6fffffff	elf.zig:2597	compiles here	
+std.elf.COMPRESS.LOPROC	tag	0x70000000	elf.zig:2598	compiles here	
+std.elf.COMPRESS.HIPROC	tag	0x7fffffff	elf.zig:2599	compiles here	
+std.elf.COMPRESS._	tag		elf.zig:2600	compiles here	
+std.elf.R_X86_64	enum	elf.R_X86_64	elf.zig:2604	verified	AMD x86-64 relocations.
+std.elf.R_X86_64.NONE	tag	0	elf.zig:2606	compiles here	No reloc
+std.elf.R_X86_64.@"64"	tag	1	elf.zig:2608	compiles here	Direct 64 bit
+std.elf.R_X86_64.PC32	tag	2	elf.zig:2610	compiles here	PC relative 32 bit signed
+std.elf.R_X86_64.GOT32	tag	3	elf.zig:2612	compiles here	32 bit GOT entry
+std.elf.R_X86_64.PLT32	tag	4	elf.zig:2614	compiles here	32 bit PLT address
+std.elf.R_X86_64.COPY	tag	5	elf.zig:2616	compiles here	Copy symbol at runtime
+std.elf.R_X86_64.GLOB_DAT	tag	6	elf.zig:2618	compiles here	Create GOT entry
+std.elf.R_X86_64.JUMP_SLOT	tag	7	elf.zig:2620	compiles here	Create PLT entry
+std.elf.R_X86_64.RELATIVE	tag	8	elf.zig:2622	compiles here	Adjust by program base
+std.elf.R_X86_64.GOTPCREL	tag	9	elf.zig:2624	compiles here	32 bit signed PC relative offset to GOT
+std.elf.R_X86_64.@"32"	tag	10	elf.zig:2626	compiles here	Direct 32 bit zero extended
+std.elf.R_X86_64.@"32S"	tag	11	elf.zig:2628	compiles here	Direct 32 bit sign extended
+std.elf.R_X86_64.@"16"	tag	12	elf.zig:2630	compiles here	Direct 16 bit zero extended
+std.elf.R_X86_64.PC16	tag	13	elf.zig:2632	compiles here	16 bit sign extended pc relative
+std.elf.R_X86_64.@"8"	tag	14	elf.zig:2634	compiles here	Direct 8 bit sign extended
+std.elf.R_X86_64.PC8	tag	15	elf.zig:2636	compiles here	8 bit sign extended pc relative
+std.elf.R_X86_64.DTPMOD64	tag	16	elf.zig:2638	compiles here	ID of module containing symbol
+std.elf.R_X86_64.DTPOFF64	tag	17	elf.zig:2640	compiles here	Offset in module's TLS block
+std.elf.R_X86_64.TPOFF64	tag	18	elf.zig:2642	compiles here	Offset in initial TLS block
+std.elf.R_X86_64.TLSGD	tag	19	elf.zig:2644	compiles here	32 bit signed PC relative offset to two GOT entries for GD symbol
+std.elf.R_X86_64.TLSLD	tag	20	elf.zig:2646	compiles here	32 bit signed PC relative offset to two GOT entries for LD symbol
+std.elf.R_X86_64.DTPOFF32	tag	21	elf.zig:2648	compiles here	Offset in TLS block
+std.elf.R_X86_64.GOTTPOFF	tag	22	elf.zig:2650	compiles here	32 bit signed PC relative offset to GOT entry for IE symbol
+std.elf.R_X86_64.TPOFF32	tag	23	elf.zig:2652	compiles here	Offset in initial TLS block
+std.elf.R_X86_64.PC64	tag	24	elf.zig:2654	compiles here	PC relative 64 bit
+std.elf.R_X86_64.GOTOFF64	tag	25	elf.zig:2656	compiles here	64 bit offset to GOT
+std.elf.R_X86_64.GOTPC32	tag	26	elf.zig:2658	compiles here	32 bit signed pc relative offset to GOT
+std.elf.R_X86_64.GOT64	tag	27	elf.zig:2660	compiles here	64 bit GOT entry offset
+std.elf.R_X86_64.GOTPCREL64	tag	28	elf.zig:2662	compiles here	64 bit PC relative offset to GOT entry
+std.elf.R_X86_64.GOTPC64	tag	29	elf.zig:2664	compiles here	64 bit PC relative offset to GOT
+std.elf.R_X86_64.GOTPLT64	tag	30	elf.zig:2666	compiles here	Like GOT64, says PLT entry needed
+std.elf.R_X86_64.PLTOFF64	tag	31	elf.zig:2668	compiles here	64-bit GOT relative offset to PLT entry
+std.elf.R_X86_64.SIZE32	tag	32	elf.zig:2670	compiles here	Size of symbol plus 32-bit addend
+std.elf.R_X86_64.SIZE64	tag	33	elf.zig:2672	compiles here	Size of symbol plus 64-bit addend
+std.elf.R_X86_64.GOTPC32_TLSDESC	tag	34	elf.zig:2674	compiles here	GOT offset for TLS descriptor
+std.elf.R_X86_64.TLSDESC_CALL	tag	35	elf.zig:2676	compiles here	Marker for call through TLS descriptor
+std.elf.R_X86_64.TLSDESC	tag	36	elf.zig:2678	compiles here	TLS descriptor
+std.elf.R_X86_64.IRELATIVE	tag	37	elf.zig:2680	compiles here	Adjust indirectly by program base
+std.elf.R_X86_64.RELATIVE64	tag	38	elf.zig:2682	compiles here	64-bit adjust by program base
+std.elf.R_X86_64.GOTPCRELX	tag	41	elf.zig:2686	compiles here	39 Reserved was PC32_BND 40 Reserved was PLT32_BND Load from 32 bit signed pc relative offset to GOT entry without REX prefix, relaxable
+std.elf.R_X86_64.REX_GOTPCRELX	tag	42	elf.zig:2688	compiles here	Load from 32 bit signed PC relative offset to GOT entry with REX prefix, relaxable
+std.elf.R_X86_64._	tag		elf.zig:2689	compiles here	
+std.elf.R_AARCH64	enum	elf.R_AARCH64	elf.zig:2693	verified	AArch64 relocations.
+std.elf.R_AARCH64.NONE	tag	0	elf.zig:2695	compiles here	No relocation.
+std.elf.R_AARCH64.P32_ABS32	tag	1	elf.zig:2698	compiles here	ILP32 AArch64 relocs.
+std.elf.R_AARCH64.P32_COPY	tag	180	elf.zig:2700	compiles here	Copy symbol at runtime.
+std.elf.R_AARCH64.P32_GLOB_DAT	tag	181	elf.zig:2702	compiles here	Create GOT entry.
+std.elf.R_AARCH64.P32_JUMP_SLOT	tag	182	elf.zig:2704	compiles here	Create PLT entry.
+std.elf.R_AARCH64.P32_RELATIVE	tag	183	elf.zig:2706	compiles here	Adjust by program base.
+std.elf.R_AARCH64.P32_TLS_DTPMOD	tag	184	elf.zig:2708	compiles here	Module number, 32 bit.
+std.elf.R_AARCH64.P32_TLS_DTPREL	tag	185	elf.zig:2710	compiles here	Module-relative offset, 32 bit.
+std.elf.R_AARCH64.P32_TLS_TPREL	tag	186	elf.zig:2712	compiles here	TP-relative offset, 32 bit.
+std.elf.R_AARCH64.P32_TLSDESC	tag	187	elf.zig:2714	compiles here	TLS Descriptor.
+std.elf.R_AARCH64.P32_IRELATIVE	tag	188	elf.zig:2716	compiles here	STT_GNU_IFUNC relocation.
+std.elf.R_AARCH64.ABS64	tag	257	elf.zig:2719	compiles here	LP64 AArch64 relocs.
+std.elf.R_AARCH64.ABS32	tag	258	elf.zig:2721	compiles here	Direct 32 bit.
+std.elf.R_AARCH64.ABS16	tag	259	elf.zig:2723	compiles here	Direct 16-bit.
+std.elf.R_AARCH64.PREL64	tag	260	elf.zig:2725	compiles here	PC-relative 64-bit.
+std.elf.R_AARCH64.PREL32	tag	261	elf.zig:2727	compiles here	PC-relative 32-bit.
+std.elf.R_AARCH64.PREL16	tag	262	elf.zig:2729	compiles here	PC-relative 16-bit.
+std.elf.R_AARCH64.MOVW_UABS_G0	tag	263	elf.zig:2731	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_UABS_G0_NC	tag	264	elf.zig:2733	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_UABS_G1	tag	265	elf.zig:2735	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_UABS_G1_NC	tag	266	elf.zig:2737	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_UABS_G2	tag	267	elf.zig:2739	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_UABS_G2_NC	tag	268	elf.zig:2741	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_UABS_G3	tag	269	elf.zig:2743	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_SABS_G0	tag	270	elf.zig:2745	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_SABS_G1	tag	271	elf.zig:2747	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_SABS_G2	tag	272	elf.zig:2749	compiles here	Dir.
+std.elf.R_AARCH64.LD_PREL_LO19	tag	273	elf.zig:2751	compiles here	PC-rel.
+std.elf.R_AARCH64.ADR_PREL_LO21	tag	274	elf.zig:2753	compiles here	PC-rel.
+std.elf.R_AARCH64.ADR_PREL_PG_HI21	tag	275	elf.zig:2755	compiles here	Page-rel.
+std.elf.R_AARCH64.ADR_PREL_PG_HI21_NC	tag	276	elf.zig:2757	compiles here	Likewise; no overflow check.
+std.elf.R_AARCH64.ADD_ABS_LO12_NC	tag	277	elf.zig:2759	compiles here	Dir.
+std.elf.R_AARCH64.LDST8_ABS_LO12_NC	tag	278	elf.zig:2761	compiles here	Likewise for LD/ST; no check.
+std.elf.R_AARCH64.TSTBR14	tag	279	elf.zig:2763	compiles here	PC-rel.
+std.elf.R_AARCH64.CONDBR19	tag	280	elf.zig:2765	compiles here	PC-rel.
+std.elf.R_AARCH64.JUMP26	tag	282	elf.zig:2767	compiles here	PC-rel.
+std.elf.R_AARCH64.CALL26	tag	283	elf.zig:2769	compiles here	Likewise for CALL.
+std.elf.R_AARCH64.LDST16_ABS_LO12_NC	tag	284	elf.zig:2771	compiles here	Dir.
+std.elf.R_AARCH64.LDST32_ABS_LO12_NC	tag	285	elf.zig:2773	compiles here	Likewise for bits 11:2.
+std.elf.R_AARCH64.LDST64_ABS_LO12_NC	tag	286	elf.zig:2775	compiles here	Likewise for bits 11:3.
+std.elf.R_AARCH64.MOVW_PREL_G0	tag	287	elf.zig:2777	compiles here	PC-rel.
+std.elf.R_AARCH64.MOVW_PREL_G0_NC	tag	288	elf.zig:2779	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_PREL_G1	tag	289	elf.zig:2781	compiles here	PC-rel.
+std.elf.R_AARCH64.MOVW_PREL_G1_NC	tag	290	elf.zig:2783	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_PREL_G2	tag	291	elf.zig:2785	compiles here	PC-rel.
+std.elf.R_AARCH64.MOVW_PREL_G2_NC	tag	292	elf.zig:2787	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_PREL_G3	tag	293	elf.zig:2789	compiles here	PC-rel.
+std.elf.R_AARCH64.LDST128_ABS_LO12_NC	tag	299	elf.zig:2791	compiles here	Dir.
+std.elf.R_AARCH64.MOVW_GOTOFF_G0	tag	300	elf.zig:2793	compiles here	GOT-rel.
+std.elf.R_AARCH64.MOVW_GOTOFF_G0_NC	tag	301	elf.zig:2795	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_GOTOFF_G1	tag	302	elf.zig:2797	compiles here	GOT-rel.
+std.elf.R_AARCH64.MOVW_GOTOFF_G1_NC	tag	303	elf.zig:2799	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_GOTOFF_G2	tag	304	elf.zig:2801	compiles here	GOT-rel.
+std.elf.R_AARCH64.MOVW_GOTOFF_G2_NC	tag	305	elf.zig:2803	compiles here	Likewise for MOVK; no check.
+std.elf.R_AARCH64.MOVW_GOTOFF_G3	tag	306	elf.zig:2805	compiles here	GOT-rel.
+std.elf.R_AARCH64.GOTREL64	tag	307	elf.zig:2807	compiles here	GOT-relative 64-bit.
+std.elf.R_AARCH64.GOTREL32	tag	308	elf.zig:2809	compiles here	GOT-relative 32-bit.
+std.elf.R_AARCH64.GOT_LD_PREL19	tag	309	elf.zig:2811	compiles here	PC-rel.
+std.elf.R_AARCH64.LD64_GOTOFF_LO15	tag	310	elf.zig:2813	compiles here	GOT-rel.
+std.elf.R_AARCH64.ADR_GOT_PAGE	tag	311	elf.zig:2815	compiles here	P-page-rel.
+std.elf.R_AARCH64.LD64_GOT_LO12_NC	tag	312	elf.zig:2817	compiles here	Dir.
+std.elf.R_AARCH64.LD64_GOTPAGE_LO15	tag	313	elf.zig:2819	compiles here	GOT-page-rel.
+std.elf.R_AARCH64.TLSGD_ADR_PREL21	tag	512	elf.zig:2821	compiles here	PC-relative ADR imm.
+std.elf.R_AARCH64.TLSGD_ADR_PAGE21	tag	513	elf.zig:2823	compiles here	page-rel.
+std.elf.R_AARCH64.TLSGD_ADD_LO12_NC	tag	514	elf.zig:2825	compiles here	direct ADD imm.
+std.elf.R_AARCH64.TLSGD_MOVW_G1	tag	515	elf.zig:2827	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSGD_MOVW_G0_NC	tag	516	elf.zig:2829	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSLD_ADR_PREL21	tag	517	elf.zig:2831	compiles here	Like 512; local dynamic model.
+std.elf.R_AARCH64.TLSLD_ADR_PAGE21	tag	518	elf.zig:2833	compiles here	Like 513; local dynamic model.
+std.elf.R_AARCH64.TLSLD_ADD_LO12_NC	tag	519	elf.zig:2835	compiles here	Like 514; local dynamic model.
+std.elf.R_AARCH64.TLSLD_MOVW_G1	tag	520	elf.zig:2837	compiles here	Like 515; local dynamic model.
+std.elf.R_AARCH64.TLSLD_MOVW_G0_NC	tag	521	elf.zig:2839	compiles here	Like 516; local dynamic model.
+std.elf.R_AARCH64.TLSLD_LD_PREL19	tag	522	elf.zig:2841	compiles here	TLS PC-rel.
+std.elf.R_AARCH64.TLSLD_MOVW_DTPREL_G2	tag	523	elf.zig:2843	compiles here	TLS DTP-rel.
+std.elf.R_AARCH64.TLSLD_MOVW_DTPREL_G1	tag	524	elf.zig:2845	compiles here	TLS DTP-rel.
+std.elf.R_AARCH64.TLSLD_MOVW_DTPREL_G1_NC	tag	525	elf.zig:2847	compiles here	Likewise; MOVK; no check.
+std.elf.R_AARCH64.TLSLD_MOVW_DTPREL_G0	tag	526	elf.zig:2849	compiles here	TLS DTP-rel.
+std.elf.R_AARCH64.TLSLD_MOVW_DTPREL_G0_NC	tag	527	elf.zig:2851	compiles here	Likewise; MOVK; no check.
+std.elf.R_AARCH64.TLSLD_ADD_DTPREL_HI12	tag	528	elf.zig:2853	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_ADD_DTPREL_LO12	tag	529	elf.zig:2855	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_ADD_DTPREL_LO12_NC	tag	530	elf.zig:2857	compiles here	Likewise; no ovfl.
+std.elf.R_AARCH64.TLSLD_LDST8_DTPREL_LO12	tag	531	elf.zig:2859	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_LDST8_DTPREL_LO12_NC	tag	532	elf.zig:2861	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLD_LDST16_DTPREL_LO12	tag	533	elf.zig:2863	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_LDST16_DTPREL_LO12_NC	tag	534	elf.zig:2865	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLD_LDST32_DTPREL_LO12	tag	535	elf.zig:2867	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_LDST32_DTPREL_LO12_NC	tag	536	elf.zig:2869	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLD_LDST64_DTPREL_LO12	tag	537	elf.zig:2871	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_LDST64_DTPREL_LO12_NC	tag	538	elf.zig:2873	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSIE_MOVW_GOTTPREL_G1	tag	539	elf.zig:2875	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSIE_MOVW_GOTTPREL_G0_NC	tag	540	elf.zig:2877	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSIE_ADR_GOTTPREL_PAGE21	tag	541	elf.zig:2879	compiles here	Page-rel.
+std.elf.R_AARCH64.TLSIE_LD64_GOTTPREL_LO12_NC	tag	542	elf.zig:2881	compiles here	Direct LD off.
+std.elf.R_AARCH64.TLSIE_LD_GOTTPREL_PREL19	tag	543	elf.zig:2883	compiles here	PC-rel.
+std.elf.R_AARCH64.TLSLE_MOVW_TPREL_G2	tag	544	elf.zig:2885	compiles here	TLS TP-rel.
+std.elf.R_AARCH64.TLSLE_MOVW_TPREL_G1	tag	545	elf.zig:2887	compiles here	TLS TP-rel.
+std.elf.R_AARCH64.TLSLE_MOVW_TPREL_G1_NC	tag	546	elf.zig:2889	compiles here	Likewise; MOVK; no check.
+std.elf.R_AARCH64.TLSLE_MOVW_TPREL_G0	tag	547	elf.zig:2891	compiles here	TLS TP-rel.
+std.elf.R_AARCH64.TLSLE_MOVW_TPREL_G0_NC	tag	548	elf.zig:2893	compiles here	Likewise; MOVK; no check.
+std.elf.R_AARCH64.TLSLE_ADD_TPREL_HI12	tag	549	elf.zig:2895	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_ADD_TPREL_LO12	tag	550	elf.zig:2897	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_ADD_TPREL_LO12_NC	tag	551	elf.zig:2899	compiles here	Likewise; no ovfl.
+std.elf.R_AARCH64.TLSLE_LDST8_TPREL_LO12	tag	552	elf.zig:2901	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_LDST8_TPREL_LO12_NC	tag	553	elf.zig:2903	compiles here	Likewise; no ovfl.
+std.elf.R_AARCH64.TLSLE_LDST16_TPREL_LO12	tag	554	elf.zig:2905	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_LDST16_TPREL_LO12_NC	tag	555	elf.zig:2907	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLE_LDST32_TPREL_LO12	tag	556	elf.zig:2909	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_LDST32_TPREL_LO12_NC	tag	557	elf.zig:2911	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLE_LDST64_TPREL_LO12	tag	558	elf.zig:2913	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_LDST64_TPREL_LO12_NC	tag	559	elf.zig:2915	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSDESC_LD_PREL19	tag	560	elf.zig:2917	compiles here	PC-rel.
+std.elf.R_AARCH64.TLSDESC_ADR_PREL21	tag	561	elf.zig:2919	compiles here	PC-rel.
+std.elf.R_AARCH64.TLSDESC_ADR_PAGE21	tag	562	elf.zig:2921	compiles here	Page-rel.
+std.elf.R_AARCH64.TLSDESC_LD64_LO12	tag	563	elf.zig:2923	compiles here	Direct LD off.
+std.elf.R_AARCH64.TLSDESC_ADD_LO12	tag	564	elf.zig:2925	compiles here	Direct ADD imm.
+std.elf.R_AARCH64.TLSDESC_OFF_G1	tag	565	elf.zig:2927	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSDESC_OFF_G0_NC	tag	566	elf.zig:2929	compiles here	GOT-rel.
+std.elf.R_AARCH64.TLSDESC_LDR	tag	567	elf.zig:2931	compiles here	Relax LDR.
+std.elf.R_AARCH64.TLSDESC_ADD	tag	568	elf.zig:2933	compiles here	Relax ADD.
+std.elf.R_AARCH64.TLSDESC_CALL	tag	569	elf.zig:2935	compiles here	Relax BLR.
+std.elf.R_AARCH64.TLSLE_LDST128_TPREL_LO12	tag	570	elf.zig:2937	compiles here	TP-rel.
+std.elf.R_AARCH64.TLSLE_LDST128_TPREL_LO12_NC	tag	571	elf.zig:2939	compiles here	Likewise; no check.
+std.elf.R_AARCH64.TLSLD_LDST128_DTPREL_LO12	tag	572	elf.zig:2941	compiles here	DTP-rel.
+std.elf.R_AARCH64.TLSLD_LDST128_DTPREL_LO12_NC	tag	573	elf.zig:2943	compiles here	Likewise; no check.
+std.elf.R_AARCH64.COPY	tag	1024	elf.zig:2945	compiles here	Copy symbol at runtime.
+std.elf.R_AARCH64.GLOB_DAT	tag	1025	elf.zig:2947	compiles here	Create GOT entry.
+std.elf.R_AARCH64.JUMP_SLOT	tag	1026	elf.zig:2949	compiles here	Create PLT entry.
+std.elf.R_AARCH64.RELATIVE	tag	1027	elf.zig:2951	compiles here	Adjust by program base.
+std.elf.R_AARCH64.TLS_DTPMOD	tag	1028	elf.zig:2953	compiles here	Module number, 64 bit.
+std.elf.R_AARCH64.TLS_DTPREL	tag	1029	elf.zig:2955	compiles here	Module-relative offset, 64 bit.
+std.elf.R_AARCH64.TLS_TPREL	tag	1030	elf.zig:2957	compiles here	TP-relative offset, 64 bit.
+std.elf.R_AARCH64.TLSDESC	tag	1031	elf.zig:2959	compiles here	TLS Descriptor.
+std.elf.R_AARCH64.IRELATIVE	tag	1032	elf.zig:2961	compiles here	STT_GNU_IFUNC relocation.
+std.elf.R_AARCH64._	tag		elf.zig:2962	compiles here	
+std.elf.R_RISCV	enum	elf.R_RISCV	elf.zig:2966	verified	RISC-V relocations.
+std.elf.R_RISCV.NONE	tag	0	elf.zig:2967	compiles here	
+std.elf.R_RISCV.@"32"	tag	1	elf.zig:2968	compiles here	
+std.elf.R_RISCV.@"64"	tag	2	elf.zig:2969	compiles here	
+std.elf.R_RISCV.RELATIVE	tag	3	elf.zig:2970	compiles here	
+std.elf.R_RISCV.COPY	tag	4	elf.zig:2971	compiles here	
+std.elf.R_RISCV.JUMP_SLOT	tag	5	elf.zig:2972	compiles here	
+std.elf.R_RISCV.TLS_DTPMOD32	tag	6	elf.zig:2973	compiles here	
+std.elf.R_RISCV.TLS_DTPMOD64	tag	7	elf.zig:2974	compiles here	
+std.elf.R_RISCV.TLS_DTPREL32	tag	8	elf.zig:2975	compiles here	
+std.elf.R_RISCV.TLS_DTPREL64	tag	9	elf.zig:2976	compiles here	
+std.elf.R_RISCV.TLS_TPREL32	tag	10	elf.zig:2977	compiles here	
+std.elf.R_RISCV.TLS_TPREL64	tag	11	elf.zig:2978	compiles here	
+std.elf.R_RISCV.TLSDESC	tag	12	elf.zig:2979	compiles here	
+std.elf.R_RISCV.BRANCH	tag	16	elf.zig:2980	compiles here	
+std.elf.R_RISCV.JAL	tag	17	elf.zig:2981	compiles here	
+std.elf.R_RISCV.CALL	tag	18	elf.zig:2982	compiles here	
+std.elf.R_RISCV.CALL_PLT	tag	19	elf.zig:2983	compiles here	
+std.elf.R_RISCV.GOT_HI20	tag	20	elf.zig:2984	compiles here	
+std.elf.R_RISCV.TLS_GOT_HI20	tag	21	elf.zig:2985	compiles here	
+std.elf.R_RISCV.TLS_GD_HI20	tag	22	elf.zig:2986	compiles here	
+std.elf.R_RISCV.PCREL_HI20	tag	23	elf.zig:2987	compiles here	
+std.elf.R_RISCV.PCREL_LO12_I	tag	24	elf.zig:2988	compiles here	
+std.elf.R_RISCV.PCREL_LO12_S	tag	25	elf.zig:2989	compiles here	
+std.elf.R_RISCV.HI20	tag	26	elf.zig:2990	compiles here	
+std.elf.R_RISCV.LO12_I	tag	27	elf.zig:2991	compiles here	
+std.elf.R_RISCV.LO12_S	tag	28	elf.zig:2992	compiles here	
+std.elf.R_RISCV.TPREL_HI20	tag	29	elf.zig:2993	compiles here	
+std.elf.R_RISCV.TPREL_LO12_I	tag	30	elf.zig:2994	compiles here	
+std.elf.R_RISCV.TPREL_LO12_S	tag	31	elf.zig:2995	compiles here	
+std.elf.R_RISCV.TPREL_ADD	tag	32	elf.zig:2996	compiles here	
+std.elf.R_RISCV.ADD8	tag	33	elf.zig:2997	compiles here	
+std.elf.R_RISCV.ADD16	tag	34	elf.zig:2998	compiles here	
+std.elf.R_RISCV.ADD32	tag	35	elf.zig:2999	compiles here	
+std.elf.R_RISCV.ADD64	tag	36	elf.zig:3000	compiles here	
+std.elf.R_RISCV.SUB8	tag	37	elf.zig:3001	compiles here	
+std.elf.R_RISCV.SUB16	tag	38	elf.zig:3002	compiles here	
+std.elf.R_RISCV.SUB32	tag	39	elf.zig:3003	compiles here	
+std.elf.R_RISCV.SUB64	tag	40	elf.zig:3004	compiles here	
+std.elf.R_RISCV.GNU_VTINHERIT	tag	41	elf.zig:3005	compiles here	
+std.elf.R_RISCV.GNU_VTENTRY	tag	42	elf.zig:3006	compiles here	
+std.elf.R_RISCV.ALIGN	tag	43	elf.zig:3007	compiles here	
+std.elf.R_RISCV.RVC_BRANCH	tag	44	elf.zig:3008	compiles here	
+std.elf.R_RISCV.RVC_JUMP	tag	45	elf.zig:3009	compiles here	
+std.elf.R_RISCV.RVC_LUI	tag	46	elf.zig:3010	compiles here	
+std.elf.R_RISCV.GPREL_I	tag	47	elf.zig:3011	compiles here	
+std.elf.R_RISCV.GPREL_S	tag	48	elf.zig:3012	compiles here	
+std.elf.R_RISCV.TPREL_I	tag	49	elf.zig:3013	compiles here	
+std.elf.R_RISCV.TPREL_S	tag	50	elf.zig:3014	compiles here	
+std.elf.R_RISCV.RELAX	tag	51	elf.zig:3015	compiles here	
+std.elf.R_RISCV.SUB6	tag	52	elf.zig:3016	compiles here	
+std.elf.R_RISCV.SET6	tag	53	elf.zig:3017	compiles here	
+std.elf.R_RISCV.SET8	tag	54	elf.zig:3018	compiles here	
+std.elf.R_RISCV.SET16	tag	55	elf.zig:3019	compiles here	
+std.elf.R_RISCV.SET32	tag	56	elf.zig:3020	compiles here	
+std.elf.R_RISCV.@"32_PCREL"	tag	57	elf.zig:3021	compiles here	
+std.elf.R_RISCV.IRELATIVE	tag	58	elf.zig:3022	compiles here	
+std.elf.R_RISCV.PLT32	tag	59	elf.zig:3023	compiles here	
+std.elf.R_RISCV.SET_ULEB128	tag	60	elf.zig:3024	compiles here	
+std.elf.R_RISCV.SUB_ULEB128	tag	61	elf.zig:3025	compiles here	
+std.elf.R_RISCV._	tag		elf.zig:3026	compiles here	
+std.elf.R_PPC64	enum	elf.R_PPC64	elf.zig:3030	verified	PowerPC64 relocations.
+std.elf.R_PPC64.NONE	tag	0	elf.zig:3031	compiles here	
+std.elf.R_PPC64.ADDR32	tag	1	elf.zig:3032	compiles here	
+std.elf.R_PPC64.ADDR24	tag	2	elf.zig:3033	compiles here	
+std.elf.R_PPC64.ADDR16	tag	3	elf.zig:3034	compiles here	
+std.elf.R_PPC64.ADDR16_LO	tag	4	elf.zig:3035	compiles here	
+std.elf.R_PPC64.ADDR16_HI	tag	5	elf.zig:3036	compiles here	
+std.elf.R_PPC64.ADDR16_HA	tag	6	elf.zig:3037	compiles here	
+std.elf.R_PPC64.ADDR14	tag	7	elf.zig:3038	compiles here	
+std.elf.R_PPC64.ADDR14_BRTAKEN	tag	8	elf.zig:3039	compiles here	
+std.elf.R_PPC64.ADDR14_BRNTAKEN	tag	9	elf.zig:3040	compiles here	
+std.elf.R_PPC64.REL24	tag	10	elf.zig:3041	compiles here	
+std.elf.R_PPC64.REL14	tag	11	elf.zig:3042	compiles here	
+std.elf.R_PPC64.REL14_BRTAKEN	tag	12	elf.zig:3043	compiles here	
+std.elf.R_PPC64.REL14_BRNTAKEN	tag	13	elf.zig:3044	compiles here	
+std.elf.R_PPC64.GOT16	tag	14	elf.zig:3045	compiles here	
+std.elf.R_PPC64.GOT16_LO	tag	15	elf.zig:3046	compiles here	
+std.elf.R_PPC64.GOT16_HI	tag	16	elf.zig:3047	compiles here	
+std.elf.R_PPC64.GOT16_HA	tag	17	elf.zig:3048	compiles here	
+std.elf.R_PPC64.COPY	tag	19	elf.zig:3049	compiles here	
+std.elf.R_PPC64.GLOB_DAT	tag	20	elf.zig:3050	compiles here	
+std.elf.R_PPC64.JMP_SLOT	tag	21	elf.zig:3051	compiles here	
+std.elf.R_PPC64.RELATIVE	tag	22	elf.zig:3052	compiles here	
+std.elf.R_PPC64.REL32	tag	26	elf.zig:3053	compiles here	
+std.elf.R_PPC64.PLT16_LO	tag	29	elf.zig:3054	compiles here	
+std.elf.R_PPC64.PLT16_HI	tag	30	elf.zig:3055	compiles here	
+std.elf.R_PPC64.PLT16_HA	tag	31	elf.zig:3056	compiles here	
+std.elf.R_PPC64.ADDR64	tag	38	elf.zig:3057	compiles here	
+std.elf.R_PPC64.ADDR16_HIGHER	tag	39	elf.zig:3058	compiles here	
+std.elf.R_PPC64.ADDR16_HIGHERA	tag	40	elf.zig:3059	compiles here	
+std.elf.R_PPC64.ADDR16_HIGHEST	tag	41	elf.zig:3060	compiles here	
+std.elf.R_PPC64.ADDR16_HIGHESTA	tag	42	elf.zig:3061	compiles here	
+std.elf.R_PPC64.REL64	tag	44	elf.zig:3062	compiles here	
+std.elf.R_PPC64.TOC16	tag	47	elf.zig:3063	compiles here	
+std.elf.R_PPC64.TOC16_LO	tag	48	elf.zig:3064	compiles here	
+std.elf.R_PPC64.TOC16_HI	tag	49	elf.zig:3065	compiles here	
+std.elf.R_PPC64.TOC16_HA	tag	50	elf.zig:3066	compiles here	
+std.elf.R_PPC64.TOC	tag	51	elf.zig:3067	compiles here	
+std.elf.R_PPC64.ADDR16_DS	tag	56	elf.zig:3068	compiles here	
+std.elf.R_PPC64.ADDR16_LO_DS	tag	57	elf.zig:3069	compiles here	
+std.elf.R_PPC64.GOT16_DS	tag	58	elf.zig:3070	compiles here	
+std.elf.R_PPC64.GOT16_LO_DS	tag	59	elf.zig:3071	compiles here	
+std.elf.R_PPC64.PLT16_LO_DS	tag	60	elf.zig:3072	compiles here	
+std.elf.R_PPC64.TOC16_DS	tag	63	elf.zig:3073	compiles here	
+std.elf.R_PPC64.TOC16_LO_DS	tag	64	elf.zig:3074	compiles here	
+std.elf.R_PPC64.TLS	tag	67	elf.zig:3075	compiles here	
+std.elf.R_PPC64.DTPMOD64	tag	68	elf.zig:3076	compiles here	
+std.elf.R_PPC64.TPREL16	tag	69	elf.zig:3077	compiles here	
+std.elf.R_PPC64.TPREL16_LO	tag	70	elf.zig:3078	compiles here	
+std.elf.R_PPC64.TPREL16_HI	tag	71	elf.zig:3079	compiles here	
+std.elf.R_PPC64.TPREL16_HA	tag	72	elf.zig:3080	compiles here	
+std.elf.R_PPC64.TPREL64	tag	73	elf.zig:3081	compiles here	
+std.elf.R_PPC64.DTPREL16	tag	74	elf.zig:3082	compiles here	
+std.elf.R_PPC64.DTPREL16_LO	tag	75	elf.zig:3083	compiles here	
+std.elf.R_PPC64.DTPREL16_HI	tag	76	elf.zig:3084	compiles here	
+std.elf.R_PPC64.DTPREL16_HA	tag	77	elf.zig:3085	compiles here	
+std.elf.R_PPC64.DTPREL64	tag	78	elf.zig:3086	compiles here	
+std.elf.R_PPC64.GOT_TLSGD16	tag	79	elf.zig:3087	compiles here	
+std.elf.R_PPC64.GOT_TLSGD16_LO	tag	80	elf.zig:3088	compiles here	
+std.elf.R_PPC64.GOT_TLSGD16_HI	tag	81	elf.zig:3089	compiles here	
+std.elf.R_PPC64.GOT_TLSGD16_HA	tag	82	elf.zig:3090	compiles here	
+std.elf.R_PPC64.GOT_TLSLD16	tag	83	elf.zig:3091	compiles here	
+std.elf.R_PPC64.GOT_TLSLD16_LO	tag	84	elf.zig:3092	compiles here	
+std.elf.R_PPC64.GOT_TLSLD16_HI	tag	85	elf.zig:3093	compiles here	
+std.elf.R_PPC64.GOT_TLSLD16_HA	tag	86	elf.zig:3094	compiles here	
+std.elf.R_PPC64.GOT_TPREL16_DS	tag	87	elf.zig:3095	compiles here	
+std.elf.R_PPC64.GOT_TPREL16_LO_DS	tag	88	elf.zig:3096	compiles here	
+std.elf.R_PPC64.GOT_TPREL16_HI	tag	89	elf.zig:3097	compiles here	
+std.elf.R_PPC64.GOT_TPREL16_HA	tag	90	elf.zig:3098	compiles here	
+std.elf.R_PPC64.GOT_DTPREL16_DS	tag	91	elf.zig:3099	compiles here	
+std.elf.R_PPC64.GOT_DTPREL16_LO_DS	tag	92	elf.zig:3100	compiles here	
+std.elf.R_PPC64.GOT_DTPREL16_HI	tag	93	elf.zig:3101	compiles here	
+std.elf.R_PPC64.GOT_DTPREL16_HA	tag	94	elf.zig:3102	compiles here	
+std.elf.R_PPC64.TPREL16_DS	tag	95	elf.zig:3103	compiles here	
+std.elf.R_PPC64.TPREL16_LO_DS	tag	96	elf.zig:3104	compiles here	
+std.elf.R_PPC64.TPREL16_HIGHER	tag	97	elf.zig:3105	compiles here	
+std.elf.R_PPC64.TPREL16_HIGHERA	tag	98	elf.zig:3106	compiles here	
+std.elf.R_PPC64.TPREL16_HIGHEST	tag	99	elf.zig:3107	compiles here	
+std.elf.R_PPC64.TPREL16_HIGHESTA	tag	100	elf.zig:3108	compiles here	
+std.elf.R_PPC64.DTPREL16_DS	tag	101	elf.zig:3109	compiles here	
+std.elf.R_PPC64.DTPREL16_LO_DS	tag	102	elf.zig:3110	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGHER	tag	103	elf.zig:3111	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGHERA	tag	104	elf.zig:3112	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGHEST	tag	105	elf.zig:3113	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGHESTA	tag	106	elf.zig:3114	compiles here	
+std.elf.R_PPC64.TLSGD	tag	107	elf.zig:3115	compiles here	
+std.elf.R_PPC64.TLSLD	tag	108	elf.zig:3116	compiles here	
+std.elf.R_PPC64.ADDR16_HIGH	tag	110	elf.zig:3117	compiles here	
+std.elf.R_PPC64.ADDR16_HIGHA	tag	111	elf.zig:3118	compiles here	
+std.elf.R_PPC64.TPREL16_HIGH	tag	112	elf.zig:3119	compiles here	
+std.elf.R_PPC64.TPREL16_HIGHA	tag	113	elf.zig:3120	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGH	tag	114	elf.zig:3121	compiles here	
+std.elf.R_PPC64.DTPREL16_HIGHA	tag	115	elf.zig:3122	compiles here	
+std.elf.R_PPC64.REL24_NOTOC	tag	116	elf.zig:3123	compiles here	
+std.elf.R_PPC64.PLTSEQ	tag	119	elf.zig:3124	compiles here	
+std.elf.R_PPC64.PLTCALL	tag	120	elf.zig:3125	compiles here	
+std.elf.R_PPC64.PLTSEQ_NOTOC	tag	121	elf.zig:3126	compiles here	
+std.elf.R_PPC64.PLTCALL_NOTOC	tag	122	elf.zig:3127	compiles here	
+std.elf.R_PPC64.PCREL_OPT	tag	123	elf.zig:3128	compiles here	
+std.elf.R_PPC64.PCREL34	tag	132	elf.zig:3129	compiles here	
+std.elf.R_PPC64.GOT_PCREL34	tag	133	elf.zig:3130	compiles here	
+std.elf.R_PPC64.PLT_PCREL34	tag	134	elf.zig:3131	compiles here	
+std.elf.R_PPC64.PLT_PCREL34_NOTOC	tag	135	elf.zig:3132	compiles here	
+std.elf.R_PPC64.TPREL34	tag	146	elf.zig:3133	compiles here	
+std.elf.R_PPC64.DTPREL34	tag	147	elf.zig:3134	compiles here	
+std.elf.R_PPC64.GOT_TLSGD_PCREL34	tag	148	elf.zig:3135	compiles here	
+std.elf.R_PPC64.GOT_TLSLD_PCREL34	tag	149	elf.zig:3136	compiles here	
+std.elf.R_PPC64.GOT_TPREL_PCREL34	tag	150	elf.zig:3137	compiles here	
+std.elf.R_PPC64.IRELATIVE	tag	248	elf.zig:3138	compiles here	
+std.elf.R_PPC64.REL16	tag	249	elf.zig:3139	compiles here	
+std.elf.R_PPC64.REL16_LO	tag	250	elf.zig:3140	compiles here	
+std.elf.R_PPC64.REL16_HI	tag	251	elf.zig:3141	compiles here	
+std.elf.R_PPC64.REL16_HA	tag	252	elf.zig:3142	compiles here	
+std.elf.R_PPC64._	tag		elf.zig:3143	compiles here	
+std.elf.R_LARCH	enum	elf.R_LARCH	elf.zig:3147	verified	LoongArch relocations, as of v2.50 of the ABI specs.
+std.elf.R_LARCH.NONE	tag	0	elf.zig:3148	compiles here	
+std.elf.R_LARCH.@"32"	tag	1	elf.zig:3149	compiles here	
+std.elf.R_LARCH.@"64"	tag	2	elf.zig:3150	compiles here	
+std.elf.R_LARCH.RELATIVE	tag	3	elf.zig:3151	compiles here	
+std.elf.R_LARCH.COPY	tag	4	elf.zig:3152	compiles here	
+std.elf.R_LARCH.JUMP_SLOT	tag	5	elf.zig:3153	compiles here	
+std.elf.R_LARCH.TLS_DTPMOD32	tag	6	elf.zig:3154	compiles here	
+std.elf.R_LARCH.TLS_DTPMOD64	tag	7	elf.zig:3155	compiles here	
+std.elf.R_LARCH.TLS_DTPREL32	tag	8	elf.zig:3156	compiles here	
+std.elf.R_LARCH.TLS_DTPREL64	tag	9	elf.zig:3157	compiles here	
+std.elf.R_LARCH.TLS_TPREL32	tag	10	elf.zig:3158	compiles here	
+std.elf.R_LARCH.TLS_TPREL64	tag	11	elf.zig:3159	compiles here	
+std.elf.R_LARCH.IRELATIVE	tag	12	elf.zig:3160	compiles here	
+std.elf.R_LARCH.TLS_DESC32	tag	13	elf.zig:3161	compiles here	
+std.elf.R_LARCH.TLS_DESC64	tag	14	elf.zig:3162	compiles here	
+std.elf.R_LARCH.MARK_LA	tag	20	elf.zig:3163	compiles here	
+std.elf.R_LARCH.MARK_PCREL	tag	21	elf.zig:3164	compiles here	
+std.elf.R_LARCH.SOP_PUSH_PCREL	tag	22	elf.zig:3165	compiles here	
+std.elf.R_LARCH.SOP_PUSH_ABSOLUTE	tag	23	elf.zig:3166	compiles here	
+std.elf.R_LARCH.SOP_PUSH_DUP	tag	24	elf.zig:3167	compiles here	
+std.elf.R_LARCH.SOP_PUSH_GPREL	tag	25	elf.zig:3168	compiles here	
+std.elf.R_LARCH.SOP_PUSH_TLS_TPREL	tag	26	elf.zig:3169	compiles here	
+std.elf.R_LARCH.SOP_PUSH_TLS_GOT	tag	27	elf.zig:3170	compiles here	
+std.elf.R_LARCH.SOP_PUSH_TLS_GD	tag	28	elf.zig:3171	compiles here	
+std.elf.R_LARCH.SOP_PUSH_PLT_PCREL	tag	29	elf.zig:3172	compiles here	
+std.elf.R_LARCH.SOP_ASSERT	tag	30	elf.zig:3173	compiles here	
+std.elf.R_LARCH.SOP_NOT	tag	31	elf.zig:3174	compiles here	
+std.elf.R_LARCH.SOP_SUB	tag	32	elf.zig:3175	compiles here	
+std.elf.R_LARCH.SOP_SL	tag	33	elf.zig:3176	compiles here	
+std.elf.R_LARCH.SOP_SR	tag	34	elf.zig:3177	compiles here	
+std.elf.R_LARCH.SOP_ADD	tag	35	elf.zig:3178	compiles here	
+std.elf.R_LARCH.SOP_AND	tag	36	elf.zig:3179	compiles here	
+std.elf.R_LARCH.SOP_IF_ELSE	tag	37	elf.zig:3180	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_10_5	tag	38	elf.zig:3181	compiles here	
+std.elf.R_LARCH.SOP_POP_32_U_10_12	tag	39	elf.zig:3182	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_10_12	tag	40	elf.zig:3183	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_10_16	tag	41	elf.zig:3184	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_10_16_S2	tag	42	elf.zig:3185	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_5_20	tag	43	elf.zig:3186	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_0_5_10_16_S2	tag	44	elf.zig:3187	compiles here	
+std.elf.R_LARCH.SOP_POP_32_S_0_10_10_16_S2	tag	45	elf.zig:3188	compiles here	
+std.elf.R_LARCH.SOP_POP_32_U	tag	46	elf.zig:3189	compiles here	
+std.elf.R_LARCH.ADD8	tag	47	elf.zig:3190	compiles here	
+std.elf.R_LARCH.ADD16	tag	48	elf.zig:3191	compiles here	
+std.elf.R_LARCH.ADD24	tag	49	elf.zig:3192	compiles here	
+std.elf.R_LARCH.ADD32	tag	50	elf.zig:3193	compiles here	
+std.elf.R_LARCH.ADD64	tag	51	elf.zig:3194	compiles here	
+std.elf.R_LARCH.SUB8	tag	52	elf.zig:3195	compiles here	
+std.elf.R_LARCH.SUB16	tag	53	elf.zig:3196	compiles here	
+std.elf.R_LARCH.SUB24	tag	54	elf.zig:3197	compiles here	
+std.elf.R_LARCH.SUB32	tag	55	elf.zig:3198	compiles here	
+std.elf.R_LARCH.SUB64	tag	56	elf.zig:3199	compiles here	
+std.elf.R_LARCH.GNU_VTINHERIT	tag	57	elf.zig:3200	compiles here	
+std.elf.R_LARCH.GNU_VTENTRY	tag	58	elf.zig:3201	compiles here	
+std.elf.R_LARCH.B16	tag	64	elf.zig:3202	compiles here	
+std.elf.R_LARCH.B21	tag	65	elf.zig:3203	compiles here	
+std.elf.R_LARCH.B26	tag	66	elf.zig:3204	compiles here	
+std.elf.R_LARCH.ABS_HI20	tag	67	elf.zig:3205	compiles here	
+std.elf.R_LARCH.ABS_LO12	tag	68	elf.zig:3206	compiles here	
+std.elf.R_LARCH.ABS64_LO20	tag	69	elf.zig:3207	compiles here	
+std.elf.R_LARCH.ABS64_HI12	tag	70	elf.zig:3208	compiles here	
+std.elf.R_LARCH.PCALA_HI20	tag	71	elf.zig:3209	compiles here	
+std.elf.R_LARCH.PCALA_LO12	tag	72	elf.zig:3210	compiles here	
+std.elf.R_LARCH.PCALA64_LO20	tag	73	elf.zig:3211	compiles here	
+std.elf.R_LARCH.PCALA64_HI12	tag	74	elf.zig:3212	compiles here	
+std.elf.R_LARCH.GOT_PC_HI20	tag	75	elf.zig:3213	compiles here	
+std.elf.R_LARCH.GOT_PC_LO12	tag	76	elf.zig:3214	compiles here	
+std.elf.R_LARCH.GOT64_PC_LO20	tag	77	elf.zig:3215	compiles here	
+std.elf.R_LARCH.GOT64_PC_HI12	tag	78	elf.zig:3216	compiles here	
+std.elf.R_LARCH.GOT_HI20	tag	79	elf.zig:3217	compiles here	
+std.elf.R_LARCH.GOT_LO12	tag	80	elf.zig:3218	compiles here	
+std.elf.R_LARCH.GOT64_LO20	tag	81	elf.zig:3219	compiles here	
+std.elf.R_LARCH.GOT64_HI12	tag	82	elf.zig:3220	compiles here	
+std.elf.R_LARCH.TLS_LE_HI20	tag	83	elf.zig:3221	compiles here	
+std.elf.R_LARCH.TLS_LE_LO12	tag	84	elf.zig:3222	compiles here	
+std.elf.R_LARCH.TLS_LE64_LO20	tag	85	elf.zig:3223	compiles here	
+std.elf.R_LARCH.TLS_LE64_HI12	tag	86	elf.zig:3224	compiles here	
+std.elf.R_LARCH.TLS_IE_PC_HI20	tag	87	elf.zig:3225	compiles here	
+std.elf.R_LARCH.TLS_IE_PC_LO12	tag	88	elf.zig:3226	compiles here	
+std.elf.R_LARCH.TLS_IE64_PC_LO20	tag	89	elf.zig:3227	compiles here	
+std.elf.R_LARCH.TLS_IE64_PC_HI12	tag	90	elf.zig:3228	compiles here	
+std.elf.R_LARCH.TLS_IE_HI20	tag	91	elf.zig:3229	compiles here	
+std.elf.R_LARCH.TLS_IE_LO12	tag	92	elf.zig:3230	compiles here	
+std.elf.R_LARCH.TLS_IE64_LO20	tag	93	elf.zig:3231	compiles here	
+std.elf.R_LARCH.TLS_IE64_HI12	tag	94	elf.zig:3232	compiles here	
+std.elf.R_LARCH.TLS_LD_PC_HI20	tag	95	elf.zig:3233	compiles here	
+std.elf.R_LARCH.TLS_LD_HI20	tag	96	elf.zig:3234	compiles here	
+std.elf.R_LARCH.TLS_GD_PC_HI20	tag	97	elf.zig:3235	compiles here	
+std.elf.R_LARCH.TLS_GD_HI20	tag	98	elf.zig:3236	compiles here	
+std.elf.R_LARCH.@"32_PCREL"	tag	99	elf.zig:3237	compiles here	
+std.elf.R_LARCH.RELAX	tag	100	elf.zig:3238	compiles here	
+std.elf.R_LARCH.DELETE	tag	101	elf.zig:3239	compiles here	
+std.elf.R_LARCH.ALIGN	tag	102	elf.zig:3240	compiles here	
+std.elf.R_LARCH.PCREL20_S2	tag	103	elf.zig:3241	compiles here	
+std.elf.R_LARCH.CFA	tag	104	elf.zig:3242	compiles here	
+std.elf.R_LARCH.ADD6	tag	105	elf.zig:3243	compiles here	
+std.elf.R_LARCH.SUB6	tag	106	elf.zig:3244	compiles here	
+std.elf.R_LARCH.ADD_ULEB128	tag	107	elf.zig:3245	compiles here	
+std.elf.R_LARCH.SUB_ULEB128	tag	108	elf.zig:3246	compiles here	
+std.elf.R_LARCH.@"64_PCREL"	tag	109	elf.zig:3247	compiles here	
+std.elf.R_LARCH.CALL36	tag	110	elf.zig:3248	compiles here	
+std.elf.R_LARCH.TLS_DESC_PC_HI20	tag	111	elf.zig:3249	compiles here	
+std.elf.R_LARCH.TLS_DESC_PC_LO12	tag	112	elf.zig:3250	compiles here	
+std.elf.R_LARCH.TLS_DESC64_PC_LO20	tag	113	elf.zig:3251	compiles here	
+std.elf.R_LARCH.TLS_DESC64_PC_HI12	tag	114	elf.zig:3252	compiles here	
+std.elf.R_LARCH.TLS_DESC_HI20	tag	115	elf.zig:3253	compiles here	
+std.elf.R_LARCH.TLS_DESC_LO12	tag	116	elf.zig:3254	compiles here	
+std.elf.R_LARCH.TLS_DESC64_LO20	tag	117	elf.zig:3255	compiles here	
+std.elf.R_LARCH.TLS_DESC64_HI12	tag	118	elf.zig:3256	compiles here	
+std.elf.R_LARCH.TLS_DESC_LD	tag	119	elf.zig:3257	compiles here	
+std.elf.R_LARCH.TLS_DESC_CALL	tag	120	elf.zig:3258	compiles here	
+std.elf.R_LARCH.TLS_LE_HI20_R	tag	121	elf.zig:3259	compiles here	
+std.elf.R_LARCH.TLS_LE_ADD_R	tag	122	elf.zig:3260	compiles here	
+std.elf.R_LARCH.TLS_LE_LO12_R	tag	123	elf.zig:3261	compiles here	
+std.elf.R_LARCH.TLS_LD_PCREL20_S2	tag	124	elf.zig:3262	compiles here	
+std.elf.R_LARCH.TLS_GD_PCREL20_S2	tag	125	elf.zig:3263	compiles here	
+std.elf.R_LARCH.TLS_DESC_PCREL20_S2	tag	126	elf.zig:3264	compiles here	
+std.elf.R_LARCH.CALL30	tag	127	elf.zig:3265	compiles here	
+std.elf.R_LARCH.PCADD_HI20	tag	128	elf.zig:3266	compiles here	
+std.elf.R_LARCH.PCADD_LO12	tag	129	elf.zig:3267	compiles here	
+std.elf.R_LARCH.GOT_PCADD_HI20	tag	130	elf.zig:3268	compiles here	
+std.elf.R_LARCH.GOT_PCADD_LO12	tag	131	elf.zig:3269	compiles here	
+std.elf.R_LARCH.TLS_IE_PCADD_HI20	tag	132	elf.zig:3270	compiles here	
+std.elf.R_LARCH.TLS_IE_PCADD_LO12	tag	133	elf.zig:3271	compiles here	
+std.elf.R_LARCH.TLS_LD_PCADD_HI20	tag	134	elf.zig:3272	compiles here	
+std.elf.R_LARCH.TLS_LD_PCADD_LO12	tag	135	elf.zig:3273	compiles here	
+std.elf.R_LARCH.TLS_GD_PCADD_HI20	tag	136	elf.zig:3274	compiles here	
+std.elf.R_LARCH.TLS_GD_PCADD_LO12	tag	137	elf.zig:3275	compiles here	
+std.elf.R_LARCH.TLS_DESC_PCADD_HI20	tag	138	elf.zig:3276	compiles here	
+std.elf.R_LARCH.TLS_DESC_PCADD_LO12	tag	139	elf.zig:3277	compiles here	
+std.elf.R_LARCH._	tag		elf.zig:3278	compiles here	
+std.elf.R_SPARC	enum	elf.R_SPARC	elf.zig:3281	verified	
+std.elf.R_SPARC.NONE	tag	0	elf.zig:3282	compiles here	
+std.elf.R_SPARC.@"8"	tag	1	elf.zig:3283	compiles here	
+std.elf.R_SPARC.@"16"	tag	2	elf.zig:3284	compiles here	
+std.elf.R_SPARC.@"32"	tag	3	elf.zig:3285	compiles here	
+std.elf.R_SPARC.DISP8	tag	4	elf.zig:3286	compiles here	
+std.elf.R_SPARC.DISP16	tag	5	elf.zig:3287	compiles here	
+std.elf.R_SPARC.DISP32	tag	6	elf.zig:3288	compiles here	
+std.elf.R_SPARC.WDISP30	tag	7	elf.zig:3289	compiles here	
+std.elf.R_SPARC.WDISP22	tag	8	elf.zig:3290	compiles here	
+std.elf.R_SPARC.HI22	tag	9	elf.zig:3291	compiles here	
+std.elf.R_SPARC.@"22"	tag	10	elf.zig:3292	compiles here	
+std.elf.R_SPARC.@"13"	tag	11	elf.zig:3293	compiles here	
+std.elf.R_SPARC.LO10	tag	12	elf.zig:3294	compiles here	
+std.elf.R_SPARC.GOT10	tag	13	elf.zig:3295	compiles here	
+std.elf.R_SPARC.GOT13	tag	14	elf.zig:3296	compiles here	
+std.elf.R_SPARC.GOT22	tag	15	elf.zig:3297	compiles here	
+std.elf.R_SPARC.PC10	tag	16	elf.zig:3298	compiles here	
+std.elf.R_SPARC.PC22	tag	17	elf.zig:3299	compiles here	
+std.elf.R_SPARC.WPLT30	tag	18	elf.zig:3300	compiles here	
+std.elf.R_SPARC.COPY	tag	19	elf.zig:3301	compiles here	
+std.elf.R_SPARC.GLOB_DAT	tag	20	elf.zig:3302	compiles here	
+std.elf.R_SPARC.JMP_SLOT	tag	21	elf.zig:3303	compiles here	
+std.elf.R_SPARC.RELATIVE	tag	22	elf.zig:3304	compiles here	
+std.elf.R_SPARC.UA32	tag	23	elf.zig:3305	compiles here	
+std.elf.R_SPARC.PLT32	tag	24	elf.zig:3306	compiles here	
+std.elf.R_SPARC.HIPLT22	tag	25	elf.zig:3307	compiles here	
+std.elf.R_SPARC.LOPLT10	tag	26	elf.zig:3308	compiles here	
+std.elf.R_SPARC.PCPLT32	tag	27	elf.zig:3309	compiles here	
+std.elf.R_SPARC.PCPLT22	tag	28	elf.zig:3310	compiles here	
+std.elf.R_SPARC.PCPLT10	tag	29	elf.zig:3311	compiles here	
+std.elf.R_SPARC.@"10"	tag	30	elf.zig:3312	compiles here	
+std.elf.R_SPARC.@"11"	tag	31	elf.zig:3313	compiles here	
+std.elf.R_SPARC.@"64"	tag	32	elf.zig:3314	compiles here	
+std.elf.R_SPARC.OLO10	tag	33	elf.zig:3315	compiles here	
+std.elf.R_SPARC.HH22	tag	34	elf.zig:3316	compiles here	
+std.elf.R_SPARC.HM10	tag	35	elf.zig:3317	compiles here	
+std.elf.R_SPARC.LM22	tag	36	elf.zig:3318	compiles here	
+std.elf.R_SPARC.PC_HH22	tag	37	elf.zig:3319	compiles here	
+std.elf.R_SPARC.PC_HM10	tag	38	elf.zig:3320	compiles here	
+std.elf.R_SPARC.PC_LM22	tag	39	elf.zig:3321	compiles here	
+std.elf.R_SPARC.WDISP16	tag	40	elf.zig:3322	compiles here	
+std.elf.R_SPARC.WDISP19	tag	41	elf.zig:3323	compiles here	
+std.elf.R_SPARC.@"7"	tag	43	elf.zig:3324	compiles here	
+std.elf.R_SPARC.@"5"	tag	44	elf.zig:3325	compiles here	
+std.elf.R_SPARC.@"6"	tag	45	elf.zig:3326	compiles here	
+std.elf.R_SPARC.DISP64	tag	46	elf.zig:3327	compiles here	
+std.elf.R_SPARC.PLT64	tag	47	elf.zig:3328	compiles here	
+std.elf.R_SPARC.HIX22	tag	48	elf.zig:3329	compiles here	
+std.elf.R_SPARC.LOX10	tag	49	elf.zig:3330	compiles here	
+std.elf.R_SPARC.H44	tag	50	elf.zig:3331	compiles here	
+std.elf.R_SPARC.M44	tag	51	elf.zig:3332	compiles here	
+std.elf.R_SPARC.L44	tag	52	elf.zig:3333	compiles here	
+std.elf.R_SPARC.REGISTER	tag	53	elf.zig:3334	compiles here	
+std.elf.R_SPARC.UA64	tag	54	elf.zig:3335	compiles here	
+std.elf.R_SPARC.UA16	tag	55	elf.zig:3336	compiles here	
+std.elf.R_SPARC.TLS_GD_HI22	tag	56	elf.zig:3337	compiles here	
+std.elf.R_SPARC.TLS_GD_LO10	tag	57	elf.zig:3338	compiles here	
+std.elf.R_SPARC.TLS_GD_ADD	tag	58	elf.zig:3339	compiles here	
+std.elf.R_SPARC.TLS_GD_CALL	tag	59	elf.zig:3340	compiles here	
+std.elf.R_SPARC.TLS_LDM_HI22	tag	60	elf.zig:3341	compiles here	
+std.elf.R_SPARC.TLS_LDM_LO10	tag	61	elf.zig:3342	compiles here	
+std.elf.R_SPARC.TLS_LDM_ADD	tag	62	elf.zig:3343	compiles here	
+std.elf.R_SPARC.TLS_LDM_CALL	tag	63	elf.zig:3344	compiles here	
+std.elf.R_SPARC.TLS_LDO_HIX22	tag	64	elf.zig:3345	compiles here	
+std.elf.R_SPARC.TLS_LDO_LOX10	tag	65	elf.zig:3346	compiles here	
+std.elf.R_SPARC.TLS_LDO_ADD	tag	66	elf.zig:3347	compiles here	
+std.elf.R_SPARC.TLS_IE_HI22	tag	67	elf.zig:3348	compiles here	
+std.elf.R_SPARC.TLS_IE_LO10	tag	68	elf.zig:3349	compiles here	
+std.elf.R_SPARC.TLS_IE_LD	tag	69	elf.zig:3350	compiles here	
+std.elf.R_SPARC.TLS_IE_LDX	tag	70	elf.zig:3351	compiles here	
+std.elf.R_SPARC.TLS_IE_ADD	tag	71	elf.zig:3352	compiles here	
+std.elf.R_SPARC.TLS_LE_HIX22	tag	72	elf.zig:3353	compiles here	
+std.elf.R_SPARC.TLS_LE_LOX10	tag	73	elf.zig:3354	compiles here	
+std.elf.R_SPARC.TLS_DTPMOD32	tag	74	elf.zig:3355	compiles here	
+std.elf.R_SPARC.TLS_DTPMOD64	tag	75	elf.zig:3356	compiles here	
+std.elf.R_SPARC.TLS_DTPOFF32	tag	76	elf.zig:3357	compiles here	
+std.elf.R_SPARC.TLS_DTPOFF64	tag	77	elf.zig:3358	compiles here	
+std.elf.R_SPARC.TLS_TPOFF32	tag	78	elf.zig:3359	compiles here	
+std.elf.R_SPARC.TLS_TPOFF64	tag	79	elf.zig:3360	compiles here	
+std.elf.R_SPARC.GOTDATA_HIX22	tag	80	elf.zig:3361	compiles here	
+std.elf.R_SPARC.GOTDATA_LOX10	tag	81	elf.zig:3362	compiles here	
+std.elf.R_SPARC.GOTDATA_OP_HIX22	tag	82	elf.zig:3363	compiles here	
+std.elf.R_SPARC.GOTDATA_OP_LOX10	tag	83	elf.zig:3364	compiles here	
+std.elf.R_SPARC.GOTDATA_OP	tag	84	elf.zig:3365	compiles here	
+std.elf.R_SPARC.H34	tag	85	elf.zig:3366	compiles here	
+std.elf.R_SPARC.SIZE32	tag	86	elf.zig:3367	compiles here	
+std.elf.R_SPARC.SIZE64	tag	87	elf.zig:3368	compiles here	
+std.elf.R_SPARC.WDISP10	tag	88	elf.zig:3369	compiles here	
+std.elf.R_SPARC.IRELATIVE	tag	249	elf.zig:3370	compiles here	
+std.elf.R_SPARC._	tag		elf.zig:3371	compiles here	
+std.elf.ar_hdr	struct	elf.ar_hdr	elf.zig:3374	verified	
+std.elf.ar_hdr.ar_name	field	[16]u8	elf.zig:3376	verified	Member file name, sometimes / terminated.
+std.elf.ar_hdr.ar_date	field	[12]u8	elf.zig:3379	verified	File date, decimal seconds since Epoch.
+std.elf.ar_hdr.ar_uid	field	[6]u8	elf.zig:3382	verified	User ID, in ASCII format.
+std.elf.ar_hdr.ar_gid	field	[6]u8	elf.zig:3385	verified	Group ID, in ASCII format.
+std.elf.ar_hdr.ar_mode	field	[8]u8	elf.zig:3388	verified	File mode, in ASCII octal.
+std.elf.ar_hdr.ar_size	field	[10]u8	elf.zig:3391	verified	File size, in ASCII decimal.
+std.elf.ar_hdr.ar_fmag	field	[2]u8	elf.zig:3394	verified	Always contains ARFMAG.
+std.elf.ar_hdr.date	fn	fn date(self: ar_hdr) std.fmt.ParseIntError!u64	elf.zig:3396	verified	
+std.elf.ar_hdr.size	fn	fn size(self: ar_hdr) std.fmt.ParseIntError!u32	elf.zig:3401	verified	
+std.elf.ar_hdr.isStrtab	fn	fn isStrtab(self: ar_hdr) bool	elf.zig:3406	verified	
+std.elf.ar_hdr.isSymtab	fn	fn isSymtab(self: ar_hdr) bool	elf.zig:3410	verified	
+std.elf.ar_hdr.isSymtab64	fn	fn isSymtab64(self: ar_hdr) bool	elf.zig:3414	verified	
+std.elf.ar_hdr.isSymdef	fn	fn isSymdef(self: ar_hdr) bool	elf.zig:3418	verified	
+std.elf.ar_hdr.isSymdefSorted	fn	fn isSymdefSorted(self: ar_hdr) bool	elf.zig:3422	verified	
+std.elf.ar_hdr.name	fn	fn name(self: *const ar_hdr) ?[]const u8	elf.zig:3426	verified	
+std.elf.ar_hdr.nameOffset	fn	fn nameOffset(self: ar_hdr) std.fmt.ParseIntError!?u32	elf.zig:3433	verified	
+std.elf.ARMAG	const	*const [8:0]u8	elf.zig:3451	verified	String that begins an archive file.
+std.elf.ARMAG_THIN	const	*const [8:0]u8	elf.zig:3453	verified	String that begins a thin archive file.
+std.elf.ARFMAG	const	*const [2:0]u8	elf.zig:3455	verified	String in ar_fmag at the end of each header.
+std.elf.SYMNAME	const	*const [16]u8	elf.zig:3457	verified	32-bit symtab identifier
+std.elf.STRNAME	const	*const [16]u8	elf.zig:3459	verified	Strtab identifier
+std.elf.SYM64NAME	const	*const [16]u8	elf.zig:3461	verified	64-bit symtab identifier
+std.elf.SYMDEFNAME	const	*const [16]u8	elf.zig:3462	verified	
+std.elf.SYMDEFSORTEDNAME	const	*const [16]u8	elf.zig:3463	verified	
+std.elf.gnu_hash	struct	elf.gnu_hash	elf.zig:3465	verified	
+std.elf.gnu_hash.Header	struct	elf.gnu_hash.Header	elf.zig:3469	verified	
+std.elf.gnu_hash.Header.nbuckets	field	u32	elf.zig:3470	verified	
+std.elf.gnu_hash.Header.symoffset	field	u32	elf.zig:3471	verified	
+std.elf.gnu_hash.Header.bloom_size	field	u32	elf.zig:3472	verified	
+std.elf.gnu_hash.Header.bloom_shift	field	u32	elf.zig:3473	verified	
+std.elf.gnu_hash.ChainEntry	struct	elf.gnu_hash.ChainEntry	elf.zig:3476	verified	
+std.elf.gnu_hash.ChainEntry.end_of_chain	field	bool	elf.zig:3477	verified	
+std.elf.gnu_hash.ChainEntry.hash	field	u31	elf.zig:3479	verified	Contains the top bits of the hash value.
+std.elf.gnu_hash.calculate	fn	fn calculate(name: []const u8) u32	elf.zig:3483	verified	Calculate the hash value for a name
+std.elf.hash	struct	elf.hash	elf.zig:3506	verified	Things for the `SHT.HASH` section type.
+std.elf.hash.calculate	fn	fn calculate(name: []const u8) u32	elf.zig:3507	verified	
+std.elf.hash.Header32	struct	elf.hash.Header32	elf.zig:3530	verified	The header of a `SHT.HASH` section on most architectures.
+std.elf.hash.Header32.nbucket	field	u32	elf.zig:3531	verified	
+std.elf.hash.Header32.nchain	field	u32	elf.zig:3532	verified	
+std.elf.hash.Header64	struct	elf.hash.Header64	elf.zig:3540	verified	The header of a `SHT.HASH` section on alpha and s390x.
+std.elf.hash.Header64.nbucket	field	u64	elf.zig:3541	verified	
+std.elf.hash.Header64.nchain	field	u64	elf.zig:3542	verified	
+std.elf.EhdrFlags	union	elf.EhdrFlags	elf.zig:3546	verified	
+std.elf.EhdrFlags.int	field	u32	elf.zig:3547	verified	
+std.elf.EhdrFlags.loongarch	field	Loongarch	elf.zig:3548	verified	
+std.elf.EhdrFlags.sparc	field	Sparc	elf.zig:3549	verified	
+std.elf.EhdrFlags.Loongarch	struct	elf.EhdrFlags.Loongarch	elf.zig:3551	verified	
+std.elf.EhdrFlags.Loongarch.base_abi_modifier	field	BaseAbiModifier	elf.zig:3552	verified	
+std.elf.EhdrFlags.Loongarch.abi_extension	field	AbiExtension	elf.zig:3553	verified	
+std.elf.EhdrFlags.Loongarch.abi_version	field	u2	elf.zig:3554	verified	
+std.elf.EhdrFlags.Loongarch.reserved	field	u24	elf.zig:3555	verified	
+std.elf.EhdrFlags.Loongarch.BaseAbiModifier	enum	elf.EhdrFlags.Loongarch.BaseAbiModifier	elf.zig:3557	verified	
+std.elf.EhdrFlags.Loongarch.BaseAbiModifier.s	tag	1	elf.zig:3558	compiles here	
+std.elf.EhdrFlags.Loongarch.BaseAbiModifier.f	tag	2	elf.zig:3559	compiles here	
+std.elf.EhdrFlags.Loongarch.BaseAbiModifier.d	tag	3	elf.zig:3560	compiles here	
+std.elf.EhdrFlags.Loongarch.BaseAbiModifier._	tag		elf.zig:3561	compiles here	
+std.elf.EhdrFlags.Loongarch.AbiExtension	enum	elf.EhdrFlags.Loongarch.AbiExtension	elf.zig:3563	verified	
+std.elf.EhdrFlags.Loongarch.AbiExtension.base	tag	0	elf.zig:3563	compiles here	
+std.elf.EhdrFlags.Loongarch.AbiExtension._	tag		elf.zig:3563	compiles here	
+std.elf.EhdrFlags.Sparc	struct	elf.EhdrFlags.Sparc	elf.zig:3566	verified	
+std.elf.EhdrFlags.Sparc.mm	field	MemoryModel	elf.zig:3567	verified	
+std.elf.EhdrFlags.Sparc._reserved1	field	u6	elf.zig:3568	verified	
+std.elf.EhdrFlags.Sparc.ext	field	Extensions	elf.zig:3569	verified	
+std.elf.EhdrFlags.Sparc._reserved2	field	u8	elf.zig:3570	verified	
+std.elf.EhdrFlags.Sparc.MemoryModel	enum	elf.EhdrFlags.Sparc.MemoryModel	elf.zig:3572	verified	
+std.elf.EhdrFlags.Sparc.MemoryModel.tso	tag	0	elf.zig:3574	compiles here	Total Store Ordering
+std.elf.EhdrFlags.Sparc.MemoryModel.pso	tag	1	elf.zig:3576	compiles here	Partial Store Ordering
+std.elf.EhdrFlags.Sparc.MemoryModel.rmo	tag	2	elf.zig:3578	compiles here	Relaxed Memory Ordering
+std.elf.EhdrFlags.Sparc.Extensions	struct	elf.EhdrFlags.Sparc.Extensions	elf.zig:3581	verified	
+std.elf.EhdrFlags.Sparc.Extensions.@"32plus"	field	bool	elf.zig:3583	verified	Uses SPARC v8 ABI (w/ 32-bit pointers) on SPARC v9.
+std.elf.EhdrFlags.Sparc.Extensions.sun_us1	field	bool	elf.zig:3585	verified	Uses Sun UltraSPARC extensions.
+std.elf.EhdrFlags.Sparc.Extensions.hal_r1	field	bool	elf.zig:3587	verified	Uses HaL R1 extensions.
+std.elf.EhdrFlags.Sparc.Extensions.sun_us3	field	bool	elf.zig:3589	verified	Uses Sun UltraSPARC III extensions.
+std.elf.EhdrFlags.Sparc.Extensions._reserved	field	u11	elf.zig:3590	verified	
+std.elf.EhdrFlags.Sparc.Extensions.le_data	field	bool	elf.zig:3592	verified	Uses little endian data (SPARC v9+).
+std.elf.AT.NULL	resolved	0		verified	
+std.elf.AT.IGNORE	resolved	1		verified	
+std.elf.AT.EXECFD	resolved	2		verified	
+std.elf.AT.PHDR	resolved	3		verified	
+std.elf.AT.PHENT	resolved	4		verified	
+std.elf.AT.PHNUM	resolved	5		verified	
+std.elf.AT.PAGESZ	resolved	6		verified	
+std.elf.AT.BASE	resolved	7		verified	
+std.elf.AT.FLAGS	resolved	8		verified	
+std.elf.AT.ENTRY	resolved	9		verified	
+std.elf.AT.NOTELF	resolved	10		verified	
+std.elf.ElfN.Addr	resolved	u64		verified	
+std.elf.ElfN.Off	resolved	u64		verified	
+std.elf.ElfN.Ehdr	resolved	elf.Elf64.Ehdr		verified	
+std.elf.ElfN.Phdr	resolved	elf.Elf64.Phdr		verified	
+std.elf.ElfN.Shdr	resolved	elf.Elf64.Shdr		verified	
+std.elf.ElfN.Chdr	resolved	elf.Elf64.Chdr		verified	
+std.elf.ElfN.Sym	resolved	elf.Elf64.Sym		verified	
+std.elf.ElfN.Rel	resolved	elf.Elf64.Rel		verified	
+std.elf.ElfN.Rela	resolved	elf.Elf64.Rela		verified	
+std.elf.Auxv.a_type	resolved	u64		verified	
+std.elf.Auxv.a_un	resolved	elf.Elf64_auxv_t__union		verified	
+std.elf.Ehdr.e_ident	resolved	[16]u8		verified	
+std.elf.Ehdr.e_type	resolved	elf.ET		verified	
+std.elf.Ehdr.e_machine	resolved	elf.EM		verified	
+std.elf.Ehdr.e_version	resolved	u32		verified	
+std.elf.Ehdr.e_entry	resolved	u64		verified	
+std.elf.Ehdr.e_phoff	resolved	u64		verified	
+std.elf.Ehdr.e_shoff	resolved	u64		verified	
+std.elf.Ehdr.e_flags	resolved	u32		verified	
+std.elf.Ehdr.e_ehsize	resolved	u16		verified	
+std.elf.Ehdr.e_phentsize	resolved	u16		verified	
+std.elf.Ehdr.e_phnum	resolved	u16		verified	
+std.elf.Ehdr.e_shentsize	resolved	u16		verified	
+std.elf.Ehdr.e_shnum	resolved	u16		verified	
+std.elf.Ehdr.e_shstrndx	resolved	u16		verified	
+std.elf.Dyn.d_tag	resolved	i64		verified	
+std.elf.Dyn.d_val	resolved	u64		verified	
+std.elf.Rel.r_offset	resolved	u64		verified	
+std.elf.Rel.r_info	resolved	u64		verified	
+std.elf.Rel.r_sym	resolved	fn (elf.Elf64_Rel) callconv(.@"inline") u32		verified	
+std.elf.Rel.r_type	resolved	fn (elf.Elf64_Rel) callconv(.@"inline") u32		verified	
+std.elf.Rela.r_offset	resolved	u64		verified	
+std.elf.Rela.r_info	resolved	u64		verified	
+std.elf.Rela.r_addend	resolved	i64		verified	
+std.elf.Rela.r_sym	resolved	fn (elf.Elf64_Rela) callconv(.@"inline") u32		verified	
+std.elf.Rela.r_type	resolved	fn (elf.Elf64_Rela) callconv(.@"inline") u32		verified	
+std.elf.Shdr.sh_name	resolved	u32		verified	
+std.elf.Shdr.sh_type	resolved	u32		verified	
+std.elf.Shdr.sh_flags	resolved	u64		verified	
+std.elf.Shdr.sh_addr	resolved	u64		verified	
+std.elf.Shdr.sh_offset	resolved	u64		verified	
+std.elf.Shdr.sh_size	resolved	u64		verified	
+std.elf.Shdr.sh_link	resolved	u32		verified	
+std.elf.Shdr.sh_info	resolved	u32		verified	
+std.elf.Shdr.sh_addralign	resolved	u64		verified	
+std.elf.Shdr.sh_entsize	resolved	u64		verified	
+std.elf.Chdr.ch_type	resolved	elf.COMPRESS		verified	
+std.elf.Chdr.ch_reserved	resolved	u32		verified	
+std.elf.Chdr.ch_size	resolved	u64		verified	
+std.elf.Chdr.ch_addralign	resolved	u64		verified	
+std.elf.Sym.st_name	resolved	u32		verified	
+std.elf.Sym.st_info	resolved	u8		verified	
+std.elf.Sym.st_other	resolved	u8		verified	
+std.elf.Sym.st_shndx	resolved	u16		verified	
+std.elf.Sym.st_value	resolved	u64		verified	
+std.elf.Sym.st_size	resolved	u64		verified	
+std.elf.Sym.st_type	resolved	fn (elf.Elf64_Sym) callconv(.@"inline") u4		verified	
+std.elf.Sym.st_bind	resolved	fn (elf.Elf64_Sym) callconv(.@"inline") u4		verified	
+std.elf.Header.@"type"	resolved	elf.ET		verified	
+std.elf.Elf32.Ehdr.@"type"	resolved	elf.ET		verified	
+std.elf.Elf32.Phdr.@"type"	resolved	elf.PT		verified	
+std.elf.Elf32.Shdr.@"type"	resolved	elf.SHT		verified	
+std.elf.Elf32.Chdr.@"type"	resolved	elf.COMPRESS		verified	
+std.elf.Elf32.Sym.Info.@"type"	resolved	elf.STT		verified	
+std.elf.Elf32.Rel.Info.@"type"	resolved	u8		verified	
+std.elf.Elf32.Rela.Info.@"type"	resolved	u8		verified	
+std.elf.Elf32.Rela.Info.sym	resolved	u24		verified	
+std.elf.Elf64.Ehdr.@"type"	resolved	elf.ET		verified	
+std.elf.Elf64.Phdr.@"type"	resolved	elf.PT		verified	
+std.elf.Elf64.Shdr.@"type"	resolved	elf.SHT		verified	
+std.elf.Elf64.Chdr.@"type"	resolved	elf.COMPRESS		verified	
+std.elf.Elf64.Sym.Info.@"type"	resolved	elf.STT		verified	
+std.elf.Elf64.Sym.Info.bind	resolved	elf.STB		verified	
+std.elf.Elf64.Sym.Other.visibility	resolved	elf.STV		verified	
+std.elf.Elf64.Sym.Other.unused	resolved	u5		verified	
+std.elf.Elf64.Rel.Info.@"type"	resolved	u32		verified	
+std.elf.Elf64.Rela.Info.@"type"	resolved	u32		verified	
+std.elf.Elf64.Rela.Info.sym	resolved	u32		verified	

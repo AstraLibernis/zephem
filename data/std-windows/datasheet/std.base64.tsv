@@ -1,0 +1,36 @@
+path	kind	signature	source	status	summary
+std.base64	ns	base64	std.zig:66	verified	Base64 encoding/decoding as specified by [RFC 4648](https://datatracker.ietf.org/doc/html/rfc4648).
+std.base64.Error	const	error{InvalidCharacter,InvalidPadding,NoSpaceLeft}	base64.zig:11	verified	
+std.base64.Codecs	struct	base64.Codecs	base64.zig:20	verified	Base64 codecs
+std.base64.Codecs.alphabet_chars	field	[64]u8	base64.zig:21	verified	
+std.base64.Codecs.pad_char	field	?u8	base64.zig:22	verified	
+std.base64.Codecs.decoderWithIgnore	field	decoderWithIgnoreProto	base64.zig:23	verified	
+std.base64.Codecs.Encoder	field	Base64Encoder	base64.zig:24	verified	
+std.base64.Codecs.Decoder	field	Base64Decoder	base64.zig:25	verified	
+std.base64.standard_alphabet_chars	const	[64:0]u8	base64.zig:30	verified	The Base64 alphabet defined in [RFC 4648 section 4](https://datatracker.ietf.org/doc/html/rfc4648#section-4).
+std.base64.standard	const	base64.Codecs	base64.zig:37	verified	Standard Base64 codecs, with padding, as defined in [RFC 4648 section 4](https://datatracker.ietf.org/doc/html/rfc4648#section-4).
+std.base64.standard_no_pad	const	base64.Codecs	base64.zig:47	verified	Standard Base64 codecs, without padding, as defined in [RFC 4648 section 3.2](https://datatracker.ietf.org/doc/html/rfc4648#section-3.2).
+std.base64.url_safe_alphabet_chars	const	[64:0]u8	base64.zig:57	verified	The URL-safe Base64 alphabet defined in [RFC 4648 section 5](https://datatracker.ietf.org/doc/html/rfc4648#section-5).
+std.base64.url_safe	const	base64.Codecs	base64.zig:64	verified	URL-safe Base64 codecs, with padding, as defined in [RFC 4648 section 5](https://datatracker.ietf.org/doc/html/rfc4648#section-5).
+std.base64.url_safe_no_pad	const	base64.Codecs	base64.zig:74	verified	URL-safe Base64 codecs, without padding, as defined in [RFC 4648 section 3.2](https://datatracker.ietf.org/doc/html/rfc4648#section-3.2).
+std.base64.Base64Encoder	struct	base64.Base64Encoder	base64.zig:82	verified	
+std.base64.Base64Encoder.alphabet_chars	field	[64]u8	base64.zig:83	verified	
+std.base64.Base64Encoder.pad_char	field	?u8	base64.zig:84	verified	
+std.base64.Base64Encoder.init	fn	fn init(alphabet_chars: [64]u8, pad_char: ?u8) Base64Encoder	base64.zig:87	verified	A bunch of assertions, then simply pass the data right through.
+std.base64.Base64Encoder.calcSize	fn	fn calcSize(encoder: *const Base64Encoder, source_len: usize) usize	base64.zig:102	verified	Compute the encoded length
+std.base64.Base64Encoder.encodeWriter	fn	fn encodeWriter(encoder: *const Base64Encoder, dest: *std.Io.Writer, source: []const u8) !void	base64.zig:111	verified	
+std.base64.Base64Encoder.encode	fn	fn encode(encoder: *const Base64Encoder, dest: []u8, source: []const u8) []const u8	base64.zig:121	verified	dest.len must at least be what you get from ::calcSize.
+std.base64.Base64Decoder	struct	base64.Base64Decoder	base64.zig:167	verified	
+std.base64.Base64Decoder.char_to_index	field	[256]u8	base64.zig:173	verified	e.g.
+std.base64.Base64Decoder.fast_char_to_index	field	[4][256]u32	base64.zig:174	verified	
+std.base64.Base64Decoder.pad_char	field	?u8	base64.zig:175	verified	
+std.base64.Base64Decoder.init	fn	fn init(alphabet_chars: [64]u8, pad_char: ?u8) Base64Decoder	base64.zig:177	verified	
+std.base64.Base64Decoder.calcSizeUpperBound	fn	fn calcSizeUpperBound(decoder: *const Base64Decoder, source_len: usize) Error!usize	base64.zig:203	verified	Return the maximum possible decoded size for a given input length - The actual length may be less if the input includes padding.
+std.base64.Base64Decoder.calcSizeForSlice	fn	fn calcSizeForSlice(decoder: *const Base64Decoder, source: []const u8) Error!usize	base64.zig:217	verified	Return the exact decoded size for a slice.
+std.base64.Base64Decoder.decode	fn	fn decode(decoder: *const Base64Decoder, dest: []u8, source: []const u8) Error!void	base64.zig:230	verified	dest.len must be what you get from ::calcSize.
+std.base64.Base64DecoderWithIgnore	struct	base64.Base64DecoderWithIgnore	base64.zig:298	verified	
+std.base64.Base64DecoderWithIgnore.decoder	field	Base64Decoder	base64.zig:299	verified	
+std.base64.Base64DecoderWithIgnore.char_is_ignored	field	[256]bool	base64.zig:300	verified	
+std.base64.Base64DecoderWithIgnore.init	fn	fn init(alphabet_chars: [64]u8, pad_char: ?u8, ignore_chars: []const u8) Base64DecoderWithIgnore	base64.zig:302	verified	
+std.base64.Base64DecoderWithIgnore.calcSizeUpperBound	fn	fn calcSizeUpperBound(decoder_with_ignore: *const Base64DecoderWithIgnore, source_len: usize) usize	base64.zig:318	verified	Return the maximum possible decoded size for a given input length - The actual length may be less if the input includes padding or ignored characters.
+std.base64.Base64DecoderWithIgnore.decode	fn	fn decode(decoder_with_ignore: *const Base64DecoderWithIgnore, dest: []u8, source: []const u8) Error!usize	base64.zig:331	verified	Invalid characters that are not ignored result in error.InvalidCharacter.

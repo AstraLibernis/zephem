@@ -1,0 +1,40 @@
+path	kind	signature	source	status	summary
+std.Thread	ns	Thread	std.zig:34	verified	This struct represents a kernel thread.
+std.Thread.use_pthreads	const	false	Thread.zig:16	verified	
+std.Thread.impl	field	Impl	Thread.zig:29	verified	
+std.Thread.max_name_len	const	31	Thread.zig:31	verified	
+std.Thread.max_name_len.[linux]	const	15	Thread.zig:32	unchecked here	
+std.Thread.max_name_len.[windows]	const	31	Thread.zig:33	unchecked here	
+std.Thread.max_name_len.[driverkit,ios,maccatalyst,macos,tvos,visionos,watchos]	const	63	Thread.zig:34	unchecked here	
+std.Thread.max_name_len.[netbsd]	const	31	Thread.zig:35	unchecked here	
+std.Thread.max_name_len.[freebsd]	const	15	Thread.zig:36	unchecked here	
+std.Thread.max_name_len.[openbsd]	const	23	Thread.zig:37	unchecked here	
+std.Thread.max_name_len.[dragonfly]	const	1023	Thread.zig:38	unchecked here	
+std.Thread.max_name_len.[illumos]	const	31	Thread.zig:39	unchecked here	
+std.Thread.max_name_len.[serenity]	const	63	Thread.zig:41	unchecked here	
+std.Thread.max_name_len.[else]	const	0	Thread.zig:42	unchecked here	
+std.Thread.SetNameError	const	error{AccessDenied,AntivirusInterference,BadPathName,BrokenPipe,Canceled,DeviceBusy,DiskQuota,FileBusy,FileLocksUnsupported,FileNotFound,FileTooBig,InputOutput,InvalidAddress,InvalidFileDescriptor,InvalidWtf8,IsDir,LockViolation,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotOpenForWriting,OperationUnsupported,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ReadOnlyFileSystem,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,Unsupported,UnsupportedFeature,WouldBlock}	Thread.zig:45	verified	
+std.Thread.setName	fn	fn setName(self: Thread, io: Io, name: []const u8) SetNameError!void	Thread.zig:52	verified	
+std.Thread.GetNameError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,ConnectionResetByPeer,DeviceBusy,FileBusy,FileLocksUnsupported,FileNotFound,FileTooBig,InputOutput,InvalidAddress,InvalidFileDescriptor,IsDir,LockViolation,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotOpenForReading,OperationUnsupported,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ReadOnlyFileSystem,SocketUnconnected,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,Unsupported,UnsupportedFeature,WouldBlock}	Thread.zig:152	verified	
+std.Thread.getName	fn	fn getName(self: Thread, buffer_ptr: *[max_name_len:0]u8) GetNameError!?[]const u8	Thread.zig:159	verified	On Windows, the result is encoded as [WTF-8](https://wtf-8.codeberg.page/).
+std.Thread.Id	const	u32	Thread.zig:262	verified	Represents an ID per thread guaranteed to be unique only within a process.
+std.Thread.Id.[linux,dragonfly,netbsd,freebsd,openbsd,haiku,wasi,serenity]	alias	= u32	Thread.zig:271	unchecked here	
+std.Thread.Id.[driverkit,ios,maccatalyst,macos,tvos,visionos,watchos]	alias	= u64	Thread.zig:272	unchecked here	
+std.Thread.Id.[windows]	alias	= std.os.windows.DWORD	Thread.zig:273	unchecked here	
+std.Thread.Id.[else]	alias	= usize	Thread.zig:274	unchecked here	
+std.Thread.getCurrentId	fn	fn getCurrentId() Id	Thread.zig:279	verified	Returns the platform ID of the callers thread.
+std.Thread.CpuCountError	const	error{PermissionDenied,SystemResources,Unexpected,Unsupported}	Thread.zig:283	verified	
+std.Thread.getCpuCount	fn	fn getCpuCount() CpuCountError!usize	Thread.zig:293	verified	Returns the platforms view on the number of logical CPU cores available.
+std.Thread.SpawnConfig	struct	Thread.SpawnConfig	Thread.zig:298	verified	Configuration options for hints on how to spawn threads.
+std.Thread.SpawnConfig.stack_size	field	usize	Thread.zig:303	verified	Size in bytes of the Thread's stack
+std.Thread.SpawnConfig.allocator	field	?std.mem.Allocator	Thread.zig:305	verified	The allocator to be used to allocate memory for the to-be-spawned thread
+std.Thread.SpawnConfig.default_stack_size	const	16777216	Thread.zig:307	verified	
+std.Thread.SpawnError	const	error{LockedMemoryLimitExceeded,OutOfMemory,SystemResources,ThreadQuotaExceeded,Unexpected}	Thread.zig:310	verified	
+std.Thread.spawn	fn	fn spawn(config: SpawnConfig, comptime function: anytype, args: anytype) SpawnError!Thread	Thread.zig:344	verified	Spawns a new thread which executes `function` using `args` and returns a handle to the spawned thread.
+std.Thread.Handle	alias	= Impl.ThreadHandle	Thread.zig:355	verified	Represents a kernel thread handle.
+std.Thread.getHandle	fn	fn getHandle(self: Thread) Handle	Thread.zig:358	verified	Returns the handle of this thread
+std.Thread.detach	fn	fn detach(self: Thread) void	Thread.zig:364	verified	Release the obligation of the caller to call `join()` and have the thread clean up its own resources on completion.
+std.Thread.join	fn	fn join(self: Thread) void	Thread.zig:370	verified	Waits for the thread to complete, then deallocates any resources created on `spawn()`.
+std.Thread.YieldError	const	error{SystemCannotYield}	Thread.zig:374	verified	
+std.Thread.yield	fn	fn yield() YieldError!void	Thread.zig:380	verified	Yields the current thread potentially allowing other threads to run.
+std.Thread.maybeAttachSignalStack	fn	fn maybeAttachSignalStack() void	Thread.zig:1744	verified	Configures the per-thread alternative signal stack requested by `std.options.signal_stack_size`.

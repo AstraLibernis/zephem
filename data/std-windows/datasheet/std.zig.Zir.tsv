@@ -1,0 +1,1366 @@
+path	kind	signature	source	status	summary
+std.zig.Zir.instructions	field	std.MultiArrayList(Inst).Slice	zig/Zir.zig:26	verified	
+std.zig.Zir.string_bytes	field	[]u8	zig/Zir.zig:33	verified	In order to store references to strings in fewer bytes, we copy all string bytes into here.
+std.zig.Zir.extra	field	[]u32	zig/Zir.zig:36	verified	The meaning of this data is determined by `Inst.Tag` value.
+std.zig.Zir.Header	struct	zig.Zir.Header	zig/Zir.zig:39	verified	The data stored at byte offset 0 when ZIR is stored in a file.
+std.zig.Zir.Header.instructions_len	field	u32	zig/Zir.zig:40	verified	
+std.zig.Zir.Header.string_bytes_len	field	u32	zig/Zir.zig:41	verified	
+std.zig.Zir.Header.extra_len	field	u32	zig/Zir.zig:42	verified	
+std.zig.Zir.Header.unused	field	u32	zig/Zir.zig:47	verified	We could leave this as padding, however it triggers a Valgrind warning because we read and write undefined bytes to the file system.
+std.zig.Zir.Header.stat_inode	field	Io.File.INode	zig/Zir.zig:48	verified	
+std.zig.Zir.Header.stat_size	field	u64	zig/Zir.zig:49	verified	
+std.zig.Zir.Header.stat_mtime	field	i128	zig/Zir.zig:50	verified	
+std.zig.Zir.ExtraIndex	enum	zig.Zir.ExtraIndex	zig/Zir.zig:53	verified	
+std.zig.Zir.ExtraIndex.compile_errors	tag		zig/Zir.zig:56	compiles here	If this is 0, no compile errors.
+std.zig.Zir.ExtraIndex.imports	tag		zig/Zir.zig:59	compiles here	If this is 0, this file contains no imports.
+std.zig.Zir.ExtraIndex._	tag		zig/Zir.zig:61	compiles here	
+std.zig.Zir.extraData	fn	fn extraData(code: Zir, comptime T: type, index: usize) ExtraData(T)	zig/Zir.zig:70	verified	Returns the requested data, as well as the new index which is at the start of the trailers for the object.
+std.zig.Zir.NullTerminatedString	enum	zig.Zir.NullTerminatedString	zig/Zir.zig:114	verified	
+std.zig.Zir.NullTerminatedString.empty	tag	0	zig/Zir.zig:115	compiles here	
+std.zig.Zir.NullTerminatedString._	tag		zig/Zir.zig:116	compiles here	
+std.zig.Zir.nullTerminatedString	fn	fn nullTerminatedString(code: Zir, index: NullTerminatedString) [:0]const u8	zig/Zir.zig:120	verified	Given an index into `string_bytes` returns the null-terminated string found there.
+std.zig.Zir.refSlice	fn	fn refSlice(code: Zir, start: usize, len: usize) []Inst.Ref	zig/Zir.zig:125	verified	
+std.zig.Zir.bodySlice	fn	fn bodySlice(zir: Zir, start: usize, len: usize) []Inst.Index	zig/Zir.zig:129	verified	
+std.zig.Zir.hasCompileErrors	fn	fn hasCompileErrors(code: Zir) bool	zig/Zir.zig:133	verified	
+std.zig.Zir.loweringFailed	fn	fn loweringFailed(code: Zir) bool	zig/Zir.zig:142	verified	
+std.zig.Zir.deinit	fn	fn deinit(code: *Zir, gpa: Allocator) void	zig/Zir.zig:151	verified	
+std.zig.Zir.Inst	struct	zig.Zir.Inst	zig/Zir.zig:161	verified	These are untyped instructions generated from an Abstract Syntax Tree.
+std.zig.Zir.Inst.tag	field	Tag	zig/Zir.zig:162	verified	
+std.zig.Zir.Inst.data	field	Data	zig/Zir.zig:163	verified	
+std.zig.Zir.Inst.Tag	enum	zig.Zir.Inst.Tag	zig/Zir.zig:167	verified	These names are used directly as the instruction names in the text format.
+std.zig.Zir.Inst.Tag.add	tag		zig/Zir.zig:170	compiles here	Arithmetic addition, asserts no integer overflow.
+std.zig.Zir.Inst.Tag.addwrap	tag		zig/Zir.zig:173	compiles here	Twos complement wrapping integer addition.
+std.zig.Zir.Inst.Tag.add_sat	tag		zig/Zir.zig:176	compiles here	Saturating addition.
+std.zig.Zir.Inst.Tag.add_unsafe	tag		zig/Zir.zig:178	compiles here	The same as `add` except no safety check.
+std.zig.Zir.Inst.Tag.sub	tag		zig/Zir.zig:181	compiles here	Arithmetic subtraction.
+std.zig.Zir.Inst.Tag.subwrap	tag		zig/Zir.zig:184	compiles here	Twos complement wrapping integer subtraction.
+std.zig.Zir.Inst.Tag.sub_sat	tag		zig/Zir.zig:187	compiles here	Saturating subtraction.
+std.zig.Zir.Inst.Tag.mul	tag		zig/Zir.zig:190	compiles here	Arithmetic multiplication.
+std.zig.Zir.Inst.Tag.mulwrap	tag		zig/Zir.zig:193	compiles here	Twos complement wrapping integer multiplication.
+std.zig.Zir.Inst.Tag.mul_sat	tag		zig/Zir.zig:196	compiles here	Saturating multiplication.
+std.zig.Zir.Inst.Tag.div_exact	tag		zig/Zir.zig:199	compiles here	Implements the `@divExact` builtin.
+std.zig.Zir.Inst.Tag.div_floor	tag		zig/Zir.zig:202	compiles here	Implements the `@divFloor` builtin.
+std.zig.Zir.Inst.Tag.div_ceil	tag		zig/Zir.zig:205	compiles here	Implements the `@divCeil` builtin.
+std.zig.Zir.Inst.Tag.div_trunc	tag		zig/Zir.zig:208	compiles here	Implements the `@divTrunc` builtin.
+std.zig.Zir.Inst.Tag.mod	tag		zig/Zir.zig:211	compiles here	Implements the `@mod` builtin.
+std.zig.Zir.Inst.Tag.rem	tag		zig/Zir.zig:214	compiles here	Implements the `@rem` builtin.
+std.zig.Zir.Inst.Tag.mod_rem	tag		zig/Zir.zig:219	compiles here	Ambiguously remainder division or modulus.
+std.zig.Zir.Inst.Tag.shl	tag		zig/Zir.zig:222	compiles here	Integer shift-left.
+std.zig.Zir.Inst.Tag.shl_exact	tag		zig/Zir.zig:225	compiles here	Implements the `@shlExact` builtin.
+std.zig.Zir.Inst.Tag.shl_sat	tag		zig/Zir.zig:228	compiles here	Saturating shift-left.
+std.zig.Zir.Inst.Tag.shr	tag		zig/Zir.zig:232	compiles here	Integer shift-right.
+std.zig.Zir.Inst.Tag.shr_exact	tag		zig/Zir.zig:235	compiles here	Implements the `@shrExact` builtin.
+std.zig.Zir.Inst.Tag.param	tag		zig/Zir.zig:244	compiles here	Declares a parameter of the current function.
+std.zig.Zir.Inst.Tag.param_comptime	tag		zig/Zir.zig:246	compiles here	Same as `param` except the parameter is marked comptime.
+std.zig.Zir.Inst.Tag.param_anytype	tag		zig/Zir.zig:249	compiles here	Same as `param` except the parameter is marked anytype.
+std.zig.Zir.Inst.Tag.param_anytype_comptime	tag		zig/Zir.zig:252	compiles here	Same as `param` except the parameter is marked both comptime and anytype.
+std.zig.Zir.Inst.Tag.array_cat	tag		zig/Zir.zig:255	compiles here	Array concatenation.
+std.zig.Zir.Inst.Tag.array_type	tag		zig/Zir.zig:258	compiles here	`[N]T` syntax.
+std.zig.Zir.Inst.Tag.array_type_sentinel	tag		zig/Zir.zig:261	compiles here	`[N:S]T` syntax.
+std.zig.Zir.Inst.Tag.reify_int	tag		zig/Zir.zig:265	compiles here	`@Int` builtin.
+std.zig.Zir.Inst.Tag.vector_type	tag		zig/Zir.zig:269	compiles here	`@Vector` builtin.
+std.zig.Zir.Inst.Tag.elem_type	tag		zig/Zir.zig:274	compiles here	Given a pointer type, returns its element type.
+std.zig.Zir.Inst.Tag.indexable_ptr_elem_type	tag		zig/Zir.zig:278	compiles here	Given an indexable pointer (slice, many-ptr, single-ptr-to-array), returns its element type.
+std.zig.Zir.Inst.Tag.splat_op_result_ty	tag		zig/Zir.zig:285	compiles here	Given a vector or array type, strips off any error unions or optionals layered on top and returns its element type.
+std.zig.Zir.Inst.Tag.from_backing_int_arg_ty	tag		zig/Zir.zig:293	compiles here	Given a type, strips away any error unions or optionals stacked on top, validates it for usage with `@fromBackingInt` and returns its backing integer type.
+std.zig.Zir.Inst.Tag.indexable_ptr_len	tag		zig/Zir.zig:298	compiles here	Given a pointer to an indexable object, returns the len property.
+std.zig.Zir.Inst.Tag.anyframe_type	tag		zig/Zir.zig:301	compiles here	Create a `anyframe->T` type.
+std.zig.Zir.Inst.Tag.as_node	tag		zig/Zir.zig:304	compiles here	Type coercion to the function's return type.
+std.zig.Zir.Inst.Tag.as_shift_operand	tag		zig/Zir.zig:306	compiles here	Same as `as_node` but ignores runtime to comptime int error.
+std.zig.Zir.Inst.Tag.bit_and	tag		zig/Zir.zig:308	compiles here	Bitwise AND.
+std.zig.Zir.Inst.Tag.bitcast	tag		zig/Zir.zig:311	compiles here	Reinterpret the memory representation of a value as a different type.
+std.zig.Zir.Inst.Tag.bit_not	tag		zig/Zir.zig:314	compiles here	Bitwise NOT.
+std.zig.Zir.Inst.Tag.bit_or	tag		zig/Zir.zig:316	compiles here	Bitwise OR.
+std.zig.Zir.Inst.Tag.block	tag		zig/Zir.zig:319	compiles here	A labeled block of code, which can return a value.
+std.zig.Zir.Inst.Tag.block_comptime	tag		zig/Zir.zig:323	compiles here	Like `block`, but forces full evaluation of its contents at compile-time.
+std.zig.Zir.Inst.Tag.block_inline	tag		zig/Zir.zig:328	compiles here	A list of instructions which are analyzed in the parent context, without generating a runtime block.
+std.zig.Zir.Inst.Tag.declaration	tag		zig/Zir.zig:334	compiles here	This instruction may only ever appear in the list of declarations for a namespace type, e.g.
+std.zig.Zir.Inst.Tag.suspend_block	tag		zig/Zir.zig:337	compiles here	Implements `suspend {...}`.
+std.zig.Zir.Inst.Tag.bool_not	tag		zig/Zir.zig:340	compiles here	Boolean NOT.
+std.zig.Zir.Inst.Tag.bool_br_and	tag		zig/Zir.zig:344	compiles here	Short-circuiting boolean `and`.
+std.zig.Zir.Inst.Tag.bool_br_or	tag		zig/Zir.zig:348	compiles here	Short-circuiting boolean `or`.
+std.zig.Zir.Inst.Tag.@"break"	tag		zig/Zir.zig:352	compiles here	Return a value from a block.
+std.zig.Zir.Inst.Tag.break_inline	tag		zig/Zir.zig:358	compiles here	Return a value from a block.
+std.zig.Zir.Inst.Tag.switch_continue	tag		zig/Zir.zig:362	compiles here	Branch from within a switch case to the case specified by the operand.
+std.zig.Zir.Inst.Tag.check_comptime_control_flow	tag		zig/Zir.zig:365	compiles here	Checks that comptime control flow does not happen inside a runtime block.
+std.zig.Zir.Inst.Tag.call	tag		zig/Zir.zig:369	compiles here	Function call.
+std.zig.Zir.Inst.Tag.field_call	tag		zig/Zir.zig:377	compiles here	Function call using `a.b()` syntax.
+std.zig.Zir.Inst.Tag.builtin_call	tag		zig/Zir.zig:381	compiles here	Implements the `@call` builtin.
+std.zig.Zir.Inst.Tag.cmp_lt	tag		zig/Zir.zig:384	compiles here	`<` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.cmp_lte	tag		zig/Zir.zig:387	compiles here	`<=` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.cmp_eq	tag		zig/Zir.zig:390	compiles here	`==` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.cmp_gte	tag		zig/Zir.zig:393	compiles here	`>=` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.cmp_gt	tag		zig/Zir.zig:396	compiles here	`>` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.cmp_neq	tag		zig/Zir.zig:399	compiles here	`!=` Uses the `pl_node` union field.
+std.zig.Zir.Inst.Tag.condbr	tag		zig/Zir.zig:403	compiles here	Conditional branch.
+std.zig.Zir.Inst.Tag.condbr_inline	tag		zig/Zir.zig:407	compiles here	Same as `condbr`, except the condition is coerced to a comptime value, and only the taken branch is analyzed.
+std.zig.Zir.Inst.Tag.@"try"	tag		zig/Zir.zig:416	compiles here	Given an operand which is an error union, splits control flow.
+std.zig.Zir.Inst.Tag.try_ptr	tag		zig/Zir.zig:418	compiles here	Same as `try` except the operand is a pointer and the result is a pointer.
+std.zig.Zir.Inst.Tag.error_set_decl	tag		zig/Zir.zig:421	compiles here	An error set type definition.
+std.zig.Zir.Inst.Tag.dbg_stmt	tag		zig/Zir.zig:425	compiles here	Declares the beginning of a statement.
+std.zig.Zir.Inst.Tag.dbg_var_ptr	tag		zig/Zir.zig:430	compiles here	Marks a variable declaration.
+std.zig.Zir.Inst.Tag.dbg_var_val	tag		zig/Zir.zig:433	compiles here	Same as `dbg_var_ptr` but the local is always a const and the operand is the local's value.
+std.zig.Zir.Inst.Tag.decl_ref	tag		zig/Zir.zig:437	compiles here	Uses a name to identify a Decl and takes a pointer to it.
+std.zig.Zir.Inst.Tag.decl_val	tag		zig/Zir.zig:440	compiles here	Uses a name to identify a Decl and uses it as a value.
+std.zig.Zir.Inst.Tag.load	tag		zig/Zir.zig:443	compiles here	Load the value from a pointer.
+std.zig.Zir.Inst.Tag.div	tag		zig/Zir.zig:446	compiles here	Arithmetic division.
+std.zig.Zir.Inst.Tag.elem_ptr_node	tag		zig/Zir.zig:450	compiles here	Given a pointer to an array, slice, or pointer, returns a pointer to the element at the provided index.
+std.zig.Zir.Inst.Tag.elem_ptr	tag		zig/Zir.zig:455	compiles here	Same as `elem_ptr_node` but used only for for loop.
+std.zig.Zir.Inst.Tag.elem_ptr_load	tag		zig/Zir.zig:460	compiles here	Given a pointer to an array, slice, or pointer, loads the element at the provided index.
+std.zig.Zir.Inst.Tag.elem_val	tag		zig/Zir.zig:468	compiles here	Given an array, slice, or pointer, returns the element at the provided index.
+std.zig.Zir.Inst.Tag.elem_val_imm	tag		zig/Zir.zig:472	compiles here	Same as `elem_val` but takes the index as an immediate value.
+std.zig.Zir.Inst.Tag.ensure_result_used	tag		zig/Zir.zig:475	compiles here	Emits a compile error if the operand is not `void`.
+std.zig.Zir.Inst.Tag.ensure_result_non_error	tag		zig/Zir.zig:478	compiles here	Emits a compile error if an error is ignored.
+std.zig.Zir.Inst.Tag.ensure_err_union_payload_void	tag		zig/Zir.zig:480	compiles here	Emits a compile error error union payload is not void.
+std.zig.Zir.Inst.Tag.error_union_type	tag		zig/Zir.zig:483	compiles here	Create a `E!T` type.
+std.zig.Zir.Inst.Tag.error_value	tag		zig/Zir.zig:485	compiles here	`error.Foo` syntax.
+std.zig.Zir.Inst.Tag.@"export"	tag		zig/Zir.zig:488	compiles here	Implements the `@export` builtin function.
+std.zig.Zir.Inst.Tag.field_ptr	tag		zig/Zir.zig:492	compiles here	Given a pointer to a struct or object that contains virtual fields, returns a pointer to the named field.
+std.zig.Zir.Inst.Tag.field_ptr_load	tag		zig/Zir.zig:501	compiles here	Given a pointer to a struct or object that contains virtual fields, loads from the named field.
+std.zig.Zir.Inst.Tag.field_ptr_named	tag		zig/Zir.zig:505	compiles here	Given a pointer to a struct or object that contains virtual fields, returns a pointer to the named field.
+std.zig.Zir.Inst.Tag.field_ptr_named_load	tag		zig/Zir.zig:512	compiles here	Given a pointer to a struct or object that contains virtual fields, loads from the named field.
+std.zig.Zir.Inst.Tag.func	tag		zig/Zir.zig:516	compiles here	Returns a function type, or a function instance, depending on whether the body_len is 0.
+std.zig.Zir.Inst.Tag.func_inferred	tag		zig/Zir.zig:518	compiles here	Same as `func` but has an inferred error set.
+std.zig.Zir.Inst.Tag.func_fancy	tag		zig/Zir.zig:522	compiles here	Represents a function declaration or function prototype, depending on whether body_len is 0.
+std.zig.Zir.Inst.Tag.import	tag		zig/Zir.zig:525	compiles here	Implements the `@import` builtin.
+std.zig.Zir.Inst.Tag.int	tag		zig/Zir.zig:527	compiles here	Integer literal that fits in a u64.
+std.zig.Zir.Inst.Tag.int_big	tag		zig/Zir.zig:529	compiles here	Arbitrary sized integer literal.
+std.zig.Zir.Inst.Tag.float	tag		zig/Zir.zig:531	compiles here	A float literal that fits in a f64.
+std.zig.Zir.Inst.Tag.float128	tag		zig/Zir.zig:534	compiles here	A float literal that fits in a f128.
+std.zig.Zir.Inst.Tag.int_type	tag		zig/Zir.zig:537	compiles here	Make an integer type out of signedness and bit count.
+std.zig.Zir.Inst.Tag.is_non_null	tag		zig/Zir.zig:540	compiles here	Return a boolean false if an optional is null.
+std.zig.Zir.Inst.Tag.is_non_null_ptr	tag		zig/Zir.zig:543	compiles here	Return a boolean false if an optional is null.
+std.zig.Zir.Inst.Tag.is_non_err	tag		zig/Zir.zig:546	compiles here	Return a boolean false if value is an error Uses the `un_node` field.
+std.zig.Zir.Inst.Tag.is_non_err_ptr	tag		zig/Zir.zig:549	compiles here	Return a boolean false if dereferenced pointer is an error Uses the `un_node` field.
+std.zig.Zir.Inst.Tag.ret_is_non_err	tag		zig/Zir.zig:552	compiles here	Same as `is_non_er` but doesn't validate that the type can be an error.
+std.zig.Zir.Inst.Tag.loop	tag		zig/Zir.zig:559	compiles here	A labeled block of code that loops forever.
+std.zig.Zir.Inst.Tag.repeat	tag		zig/Zir.zig:562	compiles here	Sends runtime control flow back to the beginning of the current block.
+std.zig.Zir.Inst.Tag.repeat_inline	tag		zig/Zir.zig:565	compiles here	Sends comptime control flow back to the beginning of the current block.
+std.zig.Zir.Inst.Tag.for_len	tag		zig/Zir.zig:576	compiles here	Asserts that all the lengths provided match.
+std.zig.Zir.Inst.Tag.merge_error_sets	tag		zig/Zir.zig:579	compiles here	Merge two error sets into one, `E1 || E2`.
+std.zig.Zir.Inst.Tag.ref	tag		zig/Zir.zig:586	compiles here	Turns an R-Value into a const L-Value.
+std.zig.Zir.Inst.Tag.deref	tag		zig/Zir.zig:590	compiles here	Implements the dereference operator (`.*`).
+std.zig.Zir.Inst.Tag.ref_deref	tag		zig/Zir.zig:595	compiles here	Emitted when a dereference (`.*`) with a reference result location occurs.
+std.zig.Zir.Inst.Tag.ret_node	tag		zig/Zir.zig:600	compiles here	Sends control flow back to the function's callee.
+std.zig.Zir.Inst.Tag.ret_load	tag		zig/Zir.zig:605	compiles here	Sends control flow back to the function's callee.
+std.zig.Zir.Inst.Tag.ret_implicit	tag		zig/Zir.zig:610	compiles here	Sends control flow back to the function's callee.
+std.zig.Zir.Inst.Tag.ret_err_value	tag		zig/Zir.zig:616	compiles here	Sends control flow back to the function's callee.
+std.zig.Zir.Inst.Tag.ret_ptr	tag		zig/Zir.zig:619	compiles here	Obtains a pointer to the return value.
+std.zig.Zir.Inst.Tag.ret_type	tag		zig/Zir.zig:622	compiles here	Obtains the return type of the in-scope function.
+std.zig.Zir.Inst.Tag.ptr_type	tag		zig/Zir.zig:625	compiles here	Create a pointer type which can have a sentinel, alignment, address space, and/or bit range.
+std.zig.Zir.Inst.Tag.slice_start	tag		zig/Zir.zig:629	compiles here	Slice operation `lhs[rhs..]`.
+std.zig.Zir.Inst.Tag.slice_end	tag		zig/Zir.zig:633	compiles here	Slice operation `array_ptr[start..end]`.
+std.zig.Zir.Inst.Tag.slice_sentinel	tag		zig/Zir.zig:637	compiles here	Slice operation `array_ptr[start..end:sentinel]`.
+std.zig.Zir.Inst.Tag.slice_length	tag		zig/Zir.zig:641	compiles here	Slice operation `array_ptr[start..][0..len]`.
+std.zig.Zir.Inst.Tag.slice_sentinel_ty	tag		zig/Zir.zig:645	compiles here	Given a value which is a pointer to the LHS of a slice operation, return the sentinel type, used as the result type of the slice sentinel (i.e.
+std.zig.Zir.Inst.Tag.store_node	tag		zig/Zir.zig:648	compiles here	Same as `store` except provides a source location.
+std.zig.Zir.Inst.Tag.store_to_inferred_ptr	tag		zig/Zir.zig:652	compiles here	Same as `store_node` but the type of the value being stored will be used to infer the pointer type of an `alloc_inferred`.
+std.zig.Zir.Inst.Tag.str	tag		zig/Zir.zig:655	compiles here	String Literal.
+std.zig.Zir.Inst.Tag.negate	tag		zig/Zir.zig:659	compiles here	Arithmetic negation.
+std.zig.Zir.Inst.Tag.negate_wrap	tag		zig/Zir.zig:663	compiles here	Twos complement wrapping integer negation.
+std.zig.Zir.Inst.Tag.typeof	tag		zig/Zir.zig:666	compiles here	Returns the type of a value.
+std.zig.Zir.Inst.Tag.typeof_builtin	tag		zig/Zir.zig:669	compiles here	Implements `@TypeOf` for one operand.
+std.zig.Zir.Inst.Tag.typeof_log2_int_type	tag		zig/Zir.zig:673	compiles here	Given a value, look at the type of it, which must be an integer type.
+std.zig.Zir.Inst.Tag.@"unreachable"	tag		zig/Zir.zig:676	compiles here	Asserts control-flow will not reach this instruction (`unreachable`).
+std.zig.Zir.Inst.Tag.xor	tag		zig/Zir.zig:679	compiles here	Bitwise XOR.
+std.zig.Zir.Inst.Tag.optional_type	tag		zig/Zir.zig:682	compiles here	Create an optional type '?T' Uses the `un_node` field.
+std.zig.Zir.Inst.Tag.optional_payload_safe	tag		zig/Zir.zig:687	compiles here	?T => T with safety.
+std.zig.Zir.Inst.Tag.optional_payload_unsafe	tag		zig/Zir.zig:691	compiles here	?T => T without safety.
+std.zig.Zir.Inst.Tag.optional_payload_safe_ptr	tag		zig/Zir.zig:696	compiles here	*?T => *T with safety.
+std.zig.Zir.Inst.Tag.optional_payload_unsafe_ptr	tag		zig/Zir.zig:701	compiles here	*?T => *T without safety.
+std.zig.Zir.Inst.Tag.err_union_payload_unsafe	tag		zig/Zir.zig:705	compiles here	E!T => T without safety.
+std.zig.Zir.Inst.Tag.err_union_payload_unsafe_ptr	tag		zig/Zir.zig:710	compiles here	*E!T => *T without safety.
+std.zig.Zir.Inst.Tag.err_union_code	tag		zig/Zir.zig:714	compiles here	E!T => E without safety.
+std.zig.Zir.Inst.Tag.err_union_code_ptr	tag		zig/Zir.zig:718	compiles here	*E!T => E without safety.
+std.zig.Zir.Inst.Tag.enum_literal	tag		zig/Zir.zig:720	compiles here	An enum literal.
+std.zig.Zir.Inst.Tag.decl_literal	tag		zig/Zir.zig:724	compiles here	A decl literal.
+std.zig.Zir.Inst.Tag.decl_literal_no_coerce	tag		zig/Zir.zig:728	compiles here	The same as `decl_literal`, but the coercion is omitted.
+std.zig.Zir.Inst.Tag.switch_block	tag		zig/Zir.zig:731	compiles here	A switch expression.
+std.zig.Zir.Inst.Tag.switch_block_ref	tag		zig/Zir.zig:734	compiles here	A switch expression.
+std.zig.Zir.Inst.Tag.switch_block_err_union	tag		zig/Zir.zig:739	compiles here	A switch on an error union: - `eu catch |err| switch (err) {...}`, AST node is the `catch`.
+std.zig.Zir.Inst.Tag.validate_destructure	tag		zig/Zir.zig:742	compiles here	Check that the operand's type is an array or tuple with the given number of elements.
+std.zig.Zir.Inst.Tag.field_type_ref	tag		zig/Zir.zig:745	compiles here	Given a struct or union, and a field name as a Ref, returns the field type.
+std.zig.Zir.Inst.Tag.opt_eu_base_ptr_init	tag		zig/Zir.zig:750	compiles here	Given a pointer, initializes all error unions and optionals in the pointee to payloads, returning the base payload pointer.
+std.zig.Zir.Inst.Tag.coerce_ptr_elem_ty	tag		zig/Zir.zig:756	compiles here	Coerce a given value such that when a reference is taken, the resulting pointer will be coercible to the given type.
+std.zig.Zir.Inst.Tag.validate_ref_ty	tag		zig/Zir.zig:760	compiles here	Given a type, validate that it is a pointer type suitable for return from the address-of operator.
+std.zig.Zir.Inst.Tag.validate_const	tag		zig/Zir.zig:766	compiles here	Given a value, check whether it is a valid local constant in this scope.
+std.zig.Zir.Inst.Tag.struct_init_empty	tag		zig/Zir.zig:772	compiles here	A struct literal with a specified explicit type, with no fields.
+std.zig.Zir.Inst.Tag.struct_init_empty_result	tag		zig/Zir.zig:775	compiles here	An anonymous struct literal with a known result type, with no fields.
+std.zig.Zir.Inst.Tag.struct_init_empty_ref_result	tag		zig/Zir.zig:779	compiles here	An anonymous struct literal with no fields, returned by reference, with a known result type for the pointer.
+std.zig.Zir.Inst.Tag.struct_init_anon	tag		zig/Zir.zig:782	compiles here	Struct initialization without a type.
+std.zig.Zir.Inst.Tag.struct_init	tag		zig/Zir.zig:788	compiles here	Finalizes a typed struct or union initialization, performs validation, and returns the struct or union value.
+std.zig.Zir.Inst.Tag.struct_init_ref	tag		zig/Zir.zig:792	compiles here	Struct initialization syntax, make the result a pointer.
+std.zig.Zir.Inst.Tag.validate_struct_init_ty	tag		zig/Zir.zig:795	compiles here	Checks that the type supports struct init syntax.
+std.zig.Zir.Inst.Tag.validate_struct_init_result_ty	tag		zig/Zir.zig:799	compiles here	Like `validate_struct_init_ty`, but additionally accepts types which structs coerce to.
+std.zig.Zir.Inst.Tag.validate_ptr_struct_init	tag		zig/Zir.zig:806	compiles here	Given a set of `struct_init_field_ptr` instructions, assumes they are all part of a struct initialization expression, and emits compile errors for duplicate fields as well as missing fields, if applic…
+std.zig.Zir.Inst.Tag.struct_init_field_type	tag		zig/Zir.zig:810	compiles here	Given a type being used for a struct initialization expression, returns the type of the field with the given name.
+std.zig.Zir.Inst.Tag.struct_init_field_ptr	tag		zig/Zir.zig:814	compiles here	Given a pointer being used as the result pointer of a struct initialization expression, return a pointer to the field of the given name.
+std.zig.Zir.Inst.Tag.array_init_anon	tag		zig/Zir.zig:820	compiles here	Array initialization without a type.
+std.zig.Zir.Inst.Tag.array_init	tag		zig/Zir.zig:824	compiles here	Array initialization syntax with a known type.
+std.zig.Zir.Inst.Tag.array_init_ref	tag		zig/Zir.zig:828	compiles here	Array initialization syntax, make the result a pointer.
+std.zig.Zir.Inst.Tag.validate_array_init_ty	tag		zig/Zir.zig:831	compiles here	Checks that the type supports array init syntax.
+std.zig.Zir.Inst.Tag.validate_array_init_result_ty	tag		zig/Zir.zig:835	compiles here	Like `validate_array_init_ty`, but additionally accepts types which arrays coerce to.
+std.zig.Zir.Inst.Tag.validate_array_init_ref_ty	tag		zig/Zir.zig:842	compiles here	Given a pointer or slice type and an element count, return the expected type of an array initializer such that a pointer to the initializer has the given pointer type, checking that this type supports…
+std.zig.Zir.Inst.Tag.validate_ptr_array_init	tag		zig/Zir.zig:849	compiles here	Given a set of `array_init_elem_ptr` instructions, assumes they are all part of an array initialization expression, and emits a compile error if the number of elements does not match the array type.
+std.zig.Zir.Inst.Tag.array_init_elem_type	tag		zig/Zir.zig:853	compiles here	Given a type being used for an array initialization expression, returns the type of the element at the given index.
+std.zig.Zir.Inst.Tag.array_init_elem_ptr	tag		zig/Zir.zig:858	compiles here	Given a pointer being used as the result pointer of an array initialization expression, return a pointer to the element at the given index.
+std.zig.Zir.Inst.Tag.union_init	tag		zig/Zir.zig:862	compiles here	Implements the `@unionInit` builtin.
+std.zig.Zir.Inst.Tag.type_info	tag		zig/Zir.zig:864	compiles here	Implements the `@typeInfo` builtin.
+std.zig.Zir.Inst.Tag.size_of	tag		zig/Zir.zig:866	compiles here	Implements the `@sizeOf` builtin.
+std.zig.Zir.Inst.Tag.bit_size_of	tag		zig/Zir.zig:868	compiles here	Implements the `@bitSizeOf` builtin.
+std.zig.Zir.Inst.Tag.int_from_ptr	tag		zig/Zir.zig:872	compiles here	Implement builtin `@intFromPtr`.
+std.zig.Zir.Inst.Tag.compile_error	tag		zig/Zir.zig:875	compiles here	Emit an error message and fail compilation.
+std.zig.Zir.Inst.Tag.set_eval_branch_quota	tag		zig/Zir.zig:879	compiles here	Changes the maximum number of backwards branches that compile-time code execution can use before giving up and making a compile error.
+std.zig.Zir.Inst.Tag.int_from_enum	tag		zig/Zir.zig:882	compiles here	Converts an enum value into an integer.
+std.zig.Zir.Inst.Tag.backing_int	tag		zig/Zir.zig:885	compiles here	Implements the `@backingInt` builtin.
+std.zig.Zir.Inst.Tag.align_of	tag		zig/Zir.zig:887	compiles here	Implement builtin `@alignOf`.
+std.zig.Zir.Inst.Tag.int_from_bool	tag		zig/Zir.zig:889	compiles here	Implement builtin `@intFromBool`.
+std.zig.Zir.Inst.Tag.embed_file	tag		zig/Zir.zig:891	compiles here	Implement builtin `@embedFile`.
+std.zig.Zir.Inst.Tag.error_name	tag		zig/Zir.zig:893	compiles here	Implement builtin `@errorName`.
+std.zig.Zir.Inst.Tag.panic	tag		zig/Zir.zig:895	compiles here	Implement builtin `@panic`.
+std.zig.Zir.Inst.Tag.trap	tag		zig/Zir.zig:898	compiles here	Implements `@trap`.
+std.zig.Zir.Inst.Tag.set_runtime_safety	tag		zig/Zir.zig:900	compiles here	Implement builtin `@setRuntimeSafety`.
+std.zig.Zir.Inst.Tag.sqrt	tag		zig/Zir.zig:902	compiles here	Implement builtin `@sqrt`.
+std.zig.Zir.Inst.Tag.sin	tag		zig/Zir.zig:904	compiles here	Implement builtin `@sin`.
+std.zig.Zir.Inst.Tag.cos	tag		zig/Zir.zig:906	compiles here	Implement builtin `@cos`.
+std.zig.Zir.Inst.Tag.tan	tag		zig/Zir.zig:908	compiles here	Implement builtin `@tan`.
+std.zig.Zir.Inst.Tag.exp	tag		zig/Zir.zig:910	compiles here	Implement builtin `@exp`.
+std.zig.Zir.Inst.Tag.exp2	tag		zig/Zir.zig:912	compiles here	Implement builtin `@exp2`.
+std.zig.Zir.Inst.Tag.log	tag		zig/Zir.zig:914	compiles here	Implement builtin `@log`.
+std.zig.Zir.Inst.Tag.log2	tag		zig/Zir.zig:916	compiles here	Implement builtin `@log2`.
+std.zig.Zir.Inst.Tag.log10	tag		zig/Zir.zig:918	compiles here	Implement builtin `@log10`.
+std.zig.Zir.Inst.Tag.abs	tag		zig/Zir.zig:920	compiles here	Implement builtin `@abs`.
+std.zig.Zir.Inst.Tag.floor	tag		zig/Zir.zig:922	compiles here	Implement builtin `@floor`.
+std.zig.Zir.Inst.Tag.ceil	tag		zig/Zir.zig:924	compiles here	Implement builtin `@ceil`.
+std.zig.Zir.Inst.Tag.trunc	tag		zig/Zir.zig:926	compiles here	Implement builtin `@trunc`.
+std.zig.Zir.Inst.Tag.round	tag		zig/Zir.zig:928	compiles here	Implement builtin `@round`.
+std.zig.Zir.Inst.Tag.tag_name	tag		zig/Zir.zig:930	compiles here	Implement builtin `@tagName`.
+std.zig.Zir.Inst.Tag.type_name	tag		zig/Zir.zig:932	compiles here	Implement builtin `@typeName`.
+std.zig.Zir.Inst.Tag.frame_type	tag		zig/Zir.zig:934	compiles here	Implement builtin `@Frame`.
+std.zig.Zir.Inst.Tag.int_from_float	tag		zig/Zir.zig:938	compiles here	Implements the `@intFromFloat` builtin.
+std.zig.Zir.Inst.Tag.float_from_int	tag		zig/Zir.zig:941	compiles here	Implements the `@floatFromInt` builtin.
+std.zig.Zir.Inst.Tag.ptr_from_int	tag		zig/Zir.zig:944	compiles here	Implements the `@ptrFromInt` builtin.
+std.zig.Zir.Inst.Tag.enum_from_int	tag		zig/Zir.zig:947	compiles here	Converts an integer into an enum value.
+std.zig.Zir.Inst.Tag.from_backing_int	tag		zig/Zir.zig:950	compiles here	Implements the `@fromBackingInt` builtin.
+std.zig.Zir.Inst.Tag.float_cast	tag		zig/Zir.zig:955	compiles here	Convert a larger float type to any other float type, possibly causing a loss of precision.
+std.zig.Zir.Inst.Tag.int_cast	tag		zig/Zir.zig:960	compiles here	Implements the `@intCast` builtin.
+std.zig.Zir.Inst.Tag.ptr_cast	tag		zig/Zir.zig:965	compiles here	Implements the `@ptrCast` builtin.
+std.zig.Zir.Inst.Tag.truncate	tag		zig/Zir.zig:968	compiles here	Implements the `@truncate` builtin.
+std.zig.Zir.Inst.Tag.has_decl	tag		zig/Zir.zig:972	compiles here	Implements the `@hasDecl` builtin.
+std.zig.Zir.Inst.Tag.has_field	tag		zig/Zir.zig:975	compiles here	Implements the `@hasField` builtin.
+std.zig.Zir.Inst.Tag.clz	tag		zig/Zir.zig:978	compiles here	Implements the `@clz` builtin.
+std.zig.Zir.Inst.Tag.ctz	tag		zig/Zir.zig:980	compiles here	Implements the `@ctz` builtin.
+std.zig.Zir.Inst.Tag.pop_count	tag		zig/Zir.zig:982	compiles here	Implements the `@popCount` builtin.
+std.zig.Zir.Inst.Tag.byte_swap	tag		zig/Zir.zig:984	compiles here	Implements the `@byteSwap` builtin.
+std.zig.Zir.Inst.Tag.bit_reverse	tag		zig/Zir.zig:986	compiles here	Implements the `@bitReverse` builtin.
+std.zig.Zir.Inst.Tag.bit_offset_of	tag		zig/Zir.zig:990	compiles here	Implements the `@bitOffsetOf` builtin.
+std.zig.Zir.Inst.Tag.offset_of	tag		zig/Zir.zig:993	compiles here	Implements the `@offsetOf` builtin.
+std.zig.Zir.Inst.Tag.splat	tag		zig/Zir.zig:996	compiles here	Implements the `@splat` builtin.
+std.zig.Zir.Inst.Tag.reduce	tag		zig/Zir.zig:999	compiles here	Implements the `@reduce` builtin.
+std.zig.Zir.Inst.Tag.shuffle	tag		zig/Zir.zig:1002	compiles here	Implements the `@shuffle` builtin.
+std.zig.Zir.Inst.Tag.atomic_load	tag		zig/Zir.zig:1005	compiles here	Implements the `@atomicLoad` builtin.
+std.zig.Zir.Inst.Tag.atomic_rmw	tag		zig/Zir.zig:1008	compiles here	Implements the `@atomicRmw` builtin.
+std.zig.Zir.Inst.Tag.atomic_store	tag		zig/Zir.zig:1011	compiles here	Implements the `@atomicStore` builtin.
+std.zig.Zir.Inst.Tag.mul_add	tag		zig/Zir.zig:1016	compiles here	Implements the `@mulAdd` builtin.
+std.zig.Zir.Inst.Tag.memcpy	tag		zig/Zir.zig:1019	compiles here	Implements the `@memcpy` builtin.
+std.zig.Zir.Inst.Tag.memmove	tag		zig/Zir.zig:1022	compiles here	Implements the `@memmove` builtin.
+std.zig.Zir.Inst.Tag.memset	tag		zig/Zir.zig:1025	compiles here	Implements the `@memset` builtin.
+std.zig.Zir.Inst.Tag.min	tag		zig/Zir.zig:1028	compiles here	Implements the `@min` builtin for 2 args.
+std.zig.Zir.Inst.Tag.max	tag		zig/Zir.zig:1031	compiles here	Implements the `@max` builtin for 2 args.
+std.zig.Zir.Inst.Tag.alloc	tag		zig/Zir.zig:1043	compiles here	Allocates stack local memory.
+std.zig.Zir.Inst.Tag.alloc_mut	tag		zig/Zir.zig:1046	compiles here	Same as `alloc` except mutable.
+std.zig.Zir.Inst.Tag.alloc_comptime_mut	tag		zig/Zir.zig:1050	compiles here	Allocates comptime-mutable memory.
+std.zig.Zir.Inst.Tag.alloc_inferred	tag		zig/Zir.zig:1053	compiles here	Same as `alloc` except the type is inferred.
+std.zig.Zir.Inst.Tag.alloc_inferred_mut	tag		zig/Zir.zig:1055	compiles here	Same as `alloc_inferred` except mutable.
+std.zig.Zir.Inst.Tag.alloc_inferred_comptime	tag		zig/Zir.zig:1059	compiles here	Allocates comptime const memory.
+std.zig.Zir.Inst.Tag.alloc_inferred_comptime_mut	tag		zig/Zir.zig:1061	compiles here	Same as `alloc_comptime_mut` except the type is inferred.
+std.zig.Zir.Inst.Tag.resolve_inferred_alloc	tag		zig/Zir.zig:1069	compiles here	Each `store_to_inferred_ptr` puts the type of the stored value into a set, and then `resolve_inferred_alloc` triggers peer type resolution on the set.
+std.zig.Zir.Inst.Tag.make_ptr_const	tag		zig/Zir.zig:1074	compiles here	Turns a pointer coming from an `alloc` or `Extended.alloc` into a constant version of the same pointer.
+std.zig.Zir.Inst.Tag.@"resume"	tag		zig/Zir.zig:1077	compiles here	Implements `resume` syntax.
+std.zig.Zir.Inst.Tag.@"defer"	tag		zig/Zir.zig:1081	compiles here	A defer statement.
+std.zig.Zir.Inst.Tag.save_err_ret_index	tag		zig/Zir.zig:1086	compiles here	Requests that Sema update the saved error return trace index for the enclosing block, if the operand is .none or of an error/error-union type.
+std.zig.Zir.Inst.Tag.restore_err_ret_index_unconditional	tag		zig/Zir.zig:1092	compiles here	Specialized form of `Extended.restore_err_ret_index`.
+std.zig.Zir.Inst.Tag.restore_err_ret_index_fn_entry	tag		zig/Zir.zig:1098	compiles here	Specialized form of `Extended.restore_err_ret_index`.
+std.zig.Zir.Inst.Tag.extended	tag		zig/Zir.zig:1102	compiles here	The ZIR instruction tag is one of the `Extended` ones.
+std.zig.Zir.Inst.Tag.isNoReturn	fn	fn isNoReturn(tag: Tag) bool	zig/Zir.zig:1106	verified	Returns whether the instruction is one of the control flow "noreturn" types.
+std.zig.Zir.Inst.Tag.isAlwaysVoid	fn	fn isAlwaysVoid(tag: Tag, data: Data) bool	zig/Zir.zig:1371	verified	AstGen uses this to find out if `Ref.void_value` should be used in place of the result of a given instruction.
+std.zig.Zir.Inst.Tag.data_tags	const	[254]zig.Zir.Inst.Data.FieldEnum	zig/Zir.zig:1642	verified	Used by debug safety-checking code.
+std.zig.Zir.Inst.Extended	enum	zig.Zir.Inst.Extended	zig/Zir.zig:1924	verified	Rarer instructions are here; ones that do not fit in the 8-bit `Tag` enum.
+std.zig.Zir.Inst.Extended.struct_decl	tag		zig/Zir.zig:1929	compiles here	A struct type definition.
+std.zig.Zir.Inst.Extended.enum_decl	tag		zig/Zir.zig:1934	compiles here	An enum type definition.
+std.zig.Zir.Inst.Extended.union_decl	tag		zig/Zir.zig:1939	compiles here	A union type definition.
+std.zig.Zir.Inst.Extended.opaque_decl	tag		zig/Zir.zig:1943	compiles here	An opaque type definition.
+std.zig.Zir.Inst.Extended.tuple_decl	tag		zig/Zir.zig:1947	compiles here	A tuple type.
+std.zig.Zir.Inst.Extended.this	tag		zig/Zir.zig:1950	compiles here	Implements the `@This` builtin.
+std.zig.Zir.Inst.Extended.ret_addr	tag		zig/Zir.zig:1953	compiles here	Implements the `@returnAddress` builtin.
+std.zig.Zir.Inst.Extended.builtin_src	tag		zig/Zir.zig:1956	compiles here	Implements the `@src` builtin.
+std.zig.Zir.Inst.Extended.error_return_trace	tag		zig/Zir.zig:1959	compiles here	Implements the `@errorReturnTrace` builtin.
+std.zig.Zir.Inst.Extended.frame	tag		zig/Zir.zig:1962	compiles here	Implements the `@frame` builtin.
+std.zig.Zir.Inst.Extended.frame_address	tag		zig/Zir.zig:1965	compiles here	Implements the `@frameAddress` builtin.
+std.zig.Zir.Inst.Extended.alloc	tag		zig/Zir.zig:1973	compiles here	Same as `alloc` from `Tag` but may contain an alignment instruction.
+std.zig.Zir.Inst.Extended.builtin_extern	tag		zig/Zir.zig:1976	compiles here	The `@extern` builtin.
+std.zig.Zir.Inst.Extended.@"asm"	tag		zig/Zir.zig:1979	compiles here	Inline assembly.
+std.zig.Zir.Inst.Extended.asm_expr	tag		zig/Zir.zig:1984	compiles here	Same as `asm` except the assembly template is not a string literal but a comptime expression.
+std.zig.Zir.Inst.Extended.compile_log	tag		zig/Zir.zig:1989	compiles here	Log compile time variables and emit an error message.
+std.zig.Zir.Inst.Extended.typeof_peer	tag		zig/Zir.zig:1995	compiles here	The builtin `@TypeOf` which returns the type after Peer Type Resolution of one or more params.
+std.zig.Zir.Inst.Extended.min_multi	tag		zig/Zir.zig:2000	compiles here	Implements the `@min` builtin for more than 2 args.
+std.zig.Zir.Inst.Extended.max_multi	tag		zig/Zir.zig:2005	compiles here	Implements the `@max` builtin for more than 2 args.
+std.zig.Zir.Inst.Extended.add_with_overflow	tag		zig/Zir.zig:2009	compiles here	Implements the `@addWithOverflow` builtin.
+std.zig.Zir.Inst.Extended.sub_with_overflow	tag		zig/Zir.zig:2013	compiles here	Implements the `@subWithOverflow` builtin.
+std.zig.Zir.Inst.Extended.mul_with_overflow	tag		zig/Zir.zig:2017	compiles here	Implements the `@mulWithOverflow` builtin.
+std.zig.Zir.Inst.Extended.shl_with_overflow	tag		zig/Zir.zig:2021	compiles here	Implements the `@shlWithOverflow` builtin.
+std.zig.Zir.Inst.Extended.round_op	tag		zig/Zir.zig:2025	compiles here	`@round`, `@floor`, `@ceil`, or `@trunc`, with a result type.
+std.zig.Zir.Inst.Extended.round_op_ty	tag		zig/Zir.zig:2029	compiles here	Returns the type for the operand of a rounding op.
+std.zig.Zir.Inst.Extended.wasm_memory_size	tag		zig/Zir.zig:2031	compiles here	`operand` is payload index to `UnNode`.
+std.zig.Zir.Inst.Extended.wasm_memory_grow	tag		zig/Zir.zig:2033	compiles here	`operand` is payload index to `BinNode`.
+std.zig.Zir.Inst.Extended.prefetch	tag		zig/Zir.zig:2036	compiles here	The `@prefetch` builtin.
+std.zig.Zir.Inst.Extended.set_float_mode	tag		zig/Zir.zig:2039	compiles here	Implement builtin `@setFloatMode`.
+std.zig.Zir.Inst.Extended.error_cast	tag		zig/Zir.zig:2042	compiles here	Implements the `@errorCast` builtin.
+std.zig.Zir.Inst.Extended.breakpoint	tag		zig/Zir.zig:2045	compiles here	Implements `@breakpoint`.
+std.zig.Zir.Inst.Extended.disable_instrumentation	tag		zig/Zir.zig:2047	compiles here	Implement builtin `@disableInstrumentation`.
+std.zig.Zir.Inst.Extended.disable_intrinsics	tag		zig/Zir.zig:2049	compiles here	Implement builtin `@disableIntrinsics`.
+std.zig.Zir.Inst.Extended.select	tag		zig/Zir.zig:2052	compiles here	Implements the `@select` builtin.
+std.zig.Zir.Inst.Extended.int_from_error	tag		zig/Zir.zig:2055	compiles here	Implement builtin `@errToInt`.
+std.zig.Zir.Inst.Extended.error_from_int	tag		zig/Zir.zig:2058	compiles here	Implement builtin `@errorFromInt`.
+std.zig.Zir.Inst.Extended.reify_slice_arg_ty	tag		zig/Zir.zig:2064	compiles here	Given a comptime-known operand of type `[]const A`, returns the type `*const [operand.len]B`.
+std.zig.Zir.Inst.Extended.reify_enum_value_slice_ty	tag		zig/Zir.zig:2069	compiles here	Like `reify_slice_arg_ty` for the specific case of `[]const []const u8` to `[]const TagInt`, as needed for `@Enum`.
+std.zig.Zir.Inst.Extended.reify_pointer_sentinel_ty	tag		zig/Zir.zig:2074	compiles here	Given a comptime-known operand of type `type`, returns the type `?operand` if possible, otherwise `?noreturn`.
+std.zig.Zir.Inst.Extended.reify_tuple	tag		zig/Zir.zig:2077	compiles here	Implements builtin `@Tuple`.
+std.zig.Zir.Inst.Extended.reify_pointer	tag		zig/Zir.zig:2080	compiles here	Implements builtin `@Pointer`.
+std.zig.Zir.Inst.Extended.reify_fn	tag		zig/Zir.zig:2083	compiles here	Implements builtin `@Fn`.
+std.zig.Zir.Inst.Extended.reify_struct	tag		zig/Zir.zig:2087	compiles here	Implements builtin `@Struct`.
+std.zig.Zir.Inst.Extended.reify_union	tag		zig/Zir.zig:2091	compiles here	Implements builtin `@Union`.
+std.zig.Zir.Inst.Extended.reify_enum	tag		zig/Zir.zig:2095	compiles here	Implements builtin `@Enum`.
+std.zig.Zir.Inst.Extended.reify_spirv_type	tag		zig/Zir.zig:2098	compiles here	Implements builtin `@SpirvType`.
+std.zig.Zir.Inst.Extended.cmpxchg	tag		zig/Zir.zig:2102	compiles here	Implements the `@cmpxchgStrong` and `@cmpxchgWeak` builtins.
+std.zig.Zir.Inst.Extended.c_va_arg	tag		zig/Zir.zig:2105	compiles here	Implement builtin `@cVaArg`.
+std.zig.Zir.Inst.Extended.c_va_copy	tag		zig/Zir.zig:2108	compiles here	Implement builtin `@cVaCopy`.
+std.zig.Zir.Inst.Extended.c_va_end	tag		zig/Zir.zig:2111	compiles here	Implement builtin `@cVaEnd`.
+std.zig.Zir.Inst.Extended.c_va_start	tag		zig/Zir.zig:2114	compiles here	Implement builtin `@cVaStart`.
+std.zig.Zir.Inst.Extended.ptr_cast_full	tag		zig/Zir.zig:2123	compiles here	Implements the following builtins: `@ptrCast`, `@alignCast`, `@addrSpaceCast`, `@constCast`, `@volatileCast`.
+std.zig.Zir.Inst.Extended.ptr_cast_no_dest	tag		zig/Zir.zig:2129	compiles here	`operand` is payload index to `UnNode`.
+std.zig.Zir.Inst.Extended.work_item_id	tag		zig/Zir.zig:2132	compiles here	Implements the `@workItemId` builtin.
+std.zig.Zir.Inst.Extended.work_group_size	tag		zig/Zir.zig:2135	compiles here	Implements the `@workGroupSize` builtin.
+std.zig.Zir.Inst.Extended.work_group_id	tag		zig/Zir.zig:2138	compiles here	Implements the `@workGroupId` builtin.
+std.zig.Zir.Inst.Extended.in_comptime	tag		zig/Zir.zig:2141	compiles here	Implements the `@inComptime` builtin.
+std.zig.Zir.Inst.Extended.restore_err_ret_index	tag		zig/Zir.zig:2148	compiles here	Restores the error return index to its last saved state in a given block.
+std.zig.Zir.Inst.Extended.closure_get	tag		zig/Zir.zig:2152	compiles here	Retrieves a value from the current type declaration scope's closure.
+std.zig.Zir.Inst.Extended.value_placeholder	tag		zig/Zir.zig:2156	compiles here	Used as a placeholder instruction which is just a dummy index for Sema to replace with a specific value.
+std.zig.Zir.Inst.Extended.field_parent_ptr	tag		zig/Zir.zig:2162	compiles here	Implements the `@fieldParentPtr` builtin.
+std.zig.Zir.Inst.Extended.std_lang_value	tag		zig/Zir.zig:2166	compiles here	Get a type or value from `std.lang`.
+std.zig.Zir.Inst.Extended.branch_hint	tag		zig/Zir.zig:2170	compiles here	Provide a `@branchHint` for the current block.
+std.zig.Zir.Inst.Extended.inplace_arith_result_ty	tag		zig/Zir.zig:2174	compiles here	Compute the result type for in-place arithmetic, e.g.
+std.zig.Zir.Inst.Extended.dbg_empty_stmt	tag		zig/Zir.zig:2177	compiles here	Marks a statement that can be stepped to but produces no code.
+std.zig.Zir.Inst.Extended.astgen_error	tag		zig/Zir.zig:2183	compiles here	At this point, AstGen encountered a fatal error which terminated ZIR lowering for this body.
+std.zig.Zir.Inst.Extended.float_op_result_ty	tag		zig/Zir.zig:2188	compiles here	Given a type, strips away any error unions or optionals stacked on top and returns the base type.
+std.zig.Zir.Inst.Extended.InstData	struct	zig.Zir.Inst.Extended.InstData	zig/Zir.zig:2190	verified	
+std.zig.Zir.Inst.Extended.InstData.opcode	field	Extended	zig/Zir.zig:2191	verified	
+std.zig.Zir.Inst.Extended.InstData.small	field	u16	zig/Zir.zig:2192	verified	
+std.zig.Zir.Inst.Extended.InstData.operand	field	u32	zig/Zir.zig:2193	verified	
+std.zig.Zir.Inst.Index	enum	zig.Zir.Inst.Index	zig/Zir.zig:2198	verified	The position of a ZIR instruction within the `Zir` instructions array.
+std.zig.Zir.Inst.Index.main_struct_inst	tag	0	zig/Zir.zig:2201	compiles here	ZIR is structured so that the outermost "main" struct of any file is always at index 0.
+std.zig.Zir.Inst.Index._	tag		zig/Zir.zig:2202	compiles here	
+std.zig.Zir.Inst.Index.toRef	fn	fn toRef(i: Index) Inst.Ref	zig/Zir.zig:2204	verified	
+std.zig.Zir.Inst.Index.toOptional	fn	fn toOptional(i: Index) OptionalIndex	zig/Zir.zig:2208	verified	
+std.zig.Zir.Inst.OptionalIndex	enum	zig.Zir.Inst.OptionalIndex	zig/Zir.zig:2213	verified	
+std.zig.Zir.Inst.OptionalIndex.main_struct_inst	tag	0	zig/Zir.zig:2216	compiles here	ZIR is structured so that the outermost "main" struct of any file is always at index 0.
+std.zig.Zir.Inst.OptionalIndex.none	tag	std.math.maxInt(u32)	zig/Zir.zig:2217	compiles here	
+std.zig.Zir.Inst.OptionalIndex._	tag		zig/Zir.zig:2218	compiles here	
+std.zig.Zir.Inst.OptionalIndex.unwrap	fn	fn unwrap(oi: OptionalIndex) ?Index	zig/Zir.zig:2220	verified	
+std.zig.Zir.Inst.Ref	enum	zig.Zir.Inst.Ref	zig/Zir.zig:2233	verified	A reference to ZIR instruction, or to an InternPool index, or neither.
+std.zig.Zir.Inst.Ref.u0_type	tag		zig/Zir.zig:2234	compiles here	
+std.zig.Zir.Inst.Ref.u1_type	tag		zig/Zir.zig:2235	compiles here	
+std.zig.Zir.Inst.Ref.u8_type	tag		zig/Zir.zig:2236	compiles here	
+std.zig.Zir.Inst.Ref.i8_type	tag		zig/Zir.zig:2237	compiles here	
+std.zig.Zir.Inst.Ref.u16_type	tag		zig/Zir.zig:2238	compiles here	
+std.zig.Zir.Inst.Ref.i16_type	tag		zig/Zir.zig:2239	compiles here	
+std.zig.Zir.Inst.Ref.u29_type	tag		zig/Zir.zig:2240	compiles here	
+std.zig.Zir.Inst.Ref.u32_type	tag		zig/Zir.zig:2241	compiles here	
+std.zig.Zir.Inst.Ref.i32_type	tag		zig/Zir.zig:2242	compiles here	
+std.zig.Zir.Inst.Ref.u64_type	tag		zig/Zir.zig:2243	compiles here	
+std.zig.Zir.Inst.Ref.i64_type	tag		zig/Zir.zig:2244	compiles here	
+std.zig.Zir.Inst.Ref.u80_type	tag		zig/Zir.zig:2245	compiles here	
+std.zig.Zir.Inst.Ref.u128_type	tag		zig/Zir.zig:2246	compiles here	
+std.zig.Zir.Inst.Ref.i128_type	tag		zig/Zir.zig:2247	compiles here	
+std.zig.Zir.Inst.Ref.u256_type	tag		zig/Zir.zig:2248	compiles here	
+std.zig.Zir.Inst.Ref.usize_type	tag		zig/Zir.zig:2249	compiles here	
+std.zig.Zir.Inst.Ref.isize_type	tag		zig/Zir.zig:2250	compiles here	
+std.zig.Zir.Inst.Ref.c_char_type	tag		zig/Zir.zig:2251	compiles here	
+std.zig.Zir.Inst.Ref.c_short_type	tag		zig/Zir.zig:2252	compiles here	
+std.zig.Zir.Inst.Ref.c_ushort_type	tag		zig/Zir.zig:2253	compiles here	
+std.zig.Zir.Inst.Ref.c_int_type	tag		zig/Zir.zig:2254	compiles here	
+std.zig.Zir.Inst.Ref.c_uint_type	tag		zig/Zir.zig:2255	compiles here	
+std.zig.Zir.Inst.Ref.c_long_type	tag		zig/Zir.zig:2256	compiles here	
+std.zig.Zir.Inst.Ref.c_ulong_type	tag		zig/Zir.zig:2257	compiles here	
+std.zig.Zir.Inst.Ref.c_longlong_type	tag		zig/Zir.zig:2258	compiles here	
+std.zig.Zir.Inst.Ref.c_ulonglong_type	tag		zig/Zir.zig:2259	compiles here	
+std.zig.Zir.Inst.Ref.c_longdouble_type	tag		zig/Zir.zig:2260	compiles here	
+std.zig.Zir.Inst.Ref.f16_type	tag		zig/Zir.zig:2261	compiles here	
+std.zig.Zir.Inst.Ref.f32_type	tag		zig/Zir.zig:2262	compiles here	
+std.zig.Zir.Inst.Ref.f64_type	tag		zig/Zir.zig:2263	compiles here	
+std.zig.Zir.Inst.Ref.f80_type	tag		zig/Zir.zig:2264	compiles here	
+std.zig.Zir.Inst.Ref.f128_type	tag		zig/Zir.zig:2265	compiles here	
+std.zig.Zir.Inst.Ref.anyopaque_type	tag		zig/Zir.zig:2266	compiles here	
+std.zig.Zir.Inst.Ref.bool_type	tag		zig/Zir.zig:2267	compiles here	
+std.zig.Zir.Inst.Ref.void_type	tag		zig/Zir.zig:2268	compiles here	
+std.zig.Zir.Inst.Ref.type_type	tag		zig/Zir.zig:2269	compiles here	
+std.zig.Zir.Inst.Ref.anyerror_type	tag		zig/Zir.zig:2270	compiles here	
+std.zig.Zir.Inst.Ref.comptime_int_type	tag		zig/Zir.zig:2271	compiles here	
+std.zig.Zir.Inst.Ref.comptime_float_type	tag		zig/Zir.zig:2272	compiles here	
+std.zig.Zir.Inst.Ref.noreturn_type	tag		zig/Zir.zig:2273	compiles here	
+std.zig.Zir.Inst.Ref.anyframe_type	tag		zig/Zir.zig:2274	compiles here	
+std.zig.Zir.Inst.Ref.null_type	tag		zig/Zir.zig:2275	compiles here	
+std.zig.Zir.Inst.Ref.undefined_type	tag		zig/Zir.zig:2276	compiles here	
+std.zig.Zir.Inst.Ref.enum_literal_type	tag		zig/Zir.zig:2277	compiles here	
+std.zig.Zir.Inst.Ref.ptr_usize_type	tag		zig/Zir.zig:2278	compiles here	
+std.zig.Zir.Inst.Ref.ptr_const_comptime_int_type	tag		zig/Zir.zig:2279	compiles here	
+std.zig.Zir.Inst.Ref.manyptr_u8_type	tag		zig/Zir.zig:2280	compiles here	
+std.zig.Zir.Inst.Ref.manyptr_const_u8_type	tag		zig/Zir.zig:2281	compiles here	
+std.zig.Zir.Inst.Ref.manyptr_const_u8_sentinel_0_type	tag		zig/Zir.zig:2282	compiles here	
+std.zig.Zir.Inst.Ref.slice_const_u8_type	tag		zig/Zir.zig:2283	compiles here	
+std.zig.Zir.Inst.Ref.slice_const_u8_sentinel_0_type	tag		zig/Zir.zig:2284	compiles here	
+std.zig.Zir.Inst.Ref.manyptr_const_slice_const_u8_type	tag		zig/Zir.zig:2285	compiles here	
+std.zig.Zir.Inst.Ref.slice_const_slice_const_u8_type	tag		zig/Zir.zig:2286	compiles here	
+std.zig.Zir.Inst.Ref.optional_type_type	tag		zig/Zir.zig:2287	compiles here	
+std.zig.Zir.Inst.Ref.manyptr_const_type_type	tag		zig/Zir.zig:2288	compiles here	
+std.zig.Zir.Inst.Ref.slice_const_type_type	tag		zig/Zir.zig:2289	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_i8_type	tag		zig/Zir.zig:2290	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_i8_type	tag		zig/Zir.zig:2291	compiles here	
+std.zig.Zir.Inst.Ref.vector_32_i8_type	tag		zig/Zir.zig:2292	compiles here	
+std.zig.Zir.Inst.Ref.vector_64_i8_type	tag		zig/Zir.zig:2293	compiles here	
+std.zig.Zir.Inst.Ref.vector_1_u8_type	tag		zig/Zir.zig:2294	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_u8_type	tag		zig/Zir.zig:2295	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_u8_type	tag		zig/Zir.zig:2296	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_u8_type	tag		zig/Zir.zig:2297	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_u8_type	tag		zig/Zir.zig:2298	compiles here	
+std.zig.Zir.Inst.Ref.vector_32_u8_type	tag		zig/Zir.zig:2299	compiles here	
+std.zig.Zir.Inst.Ref.vector_64_u8_type	tag		zig/Zir.zig:2300	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_i16_type	tag		zig/Zir.zig:2301	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_i16_type	tag		zig/Zir.zig:2302	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_i16_type	tag		zig/Zir.zig:2303	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_i16_type	tag		zig/Zir.zig:2304	compiles here	
+std.zig.Zir.Inst.Ref.vector_32_i16_type	tag		zig/Zir.zig:2305	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_u16_type	tag		zig/Zir.zig:2306	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_u16_type	tag		zig/Zir.zig:2307	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_u16_type	tag		zig/Zir.zig:2308	compiles here	
+std.zig.Zir.Inst.Ref.vector_32_u16_type	tag		zig/Zir.zig:2309	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_i32_type	tag		zig/Zir.zig:2310	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_i32_type	tag		zig/Zir.zig:2311	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_i32_type	tag		zig/Zir.zig:2312	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_i32_type	tag		zig/Zir.zig:2313	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_u32_type	tag		zig/Zir.zig:2314	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_u32_type	tag		zig/Zir.zig:2315	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_u32_type	tag		zig/Zir.zig:2316	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_i64_type	tag		zig/Zir.zig:2317	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_i64_type	tag		zig/Zir.zig:2318	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_i64_type	tag		zig/Zir.zig:2319	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_u64_type	tag		zig/Zir.zig:2320	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_u64_type	tag		zig/Zir.zig:2321	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_u64_type	tag		zig/Zir.zig:2322	compiles here	
+std.zig.Zir.Inst.Ref.vector_1_u128_type	tag		zig/Zir.zig:2323	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_u128_type	tag		zig/Zir.zig:2324	compiles here	
+std.zig.Zir.Inst.Ref.vector_1_u256_type	tag		zig/Zir.zig:2325	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_f16_type	tag		zig/Zir.zig:2326	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_f16_type	tag		zig/Zir.zig:2327	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_f16_type	tag		zig/Zir.zig:2328	compiles here	
+std.zig.Zir.Inst.Ref.vector_32_f16_type	tag		zig/Zir.zig:2329	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_f32_type	tag		zig/Zir.zig:2330	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_f32_type	tag		zig/Zir.zig:2331	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_f32_type	tag		zig/Zir.zig:2332	compiles here	
+std.zig.Zir.Inst.Ref.vector_16_f32_type	tag		zig/Zir.zig:2333	compiles here	
+std.zig.Zir.Inst.Ref.vector_2_f64_type	tag		zig/Zir.zig:2334	compiles here	
+std.zig.Zir.Inst.Ref.vector_4_f64_type	tag		zig/Zir.zig:2335	compiles here	
+std.zig.Zir.Inst.Ref.vector_8_f64_type	tag		zig/Zir.zig:2336	compiles here	
+std.zig.Zir.Inst.Ref.optional_noreturn_type	tag		zig/Zir.zig:2337	compiles here	
+std.zig.Zir.Inst.Ref.anyerror_void_error_union_type	tag		zig/Zir.zig:2338	compiles here	
+std.zig.Zir.Inst.Ref.adhoc_inferred_error_set_type	tag		zig/Zir.zig:2339	compiles here	
+std.zig.Zir.Inst.Ref.generic_poison_type	tag		zig/Zir.zig:2340	compiles here	
+std.zig.Zir.Inst.Ref.empty_tuple_type	tag		zig/Zir.zig:2341	compiles here	
+std.zig.Zir.Inst.Ref.undef	tag		zig/Zir.zig:2342	compiles here	
+std.zig.Zir.Inst.Ref.undef_bool	tag		zig/Zir.zig:2343	compiles here	
+std.zig.Zir.Inst.Ref.undef_usize	tag		zig/Zir.zig:2344	compiles here	
+std.zig.Zir.Inst.Ref.undef_u1	tag		zig/Zir.zig:2345	compiles here	
+std.zig.Zir.Inst.Ref.zero	tag		zig/Zir.zig:2346	compiles here	
+std.zig.Zir.Inst.Ref.zero_usize	tag		zig/Zir.zig:2347	compiles here	
+std.zig.Zir.Inst.Ref.zero_u1	tag		zig/Zir.zig:2348	compiles here	
+std.zig.Zir.Inst.Ref.zero_u8	tag		zig/Zir.zig:2349	compiles here	
+std.zig.Zir.Inst.Ref.one	tag		zig/Zir.zig:2350	compiles here	
+std.zig.Zir.Inst.Ref.one_usize	tag		zig/Zir.zig:2351	compiles here	
+std.zig.Zir.Inst.Ref.one_u1	tag		zig/Zir.zig:2352	compiles here	
+std.zig.Zir.Inst.Ref.one_u8	tag		zig/Zir.zig:2353	compiles here	
+std.zig.Zir.Inst.Ref.four_u8	tag		zig/Zir.zig:2354	compiles here	
+std.zig.Zir.Inst.Ref.negative_one	tag		zig/Zir.zig:2355	compiles here	
+std.zig.Zir.Inst.Ref.void_value	tag		zig/Zir.zig:2356	compiles here	
+std.zig.Zir.Inst.Ref.unreachable_value	tag		zig/Zir.zig:2357	compiles here	
+std.zig.Zir.Inst.Ref.null_value	tag		zig/Zir.zig:2358	compiles here	
+std.zig.Zir.Inst.Ref.bool_true	tag		zig/Zir.zig:2359	compiles here	
+std.zig.Zir.Inst.Ref.bool_false	tag		zig/Zir.zig:2360	compiles here	
+std.zig.Zir.Inst.Ref.empty_tuple	tag		zig/Zir.zig:2361	compiles here	
+std.zig.Zir.Inst.Ref.none	tag	std.math.maxInt(u32)	zig/Zir.zig:2365	compiles here	This Ref does not correspond to any ZIR instruction or constant value and may instead be used as a sentinel to indicate null.
+std.zig.Zir.Inst.Ref._	tag		zig/Zir.zig:2367	compiles here	
+std.zig.Zir.Inst.Ref.static_len	const	128	zig/Zir.zig:2369	verified	
+std.zig.Zir.Inst.Ref.toIndex	fn	fn toIndex(inst: Ref) ?Index	zig/Zir.zig:2371	verified	
+std.zig.Zir.Inst.Ref.toIndexAllowNone	fn	fn toIndexAllowNone(inst: Ref) ?Index	zig/Zir.zig:2381	verified	
+std.zig.Zir.Inst.Data	union	zig.Zir.Inst.Data	zig/Zir.zig:2390	verified	All instructions have an 8-byte payload, which is contained within this union.
+std.zig.Zir.Inst.Data.extended	field	Extended.InstData	zig/Zir.zig:2393	verified	Used for `Tag.extended`.
+std.zig.Zir.Inst.Data.un_node	field	struct { /// Offset from Decl AST node index. src_node: Ast.Node.Offset, /// The meaning of this operand depends on the corresponding `Tag`. operand: Ref, }	zig/Zir.zig:2395	verified	Used for unary operators, with an AST node source location.
+std.zig.Zir.Inst.Data.un_node.src_node	field	Ast.Node.Offset	zig/Zir.zig:2397	unchecked here	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.un_node.operand	field	Ref	zig/Zir.zig:2399	unchecked here	The meaning of this operand depends on the corresponding `Tag`.
+std.zig.Zir.Inst.Data.un_tok	field	struct { /// Offset from Decl AST token index. src_tok: Ast.TokenOffset, /// The meaning of this operand depends on the corresponding `Tag`. operand: Ref, }	zig/Zir.zig:2402	verified	Used for unary operators, with a token source location.
+std.zig.Zir.Inst.Data.un_tok.src_tok	field	Ast.TokenOffset	zig/Zir.zig:2404	unchecked here	Offset from Decl AST token index.
+std.zig.Zir.Inst.Data.un_tok.operand	field	Ref	zig/Zir.zig:2406	unchecked here	The meaning of this operand depends on the corresponding `Tag`.
+std.zig.Zir.Inst.Data.pl_node	field	struct { /// Offset from Decl AST node index. /// `Tag` determines which kind of AST node this points to. src_node: Ast.Node.Offset, /// index into extra. /// `Tag` determines what lives there. payload_index: u32, }	zig/Zir.zig:2408	verified	
+std.zig.Zir.Inst.Data.pl_node.src_node	field	Ast.Node.Offset	zig/Zir.zig:2411	unchecked here	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.pl_node.payload_index	field	u32	zig/Zir.zig:2414	unchecked here	index into extra.
+std.zig.Zir.Inst.Data.pl_tok	field	struct { /// Offset from Decl AST token index. src_tok: Ast.TokenOffset, /// index into extra. /// `Tag` determines what lives there. payload_index: u32, }	zig/Zir.zig:2416	verified	
+std.zig.Zir.Inst.Data.pl_tok.src_tok	field	Ast.TokenOffset	zig/Zir.zig:2418	unchecked here	Offset from Decl AST token index.
+std.zig.Zir.Inst.Data.pl_tok.payload_index	field	u32	zig/Zir.zig:2421	unchecked here	index into extra.
+std.zig.Zir.Inst.Data.bin	field	Bin	zig/Zir.zig:2423	verified	
+std.zig.Zir.Inst.Data.str	field	struct { /// Offset into `string_bytes`. start: NullTerminatedString, /// Number of bytes in the string. len: u32, pub fn get(self: @This(), code: Zir) []const u8 { return code.string_bytes[@backingInt(self.start)..][0..self.len]; } }	zig/Zir.zig:2425	verified	For strings which may contain null bytes.
+std.zig.Zir.Inst.Data.str.start	field	NullTerminatedString	zig/Zir.zig:2427	unchecked here	Offset into `string_bytes`.
+std.zig.Zir.Inst.Data.str.len	field	u32	zig/Zir.zig:2429	unchecked here	Number of bytes in the string.
+std.zig.Zir.Inst.Data.str.get	fn	fn get(self: @This(), code: Zir) []const u8	zig/Zir.zig:2431	unchecked here	
+std.zig.Zir.Inst.Data.str_tok	field	struct { /// Offset into `string_bytes`. Null-terminated. start: NullTerminatedString, /// Offset from Decl AST token index. src_tok: Ast.TokenOffset, pub fn get(self: @This(), code: Zir) [:0]const u8 { return code.nullTerminatedString(self.start); } }	zig/Zir.zig:2435	verified	
+std.zig.Zir.Inst.Data.str_tok.start	field	NullTerminatedString	zig/Zir.zig:2437	unchecked here	Offset into `string_bytes`.
+std.zig.Zir.Inst.Data.str_tok.src_tok	field	Ast.TokenOffset	zig/Zir.zig:2439	unchecked here	Offset from Decl AST token index.
+std.zig.Zir.Inst.Data.str_tok.get	fn	fn get(self: @This(), code: Zir) [:0]const u8	zig/Zir.zig:2441	unchecked here	
+std.zig.Zir.Inst.Data.tok	field	Ast.TokenOffset	zig/Zir.zig:2446	verified	Offset from Decl AST token index.
+std.zig.Zir.Inst.Data.node	field	Ast.Node.Offset	zig/Zir.zig:2448	verified	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.int	field	u64	zig/Zir.zig:2449	verified	
+std.zig.Zir.Inst.Data.float	field	f64	zig/Zir.zig:2450	verified	
+std.zig.Zir.Inst.Data.ptr_type	field	struct { flags: packed struct { is_allowzero: bool, is_mutable: bool, is_volatile: bool, has_sentinel: bool, has_align: bool, has_addrspace: bool, has_bit_range: bool, _: u1 = 0, }, size: std.lang.Type.Pointer.Size, /// Index into extra. See `PtrType`. payload_index: u32, }	zig/Zir.zig:2451	verified	
+std.zig.Zir.Inst.Data.ptr_type.flags	field	packed struct { is_allowzero: bool, is_mutable: bool, is_volatile: bool, has_sentinel: bool, has_align: bool, has_addrspace: bool, has_bit_range: bool, _: u1 = 0, }	zig/Zir.zig:2452	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.is_allowzero	field	bool	zig/Zir.zig:2453	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.is_mutable	field	bool	zig/Zir.zig:2454	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.is_volatile	field	bool	zig/Zir.zig:2455	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.has_sentinel	field	bool	zig/Zir.zig:2456	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.has_align	field	bool	zig/Zir.zig:2457	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.has_addrspace	field	bool	zig/Zir.zig:2458	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags.has_bit_range	field	bool	zig/Zir.zig:2459	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.flags._	field	u1	zig/Zir.zig:2460	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.size	field	std.lang.Type.Pointer.Size	zig/Zir.zig:2462	unchecked here	
+std.zig.Zir.Inst.Data.ptr_type.payload_index	field	u32	zig/Zir.zig:2464	unchecked here	Index into extra.
+std.zig.Zir.Inst.Data.int_type	field	struct { /// Offset from Decl AST node index. /// `Tag` determines which kind of AST node this points to. src_node: Ast.Node.Offset, signedness: std.lang.Signedness, bit_count: u16, }	zig/Zir.zig:2466	verified	
+std.zig.Zir.Inst.Data.int_type.src_node	field	Ast.Node.Offset	zig/Zir.zig:2469	unchecked here	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.int_type.signedness	field	std.lang.Signedness	zig/Zir.zig:2470	unchecked here	
+std.zig.Zir.Inst.Data.int_type.bit_count	field	u16	zig/Zir.zig:2471	unchecked here	
+std.zig.Zir.Inst.Data.@"unreachable"	field	struct { /// Offset from Decl AST node index. /// `Tag` determines which kind of AST node this points to. src_node: Ast.Node.Offset, }	zig/Zir.zig:2473	verified	
+std.zig.Zir.Inst.Data.@"unreachable".src_node	field	Ast.Node.Offset	zig/Zir.zig:2476	unchecked here	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.@"break"	field	struct { operand: Ref, /// Index of a `Break` payload. payload_index: u32, }	zig/Zir.zig:2478	verified	
+std.zig.Zir.Inst.Data.@"break".operand	field	Ref	zig/Zir.zig:2479	unchecked here	
+std.zig.Zir.Inst.Data.@"break".payload_index	field	u32	zig/Zir.zig:2481	unchecked here	Index of a `Break` payload.
+std.zig.Zir.Inst.Data.dbg_stmt	field	LineColumn	zig/Zir.zig:2483	verified	
+std.zig.Zir.Inst.Data.inst_node	field	struct { /// Offset from Decl AST node index. src_node: Ast.Node.Offset, /// The meaning of this operand depends on the corresponding `Tag`. inst: Index, }	zig/Zir.zig:2486	verified	Used for unary operators which reference an inst, with an AST node source location.
+std.zig.Zir.Inst.Data.inst_node.src_node	field	Ast.Node.Offset	zig/Zir.zig:2488	unchecked here	Offset from Decl AST node index.
+std.zig.Zir.Inst.Data.inst_node.inst	field	Index	zig/Zir.zig:2490	unchecked here	The meaning of this operand depends on the corresponding `Tag`.
+std.zig.Zir.Inst.Data.str_op	field	struct { /// Offset into `string_bytes`. Null-terminated. str: NullTerminatedString, operand: Ref, pub fn getStr(self: @This(), zir: Zir) [:0]const u8 { return zir.nullTerminatedString(self.str); } }	zig/Zir.zig:2492	verified	
+std.zig.Zir.Inst.Data.str_op.str	field	NullTerminatedString	zig/Zir.zig:2494	unchecked here	Offset into `string_bytes`.
+std.zig.Zir.Inst.Data.str_op.operand	field	Ref	zig/Zir.zig:2495	unchecked here	
+std.zig.Zir.Inst.Data.str_op.getStr	fn	fn getStr(self: @This(), zir: Zir) [:0]const u8	zig/Zir.zig:2497	unchecked here	
+std.zig.Zir.Inst.Data.@"defer"	field	struct { index: u32, len: u32, }	zig/Zir.zig:2501	verified	
+std.zig.Zir.Inst.Data.@"defer".index	field	u32	zig/Zir.zig:2502	unchecked here	
+std.zig.Zir.Inst.Data.@"defer".len	field	u32	zig/Zir.zig:2503	unchecked here	
+std.zig.Zir.Inst.Data.save_err_ret_index	field	struct { operand: Ref, // If error type (or .none), save new trace index }	zig/Zir.zig:2505	verified	
+std.zig.Zir.Inst.Data.save_err_ret_index.operand	field	Ref	zig/Zir.zig:2506	unchecked here	
+std.zig.Zir.Inst.Data.elem_val_imm	field	struct { /// The indexable value being accessed. operand: Ref, /// The index being accessed. idx: u32, }	zig/Zir.zig:2508	verified	
+std.zig.Zir.Inst.Data.elem_val_imm.operand	field	Ref	zig/Zir.zig:2510	unchecked here	The indexable value being accessed.
+std.zig.Zir.Inst.Data.elem_val_imm.idx	field	u32	zig/Zir.zig:2512	unchecked here	The index being accessed.
+std.zig.Zir.Inst.Data.declaration	field	struct { /// This node provides a new absolute baseline node for all instructions within this struct. src_node: Ast.Node.Index, /// index into extra to a `Declaration` payload. payload_index: u32, }	zig/Zir.zig:2514	verified	
+std.zig.Zir.Inst.Data.declaration.src_node	field	Ast.Node.Index	zig/Zir.zig:2516	unchecked here	This node provides a new absolute baseline node for all instructions within this struct.
+std.zig.Zir.Inst.Data.declaration.payload_index	field	u32	zig/Zir.zig:2518	unchecked here	index into extra to a `Declaration` payload.
+std.zig.Zir.Inst.Data.FieldEnum	enum	zig.Zir.Inst.Data.FieldEnum	zig/Zir.zig:2534	verified	TODO this has to be kept in sync with `Data` which we want to be an untagged union.
+std.zig.Zir.Inst.Data.FieldEnum.extended	tag		zig/Zir.zig:2535	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.un_node	tag		zig/Zir.zig:2536	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.un_tok	tag		zig/Zir.zig:2537	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.pl_node	tag		zig/Zir.zig:2538	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.pl_tok	tag		zig/Zir.zig:2539	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.bin	tag		zig/Zir.zig:2540	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.str	tag		zig/Zir.zig:2541	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.str_tok	tag		zig/Zir.zig:2542	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.tok	tag		zig/Zir.zig:2543	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.node	tag		zig/Zir.zig:2544	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.int	tag		zig/Zir.zig:2545	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.float	tag		zig/Zir.zig:2546	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.ptr_type	tag		zig/Zir.zig:2547	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.int_type	tag		zig/Zir.zig:2548	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.@"unreachable"	tag		zig/Zir.zig:2549	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.@"break"	tag		zig/Zir.zig:2550	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.dbg_stmt	tag		zig/Zir.zig:2551	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.inst_node	tag		zig/Zir.zig:2552	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.str_op	tag		zig/Zir.zig:2553	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.@"defer"	tag		zig/Zir.zig:2554	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.save_err_ret_index	tag		zig/Zir.zig:2555	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.elem_val_imm	tag		zig/Zir.zig:2556	compiles here	
+std.zig.Zir.Inst.Data.FieldEnum.declaration	tag		zig/Zir.zig:2557	compiles here	
+std.zig.Zir.Inst.Break	struct	zig.Zir.Inst.Break	zig/Zir.zig:2561	verified	
+std.zig.Zir.Inst.Break.operand_src_node	field	Ast.Node.OptionalOffset	zig/Zir.zig:2562	verified	
+std.zig.Zir.Inst.Break.block_inst	field	Index	zig/Zir.zig:2563	verified	
+std.zig.Zir.Inst.Asm	struct	zig.Zir.Inst.Asm	zig/Zir.zig:2569	verified	Trailing: 0.
+std.zig.Zir.Inst.Asm.src_node	field	Ast.Node.Offset	zig/Zir.zig:2570	verified	
+std.zig.Zir.Inst.Asm.asm_source	field	NullTerminatedString	zig/Zir.zig:2572	verified	
+std.zig.Zir.Inst.Asm.output_type_bits	field	u32	zig/Zir.zig:2577	verified	1 bit for each outputs_len: whether it uses `-> T` or not.
+std.zig.Zir.Inst.Asm.clobbers	field	Ref	zig/Zir.zig:2578	verified	
+std.zig.Zir.Inst.Asm.Small	struct	zig.Zir.Inst.Asm.Small	zig/Zir.zig:2580	verified	
+std.zig.Zir.Inst.Asm.Small.is_volatile	field	bool	zig/Zir.zig:2581	verified	
+std.zig.Zir.Inst.Asm.Small.outputs_len	field	u7	zig/Zir.zig:2582	verified	
+std.zig.Zir.Inst.Asm.Small.inputs_len	field	u8	zig/Zir.zig:2583	verified	
+std.zig.Zir.Inst.Asm.Output	struct	zig.Zir.Inst.Asm.Output	zig/Zir.zig:2586	verified	
+std.zig.Zir.Inst.Asm.Output.name	field	NullTerminatedString	zig/Zir.zig:2588	verified	index into string_bytes (null terminated)
+std.zig.Zir.Inst.Asm.Output.constraint	field	NullTerminatedString	zig/Zir.zig:2590	verified	index into string_bytes (null terminated)
+std.zig.Zir.Inst.Asm.Output.operand	field	Ref	zig/Zir.zig:2592	verified	How to interpret this is determined by `output_type_bits`.
+std.zig.Zir.Inst.Asm.Input	struct	zig.Zir.Inst.Asm.Input	zig/Zir.zig:2595	verified	
+std.zig.Zir.Inst.Asm.Input.name	field	NullTerminatedString	zig/Zir.zig:2597	verified	index into string_bytes (null terminated)
+std.zig.Zir.Inst.Asm.Input.constraint	field	NullTerminatedString	zig/Zir.zig:2599	verified	index into string_bytes (null terminated)
+std.zig.Zir.Inst.Asm.Input.operand	field	Ref	zig/Zir.zig:2600	verified	
+std.zig.Zir.Inst.Func	struct	zig.Zir.Inst.Func	zig/Zir.zig:2614	verified	Trailing: if (ret_ty.body_len == 1) { 0.
+std.zig.Zir.Inst.Func.ret_ty	field	RetTy	zig/Zir.zig:2615	verified	
+std.zig.Zir.Inst.Func.param_block	field	Index	zig/Zir.zig:2618	verified	Points to the block that contains the param instructions for this function.
+std.zig.Zir.Inst.Func.body_len	field	u32	zig/Zir.zig:2619	verified	
+std.zig.Zir.Inst.Func.RetTy	struct	zig.Zir.Inst.Func.RetTy	zig/Zir.zig:2621	verified	
+std.zig.Zir.Inst.Func.RetTy.body_len	field	u31	zig/Zir.zig:2625	verified	0 means `void`.
+std.zig.Zir.Inst.Func.RetTy.is_generic	field	bool	zig/Zir.zig:2627	verified	Whether the return type is generic, i.e.
+std.zig.Zir.Inst.Func.SrcLocs	struct	zig.Zir.Inst.Func.SrcLocs	zig/Zir.zig:2630	verified	
+std.zig.Zir.Inst.Func.SrcLocs.lbrace_line	field	u32	zig/Zir.zig:2632	verified	Line index in the source file relative to the parent decl.
+std.zig.Zir.Inst.Func.SrcLocs.rbrace_line	field	u32	zig/Zir.zig:2634	verified	Line index in the source file relative to the parent decl.
+std.zig.Zir.Inst.Func.SrcLocs.columns	field	u32	zig/Zir.zig:2637	verified	lbrace_column is least significant bits u16 rbrace_column is most significant bits u16
+std.zig.Zir.Inst.FuncFancy	struct	zig.Zir.Inst.FuncFancy	zig/Zir.zig:2661	verified	Trailing: if (has_cc_ref and !has_cc_body) { 0.
+std.zig.Zir.Inst.FuncFancy.param_block	field	Index	zig/Zir.zig:2664	verified	Points to the block that contains the param instructions for this function.
+std.zig.Zir.Inst.FuncFancy.body_len	field	u32	zig/Zir.zig:2665	verified	
+std.zig.Zir.Inst.FuncFancy.bits	field	Bits	zig/Zir.zig:2666	verified	
+std.zig.Zir.Inst.FuncFancy.Bits	struct	zig.Zir.Inst.FuncFancy.Bits	zig/Zir.zig:2670	verified	If both has_cc_ref and has_cc_body are false, it means auto calling convention.
+std.zig.Zir.Inst.FuncFancy.Bits.is_var_args	field	bool	zig/Zir.zig:2671	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.is_inferred_error	field	bool	zig/Zir.zig:2672	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.is_noinline	field	bool	zig/Zir.zig:2673	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.has_cc_ref	field	bool	zig/Zir.zig:2674	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.has_cc_body	field	bool	zig/Zir.zig:2675	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.has_ret_ty_ref	field	bool	zig/Zir.zig:2676	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.has_ret_ty_body	field	bool	zig/Zir.zig:2677	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.has_any_noalias	field	bool	zig/Zir.zig:2678	verified	
+std.zig.Zir.Inst.FuncFancy.Bits.ret_ty_is_generic	field	bool	zig/Zir.zig:2679	verified	
+std.zig.Zir.Inst.FuncFancy.Bits._	field	u23	zig/Zir.zig:2680	verified	
+std.zig.Zir.Inst.MultiOp	struct	zig.Zir.Inst.MultiOp	zig/Zir.zig:2686	verified	This data is stored inside extra, with trailing operands according to `operands_len`.
+std.zig.Zir.Inst.MultiOp.operands_len	field	u32	zig/Zir.zig:2687	verified	
+std.zig.Zir.Inst.NodeMultiOp	struct	zig.Zir.Inst.NodeMultiOp	zig/Zir.zig:2691	verified	Trailing: operand: Ref, // for each `operands_len` (stored in `small`).
+std.zig.Zir.Inst.NodeMultiOp.src_node	field	Ast.Node.Offset	zig/Zir.zig:2692	verified	
+std.zig.Zir.Inst.Block	struct	zig.Zir.Inst.Block	zig/Zir.zig:2697	verified	This data is stored inside extra, with trailing operands according to `body_len`.
+std.zig.Zir.Inst.Block.body_len	field	u32	zig/Zir.zig:2698	verified	
+std.zig.Zir.Inst.BlockComptime	struct	zig.Zir.Inst.BlockComptime	zig/Zir.zig:2703	verified	Trailing: * inst: Index // for each `body_len`
+std.zig.Zir.Inst.BlockComptime.reason	field	std.zig.SimpleComptimeReason	zig/Zir.zig:2704	verified	
+std.zig.Zir.Inst.BlockComptime.body_len	field	u32	zig/Zir.zig:2705	verified	
+std.zig.Zir.Inst.BoolBr	struct	zig.Zir.Inst.BoolBr	zig/Zir.zig:2710	verified	Trailing: * inst: Index // for each `body_len`
+std.zig.Zir.Inst.BoolBr.lhs	field	Ref	zig/Zir.zig:2711	verified	
+std.zig.Zir.Inst.BoolBr.body_len	field	u32	zig/Zir.zig:2712	verified	
+std.zig.Zir.Inst.Declaration	struct	zig.Zir.Inst.Declaration	zig/Zir.zig:2739	verified	Trailing: 0.
+std.zig.Zir.Inst.Declaration.src_hash_0	field	u32	zig/Zir.zig:2741	verified	
+std.zig.Zir.Inst.Declaration.src_hash_1	field	u32	zig/Zir.zig:2742	verified	
+std.zig.Zir.Inst.Declaration.src_hash_2	field	u32	zig/Zir.zig:2743	verified	
+std.zig.Zir.Inst.Declaration.src_hash_3	field	u32	zig/Zir.zig:2744	verified	
+std.zig.Zir.Inst.Declaration.flags_0	field	u32	zig/Zir.zig:2746	verified	
+std.zig.Zir.Inst.Declaration.flags_1	field	u32	zig/Zir.zig:2747	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped	struct	zig.Zir.Inst.Declaration.Unwrapped	zig/Zir.zig:2749	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind	enum	zig.Zir.Inst.Declaration.Unwrapped.Kind	zig/Zir.zig:2750	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.unnamed_test	tag		zig/Zir.zig:2751	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.@"test"	tag		zig/Zir.zig:2752	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.decltest	tag		zig/Zir.zig:2753	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.@"comptime"	tag		zig/Zir.zig:2754	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.@"const"	tag		zig/Zir.zig:2755	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Kind.@"var"	tag		zig/Zir.zig:2756	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Linkage	enum	zig.Zir.Inst.Declaration.Unwrapped.Linkage	zig/Zir.zig:2759	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.Linkage.normal	tag		zig/Zir.zig:2760	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Linkage.@"extern"	tag		zig/Zir.zig:2761	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.Linkage.@"export"	tag		zig/Zir.zig:2762	compiles here	
+std.zig.Zir.Inst.Declaration.Unwrapped.src_node	field	Ast.Node.Index	zig/Zir.zig:2765	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.src_line	field	u32	zig/Zir.zig:2767	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.src_column	field	u32	zig/Zir.zig:2768	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.kind	field	Kind	zig/Zir.zig:2770	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.name	field	NullTerminatedString	zig/Zir.zig:2772	verified	Always `.empty` for `kind` of `unnamed_test`, `.@"comptime"`
+std.zig.Zir.Inst.Declaration.Unwrapped.is_pub	field	bool	zig/Zir.zig:2774	verified	Always `false` for `kind` of `unnamed_test`, `.@"test"`, `.decltest`, `.@"comptime"`.
+std.zig.Zir.Inst.Declaration.Unwrapped.is_threadlocal	field	bool	zig/Zir.zig:2776	verified	Always `false` for `kind != .@"var"`.
+std.zig.Zir.Inst.Declaration.Unwrapped.linkage	field	Linkage	zig/Zir.zig:2778	verified	Always `.normal` for `kind != .@"const" and kind != .@"var"`.
+std.zig.Zir.Inst.Declaration.Unwrapped.lib_name	field	NullTerminatedString	zig/Zir.zig:2780	verified	Always `.empty` for `linkage != .@"extern"`.
+std.zig.Zir.Inst.Declaration.Unwrapped.type_body	field	?[]const Inst.Index	zig/Zir.zig:2783	verified	Always populated for `linkage == .@"extern".
+std.zig.Zir.Inst.Declaration.Unwrapped.align_body	field	?[]const Inst.Index	zig/Zir.zig:2784	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.linksection_body	field	?[]const Inst.Index	zig/Zir.zig:2785	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.addrspace_body	field	?[]const Inst.Index	zig/Zir.zig:2786	verified	
+std.zig.Zir.Inst.Declaration.Unwrapped.value_body	field	?[]const Inst.Index	zig/Zir.zig:2788	verified	Always populated for `linkage != .@"extern".
+std.zig.Zir.Inst.Declaration.Flags	struct	zig.Zir.Inst.Declaration.Flags	zig/Zir.zig:2791	verified	
+std.zig.Zir.Inst.Declaration.Flags.src_line	field	u30	zig/Zir.zig:2792	verified	
+std.zig.Zir.Inst.Declaration.Flags.src_column	field	u29	zig/Zir.zig:2793	verified	
+std.zig.Zir.Inst.Declaration.Flags.id	field	Id	zig/Zir.zig:2794	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id	enum	zig.Zir.Inst.Declaration.Flags.Id	zig/Zir.zig:2796	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.unnamed_test	tag		zig/Zir.zig:2797	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.@"test"	tag		zig/Zir.zig:2798	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.decltest	tag		zig/Zir.zig:2799	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.@"comptime"	tag		zig/Zir.zig:2800	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.const_simple	tag		zig/Zir.zig:2802	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.const_typed	tag		zig/Zir.zig:2803	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.@"const"	tag		zig/Zir.zig:2804	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_const_simple	tag		zig/Zir.zig:2805	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_const_typed	tag		zig/Zir.zig:2806	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_const	tag		zig/Zir.zig:2807	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.extern_const_simple	tag		zig/Zir.zig:2809	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.extern_const	tag		zig/Zir.zig:2810	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_extern_const_simple	tag		zig/Zir.zig:2811	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_extern_const	tag		zig/Zir.zig:2812	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.export_const	tag		zig/Zir.zig:2814	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_export_const	tag		zig/Zir.zig:2815	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.var_simple	tag		zig/Zir.zig:2817	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.@"var"	tag		zig/Zir.zig:2818	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.var_threadlocal	tag		zig/Zir.zig:2819	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_var_simple	tag		zig/Zir.zig:2820	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_var	tag		zig/Zir.zig:2821	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_var_threadlocal	tag		zig/Zir.zig:2822	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.extern_var	tag		zig/Zir.zig:2824	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.extern_var_threadlocal	tag		zig/Zir.zig:2825	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_extern_var	tag		zig/Zir.zig:2826	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_extern_var_threadlocal	tag		zig/Zir.zig:2827	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.export_var	tag		zig/Zir.zig:2829	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.export_var_threadlocal	tag		zig/Zir.zig:2830	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_export_var	tag		zig/Zir.zig:2831	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.pub_export_var_threadlocal	tag		zig/Zir.zig:2832	compiles here	
+std.zig.Zir.Inst.Declaration.Flags.Id.hasName	fn	fn hasName(id: Id) bool	zig/Zir.zig:2834	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.hasLibName	fn	fn hasLibName(id: Id) bool	zig/Zir.zig:2843	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.hasTypeBody	fn	fn hasTypeBody(id: Id) bool	zig/Zir.zig:2856	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.hasValueBody	fn	fn hasValueBody(id: Id) bool	zig/Zir.zig:2872	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.hasSpecialBodies	fn	fn hasSpecialBodies(id: Id) bool	zig/Zir.zig:2887	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.linkage	fn	fn linkage(id: Id) Declaration.Unwrapped.Linkage	zig/Zir.zig:2907	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.kind	fn	fn kind(id: Id) Declaration.Unwrapped.Kind	zig/Zir.zig:2929	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.isPub	fn	fn isPub(id: Id) bool	zig/Zir.zig:2966	verified	
+std.zig.Zir.Inst.Declaration.Flags.Id.isThreadlocal	fn	fn isThreadlocal(id: Id) bool	zig/Zir.zig:2986	verified	
+std.zig.Zir.Inst.Declaration.Name	enum	zig.Zir.Inst.Declaration.Name	zig/Zir.zig:3001	verified	
+std.zig.Zir.Inst.Declaration.Name.@"comptime"	tag	std.math.maxInt(u32)	zig/Zir.zig:3002	compiles here	
+std.zig.Zir.Inst.Declaration.Name.unnamed_test	tag	std.math.maxInt(u32) - 1	zig/Zir.zig:3003	compiles here	
+std.zig.Zir.Inst.Declaration.Name._	tag		zig/Zir.zig:3007	compiles here	Other values are `NullTerminatedString` values, i.e.
+std.zig.Zir.Inst.Declaration.Name.isNamedTest	fn	fn isNamedTest(name: Name, zir: Zir) bool	zig/Zir.zig:3009	verified	
+std.zig.Zir.Inst.Declaration.Name.toString	fn	fn toString(name: Name, zir: Zir) ?NullTerminatedString	zig/Zir.zig:3015	verified	
+std.zig.Zir.Inst.Declaration.Bodies	struct	zig.Zir.Inst.Declaration.Bodies	zig/Zir.zig:3029	verified	
+std.zig.Zir.Inst.Declaration.Bodies.type_body	field	?[]const Index	zig/Zir.zig:3030	verified	
+std.zig.Zir.Inst.Declaration.Bodies.align_body	field	?[]const Index	zig/Zir.zig:3031	verified	
+std.zig.Zir.Inst.Declaration.Bodies.linksection_body	field	?[]const Index	zig/Zir.zig:3032	verified	
+std.zig.Zir.Inst.Declaration.Bodies.addrspace_body	field	?[]const Index	zig/Zir.zig:3033	verified	
+std.zig.Zir.Inst.Declaration.Bodies.value_body	field	?[]const Index	zig/Zir.zig:3034	verified	
+std.zig.Zir.Inst.Declaration.getBodies	fn	fn getBodies(declaration: Declaration, extra_end: u32, zir: Zir) Bodies	zig/Zir.zig:3037	verified	
+std.zig.Zir.Inst.Call	struct	zig.Zir.Inst.Call	zig/Zir.zig:3088	verified	Stored inside extra, with trailing arguments according to `args_len`.
+std.zig.Zir.Inst.Call.flags	field	Flags	zig/Zir.zig:3091	verified	
+std.zig.Zir.Inst.Call.callee	field	Ref	zig/Zir.zig:3092	verified	
+std.zig.Zir.Inst.Call.Flags	struct	zig.Zir.Inst.Call.Flags	zig/Zir.zig:3094	verified	
+std.zig.Zir.Inst.Call.Flags.PackedModifier	alias	= u3	zig/Zir.zig:3096	verified	std.lang.CallModifier in packed form
+std.zig.Zir.Inst.Call.Flags.PackedArgsLen	alias	= u27	zig/Zir.zig:3097	verified	
+std.zig.Zir.Inst.Call.Flags.packed_modifier	field	PackedModifier	zig/Zir.zig:3099	verified	
+std.zig.Zir.Inst.Call.Flags.ensure_result_used	field	bool	zig/Zir.zig:3100	verified	
+std.zig.Zir.Inst.Call.Flags.pop_error_return_trace	field	bool	zig/Zir.zig:3101	verified	
+std.zig.Zir.Inst.Call.Flags.args_len	field	PackedArgsLen	zig/Zir.zig:3102	verified	
+std.zig.Zir.Inst.FieldCall	struct	zig.Zir.Inst.FieldCall	zig/Zir.zig:3117	verified	Stored inside extra, with trailing arguments according to `args_len`.
+std.zig.Zir.Inst.FieldCall.flags	field	Call.Flags	zig/Zir.zig:3120	verified	
+std.zig.Zir.Inst.FieldCall.obj_ptr	field	Ref	zig/Zir.zig:3121	verified	
+std.zig.Zir.Inst.FieldCall.field_name_start	field	NullTerminatedString	zig/Zir.zig:3123	verified	Offset into `string_bytes`.
+std.zig.Zir.Inst.TypeOfPeer	struct	zig.Zir.Inst.TypeOfPeer	zig/Zir.zig:3129	verified	There is a body of instructions at `extra[body_index..][0..body_len]`.
+std.zig.Zir.Inst.TypeOfPeer.src_node	field	Ast.Node.Offset	zig/Zir.zig:3130	verified	
+std.zig.Zir.Inst.TypeOfPeer.body_len	field	u32	zig/Zir.zig:3131	verified	
+std.zig.Zir.Inst.TypeOfPeer.body_index	field	u32	zig/Zir.zig:3132	verified	
+std.zig.Zir.Inst.BuiltinCall	struct	zig.Zir.Inst.BuiltinCall	zig/Zir.zig:3135	verified	
+std.zig.Zir.Inst.BuiltinCall.flags	field	Flags	zig/Zir.zig:3138	verified	
+std.zig.Zir.Inst.BuiltinCall.modifier	field	Ref	zig/Zir.zig:3139	verified	
+std.zig.Zir.Inst.BuiltinCall.callee	field	Ref	zig/Zir.zig:3140	verified	
+std.zig.Zir.Inst.BuiltinCall.args	field	Ref	zig/Zir.zig:3141	verified	
+std.zig.Zir.Inst.BuiltinCall.Flags	struct	zig.Zir.Inst.BuiltinCall.Flags	zig/Zir.zig:3143	verified	
+std.zig.Zir.Inst.BuiltinCall.Flags.is_nosuspend	field	bool	zig/Zir.zig:3144	verified	
+std.zig.Zir.Inst.BuiltinCall.Flags.ensure_result_used	field	bool	zig/Zir.zig:3145	verified	
+std.zig.Zir.Inst.BuiltinCall.Flags._	field	u30	zig/Zir.zig:3146	verified	
+std.zig.Zir.Inst.CondBr	struct	zig.Zir.Inst.CondBr	zig/Zir.zig:3158	verified	This data is stored inside extra, with two sets of trailing `Ref`: * 0.
+std.zig.Zir.Inst.CondBr.condition	field	Ref	zig/Zir.zig:3159	verified	
+std.zig.Zir.Inst.CondBr.then_body_len	field	u32	zig/Zir.zig:3160	verified	
+std.zig.Zir.Inst.CondBr.else_body_len	field	u32	zig/Zir.zig:3161	verified	
+std.zig.Zir.Inst.Try	struct	zig.Zir.Inst.Try	zig/Zir.zig:3166	verified	This data is stored inside extra, trailed by: * 0.
+std.zig.Zir.Inst.Try.operand	field	Ref	zig/Zir.zig:3168	verified	The error union to unwrap.
+std.zig.Zir.Inst.Try.body_len	field	u32	zig/Zir.zig:3169	verified	
+std.zig.Zir.Inst.PtrType	struct	zig.Zir.Inst.PtrType	zig/Zir.zig:3179	verified	Stored in extra.
+std.zig.Zir.Inst.PtrType.elem_type	field	Ref	zig/Zir.zig:3180	verified	
+std.zig.Zir.Inst.PtrType.src_node	field	Ast.Node.Offset	zig/Zir.zig:3181	verified	
+std.zig.Zir.Inst.ArrayTypeSentinel	struct	zig.Zir.Inst.ArrayTypeSentinel	zig/Zir.zig:3184	verified	
+std.zig.Zir.Inst.ArrayTypeSentinel.len	field	Ref	zig/Zir.zig:3185	verified	
+std.zig.Zir.Inst.ArrayTypeSentinel.sentinel	field	Ref	zig/Zir.zig:3186	verified	
+std.zig.Zir.Inst.ArrayTypeSentinel.elem_type	field	Ref	zig/Zir.zig:3187	verified	
+std.zig.Zir.Inst.SliceStart	struct	zig.Zir.Inst.SliceStart	zig/Zir.zig:3190	verified	
+std.zig.Zir.Inst.SliceStart.lhs	field	Ref	zig/Zir.zig:3191	verified	
+std.zig.Zir.Inst.SliceStart.start	field	Ref	zig/Zir.zig:3192	verified	
+std.zig.Zir.Inst.SliceEnd	struct	zig.Zir.Inst.SliceEnd	zig/Zir.zig:3195	verified	
+std.zig.Zir.Inst.SliceEnd.lhs	field	Ref	zig/Zir.zig:3196	verified	
+std.zig.Zir.Inst.SliceEnd.start	field	Ref	zig/Zir.zig:3197	verified	
+std.zig.Zir.Inst.SliceEnd.end	field	Ref	zig/Zir.zig:3198	verified	
+std.zig.Zir.Inst.SliceSentinel	struct	zig.Zir.Inst.SliceSentinel	zig/Zir.zig:3201	verified	
+std.zig.Zir.Inst.SliceSentinel.lhs	field	Ref	zig/Zir.zig:3202	verified	
+std.zig.Zir.Inst.SliceSentinel.start	field	Ref	zig/Zir.zig:3203	verified	
+std.zig.Zir.Inst.SliceSentinel.end	field	Ref	zig/Zir.zig:3204	verified	
+std.zig.Zir.Inst.SliceSentinel.sentinel	field	Ref	zig/Zir.zig:3205	verified	
+std.zig.Zir.Inst.SliceLength	struct	zig.Zir.Inst.SliceLength	zig/Zir.zig:3208	verified	
+std.zig.Zir.Inst.SliceLength.lhs	field	Ref	zig/Zir.zig:3209	verified	
+std.zig.Zir.Inst.SliceLength.start	field	Ref	zig/Zir.zig:3210	verified	
+std.zig.Zir.Inst.SliceLength.len	field	Ref	zig/Zir.zig:3211	verified	
+std.zig.Zir.Inst.SliceLength.sentinel	field	Ref	zig/Zir.zig:3212	verified	
+std.zig.Zir.Inst.SliceLength.start_src_node_offset	field	Ast.Node.Offset	zig/Zir.zig:3213	verified	
+std.zig.Zir.Inst.Bin	struct	zig.Zir.Inst.Bin	zig/Zir.zig:3217	verified	The meaning of these operands depends on the corresponding `Tag`.
+std.zig.Zir.Inst.Bin.lhs	field	Ref	zig/Zir.zig:3218	verified	
+std.zig.Zir.Inst.Bin.rhs	field	Ref	zig/Zir.zig:3219	verified	
+std.zig.Zir.Inst.BinNode	struct	zig.Zir.Inst.BinNode	zig/Zir.zig:3222	verified	
+std.zig.Zir.Inst.BinNode.node	field	Ast.Node.Offset	zig/Zir.zig:3223	verified	
+std.zig.Zir.Inst.BinNode.lhs	field	Ref	zig/Zir.zig:3224	verified	
+std.zig.Zir.Inst.BinNode.rhs	field	Ref	zig/Zir.zig:3225	verified	
+std.zig.Zir.Inst.ReifySliceArgInfo	enum	zig.Zir.Inst.ReifySliceArgInfo	zig/Zir.zig:3228	verified	
+std.zig.Zir.Inst.ReifySliceArgInfo.type_to_fn_param_attrs	tag		zig/Zir.zig:3231	compiles here	Input element type is `type`.
+std.zig.Zir.Inst.ReifySliceArgInfo.string_to_struct_field_type	tag		zig/Zir.zig:3234	compiles here	Input element type is `[]const u8`.
+std.zig.Zir.Inst.ReifySliceArgInfo.string_to_union_field_type	tag		zig/Zir.zig:3236	compiles here	Identical to `string_to_struct_field_type` aside from emitting slightly different error messages.
+std.zig.Zir.Inst.ReifySliceArgInfo.string_to_struct_field_attrs	tag		zig/Zir.zig:3239	compiles here	Input element type is `[]const u8`.
+std.zig.Zir.Inst.ReifySliceArgInfo.string_to_union_field_attrs	tag		zig/Zir.zig:3242	compiles here	Input element type is `[]const u8`.
+std.zig.Zir.Inst.RoundOp	enum	zig.Zir.Inst.RoundOp	zig/Zir.zig:3245	verified	
+std.zig.Zir.Inst.RoundOp.round	tag		zig/Zir.zig:3246	compiles here	
+std.zig.Zir.Inst.RoundOp.floor	tag		zig/Zir.zig:3247	compiles here	
+std.zig.Zir.Inst.RoundOp.ceil	tag		zig/Zir.zig:3248	compiles here	
+std.zig.Zir.Inst.RoundOp.trunc	tag		zig/Zir.zig:3249	compiles here	
+std.zig.Zir.Inst.UnNode	struct	zig.Zir.Inst.UnNode	zig/Zir.zig:3252	verified	
+std.zig.Zir.Inst.UnNode.node	field	Ast.Node.Offset	zig/Zir.zig:3253	verified	
+std.zig.Zir.Inst.UnNode.operand	field	Ref	zig/Zir.zig:3254	verified	
+std.zig.Zir.Inst.ElemPtrImm	struct	zig.Zir.Inst.ElemPtrImm	zig/Zir.zig:3257	verified	
+std.zig.Zir.Inst.ElemPtrImm.ptr	field	Ref	zig/Zir.zig:3258	verified	
+std.zig.Zir.Inst.ElemPtrImm.index	field	u32	zig/Zir.zig:3259	verified	
+std.zig.Zir.Inst.ReifyPointer	struct	zig.Zir.Inst.ReifyPointer	zig/Zir.zig:3262	verified	
+std.zig.Zir.Inst.ReifyPointer.node	field	Ast.Node.Offset	zig/Zir.zig:3263	verified	
+std.zig.Zir.Inst.ReifyPointer.size	field	Ref	zig/Zir.zig:3264	verified	
+std.zig.Zir.Inst.ReifyPointer.attrs	field	Ref	zig/Zir.zig:3265	verified	
+std.zig.Zir.Inst.ReifyPointer.elem_ty	field	Ref	zig/Zir.zig:3266	verified	
+std.zig.Zir.Inst.ReifyPointer.sentinel	field	Ref	zig/Zir.zig:3267	verified	
+std.zig.Zir.Inst.ReifyFn	struct	zig.Zir.Inst.ReifyFn	zig/Zir.zig:3270	verified	
+std.zig.Zir.Inst.ReifyFn.node	field	Ast.Node.Offset	zig/Zir.zig:3271	verified	
+std.zig.Zir.Inst.ReifyFn.param_types	field	Ref	zig/Zir.zig:3272	verified	
+std.zig.Zir.Inst.ReifyFn.param_attrs	field	Ref	zig/Zir.zig:3273	verified	
+std.zig.Zir.Inst.ReifyFn.ret_ty	field	Ref	zig/Zir.zig:3274	verified	
+std.zig.Zir.Inst.ReifyFn.fn_attrs	field	Ref	zig/Zir.zig:3275	verified	
+std.zig.Zir.Inst.ReifyStruct	struct	zig.Zir.Inst.ReifyStruct	zig/Zir.zig:3278	verified	
+std.zig.Zir.Inst.ReifyStruct.src_line	field	u32	zig/Zir.zig:3279	verified	
+std.zig.Zir.Inst.ReifyStruct.src_column	field	u32	zig/Zir.zig:3280	verified	
+std.zig.Zir.Inst.ReifyStruct.node	field	Ast.Node.Index	zig/Zir.zig:3283	verified	This node is absolute, because `reify` instructions are tracked across updates, and this simplifies the logic for getting source locations for types.
+std.zig.Zir.Inst.ReifyStruct.layout	field	Ref	zig/Zir.zig:3284	verified	
+std.zig.Zir.Inst.ReifyStruct.backing_ty	field	Ref	zig/Zir.zig:3285	verified	
+std.zig.Zir.Inst.ReifyStruct.field_names	field	Ref	zig/Zir.zig:3286	verified	
+std.zig.Zir.Inst.ReifyStruct.field_types	field	Ref	zig/Zir.zig:3287	verified	
+std.zig.Zir.Inst.ReifyStruct.field_attrs	field	Ref	zig/Zir.zig:3288	verified	
+std.zig.Zir.Inst.ReifyUnion	struct	zig.Zir.Inst.ReifyUnion	zig/Zir.zig:3291	verified	
+std.zig.Zir.Inst.ReifyUnion.src_line	field	u32	zig/Zir.zig:3292	verified	
+std.zig.Zir.Inst.ReifyUnion.src_column	field	u32	zig/Zir.zig:3293	verified	
+std.zig.Zir.Inst.ReifyUnion.node	field	Ast.Node.Index	zig/Zir.zig:3296	verified	This node is absolute, because `reify` instructions are tracked across updates, and this simplifies the logic for getting source locations for types.
+std.zig.Zir.Inst.ReifyUnion.layout	field	Ref	zig/Zir.zig:3297	verified	
+std.zig.Zir.Inst.ReifyUnion.arg_ty	field	Ref	zig/Zir.zig:3298	verified	
+std.zig.Zir.Inst.ReifyUnion.field_names	field	Ref	zig/Zir.zig:3299	verified	
+std.zig.Zir.Inst.ReifyUnion.field_types	field	Ref	zig/Zir.zig:3300	verified	
+std.zig.Zir.Inst.ReifyUnion.field_attrs	field	Ref	zig/Zir.zig:3301	verified	
+std.zig.Zir.Inst.ReifyEnum	struct	zig.Zir.Inst.ReifyEnum	zig/Zir.zig:3304	verified	
+std.zig.Zir.Inst.ReifyEnum.src_line	field	u32	zig/Zir.zig:3305	verified	
+std.zig.Zir.Inst.ReifyEnum.src_column	field	u32	zig/Zir.zig:3306	verified	
+std.zig.Zir.Inst.ReifyEnum.node	field	Ast.Node.Index	zig/Zir.zig:3309	verified	This node is absolute, because `reify` instructions are tracked across updates, and this simplifies the logic for getting source locations for types.
+std.zig.Zir.Inst.ReifyEnum.tag_ty	field	Ref	zig/Zir.zig:3310	verified	
+std.zig.Zir.Inst.ReifyEnum.mode	field	Ref	zig/Zir.zig:3311	verified	
+std.zig.Zir.Inst.ReifyEnum.field_names	field	Ref	zig/Zir.zig:3312	verified	
+std.zig.Zir.Inst.ReifyEnum.field_values	field	Ref	zig/Zir.zig:3313	verified	
+std.zig.Zir.Inst.ReifySpirvType	struct	zig.Zir.Inst.ReifySpirvType	zig/Zir.zig:3316	verified	
+std.zig.Zir.Inst.ReifySpirvType.src_line	field	u32	zig/Zir.zig:3317	verified	
+std.zig.Zir.Inst.ReifySpirvType.src_column	field	u32	zig/Zir.zig:3318	verified	
+std.zig.Zir.Inst.ReifySpirvType.node	field	Ast.Node.Index	zig/Zir.zig:3321	verified	This node is absolute, because `reify` instructions are tracked across updates, and this simplifies the logic for getting source locations for types.
+std.zig.Zir.Inst.ReifySpirvType.operand	field	Ref	zig/Zir.zig:3322	verified	
+std.zig.Zir.Inst.SwitchBlock	struct	zig.Zir.Inst.SwitchBlock	zig/Zir.zig:3372	verified	Trailing: 0.
+std.zig.Zir.Inst.SwitchBlock.raw_operand	field	Ref	zig/Zir.zig:3374	verified	Either `catch`/`if` or `switch` operand.
+std.zig.Zir.Inst.SwitchBlock.bits	field	Bits	zig/Zir.zig:3375	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits	struct	zig.Zir.Inst.SwitchBlock.Bits	zig/Zir.zig:3377	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.has_multi_cases	field	bool	zig/Zir.zig:3379	verified	If true, one or more prongs have multiple items.
+std.zig.Zir.Inst.SwitchBlock.Bits.any_ranges	field	bool	zig/Zir.zig:3382	verified	If true, one or more prongs have ranges.
+std.zig.Zir.Inst.SwitchBlock.Bits.has_else	field	bool	zig/Zir.zig:3383	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.has_under	field	bool	zig/Zir.zig:3384	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.has_continue	field	bool	zig/Zir.zig:3387	verified	If true, at least one prong contains a `continue`.
+std.zig.Zir.Inst.SwitchBlock.Bits.any_maybe_runtime_capture	field	bool	zig/Zir.zig:3389	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.payload_capture_inst_is_placeholder	field	bool	zig/Zir.zig:3390	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.tag_capture_inst_is_placeholder	field	bool	zig/Zir.zig:3391	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.scalar_cases_len	field	ScalarCasesLen	zig/Zir.zig:3392	verified	
+std.zig.Zir.Inst.SwitchBlock.Bits.ScalarCasesLen	alias	= u24	zig/Zir.zig:3397	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo	struct	zig.Zir.Inst.SwitchBlock.ProngInfo	zig/Zir.zig:3400	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.body_len	field	u27	zig/Zir.zig:3401	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.capture	field	ProngInfo.Capture	zig/Zir.zig:3402	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.is_inline	field	bool	zig/Zir.zig:3403	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.has_tag_capture	field	bool	zig/Zir.zig:3404	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.is_comptime_unreach	field	bool	zig/Zir.zig:3405	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Capture	enum	zig.Zir.Inst.SwitchBlock.ProngInfo.Capture	zig/Zir.zig:3407	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Capture.none	tag		zig/Zir.zig:3408	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Capture.by_val	tag		zig/Zir.zig:3409	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Capture.by_ref	tag		zig/Zir.zig:3410	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.NonErr	struct	zig.Zir.Inst.SwitchBlock.ProngInfo.NonErr	zig/Zir.zig:3413	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.NonErr.body_len	field	u29	zig/Zir.zig:3414	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.NonErr.capture	field	ProngInfo.Capture	zig/Zir.zig:3415	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.NonErr.operand_is_ref	field	bool	zig/Zir.zig:3416	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else	struct	zig.Zir.Inst.SwitchBlock.ProngInfo.Else	zig/Zir.zig:3419	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else.body_len	field	u27	zig/Zir.zig:3420	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else.capture	field	ProngInfo.Capture	zig/Zir.zig:3421	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else.is_inline	field	bool	zig/Zir.zig:3422	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else.has_tag_capture	field	bool	zig/Zir.zig:3423	verified	
+std.zig.Zir.Inst.SwitchBlock.ProngInfo.Else.is_simple_noreturn	field	bool	zig/Zir.zig:3424	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo	struct	zig.Zir.Inst.SwitchBlock.ItemInfo	zig/Zir.zig:3428	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.kind	field	ItemInfo.Kind	zig/Zir.zig:3429	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.data	field	u30	zig/Zir.zig:3430	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Kind	enum	zig.Zir.Inst.SwitchBlock.ItemInfo.Kind	zig/Zir.zig:3432	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Kind.enum_literal	tag		zig/Zir.zig:3433	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Kind.error_value	tag		zig/Zir.zig:3434	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Kind.body_len	tag		zig/Zir.zig:3435	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Kind.under	tag		zig/Zir.zig:3436	compiles here	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped	union	zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped	zig/Zir.zig:3439	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped.enum_literal	field	Zir.NullTerminatedString	zig/Zir.zig:3440	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped.error_value	field	Zir.NullTerminatedString	zig/Zir.zig:3441	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped.body_len	field	u32	zig/Zir.zig:3442	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.Unwrapped.under	field	void	zig/Zir.zig:3443	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.wrap	fn	fn wrap(unwrapped: ItemInfo.Unwrapped) ItemInfo	zig/Zir.zig:3446	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.unwrap	fn	fn unwrap(item_info: ItemInfo) ItemInfo.Unwrapped	zig/Zir.zig:3456	verified	
+std.zig.Zir.Inst.SwitchBlock.ItemInfo.bodyLen	fn	fn bodyLen(item_info: ItemInfo) ?u32	zig/Zir.zig:3465	verified	
+std.zig.Zir.Inst.ArrayInitRefTy	struct	zig.Zir.Inst.ArrayInitRefTy	zig/Zir.zig:3471	verified	
+std.zig.Zir.Inst.ArrayInitRefTy.ptr_ty	field	Ref	zig/Zir.zig:3472	verified	
+std.zig.Zir.Inst.ArrayInitRefTy.elem_count	field	u32	zig/Zir.zig:3473	verified	
+std.zig.Zir.Inst.Field	struct	zig.Zir.Inst.Field	zig/Zir.zig:3476	verified	
+std.zig.Zir.Inst.Field.lhs	field	Ref	zig/Zir.zig:3477	verified	
+std.zig.Zir.Inst.Field.field_name_start	field	NullTerminatedString	zig/Zir.zig:3479	verified	Offset into `string_bytes`.
+std.zig.Zir.Inst.FieldNamed	struct	zig.Zir.Inst.FieldNamed	zig/Zir.zig:3482	verified	
+std.zig.Zir.Inst.FieldNamed.lhs	field	Ref	zig/Zir.zig:3483	verified	
+std.zig.Zir.Inst.FieldNamed.field_name	field	Ref	zig/Zir.zig:3484	verified	
+std.zig.Zir.Inst.As	struct	zig.Zir.Inst.As	zig/Zir.zig:3487	verified	
+std.zig.Zir.Inst.As.dest_type	field	Ref	zig/Zir.zig:3488	verified	
+std.zig.Zir.Inst.As.operand	field	Ref	zig/Zir.zig:3489	verified	
+std.zig.Zir.Inst.StructDecl	struct	zig.Zir.Inst.StructDecl	zig/Zir.zig:3510	verified	Trailing: 0.
+std.zig.Zir.Inst.StructDecl.fields_hash_0	field	u32	zig/Zir.zig:3513	verified	
+std.zig.Zir.Inst.StructDecl.fields_hash_1	field	u32	zig/Zir.zig:3514	verified	
+std.zig.Zir.Inst.StructDecl.fields_hash_2	field	u32	zig/Zir.zig:3515	verified	
+std.zig.Zir.Inst.StructDecl.fields_hash_3	field	u32	zig/Zir.zig:3516	verified	
+std.zig.Zir.Inst.StructDecl.src_line	field	u32	zig/Zir.zig:3517	verified	
+std.zig.Zir.Inst.StructDecl.src_column	field	u32	zig/Zir.zig:3518	verified	
+std.zig.Zir.Inst.StructDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:3520	verified	This node provides a new absolute baseline node for all instructions within this struct.
+std.zig.Zir.Inst.StructDecl.Small	struct	zig.Zir.Inst.StructDecl.Small	zig/Zir.zig:3522	verified	
+std.zig.Zir.Inst.StructDecl.Small.has_captures_len	field	bool	zig/Zir.zig:3523	verified	
+std.zig.Zir.Inst.StructDecl.Small.has_decls_len	field	bool	zig/Zir.zig:3524	verified	
+std.zig.Zir.Inst.StructDecl.Small.has_fields_len	field	bool	zig/Zir.zig:3525	verified	
+std.zig.Zir.Inst.StructDecl.Small.name_strategy	field	NameStrategy	zig/Zir.zig:3526	verified	
+std.zig.Zir.Inst.StructDecl.Small.layout	field	std.lang.Type.ContainerLayout	zig/Zir.zig:3527	verified	
+std.zig.Zir.Inst.StructDecl.Small.has_backing_int_type	field	bool	zig/Zir.zig:3529	verified	Always `false` if `layout != .@"packed"`.
+std.zig.Zir.Inst.StructDecl.Small.any_field_aligns	field	bool	zig/Zir.zig:3530	verified	
+std.zig.Zir.Inst.StructDecl.Small.any_field_defaults	field	bool	zig/Zir.zig:3531	verified	
+std.zig.Zir.Inst.StructDecl.Small.any_comptime_fields	field	bool	zig/Zir.zig:3532	verified	
+std.zig.Zir.Inst.StructDecl.Small._	field	u5	zig/Zir.zig:3533	verified	
+std.zig.Zir.Inst.Capture	struct	zig.Zir.Inst.Capture	zig/Zir.zig:3538	verified	Represents a single value being captured in a type declaration's closure.
+std.zig.Zir.Inst.Capture.tag	field	enum(u3) { /// `data` is a `u16` index into the parent closure. nested, /// `data` is a `Zir.Inst.Index` to an instruction whose value is being captured. instruction, /// `data` is a `Zir.Inst.Index` to an instruction representing an alloc whose contents is being captured. instruction_load, /// `data` is a `NullTerminatedString` to a decl name. decl_val, /// `data` is a `NullTerminatedString` to a decl name. decl_ref, }	zig/Zir.zig:3539	verified	
+std.zig.Zir.Inst.Capture.tag.nested	tag		zig/Zir.zig:3541	unchecked here	`data` is a `u16` index into the parent closure.
+std.zig.Zir.Inst.Capture.tag.instruction	tag		zig/Zir.zig:3543	unchecked here	`data` is a `Zir.Inst.Index` to an instruction whose value is being captured.
+std.zig.Zir.Inst.Capture.tag.instruction_load	tag		zig/Zir.zig:3545	unchecked here	`data` is a `Zir.Inst.Index` to an instruction representing an alloc whose contents is being captured.
+std.zig.Zir.Inst.Capture.tag.decl_val	tag		zig/Zir.zig:3547	unchecked here	`data` is a `NullTerminatedString` to a decl name.
+std.zig.Zir.Inst.Capture.tag.decl_ref	tag		zig/Zir.zig:3549	unchecked here	`data` is a `NullTerminatedString` to a decl name.
+std.zig.Zir.Inst.Capture.data	field	u29	zig/Zir.zig:3551	verified	
+std.zig.Zir.Inst.Capture.Unwrapped	union	zig.Zir.Inst.Capture.Unwrapped	zig/Zir.zig:3552	verified	
+std.zig.Zir.Inst.Capture.Unwrapped.nested	field	u16	zig/Zir.zig:3553	verified	
+std.zig.Zir.Inst.Capture.Unwrapped.instruction	field	Zir.Inst.Index	zig/Zir.zig:3554	verified	
+std.zig.Zir.Inst.Capture.Unwrapped.instruction_load	field	Zir.Inst.Index	zig/Zir.zig:3555	verified	
+std.zig.Zir.Inst.Capture.Unwrapped.decl_val	field	NullTerminatedString	zig/Zir.zig:3556	verified	
+std.zig.Zir.Inst.Capture.Unwrapped.decl_ref	field	NullTerminatedString	zig/Zir.zig:3557	verified	
+std.zig.Zir.Inst.Capture.wrap	fn	fn wrap(cap: Unwrapped) Capture	zig/Zir.zig:3559	verified	
+std.zig.Zir.Inst.Capture.unwrap	fn	fn unwrap(cap: Capture) Unwrapped	zig/Zir.zig:3583	verified	
+std.zig.Zir.Inst.NameStrategy	enum	zig.Zir.Inst.NameStrategy	zig/Zir.zig:3594	verified	
+std.zig.Zir.Inst.NameStrategy.parent	tag		zig/Zir.zig:3597	compiles here	Use the same name as the parent declaration name.
+std.zig.Zir.Inst.NameStrategy.func	tag		zig/Zir.zig:3600	compiles here	Use the name of the currently executing comptime function call, with the current parameters.
+std.zig.Zir.Inst.NameStrategy.anon	tag		zig/Zir.zig:3603	compiles here	Create an anonymous name for this declaration.
+std.zig.Zir.Inst.NameStrategy.dbg_var	tag		zig/Zir.zig:3605	compiles here	Use the name specified in the next `dbg_var_{val,ptr}` instruction.
+std.zig.Zir.Inst.FullPtrCastFlags	struct	zig.Zir.Inst.FullPtrCastFlags	zig/Zir.zig:3608	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.ptr_cast	field	bool	zig/Zir.zig:3609	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.align_cast	field	bool	zig/Zir.zig:3610	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.addrspace_cast	field	bool	zig/Zir.zig:3611	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.const_cast	field	bool	zig/Zir.zig:3612	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.volatile_cast	field	bool	zig/Zir.zig:3613	verified	
+std.zig.Zir.Inst.FullPtrCastFlags.needResultTypeBuiltinName	fn	fn needResultTypeBuiltinName(flags: FullPtrCastFlags) []const u8	zig/Zir.zig:3615	verified	
+std.zig.Zir.Inst.StdLangValue	enum	zig.Zir.Inst.StdLangValue	zig/Zir.zig:3623	verified	
+std.zig.Zir.Inst.StdLangValue.atomic_order	tag		zig/Zir.zig:3625	compiles here	
+std.zig.Zir.Inst.StdLangValue.atomic_rmw_op	tag		zig/Zir.zig:3626	compiles here	
+std.zig.Zir.Inst.StdLangValue.calling_convention	tag		zig/Zir.zig:3627	compiles here	
+std.zig.Zir.Inst.StdLangValue.address_space	tag		zig/Zir.zig:3628	compiles here	
+std.zig.Zir.Inst.StdLangValue.float_mode	tag		zig/Zir.zig:3629	compiles here	
+std.zig.Zir.Inst.StdLangValue.signedness	tag		zig/Zir.zig:3630	compiles here	
+std.zig.Zir.Inst.StdLangValue.reduce_op	tag		zig/Zir.zig:3631	compiles here	
+std.zig.Zir.Inst.StdLangValue.call_modifier	tag		zig/Zir.zig:3632	compiles here	
+std.zig.Zir.Inst.StdLangValue.prefetch_options	tag		zig/Zir.zig:3633	compiles here	
+std.zig.Zir.Inst.StdLangValue.export_options	tag		zig/Zir.zig:3634	compiles here	
+std.zig.Zir.Inst.StdLangValue.extern_options	tag		zig/Zir.zig:3635	compiles here	
+std.zig.Zir.Inst.StdLangValue.branch_hint	tag		zig/Zir.zig:3636	compiles here	
+std.zig.Zir.Inst.StdLangValue.clobbers	tag		zig/Zir.zig:3637	compiles here	
+std.zig.Zir.Inst.StdLangValue.pointer_size	tag		zig/Zir.zig:3638	compiles here	
+std.zig.Zir.Inst.StdLangValue.pointer_attributes	tag		zig/Zir.zig:3639	compiles here	
+std.zig.Zir.Inst.StdLangValue.fn_attributes	tag		zig/Zir.zig:3640	compiles here	
+std.zig.Zir.Inst.StdLangValue.container_layout	tag		zig/Zir.zig:3641	compiles here	
+std.zig.Zir.Inst.StdLangValue.enum_mode	tag		zig/Zir.zig:3642	compiles here	
+std.zig.Zir.Inst.StdLangValue.spirv_type_options	tag		zig/Zir.zig:3643	compiles here	
+std.zig.Zir.Inst.StdLangValue.calling_convention_c	tag		zig/Zir.zig:3645	compiles here	
+std.zig.Zir.Inst.StdLangValue.calling_convention_inline	tag		zig/Zir.zig:3646	compiles here	
+std.zig.Zir.Inst.InplaceOp	enum	zig.Zir.Inst.InplaceOp	zig/Zir.zig:3649	verified	
+std.zig.Zir.Inst.InplaceOp.add_eq	tag		zig/Zir.zig:3650	compiles here	
+std.zig.Zir.Inst.InplaceOp.sub_eq	tag		zig/Zir.zig:3651	compiles here	
+std.zig.Zir.Inst.EnumDecl	struct	zig.Zir.Inst.EnumDecl	zig/Zir.zig:3666	verified	Trailing: 0.
+std.zig.Zir.Inst.EnumDecl.fields_hash_0	field	u32	zig/Zir.zig:3669	verified	
+std.zig.Zir.Inst.EnumDecl.fields_hash_1	field	u32	zig/Zir.zig:3670	verified	
+std.zig.Zir.Inst.EnumDecl.fields_hash_2	field	u32	zig/Zir.zig:3671	verified	
+std.zig.Zir.Inst.EnumDecl.fields_hash_3	field	u32	zig/Zir.zig:3672	verified	
+std.zig.Zir.Inst.EnumDecl.src_line	field	u32	zig/Zir.zig:3673	verified	
+std.zig.Zir.Inst.EnumDecl.src_column	field	u32	zig/Zir.zig:3674	verified	
+std.zig.Zir.Inst.EnumDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:3676	verified	This node provides a new absolute baseline node for all instructions within this struct.
+std.zig.Zir.Inst.EnumDecl.Small	struct	zig.Zir.Inst.EnumDecl.Small	zig/Zir.zig:3678	verified	
+std.zig.Zir.Inst.EnumDecl.Small.has_captures_len	field	bool	zig/Zir.zig:3679	verified	
+std.zig.Zir.Inst.EnumDecl.Small.has_decls_len	field	bool	zig/Zir.zig:3680	verified	
+std.zig.Zir.Inst.EnumDecl.Small.has_fields_len	field	bool	zig/Zir.zig:3681	verified	
+std.zig.Zir.Inst.EnumDecl.Small.name_strategy	field	NameStrategy	zig/Zir.zig:3682	verified	
+std.zig.Zir.Inst.EnumDecl.Small.has_tag_type	field	bool	zig/Zir.zig:3683	verified	
+std.zig.Zir.Inst.EnumDecl.Small.nonexhaustive	field	bool	zig/Zir.zig:3684	verified	
+std.zig.Zir.Inst.EnumDecl.Small.any_field_values	field	bool	zig/Zir.zig:3685	verified	
+std.zig.Zir.Inst.EnumDecl.Small._	field	u8	zig/Zir.zig:3686	verified	
+std.zig.Zir.Inst.UnionDecl	struct	zig.Zir.Inst.UnionDecl	zig/Zir.zig:3704	verified	Trailing: 0.
+std.zig.Zir.Inst.UnionDecl.fields_hash_0	field	u32	zig/Zir.zig:3707	verified	
+std.zig.Zir.Inst.UnionDecl.fields_hash_1	field	u32	zig/Zir.zig:3708	verified	
+std.zig.Zir.Inst.UnionDecl.fields_hash_2	field	u32	zig/Zir.zig:3709	verified	
+std.zig.Zir.Inst.UnionDecl.fields_hash_3	field	u32	zig/Zir.zig:3710	verified	
+std.zig.Zir.Inst.UnionDecl.src_line	field	u32	zig/Zir.zig:3711	verified	
+std.zig.Zir.Inst.UnionDecl.src_column	field	u32	zig/Zir.zig:3712	verified	
+std.zig.Zir.Inst.UnionDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:3714	verified	This node provides a new absolute baseline node for all instructions within this struct.
+std.zig.Zir.Inst.UnionDecl.Small	struct	zig.Zir.Inst.UnionDecl.Small	zig/Zir.zig:3716	verified	
+std.zig.Zir.Inst.UnionDecl.Small.has_captures_len	field	bool	zig/Zir.zig:3717	verified	
+std.zig.Zir.Inst.UnionDecl.Small.has_decls_len	field	bool	zig/Zir.zig:3718	verified	
+std.zig.Zir.Inst.UnionDecl.Small.has_fields_len	field	bool	zig/Zir.zig:3719	verified	
+std.zig.Zir.Inst.UnionDecl.Small.name_strategy	field	NameStrategy	zig/Zir.zig:3720	verified	
+std.zig.Zir.Inst.UnionDecl.Small.kind	field	Kind	zig/Zir.zig:3721	verified	
+std.zig.Zir.Inst.UnionDecl.Small.any_field_aligns	field	bool	zig/Zir.zig:3722	verified	
+std.zig.Zir.Inst.UnionDecl.Small.any_field_values	field	bool	zig/Zir.zig:3723	verified	
+std.zig.Zir.Inst.UnionDecl.Small._	field	u6	zig/Zir.zig:3724	verified	
+std.zig.Zir.Inst.UnionDecl.Kind	enum	zig.Zir.Inst.UnionDecl.Kind	zig/Zir.zig:3727	verified	
+std.zig.Zir.Inst.UnionDecl.Kind.auto	tag		zig/Zir.zig:3729	compiles here	`union`
+std.zig.Zir.Inst.UnionDecl.Kind.tagged_explicit	tag		zig/Zir.zig:3731	compiles here	`union(T)`
+std.zig.Zir.Inst.UnionDecl.Kind.tagged_enum	tag		zig/Zir.zig:3733	compiles here	`union(enum)`
+std.zig.Zir.Inst.UnionDecl.Kind.tagged_enum_explicit	tag		zig/Zir.zig:3735	compiles here	`union(enum(T))`
+std.zig.Zir.Inst.UnionDecl.Kind.@"extern"	tag		zig/Zir.zig:3737	compiles here	`extern union`
+std.zig.Zir.Inst.UnionDecl.Kind.@"packed"	tag		zig/Zir.zig:3739	compiles here	`packed union`
+std.zig.Zir.Inst.UnionDecl.Kind.packed_explicit	tag		zig/Zir.zig:3741	compiles here	`packed union(T)`
+std.zig.Zir.Inst.UnionDecl.Kind.hasArgType	fn	fn hasArgType(k: Kind) bool	zig/Zir.zig:3743	verified	
+std.zig.Zir.Inst.UnionDecl.Kind.layout	fn	fn layout(k: Kind) std.lang.Type.ContainerLayout	zig/Zir.zig:3750	verified	
+std.zig.Zir.Inst.OpaqueDecl	struct	zig.Zir.Inst.OpaqueDecl	zig/Zir.zig:3766	verified	Trailing: 0.
+std.zig.Zir.Inst.OpaqueDecl.src_line	field	u32	zig/Zir.zig:3767	verified	
+std.zig.Zir.Inst.OpaqueDecl.src_column	field	u32	zig/Zir.zig:3768	verified	
+std.zig.Zir.Inst.OpaqueDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:3770	verified	This node provides a new absolute baseline node for all instructions within this struct.
+std.zig.Zir.Inst.OpaqueDecl.Small	struct	zig.Zir.Inst.OpaqueDecl.Small	zig/Zir.zig:3772	verified	
+std.zig.Zir.Inst.OpaqueDecl.Small.has_captures_len	field	bool	zig/Zir.zig:3773	verified	
+std.zig.Zir.Inst.OpaqueDecl.Small.has_decls_len	field	bool	zig/Zir.zig:3774	verified	
+std.zig.Zir.Inst.OpaqueDecl.Small.name_strategy	field	NameStrategy	zig/Zir.zig:3775	verified	
+std.zig.Zir.Inst.OpaqueDecl.Small._	field	u12	zig/Zir.zig:3776	verified	
+std.zig.Zir.Inst.TupleDecl	struct	zig.Zir.Inst.TupleDecl	zig/Zir.zig:3785	verified	Trailing: 1.
+std.zig.Zir.Inst.TupleDecl.src_node	field	Ast.Node.Offset	zig/Zir.zig:3786	verified	
+std.zig.Zir.Inst.ErrorSetDecl	struct	zig.Zir.Inst.ErrorSetDecl	zig/Zir.zig:3791	verified	Trailing: 0.
+std.zig.Zir.Inst.ErrorSetDecl.fields_len	field	u32	zig/Zir.zig:3792	verified	
+std.zig.Zir.Inst.Float128	struct	zig.Zir.Inst.Float128	zig/Zir.zig:3796	verified	A f128 value, broken up into 4 u32 parts.
+std.zig.Zir.Inst.Float128.piece0	field	u32	zig/Zir.zig:3797	verified	
+std.zig.Zir.Inst.Float128.piece1	field	u32	zig/Zir.zig:3798	verified	
+std.zig.Zir.Inst.Float128.piece2	field	u32	zig/Zir.zig:3799	verified	
+std.zig.Zir.Inst.Float128.piece3	field	u32	zig/Zir.zig:3800	verified	
+std.zig.Zir.Inst.Float128.get	fn	fn get(self: Float128) f128	zig/Zir.zig:3802	verified	
+std.zig.Zir.Inst.StructInit	struct	zig.Zir.Inst.StructInit	zig/Zir.zig:3812	verified	Trailing is an item per field.
+std.zig.Zir.Inst.StructInit.abs_node	field	Ast.Node.Index	zig/Zir.zig:3815	verified	If this is an anonymous initialization (the operand is poison), this instruction becomes the owner of a type.
+std.zig.Zir.Inst.StructInit.src_line	field	u32	zig/Zir.zig:3816	verified	
+std.zig.Zir.Inst.StructInit.src_column	field	u32	zig/Zir.zig:3817	verified	
+std.zig.Zir.Inst.StructInit.fields_len	field	u32	zig/Zir.zig:3818	verified	
+std.zig.Zir.Inst.StructInit.Item	struct	zig.Zir.Inst.StructInit.Item	zig/Zir.zig:3820	verified	
+std.zig.Zir.Inst.StructInit.Item.field_type	field	Index	zig/Zir.zig:3822	verified	The `struct_init_field_type` ZIR instruction for this field init.
+std.zig.Zir.Inst.StructInit.Item.init	field	Ref	zig/Zir.zig:3825	verified	The field init expression to be used as the field value.
+std.zig.Zir.Inst.StructInitAnon	struct	zig.Zir.Inst.StructInitAnon	zig/Zir.zig:3832	verified	Trailing is an Item per field.
+std.zig.Zir.Inst.StructInitAnon.abs_node	field	Ast.Node.Index	zig/Zir.zig:3835	verified	This is an anonymous initialization, meaning this instruction becomes the owner of a type.
+std.zig.Zir.Inst.StructInitAnon.src_line	field	u32	zig/Zir.zig:3836	verified	
+std.zig.Zir.Inst.StructInitAnon.src_column	field	u32	zig/Zir.zig:3837	verified	
+std.zig.Zir.Inst.StructInitAnon.fields_len	field	u32	zig/Zir.zig:3838	verified	
+std.zig.Zir.Inst.StructInitAnon.Item	struct	zig.Zir.Inst.StructInitAnon.Item	zig/Zir.zig:3840	verified	
+std.zig.Zir.Inst.StructInitAnon.Item.field_name	field	NullTerminatedString	zig/Zir.zig:3842	verified	Null-terminated string table index.
+std.zig.Zir.Inst.StructInitAnon.Item.init	field	Ref	zig/Zir.zig:3844	verified	The field init expression to be used as the field value.
+std.zig.Zir.Inst.FieldType	struct	zig.Zir.Inst.FieldType	zig/Zir.zig:3848	verified	
+std.zig.Zir.Inst.FieldType.container_type	field	Ref	zig/Zir.zig:3849	verified	
+std.zig.Zir.Inst.FieldType.name_start	field	NullTerminatedString	zig/Zir.zig:3851	verified	Offset into `string_bytes`, null terminated.
+std.zig.Zir.Inst.FieldTypeRef	struct	zig.Zir.Inst.FieldTypeRef	zig/Zir.zig:3854	verified	
+std.zig.Zir.Inst.FieldTypeRef.container_type	field	Ref	zig/Zir.zig:3855	verified	
+std.zig.Zir.Inst.FieldTypeRef.field_name	field	Ref	zig/Zir.zig:3856	verified	
+std.zig.Zir.Inst.Cmpxchg	struct	zig.Zir.Inst.Cmpxchg	zig/Zir.zig:3859	verified	
+std.zig.Zir.Inst.Cmpxchg.node	field	Ast.Node.Offset	zig/Zir.zig:3860	verified	
+std.zig.Zir.Inst.Cmpxchg.ptr	field	Ref	zig/Zir.zig:3861	verified	
+std.zig.Zir.Inst.Cmpxchg.expected_value	field	Ref	zig/Zir.zig:3862	verified	
+std.zig.Zir.Inst.Cmpxchg.new_value	field	Ref	zig/Zir.zig:3863	verified	
+std.zig.Zir.Inst.Cmpxchg.success_order	field	Ref	zig/Zir.zig:3864	verified	
+std.zig.Zir.Inst.Cmpxchg.failure_order	field	Ref	zig/Zir.zig:3865	verified	
+std.zig.Zir.Inst.AtomicRmw	struct	zig.Zir.Inst.AtomicRmw	zig/Zir.zig:3868	verified	
+std.zig.Zir.Inst.AtomicRmw.ptr	field	Ref	zig/Zir.zig:3869	verified	
+std.zig.Zir.Inst.AtomicRmw.operation	field	Ref	zig/Zir.zig:3870	verified	
+std.zig.Zir.Inst.AtomicRmw.operand	field	Ref	zig/Zir.zig:3871	verified	
+std.zig.Zir.Inst.AtomicRmw.ordering	field	Ref	zig/Zir.zig:3872	verified	
+std.zig.Zir.Inst.UnionInit	struct	zig.Zir.Inst.UnionInit	zig/Zir.zig:3875	verified	
+std.zig.Zir.Inst.UnionInit.union_type	field	Ref	zig/Zir.zig:3876	verified	
+std.zig.Zir.Inst.UnionInit.field_name	field	Ref	zig/Zir.zig:3877	verified	
+std.zig.Zir.Inst.UnionInit.init	field	Ref	zig/Zir.zig:3878	verified	
+std.zig.Zir.Inst.AtomicStore	struct	zig.Zir.Inst.AtomicStore	zig/Zir.zig:3881	verified	
+std.zig.Zir.Inst.AtomicStore.ptr	field	Ref	zig/Zir.zig:3882	verified	
+std.zig.Zir.Inst.AtomicStore.operand	field	Ref	zig/Zir.zig:3883	verified	
+std.zig.Zir.Inst.AtomicStore.ordering	field	Ref	zig/Zir.zig:3884	verified	
+std.zig.Zir.Inst.AtomicLoad	struct	zig.Zir.Inst.AtomicLoad	zig/Zir.zig:3887	verified	
+std.zig.Zir.Inst.AtomicLoad.elem_type	field	Ref	zig/Zir.zig:3888	verified	
+std.zig.Zir.Inst.AtomicLoad.ptr	field	Ref	zig/Zir.zig:3889	verified	
+std.zig.Zir.Inst.AtomicLoad.ordering	field	Ref	zig/Zir.zig:3890	verified	
+std.zig.Zir.Inst.MulAdd	struct	zig.Zir.Inst.MulAdd	zig/Zir.zig:3893	verified	
+std.zig.Zir.Inst.MulAdd.mulend1	field	Ref	zig/Zir.zig:3894	verified	
+std.zig.Zir.Inst.MulAdd.mulend2	field	Ref	zig/Zir.zig:3895	verified	
+std.zig.Zir.Inst.MulAdd.addend	field	Ref	zig/Zir.zig:3896	verified	
+std.zig.Zir.Inst.FieldParentPtr	struct	zig.Zir.Inst.FieldParentPtr	zig/Zir.zig:3899	verified	
+std.zig.Zir.Inst.FieldParentPtr.src_node	field	Ast.Node.Offset	zig/Zir.zig:3900	verified	
+std.zig.Zir.Inst.FieldParentPtr.parent_ptr_type	field	Ref	zig/Zir.zig:3901	verified	
+std.zig.Zir.Inst.FieldParentPtr.field_name	field	Ref	zig/Zir.zig:3902	verified	
+std.zig.Zir.Inst.FieldParentPtr.field_ptr	field	Ref	zig/Zir.zig:3903	verified	
+std.zig.Zir.Inst.Shuffle	struct	zig.Zir.Inst.Shuffle	zig/Zir.zig:3906	verified	
+std.zig.Zir.Inst.Shuffle.elem_type	field	Ref	zig/Zir.zig:3907	verified	
+std.zig.Zir.Inst.Shuffle.a	field	Ref	zig/Zir.zig:3908	verified	
+std.zig.Zir.Inst.Shuffle.b	field	Ref	zig/Zir.zig:3909	verified	
+std.zig.Zir.Inst.Shuffle.mask	field	Ref	zig/Zir.zig:3910	verified	
+std.zig.Zir.Inst.Select	struct	zig.Zir.Inst.Select	zig/Zir.zig:3913	verified	
+std.zig.Zir.Inst.Select.node	field	Ast.Node.Offset	zig/Zir.zig:3914	verified	
+std.zig.Zir.Inst.Select.elem_type	field	Ref	zig/Zir.zig:3915	verified	
+std.zig.Zir.Inst.Select.pred	field	Ref	zig/Zir.zig:3916	verified	
+std.zig.Zir.Inst.Select.a	field	Ref	zig/Zir.zig:3917	verified	
+std.zig.Zir.Inst.Select.b	field	Ref	zig/Zir.zig:3918	verified	
+std.zig.Zir.Inst.Param	struct	zig.Zir.Inst.Param	zig/Zir.zig:3922	verified	Trailing: inst: Index // for every body_len
+std.zig.Zir.Inst.Param.name	field	NullTerminatedString	zig/Zir.zig:3924	verified	Null-terminated string index.
+std.zig.Zir.Inst.Param.type	field	Type	zig/Zir.zig:3925	compiles here	
+std.zig.Zir.Inst.Param.Type	struct	zig.Zir.Inst.Param.Type	zig/Zir.zig:3927	verified	
+std.zig.Zir.Inst.Param.Type.body_len	field	u31	zig/Zir.zig:3929	verified	The body contains the type of the parameter.
+std.zig.Zir.Inst.Param.Type.is_generic	field	bool	zig/Zir.zig:3931	verified	Whether the type is generic, i.e.
+std.zig.Zir.Inst.AllocExtended	struct	zig.Zir.Inst.AllocExtended	zig/Zir.zig:3938	verified	Trailing: 0.
+std.zig.Zir.Inst.AllocExtended.src_node	field	Ast.Node.Offset	zig/Zir.zig:3939	verified	
+std.zig.Zir.Inst.AllocExtended.Small	struct	zig.Zir.Inst.AllocExtended.Small	zig/Zir.zig:3941	verified	
+std.zig.Zir.Inst.AllocExtended.Small.has_type	field	bool	zig/Zir.zig:3942	verified	
+std.zig.Zir.Inst.AllocExtended.Small.has_align	field	bool	zig/Zir.zig:3943	verified	
+std.zig.Zir.Inst.AllocExtended.Small.is_const	field	bool	zig/Zir.zig:3944	verified	
+std.zig.Zir.Inst.AllocExtended.Small.is_comptime	field	bool	zig/Zir.zig:3945	verified	
+std.zig.Zir.Inst.AllocExtended.Small._	field	u12	zig/Zir.zig:3946	verified	
+std.zig.Zir.Inst.Export	struct	zig.Zir.Inst.Export	zig/Zir.zig:3950	verified	
+std.zig.Zir.Inst.Export.exported	field	Ref	zig/Zir.zig:3951	verified	
+std.zig.Zir.Inst.Export.options	field	Ref	zig/Zir.zig:3952	verified	
+std.zig.Zir.Inst.CompileErrors	struct	zig.Zir.Inst.CompileErrors	zig/Zir.zig:3956	verified	Trailing: `CompileErrors.Item` for each `items_len`.
+std.zig.Zir.Inst.CompileErrors.items_len	field	u32	zig/Zir.zig:3957	verified	
+std.zig.Zir.Inst.CompileErrors.Item	struct	zig.Zir.Inst.CompileErrors.Item	zig/Zir.zig:3961	verified	Trailing: `note_payload_index: u32` for each `notes_len`.
+std.zig.Zir.Inst.CompileErrors.Item.msg	field	NullTerminatedString	zig/Zir.zig:3963	verified	null terminated string index
+std.zig.Zir.Inst.CompileErrors.Item.node	field	Ast.Node.OptionalIndex	zig/Zir.zig:3964	verified	
+std.zig.Zir.Inst.CompileErrors.Item.token	field	Ast.OptionalTokenIndex	zig/Zir.zig:3966	verified	If node is .none then this will be populated.
+std.zig.Zir.Inst.CompileErrors.Item.byte_offset	field	u32	zig/Zir.zig:3968	verified	Can be used in combination with `token`.
+std.zig.Zir.Inst.CompileErrors.Item.notes	field	u32	zig/Zir.zig:3971	verified	0 or a payload index of a `Block`, each is a payload index of another `Item`.
+std.zig.Zir.Inst.CompileErrors.Item.notesLen	fn	fn notesLen(item: Item, zir: Zir) u32	zig/Zir.zig:3973	verified	
+std.zig.Zir.Inst.Imports	struct	zig.Zir.Inst.Imports	zig/Zir.zig:3982	verified	Trailing: for each `imports_len` there is an Item
+std.zig.Zir.Inst.Imports.imports_len	field	u32	zig/Zir.zig:3983	verified	
+std.zig.Zir.Inst.Imports.Item	struct	zig.Zir.Inst.Imports.Item	zig/Zir.zig:3985	verified	
+std.zig.Zir.Inst.Imports.Item.name	field	NullTerminatedString	zig/Zir.zig:3987	verified	null terminated string index
+std.zig.Zir.Inst.Imports.Item.token	field	Ast.TokenIndex	zig/Zir.zig:3989	verified	points to the import name
+std.zig.Zir.Inst.LineColumn	struct	zig.Zir.Inst.LineColumn	zig/Zir.zig:3993	verified	
+std.zig.Zir.Inst.LineColumn.line	field	u32	zig/Zir.zig:3994	verified	
+std.zig.Zir.Inst.LineColumn.column	field	u32	zig/Zir.zig:3995	verified	
+std.zig.Zir.Inst.ArrayInit	struct	zig.Zir.Inst.ArrayInit	zig/Zir.zig:3998	verified	
+std.zig.Zir.Inst.ArrayInit.ty	field	Ref	zig/Zir.zig:3999	verified	
+std.zig.Zir.Inst.ArrayInit.init_count	field	u32	zig/Zir.zig:4000	verified	
+std.zig.Zir.Inst.Src	struct	zig.Zir.Inst.Src	zig/Zir.zig:4003	verified	
+std.zig.Zir.Inst.Src.node	field	Ast.Node.Offset	zig/Zir.zig:4004	verified	
+std.zig.Zir.Inst.Src.line	field	u32	zig/Zir.zig:4005	verified	
+std.zig.Zir.Inst.Src.column	field	u32	zig/Zir.zig:4006	verified	
+std.zig.Zir.Inst.ValidateDestructure	struct	zig.Zir.Inst.ValidateDestructure	zig/Zir.zig:4009	verified	
+std.zig.Zir.Inst.ValidateDestructure.operand	field	Ref	zig/Zir.zig:4011	verified	The value being destructured.
+std.zig.Zir.Inst.ValidateDestructure.destructure_node	field	Ast.Node.Offset	zig/Zir.zig:4013	verified	The `destructure_assign` node.
+std.zig.Zir.Inst.ValidateDestructure.expect_len	field	u32	zig/Zir.zig:4015	verified	The expected field count.
+std.zig.Zir.Inst.RestoreErrRetIndex	struct	zig.Zir.Inst.RestoreErrRetIndex	zig/Zir.zig:4018	verified	
+std.zig.Zir.Inst.RestoreErrRetIndex.src_node	field	Ast.Node.Offset	zig/Zir.zig:4019	verified	
+std.zig.Zir.Inst.RestoreErrRetIndex.block	field	Ref	zig/Zir.zig:4021	verified	If `.none`, restore the trace to its state upon function entry.
+std.zig.Zir.Inst.RestoreErrRetIndex.operand	field	Ref	zig/Zir.zig:4023	verified	If `.none`, restore unconditionally.
+std.zig.Zir.Inst.Import	struct	zig.Zir.Inst.Import	zig/Zir.zig:4026	verified	
+std.zig.Zir.Inst.Import.res_ty	field	Ref	zig/Zir.zig:4028	verified	The result type of the import, or `.none` if none was available.
+std.zig.Zir.Inst.Import.path	field	NullTerminatedString	zig/Zir.zig:4030	verified	The import path.
+std.zig.Zir.DeclContents	struct	zig.Zir.DeclContents	zig/Zir.zig:4037	verified	`DeclContents` contains all "interesting" instructions found within a declaration by `findTrackable`.
+std.zig.Zir.DeclContents.func_decl	field	?Inst.Index	zig/Zir.zig:4040	verified	This is a simple optional because ZIR guarantees that a `func`/`func_inferred`/`func_fancy` instruction can only occur once per `declaration`.
+std.zig.Zir.DeclContents.type_decls	field	std.ArrayList(Inst.Index)	zig/Zir.zig:4041	verified	
+std.zig.Zir.DeclContents.other	field	std.ArrayList(Inst.Index)	zig/Zir.zig:4042	verified	
+std.zig.Zir.DeclContents.init	const	DeclContents	zig/Zir.zig:4044	verified	
+std.zig.Zir.DeclContents.clear	fn	fn clear(contents: *DeclContents) void	zig/Zir.zig:4050	verified	
+std.zig.Zir.DeclContents.deinit	fn	fn deinit(contents: *DeclContents, gpa: Allocator) void	zig/Zir.zig:4056	verified	
+std.zig.Zir.findTrackable	fn	fn findTrackable(zir: Zir, gpa: Allocator, contents: *DeclContents, decl_inst: Zir.Inst.Index) !void	zig/Zir.zig:4067	verified	Find all tracked ZIR instructions, recursively, within a `declaration` instruction.
+std.zig.Zir.findTrackableFields	fn	fn findTrackableFields( zir: *const Zir, gpa: Allocator, contents: *DeclContents, type_decl_inst: Zir.Inst.Index, ) Allocator.Error!void	zig/Zir.zig:4086	verified	`findTrackable` does not recurse into field expressions in a type.
+std.zig.Zir.FnInfo	struct	zig.Zir.FnInfo	zig/Zir.zig:4660	verified	
+std.zig.Zir.FnInfo.param_body	field	[]const Inst.Index	zig/Zir.zig:4661	verified	
+std.zig.Zir.FnInfo.param_body_inst	field	Inst.Index	zig/Zir.zig:4662	verified	
+std.zig.Zir.FnInfo.ret_ty_body	field	[]const Inst.Index	zig/Zir.zig:4663	verified	
+std.zig.Zir.FnInfo.body	field	[]const Inst.Index	zig/Zir.zig:4664	verified	
+std.zig.Zir.FnInfo.ret_ty_ref	field	Zir.Inst.Ref	zig/Zir.zig:4665	verified	
+std.zig.Zir.FnInfo.ret_ty_is_generic	field	bool	zig/Zir.zig:4666	verified	
+std.zig.Zir.FnInfo.total_params_len	field	u32	zig/Zir.zig:4667	verified	
+std.zig.Zir.FnInfo.inferred_error_set	field	bool	zig/Zir.zig:4668	verified	
+std.zig.Zir.getParamBody	fn	fn getParamBody(zir: Zir, fn_inst: Inst.Index) []const Zir.Inst.Index	zig/Zir.zig:4671	verified	
+std.zig.Zir.getParamName	fn	fn getParamName(zir: Zir, param_inst: Inst.Index) ?NullTerminatedString	zig/Zir.zig:4700	verified	
+std.zig.Zir.getFnInfo	fn	fn getFnInfo(zir: Zir, fn_inst: Inst.Index) FnInfo	zig/Zir.zig:4709	verified	
+std.zig.Zir.getDeclaration	fn	fn getDeclaration(zir: Zir, inst: Zir.Inst.Index) Inst.Declaration.Unwrapped	zig/Zir.zig:4816	verified	
+std.zig.Zir.getAssociatedSrcHash	fn	fn getAssociatedSrcHash(zir: Zir, inst: Zir.Inst.Index) ?std.zig.SrcHash	zig/Zir.zig:4887	verified	
+std.zig.Zir.getSwitchBlock	fn	fn getSwitchBlock(zir: *const Zir, switch_inst: Inst.Index) UnwrappedSwitchBlock	zig/Zir.zig:4982	verified	
+std.zig.Zir.UnwrappedSwitchBlock	struct	zig.Zir.UnwrappedSwitchBlock	zig/Zir.zig:5096	verified	Trailing (starting at `end`): 0.
+std.zig.Zir.UnwrappedSwitchBlock.main_operand	field	Inst.Ref	zig/Zir.zig:5098	verified	Either `catch`/`if` or `switch` operand.
+std.zig.Zir.UnwrappedSwitchBlock.switch_src_node_offset	field	Ast.Node.Offset	zig/Zir.zig:5099	verified	
+std.zig.Zir.UnwrappedSwitchBlock.catch_or_if_src_node_offset	field	Ast.Node.OptionalOffset	zig/Zir.zig:5100	verified	
+std.zig.Zir.UnwrappedSwitchBlock.payload_capture_placeholder	field	Inst.OptionalIndex	zig/Zir.zig:5101	verified	
+std.zig.Zir.UnwrappedSwitchBlock.tag_capture_placeholder	field	Inst.OptionalIndex	zig/Zir.zig:5102	verified	
+std.zig.Zir.UnwrappedSwitchBlock.has_continue	field	bool	zig/Zir.zig:5103	verified	
+std.zig.Zir.UnwrappedSwitchBlock.any_maybe_runtime_capture	field	bool	zig/Zir.zig:5104	verified	
+std.zig.Zir.UnwrappedSwitchBlock.non_err_case	field	?Case.NonErr	zig/Zir.zig:5105	verified	
+std.zig.Zir.UnwrappedSwitchBlock.else_case	field	?Case.Else	zig/Zir.zig:5106	verified	
+std.zig.Zir.UnwrappedSwitchBlock.has_under	field	bool	zig/Zir.zig:5107	verified	
+std.zig.Zir.UnwrappedSwitchBlock.prong_infos	field	[]const Inst.SwitchBlock.ProngInfo	zig/Zir.zig:5109	verified	
+std.zig.Zir.UnwrappedSwitchBlock.multi_case_items_lens	field	[]const u32	zig/Zir.zig:5110	verified	
+std.zig.Zir.UnwrappedSwitchBlock.multi_case_ranges_lens	field	?[]const u32	zig/Zir.zig:5111	verified	
+std.zig.Zir.UnwrappedSwitchBlock.item_infos	field	[]const Inst.SwitchBlock.ItemInfo	zig/Zir.zig:5112	verified	
+std.zig.Zir.UnwrappedSwitchBlock.end	field	usize	zig/Zir.zig:5113	verified	
+std.zig.Zir.UnwrappedSwitchBlock.anyRanges	fn	fn anyRanges(unwrapped: *const UnwrappedSwitchBlock) bool	zig/Zir.zig:5115	verified	
+std.zig.Zir.UnwrappedSwitchBlock.scalarCasesLen	fn	fn scalarCasesLen(unwrapped: *const UnwrappedSwitchBlock) u32	zig/Zir.zig:5119	verified	
+std.zig.Zir.UnwrappedSwitchBlock.multiCasesLen	fn	fn multiCasesLen(unwrapped: *const UnwrappedSwitchBlock) u32	zig/Zir.zig:5123	verified	
+std.zig.Zir.UnwrappedSwitchBlock.totalItemsLen	fn	fn totalItemsLen(unwrapped: *const UnwrappedSwitchBlock) u32	zig/Zir.zig:5127	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case	struct	zig.Zir.UnwrappedSwitchBlock.Case	zig/Zir.zig:5135	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.index	field	Case.Index	zig/Zir.zig:5136	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.prong_info	field	Inst.SwitchBlock.ProngInfo	zig/Zir.zig:5137	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.item_infos	field	[]const Inst.SwitchBlock.ItemInfo	zig/Zir.zig:5138	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.range_infos	field	[]const [2]Inst.SwitchBlock.ItemInfo	zig/Zir.zig:5139	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index	struct	zig.Zir.UnwrappedSwitchBlock.Case.Index	zig/Zir.zig:5141	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index.kind	field	enum(u1) { scalar, multi }	zig/Zir.zig:5142	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index.kind.scalar	tag		zig/Zir.zig:5142	unchecked here	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index.kind.multi	tag		zig/Zir.zig:5142	unchecked here	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index.value	field	u31	zig/Zir.zig:5143	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Index.@"else"	const	Case.Index	zig/Zir.zig:5145	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.NonErr	struct	zig.Zir.UnwrappedSwitchBlock.Case.NonErr	zig/Zir.zig:5151	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.NonErr.body	field	[]const Inst.Index	zig/Zir.zig:5152	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.NonErr.capture	field	Inst.SwitchBlock.ProngInfo.Capture	zig/Zir.zig:5153	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.NonErr.operand_is_ref	field	bool	zig/Zir.zig:5154	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else	struct	zig.Zir.UnwrappedSwitchBlock.Case.Else	zig/Zir.zig:5157	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.index	field	Case.Index	zig/Zir.zig:5158	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.body	field	[]const Inst.Index	zig/Zir.zig:5159	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.capture	field	Inst.SwitchBlock.ProngInfo.Capture	zig/Zir.zig:5160	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.is_inline	field	bool	zig/Zir.zig:5161	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.has_tag_capture	field	bool	zig/Zir.zig:5162	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Else.is_simple_noreturn	field	bool	zig/Zir.zig:5163	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator	struct	zig.Zir.UnwrappedSwitchBlock.Case.Iterator	zig/Zir.zig:5166	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.next_idx	field	u32	zig/Zir.zig:5167	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.prong_infos	field	[]const Inst.SwitchBlock.ProngInfo	zig/Zir.zig:5168	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.multi_case_items_lens	field	[]const u32	zig/Zir.zig:5169	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.multi_case_ranges_lens	field	?[]const u32	zig/Zir.zig:5170	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.item_infos	field	[]const Inst.SwitchBlock.ItemInfo	zig/Zir.zig:5171	verified	
+std.zig.Zir.UnwrappedSwitchBlock.Case.Iterator.next	fn	fn next(it: *Iterator) ?Case	zig/Zir.zig:5173	verified	
+std.zig.Zir.UnwrappedSwitchBlock.iterateCases	fn	fn iterateCases(unwrapped: UnwrappedSwitchBlock) Case.Iterator	zig/Zir.zig:5206	verified	
+std.zig.Zir.inst_tracking_version	const	0	zig/Zir.zig:5219	verified	When the ZIR update tracking logic must be modified to consider new instructions, change this constant to trigger compile errors at all relevant locations.
+std.zig.Zir.assertTrackable	fn	fn assertTrackable(zir: Zir, inst_idx: Zir.Inst.Index) void	zig/Zir.zig:5223	verified	Asserts that a ZIR instruction is tracked across incremental updates, and thus may be given an `InternPool.TrackedInst`.
+std.zig.Zir.typeDecls	fn	fn typeDecls(zir: Zir, type_decl: Inst.Index) []const Zir.Inst.Index	zig/Zir.zig:5258	verified	
+std.zig.Zir.getStructDecl	fn	fn getStructDecl(zir: *const Zir, struct_decl: Inst.Index) UnwrappedStructDecl	zig/Zir.zig:5270	verified	
+std.zig.Zir.UnwrappedStructDecl	struct	zig.Zir.UnwrappedStructDecl	zig/Zir.zig:5357	verified	
+std.zig.Zir.UnwrappedStructDecl.src_line	field	u32	zig/Zir.zig:5358	verified	
+std.zig.Zir.UnwrappedStructDecl.src_column	field	u32	zig/Zir.zig:5359	verified	
+std.zig.Zir.UnwrappedStructDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:5360	verified	
+std.zig.Zir.UnwrappedStructDecl.name_strategy	field	Inst.NameStrategy	zig/Zir.zig:5361	verified	
+std.zig.Zir.UnwrappedStructDecl.arg_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5363	verified	
+std.zig.Zir.UnwrappedStructDecl.fields_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5364	verified	
+std.zig.Zir.UnwrappedStructDecl.captures	field	[]const Inst.Capture	zig/Zir.zig:5366	verified	
+std.zig.Zir.UnwrappedStructDecl.capture_names	field	[]const NullTerminatedString	zig/Zir.zig:5367	verified	
+std.zig.Zir.UnwrappedStructDecl.decls	field	[]const Inst.Index	zig/Zir.zig:5369	verified	
+std.zig.Zir.UnwrappedStructDecl.layout	field	std.lang.Type.ContainerLayout	zig/Zir.zig:5371	verified	
+std.zig.Zir.UnwrappedStructDecl.backing_int_type_body	field	?[]const Inst.Index	zig/Zir.zig:5372	verified	
+std.zig.Zir.UnwrappedStructDecl.field_names	field	[]const NullTerminatedString	zig/Zir.zig:5374	verified	
+std.zig.Zir.UnwrappedStructDecl.field_type_body_lens	field	[]const u32	zig/Zir.zig:5375	verified	
+std.zig.Zir.UnwrappedStructDecl.field_align_body_lens	field	?[]const u32	zig/Zir.zig:5376	verified	
+std.zig.Zir.UnwrappedStructDecl.field_default_body_lens	field	?[]const u32	zig/Zir.zig:5377	verified	
+std.zig.Zir.UnwrappedStructDecl.field_comptime_bits	field	?[]const u32	zig/Zir.zig:5378	verified	
+std.zig.Zir.UnwrappedStructDecl.field_bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5379	verified	
+std.zig.Zir.UnwrappedStructDecl.iterateFields	fn	fn iterateFields(struct_decl: UnwrappedStructDecl) FieldIterator	zig/Zir.zig:5381	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator	struct	zig.Zir.UnwrappedStructDecl.FieldIterator	zig/Zir.zig:5393	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.next_idx	field	u32	zig/Zir.zig:5394	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.names	field	[]const NullTerminatedString	zig/Zir.zig:5395	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.type_body_lens	field	[]const u32	zig/Zir.zig:5396	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.align_body_lens	field	?[]const u32	zig/Zir.zig:5397	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.default_body_lens	field	?[]const u32	zig/Zir.zig:5398	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.comptime_bits	field	?[]const u32	zig/Zir.zig:5399	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5400	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field	struct	zig.Zir.UnwrappedStructDecl.FieldIterator.Field	zig/Zir.zig:5401	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.idx	field	u32	zig/Zir.zig:5402	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.name	field	NullTerminatedString	zig/Zir.zig:5403	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.type_body	field	[]const Inst.Index	zig/Zir.zig:5404	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.align_body	field	?[]const Inst.Index	zig/Zir.zig:5405	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.default_body	field	?[]const Inst.Index	zig/Zir.zig:5406	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.Field.is_comptime	field	bool	zig/Zir.zig:5407	verified	
+std.zig.Zir.UnwrappedStructDecl.FieldIterator.next	fn	fn next(it: *FieldIterator) ?Field	zig/Zir.zig:5409	verified	
+std.zig.Zir.getUnionDecl	fn	fn getUnionDecl(zir: *const Zir, union_decl: Inst.Index) UnwrappedUnionDecl	zig/Zir.zig:5436	verified	
+std.zig.Zir.UnwrappedUnionDecl	struct	zig.Zir.UnwrappedUnionDecl	zig/Zir.zig:5516	verified	
+std.zig.Zir.UnwrappedUnionDecl.src_line	field	u32	zig/Zir.zig:5517	verified	
+std.zig.Zir.UnwrappedUnionDecl.src_column	field	u32	zig/Zir.zig:5518	verified	
+std.zig.Zir.UnwrappedUnionDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:5519	verified	
+std.zig.Zir.UnwrappedUnionDecl.name_strategy	field	Inst.NameStrategy	zig/Zir.zig:5520	verified	
+std.zig.Zir.UnwrappedUnionDecl.arg_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5522	verified	
+std.zig.Zir.UnwrappedUnionDecl.fields_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5523	verified	
+std.zig.Zir.UnwrappedUnionDecl.captures	field	[]const Inst.Capture	zig/Zir.zig:5525	verified	
+std.zig.Zir.UnwrappedUnionDecl.capture_names	field	[]const NullTerminatedString	zig/Zir.zig:5526	verified	
+std.zig.Zir.UnwrappedUnionDecl.decls	field	[]const Inst.Index	zig/Zir.zig:5528	verified	
+std.zig.Zir.UnwrappedUnionDecl.kind	field	Inst.UnionDecl.Kind	zig/Zir.zig:5530	verified	
+std.zig.Zir.UnwrappedUnionDecl.arg_type_body	field	?[]const Inst.Index	zig/Zir.zig:5531	verified	
+std.zig.Zir.UnwrappedUnionDecl.field_names	field	[]const NullTerminatedString	zig/Zir.zig:5533	verified	
+std.zig.Zir.UnwrappedUnionDecl.field_type_body_lens	field	[]const u32	zig/Zir.zig:5534	verified	
+std.zig.Zir.UnwrappedUnionDecl.field_align_body_lens	field	?[]const u32	zig/Zir.zig:5535	verified	
+std.zig.Zir.UnwrappedUnionDecl.field_value_body_lens	field	?[]const u32	zig/Zir.zig:5536	verified	
+std.zig.Zir.UnwrappedUnionDecl.field_bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5537	verified	
+std.zig.Zir.UnwrappedUnionDecl.iterateFields	fn	fn iterateFields(union_decl: UnwrappedUnionDecl) FieldIterator	zig/Zir.zig:5539	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator	struct	zig.Zir.UnwrappedUnionDecl.FieldIterator	zig/Zir.zig:5550	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.next_idx	field	u32	zig/Zir.zig:5551	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.names	field	[]const NullTerminatedString	zig/Zir.zig:5552	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.type_body_lens	field	[]const u32	zig/Zir.zig:5553	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.align_body_lens	field	?[]const u32	zig/Zir.zig:5554	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.value_body_lens	field	?[]const u32	zig/Zir.zig:5555	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5556	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field	struct	zig.Zir.UnwrappedUnionDecl.FieldIterator.Field	zig/Zir.zig:5557	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field.idx	field	u32	zig/Zir.zig:5558	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field.name	field	NullTerminatedString	zig/Zir.zig:5559	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field.type_body	field	?[]const Inst.Index	zig/Zir.zig:5560	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field.align_body	field	?[]const Inst.Index	zig/Zir.zig:5561	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.Field.value_body	field	?[]const Inst.Index	zig/Zir.zig:5562	verified	
+std.zig.Zir.UnwrappedUnionDecl.FieldIterator.next	fn	fn next(it: *FieldIterator) ?Field	zig/Zir.zig:5564	verified	
+std.zig.Zir.getEnumDecl	fn	fn getEnumDecl(zir: *const Zir, enum_decl: Inst.Index) UnwrappedEnumDecl	zig/Zir.zig:5585	verified	
+std.zig.Zir.UnwrappedEnumDecl	struct	zig.Zir.UnwrappedEnumDecl	zig/Zir.zig:5656	verified	
+std.zig.Zir.UnwrappedEnumDecl.src_line	field	u32	zig/Zir.zig:5657	verified	
+std.zig.Zir.UnwrappedEnumDecl.src_column	field	u32	zig/Zir.zig:5658	verified	
+std.zig.Zir.UnwrappedEnumDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:5659	verified	
+std.zig.Zir.UnwrappedEnumDecl.name_strategy	field	Inst.NameStrategy	zig/Zir.zig:5660	verified	
+std.zig.Zir.UnwrappedEnumDecl.arg_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5662	verified	
+std.zig.Zir.UnwrappedEnumDecl.fields_baseline_src_node	field	Ast.Node.Index	zig/Zir.zig:5663	verified	
+std.zig.Zir.UnwrappedEnumDecl.captures	field	[]const Inst.Capture	zig/Zir.zig:5665	verified	
+std.zig.Zir.UnwrappedEnumDecl.capture_names	field	[]const NullTerminatedString	zig/Zir.zig:5666	verified	
+std.zig.Zir.UnwrappedEnumDecl.decls	field	[]const Inst.Index	zig/Zir.zig:5668	verified	
+std.zig.Zir.UnwrappedEnumDecl.tag_type_body	field	?[]const Inst.Index	zig/Zir.zig:5670	verified	
+std.zig.Zir.UnwrappedEnumDecl.nonexhaustive	field	bool	zig/Zir.zig:5671	verified	
+std.zig.Zir.UnwrappedEnumDecl.field_names	field	[]const NullTerminatedString	zig/Zir.zig:5673	verified	
+std.zig.Zir.UnwrappedEnumDecl.field_value_body_lens	field	?[]const u32	zig/Zir.zig:5674	verified	
+std.zig.Zir.UnwrappedEnumDecl.field_bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5675	verified	
+std.zig.Zir.UnwrappedEnumDecl.iterateFields	fn	fn iterateFields(enum_decl: UnwrappedEnumDecl) FieldIterator	zig/Zir.zig:5677	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator	struct	zig.Zir.UnwrappedEnumDecl.FieldIterator	zig/Zir.zig:5686	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.next_idx	field	u32	zig/Zir.zig:5687	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.names	field	[]const NullTerminatedString	zig/Zir.zig:5688	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.value_body_lens	field	?[]const u32	zig/Zir.zig:5689	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.bodies_overlong	field	[]const Inst.Index	zig/Zir.zig:5690	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.Field	struct	zig.Zir.UnwrappedEnumDecl.FieldIterator.Field	zig/Zir.zig:5691	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.Field.idx	field	u32	zig/Zir.zig:5692	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.Field.name	field	NullTerminatedString	zig/Zir.zig:5693	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.Field.value_body	field	?[]const Inst.Index	zig/Zir.zig:5694	verified	
+std.zig.Zir.UnwrappedEnumDecl.FieldIterator.next	fn	fn next(it: *FieldIterator) ?Field	zig/Zir.zig:5696	verified	
+std.zig.Zir.getOpaqueDecl	fn	fn getOpaqueDecl(zir: *const Zir, opaque_decl: Inst.Index) UnwrappedOpaqueDecl	zig/Zir.zig:5715	verified	
+std.zig.Zir.UnwrappedOpaqueDecl	struct	zig.Zir.UnwrappedOpaqueDecl	zig/Zir.zig:5748	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.src_line	field	u32	zig/Zir.zig:5749	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.src_column	field	u32	zig/Zir.zig:5750	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.src_node	field	Ast.Node.Index	zig/Zir.zig:5751	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.name_strategy	field	Inst.NameStrategy	zig/Zir.zig:5752	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.captures	field	[]const Inst.Capture	zig/Zir.zig:5753	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.capture_names	field	[]const NullTerminatedString	zig/Zir.zig:5754	verified	
+std.zig.Zir.UnwrappedOpaqueDecl.decls	field	[]const Inst.Index	zig/Zir.zig:5755	verified	
+std.zig.Zir.Inst.Param.@"type"	resolved	zig.Zir.Inst.Param.Type		verified	

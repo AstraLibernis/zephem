@@ -1,0 +1,30 @@
+path	kind	signature	source	status	summary
+std.PriorityQueue	fn	fn PriorityQueue(comptime T: type, comptime Context: type, comptime compareFn: fn (context: Context, a: T, b: T) Order) type	priority_queue.zig:17	verified	Priority queue for storing generic data.
+std.PriorityQueue()	struct		priority_queue.zig:18	unchecked here	
+std.PriorityQueue().items	field	[]T	priority_queue.zig:21	unchecked here	
+std.PriorityQueue().cap	field	usize	priority_queue.zig:22	unchecked here	
+std.PriorityQueue().context	field	Context	priority_queue.zig:23	unchecked here	
+std.PriorityQueue().empty	const	Self	priority_queue.zig:26	unchecked here	A priority queue containing no elements.
+std.PriorityQueue().initContext	fn	fn initContext(context: Context) Self	priority_queue.zig:33	unchecked here	Initialize and return a priority queue with context.
+std.PriorityQueue().deinit	fn	fn deinit(self: *Self, allocator: Allocator) void	priority_queue.zig:42	unchecked here	Free memory used by the queue.
+std.PriorityQueue().push	fn	fn push(self: *Self, allocator: Allocator, elem: T) !void	priority_queue.zig:48	unchecked here	Insert a new element, maintaining priority.
+std.PriorityQueue().pushSlice	fn	fn pushSlice(self: *Self, allocator: Allocator, items: []const T) !void	priority_queue.zig:73	unchecked here	Add each element in `items` to the queue.
+std.PriorityQueue().peek	fn	fn peek(self: *const Self) ?T	priority_queue.zig:82	unchecked here	Look at the highest priority element in the queue.
+std.PriorityQueue().pop	fn	fn pop(self: *Self) ?T	priority_queue.zig:88	unchecked here	Remove and return the highest priority element from the queue.
+std.PriorityQueue().popIndex	fn	fn popIndex(self: *Self, index: usize) T	priority_queue.zig:95	unchecked here	Remove and return element at index.
+std.PriorityQueue().count	fn	fn count(self: *const Self) usize	priority_queue.zig:121	unchecked here	Return the number of elements remaining in the priority queue.
+std.PriorityQueue().capacity	fn	fn capacity(self: *const Self) usize	priority_queue.zig:127	unchecked here	Return the number of elements that can be added to the queue before more memory is allocated.
+std.PriorityQueue().fromOwnedSlice	fn	fn fromOwnedSlice(items: []T, context: Context) Self	priority_queue.zig:161	unchecked here	PriorityQueue takes ownership of the passed in slice.
+std.PriorityQueue().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, allocator: Allocator, new_capacity: usize) !void	priority_queue.zig:177	unchecked here	Ensure that the queue can fit at least `new_capacity` items.
+std.PriorityQueue().ensureTotalCapacityPrecise	fn	fn ensureTotalCapacityPrecise(self: *Self, allocator: Allocator, new_capacity: usize) !void	priority_queue.zig:190	unchecked here	If the current capacity is less than `new_capacity`, this function will modify the array so that it can hold exactly `new_capacity` items.
+std.PriorityQueue().ensureUnusedCapacity	fn	fn ensureUnusedCapacity(self: *Self, allocator: Allocator, additional_count: usize) !void	priority_queue.zig:200	unchecked here	Ensure that the queue can fit at least `additional_count` **more** item.
+std.PriorityQueue().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, allocator: Allocator, new_capacity: usize) void	priority_queue.zig:205	unchecked here	Reduce allocated capacity to `new_capacity`.
+std.PriorityQueue().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	priority_queue.zig:223	unchecked here	Remove all elements from the items slice.
+std.PriorityQueue().clearAndFree	fn	fn clearAndFree(self: *Self, allocator: Allocator) void	priority_queue.zig:228	unchecked here	Invalidates all element pointers.
+std.PriorityQueue().update	fn	fn update(self: *Self, elem: T, new_elem: T) !void	priority_queue.zig:236	unchecked here	Replace an element in the queue with a new element, maintaining priority.
+std.PriorityQueue().Iterator	struct		priority_queue.zig:254	unchecked here	
+std.PriorityQueue().Iterator.queue	field	*PriorityQueue(T, Context, compareFn)	priority_queue.zig:255	unchecked here	
+std.PriorityQueue().Iterator.count	field	usize	priority_queue.zig:256	unchecked here	
+std.PriorityQueue().Iterator.next	fn	fn next(it: *Iterator) ?T	priority_queue.zig:258	unchecked here	
+std.PriorityQueue().Iterator.reset	fn	fn reset(it: *Iterator) void	priority_queue.zig:265	unchecked here	
+std.PriorityQueue().iterator	fn	fn iterator(self: *Self) Iterator	priority_queue.zig:273	unchecked here	Return an iterator that walks the queue without consuming it.

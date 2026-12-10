@@ -1,0 +1,600 @@
+path	kind	signature	source	status	summary
+std.wasm	ns	wasm	std.zig:110	verified	
+std.wasm.Opcode	enum	wasm.Opcode	wasm.zig:11	verified	Wasm instruction opcodes All instructions are defined as per spec: https://webassembly.github.io/spec/core/appendix/index-instructions.html
+std.wasm.Opcode.@"unreachable"	tag	0x00	wasm.zig:12	compiles here	
+std.wasm.Opcode.nop	tag	0x01	wasm.zig:13	compiles here	
+std.wasm.Opcode.block	tag	0x02	wasm.zig:14	compiles here	
+std.wasm.Opcode.loop	tag	0x03	wasm.zig:15	compiles here	
+std.wasm.Opcode.@"if"	tag	0x04	wasm.zig:16	compiles here	
+std.wasm.Opcode.@"else"	tag	0x05	wasm.zig:17	compiles here	
+std.wasm.Opcode.end	tag	0x0B	wasm.zig:18	compiles here	
+std.wasm.Opcode.br	tag	0x0C	wasm.zig:19	compiles here	
+std.wasm.Opcode.br_if	tag	0x0D	wasm.zig:20	compiles here	
+std.wasm.Opcode.br_table	tag	0x0E	wasm.zig:21	compiles here	
+std.wasm.Opcode.@"return"	tag	0x0F	wasm.zig:22	compiles here	
+std.wasm.Opcode.call	tag	0x10	wasm.zig:23	compiles here	
+std.wasm.Opcode.call_indirect	tag	0x11	wasm.zig:24	compiles here	
+std.wasm.Opcode.drop	tag	0x1A	wasm.zig:25	compiles here	
+std.wasm.Opcode.select	tag	0x1B	wasm.zig:26	compiles here	
+std.wasm.Opcode.local_get	tag	0x20	wasm.zig:27	compiles here	
+std.wasm.Opcode.local_set	tag	0x21	wasm.zig:28	compiles here	
+std.wasm.Opcode.local_tee	tag	0x22	wasm.zig:29	compiles here	
+std.wasm.Opcode.global_get	tag	0x23	wasm.zig:30	compiles here	
+std.wasm.Opcode.global_set	tag	0x24	wasm.zig:31	compiles here	
+std.wasm.Opcode.i32_load	tag	0x28	wasm.zig:32	compiles here	
+std.wasm.Opcode.i64_load	tag	0x29	wasm.zig:33	compiles here	
+std.wasm.Opcode.f32_load	tag	0x2A	wasm.zig:34	compiles here	
+std.wasm.Opcode.f64_load	tag	0x2B	wasm.zig:35	compiles here	
+std.wasm.Opcode.i32_load8_s	tag	0x2C	wasm.zig:36	compiles here	
+std.wasm.Opcode.i32_load8_u	tag	0x2D	wasm.zig:37	compiles here	
+std.wasm.Opcode.i32_load16_s	tag	0x2E	wasm.zig:38	compiles here	
+std.wasm.Opcode.i32_load16_u	tag	0x2F	wasm.zig:39	compiles here	
+std.wasm.Opcode.i64_load8_s	tag	0x30	wasm.zig:40	compiles here	
+std.wasm.Opcode.i64_load8_u	tag	0x31	wasm.zig:41	compiles here	
+std.wasm.Opcode.i64_load16_s	tag	0x32	wasm.zig:42	compiles here	
+std.wasm.Opcode.i64_load16_u	tag	0x33	wasm.zig:43	compiles here	
+std.wasm.Opcode.i64_load32_s	tag	0x34	wasm.zig:44	compiles here	
+std.wasm.Opcode.i64_load32_u	tag	0x35	wasm.zig:45	compiles here	
+std.wasm.Opcode.i32_store	tag	0x36	wasm.zig:46	compiles here	
+std.wasm.Opcode.i64_store	tag	0x37	wasm.zig:47	compiles here	
+std.wasm.Opcode.f32_store	tag	0x38	wasm.zig:48	compiles here	
+std.wasm.Opcode.f64_store	tag	0x39	wasm.zig:49	compiles here	
+std.wasm.Opcode.i32_store8	tag	0x3A	wasm.zig:50	compiles here	
+std.wasm.Opcode.i32_store16	tag	0x3B	wasm.zig:51	compiles here	
+std.wasm.Opcode.i64_store8	tag	0x3C	wasm.zig:52	compiles here	
+std.wasm.Opcode.i64_store16	tag	0x3D	wasm.zig:53	compiles here	
+std.wasm.Opcode.i64_store32	tag	0x3E	wasm.zig:54	compiles here	
+std.wasm.Opcode.memory_size	tag	0x3F	wasm.zig:55	compiles here	
+std.wasm.Opcode.memory_grow	tag	0x40	wasm.zig:56	compiles here	
+std.wasm.Opcode.i32_const	tag	0x41	wasm.zig:57	compiles here	
+std.wasm.Opcode.i64_const	tag	0x42	wasm.zig:58	compiles here	
+std.wasm.Opcode.f32_const	tag	0x43	wasm.zig:59	compiles here	
+std.wasm.Opcode.f64_const	tag	0x44	wasm.zig:60	compiles here	
+std.wasm.Opcode.i32_eqz	tag	0x45	wasm.zig:61	compiles here	
+std.wasm.Opcode.i32_eq	tag	0x46	wasm.zig:62	compiles here	
+std.wasm.Opcode.i32_ne	tag	0x47	wasm.zig:63	compiles here	
+std.wasm.Opcode.i32_lt_s	tag	0x48	wasm.zig:64	compiles here	
+std.wasm.Opcode.i32_lt_u	tag	0x49	wasm.zig:65	compiles here	
+std.wasm.Opcode.i32_gt_s	tag	0x4A	wasm.zig:66	compiles here	
+std.wasm.Opcode.i32_gt_u	tag	0x4B	wasm.zig:67	compiles here	
+std.wasm.Opcode.i32_le_s	tag	0x4C	wasm.zig:68	compiles here	
+std.wasm.Opcode.i32_le_u	tag	0x4D	wasm.zig:69	compiles here	
+std.wasm.Opcode.i32_ge_s	tag	0x4E	wasm.zig:70	compiles here	
+std.wasm.Opcode.i32_ge_u	tag	0x4F	wasm.zig:71	compiles here	
+std.wasm.Opcode.i64_eqz	tag	0x50	wasm.zig:72	compiles here	
+std.wasm.Opcode.i64_eq	tag	0x51	wasm.zig:73	compiles here	
+std.wasm.Opcode.i64_ne	tag	0x52	wasm.zig:74	compiles here	
+std.wasm.Opcode.i64_lt_s	tag	0x53	wasm.zig:75	compiles here	
+std.wasm.Opcode.i64_lt_u	tag	0x54	wasm.zig:76	compiles here	
+std.wasm.Opcode.i64_gt_s	tag	0x55	wasm.zig:77	compiles here	
+std.wasm.Opcode.i64_gt_u	tag	0x56	wasm.zig:78	compiles here	
+std.wasm.Opcode.i64_le_s	tag	0x57	wasm.zig:79	compiles here	
+std.wasm.Opcode.i64_le_u	tag	0x58	wasm.zig:80	compiles here	
+std.wasm.Opcode.i64_ge_s	tag	0x59	wasm.zig:81	compiles here	
+std.wasm.Opcode.i64_ge_u	tag	0x5A	wasm.zig:82	compiles here	
+std.wasm.Opcode.f32_eq	tag	0x5B	wasm.zig:83	compiles here	
+std.wasm.Opcode.f32_ne	tag	0x5C	wasm.zig:84	compiles here	
+std.wasm.Opcode.f32_lt	tag	0x5D	wasm.zig:85	compiles here	
+std.wasm.Opcode.f32_gt	tag	0x5E	wasm.zig:86	compiles here	
+std.wasm.Opcode.f32_le	tag	0x5F	wasm.zig:87	compiles here	
+std.wasm.Opcode.f32_ge	tag	0x60	wasm.zig:88	compiles here	
+std.wasm.Opcode.f64_eq	tag	0x61	wasm.zig:89	compiles here	
+std.wasm.Opcode.f64_ne	tag	0x62	wasm.zig:90	compiles here	
+std.wasm.Opcode.f64_lt	tag	0x63	wasm.zig:91	compiles here	
+std.wasm.Opcode.f64_gt	tag	0x64	wasm.zig:92	compiles here	
+std.wasm.Opcode.f64_le	tag	0x65	wasm.zig:93	compiles here	
+std.wasm.Opcode.f64_ge	tag	0x66	wasm.zig:94	compiles here	
+std.wasm.Opcode.i32_clz	tag	0x67	wasm.zig:95	compiles here	
+std.wasm.Opcode.i32_ctz	tag	0x68	wasm.zig:96	compiles here	
+std.wasm.Opcode.i32_popcnt	tag	0x69	wasm.zig:97	compiles here	
+std.wasm.Opcode.i32_add	tag	0x6A	wasm.zig:98	compiles here	
+std.wasm.Opcode.i32_sub	tag	0x6B	wasm.zig:99	compiles here	
+std.wasm.Opcode.i32_mul	tag	0x6C	wasm.zig:100	compiles here	
+std.wasm.Opcode.i32_div_s	tag	0x6D	wasm.zig:101	compiles here	
+std.wasm.Opcode.i32_div_u	tag	0x6E	wasm.zig:102	compiles here	
+std.wasm.Opcode.i32_rem_s	tag	0x6F	wasm.zig:103	compiles here	
+std.wasm.Opcode.i32_rem_u	tag	0x70	wasm.zig:104	compiles here	
+std.wasm.Opcode.i32_and	tag	0x71	wasm.zig:105	compiles here	
+std.wasm.Opcode.i32_or	tag	0x72	wasm.zig:106	compiles here	
+std.wasm.Opcode.i32_xor	tag	0x73	wasm.zig:107	compiles here	
+std.wasm.Opcode.i32_shl	tag	0x74	wasm.zig:108	compiles here	
+std.wasm.Opcode.i32_shr_s	tag	0x75	wasm.zig:109	compiles here	
+std.wasm.Opcode.i32_shr_u	tag	0x76	wasm.zig:110	compiles here	
+std.wasm.Opcode.i32_rotl	tag	0x77	wasm.zig:111	compiles here	
+std.wasm.Opcode.i32_rotr	tag	0x78	wasm.zig:112	compiles here	
+std.wasm.Opcode.i64_clz	tag	0x79	wasm.zig:113	compiles here	
+std.wasm.Opcode.i64_ctz	tag	0x7A	wasm.zig:114	compiles here	
+std.wasm.Opcode.i64_popcnt	tag	0x7B	wasm.zig:115	compiles here	
+std.wasm.Opcode.i64_add	tag	0x7C	wasm.zig:116	compiles here	
+std.wasm.Opcode.i64_sub	tag	0x7D	wasm.zig:117	compiles here	
+std.wasm.Opcode.i64_mul	tag	0x7E	wasm.zig:118	compiles here	
+std.wasm.Opcode.i64_div_s	tag	0x7F	wasm.zig:119	compiles here	
+std.wasm.Opcode.i64_div_u	tag	0x80	wasm.zig:120	compiles here	
+std.wasm.Opcode.i64_rem_s	tag	0x81	wasm.zig:121	compiles here	
+std.wasm.Opcode.i64_rem_u	tag	0x82	wasm.zig:122	compiles here	
+std.wasm.Opcode.i64_and	tag	0x83	wasm.zig:123	compiles here	
+std.wasm.Opcode.i64_or	tag	0x84	wasm.zig:124	compiles here	
+std.wasm.Opcode.i64_xor	tag	0x85	wasm.zig:125	compiles here	
+std.wasm.Opcode.i64_shl	tag	0x86	wasm.zig:126	compiles here	
+std.wasm.Opcode.i64_shr_s	tag	0x87	wasm.zig:127	compiles here	
+std.wasm.Opcode.i64_shr_u	tag	0x88	wasm.zig:128	compiles here	
+std.wasm.Opcode.i64_rotl	tag	0x89	wasm.zig:129	compiles here	
+std.wasm.Opcode.i64_rotr	tag	0x8A	wasm.zig:130	compiles here	
+std.wasm.Opcode.f32_abs	tag	0x8B	wasm.zig:131	compiles here	
+std.wasm.Opcode.f32_neg	tag	0x8C	wasm.zig:132	compiles here	
+std.wasm.Opcode.f32_ceil	tag	0x8D	wasm.zig:133	compiles here	
+std.wasm.Opcode.f32_floor	tag	0x8E	wasm.zig:134	compiles here	
+std.wasm.Opcode.f32_trunc	tag	0x8F	wasm.zig:135	compiles here	
+std.wasm.Opcode.f32_nearest	tag	0x90	wasm.zig:136	compiles here	
+std.wasm.Opcode.f32_sqrt	tag	0x91	wasm.zig:137	compiles here	
+std.wasm.Opcode.f32_add	tag	0x92	wasm.zig:138	compiles here	
+std.wasm.Opcode.f32_sub	tag	0x93	wasm.zig:139	compiles here	
+std.wasm.Opcode.f32_mul	tag	0x94	wasm.zig:140	compiles here	
+std.wasm.Opcode.f32_div	tag	0x95	wasm.zig:141	compiles here	
+std.wasm.Opcode.f32_min	tag	0x96	wasm.zig:142	compiles here	
+std.wasm.Opcode.f32_max	tag	0x97	wasm.zig:143	compiles here	
+std.wasm.Opcode.f32_copysign	tag	0x98	wasm.zig:144	compiles here	
+std.wasm.Opcode.f64_abs	tag	0x99	wasm.zig:145	compiles here	
+std.wasm.Opcode.f64_neg	tag	0x9A	wasm.zig:146	compiles here	
+std.wasm.Opcode.f64_ceil	tag	0x9B	wasm.zig:147	compiles here	
+std.wasm.Opcode.f64_floor	tag	0x9C	wasm.zig:148	compiles here	
+std.wasm.Opcode.f64_trunc	tag	0x9D	wasm.zig:149	compiles here	
+std.wasm.Opcode.f64_nearest	tag	0x9E	wasm.zig:150	compiles here	
+std.wasm.Opcode.f64_sqrt	tag	0x9F	wasm.zig:151	compiles here	
+std.wasm.Opcode.f64_add	tag	0xA0	wasm.zig:152	compiles here	
+std.wasm.Opcode.f64_sub	tag	0xA1	wasm.zig:153	compiles here	
+std.wasm.Opcode.f64_mul	tag	0xA2	wasm.zig:154	compiles here	
+std.wasm.Opcode.f64_div	tag	0xA3	wasm.zig:155	compiles here	
+std.wasm.Opcode.f64_min	tag	0xA4	wasm.zig:156	compiles here	
+std.wasm.Opcode.f64_max	tag	0xA5	wasm.zig:157	compiles here	
+std.wasm.Opcode.f64_copysign	tag	0xA6	wasm.zig:158	compiles here	
+std.wasm.Opcode.i32_wrap_i64	tag	0xA7	wasm.zig:159	compiles here	
+std.wasm.Opcode.i32_trunc_f32_s	tag	0xA8	wasm.zig:160	compiles here	
+std.wasm.Opcode.i32_trunc_f32_u	tag	0xA9	wasm.zig:161	compiles here	
+std.wasm.Opcode.i32_trunc_f64_s	tag	0xAA	wasm.zig:162	compiles here	
+std.wasm.Opcode.i32_trunc_f64_u	tag	0xAB	wasm.zig:163	compiles here	
+std.wasm.Opcode.i64_extend_i32_s	tag	0xAC	wasm.zig:164	compiles here	
+std.wasm.Opcode.i64_extend_i32_u	tag	0xAD	wasm.zig:165	compiles here	
+std.wasm.Opcode.i64_trunc_f32_s	tag	0xAE	wasm.zig:166	compiles here	
+std.wasm.Opcode.i64_trunc_f32_u	tag	0xAF	wasm.zig:167	compiles here	
+std.wasm.Opcode.i64_trunc_f64_s	tag	0xB0	wasm.zig:168	compiles here	
+std.wasm.Opcode.i64_trunc_f64_u	tag	0xB1	wasm.zig:169	compiles here	
+std.wasm.Opcode.f32_convert_i32_s	tag	0xB2	wasm.zig:170	compiles here	
+std.wasm.Opcode.f32_convert_i32_u	tag	0xB3	wasm.zig:171	compiles here	
+std.wasm.Opcode.f32_convert_i64_s	tag	0xB4	wasm.zig:172	compiles here	
+std.wasm.Opcode.f32_convert_i64_u	tag	0xB5	wasm.zig:173	compiles here	
+std.wasm.Opcode.f32_demote_f64	tag	0xB6	wasm.zig:174	compiles here	
+std.wasm.Opcode.f64_convert_i32_s	tag	0xB7	wasm.zig:175	compiles here	
+std.wasm.Opcode.f64_convert_i32_u	tag	0xB8	wasm.zig:176	compiles here	
+std.wasm.Opcode.f64_convert_i64_s	tag	0xB9	wasm.zig:177	compiles here	
+std.wasm.Opcode.f64_convert_i64_u	tag	0xBA	wasm.zig:178	compiles here	
+std.wasm.Opcode.f64_promote_f32	tag	0xBB	wasm.zig:179	compiles here	
+std.wasm.Opcode.i32_reinterpret_f32	tag	0xBC	wasm.zig:180	compiles here	
+std.wasm.Opcode.i64_reinterpret_f64	tag	0xBD	wasm.zig:181	compiles here	
+std.wasm.Opcode.f32_reinterpret_i32	tag	0xBE	wasm.zig:182	compiles here	
+std.wasm.Opcode.f64_reinterpret_i64	tag	0xBF	wasm.zig:183	compiles here	
+std.wasm.Opcode.i32_extend8_s	tag	0xC0	wasm.zig:184	compiles here	
+std.wasm.Opcode.i32_extend16_s	tag	0xC1	wasm.zig:185	compiles here	
+std.wasm.Opcode.i64_extend8_s	tag	0xC2	wasm.zig:186	compiles here	
+std.wasm.Opcode.i64_extend16_s	tag	0xC3	wasm.zig:187	compiles here	
+std.wasm.Opcode.i64_extend32_s	tag	0xC4	wasm.zig:188	compiles here	
+std.wasm.Opcode.misc_prefix	tag	0xFC	wasm.zig:190	compiles here	
+std.wasm.Opcode.simd_prefix	tag	0xFD	wasm.zig:191	compiles here	
+std.wasm.Opcode.atomics_prefix	tag	0xFE	wasm.zig:192	compiles here	
+std.wasm.Opcode._	tag		wasm.zig:193	compiles here	
+std.wasm.MiscOpcode	enum	wasm.MiscOpcode	wasm.zig:199	verified	Opcodes that require a prefix `0xFC`.
+std.wasm.MiscOpcode.i32_trunc_sat_f32_s	tag	0x00	wasm.zig:200	compiles here	
+std.wasm.MiscOpcode.i32_trunc_sat_f32_u	tag	0x01	wasm.zig:201	compiles here	
+std.wasm.MiscOpcode.i32_trunc_sat_f64_s	tag	0x02	wasm.zig:202	compiles here	
+std.wasm.MiscOpcode.i32_trunc_sat_f64_u	tag	0x03	wasm.zig:203	compiles here	
+std.wasm.MiscOpcode.i64_trunc_sat_f32_s	tag	0x04	wasm.zig:204	compiles here	
+std.wasm.MiscOpcode.i64_trunc_sat_f32_u	tag	0x05	wasm.zig:205	compiles here	
+std.wasm.MiscOpcode.i64_trunc_sat_f64_s	tag	0x06	wasm.zig:206	compiles here	
+std.wasm.MiscOpcode.i64_trunc_sat_f64_u	tag	0x07	wasm.zig:207	compiles here	
+std.wasm.MiscOpcode.memory_init	tag	0x08	wasm.zig:208	compiles here	
+std.wasm.MiscOpcode.data_drop	tag	0x09	wasm.zig:209	compiles here	
+std.wasm.MiscOpcode.memory_copy	tag	0x0A	wasm.zig:210	compiles here	
+std.wasm.MiscOpcode.memory_fill	tag	0x0B	wasm.zig:211	compiles here	
+std.wasm.MiscOpcode.table_init	tag	0x0C	wasm.zig:212	compiles here	
+std.wasm.MiscOpcode.elem_drop	tag	0x0D	wasm.zig:213	compiles here	
+std.wasm.MiscOpcode.table_copy	tag	0x0E	wasm.zig:214	compiles here	
+std.wasm.MiscOpcode.table_grow	tag	0x0F	wasm.zig:215	compiles here	
+std.wasm.MiscOpcode.table_size	tag	0x10	wasm.zig:216	compiles here	
+std.wasm.MiscOpcode.table_fill	tag	0x11	wasm.zig:217	compiles here	
+std.wasm.MiscOpcode._	tag		wasm.zig:218	compiles here	
+std.wasm.SimdOpcode	enum	wasm.SimdOpcode	wasm.zig:224	verified	Simd opcodes that require a prefix `0xFD`.
+std.wasm.SimdOpcode.v128_load	tag	0x00	wasm.zig:225	compiles here	
+std.wasm.SimdOpcode.v128_load8x8_s	tag	0x01	wasm.zig:226	compiles here	
+std.wasm.SimdOpcode.v128_load8x8_u	tag	0x02	wasm.zig:227	compiles here	
+std.wasm.SimdOpcode.v128_load16x4_s	tag	0x03	wasm.zig:228	compiles here	
+std.wasm.SimdOpcode.v128_load16x4_u	tag	0x04	wasm.zig:229	compiles here	
+std.wasm.SimdOpcode.v128_load32x2_s	tag	0x05	wasm.zig:230	compiles here	
+std.wasm.SimdOpcode.v128_load32x2_u	tag	0x06	wasm.zig:231	compiles here	
+std.wasm.SimdOpcode.v128_load8_splat	tag	0x07	wasm.zig:232	compiles here	
+std.wasm.SimdOpcode.v128_load16_splat	tag	0x08	wasm.zig:233	compiles here	
+std.wasm.SimdOpcode.v128_load32_splat	tag	0x09	wasm.zig:234	compiles here	
+std.wasm.SimdOpcode.v128_load64_splat	tag	0x0A	wasm.zig:235	compiles here	
+std.wasm.SimdOpcode.v128_store	tag	0x0B	wasm.zig:236	compiles here	
+std.wasm.SimdOpcode.v128_const	tag	0x0C	wasm.zig:237	compiles here	
+std.wasm.SimdOpcode.i8x16_shuffle	tag	0x0D	wasm.zig:238	compiles here	
+std.wasm.SimdOpcode.i8x16_swizzle	tag	0x0E	wasm.zig:239	compiles here	
+std.wasm.SimdOpcode.i8x16_splat	tag	0x0F	wasm.zig:240	compiles here	
+std.wasm.SimdOpcode.i16x8_splat	tag	0x10	wasm.zig:241	compiles here	
+std.wasm.SimdOpcode.i32x4_splat	tag	0x11	wasm.zig:242	compiles here	
+std.wasm.SimdOpcode.i64x2_splat	tag	0x12	wasm.zig:243	compiles here	
+std.wasm.SimdOpcode.f32x4_splat	tag	0x13	wasm.zig:244	compiles here	
+std.wasm.SimdOpcode.f64x2_splat	tag	0x14	wasm.zig:245	compiles here	
+std.wasm.SimdOpcode.i8x16_extract_lane_s	tag	0x15	wasm.zig:246	compiles here	
+std.wasm.SimdOpcode.i8x16_extract_lane_u	tag	0x16	wasm.zig:247	compiles here	
+std.wasm.SimdOpcode.i8x16_replace_lane	tag	0x17	wasm.zig:248	compiles here	
+std.wasm.SimdOpcode.i16x8_extract_lane_s	tag	0x18	wasm.zig:249	compiles here	
+std.wasm.SimdOpcode.i16x8_extract_lane_u	tag	0x19	wasm.zig:250	compiles here	
+std.wasm.SimdOpcode.i16x8_replace_lane	tag	0x1A	wasm.zig:251	compiles here	
+std.wasm.SimdOpcode.i32x4_extract_lane	tag	0x1B	wasm.zig:252	compiles here	
+std.wasm.SimdOpcode.i32x4_replace_lane	tag	0x1C	wasm.zig:253	compiles here	
+std.wasm.SimdOpcode.i64x2_extract_lane	tag	0x1D	wasm.zig:254	compiles here	
+std.wasm.SimdOpcode.i64x2_replace_lane	tag	0x1E	wasm.zig:255	compiles here	
+std.wasm.SimdOpcode.f32x4_extract_lane	tag	0x1F	wasm.zig:256	compiles here	
+std.wasm.SimdOpcode.f32x4_replace_lane	tag	0x20	wasm.zig:257	compiles here	
+std.wasm.SimdOpcode.f64x2_extract_lane	tag	0x21	wasm.zig:258	compiles here	
+std.wasm.SimdOpcode.f64x2_replace_lane	tag	0x22	wasm.zig:259	compiles here	
+std.wasm.SimdOpcode.i8x16_eq	tag	0x23	wasm.zig:260	compiles here	
+std.wasm.SimdOpcode.i16x8_eq	tag	0x2D	wasm.zig:261	compiles here	
+std.wasm.SimdOpcode.i32x4_eq	tag	0x37	wasm.zig:262	compiles here	
+std.wasm.SimdOpcode.i8x16_ne	tag	0x24	wasm.zig:263	compiles here	
+std.wasm.SimdOpcode.i16x8_ne	tag	0x2E	wasm.zig:264	compiles here	
+std.wasm.SimdOpcode.i32x4_ne	tag	0x38	wasm.zig:265	compiles here	
+std.wasm.SimdOpcode.i8x16_lt_s	tag	0x25	wasm.zig:266	compiles here	
+std.wasm.SimdOpcode.i16x8_lt_s	tag	0x2F	wasm.zig:267	compiles here	
+std.wasm.SimdOpcode.i32x4_lt_s	tag	0x39	wasm.zig:268	compiles here	
+std.wasm.SimdOpcode.i8x16_lt_u	tag	0x26	wasm.zig:269	compiles here	
+std.wasm.SimdOpcode.i16x8_lt_u	tag	0x30	wasm.zig:270	compiles here	
+std.wasm.SimdOpcode.i32x4_lt_u	tag	0x3A	wasm.zig:271	compiles here	
+std.wasm.SimdOpcode.i8x16_gt_s	tag	0x27	wasm.zig:272	compiles here	
+std.wasm.SimdOpcode.i16x8_gt_s	tag	0x31	wasm.zig:273	compiles here	
+std.wasm.SimdOpcode.i32x4_gt_s	tag	0x3B	wasm.zig:274	compiles here	
+std.wasm.SimdOpcode.i8x16_gt_u	tag	0x28	wasm.zig:275	compiles here	
+std.wasm.SimdOpcode.i16x8_gt_u	tag	0x32	wasm.zig:276	compiles here	
+std.wasm.SimdOpcode.i32x4_gt_u	tag	0x3C	wasm.zig:277	compiles here	
+std.wasm.SimdOpcode.i8x16_le_s	tag	0x29	wasm.zig:278	compiles here	
+std.wasm.SimdOpcode.i16x8_le_s	tag	0x33	wasm.zig:279	compiles here	
+std.wasm.SimdOpcode.i32x4_le_s	tag	0x3D	wasm.zig:280	compiles here	
+std.wasm.SimdOpcode.i8x16_le_u	tag	0x2A	wasm.zig:281	compiles here	
+std.wasm.SimdOpcode.i16x8_le_u	tag	0x34	wasm.zig:282	compiles here	
+std.wasm.SimdOpcode.i32x4_le_u	tag	0x3E	wasm.zig:283	compiles here	
+std.wasm.SimdOpcode.i8x16_ge_s	tag	0x2B	wasm.zig:284	compiles here	
+std.wasm.SimdOpcode.i16x8_ge_s	tag	0x35	wasm.zig:285	compiles here	
+std.wasm.SimdOpcode.i32x4_ge_s	tag	0x3F	wasm.zig:286	compiles here	
+std.wasm.SimdOpcode.i8x16_ge_u	tag	0x2C	wasm.zig:287	compiles here	
+std.wasm.SimdOpcode.i16x8_ge_u	tag	0x36	wasm.zig:288	compiles here	
+std.wasm.SimdOpcode.i32x4_ge_u	tag	0x40	wasm.zig:289	compiles here	
+std.wasm.SimdOpcode.f32x4_eq	tag	0x41	wasm.zig:290	compiles here	
+std.wasm.SimdOpcode.f64x2_eq	tag	0x47	wasm.zig:291	compiles here	
+std.wasm.SimdOpcode.f32x4_ne	tag	0x42	wasm.zig:292	compiles here	
+std.wasm.SimdOpcode.f64x2_ne	tag	0x48	wasm.zig:293	compiles here	
+std.wasm.SimdOpcode.f32x4_lt	tag	0x43	wasm.zig:294	compiles here	
+std.wasm.SimdOpcode.f64x2_lt	tag	0x49	wasm.zig:295	compiles here	
+std.wasm.SimdOpcode.f32x4_gt	tag	0x44	wasm.zig:296	compiles here	
+std.wasm.SimdOpcode.f64x2_gt	tag	0x4A	wasm.zig:297	compiles here	
+std.wasm.SimdOpcode.f32x4_le	tag	0x45	wasm.zig:298	compiles here	
+std.wasm.SimdOpcode.f64x2_le	tag	0x4B	wasm.zig:299	compiles here	
+std.wasm.SimdOpcode.f32x4_ge	tag	0x46	wasm.zig:300	compiles here	
+std.wasm.SimdOpcode.f64x2_ge	tag	0x4C	wasm.zig:301	compiles here	
+std.wasm.SimdOpcode.v128_not	tag	0x4D	wasm.zig:302	compiles here	
+std.wasm.SimdOpcode.v128_and	tag	0x4E	wasm.zig:303	compiles here	
+std.wasm.SimdOpcode.v128_andnot	tag	0x4F	wasm.zig:304	compiles here	
+std.wasm.SimdOpcode.v128_or	tag	0x50	wasm.zig:305	compiles here	
+std.wasm.SimdOpcode.v128_xor	tag	0x51	wasm.zig:306	compiles here	
+std.wasm.SimdOpcode.v128_bitselect	tag	0x52	wasm.zig:307	compiles here	
+std.wasm.SimdOpcode.v128_any_true	tag	0x53	wasm.zig:308	compiles here	
+std.wasm.SimdOpcode.v128_load8_lane	tag	0x54	wasm.zig:309	compiles here	
+std.wasm.SimdOpcode.v128_load16_lane	tag	0x55	wasm.zig:310	compiles here	
+std.wasm.SimdOpcode.v128_load32_lane	tag	0x56	wasm.zig:311	compiles here	
+std.wasm.SimdOpcode.v128_load64_lane	tag	0x57	wasm.zig:312	compiles here	
+std.wasm.SimdOpcode.v128_store8_lane	tag	0x58	wasm.zig:313	compiles here	
+std.wasm.SimdOpcode.v128_store16_lane	tag	0x59	wasm.zig:314	compiles here	
+std.wasm.SimdOpcode.v128_store32_lane	tag	0x5A	wasm.zig:315	compiles here	
+std.wasm.SimdOpcode.v128_store64_lane	tag	0x5B	wasm.zig:316	compiles here	
+std.wasm.SimdOpcode.v128_load32_zero	tag	0x5C	wasm.zig:317	compiles here	
+std.wasm.SimdOpcode.v128_load64_zero	tag	0x5D	wasm.zig:318	compiles here	
+std.wasm.SimdOpcode.f32x4_demote_f64x2_zero	tag	0x5E	wasm.zig:319	compiles here	
+std.wasm.SimdOpcode.f64x2_promote_low_f32x4	tag	0x5F	wasm.zig:320	compiles here	
+std.wasm.SimdOpcode.i8x16_abs	tag	0x60	wasm.zig:321	compiles here	
+std.wasm.SimdOpcode.i16x8_abs	tag	0x80	wasm.zig:322	compiles here	
+std.wasm.SimdOpcode.i32x4_abs	tag	0xA0	wasm.zig:323	compiles here	
+std.wasm.SimdOpcode.i64x2_abs	tag	0xC0	wasm.zig:324	compiles here	
+std.wasm.SimdOpcode.i8x16_neg	tag	0x61	wasm.zig:325	compiles here	
+std.wasm.SimdOpcode.i16x8_neg	tag	0x81	wasm.zig:326	compiles here	
+std.wasm.SimdOpcode.i32x4_neg	tag	0xA1	wasm.zig:327	compiles here	
+std.wasm.SimdOpcode.i64x2_neg	tag	0xC1	wasm.zig:328	compiles here	
+std.wasm.SimdOpcode.i8x16_popcnt	tag	0x62	wasm.zig:329	compiles here	
+std.wasm.SimdOpcode.i16x8_q15mulr_sat_s	tag	0x82	wasm.zig:330	compiles here	
+std.wasm.SimdOpcode.i8x16_all_true	tag	0x63	wasm.zig:331	compiles here	
+std.wasm.SimdOpcode.i16x8_all_true	tag	0x83	wasm.zig:332	compiles here	
+std.wasm.SimdOpcode.i32x4_all_true	tag	0xA3	wasm.zig:333	compiles here	
+std.wasm.SimdOpcode.i64x2_all_true	tag	0xC3	wasm.zig:334	compiles here	
+std.wasm.SimdOpcode.i8x16_bitmask	tag	0x64	wasm.zig:335	compiles here	
+std.wasm.SimdOpcode.i16x8_bitmask	tag	0x84	wasm.zig:336	compiles here	
+std.wasm.SimdOpcode.i32x4_bitmask	tag	0xA4	wasm.zig:337	compiles here	
+std.wasm.SimdOpcode.i64x2_bitmask	tag	0xC4	wasm.zig:338	compiles here	
+std.wasm.SimdOpcode.i8x16_narrow_i16x8_s	tag	0x65	wasm.zig:339	compiles here	
+std.wasm.SimdOpcode.i16x8_narrow_i32x4_s	tag	0x85	wasm.zig:340	compiles here	
+std.wasm.SimdOpcode.i8x16_narrow_i16x8_u	tag	0x66	wasm.zig:341	compiles here	
+std.wasm.SimdOpcode.i16x8_narrow_i32x4_u	tag	0x86	wasm.zig:342	compiles here	
+std.wasm.SimdOpcode.f32x4_ceil	tag	0x67	wasm.zig:343	compiles here	
+std.wasm.SimdOpcode.i16x8_extend_low_i8x16_s	tag	0x87	wasm.zig:344	compiles here	
+std.wasm.SimdOpcode.i32x4_extend_low_i16x8_s	tag	0xA7	wasm.zig:345	compiles here	
+std.wasm.SimdOpcode.i64x2_extend_low_i32x4_s	tag	0xC7	wasm.zig:346	compiles here	
+std.wasm.SimdOpcode.f32x4_floor	tag	0x68	wasm.zig:347	compiles here	
+std.wasm.SimdOpcode.i16x8_extend_high_i8x16_s	tag	0x88	wasm.zig:348	compiles here	
+std.wasm.SimdOpcode.i32x4_extend_high_i16x8_s	tag	0xA8	wasm.zig:349	compiles here	
+std.wasm.SimdOpcode.i64x2_extend_high_i32x4_s	tag	0xC8	wasm.zig:350	compiles here	
+std.wasm.SimdOpcode.f32x4_trunc	tag	0x69	wasm.zig:351	compiles here	
+std.wasm.SimdOpcode.i16x8_extend_low_i8x16_u	tag	0x89	wasm.zig:352	compiles here	
+std.wasm.SimdOpcode.i32x4_extend_low_i16x8_u	tag	0xA9	wasm.zig:353	compiles here	
+std.wasm.SimdOpcode.i64x2_extend_low_i32x4_u	tag	0xC9	wasm.zig:354	compiles here	
+std.wasm.SimdOpcode.f32x4_nearest	tag	0x6A	wasm.zig:355	compiles here	
+std.wasm.SimdOpcode.i16x8_extend_high_i8x16_u	tag	0x8A	wasm.zig:356	compiles here	
+std.wasm.SimdOpcode.i32x4_extend_high_i16x8_u	tag	0xAA	wasm.zig:357	compiles here	
+std.wasm.SimdOpcode.i64x2_extend_high_i32x4_u	tag	0xCA	wasm.zig:358	compiles here	
+std.wasm.SimdOpcode.i8x16_shl	tag	0x6B	wasm.zig:359	compiles here	
+std.wasm.SimdOpcode.i16x8_shl	tag	0x8B	wasm.zig:360	compiles here	
+std.wasm.SimdOpcode.i32x4_shl	tag	0xAB	wasm.zig:361	compiles here	
+std.wasm.SimdOpcode.i64x2_shl	tag	0xCB	wasm.zig:362	compiles here	
+std.wasm.SimdOpcode.i8x16_shr_s	tag	0x6C	wasm.zig:363	compiles here	
+std.wasm.SimdOpcode.i16x8_shr_s	tag	0x8C	wasm.zig:364	compiles here	
+std.wasm.SimdOpcode.i32x4_shr_s	tag	0xAC	wasm.zig:365	compiles here	
+std.wasm.SimdOpcode.i64x2_shr_s	tag	0xCC	wasm.zig:366	compiles here	
+std.wasm.SimdOpcode.i8x16_shr_u	tag	0x6D	wasm.zig:367	compiles here	
+std.wasm.SimdOpcode.i16x8_shr_u	tag	0x8D	wasm.zig:368	compiles here	
+std.wasm.SimdOpcode.i32x4_shr_u	tag	0xAD	wasm.zig:369	compiles here	
+std.wasm.SimdOpcode.i64x2_shr_u	tag	0xCD	wasm.zig:370	compiles here	
+std.wasm.SimdOpcode.i8x16_add	tag	0x6E	wasm.zig:371	compiles here	
+std.wasm.SimdOpcode.i16x8_add	tag	0x8E	wasm.zig:372	compiles here	
+std.wasm.SimdOpcode.i32x4_add	tag	0xAE	wasm.zig:373	compiles here	
+std.wasm.SimdOpcode.i64x2_add	tag	0xCE	wasm.zig:374	compiles here	
+std.wasm.SimdOpcode.i8x16_add_sat_s	tag	0x6F	wasm.zig:375	compiles here	
+std.wasm.SimdOpcode.i16x8_add_sat_s	tag	0x8F	wasm.zig:376	compiles here	
+std.wasm.SimdOpcode.i8x16_add_sat_u	tag	0x70	wasm.zig:377	compiles here	
+std.wasm.SimdOpcode.i16x8_add_sat_u	tag	0x90	wasm.zig:378	compiles here	
+std.wasm.SimdOpcode.i8x16_sub	tag	0x71	wasm.zig:379	compiles here	
+std.wasm.SimdOpcode.i16x8_sub	tag	0x91	wasm.zig:380	compiles here	
+std.wasm.SimdOpcode.i32x4_sub	tag	0xB1	wasm.zig:381	compiles here	
+std.wasm.SimdOpcode.i64x2_sub	tag	0xD1	wasm.zig:382	compiles here	
+std.wasm.SimdOpcode.i8x16_sub_sat_s	tag	0x72	wasm.zig:383	compiles here	
+std.wasm.SimdOpcode.i16x8_sub_sat_s	tag	0x92	wasm.zig:384	compiles here	
+std.wasm.SimdOpcode.i8x16_sub_sat_u	tag	0x73	wasm.zig:385	compiles here	
+std.wasm.SimdOpcode.i16x8_sub_sat_u	tag	0x93	wasm.zig:386	compiles here	
+std.wasm.SimdOpcode.f64x2_ceil	tag	0x74	wasm.zig:387	compiles here	
+std.wasm.SimdOpcode.f64x2_nearest	tag	0x94	wasm.zig:388	compiles here	
+std.wasm.SimdOpcode.f64x2_floor	tag	0x75	wasm.zig:389	compiles here	
+std.wasm.SimdOpcode.i16x8_mul	tag	0x95	wasm.zig:390	compiles here	
+std.wasm.SimdOpcode.i32x4_mul	tag	0xB5	wasm.zig:391	compiles here	
+std.wasm.SimdOpcode.i64x2_mul	tag	0xD5	wasm.zig:392	compiles here	
+std.wasm.SimdOpcode.i8x16_min_s	tag	0x76	wasm.zig:393	compiles here	
+std.wasm.SimdOpcode.i16x8_min_s	tag	0x96	wasm.zig:394	compiles here	
+std.wasm.SimdOpcode.i32x4_min_s	tag	0xB6	wasm.zig:395	compiles here	
+std.wasm.SimdOpcode.i64x2_eq	tag	0xD6	wasm.zig:396	compiles here	
+std.wasm.SimdOpcode.i8x16_min_u	tag	0x77	wasm.zig:397	compiles here	
+std.wasm.SimdOpcode.i16x8_min_u	tag	0x97	wasm.zig:398	compiles here	
+std.wasm.SimdOpcode.i32x4_min_u	tag	0xB7	wasm.zig:399	compiles here	
+std.wasm.SimdOpcode.i64x2_ne	tag	0xD7	wasm.zig:400	compiles here	
+std.wasm.SimdOpcode.i8x16_max_s	tag	0x78	wasm.zig:401	compiles here	
+std.wasm.SimdOpcode.i16x8_max_s	tag	0x98	wasm.zig:402	compiles here	
+std.wasm.SimdOpcode.i32x4_max_s	tag	0xB8	wasm.zig:403	compiles here	
+std.wasm.SimdOpcode.i64x2_lt_s	tag	0xD8	wasm.zig:404	compiles here	
+std.wasm.SimdOpcode.i8x16_max_u	tag	0x79	wasm.zig:405	compiles here	
+std.wasm.SimdOpcode.i16x8_max_u	tag	0x99	wasm.zig:406	compiles here	
+std.wasm.SimdOpcode.i32x4_max_u	tag	0xB9	wasm.zig:407	compiles here	
+std.wasm.SimdOpcode.i64x2_gt_s	tag	0xD9	wasm.zig:408	compiles here	
+std.wasm.SimdOpcode.f64x2_trunc	tag	0x7A	wasm.zig:409	compiles here	
+std.wasm.SimdOpcode.i32x4_dot_i16x8_s	tag	0xBA	wasm.zig:410	compiles here	
+std.wasm.SimdOpcode.i64x2_le_s	tag	0xDA	wasm.zig:411	compiles here	
+std.wasm.SimdOpcode.i8x16_avgr_u	tag	0x7B	wasm.zig:412	compiles here	
+std.wasm.SimdOpcode.i16x8_avgr_u	tag	0x9B	wasm.zig:413	compiles here	
+std.wasm.SimdOpcode.i64x2_ge_s	tag	0xDB	wasm.zig:414	compiles here	
+std.wasm.SimdOpcode.i16x8_extadd_pairwise_i8x16_s	tag	0x7C	wasm.zig:415	compiles here	
+std.wasm.SimdOpcode.i16x8_extmul_low_i8x16_s	tag	0x9C	wasm.zig:416	compiles here	
+std.wasm.SimdOpcode.i32x4_extmul_low_i16x8_s	tag	0xBC	wasm.zig:417	compiles here	
+std.wasm.SimdOpcode.i64x2_extmul_low_i32x4_s	tag	0xDC	wasm.zig:418	compiles here	
+std.wasm.SimdOpcode.i16x8_extadd_pairwise_i8x16_u	tag	0x7D	wasm.zig:419	compiles here	
+std.wasm.SimdOpcode.i16x8_extmul_high_i8x16_s	tag	0x9D	wasm.zig:420	compiles here	
+std.wasm.SimdOpcode.i32x4_extmul_high_i16x8_s	tag	0xBD	wasm.zig:421	compiles here	
+std.wasm.SimdOpcode.i64x2_extmul_high_i32x4_s	tag	0xDD	wasm.zig:422	compiles here	
+std.wasm.SimdOpcode.i32x4_extadd_pairwise_i16x8_s	tag	0x7E	wasm.zig:423	compiles here	
+std.wasm.SimdOpcode.i16x8_extmul_low_i8x16_u	tag	0x9E	wasm.zig:424	compiles here	
+std.wasm.SimdOpcode.i32x4_extmul_low_i16x8_u	tag	0xBE	wasm.zig:425	compiles here	
+std.wasm.SimdOpcode.i64x2_extmul_low_i32x4_u	tag	0xDE	wasm.zig:426	compiles here	
+std.wasm.SimdOpcode.i32x4_extadd_pairwise_i16x8_u	tag	0x7F	wasm.zig:427	compiles here	
+std.wasm.SimdOpcode.i16x8_extmul_high_i8x16_u	tag	0x9F	wasm.zig:428	compiles here	
+std.wasm.SimdOpcode.i32x4_extmul_high_i16x8_u	tag	0xBF	wasm.zig:429	compiles here	
+std.wasm.SimdOpcode.i64x2_extmul_high_i32x4_u	tag	0xDF	wasm.zig:430	compiles here	
+std.wasm.SimdOpcode.f32x4_abs	tag	0xE0	wasm.zig:431	compiles here	
+std.wasm.SimdOpcode.f64x2_abs	tag	0xEC	wasm.zig:432	compiles here	
+std.wasm.SimdOpcode.f32x4_neg	tag	0xE1	wasm.zig:433	compiles here	
+std.wasm.SimdOpcode.f64x2_neg	tag	0xED	wasm.zig:434	compiles here	
+std.wasm.SimdOpcode.f32x4_sqrt	tag	0xE3	wasm.zig:435	compiles here	
+std.wasm.SimdOpcode.f64x2_sqrt	tag	0xEF	wasm.zig:436	compiles here	
+std.wasm.SimdOpcode.f32x4_add	tag	0xE4	wasm.zig:437	compiles here	
+std.wasm.SimdOpcode.f64x2_add	tag	0xF0	wasm.zig:438	compiles here	
+std.wasm.SimdOpcode.f32x4_sub	tag	0xE5	wasm.zig:439	compiles here	
+std.wasm.SimdOpcode.f64x2_sub	tag	0xF1	wasm.zig:440	compiles here	
+std.wasm.SimdOpcode.f32x4_mul	tag	0xE6	wasm.zig:441	compiles here	
+std.wasm.SimdOpcode.f64x2_mul	tag	0xF2	wasm.zig:442	compiles here	
+std.wasm.SimdOpcode.f32x4_div	tag	0xE7	wasm.zig:443	compiles here	
+std.wasm.SimdOpcode.f64x2_div	tag	0xF3	wasm.zig:444	compiles here	
+std.wasm.SimdOpcode.f32x4_min	tag	0xE8	wasm.zig:445	compiles here	
+std.wasm.SimdOpcode.f64x2_min	tag	0xF4	wasm.zig:446	compiles here	
+std.wasm.SimdOpcode.f32x4_max	tag	0xE9	wasm.zig:447	compiles here	
+std.wasm.SimdOpcode.f64x2_max	tag	0xF5	wasm.zig:448	compiles here	
+std.wasm.SimdOpcode.f32x4_pmin	tag	0xEA	wasm.zig:449	compiles here	
+std.wasm.SimdOpcode.f64x2_pmin	tag	0xF6	wasm.zig:450	compiles here	
+std.wasm.SimdOpcode.f32x4_pmax	tag	0xEB	wasm.zig:451	compiles here	
+std.wasm.SimdOpcode.f64x2_pmax	tag	0xF7	wasm.zig:452	compiles here	
+std.wasm.SimdOpcode.i32x4_trunc_sat_f32x4_s	tag	0xF8	wasm.zig:453	compiles here	
+std.wasm.SimdOpcode.i32x4_trunc_sat_f32x4_u	tag	0xF9	wasm.zig:454	compiles here	
+std.wasm.SimdOpcode.f32x4_convert_i32x4_s	tag	0xFA	wasm.zig:455	compiles here	
+std.wasm.SimdOpcode.f32x4_convert_i32x4_u	tag	0xFB	wasm.zig:456	compiles here	
+std.wasm.SimdOpcode.i32x4_trunc_sat_f64x2_s_zero	tag	0xFC	wasm.zig:457	compiles here	
+std.wasm.SimdOpcode.i32x4_trunc_sat_f64x2_u_zero	tag	0xFD	wasm.zig:458	compiles here	
+std.wasm.SimdOpcode.f64x2_convert_low_i32x4_s	tag	0xFE	wasm.zig:459	compiles here	
+std.wasm.SimdOpcode.f64x2_convert_low_i32x4_u	tag	0xFF	wasm.zig:460	compiles here	
+std.wasm.SimdOpcode.i8x16_relaxed_swizzle	tag	0x100	wasm.zig:463	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_trunc_f32x4_s	tag	0x101	wasm.zig:464	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_trunc_f32x4_u	tag	0x102	wasm.zig:465	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_trunc_f64x2_s_zero	tag	0x103	wasm.zig:466	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_trunc_f64x2_u_zero	tag	0x104	wasm.zig:467	compiles here	
+std.wasm.SimdOpcode.f32x4_relaxed_madd	tag	0x105	wasm.zig:468	compiles here	
+std.wasm.SimdOpcode.f32x4_relaxed_nmadd	tag	0x106	wasm.zig:469	compiles here	
+std.wasm.SimdOpcode.f64x2_relaxed_madd	tag	0x107	wasm.zig:470	compiles here	
+std.wasm.SimdOpcode.f64x2_relaxed_nmadd	tag	0x108	wasm.zig:471	compiles here	
+std.wasm.SimdOpcode.i8x16_relaxed_laneselect	tag	0x109	wasm.zig:472	compiles here	
+std.wasm.SimdOpcode.i16x8_relaxed_laneselect	tag	0x10a	wasm.zig:473	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_laneselect	tag	0x10b	wasm.zig:474	compiles here	
+std.wasm.SimdOpcode.i64x2_relaxed_laneselect	tag	0x10c	wasm.zig:475	compiles here	
+std.wasm.SimdOpcode.f32x4_relaxed_min	tag	0x10d	wasm.zig:476	compiles here	
+std.wasm.SimdOpcode.f32x4_relaxed_max	tag	0x10e	wasm.zig:477	compiles here	
+std.wasm.SimdOpcode.f64x2_relaxed_min	tag	0x10f	wasm.zig:478	compiles here	
+std.wasm.SimdOpcode.f64x2_relaxed_max	tag	0x110	wasm.zig:479	compiles here	
+std.wasm.SimdOpcode.i16x8_relaxed_q15mulr_s	tag	0x111	wasm.zig:480	compiles here	
+std.wasm.SimdOpcode.i16x8_relaxed_dot_i8x16_i7x16_s	tag	0x112	wasm.zig:481	compiles here	
+std.wasm.SimdOpcode.i32x4_relaxed_dot_i8x16_i7x16_add_s	tag	0x113	wasm.zig:482	compiles here	
+std.wasm.SimdOpcode.f32x4_relaxed_dot_bf16x8_add_f32x4	tag	0x114	wasm.zig:483	compiles here	
+std.wasm.AtomicsOpcode	enum	wasm.AtomicsOpcode	wasm.zig:489	verified	Atomic opcodes that require a prefix `0xFE`.
+std.wasm.AtomicsOpcode.memory_atomic_notify	tag	0x00	wasm.zig:490	compiles here	
+std.wasm.AtomicsOpcode.memory_atomic_wait32	tag	0x01	wasm.zig:491	compiles here	
+std.wasm.AtomicsOpcode.memory_atomic_wait64	tag	0x02	wasm.zig:492	compiles here	
+std.wasm.AtomicsOpcode.atomic_fence	tag	0x03	wasm.zig:493	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_load	tag	0x10	wasm.zig:494	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_load	tag	0x11	wasm.zig:495	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_load8_u	tag	0x12	wasm.zig:496	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_load16_u	tag	0x13	wasm.zig:497	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_load8_u	tag	0x14	wasm.zig:498	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_load16_u	tag	0x15	wasm.zig:499	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_load32_u	tag	0x16	wasm.zig:500	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_store	tag	0x17	wasm.zig:501	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_store	tag	0x18	wasm.zig:502	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_store8	tag	0x19	wasm.zig:503	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_store16	tag	0x1A	wasm.zig:504	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_store8	tag	0x1B	wasm.zig:505	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_store16	tag	0x1C	wasm.zig:506	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_store32	tag	0x1D	wasm.zig:507	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_add	tag	0x1E	wasm.zig:508	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_add	tag	0x1F	wasm.zig:509	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_add_u	tag	0x20	wasm.zig:510	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_add_u	tag	0x21	wasm.zig:511	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_add_u	tag	0x22	wasm.zig:512	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_add_u	tag	0x23	wasm.zig:513	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_add_u	tag	0x24	wasm.zig:514	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_sub	tag	0x25	wasm.zig:515	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_sub	tag	0x26	wasm.zig:516	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_sub_u	tag	0x27A	wasm.zig:517	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_sub_u	tag	0x28A	wasm.zig:518	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_sub_u	tag	0x29A	wasm.zig:519	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_sub_u	tag	0x2A	wasm.zig:520	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_sub_u	tag	0x2B	wasm.zig:521	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_and	tag	0x2C	wasm.zig:522	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_and	tag	0x2D	wasm.zig:523	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_and_u	tag	0x2E	wasm.zig:524	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_and_u	tag	0x2F	wasm.zig:525	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_and_u	tag	0x30	wasm.zig:526	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_and_u	tag	0x31	wasm.zig:527	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_and_u	tag	0x32	wasm.zig:528	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_or	tag	0x33	wasm.zig:529	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_or	tag	0x34	wasm.zig:530	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_or_u	tag	0x35	wasm.zig:531	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_or_u	tag	0x36	wasm.zig:532	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_or_u	tag	0x37	wasm.zig:533	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_or_u	tag	0x38	wasm.zig:534	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_or_u	tag	0x39	wasm.zig:535	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_xor	tag	0x3A	wasm.zig:536	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_xor	tag	0x3B	wasm.zig:537	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_xor_u	tag	0x3C	wasm.zig:538	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_xor_u	tag	0x3D	wasm.zig:539	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_xor_u	tag	0x3E	wasm.zig:540	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_xor_u	tag	0x3F	wasm.zig:541	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_xor_u	tag	0x40	wasm.zig:542	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_xchg	tag	0x41	wasm.zig:543	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_xchg	tag	0x42	wasm.zig:544	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_xchg_u	tag	0x43	wasm.zig:545	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_xchg_u	tag	0x44	wasm.zig:546	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_xchg_u	tag	0x45	wasm.zig:547	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_xchg_u	tag	0x46	wasm.zig:548	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_xchg_u	tag	0x47	wasm.zig:549	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw_cmpxchg	tag	0x48	wasm.zig:551	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw_cmpxchg	tag	0x49	wasm.zig:552	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw8_cmpxchg_u	tag	0x4A	wasm.zig:553	compiles here	
+std.wasm.AtomicsOpcode.i32_atomic_rmw16_cmpxchg_u	tag	0x4B	wasm.zig:554	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw8_cmpxchg_u	tag	0x4C	wasm.zig:555	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw16_cmpxchg_u	tag	0x4D	wasm.zig:556	compiles here	
+std.wasm.AtomicsOpcode.i64_atomic_rmw32_cmpxchg_u	tag	0x4E	wasm.zig:557	compiles here	
+std.wasm.Valtype	enum	wasm.Valtype	wasm.zig:562	verified	Enum representing all Wasm value types as per spec: https://webassembly.github.io/spec/core/binary/types.html
+std.wasm.Valtype.i32	tag	0x7F	wasm.zig:563	compiles here	
+std.wasm.Valtype.i64	tag	0x7E	wasm.zig:564	compiles here	
+std.wasm.Valtype.f32	tag	0x7D	wasm.zig:565	compiles here	
+std.wasm.Valtype.f64	tag	0x7C	wasm.zig:566	compiles here	
+std.wasm.Valtype.v128	tag	0x7B	wasm.zig:567	compiles here	
+std.wasm.RefType	enum	wasm.RefType	wasm.zig:572	verified	Reference types, where the funcref references to a function regardless of its type and ref references an object from the embedder.
+std.wasm.RefType.funcref	tag	0x70	wasm.zig:573	compiles here	
+std.wasm.RefType.externref	tag	0x6F	wasm.zig:574	compiles here	
+std.wasm.Limits	struct	wasm.Limits	wasm.zig:578	verified	Limits classify the size range of resizeable storage associated with memory types and table types.
+std.wasm.Limits.flags	field	Flags	wasm.zig:579	verified	
+std.wasm.Limits.min	field	u32	wasm.zig:580	verified	
+std.wasm.Limits.max	field	u32	wasm.zig:581	verified	
+std.wasm.Limits.Flags	struct	wasm.Limits.Flags	wasm.zig:583	verified	
+std.wasm.Limits.Flags.has_max	field	bool	wasm.zig:584	verified	
+std.wasm.Limits.Flags.is_shared	field	bool	wasm.zig:585	verified	
+std.wasm.Limits.Flags.reserved	field	u6	wasm.zig:586	verified	
+std.wasm.InitExpression	union	wasm.InitExpression	wasm.zig:592	verified	Initialization expressions are used to set the initial value on an object when a wasm module is being loaded.
+std.wasm.InitExpression.i32_const	field	i32	wasm.zig:593	verified	
+std.wasm.InitExpression.i64_const	field	i64	wasm.zig:594	verified	
+std.wasm.InitExpression.f32_const	field	f32	wasm.zig:595	verified	
+std.wasm.InitExpression.f64_const	field	f64	wasm.zig:596	verified	
+std.wasm.InitExpression.global_get	field	u32	wasm.zig:597	verified	
+std.wasm.Memory	struct	wasm.Memory	wasm.zig:604	verified	Describes the layout of the memory where `min` represents the minimal amount of pages, and the optional `max` represents the max pages.
+std.wasm.Memory.limits	field	Limits	wasm.zig:605	verified	
+std.wasm.Section	enum	wasm.Section	wasm.zig:610	verified	Wasm module sections as per spec: https://webassembly.github.io/spec/core/binary/modules.html
+std.wasm.Section.custom	tag		wasm.zig:611	compiles here	
+std.wasm.Section.type	tag		wasm.zig:612	compiles here	
+std.wasm.Section.import	tag		wasm.zig:613	compiles here	
+std.wasm.Section.function	tag		wasm.zig:614	compiles here	
+std.wasm.Section.table	tag		wasm.zig:615	compiles here	
+std.wasm.Section.memory	tag		wasm.zig:616	compiles here	
+std.wasm.Section.global	tag		wasm.zig:617	compiles here	
+std.wasm.Section.@"export"	tag		wasm.zig:618	compiles here	
+std.wasm.Section.start	tag		wasm.zig:619	compiles here	
+std.wasm.Section.element	tag		wasm.zig:620	compiles here	
+std.wasm.Section.code	tag		wasm.zig:621	compiles here	
+std.wasm.Section.data	tag		wasm.zig:622	compiles here	
+std.wasm.Section.data_count	tag		wasm.zig:623	compiles here	
+std.wasm.Section._	tag		wasm.zig:624	compiles here	
+std.wasm.ExternalKind	enum	wasm.ExternalKind	wasm.zig:629	verified	The kind of the type when importing or exporting to/from the host environment.
+std.wasm.ExternalKind.function	tag		wasm.zig:630	compiles here	
+std.wasm.ExternalKind.table	tag		wasm.zig:631	compiles here	
+std.wasm.ExternalKind.memory	tag		wasm.zig:632	compiles here	
+std.wasm.ExternalKind.global	tag		wasm.zig:633	compiles here	
+std.wasm.NameSubsection	enum	wasm.NameSubsection	wasm.zig:639	verified	Defines the enum values for each subsection id for the "Names" custom section as described by: https://webassembly.github.io/spec/core/appendix/custom.html?highlight=name#name-section
+std.wasm.NameSubsection.module	tag		wasm.zig:640	compiles here	
+std.wasm.NameSubsection.function	tag		wasm.zig:641	compiles here	
+std.wasm.NameSubsection.local	tag		wasm.zig:642	compiles here	
+std.wasm.NameSubsection.label	tag		wasm.zig:643	compiles here	
+std.wasm.NameSubsection.type	tag		wasm.zig:644	compiles here	
+std.wasm.NameSubsection.table	tag		wasm.zig:645	compiles here	
+std.wasm.NameSubsection.memory	tag		wasm.zig:646	compiles here	
+std.wasm.NameSubsection.global	tag		wasm.zig:647	compiles here	
+std.wasm.NameSubsection.elem_segment	tag		wasm.zig:648	compiles here	
+std.wasm.NameSubsection.data_segment	tag		wasm.zig:649	compiles here	
+std.wasm.element_type	const	u8	wasm.zig:653	verified	
+std.wasm.function_type	const	u8	wasm.zig:654	verified	
+std.wasm.result_type	const	u8	wasm.zig:655	verified	
+std.wasm.BlockType	enum	wasm.BlockType	wasm.zig:658	verified	Represents a block which will not return a value
+std.wasm.BlockType.empty	tag	0x40	wasm.zig:659	compiles here	
+std.wasm.BlockType.i32	tag	0x7F	wasm.zig:660	compiles here	
+std.wasm.BlockType.i64	tag	0x7E	wasm.zig:661	compiles here	
+std.wasm.BlockType.f32	tag	0x7D	wasm.zig:662	compiles here	
+std.wasm.BlockType.f64	tag	0x7C	wasm.zig:663	compiles here	
+std.wasm.BlockType.v128	tag	0x7B	wasm.zig:664	compiles here	
+std.wasm.BlockType.fromValtype	fn	fn fromValtype(valtype: Valtype) BlockType	wasm.zig:666	verified	
+std.wasm.magic	const	[4]u8	wasm.zig:672	verified	
+std.wasm.version	const	[4]u8	wasm.zig:673	verified	
+std.wasm.page_size	const	65536	wasm.zig:676	verified	

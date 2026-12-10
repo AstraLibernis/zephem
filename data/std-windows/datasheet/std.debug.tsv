@@ -1,0 +1,824 @@
+path	kind	signature	source	status	summary
+std.debug	ns	debug	std.zig:78	verified	
+std.debug.Dwarf	ns	debug.Dwarf	debug.zig:19	verified	Implements parsing, decoding, and caching of DWARF information.
+std.debug.Dwarf.expression	ns	debug.Dwarf.expression	debug/Dwarf.zig:31	verified	
+std.debug.Dwarf.expression.Context	struct	debug.Dwarf.expression.Context	debug/Dwarf/expression.zig:22	verified	Expressions can be evaluated in different contexts, each requiring its own set of inputs.
+std.debug.Dwarf.expression.Context.format	field	std.dwarf.Format	debug/Dwarf/expression.zig:24	verified	The dwarf format of the section this expression is in
+std.debug.Dwarf.expression.Context.compile_unit	field	?*const std.debug.Dwarf.CompileUnit	debug/Dwarf/expression.zig:26	verified	The compilation unit this expression relates to, if any
+std.debug.Dwarf.expression.Context.object_address	field	?*const anyopaque	debug/Dwarf/expression.zig:28	verified	When evaluating a user-presented expression, this is the address of the object being evaluated
+std.debug.Dwarf.expression.Context.debug_addr	field	?[]const u8	debug/Dwarf/expression.zig:30	verified	.debug_addr section
+std.debug.Dwarf.expression.Context.cpu_context	field	?*std.debug.cpu_context.Native	debug/Dwarf/expression.zig:31	verified	
+std.debug.Dwarf.expression.Context.cfa	field	?usize	debug/Dwarf/expression.zig:33	verified	Call frame address, if in a CFI context
+std.debug.Dwarf.expression.Context.entry_value_context	field	bool	debug/Dwarf/expression.zig:35	verified	This expression is a sub-expression from an OP.entry_value instruction
+std.debug.Dwarf.expression.Options	struct	debug.Dwarf.expression.Options	debug/Dwarf/expression.zig:38	verified	
+std.debug.Dwarf.expression.Options.addr_size	field	u8	debug/Dwarf/expression.zig:40	verified	The address size of the target architecture
+std.debug.Dwarf.expression.Options.endian	field	std.builtin.Endian	debug/Dwarf/expression.zig:42	verified	Endianness of the target architecture
+std.debug.Dwarf.expression.Options.call_frame_context	field	bool	debug/Dwarf/expression.zig:44	verified	Restrict the stack machine to a subset of opcodes used in call frame instructions
+std.debug.Dwarf.expression.Error	const	error{DivisionByZero,EndOfStream,IncompatibleRegisterSize,IncompleteExpressionContext,InvalidCFAOpcode,InvalidExpression,InvalidFrameBase,InvalidIntegralTypeSize,InvalidRegister,InvalidSubExpression,InvalidTypeLength,OutOfMemory,Overflow,ReadFailed,TruncatedIntegralType,UnimplementedExpressionCall,UnimplementedOpcode,UnimplementedTypeConversion,UnimplementedTypedComparison,UnimplementedUserOpcode,UnknownExpressionOpcode,UnsupportedRegister}	debug/Dwarf/expression.zig:48	verified	
+std.debug.Dwarf.expression.StackMachine	fn	fn StackMachine(comptime options: Options) type	debug/Dwarf/expression.zig:75	verified	A stack machine that can decode and run DWARF expressions.
+std.debug.Dwarf.expression.StackMachine()	struct		debug/Dwarf/expression.zig:90	unchecked here	
+std.debug.Dwarf.expression.StackMachine().stack	field	std.ArrayList(Value)	debug/Dwarf/expression.zig:161	unchecked here	
+std.debug.Dwarf.expression.StackMachine().reset	fn	fn reset(self: *Self) void	debug/Dwarf/expression.zig:163	unchecked here	
+std.debug.Dwarf.expression.StackMachine().deinit	fn	fn deinit(self: *Self, allocator: std.mem.Allocator) void	debug/Dwarf/expression.zig:167	unchecked here	
+std.debug.Dwarf.expression.StackMachine().readOperand	fn	fn readOperand(reader: *std.Io.Reader, opcode: u8, context: Context) !?Operand	debug/Dwarf/expression.zig:186	unchecked here	
+std.debug.Dwarf.expression.StackMachine().run	fn	fn run( self: *Self, expression: []const u8, allocator: std.mem.Allocator, context: Context, initial_value: ?usize, ) Error!?Value	debug/Dwarf/expression.zig:286	unchecked here	
+std.debug.Dwarf.expression.StackMachine().step	fn	fn step( self: *Self, stream: *std.Io.Reader, allocator: std.mem.Allocator, context: Context, ) Error!bool	debug/Dwarf/expression.zig:301	unchecked here	Reads an opcode and its operands from `stream`, then executes it
+std.debug.Dwarf.expression.Builder	fn	fn Builder(comptime options: Options) type	debug/Dwarf/expression.zig:766	verified	
+std.debug.Dwarf.expression.Builder()	struct		debug/Dwarf/expression.zig:774	unchecked here	
+std.debug.Dwarf.expression.Builder().writeOpcode	fn	fn writeOpcode(writer: *Writer, comptime opcode: u8) !void	debug/Dwarf/expression.zig:776	unchecked here	Zero-operand instructions
+std.debug.Dwarf.expression.Builder().writeLiteral	fn	fn writeLiteral(writer: *Writer, literal: u8) !void	debug/Dwarf/expression.zig:817	unchecked here	
+std.debug.Dwarf.expression.Builder().writeConst	fn	fn writeConst(writer: *Writer, comptime T: type, value: T) !void	debug/Dwarf/expression.zig:824	unchecked here	
+std.debug.Dwarf.expression.Builder().writeConstx	fn	fn writeConstx(writer: *Writer, debug_addr_offset: anytype) !void	debug/Dwarf/expression.zig:856	unchecked here	
+std.debug.Dwarf.expression.Builder().writeConstType	fn	fn writeConstType(writer: *Writer, die_offset: anytype, value_bytes: []const u8) !void	debug/Dwarf/expression.zig:861	unchecked here	
+std.debug.Dwarf.expression.Builder().writeAddr	fn	fn writeAddr(writer: *Writer, value: addr_type) !void	debug/Dwarf/expression.zig:870	unchecked here	
+std.debug.Dwarf.expression.Builder().writeAddrx	fn	fn writeAddrx(writer: *Writer, debug_addr_offset: anytype) !void	debug/Dwarf/expression.zig:875	unchecked here	
+std.debug.Dwarf.expression.Builder().writeFbreg	fn	fn writeFbreg(writer: *Writer, offset: anytype) !void	debug/Dwarf/expression.zig:882	unchecked here	
+std.debug.Dwarf.expression.Builder().writeBreg	fn	fn writeBreg(writer: *Writer, register: u8, offset: anytype) !void	debug/Dwarf/expression.zig:887	unchecked here	
+std.debug.Dwarf.expression.Builder().writeBregx	fn	fn writeBregx(writer: *Writer, register: anytype, offset: anytype) !void	debug/Dwarf/expression.zig:893	unchecked here	
+std.debug.Dwarf.expression.Builder().writeRegvalType	fn	fn writeRegvalType(writer: *Writer, register: anytype, offset: anytype) !void	debug/Dwarf/expression.zig:899	unchecked here	
+std.debug.Dwarf.expression.Builder().writePick	fn	fn writePick(writer: *Writer, index: u8) !void	debug/Dwarf/expression.zig:907	unchecked here	
+std.debug.Dwarf.expression.Builder().writeDerefSize	fn	fn writeDerefSize(writer: *Writer, size: u8) !void	debug/Dwarf/expression.zig:912	unchecked here	
+std.debug.Dwarf.expression.Builder().writeXDerefSize	fn	fn writeXDerefSize(writer: *Writer, size: u8) !void	debug/Dwarf/expression.zig:917	unchecked here	
+std.debug.Dwarf.expression.Builder().writeDerefType	fn	fn writeDerefType(writer: *Writer, size: u8, die_offset: anytype) !void	debug/Dwarf/expression.zig:922	unchecked here	
+std.debug.Dwarf.expression.Builder().writeXDerefType	fn	fn writeXDerefType(writer: *Writer, size: u8, die_offset: anytype) !void	debug/Dwarf/expression.zig:929	unchecked here	
+std.debug.Dwarf.expression.Builder().writePlusUconst	fn	fn writePlusUconst(writer: *Writer, uint_value: anytype) !void	debug/Dwarf/expression.zig:937	unchecked here	
+std.debug.Dwarf.expression.Builder().writeSkip	fn	fn writeSkip(writer: *Writer, offset: i16) !void	debug/Dwarf/expression.zig:944	unchecked here	
+std.debug.Dwarf.expression.Builder().writeBra	fn	fn writeBra(writer: *Writer, offset: i16) !void	debug/Dwarf/expression.zig:949	unchecked here	
+std.debug.Dwarf.expression.Builder().writeCall	fn	fn writeCall(writer: *Writer, comptime T: type, offset: T) !void	debug/Dwarf/expression.zig:954	unchecked here	
+std.debug.Dwarf.expression.Builder().writeCallRef	fn	fn writeCallRef(writer: *Writer, comptime is_64: bool, value: if (is_64) u64 else u32) !void	debug/Dwarf/expression.zig:965	unchecked here	
+std.debug.Dwarf.expression.Builder().writeConvert	fn	fn writeConvert(writer: *Writer, die_offset: anytype) !void	debug/Dwarf/expression.zig:971	unchecked here	
+std.debug.Dwarf.expression.Builder().writeReinterpret	fn	fn writeReinterpret(writer: *Writer, die_offset: anytype) !void	debug/Dwarf/expression.zig:977	unchecked here	
+std.debug.Dwarf.expression.Builder().writeEntryValue	fn	fn writeEntryValue(writer: *Writer, expression: []const u8) !void	debug/Dwarf/expression.zig:985	unchecked here	
+std.debug.Dwarf.expression.Builder().writeReg	fn	fn writeReg(writer: *Writer, register: u8) !void	debug/Dwarf/expression.zig:992	unchecked here	
+std.debug.Dwarf.expression.Builder().writeRegx	fn	fn writeRegx(writer: *Writer, register: anytype) !void	debug/Dwarf/expression.zig:996	unchecked here	
+std.debug.Dwarf.expression.Builder().writeImplicitValue	fn	fn writeImplicitValue(writer: *Writer, value_bytes: []const u8) !void	debug/Dwarf/expression.zig:1001	unchecked here	
+std.debug.Dwarf.Unwind	ns	debug.Dwarf.Unwind	debug/Dwarf.zig:32	verified	Contains state relevant to stack unwinding through the DWARF `.debug_frame` section, or the `.eh_frame` section which is an extension of the former specified by Linux Standard Base Core.
+std.debug.Dwarf.Unwind.VirtualMachine	ns	debug.Dwarf.Unwind.VirtualMachine	debug/Dwarf/Unwind.zig:23	verified	Virtual machine that evaluates DWARF call frame instructions
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule	union	debug.Dwarf.Unwind.VirtualMachine.RegisterRule	debug/Dwarf/Unwind/VirtualMachine.zig:4	verified	See section 6.4.1 of the DWARF5 specification for details on each
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.default	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:8	verified	The spec says that the default rule for each column is the undefined rule.
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.undefined	field		debug/Dwarf/Unwind/VirtualMachine.zig:9	compiles here	
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.same_value	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:10	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.offset	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:12	verified	offset(N)
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.val_offset	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:14	verified	val_offset(N)
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:16	verified	register(R)
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.expression	field	[]const u8	debug/Dwarf/Unwind/VirtualMachine.zig:18	verified	expression(E)
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.val_expression	field	[]const u8	debug/Dwarf/Unwind/VirtualMachine.zig:20	verified	val_expression(E)
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule	union	debug.Dwarf.Unwind.VirtualMachine.CfaRule	debug/Dwarf/Unwind/VirtualMachine.zig:23	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule.none	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:24	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule.reg_off	field	struct { register: u8, offset: i64, }	debug/Dwarf/Unwind/VirtualMachine.zig:25	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule.reg_off.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:26	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule.reg_off.offset	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:27	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.CfaRule.expression	field	[]const u8	debug/Dwarf/Unwind/VirtualMachine.zig:29	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Row	struct	debug.Dwarf.Unwind.VirtualMachine.Row	debug/Dwarf/Unwind/VirtualMachine.zig:33	verified	Each row contains unwinding rules for a set of registers.
+std.debug.Dwarf.Unwind.VirtualMachine.Row.offset	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:35	verified	Offset from `FrameDescriptionEntry.pc_begin`
+std.debug.Dwarf.Unwind.VirtualMachine.Row.cfa	field	CfaRule	debug/Dwarf/Unwind/VirtualMachine.zig:36	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Row.columns	field	ColumnRange	debug/Dwarf/Unwind/VirtualMachine.zig:38	verified	The register fields in these columns define the register the rule applies to.
+std.debug.Dwarf.Unwind.VirtualMachine.Column	struct	debug.Dwarf.Unwind.VirtualMachine.Column	debug/Dwarf/Unwind/VirtualMachine.zig:41	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Column.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:42	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Column.rule	field	RegisterRule	debug/Dwarf/Unwind/VirtualMachine.zig:43	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.columns	field	std.ArrayList(Column)	debug/Dwarf/Unwind/VirtualMachine.zig:51	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.stack	field	std.ArrayList(struct { cfa: CfaRule, columns: ColumnRange, })	debug/Dwarf/Unwind/VirtualMachine.zig:52	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.current_row	field	Row	debug/Dwarf/Unwind/VirtualMachine.zig:56	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.cie_row	field	?Row	debug/Dwarf/Unwind/VirtualMachine.zig:59	verified	The result of executing the CIE's initial_instructions
+std.debug.Dwarf.Unwind.VirtualMachine.deinit	fn	fn deinit(self: *VirtualMachine, gpa: Allocator) void	debug/Dwarf/Unwind/VirtualMachine.zig:61	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.reset	fn	fn reset(self: *VirtualMachine) void	debug/Dwarf/Unwind/VirtualMachine.zig:67	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.rowColumns	fn	fn rowColumns(self: *const VirtualMachine, row: *const Row) []Column	debug/Dwarf/Unwind/VirtualMachine.zig:75	verified	Return a slice backed by the row's non-CFA columns
+std.debug.Dwarf.Unwind.VirtualMachine.populateCieLastRow	fn	fn populateCieLastRow( gpa: Allocator, cie: *Unwind.CommonInformationEntry, addr_size_bytes: u8, endian: std.builtin.Endian, ) !void	debug/Dwarf/Unwind/VirtualMachine.zig:102	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.runTo	fn	fn runTo( vm: *VirtualMachine, gpa: Allocator, pc: u64, cie: *const Unwind.CommonInformationEntry, fde: *const Unwind.FrameDescriptionEntry, addr_size_bytes: u8, endian: std.builtin.Endian, ) !Row	debug/Dwarf/Unwind/VirtualMachine.zig:131	verified	Runs the CIE instructions, then the FDE instructions.
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction	union	debug.Dwarf.Unwind.VirtualMachine.Instruction	debug/Dwarf/Unwind/VirtualMachine.zig:339	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.nop	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:340	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.remember_state	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:341	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.restore_state	field	void	debug/Dwarf/Unwind/VirtualMachine.zig:342	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.advance_loc	field	u32	debug/Dwarf/Unwind/VirtualMachine.zig:343	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.set_loc	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:344	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register	field	struct { index: u8, rule: union(enum) { restore, // restore from cie undefined, same_value, offset_uf: u64, offset_sf: i64, val_offset_uf: u64, val_offset_sf: i64, register: u8, /// Value is the number of bytes in the DWARF expression, which the caller must read. expr: usize, /// Value is the number of bytes in the DWARF expression, which the caller must read. val_expr: usize, }, }	debug/Dwarf/Unwind/VirtualMachine.zig:346	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.index	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:347	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule	field	union(enum) { restore, // restore from cie undefined, same_value, offset_uf: u64, offset_sf: i64, val_offset_uf: u64, val_offset_sf: i64, register: u8, /// Value is the number of bytes in the DWARF expression, which the caller must read. expr: usize, /// Value is the number of bytes in the DWARF expression, which the caller must read. val_expr: usize, }	debug/Dwarf/Unwind/VirtualMachine.zig:348	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.restore	field		debug/Dwarf/Unwind/VirtualMachine.zig:349	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.undefined	field		debug/Dwarf/Unwind/VirtualMachine.zig:350	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.same_value	field		debug/Dwarf/Unwind/VirtualMachine.zig:351	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.offset_uf	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:352	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.offset_sf	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:353	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.val_offset_uf	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:354	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.val_offset_sf	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:355	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:356	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.expr	field	usize	debug/Dwarf/Unwind/VirtualMachine.zig:358	unchecked here	Value is the number of bytes in the DWARF expression, which the caller must read.
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.register.rule.val_expr	field	usize	debug/Dwarf/Unwind/VirtualMachine.zig:360	unchecked here	Value is the number of bytes in the DWARF expression, which the caller must read.
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa	field	struct { register: u8, offset: u64, }	debug/Dwarf/Unwind/VirtualMachine.zig:364	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:365	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa.offset	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:366	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_sf	field	struct { register: u8, offset_sf: i64, }	debug/Dwarf/Unwind/VirtualMachine.zig:368	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_sf.register	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:369	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_sf.offset_sf	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:370	unchecked here	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_reg	field	u8	debug/Dwarf/Unwind/VirtualMachine.zig:372	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_offset	field	u64	debug/Dwarf/Unwind/VirtualMachine.zig:373	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_offset_sf	field	i64	debug/Dwarf/Unwind/VirtualMachine.zig:374	verified	
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.def_cfa_expr	field	usize	debug/Dwarf/Unwind/VirtualMachine.zig:376	verified	Value is the number of bytes in the DWARF expression, which the caller must read.
+std.debug.Dwarf.Unwind.VirtualMachine.Instruction.read	fn	fn read( reader: *std.Io.Reader, addr_size_bytes: u8, endian: std.builtin.Endian, ) !Instruction	debug/Dwarf/Unwind/VirtualMachine.zig:378	verified	
+std.debug.Dwarf.Unwind.frame_section	field	struct { id: Section, /// The virtual address of the start of the section. "Virtual address" refers to the address in /// the binary (e.g. `sh_addr` in an ELF file); the equivalent runtime address may be relocated /// in position-independent binaries. vaddr: u64, /// The full contents of the section. May have imprecise bounds depending on `section`. This /// memory is externally managed. /// /// For `.debug_frame`, the slice length is exactly equal to the section length. This is needed /// to know the number of CIEs and FDEs. /// /// For `.eh_frame`, the slice length may exceed the section length, i.e. the slice may refer to /// more bytes than are in the second. This restriction exists because `.eh_frame_hdr` only /// includes the address of the loaded `.eh_frame` data, not its length. It is not a problem /// because unlike `.debug_frame`, the end of the CIE/FDE list is signaled through a sentinel /// value. If this slice does have bounds, they will still be checked, preventing crashes when /// reading potentially-invalid `.eh_frame` data from files. bytes: []const u8, }	debug/Dwarf/Unwind.zig:25	verified	
+std.debug.Dwarf.Unwind.frame_section.id	field	Section	debug/Dwarf/Unwind.zig:26	unchecked here	
+std.debug.Dwarf.Unwind.frame_section.vaddr	field	u64	debug/Dwarf/Unwind.zig:30	unchecked here	The virtual address of the start of the section.
+std.debug.Dwarf.Unwind.frame_section.bytes	field	[]const u8	debug/Dwarf/Unwind.zig:43	unchecked here	The full contents of the section.
+std.debug.Dwarf.Unwind.lookup	field	?union(enum) { /// The `.eh_frame_hdr` section contains a pre-computed search table which we can use. eh_frame_hdr: struct { /// Virtual address of the `.eh_frame_hdr` section. vaddr: u64, table: EhFrameHeader.SearchTable, }, /// There is no pre-computed search table, so we have built one ourselves. /// Allocated into `gpa` and freed by `deinit`. sorted_fdes: []SortedFdeEntry, }	debug/Dwarf/Unwind.zig:49	verified	A structure allowing fast lookups of the FDE corresponding to a particular PC.
+std.debug.Dwarf.Unwind.cie_list	field	std.MultiArrayList(struct { offset: u64, cie: CommonInformationEntry, })	debug/Dwarf/Unwind.zig:62	verified	Initially empty; populated by `prepare`.
+std.debug.Dwarf.Unwind.Section	enum	debug.Dwarf.Unwind.Section	debug/Dwarf/Unwind.zig:74	verified	
+std.debug.Dwarf.Unwind.Section.debug_frame	tag		debug/Dwarf/Unwind.zig:74	compiles here	
+std.debug.Dwarf.Unwind.Section.eh_frame	tag		debug/Dwarf/Unwind.zig:74	compiles here	
+std.debug.Dwarf.Unwind.initEhFrameHdr	fn	fn initEhFrameHdr(header: EhFrameHeader, section_vaddr: u64, section_bytes_ptr: [*]const u8) Unwind	debug/Dwarf/Unwind.zig:81	verified	Initialize with unwind information from a header loaded from an `.eh_frame_hdr` section, and a pointer to the contents of the `.eh_frame` section.
+std.debug.Dwarf.Unwind.initSection	fn	fn initSection(section: Section, section_vaddr: u64, section_bytes: []const u8) Unwind	debug/Dwarf/Unwind.zig:100	verified	Initialize with unwind information from the contents of a `.debug_frame` or `.eh_frame` section.
+std.debug.Dwarf.Unwind.deinit	fn	fn deinit(unwind: *Unwind, gpa: Allocator) void	debug/Dwarf/Unwind.zig:112	verified	
+std.debug.Dwarf.Unwind.EhFrameHeader	struct	debug.Dwarf.Unwind.EhFrameHeader	debug/Dwarf/Unwind.zig:126	verified	Decoded version of the `.eh_frame_hdr` section.
+std.debug.Dwarf.Unwind.EhFrameHeader.eh_frame_vaddr	field	u64	debug/Dwarf/Unwind.zig:131	verified	The virtual address (i.e.
+std.debug.Dwarf.Unwind.EhFrameHeader.search_table	field	?SearchTable	debug/Dwarf/Unwind.zig:132	verified	
+std.debug.Dwarf.Unwind.EhFrameHeader.SearchTable	struct	debug.Dwarf.Unwind.EhFrameHeader.SearchTable	debug/Dwarf/Unwind.zig:134	verified	
+std.debug.Dwarf.Unwind.EhFrameHeader.SearchTable.offset	field	u8	debug/Dwarf/Unwind.zig:136	verified	The byte offset of the search table into the `.eh_frame_hdr` section.
+std.debug.Dwarf.Unwind.EhFrameHeader.SearchTable.encoding	field	EH.PE	debug/Dwarf/Unwind.zig:137	verified	
+std.debug.Dwarf.Unwind.EhFrameHeader.SearchTable.fde_count	field	usize	debug/Dwarf/Unwind.zig:138	verified	
+std.debug.Dwarf.Unwind.EhFrameHeader.SearchTable.entries	field	[]const u8	debug/Dwarf/Unwind.zig:141	verified	The actual table entries are viewed as a plain byte slice because `encoding` causes the size of entries in the table to vary.
+std.debug.Dwarf.Unwind.EhFrameHeader.parse	fn	fn parse( eh_frame_hdr_vaddr: u64, eh_frame_hdr_bytes: []const u8, addr_size_bytes: u8, endian: Endian, ) !EhFrameHeader	debug/Dwarf/Unwind.zig:192	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry	struct	debug.Dwarf.Unwind.CommonInformationEntry	debug/Dwarf/Unwind.zig:310	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.version	field	u8	debug/Dwarf/Unwind.zig:311	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.format	field	Format	debug/Dwarf/Unwind.zig:312	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.addr_size_bytes	field	u8	debug/Dwarf/Unwind.zig:316	verified	In version 4, CIEs can specify the address size used in the CIE and associated FDEs.
+std.debug.Dwarf.Unwind.CommonInformationEntry.segment_selector_size	field	u8	debug/Dwarf/Unwind.zig:319	verified	Always 0 for versions which do not specify this (currently all versions other than 4).
+std.debug.Dwarf.Unwind.CommonInformationEntry.code_alignment_factor	field	u32	debug/Dwarf/Unwind.zig:321	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.data_alignment_factor	field	i32	debug/Dwarf/Unwind.zig:322	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.return_address_register	field	u8	debug/Dwarf/Unwind.zig:323	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.fde_pointer_enc	field	EH.PE	debug/Dwarf/Unwind.zig:325	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.is_signal_frame	field	bool	debug/Dwarf/Unwind.zig:326	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.augmentation_kind	field	AugmentationKind	debug/Dwarf/Unwind.zig:328	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.initial_instructions	field	[]const u8	debug/Dwarf/Unwind.zig:330	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.last_row	field	?struct { offset: u64, cfa: VirtualMachine.CfaRule, cols: []VirtualMachine.Column, }	debug/Dwarf/Unwind.zig:332	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.AugmentationKind	enum	debug.Dwarf.Unwind.CommonInformationEntry.AugmentationKind	debug/Dwarf/Unwind.zig:338	verified	
+std.debug.Dwarf.Unwind.CommonInformationEntry.AugmentationKind.none	tag		debug/Dwarf/Unwind.zig:338	compiles here	
+std.debug.Dwarf.Unwind.CommonInformationEntry.AugmentationKind.gcc_eh	tag		debug/Dwarf/Unwind.zig:338	compiles here	
+std.debug.Dwarf.Unwind.CommonInformationEntry.AugmentationKind.lsb_z	tag		debug/Dwarf/Unwind.zig:338	compiles here	
+std.debug.Dwarf.Unwind.FrameDescriptionEntry	struct	debug.Dwarf.Unwind.FrameDescriptionEntry	debug/Dwarf/Unwind.zig:420	verified	
+std.debug.Dwarf.Unwind.FrameDescriptionEntry.pc_begin	field	u64	debug/Dwarf/Unwind.zig:421	verified	
+std.debug.Dwarf.Unwind.FrameDescriptionEntry.pc_range	field	u64	debug/Dwarf/Unwind.zig:422	verified	
+std.debug.Dwarf.Unwind.FrameDescriptionEntry.instructions	field	[]const u8	debug/Dwarf/Unwind.zig:423	verified	
+std.debug.Dwarf.Unwind.prepare	fn	fn prepare( unwind: *Unwind, gpa: Allocator, addr_size_bytes: u8, endian: Endian, need_lookup: bool, is_macho: bool, ) !void	debug/Dwarf/Unwind.zig:471	verified	Builds the CIE list and FDE lookup table if they are not already built.
+std.debug.Dwarf.Unwind.lookupPc	fn	fn lookupPc(unwind: *const Unwind, pc: u64, addr_size_bytes: u8, endian: Endian) !?u64	debug/Dwarf/Unwind.zig:583	verified	Given a program counter value, returns the offset of the corresponding FDE, or `null` if no matching FDE was found.
+std.debug.Dwarf.Unwind.getFde	fn	fn getFde(unwind: *const Unwind, fde_offset: u64, endian: Endian) !struct { *const CommonInformationEntry, FrameDescriptionEntry }	debug/Dwarf/Unwind.zig:614	verified	Get the FDE at a given offset, as well as its associated CIE.
+std.debug.Dwarf.SelfUnwinder	ns	debug.Dwarf.SelfUnwinder	debug/Dwarf.zig:33	verified	Implements stack unwinding based on `Dwarf.Unwind`.
+std.debug.Dwarf.SelfUnwinder.cpu_state	field	std.debug.cpu_context.Native	debug/Dwarf/SelfUnwinder.zig:9	verified	The state of the CPU in the current stack frame.
+std.debug.Dwarf.SelfUnwinder.pc	field	usize	debug/Dwarf/SelfUnwinder.zig:12	verified	The value of the Program Counter in this frame.
+std.debug.Dwarf.SelfUnwinder.cfi_vm	field	Dwarf.Unwind.VirtualMachine	debug/Dwarf/SelfUnwinder.zig:14	verified	
+std.debug.Dwarf.SelfUnwinder.expr_vm	field	Dwarf.expression.StackMachine(.{ .call_frame_context = true })	debug/Dwarf/SelfUnwinder.zig:15	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry	struct	debug.Dwarf.SelfUnwinder.CacheEntry	debug/Dwarf/SelfUnwinder.zig:17	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.pc	field	usize	debug/Dwarf/SelfUnwinder.zig:20	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.cie	field	*const Dwarf.Unwind.CommonInformationEntry	debug/Dwarf/SelfUnwinder.zig:21	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.cfa_rule	field	Dwarf.Unwind.VirtualMachine.CfaRule	debug/Dwarf/SelfUnwinder.zig:22	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.num_rules	field	u8	debug/Dwarf/SelfUnwinder.zig:23	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.rules_regs	field	[max_rules]u16	debug/Dwarf/SelfUnwinder.zig:24	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.rules	field	[max_rules]Dwarf.Unwind.VirtualMachine.RegisterRule	debug/Dwarf/SelfUnwinder.zig:25	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.find	fn	fn find(entries: []const CacheEntry, pc: usize) ?*const CacheEntry	debug/Dwarf/SelfUnwinder.zig:27	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.populate	fn	fn populate(entry: *const CacheEntry, entries: []CacheEntry) void	debug/Dwarf/SelfUnwinder.zig:34	verified	
+std.debug.Dwarf.SelfUnwinder.CacheEntry.empty	const	CacheEntry	debug/Dwarf/SelfUnwinder.zig:39	verified	
+std.debug.Dwarf.SelfUnwinder.init	fn	fn init(cpu_context: *const std.debug.cpu_context.Native) SelfUnwinder	debug/Dwarf/SelfUnwinder.zig:49	verified	
+std.debug.Dwarf.SelfUnwinder.deinit	fn	fn deinit(unwinder: *SelfUnwinder) void	debug/Dwarf/SelfUnwinder.zig:58	verified	
+std.debug.Dwarf.SelfUnwinder.getFp	fn	fn getFp(unwinder: *const SelfUnwinder) usize	debug/Dwarf/SelfUnwinder.zig:65	verified	
+std.debug.Dwarf.SelfUnwinder.computeRules	fn	fn computeRules( unwinder: *SelfUnwinder, gpa: Allocator, unwind: *const Dwarf.Unwind, load_offset: usize, explicit_fde_offset: ?usize, ) !CacheEntry	debug/Dwarf/SelfUnwinder.zig:74	verified	Compute the rule set for the address `unwinder.pc` from the information in `unwind`.
+std.debug.Dwarf.SelfUnwinder.next	fn	fn next(unwinder: *SelfUnwinder, gpa: Allocator, cache_entry: *const CacheEntry) std.debug.SelfInfoError!usize	debug/Dwarf/SelfUnwinder.zig:131	verified	Applies the register rules given in `cache_entry` to the current state of `unwinder`.
+std.debug.Dwarf.SelfUnwinder.regNative	fn	fn regNative(ctx: *std.debug.cpu_context.Native, num: u16) error{ InvalidRegister, UnsupportedRegister, IncompatibleRegisterSize, }!*align(1) std.debug.cpu_context.Native.Gpr	debug/Dwarf/SelfUnwinder.zig:297	verified	
+std.debug.Dwarf.sections	field	SectionArray	debug/Dwarf.zig:38	verified	
+std.debug.Dwarf.abbrev_table_list	field	ArrayList(Abbrev.Table)	debug/Dwarf.zig:41	verified	Filled later by the initializer
+std.debug.Dwarf.compile_unit_list	field	ArrayList(CompileUnit)	debug/Dwarf.zig:43	verified	Filled later by the initializer
+std.debug.Dwarf.func_list	field	ArrayList(Func)	debug/Dwarf.zig:45	verified	Filled later by the initializer
+std.debug.Dwarf.ranges	field	ArrayList(Range)	debug/Dwarf.zig:48	verified	Populated by `populateRanges`.
+std.debug.Dwarf.Range	struct	debug.Dwarf.Range	debug/Dwarf.zig:50	verified	
+std.debug.Dwarf.Range.start	field	u64	debug/Dwarf.zig:51	verified	
+std.debug.Dwarf.Range.end	field	u64	debug/Dwarf.zig:52	verified	
+std.debug.Dwarf.Range.compile_unit_index	field	usize	debug/Dwarf.zig:54	verified	Index into `compile_unit_list`.
+std.debug.Dwarf.Section	struct	debug.Dwarf.Section	debug/Dwarf.zig:57	verified	
+std.debug.Dwarf.Section.data	field	[]const u8	debug/Dwarf.zig:58	verified	
+std.debug.Dwarf.Section.owned	field	bool	debug/Dwarf.zig:60	verified	If `data` is owned by this Dwarf.
+std.debug.Dwarf.Section.Id	enum	debug.Dwarf.Section.Id	debug/Dwarf.zig:62	verified	
+std.debug.Dwarf.Section.Id.debug_info	tag		debug/Dwarf.zig:63	compiles here	
+std.debug.Dwarf.Section.Id.debug_abbrev	tag		debug/Dwarf.zig:64	compiles here	
+std.debug.Dwarf.Section.Id.debug_str	tag		debug/Dwarf.zig:65	compiles here	
+std.debug.Dwarf.Section.Id.debug_str_offsets	tag		debug/Dwarf.zig:66	compiles here	
+std.debug.Dwarf.Section.Id.debug_line	tag		debug/Dwarf.zig:67	compiles here	
+std.debug.Dwarf.Section.Id.debug_line_str	tag		debug/Dwarf.zig:68	compiles here	
+std.debug.Dwarf.Section.Id.debug_ranges	tag		debug/Dwarf.zig:69	compiles here	
+std.debug.Dwarf.Section.Id.debug_loclists	tag		debug/Dwarf.zig:70	compiles here	
+std.debug.Dwarf.Section.Id.debug_rnglists	tag		debug/Dwarf.zig:71	compiles here	
+std.debug.Dwarf.Section.Id.debug_addr	tag		debug/Dwarf.zig:72	compiles here	
+std.debug.Dwarf.Section.Id.debug_names	tag		debug/Dwarf.zig:73	compiles here	
+std.debug.Dwarf.Abbrev	struct	debug.Dwarf.Abbrev	debug/Dwarf.zig:77	verified	
+std.debug.Dwarf.Abbrev.code	field	u64	debug/Dwarf.zig:78	verified	
+std.debug.Dwarf.Abbrev.tag_id	field	u64	debug/Dwarf.zig:79	verified	
+std.debug.Dwarf.Abbrev.has_children	field	bool	debug/Dwarf.zig:80	verified	
+std.debug.Dwarf.Abbrev.attrs	field	[]Attr	debug/Dwarf.zig:81	verified	
+std.debug.Dwarf.CompileUnit	struct	debug.Dwarf.CompileUnit	debug/Dwarf.zig:116	verified	
+std.debug.Dwarf.CompileUnit.offset	field	u64	debug/Dwarf.zig:117	verified	
+std.debug.Dwarf.CompileUnit.size	field	u64	debug/Dwarf.zig:118	verified	
+std.debug.Dwarf.CompileUnit.version	field	u16	debug/Dwarf.zig:119	verified	
+std.debug.Dwarf.CompileUnit.format	field	Format	debug/Dwarf.zig:120	verified	
+std.debug.Dwarf.CompileUnit.addr_size_bytes	field	u8	debug/Dwarf.zig:121	verified	
+std.debug.Dwarf.CompileUnit.abbrev_offset	field	u64	debug/Dwarf.zig:122	verified	
+std.debug.Dwarf.CompileUnit.die	field	Die	debug/Dwarf.zig:123	verified	
+std.debug.Dwarf.CompileUnit.pc_range	field	?PcRange	debug/Dwarf.zig:124	verified	
+std.debug.Dwarf.CompileUnit.str_offsets_base	field	usize	debug/Dwarf.zig:125	verified	
+std.debug.Dwarf.CompileUnit.addr_base	field	usize	debug/Dwarf.zig:126	verified	
+std.debug.Dwarf.CompileUnit.rnglists_base	field	usize	debug/Dwarf.zig:127	verified	
+std.debug.Dwarf.CompileUnit.loclists_base	field	usize	debug/Dwarf.zig:128	verified	
+std.debug.Dwarf.CompileUnit.frame_base	field	?*const FormValue	debug/Dwarf.zig:129	verified	
+std.debug.Dwarf.CompileUnit.src_loc_cache	field	?SrcLocCache	debug/Dwarf.zig:131	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache	struct	debug.Dwarf.CompileUnit.SrcLocCache	debug/Dwarf.zig:133	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.line_table	field	LineTable	debug/Dwarf.zig:134	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.directories	field	[]const FileEntry	debug/Dwarf.zig:135	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.files	field	[]FileEntry	debug/Dwarf.zig:136	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.version	field	u16	debug/Dwarf.zig:137	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable	const	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)	debug/Dwarf.zig:139	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry	struct	debug.Dwarf.CompileUnit.SrcLocCache.LineEntry	debug/Dwarf.zig:141	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry.line	field	u32	debug/Dwarf.zig:142	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry.column	field	u32	debug/Dwarf.zig:143	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry.file	field	u32	debug/Dwarf.zig:145	verified	Offset by 1 depending on whether Dwarf version is >= 5.
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry.invalid	const	LineEntry	debug/Dwarf.zig:147	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineEntry.isInvalid	fn	fn isInvalid(le: LineEntry) bool	debug/Dwarf.zig:153	verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.findSource	fn	fn findSource(slc: *const SrcLocCache, address: u64) !LineEntry	debug/Dwarf.zig:158	verified	
+std.debug.Dwarf.FormValue	union	debug.Dwarf.FormValue	debug/Dwarf.zig:170	verified	
+std.debug.Dwarf.FormValue.addr	field	u64	debug/Dwarf.zig:171	verified	
+std.debug.Dwarf.FormValue.addrx	field	u64	debug/Dwarf.zig:172	verified	
+std.debug.Dwarf.FormValue.block	field	[]const u8	debug/Dwarf.zig:173	verified	
+std.debug.Dwarf.FormValue.udata	field	u64	debug/Dwarf.zig:174	verified	
+std.debug.Dwarf.FormValue.data16	field	*const [16]u8	debug/Dwarf.zig:175	verified	
+std.debug.Dwarf.FormValue.sdata	field	i64	debug/Dwarf.zig:176	verified	
+std.debug.Dwarf.FormValue.exprloc	field	[]const u8	debug/Dwarf.zig:177	verified	
+std.debug.Dwarf.FormValue.flag	field	bool	debug/Dwarf.zig:178	verified	
+std.debug.Dwarf.FormValue.sec_offset	field	u64	debug/Dwarf.zig:179	verified	
+std.debug.Dwarf.FormValue.ref	field	u64	debug/Dwarf.zig:180	verified	
+std.debug.Dwarf.FormValue.ref_addr	field	u64	debug/Dwarf.zig:181	verified	
+std.debug.Dwarf.FormValue.string	field	[:0]const u8	debug/Dwarf.zig:182	verified	
+std.debug.Dwarf.FormValue.strp	field	u64	debug/Dwarf.zig:183	verified	
+std.debug.Dwarf.FormValue.strx	field	u64	debug/Dwarf.zig:184	verified	
+std.debug.Dwarf.FormValue.line_strp	field	u64	debug/Dwarf.zig:185	verified	
+std.debug.Dwarf.FormValue.loclistx	field	u64	debug/Dwarf.zig:186	verified	
+std.debug.Dwarf.FormValue.rnglistx	field	u64	debug/Dwarf.zig:187	verified	
+std.debug.Dwarf.Die	struct	debug.Dwarf.Die	debug/Dwarf.zig:209	verified	
+std.debug.Dwarf.Die.tag_id	field	u64	debug/Dwarf.zig:210	verified	
+std.debug.Dwarf.Die.has_children	field	bool	debug/Dwarf.zig:211	verified	
+std.debug.Dwarf.Die.attrs	field	[]Attr	debug/Dwarf.zig:212	verified	
+std.debug.Dwarf.Die.getAttrString	fn	fn getAttrString( self: *const Die, di: *Dwarf, endian: Endian, id: u64, opt_str: ?[]const u8, compile_unit: *const CompileUnit, ) error{ InvalidDebugInfo, MissingDebugInfo }![]const u8	debug/Dwarf.zig:260	verified	
+std.debug.Dwarf.SectionArray	const	[11]?debug.Dwarf.Section	debug/Dwarf.zig:297	verified	
+std.debug.Dwarf.OpenError	alias	= std.debug.Dwarf.ScanError	debug/Dwarf.zig:299	verified	
+std.debug.Dwarf.open	fn	fn open(d: *Dwarf, gpa: Allocator, endian: Endian) OpenError!void	debug/Dwarf.zig:304	verified	Initialize DWARF info.
+std.debug.Dwarf.section	fn	fn section(di: Dwarf, dwarf_section: Section.Id) ?[]const u8	debug/Dwarf.zig:319	verified	
+std.debug.Dwarf.deinit	fn	fn deinit(di: *Dwarf, gpa: Allocator) void	debug/Dwarf.zig:323	verified	
+std.debug.Dwarf.getSymbolName	fn	fn getSymbolName(di: *const Dwarf, address: u64) ?[]const u8	debug/Dwarf.zig:345	verified	
+std.debug.Dwarf.ScanError	const	error{EndOfStream,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,Overflow,ReadFailed,StreamTooLong}	debug/Dwarf.zig:363	verified	
+std.debug.Dwarf.populateRanges	fn	fn populateRanges(d: *Dwarf, gpa: Allocator, endian: Endian) ScanError!void	debug/Dwarf.zig:666	verified	
+std.debug.Dwarf.findCompileUnit	fn	fn findCompileUnit(di: *const Dwarf, endian: Endian, target_address: u64) !*CompileUnit	debug/Dwarf.zig:852	verified	TODO: change this to binary searching the sorted compile unit list
+std.debug.Dwarf.populateSrcLocCache	fn	fn populateSrcLocCache(d: *Dwarf, gpa: Allocator, endian: Endian, cu: *CompileUnit) ScanError!void	debug/Dwarf.zig:1292	verified	
+std.debug.Dwarf.getLineNumberInfo	fn	fn getLineNumberInfo( d: *Dwarf, gpa: Allocator, text_arena: Allocator, endian: Endian, compile_unit: *CompileUnit, target_address: u64, ) !std.debug.SourceLocation	debug/Dwarf.zig:1297	verified	
+std.debug.Dwarf.readUnitHeader	fn	fn readUnitHeader(r: *Reader, endian: Endian) ScanError!UnitHeader	debug/Dwarf.zig:1486	verified	
+std.debug.Dwarf.compactUnwindToDwarfRegNumber	fn	fn compactUnwindToDwarfRegNumber(unwind_reg_number: u3) !u16	debug/Dwarf.zig:1503	verified	Returns the DWARF register number for an x86_64 register number found in compact unwind info
+std.debug.Dwarf.ipRegNum	fn	fn ipRegNum(arch: std.Target.Cpu.Arch) ?u16	debug/Dwarf.zig:1516	verified	Returns `null` for CPU architectures without an instruction pointer register.
+std.debug.Dwarf.fpRegNum	fn	fn fpRegNum(arch: std.Target.Cpu.Arch) u16	debug/Dwarf.zig:1542	verified	
+std.debug.Dwarf.spRegNum	fn	fn spRegNum(arch: std.Target.Cpu.Arch) u16	debug/Dwarf.zig:1568	verified	
+std.debug.Dwarf.supportsUnwinding	fn	fn supportsUnwinding(target: *const std.Target) bool	debug/Dwarf.zig:1598	verified	Tells whether unwinding for this target is supported by the Dwarf standard.
+std.debug.Dwarf.bad	fn	fn bad() error{InvalidDebugInfo}	debug/Dwarf.zig:1615	verified	This function is to make it handy to comment out the return and make it into a crash when working on this file.
+std.debug.Dwarf.invalidDebugInfoDetected	fn	fn invalidDebugInfoDetected() void	debug/Dwarf.zig:1620	verified	
+std.debug.Dwarf.missing	fn	fn missing() error{MissingDebugInfo}	debug/Dwarf.zig:1624	verified	
+std.debug.Dwarf.getSymbols	fn	fn getSymbols( di: *Dwarf, symbol_allocator: Allocator, text_arena: Allocator, endian: Endian, address: u64, resolve_inline_callers: bool, symbols: *std.ArrayList(std.debug.Symbol), ) std.debug.SelfInfoError!void	debug/Dwarf.zig:1638	verified	
+std.debug.Pdb	ns	debug.Pdb	debug.zig:20	verified	
+std.debug.Pdb.file_reader	field	*File.Reader	debug/Pdb.zig:10	verified	
+std.debug.Pdb.msf	field	Msf	debug/Pdb.zig:11	verified	
+std.debug.Pdb.allocator	field	Allocator	debug/Pdb.zig:12	verified	
+std.debug.Pdb.string_table	field	?*MsfStream	debug/Pdb.zig:13	verified	
+std.debug.Pdb.ipi	field	?[]u8	debug/Pdb.zig:14	verified	
+std.debug.Pdb.modules	field	[]Module	debug/Pdb.zig:15	verified	
+std.debug.Pdb.sect_contribs	field	[]pdb.SectionContribEntry	debug/Pdb.zig:16	verified	
+std.debug.Pdb.guid	field	[16]u8	debug/Pdb.zig:17	verified	
+std.debug.Pdb.age	field	u32	debug/Pdb.zig:18	verified	
+std.debug.Pdb.Module	struct	debug.Pdb.Module	debug/Pdb.zig:20	verified	
+std.debug.Pdb.Module.mod_info	field	pdb.ModInfo	debug/Pdb.zig:21	verified	
+std.debug.Pdb.Module.module_name	field	[]u8	debug/Pdb.zig:22	verified	
+std.debug.Pdb.Module.obj_file_name	field	[]u8	debug/Pdb.zig:23	verified	
+std.debug.Pdb.Module.populated	field	bool	debug/Pdb.zig:25	verified	
+std.debug.Pdb.Module.symbols	field	[]u8	debug/Pdb.zig:26	verified	
+std.debug.Pdb.Module.subsect_info	field	[]u8	debug/Pdb.zig:27	verified	
+std.debug.Pdb.Module.checksum_offset	field	?usize	debug/Pdb.zig:28	verified	
+std.debug.Pdb.Module.inlinee_source_lines	field	[]*align(1) const pdb.InlineeSourceLine	debug/Pdb.zig:33	verified	The inlinee source lines, sorted by inlinee, then file, then line number.
+std.debug.Pdb.Module.deinit	fn	fn deinit(self: *Module, allocator: Allocator) void	debug/Pdb.zig:35	verified	
+std.debug.Pdb.init	fn	fn init(gpa: Allocator, file_reader: *File.Reader) !Pdb	debug/Pdb.zig:46	verified	
+std.debug.Pdb.deinit	fn	fn deinit(self: *Pdb) void	debug/Pdb.zig:60	verified	
+std.debug.Pdb.parseDbiStream	fn	fn parseDbiStream(self: *Pdb) !void	debug/Pdb.zig:71	verified	
+std.debug.Pdb.parseIpiStream	fn	fn parseIpiStream(self: *Pdb) !void	debug/Pdb.zig:168	verified	
+std.debug.Pdb.parseInfoStream	fn	fn parseInfoStream(self: *Pdb) !void	debug/Pdb.zig:177	verified	
+std.debug.Pdb.getProcSym	fn	fn getProcSym(self: *Pdb, module: *Module, address: u64) ?*align(1) pdb.ProcSym	debug/Pdb.zig:241	verified	
+std.debug.Pdb.InlineSiteSymIterator	struct	debug.Pdb.InlineSiteSymIterator	debug/Pdb.zig:263	verified	
+std.debug.Pdb.InlineSiteSymIterator.module_index	field	usize	debug/Pdb.zig:264	verified	
+std.debug.Pdb.InlineSiteSymIterator.offset	field	usize	debug/Pdb.zig:265	verified	
+std.debug.Pdb.InlineSiteSymIterator.end	field	usize	debug/Pdb.zig:266	verified	
+std.debug.Pdb.InlineSiteSymIterator.next	fn	fn next(iter: *InlineSiteSymIterator, module: *Module) ?*align(1) pdb.InlineSiteSym	debug/Pdb.zig:274	verified	
+std.debug.Pdb.BinaryAnnotation	union	debug.Pdb.BinaryAnnotation	debug/Pdb.zig:305	verified	
+std.debug.Pdb.BinaryAnnotation.code_offset	field	u32	debug/Pdb.zig:306	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_offset_base	field	u32	debug/Pdb.zig:307	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_offset	field	u32	debug/Pdb.zig:308	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_length	field	u32	debug/Pdb.zig:309	verified	
+std.debug.Pdb.BinaryAnnotation.change_file	field	u32	debug/Pdb.zig:310	verified	
+std.debug.Pdb.BinaryAnnotation.change_line_offset	field	i32	debug/Pdb.zig:311	verified	
+std.debug.Pdb.BinaryAnnotation.change_line_end_delta	field	u32	debug/Pdb.zig:312	verified	
+std.debug.Pdb.BinaryAnnotation.change_range_kind	field	RangeKind	debug/Pdb.zig:313	verified	
+std.debug.Pdb.BinaryAnnotation.change_column_start	field	u32	debug/Pdb.zig:314	verified	
+std.debug.Pdb.BinaryAnnotation.change_column_end_delta	field	i32	debug/Pdb.zig:315	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_offset_and_line_offset	field	struct { code_delta: u32, line_delta: i32 }	debug/Pdb.zig:316	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_offset_and_line_offset.code_delta	field	u32	debug/Pdb.zig:316	unchecked here	
+std.debug.Pdb.BinaryAnnotation.change_code_offset_and_line_offset.line_delta	field	i32	debug/Pdb.zig:316	unchecked here	
+std.debug.Pdb.BinaryAnnotation.change_code_length_and_code_offset	field	struct { length: u32, delta: u32 }	debug/Pdb.zig:317	verified	
+std.debug.Pdb.BinaryAnnotation.change_code_length_and_code_offset.length	field	u32	debug/Pdb.zig:317	unchecked here	
+std.debug.Pdb.BinaryAnnotation.change_code_length_and_code_offset.delta	field	u32	debug/Pdb.zig:317	unchecked here	
+std.debug.Pdb.BinaryAnnotation.change_column_end	field	u32	debug/Pdb.zig:318	verified	
+std.debug.Pdb.BinaryAnnotation.RangeKind	enum	debug.Pdb.BinaryAnnotation.RangeKind	debug/Pdb.zig:320	verified	
+std.debug.Pdb.BinaryAnnotation.RangeKind.expression	tag	0	debug/Pdb.zig:320	compiles here	
+std.debug.Pdb.BinaryAnnotation.RangeKind.statement	tag	1	debug/Pdb.zig:320	compiles here	
+std.debug.Pdb.BinaryAnnotation.RangeIterator	struct	debug.Pdb.BinaryAnnotation.RangeIterator	debug/Pdb.zig:323	verified	A virtual machine that processed binary annotations.
+std.debug.Pdb.BinaryAnnotation.RangeIterator.annotations	field	Iterator	debug/Pdb.zig:324	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.curr	field	PartialRange	debug/Pdb.zig:325	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.prev	field	?PartialRange	debug/Pdb.zig:328	verified	The previous range is tracked as the code length is sometimes implied by the subsequent range.
+std.debug.Pdb.BinaryAnnotation.RangeIterator.init	fn	fn init(annotations: Iterator) RangeIterator	debug/Pdb.zig:352	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range	struct	debug.Pdb.BinaryAnnotation.RangeIterator.Range	debug/Pdb.zig:365	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range.line_offset	field	i32	debug/Pdb.zig:366	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range.file_id	field	?u32	debug/Pdb.zig:367	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range.code_offset	field	u32	debug/Pdb.zig:368	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range.code_length	field	u32	debug/Pdb.zig:369	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.Range.contains	fn	fn contains(self: Range, offset_in_func: usize) bool	debug/Pdb.zig:371	verified	
+std.debug.Pdb.BinaryAnnotation.RangeIterator.next	fn	fn next(self: *RangeIterator) error{InvalidDebugInfo}!?Range	debug/Pdb.zig:377	verified	
+std.debug.Pdb.BinaryAnnotation.Iterator	struct	debug.Pdb.BinaryAnnotation.Iterator	debug/Pdb.zig:448	verified	
+std.debug.Pdb.BinaryAnnotation.Iterator.reader	field	Io.Reader	debug/Pdb.zig:449	verified	
+std.debug.Pdb.BinaryAnnotation.Iterator.empty	const	Iterator	debug/Pdb.zig:451	verified	
+std.debug.Pdb.BinaryAnnotation.Iterator.next	fn	fn next(self: *Iterator) error{InvalidDebugInfo}!?BinaryAnnotation	debug/Pdb.zig:453	verified	
+std.debug.Pdb.BinaryAnnotation.take	fn	fn take(reader: *Io.Reader) Io.Reader.Error!BinaryAnnotation	debug/Pdb.zig:461	verified	
+std.debug.Pdb.BinaryAnnotation.takePackedU32	fn	fn takePackedU32(reader: *Io.Reader) Io.Reader.Error!u32	debug/Pdb.zig:532	verified	
+std.debug.Pdb.BinaryAnnotation.takePackedI32	fn	fn takePackedI32(reader: *Io.Reader) Io.Reader.Error!i32	debug/Pdb.zig:546	verified	
+std.debug.Pdb.BinaryAnnotation.decodeI32	fn	fn decodeI32(u: u32) i32	debug/Pdb.zig:550	verified	
+std.debug.Pdb.findInlineeName	fn	fn findInlineeName(self: *const Pdb, inlinee: u32) ?[]const u8	debug/Pdb.zig:565	verified	
+std.debug.Pdb.getInlinees	fn	fn getInlinees(self: *Pdb, module: *Module, proc_sym: *align(1) const pdb.ProcSym) InlineSiteSymIterator	debug/Pdb.zig:596	verified	
+std.debug.Pdb.getBinaryAnnotations	fn	fn getBinaryAnnotations(self: *Pdb, module: *Module, site: *align(1) const pdb.InlineSiteSym) BinaryAnnotation.Iterator	debug/Pdb.zig:611	verified	
+std.debug.Pdb.getInlineSiteSourceLocation	fn	fn getInlineSiteSourceLocation( self: *Pdb, gpa: Allocator, mod: *Module, site: *align(1) const pdb.InlineSiteSym, inlinee_src_line: *align(1) const pdb.InlineeSourceLine, offset_in_func: usize, ) !?std.debug.SourceLocation	debug/Pdb.zig:627	verified	
+std.debug.Pdb.getFileName	fn	fn getFileName(self: *Pdb, gpa: Allocator, mod: *Module, file_id: u32) ![]const u8	debug/Pdb.zig:653	verified	
+std.debug.Pdb.getSymbolName	fn	fn getSymbolName(self: *Pdb, proc_sym: *align(1) const pdb.ProcSym) []const u8	debug/Pdb.zig:668	verified	
+std.debug.Pdb.InlineeSourceLocationIterator	struct	debug.Pdb.InlineeSourceLocationIterator	debug/Pdb.zig:692	verified	
+std.debug.Pdb.InlineeSourceLocationIterator.lines	field	[]*align(1) const pdb.InlineeSourceLine	debug/Pdb.zig:695	verified	The iterator assumes that all source lines in the slice are associated with the same inlinee, and that it is sorted by file, then line number.
+std.debug.Pdb.InlineeSourceLocationIterator.empty	const	InlineeSourceLocationIterator	debug/Pdb.zig:697	verified	
+std.debug.Pdb.InlineeSourceLocationIterator.next	fn	fn next(iter: *InlineeSourceLocationIterator) ?*align(1) const pdb.InlineeSourceLine	debug/Pdb.zig:699	verified	
+std.debug.Pdb.getInlineeSourceLines	fn	fn getInlineeSourceLines(self: *Pdb, mod: *Module, inlinee: u32) InlineeSourceLocationIterator	debug/Pdb.zig:718	verified	Returns all `pdb.InlineeSourceLine`s for a given module with the given inlinee.
+std.debug.Pdb.getLineNumberInfo	fn	fn getLineNumberInfo(self: *Pdb, gpa: Allocator, module: *Module, address: u64) !std.debug.SourceLocation	debug/Pdb.zig:753	verified	
+std.debug.Pdb.getModule	fn	fn getModule(self: *Pdb, index: usize) !?*Module	debug/Pdb.zig:844	verified	
+std.debug.Pdb.getStreamById	fn	fn getStreamById(self: *Pdb, id: u32) ?*MsfStream	debug/Pdb.zig:932	verified	
+std.debug.Pdb.getStream	fn	fn getStream(self: *Pdb, stream: pdb.StreamType) ?*MsfStream	debug/Pdb.zig:937	verified	
+std.debug.ElfFile	ns	debug.ElfFile	debug.zig:21	verified	A helper type for loading an ELF file and collecting its DWARF debug information, unwind information, and symbol table.
+std.debug.ElfFile.is_64	field	bool	debug/ElfFile.zig:12	verified	
+std.debug.ElfFile.endian	field	Endian	debug/ElfFile.zig:13	verified	
+std.debug.ElfFile.dwarf	field	?Dwarf	debug/ElfFile.zig:17	verified	This is `null` iff any of the required DWARF sections were missing.
+std.debug.ElfFile.eh_frame	field	?UnwindSection	debug/ElfFile.zig:20	verified	If non-`null`, describes the `.eh_frame` section, which can be used with `Dwarf.Unwind`.
+std.debug.ElfFile.debug_frame	field	?UnwindSection	debug/ElfFile.zig:22	verified	If non-`null`, describes the `.debug_frame` section, which can be used with `Dwarf.Unwind`.
+std.debug.ElfFile.strtab	field	?[]const u8	debug/ElfFile.zig:25	verified	If non-`null`, this is the contents of the `.strtab` section.
+std.debug.ElfFile.symtab	field	?SymtabSection	debug/ElfFile.zig:27	verified	If non-`null`, describes the `.symtab` section.
+std.debug.ElfFile.symbol_search_table	field	?[]usize	debug/ElfFile.zig:30	verified	Binary search table lazily populated by `searchSymtab`.
+std.debug.ElfFile.mapped_file	field	[]align(std.heap.page_size_min) const u8	debug/ElfFile.zig:34	verified	The memory-mapped ELF file, which is referenced by `dwarf`.
+std.debug.ElfFile.mapped_debug_file	field	?[]align(std.heap.page_size_min) const u8	debug/ElfFile.zig:38	verified	Sometimes, debug info is stored separately to the main ELF file.
+std.debug.ElfFile.arena	field	std.heap.ArenaAllocator.State	debug/ElfFile.zig:40	verified	
+std.debug.ElfFile.UnwindSection	struct	debug.ElfFile.UnwindSection	debug/ElfFile.zig:42	verified	
+std.debug.ElfFile.UnwindSection.vaddr	field	u64	debug/ElfFile.zig:43	verified	
+std.debug.ElfFile.UnwindSection.bytes	field	[]const u8	debug/ElfFile.zig:44	verified	
+std.debug.ElfFile.SymtabSection	struct	debug.ElfFile.SymtabSection	debug/ElfFile.zig:46	verified	
+std.debug.ElfFile.SymtabSection.entry_size	field	u64	debug/ElfFile.zig:47	verified	
+std.debug.ElfFile.SymtabSection.bytes	field	[]const u8	debug/ElfFile.zig:48	verified	
+std.debug.ElfFile.DebugInfoSearchPaths	struct	debug.ElfFile.DebugInfoSearchPaths	debug/ElfFile.zig:51	verified	
+std.debug.ElfFile.DebugInfoSearchPaths.debuginfod_client	field	?[2][]const u8	debug/ElfFile.zig:56	verified	The location of a debuginfod client directory, which acts as a search path for build IDs.
+std.debug.ElfFile.DebugInfoSearchPaths.global_debug	field	[]const []const u8	debug/ElfFile.zig:59	verified	All "global debug directories" on the system.
+std.debug.ElfFile.DebugInfoSearchPaths.exe_dir	field	?[]const u8	debug/ElfFile.zig:61	verified	The path to the dirname of the ELF file, which acts as a search path for debug links.
+std.debug.ElfFile.DebugInfoSearchPaths.none	const	DebugInfoSearchPaths	debug/ElfFile.zig:63	verified	
+std.debug.ElfFile.DebugInfoSearchPaths.native	fn	fn native(exe_path: []const u8) DebugInfoSearchPaths	debug/ElfFile.zig:69	verified	
+std.debug.ElfFile.deinit	fn	fn deinit(ef: *ElfFile, gpa: Allocator) void	debug/ElfFile.zig:93	verified	
+std.debug.ElfFile.LoadError	const	error{AccessDenied,Canceled,InvalidCompressedSection,InvalidElfClass,InvalidElfEndian,InvalidElfMagic,InvalidElfVersion,LockedMemoryLimitExceeded,MemoryMappingNotSupported,OutOfMemory,Overflow,ProcessFdQuotaExceeded,Streaming,SystemFdQuotaExceeded,SystemResources,TruncatedElfFile,Unexpected}	debug/ElfFile.zig:105	verified	
+std.debug.ElfFile.load	fn	fn load( gpa: Allocator, io: Io, elf_file: Io.File, opt_build_id: ?[]const u8, di_search_paths: *const DebugInfoSearchPaths, ) LoadError!ElfFile	debug/ElfFile.zig:126	verified	
+std.debug.ElfFile.searchSymtab	fn	fn searchSymtab(ef: *ElfFile, gpa: Allocator, vaddr: u64) error{ NoSymtab, NoStrtab, BadSymtab, OutOfMemory, }!std.debug.Symbol	debug/ElfFile.zig:250	verified	
+std.debug.MachOFile	ns	debug.MachOFile	debug.zig:22	verified	
+std.debug.MachOFile.mapped_memory	field	[]align(std.heap.page_size_min) const u8	debug/MachOFile.zig:1	verified	
+std.debug.MachOFile.symbols	field	[]const Symbol	debug/MachOFile.zig:2	verified	
+std.debug.MachOFile.strings	field	[]const u8	debug/MachOFile.zig:3	verified	
+std.debug.MachOFile.text_vmaddr	field	u64	debug/MachOFile.zig:4	verified	
+std.debug.MachOFile.uuid	field	?Uuid	debug/MachOFile.zig:5	verified	
+std.debug.MachOFile.adjacent_dsym	field	?DsymFile	debug/MachOFile.zig:6	verified	
+std.debug.MachOFile.ofiles	field	std.array_hash_map.Auto(u32, Error!OFile)	debug/MachOFile.zig:9	verified	Key is index into `strings` of the file path.
+std.debug.MachOFile.Error	const	error{InvalidDwarf,InvalidMachO,MissingDebugInfo,OutOfMemory,ReadFailed,UnsupportedDebugInfo}	debug/MachOFile.zig:11	verified	
+std.debug.MachOFile.deinit	fn	fn deinit(mf: *MachOFile, gpa: Allocator) void	debug/MachOFile.zig:20	verified	
+std.debug.MachOFile.load	fn	fn load(gpa: Allocator, io: Io, path: []const u8, arch: std.Target.Cpu.Arch) Error!MachOFile	debug/MachOFile.zig:33	verified	
+std.debug.MachOFile.getDwarfForAddress	fn	fn getDwarfForAddress(mf: *MachOFile, gpa: Allocator, io: Io, vaddr: u64) !struct { *Dwarf, u64 }	debug/MachOFile.zig:239	verified	
+std.debug.MachOFile.lookupSymbolName	fn	fn lookupSymbolName(mf: *MachOFile, vaddr: u64) error{MissingDebugInfo}![]const u8	debug/MachOFile.zig:275	verified	
+std.debug.Info	ns	debug.Info	debug.zig:23	verified	Cross-platform abstraction for loading debug information into an in-memory format that supports queries such as "what is the source location of this virtual memory address?" Unlike `std.debug.SelfInfo…
+std.debug.Info.impl	field	union(enum) { elf: ElfFile, macho: MachOFile, }	debug/Info.zig:20	verified	
+std.debug.Info.impl.elf	field	ElfFile	debug/Info.zig:21	unchecked here	
+std.debug.Info.impl.macho	field	MachOFile	debug/Info.zig:22	unchecked here	
+std.debug.Info.coverage	field	*Coverage	debug/Info.zig:25	verified	Externally managed, outlives this `Info` instance.
+std.debug.Info.LoadError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,EndOfStream,FileBusy,FileLocksUnsupported,FileNotFound,FileTooBig,InvalidCompressedSection,InvalidDebugInfo,InvalidDwarf,InvalidElfClass,InvalidElfEndian,InvalidElfMagic,InvalidElfVersion,InvalidMachO,IsDir,LockedMemoryLimitExceeded,MemoryMappingNotSupported,MissingDebugInfo,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,OutOfMemory,Overflow,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ReadFailed,ReadOnlyFileSystem,StreamTooLong,Streaming,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,TruncatedElfFile,Unexpected,UnsupportedDebugInfo,WouldBlock}	debug/Info.zig:27	verified	
+std.debug.Info.load	fn	fn load( gpa: Allocator, io: Io, path: Path, coverage: *Coverage, format: std.Target.ObjectFormat, arch: std.Target.Cpu.Arch, ) LoadError!Info	debug/Info.zig:32	verified	
+std.debug.Info.deinit	fn	fn deinit(info: *Info, gpa: Allocator) void	debug/Info.zig:73	verified	
+std.debug.Info.ResolveAddressesError	const	error{Canceled,EndOfStream,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,Overflow,ReadFailed,StreamTooLong,UnsupportedDebugInfo}	debug/Info.zig:81	verified	
+std.debug.Info.resolveAddresses	fn	fn resolveAddresses( info: *Info, gpa: Allocator, io: Io, sorted_pc_addrs: []const u64, output: []SourceLocation, ) ResolveAddressesError!void	debug/Info.zig:85	verified	Given an array of virtual memory addresses, sorted ascending, outputs a corresponding array of source locations.
+std.debug.Coverage	ns	debug.Coverage	debug.zig:24	verified	
+std.debug.Coverage.directories	field	std.array_hash_map.Custom(String, void, String.MapContext, false)	debug/Coverage.zig:18	verified	Provides a globally-scoped integer index for directories.
+std.debug.Coverage.files	field	std.array_hash_map.Custom(File, void, File.MapContext, false)	debug/Coverage.zig:24	verified	Provides a globally-scoped integer index for files.
+std.debug.Coverage.string_bytes	field	std.ArrayList(u8)	debug/Coverage.zig:25	verified	
+std.debug.Coverage.mutex	field	Io.Mutex	debug/Coverage.zig:27	verified	Protects the other fields.
+std.debug.Coverage.init	const	Coverage	debug/Coverage.zig:29	verified	
+std.debug.Coverage.String	enum	debug.Coverage.String	debug/Coverage.zig:36	verified	
+std.debug.Coverage.String._	tag		debug/Coverage.zig:37	compiles here	
+std.debug.Coverage.String.MapContext	struct	debug.Coverage.String.MapContext	debug/Coverage.zig:39	verified	
+std.debug.Coverage.String.MapContext.string_bytes	field	[]const u8	debug/Coverage.zig:40	verified	
+std.debug.Coverage.String.MapContext.eql	fn	fn eql(self: @This(), a: String, b: String, b_index: usize) bool	debug/Coverage.zig:42	verified	
+std.debug.Coverage.String.MapContext.hash	fn	fn hash(self: @This(), a: String) u32	debug/Coverage.zig:49	verified	
+std.debug.Coverage.String.SliceAdapter	struct	debug.Coverage.String.SliceAdapter	debug/Coverage.zig:54	verified	
+std.debug.Coverage.String.SliceAdapter.string_bytes	field	[]const u8	debug/Coverage.zig:55	verified	
+std.debug.Coverage.String.SliceAdapter.eql	fn	fn eql(self: @This(), a_slice: []const u8, b: String, b_index: usize) bool	debug/Coverage.zig:57	verified	
+std.debug.Coverage.String.SliceAdapter.hash	fn	fn hash(self: @This(), a: []const u8) u32	debug/Coverage.zig:62	verified	
+std.debug.Coverage.SourceLocation	struct	debug.Coverage.SourceLocation	debug/Coverage.zig:69	verified	
+std.debug.Coverage.SourceLocation.file	field	File.Index	debug/Coverage.zig:70	verified	
+std.debug.Coverage.SourceLocation.line	field	u32	debug/Coverage.zig:71	verified	
+std.debug.Coverage.SourceLocation.column	field	u32	debug/Coverage.zig:72	verified	
+std.debug.Coverage.SourceLocation.invalid	const	SourceLocation	debug/Coverage.zig:74	verified	
+std.debug.Coverage.File	struct	debug.Coverage.File	debug/Coverage.zig:81	verified	
+std.debug.Coverage.File.directory_index	field	u32	debug/Coverage.zig:82	verified	
+std.debug.Coverage.File.basename	field	String	debug/Coverage.zig:83	verified	
+std.debug.Coverage.File.Index	enum	debug.Coverage.File.Index	debug/Coverage.zig:85	verified	
+std.debug.Coverage.File.Index.invalid	tag	std.math.maxInt(u32)	debug/Coverage.zig:86	compiles here	
+std.debug.Coverage.File.Index._	tag		debug/Coverage.zig:87	compiles here	
+std.debug.Coverage.File.MapContext	struct	debug.Coverage.File.MapContext	debug/Coverage.zig:90	verified	
+std.debug.Coverage.File.MapContext.string_bytes	field	[]const u8	debug/Coverage.zig:91	verified	
+std.debug.Coverage.File.MapContext.hash	fn	fn hash(self: MapContext, a: File) u32	debug/Coverage.zig:93	verified	
+std.debug.Coverage.File.MapContext.eql	fn	fn eql(self: MapContext, a: File, b: File, b_index: usize) bool	debug/Coverage.zig:98	verified	
+std.debug.Coverage.File.SliceAdapter	struct	debug.Coverage.File.SliceAdapter	debug/Coverage.zig:107	verified	
+std.debug.Coverage.File.SliceAdapter.string_bytes	field	[]const u8	debug/Coverage.zig:108	verified	
+std.debug.Coverage.File.SliceAdapter.Entry	struct	debug.Coverage.File.SliceAdapter.Entry	debug/Coverage.zig:110	verified	
+std.debug.Coverage.File.SliceAdapter.Entry.directory_index	field	u32	debug/Coverage.zig:111	verified	
+std.debug.Coverage.File.SliceAdapter.Entry.basename	field	[]const u8	debug/Coverage.zig:112	verified	
+std.debug.Coverage.File.SliceAdapter.hash	fn	fn hash(self: @This(), a: Entry) u32	debug/Coverage.zig:115	verified	
+std.debug.Coverage.File.SliceAdapter.eql	fn	fn eql(self: @This(), a: Entry, b: File, b_index: usize) bool	debug/Coverage.zig:120	verified	
+std.debug.Coverage.deinit	fn	fn deinit(cov: *Coverage, gpa: Allocator) void	debug/Coverage.zig:129	verified	
+std.debug.Coverage.fileAt	fn	fn fileAt(cov: *Coverage, index: File.Index) *File	debug/Coverage.zig:136	verified	
+std.debug.Coverage.stringAt	fn	fn stringAt(cov: *Coverage, index: String) [:0]const u8	debug/Coverage.zig:140	verified	
+std.debug.Coverage.ResolveAddressesDwarfError	const	error{Canceled,EndOfStream,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,Overflow,ReadFailed,StreamTooLong}	debug/Coverage.zig:144	verified	
+std.debug.Coverage.resolveAddressesDwarf	fn	fn resolveAddressesDwarf( cov: *Coverage, gpa: Allocator, io: Io, endian: std.builtin.Endian, sorted_pc_addrs: []const u64, output: []SourceLocation, d: *Dwarf, ) ResolveAddressesDwarfError!void	debug/Coverage.zig:146	verified	
+std.debug.Coverage.addStringAssumeCapacity	fn	fn addStringAssumeCapacity(cov: *Coverage, s: []const u8) String	debug/Coverage.zig:242	verified	
+std.debug.cpu_context	ns	debug.cpu_context	debug.zig:25	verified	
+std.debug.cpu_context.Native	const	debug.cpu_context.X86_64	debug/cpu_context.zig:4	verified	Register state for the native architecture, used by `std.debug` for stack unwinding.
+std.debug.cpu_context.Native.[then]	alias	= root.debug.CpuContext	debug/cpu_context.zig:5	unchecked here	
+std.debug.cpu_context.Native.[else]	const	switch (native_arch) { .aarch64, .aarch64_be => Aarch64, .alpha => Alpha, .arc, .arceb => Arc, .arm, .armeb, .thumb, .thumbeb => Arm, .csky => Csky, .hexagon =>…	debug/cpu_context.zig:6	unchecked here	
+std.debug.cpu_context.Native.[else].[aarch64,aarch64_be]	alias	= std.debug.cpu_context.Aarch64	debug/cpu_context.zig:7	unchecked here	
+std.debug.cpu_context.Native.[else].[alpha]	alias	= std.debug.cpu_context.Alpha	debug/cpu_context.zig:8	unchecked here	
+std.debug.cpu_context.Native.[else].[arc,arceb]	alias	= std.debug.cpu_context.Arc	debug/cpu_context.zig:9	unchecked here	
+std.debug.cpu_context.Native.[else].[arm,armeb,thumb,thumbeb]	alias	= std.debug.cpu_context.Arm	debug/cpu_context.zig:10	unchecked here	
+std.debug.cpu_context.Native.[else].[csky]	alias	= std.debug.cpu_context.Csky	debug/cpu_context.zig:11	unchecked here	
+std.debug.cpu_context.Native.[else].[hexagon]	alias	= std.debug.cpu_context.Hexagon	debug/cpu_context.zig:12	unchecked here	
+std.debug.cpu_context.Native.[else].[kvx]	alias	= std.debug.cpu_context.Kvx	debug/cpu_context.zig:13	unchecked here	
+std.debug.cpu_context.Native.[else].[lanai]	alias	= std.debug.cpu_context.Lanai	debug/cpu_context.zig:14	unchecked here	
+std.debug.cpu_context.Native.[else].[loongarch32,loongarch64]	alias	= std.debug.cpu_context.LoongArch	debug/cpu_context.zig:15	unchecked here	
+std.debug.cpu_context.Native.[else].[m68k]	alias	= std.debug.cpu_context.M68k	debug/cpu_context.zig:16	unchecked here	
+std.debug.cpu_context.Native.[else].[m88k]	alias	= std.debug.cpu_context.M88k	debug/cpu_context.zig:17	unchecked here	
+std.debug.cpu_context.Native.[else].[mips,mipsel,mips64,mips64el]	alias	= std.debug.cpu_context.Mips	debug/cpu_context.zig:18	unchecked here	
+std.debug.cpu_context.Native.[else].[or1k]	alias	= std.debug.cpu_context.Or1k	debug/cpu_context.zig:19	unchecked here	
+std.debug.cpu_context.Native.[else].[powerpc,powerpcle,powerpc64,powerpc64le]	alias	= std.debug.cpu_context.Powerpc	debug/cpu_context.zig:20	unchecked here	
+std.debug.cpu_context.Native.[else].[sparc,sparc64]	alias	= std.debug.cpu_context.Sparc	debug/cpu_context.zig:21	unchecked here	
+std.debug.cpu_context.Native.[else].[riscv32,riscv32be,riscv64,riscv64be]	alias	= std.debug.cpu_context.Riscv	debug/cpu_context.zig:22	unchecked here	
+std.debug.cpu_context.Native.[else].[ve]	alias	= std.debug.cpu_context.Ve	debug/cpu_context.zig:23	unchecked here	
+std.debug.cpu_context.Native.[else].[s390x]	alias	= std.debug.cpu_context.S390x	debug/cpu_context.zig:24	unchecked here	
+std.debug.cpu_context.Native.[else].[x86_16]	alias	= std.debug.cpu_context.X86_16	debug/cpu_context.zig:25	unchecked here	
+std.debug.cpu_context.Native.[else].[x86]	alias	= std.debug.cpu_context.X86	debug/cpu_context.zig:26	unchecked here	
+std.debug.cpu_context.Native.[else].[x86_64]	alias	= std.debug.cpu_context.X86_64	debug/cpu_context.zig:27	unchecked here	
+std.debug.cpu_context.Native.[else].[else]	alias	= noreturn	debug/cpu_context.zig:28	unchecked here	
+std.debug.cpu_context.DwarfRegisterError	const	error{InvalidRegister,UnsupportedRegister}	debug/cpu_context.zig:31	verified	
+std.debug.cpu_context.fromPosixSignalContext	fn	fn fromPosixSignalContext(ctx_ptr: ?*const anyopaque) ?Native	debug/cpu_context.zig:36	verified	
+std.debug.cpu_context.fromWindowsContext	fn	fn fromWindowsContext(ctx: *const std.os.windows.CONTEXT) Native	debug/cpu_context.zig:207	verified	
+std.debug.SelfInfo	const	debug.SelfInfo.Windows	debug.zig:64	verified	This type abstracts the target-specific implementation of accessing this process' own debug information behind a generic interface which supports looking up source locations associated with addresses,…
+std.debug.SelfInfo.[then]	alias	= root.debug.SelfInfo	debug.zig:65	unchecked here	
+std.debug.SelfInfo.[else]	const	TargetInfo(native_os, native_arch)	debug.zig:67	unchecked here	
+std.debug.TargetInfo	fn	fn TargetInfo(os: std.Target.Os.Tag, arch: std.Target.Cpu.Arch) type	debug.zig:70	verified	Returns the default `SelfInfo` for the given `os` and `arch`.
+std.debug.SelfInfoError	const	error{Canceled,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,ReadFailed,Unexpected,UnsupportedDebugInfo}	debug.zig:83	verified	
+std.debug.simple_panic	ns	debug.simple_panic	debug.zig:97	verified	This namespace is the default one used by the Zig compiler to emit various kinds of safety panics, due to the logic in `std.builtin.panic`.
+std.debug.simple_panic.call	fn	fn call(msg: []const u8, ra: ?usize) noreturn	debug/simple_panic.zig:14	verified	Prints the message to stderr without a newline and then traps.
+std.debug.simple_panic.sentinelMismatch	fn	fn sentinelMismatch(expected: anytype, found: @TypeOf(expected)) noreturn	debug/simple_panic.zig:22	verified	
+std.debug.simple_panic.unwrapError	fn	fn unwrapError(err: anyerror) noreturn	debug/simple_panic.zig:28	verified	
+std.debug.simple_panic.outOfBounds	fn	fn outOfBounds(index: usize, len: usize) noreturn	debug/simple_panic.zig:34	verified	
+std.debug.simple_panic.startGreaterThanEnd	fn	fn startGreaterThanEnd(start: usize, end: usize) noreturn	debug/simple_panic.zig:41	verified	
+std.debug.simple_panic.inactiveUnionField	fn	fn inactiveUnionField(active: anytype, accessed: @TypeOf(active)) noreturn	debug/simple_panic.zig:48	verified	
+std.debug.simple_panic.sliceCastLenRemainder	fn	fn sliceCastLenRemainder(src_len: usize) noreturn	debug/simple_panic.zig:54	verified	
+std.debug.simple_panic.reachedUnreachable	fn	fn reachedUnreachable() noreturn	debug/simple_panic.zig:60	verified	
+std.debug.simple_panic.unwrapNull	fn	fn unwrapNull() noreturn	debug/simple_panic.zig:65	verified	
+std.debug.simple_panic.castToNull	fn	fn castToNull() noreturn	debug/simple_panic.zig:70	verified	
+std.debug.simple_panic.incorrectAlignment	fn	fn incorrectAlignment() noreturn	debug/simple_panic.zig:75	verified	
+std.debug.simple_panic.invalidErrorCode	fn	fn invalidErrorCode() noreturn	debug/simple_panic.zig:80	verified	
+std.debug.simple_panic.unexpectedErrorCode	fn	fn unexpectedErrorCode(err: anyerror) noreturn	debug/simple_panic.zig:85	verified	
+std.debug.simple_panic.integerOutOfBounds	fn	fn integerOutOfBounds() noreturn	debug/simple_panic.zig:91	verified	
+std.debug.simple_panic.integerOverflow	fn	fn integerOverflow() noreturn	debug/simple_panic.zig:96	verified	
+std.debug.simple_panic.shlOverflow	fn	fn shlOverflow() noreturn	debug/simple_panic.zig:101	verified	
+std.debug.simple_panic.shrOverflow	fn	fn shrOverflow() noreturn	debug/simple_panic.zig:106	verified	
+std.debug.simple_panic.divideByZero	fn	fn divideByZero() noreturn	debug/simple_panic.zig:111	verified	
+std.debug.simple_panic.exactDivisionRemainder	fn	fn exactDivisionRemainder() noreturn	debug/simple_panic.zig:116	verified	
+std.debug.simple_panic.integerPartOutOfBounds	fn	fn integerPartOutOfBounds() noreturn	debug/simple_panic.zig:121	verified	
+std.debug.simple_panic.corruptSwitch	fn	fn corruptSwitch() noreturn	debug/simple_panic.zig:126	verified	
+std.debug.simple_panic.shiftRhsTooBig	fn	fn shiftRhsTooBig() noreturn	debug/simple_panic.zig:131	verified	
+std.debug.simple_panic.invalidEnumValue	fn	fn invalidEnumValue() noreturn	debug/simple_panic.zig:136	verified	
+std.debug.simple_panic.forLenMismatch	fn	fn forLenMismatch() noreturn	debug/simple_panic.zig:141	verified	
+std.debug.simple_panic.copyLenMismatch	fn	fn copyLenMismatch() noreturn	debug/simple_panic.zig:146	verified	
+std.debug.simple_panic.memcpyAlias	fn	fn memcpyAlias() noreturn	debug/simple_panic.zig:151	verified	
+std.debug.simple_panic.noreturnReturned	fn	fn noreturnReturned() noreturn	debug/simple_panic.zig:156	verified	
+std.debug.simple_panic.loadUninstantiableType	fn	fn loadUninstantiableType() noreturn	debug/simple_panic.zig:161	verified	
+std.debug.no_panic	ns	debug.no_panic	debug.zig:98	verified	This namespace can be used with `pub const panic = std.debug.no_panic;` in the root file.
+std.debug.no_panic.call	fn	fn call(_: []const u8, _: ?usize) noreturn	debug/no_panic.zig:8	verified	
+std.debug.no_panic.sentinelMismatch	fn	fn sentinelMismatch(_: anytype, _: anytype) noreturn	debug/no_panic.zig:13	verified	
+std.debug.no_panic.unwrapError	fn	fn unwrapError(_: anyerror) noreturn	debug/no_panic.zig:18	verified	
+std.debug.no_panic.outOfBounds	fn	fn outOfBounds(_: usize, _: usize) noreturn	debug/no_panic.zig:23	verified	
+std.debug.no_panic.startGreaterThanEnd	fn	fn startGreaterThanEnd(_: usize, _: usize) noreturn	debug/no_panic.zig:28	verified	
+std.debug.no_panic.inactiveUnionField	fn	fn inactiveUnionField(_: anytype, _: anytype) noreturn	debug/no_panic.zig:33	verified	
+std.debug.no_panic.sliceCastLenRemainder	fn	fn sliceCastLenRemainder(_: usize) noreturn	debug/no_panic.zig:38	verified	
+std.debug.no_panic.reachedUnreachable	fn	fn reachedUnreachable() noreturn	debug/no_panic.zig:43	verified	
+std.debug.no_panic.unwrapNull	fn	fn unwrapNull() noreturn	debug/no_panic.zig:48	verified	
+std.debug.no_panic.castToNull	fn	fn castToNull() noreturn	debug/no_panic.zig:53	verified	
+std.debug.no_panic.incorrectAlignment	fn	fn incorrectAlignment() noreturn	debug/no_panic.zig:58	verified	
+std.debug.no_panic.invalidErrorCode	fn	fn invalidErrorCode() noreturn	debug/no_panic.zig:63	verified	
+std.debug.no_panic.unexpectedErrorCode	fn	fn unexpectedErrorCode(_: anyerror) noreturn	debug/no_panic.zig:68	verified	
+std.debug.no_panic.integerOutOfBounds	fn	fn integerOutOfBounds() noreturn	debug/no_panic.zig:73	verified	
+std.debug.no_panic.integerOverflow	fn	fn integerOverflow() noreturn	debug/no_panic.zig:78	verified	
+std.debug.no_panic.shlOverflow	fn	fn shlOverflow() noreturn	debug/no_panic.zig:83	verified	
+std.debug.no_panic.shrOverflow	fn	fn shrOverflow() noreturn	debug/no_panic.zig:88	verified	
+std.debug.no_panic.divideByZero	fn	fn divideByZero() noreturn	debug/no_panic.zig:93	verified	
+std.debug.no_panic.exactDivisionRemainder	fn	fn exactDivisionRemainder() noreturn	debug/no_panic.zig:98	verified	
+std.debug.no_panic.integerPartOutOfBounds	fn	fn integerPartOutOfBounds() noreturn	debug/no_panic.zig:103	verified	
+std.debug.no_panic.corruptSwitch	fn	fn corruptSwitch() noreturn	debug/no_panic.zig:108	verified	
+std.debug.no_panic.shiftRhsTooBig	fn	fn shiftRhsTooBig() noreturn	debug/no_panic.zig:113	verified	
+std.debug.no_panic.invalidEnumValue	fn	fn invalidEnumValue() noreturn	debug/no_panic.zig:118	verified	
+std.debug.no_panic.forLenMismatch	fn	fn forLenMismatch() noreturn	debug/no_panic.zig:123	verified	
+std.debug.no_panic.copyLenMismatch	fn	fn copyLenMismatch() noreturn	debug/no_panic.zig:128	verified	
+std.debug.no_panic.memcpyAlias	fn	fn memcpyAlias() noreturn	debug/no_panic.zig:133	verified	
+std.debug.no_panic.noreturnReturned	fn	fn noreturnReturned() noreturn	debug/no_panic.zig:138	verified	
+std.debug.no_panic.loadUninstantiableType	fn	fn loadUninstantiableType() noreturn	debug/no_panic.zig:143	verified	
+std.debug.FullPanic	fn	fn FullPanic(comptime panicFn: fn ([]const u8, ?usize) noreturn) type	debug.zig:103	verified	A fully-featured panic handler namespace which lowers all panics to calls to `panicFn`.
+std.debug.FullPanic()	struct		debug.zig:104	unchecked here	
+std.debug.FullPanic().call	alias	= panicFn	debug.zig:105	unchecked here	
+std.debug.FullPanic().sentinelMismatch	fn	fn sentinelMismatch(expected: anytype, found: @TypeOf(expected)) noreturn	debug.zig:106	unchecked here	
+std.debug.FullPanic().unwrapError	fn	fn unwrapError(err: anyerror) noreturn	debug.zig:112	unchecked here	
+std.debug.FullPanic().outOfBounds	fn	fn outOfBounds(index: usize, len: usize) noreturn	debug.zig:116	unchecked here	
+std.debug.FullPanic().startGreaterThanEnd	fn	fn startGreaterThanEnd(start: usize, end: usize) noreturn	debug.zig:120	unchecked here	
+std.debug.FullPanic().inactiveUnionField	fn	fn inactiveUnionField(active: anytype, accessed: @TypeOf(active)) noreturn	debug.zig:124	unchecked here	
+std.debug.FullPanic().sliceCastLenRemainder	fn	fn sliceCastLenRemainder(src_len: usize) noreturn	debug.zig:130	unchecked here	
+std.debug.FullPanic().reachedUnreachable	fn	fn reachedUnreachable() noreturn	debug.zig:134	unchecked here	
+std.debug.FullPanic().unwrapNull	fn	fn unwrapNull() noreturn	debug.zig:138	unchecked here	
+std.debug.FullPanic().castToNull	fn	fn castToNull() noreturn	debug.zig:142	unchecked here	
+std.debug.FullPanic().incorrectAlignment	fn	fn incorrectAlignment() noreturn	debug.zig:146	unchecked here	
+std.debug.FullPanic().invalidErrorCode	fn	fn invalidErrorCode() noreturn	debug.zig:150	unchecked here	
+std.debug.FullPanic().unexpectedErrorCode	fn	fn unexpectedErrorCode(err: anyerror) noreturn	debug.zig:154	unchecked here	
+std.debug.FullPanic().integerOutOfBounds	fn	fn integerOutOfBounds() noreturn	debug.zig:158	unchecked here	
+std.debug.FullPanic().integerOverflow	fn	fn integerOverflow() noreturn	debug.zig:162	unchecked here	
+std.debug.FullPanic().shlOverflow	fn	fn shlOverflow() noreturn	debug.zig:166	unchecked here	
+std.debug.FullPanic().shrOverflow	fn	fn shrOverflow() noreturn	debug.zig:170	unchecked here	
+std.debug.FullPanic().divideByZero	fn	fn divideByZero() noreturn	debug.zig:174	unchecked here	
+std.debug.FullPanic().exactDivisionRemainder	fn	fn exactDivisionRemainder() noreturn	debug.zig:178	unchecked here	
+std.debug.FullPanic().integerPartOutOfBounds	fn	fn integerPartOutOfBounds() noreturn	debug.zig:182	unchecked here	
+std.debug.FullPanic().corruptSwitch	fn	fn corruptSwitch() noreturn	debug.zig:186	unchecked here	
+std.debug.FullPanic().shiftRhsTooBig	fn	fn shiftRhsTooBig() noreturn	debug.zig:190	unchecked here	
+std.debug.FullPanic().invalidEnumValue	fn	fn invalidEnumValue() noreturn	debug.zig:194	unchecked here	
+std.debug.FullPanic().forLenMismatch	fn	fn forLenMismatch() noreturn	debug.zig:198	unchecked here	
+std.debug.FullPanic().copyLenMismatch	fn	fn copyLenMismatch() noreturn	debug.zig:202	unchecked here	
+std.debug.FullPanic().memcpyAlias	fn	fn memcpyAlias() noreturn	debug.zig:206	unchecked here	
+std.debug.FullPanic().noreturnReturned	fn	fn noreturnReturned() noreturn	debug.zig:210	unchecked here	
+std.debug.FullPanic().loadUninstantiableType	fn	fn loadUninstantiableType() noreturn	debug.zig:214	unchecked here	
+std.debug.SourceLocation	struct	debug.SourceLocation	debug.zig:225	verified	Unresolved source locations can be represented with a single `usize` that corresponds to a virtual memory address of the program counter.
+std.debug.SourceLocation.line	field	u64	debug.zig:226	verified	
+std.debug.SourceLocation.column	field	u64	debug.zig:227	verified	
+std.debug.SourceLocation.file_name	field	[]const u8	debug.zig:228	verified	
+std.debug.SourceLocation.invalid	const	SourceLocation	debug.zig:230	verified	
+std.debug.Symbol	struct	debug.Symbol	debug.zig:237	verified	
+std.debug.Symbol.name	field	?[]const u8	debug.zig:238	verified	
+std.debug.Symbol.compile_unit_name	field	?[]const u8	debug.zig:239	verified	
+std.debug.Symbol.source_location	field	?SourceLocation	debug.zig:240	verified	
+std.debug.Symbol.unknown	const	Symbol	debug.zig:241	verified	
+std.debug.runtime_safety	const	true	debug.zig:253	deprecated	Deprecated in favor of `std.lang.Optimize.runtimeSafety`, to be removed after 0.18.0 Returns whether the standard library has safety checks enabled.
+std.debug.sys_can_stack_trace	const	true	debug.zig:260	verified	Whether we can unwind the stack on this target, allowing capturing and/or printing the current stack trace.
+std.debug.sys_can_stack_trace.[wasm32,wasm64]	const	native_os == .emscripten and builtin.mode == .debug	debug.zig:267	unchecked here	
+std.debug.sys_can_stack_trace.[bpfel,bpfeb]	const	false	debug.zig:272	unchecked here	
+std.debug.sys_can_stack_trace.[avr]	const	false	debug.zig:275	unchecked here	
+std.debug.sys_can_stack_trace.[else]	const	true	debug.zig:277	unchecked here	
+std.debug.lockStderr	fn	fn lockStderr(buffer: []u8) Io.LockedStderr	debug.zig:298	verified	Allows the caller to freely write to stderr until `unlockStderr` is called.
+std.debug.unlockStderr	fn	fn unlockStderr() void	debug.zig:307	verified	
+std.debug.print	fn	fn print(comptime fmt: []const u8, args: anytype) void	debug.zig:323	verified	Writes to stderr, ignoring errors.
+std.debug.getSelfDebugInfo	fn	fn getSelfDebugInfo() !*SelfInfo	debug.zig:334	verified	Marked `inline` to propagate a comptime-known error to callers.
+std.debug.dumpHex	fn	fn dumpHex(bytes: []const u8) void	debug.zig:344	verified	Tries to print a hexadecimal view of the bytes, unbuffered, and ignores any error returned.
+std.debug.dumpHexFallible	fn	fn dumpHexFallible(t: Io.Terminal, bytes: []const u8) !void	debug.zig:354	verified	Prints a hexadecimal view of the bytes, returning any error that occurs.
+std.debug.CpuContextPtr	const	*const debug.cpu_context.X86_64	debug.zig:425	verified	The pointer through which a `cpu_context.Native` is received from callers of stack tracing logic.
+std.debug.CpuContextPtr.[then]	alias	= noreturn	debug.zig:425	unchecked here	
+std.debug.CpuContextPtr.[else]	const	*const cpu_context.Native	debug.zig:425	unchecked here	
+std.debug.assert	fn	fn assert(ok: bool) void	debug.zig:440	verified	Invokes detectable illegal behavior when `ok` is `false`.
+std.debug.assertReadable	fn	fn assertReadable(slice: []const volatile u8) void	debug.zig:447	verified	Invokes detectable illegal behavior when the provided slice is not mapped or lacks read permissions.
+std.debug.assertAligned	fn	fn assertAligned(ptr: anytype, comptime alignment: std.mem.Alignment) void	debug.zig:454	verified	Invokes detectable illegal behavior when the provided array is not aligned to the provided amount.
+std.debug.panic	fn	fn panic(comptime format: []const u8, args: anytype) noreturn	debug.zig:460	verified	Equivalent to `@panic` but with a formatted message.
+std.debug.panicExtra	fn	fn panicExtra( ret_addr: ?usize, comptime format: []const u8, args: anytype, ) noreturn	debug.zig:467	verified	Equivalent to `@panic` but with a formatted message and an explicitly provided return address which will be the first address in the stack trace.
+std.debug.defaultPanic	fn	fn defaultPanic(msg: []const u8, first_trace_addr: ?usize) noreturn	debug.zig:511	verified	Dumps a stack trace to standard error, then aborts.
+std.debug.StackTrace	struct	debug.StackTrace	debug.zig:637	verified	
+std.debug.StackTrace.return_addresses	field	[]usize	debug.zig:648	verified	Each element is the "return address" of a function call, meaning the instruction address which control flow will return to when the function returns.
+std.debug.StackTrace.skipped	field	SkippedAddresses	debug.zig:650	verified	Indicates whether any stack frames were omitted from `return_addresses`.
+std.debug.SkippedAddresses	enum	debug.SkippedAddresses	debug.zig:654	verified	Indicates how many addresses were skipped in a trace.
+std.debug.SkippedAddresses.none	tag	0	debug.zig:657	compiles here	No addresses were omitted: `return_addresses` contains all stack frames, including the outermost.
+std.debug.SkippedAddresses.unknown	tag	std.math.maxInt(usize)	debug.zig:659	compiles here	It is not known whether any frames were omitted.
+std.debug.SkippedAddresses._	tag		debug.zig:663	compiles here	The full stack trace was available, but some frames are not included in `return_addresses` due to buffer size limitations.
+std.debug.StackUnwindOptions	struct	debug.StackUnwindOptions	debug.zig:666	verified	
+std.debug.StackUnwindOptions.first_address	field	?usize	debug.zig:670	verified	If not `null`, we will ignore all frames up until this return address.
+std.debug.StackUnwindOptions.context	field	?CpuContextPtr	debug.zig:674	verified	If not `null`, we will unwind from this `cpu_context.Native` instead of the current top of the stack.
+std.debug.StackUnwindOptions.allow_unsafe_unwind	field	bool	debug.zig:677	verified	If `true`, stack unwinding strategies which may cause crashes are used as a last resort.
+std.debug.captureCurrentStackTrace	fn	fn captureCurrentStackTrace(options: StackUnwindOptions, addr_buf: []usize) StackTrace	debug.zig:684	verified	Capture and return the current stack trace.
+std.debug.writeCurrentStackTrace	fn	fn writeCurrentStackTrace(options: StackUnwindOptions, t: Io.Terminal) Writer.Error!void	debug.zig:728	verified	Write the current stack trace to `writer`, annotated with source locations.
+std.debug.dumpCurrentStackTrace	fn	fn dumpCurrentStackTrace(options: StackUnwindOptions) void	debug.zig:821	verified	A thin wrapper around `writeCurrentStackTrace` which writes to stderr and ignores write errors.
+std.debug.FormatStackTrace	struct	debug.FormatStackTrace	debug.zig:840	verified	
+std.debug.FormatStackTrace.stack_trace	field	StackTrace	debug.zig:841	verified	
+std.debug.FormatStackTrace.terminal_mode	field	Io.Terminal.Mode	debug.zig:842	verified	
+std.debug.FormatStackTrace.format	fn	fn format(fst: FormatStackTrace, writer: *Writer) Writer.Error!void	debug.zig:844	verified	
+std.debug.writeErrorReturnTrace	fn	fn writeErrorReturnTrace(et: *const std.builtin.StackTrace, t: Io.Terminal) Writer.Error!void	debug.zig:851	verified	Write a previously captured error return trace to `writer`, annotated with source locations.
+std.debug.writeStackTrace	fn	fn writeStackTrace(st: *const StackTrace, t: Io.Terminal) Writer.Error!void	debug.zig:860	verified	Write a previously captured stack trace to `writer`, annotated with source locations.
+std.debug.dumpStackTrace	fn	fn dumpStackTrace(st: *const StackTrace) void	debug.zig:914	verified	A thin wrapper around `writeStackTrace` which writes to stderr and ignores write errors.
+std.debug.dumpErrorReturnTrace	fn	fn dumpErrorReturnTrace(et: *const std.builtin.StackTrace) void	debug.zig:926	verified	A thin wrapper around `writeErrorReturnTrace` which writes to stderr and ignores write errors.
+std.debug.stripInstructionPtrAuthCode	fn	fn stripInstructionPtrAuthCode(ptr: usize) usize	debug.zig:1213	verified	Some platforms use pointer authentication: the upper bits of instruction pointers contain a signature.
+std.debug.getDebugInfoAllocator	fn	fn getDebugInfoAllocator() Allocator	debug.zig:1500	verified	The returned allocator should be thread-safe if the compilation is multi-threaded, because multiple threads could capture and/or print stack traces simultaneously.
+std.debug.have_segfault_handling_support	const	true	debug.zig:1513	verified	Whether or not the current target can print useful debug information when a segfault occurs.
+std.debug.have_segfault_handling_support.[haiku,linux,serenity,dragonfly,freebsd,netbsd,openbsd,driverkit,ios,maccatalyst,macos,tvos,visionos,watchos,illumos,windows]	const	true	debug.zig:1534	unchecked here	
+std.debug.have_segfault_handling_support.[else]	const	false	debug.zig:1536	unchecked here	
+std.debug.default_enable_segfault_handler	const	true	debug.zig:1540	verified	
+std.debug.maybeEnableSegfaultHandler	fn	fn maybeEnableSegfaultHandler() void	debug.zig:1542	verified	
+std.debug.updateSegfaultHandler	fn	fn updateSegfaultHandler(act: ?*const posix.Sigaction) void	debug.zig:1550	verified	
+std.debug.attachSegfaultHandler	fn	fn attachSegfaultHandler() void	debug.zig:1570	verified	Attaches a global handler for several signals which, when triggered, prints output to stderr similar to the default panic handler, with a message containing the type of signal and a stack trace if pos…
+std.debug.defaultHandleSegfault	fn	fn defaultHandleSegfault(addr: ?usize, name: []const u8, opt_ctx: ?CpuContextPtr) noreturn	debug.zig:1675	verified	
+std.debug.dumpStackPointerAddr	fn	fn dumpStackPointerAddr(prefix: []const u8) void	debug.zig:1718	verified	
+std.debug.Trace	const	debug.ConfigurableTrace(2,4,true)	debug.zig:1760	verified	This API helps you track where a value originated and where it was mutated, or any other points of interest.
+std.debug.ConfigurableTrace	fn	fn ConfigurableTrace(comptime size: usize, comptime stack_frame_count: usize, comptime is_enabled: bool) type	debug.zig:1762	verified	
+std.debug.ConfigurableTrace()	struct		debug.zig:1763	unchecked here	
+std.debug.ConfigurableTrace().addrs	field	[actual_size][stack_frame_count]usize	debug.zig:1764	unchecked here	
+std.debug.ConfigurableTrace().notes	field	[actual_size][]const u8	debug.zig:1765	unchecked here	
+std.debug.ConfigurableTrace().index	field	Index	debug.zig:1766	unchecked here	
+std.debug.ConfigurableTrace().init	const	@This()	debug.zig:1771	unchecked here	
+std.debug.ConfigurableTrace().enabled	alias	= is_enabled	debug.zig:1777	unchecked here	
+std.debug.ConfigurableTrace().add	const	if (enabled) addNoInline else addNoOp	debug.zig:1779	unchecked here	
+std.debug.ConfigurableTrace().add.[then]	alias	= std.debug.ConfigurableTrace().addNoInline	debug.zig:1779	unchecked here	
+std.debug.ConfigurableTrace().add.[else]	alias	= std.debug.ConfigurableTrace().addNoOp	debug.zig:1779	unchecked here	
+std.debug.ConfigurableTrace().addNoInline	fn	fn addNoInline(t: *@This(), note: []const u8) void	debug.zig:1781	unchecked here	
+std.debug.ConfigurableTrace().addNoOp	fn	fn addNoOp(t: *@This(), note: []const u8) void	debug.zig:1786	unchecked here	
+std.debug.ConfigurableTrace().addAddr	fn	fn addAddr(t: *@This(), addr: usize, note: []const u8) void	debug.zig:1792	unchecked here	
+std.debug.ConfigurableTrace().dump	fn	fn dump(t: @This()) void	debug.zig:1808	unchecked here	
+std.debug.ConfigurableTrace().format	fn	fn format( t: @This(), comptime fmt: []const u8, options: std.fmt.Options, writer: *Writer, ) !void	debug.zig:1832	unchecked here	
+std.debug.SafetyLock	struct	debug.SafetyLock	debug.zig:1851	verified	
+std.debug.SafetyLock.state	field	State	debug.zig:1852	verified	
+std.debug.SafetyLock.State	const	debug.SafetyLock.State__enum	debug.zig:1854	verified	
+std.debug.SafetyLock.State.[then]	enum		debug.zig:1854	unchecked here	
+std.debug.SafetyLock.State.[then].unlocked	tag	0	debug.zig:1855	unchecked here	
+std.debug.SafetyLock.State.[then].exclusive	tag	math.maxInt(usize)	debug.zig:1856	unchecked here	
+std.debug.SafetyLock.State.[then]._	tag		debug.zig:1857	unchecked here	
+std.debug.SafetyLock.State.[else]	enum		debug.zig:1865	unchecked here	
+std.debug.SafetyLock.State.[else].unknown	tag		debug.zig:1865	unchecked here	
+std.debug.SafetyLock.lock	fn	fn lock(l: *SafetyLock) void	debug.zig:1868	verified	Exclusive.
+std.debug.SafetyLock.unlock	fn	fn unlock(l: *SafetyLock) void	debug.zig:1874	verified	
+std.debug.SafetyLock.lockShared	fn	fn lockShared(l: *SafetyLock) void	debug.zig:1881	verified	Use when consuming data in a read-only manner.
+std.debug.SafetyLock.unlockShared	fn	fn unlockShared(l: *SafetyLock) void	debug.zig:1888	verified	
+std.debug.SafetyLock.assertUnlocked	fn	fn assertUnlocked(l: SafetyLock) void	debug.zig:1894	verified	
+std.debug.SafetyLock.assertLocked	fn	fn assertLocked(l: SafetyLock) void	debug.zig:1899	verified	
+std.debug.SafetyLock.assertLockedShared	fn	fn assertLockedShared(l: SafetyLock) void	debug.zig:1904	verified	
+std.debug.inValgrind	fn	fn inValgrind() bool	debug.zig:1929	verified	Detect whether the program is being executed in the Valgrind virtual machine.
+std.debug.SelfInfo.lock	resolved	Io.RwLock		verified	
+std.debug.SelfInfo.ntdll_handle	resolved	?noreturn		verified	
+std.debug.SelfInfo.notification_cookie	resolved	?*os.windows.LDR.DLL_NOTIFICATION.COOKIE__opaque		verified	
+std.debug.SelfInfo.modules	resolved	array_list.Aligned(debug.SelfInfo.Windows.Module,null)		verified	
+std.debug.SelfInfo.init	resolved	debug.SelfInfo.Windows		verified	
+std.debug.SelfInfo.deinit	resolved	fn (*debug.SelfInfo.Windows, Io) void		verified	
+std.debug.SelfInfo.getSymbols	resolved	fn (*debug.SelfInfo.Windows, Io, mem.Allocator, mem.Allocator, usize, bool, *array_list.Aligned(debug.Symbol,null)) error{Canceled,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,ReadFailed,Unexpected,UnsupportedDebugInfo}!void		verified	
+std.debug.SelfInfo.getModuleName	resolved	fn (*debug.SelfInfo.Windows, Io, usize) error{Canceled,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,ReadFailed,Unexpected,UnsupportedDebugInfo}![]const u8		verified	
+std.debug.SelfInfo.getModuleSlide	resolved	fn (*debug.SelfInfo.Windows, Io, usize) error{Canceled,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,ReadFailed,Unexpected,UnsupportedDebugInfo}!usize		verified	
+std.debug.SelfInfo.can_unwind	resolved	true		verified	
+std.debug.SelfInfo.UnwindContext	resolved	debug.SelfInfo.Windows.UnwindContext		verified	
+std.debug.SelfInfo.unwindFrame	resolved	fn (*debug.SelfInfo.Windows, Io, *debug.SelfInfo.Windows.UnwindContext) error{Canceled,InvalidDebugInfo,MissingDebugInfo,OutOfMemory,ReadFailed,Unexpected,UnsupportedDebugInfo}!usize		verified	
+std.debug.Trace.addrs	resolved	[2][4]usize		verified	
+std.debug.Trace.notes	resolved	[2][]const u8		verified	
+std.debug.Trace.index	resolved	usize		verified	
+std.debug.Trace.init	resolved	debug.ConfigurableTrace(2,4,true)		verified	
+std.debug.Trace.enabled	resolved	true		verified	
+std.debug.Trace.add	resolved	noinline fn (*debug.ConfigurableTrace(2,4,true), []const u8) void		verified	
+std.debug.Trace.addNoInline	resolved	noinline fn (*debug.ConfigurableTrace(2,4,true), []const u8) void		verified	
+std.debug.Trace.addNoOp	resolved	fn (*debug.ConfigurableTrace(2,4,true), []const u8) callconv(.@"inline") void		verified	
+std.debug.Trace.addAddr	resolved	fn (*debug.ConfigurableTrace(2,4,true), usize, []const u8) void		verified	
+std.debug.Trace.dump	resolved	fn (debug.ConfigurableTrace(2,4,true)) void		verified	
+std.debug.Trace.format	resolved	fn (debug.ConfigurableTrace(2,4,true), comptime []const u8, fmt.Options, *Io.Writer) @typeInfo(@typeInfo(@TypeOf(debug.ConfigurableTrace(2,4,true).format)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.debug.Dwarf.Unwind.VirtualMachine.RegisterRule.@"undefined"	resolved	void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.entries	resolved	multi_array_list.MultiArrayList(array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Data)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.index_header	resolved	?*array_hash_map.IndexHeader		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.pointer_stability	resolved	debug.SafetyLock		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.empty	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.Entry	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Entry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.KV	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.Data	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Data		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.DataList	resolved	multi_array_list.MultiArrayList(array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Data)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.Hash	resolved	void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.GetOrPutResult	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.init	resolved	fn (mem.Allocator, []const u64, []const debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.reinit	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, []const u64, []const debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.deinit	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.lockPointers	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.unlockPointers	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.clearRetainingCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.clearAndFree	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.count	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) usize		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.keys	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) []u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.values	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) []debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.iterator	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Iterator		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.Iterator	resolved	array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Iterator		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPut	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, array_hash_map.AutoContext(u64)) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, anytype, anytype) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutContextAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, anytype, anytype, array_hash_map.AutoContext(u64)) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutAssumeCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutAssumeCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutAssumeCapacityAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutValue	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getOrPutValueContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).GetOrPutResult		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.ensureTotalCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.ensureTotalCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.ensureUnusedCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.ensureUnusedCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.capacity	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) usize		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.put	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putNoClobber	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putNoClobberContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putAssumeCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putAssumeCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putAssumeCapacityNoClobber	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.putAssumeCapacityNoClobberContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchPut	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) error{OutOfMemory}!?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchPutContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) error{OutOfMemory}!?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchPutAssumeCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchPutAssumeCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, debug.Dwarf.CompileUnit.SrcLocCache.LineEntry, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getEntry	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Entry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getEntryContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Entry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getEntryAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).Entry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getIndex	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?usize		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getIndexContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?usize		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getIndexAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?usize		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.get	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getPtr	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?*debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getPtrContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?*debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getPtrAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?*debug.Dwarf.CompileUnit.SrcLocCache.LineEntry		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKey	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKeyContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKeyAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKeyPtr	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?*u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKeyPtrContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?*u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.getKeyPtrAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?*u64		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.contains	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.containsContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.containsAdapted	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchSwapRemove	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchSwapRemoveContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchSwapRemoveAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchSwapRemoveContextAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchOrderedRemove	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchOrderedRemoveContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchOrderedRemoveAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.fetchOrderedRemoveContextAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype, array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemove	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemoveContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemoveAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemoveContextAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype, array_hash_map.AutoContext(u64)) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemove	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), u64, array_hash_map.AutoContext(u64)) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveContextAdapted	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, anytype, array_hash_map.AutoContext(u64)) bool		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemoveAt	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.swapRemoveAtContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveAt	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveAtContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveAtMany	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, []const usize) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.orderedRemoveAtManyContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, []const usize, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.clone	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.cloneContext	resolved	fn (array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, array_hash_map.AutoContext(u64)) error{OutOfMemory}!array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.move	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.reIndex	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.reIndexContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, array_hash_map.AutoContext(u64)) error{OutOfMemory}!void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.setKey	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize, u64) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.setKeyContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize, u64, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.sort	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype) callconv(.@"inline") void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.sortUnstable	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype) callconv(.@"inline") void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.sortContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, array_hash_map.AutoContext(u64)) callconv(.@"inline") void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.sortUnstableContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), anytype, array_hash_map.AutoContext(u64)) callconv(.@"inline") void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.shrinkRetainingCapacity	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.shrinkRetainingCapacityContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), usize, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.shrinkAndFree	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.shrinkAndFreeContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), mem.Allocator, usize, array_hash_map.AutoContext(u64)) void		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.pop	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.Dwarf.CompileUnit.SrcLocCache.LineTable.popContext	resolved	fn (*array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false), array_hash_map.AutoContext(u64)) ?array_hash_map.Custom(u64,debug.Dwarf.CompileUnit.SrcLocCache.LineEntry,array_hash_map.AutoContext(u64),false).KV		verified	
+std.debug.cpu_context.Native.gprs	resolved	enums.EnumArray(debug.cpu_context.X86_64.GprName,u64)		verified	
+std.debug.cpu_context.Native.GprName	resolved	debug.cpu_context.X86_64.GprName		verified	
+std.debug.cpu_context.Native.Gpr	resolved	u64		verified	
+std.debug.cpu_context.Native.current	resolved	fn () callconv(.@"inline") debug.cpu_context.X86_64		verified	
+std.debug.cpu_context.Native.getFp	resolved	fn (*const debug.cpu_context.X86_64) usize		verified	
+std.debug.cpu_context.Native.getPc	resolved	fn (*const debug.cpu_context.X86_64) usize		verified	
+std.debug.cpu_context.Native.dwarfRegisterBytes	resolved	fn (*debug.cpu_context.X86_64, u16) error{InvalidRegister,UnsupportedRegister}![]u8		verified	

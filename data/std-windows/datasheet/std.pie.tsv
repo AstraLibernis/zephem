@@ -1,0 +1,3 @@
+path	kind	signature	source	status	summary
+std.pie	ns	pie	std.zig:98	verified	
+std.pie.relocate	fn	fn relocate(phdrs: []const elf.ElfN.Phdr) void	pie.zig:317	verified	

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! The datasheet on a tiny map: every row kept (private ones and compiler-only paths too), Zig's
-//! columns as reported, our labels beside them, and pages for public modules only.
+//! The datasheet on a tiny map: the usable commands only (public, reachable), each a pointer
+//! into the source with Zig's own signature and first doc sentence; statuses from the compiler;
+//! modules, kinds and counts found in the map, nothing hard-coded.
 const std = @import("std");
 const testing = std.testing;
 const zephem = @import("zephem");
@@ -16,13 +17,20 @@ fn put(tmp: *std.testing.TmpDir, name: []const u8, data: []const u8) !void {
     try tmp.dir.writeFile(testing.io, .{ .sub_path = name, .data = tsv });
 }
 
-fn rowOf(t: zephem.relation.Table, path: []const u8) ![]const []const u8 {
-    for (t.rows) |r| if (std.mem.eql(u8, r[0], path)) return r;
-    std.debug.print("no row: {s}\n", .{path});
-    return error.TestExpectedRow;
+fn file(sheet: zephem.datasheet.Sheet, name: []const u8) ![]const u8 {
+    for (sheet.files) |f| if (std.mem.eql(u8, f.name, name)) return f.body;
+    std.debug.print("no file: {s}\n", .{name});
+    return error.TestExpectedFile;
 }
 
-test "datasheet: rows, Zig's report kept, labels beside it, public pages" {
+fn expectLine(body: []const u8, line: []const u8) !void {
+    var it = std.mem.splitScalar(u8, body, '\n');
+    while (it.next()) |l| if (std.mem.eql(u8, l, line)) return;
+    std.debug.print("missing line: {s}\n", .{line});
+    return error.TestExpectedLine;
+}
+
+test "datasheet: usable commands as pointers, statuses, and nothing hard-coded" {
     var ar = std.heap.ArenaAllocator.init(testing.allocator);
     defer ar.deinit();
     const a = ar.allocator();
@@ -30,42 +38,54 @@ test "datasheet: rows, Zig's report kept, labels beside it, public pages" {
     var tmp = testing.tmpDir(.{});
     defer tmp.cleanup();
     try tmp.dir.createDirPath(io, "extracted");
+    try put(&tmp, "PINNED", "zig 9.9.9\ntarget x\n");
     try put(&tmp, "extracted/nodes.tsv",
         \\path|kind|name|vis
         \\std|ns|std|pub
         \\std.mem|ns|mem|pub
-        \\std.mem.Handle|const|Handle|pub
         \\std.mem.copy|fn|copy|pub
+        \\std.mem.old|fn|old|pub
         \\std.mem.Secret|struct|Secret|priv
         \\std.mem.Secret.x|field|x|pub
-        \\std.fs|ns|fs|pub
-        \\std.fs.Handle|const|Handle|pub
+        \\std.mem.Mode|enum|Mode|pub
+        \\std.mem.Mode.fast|tag|fast|pub
+        \\std.os|ns|os|pub
+        \\std.os.thing|const|thing|pub
         \\std.Deque|fn|Deque|pub
         \\std.Deque()|struct|Deque|pub
         \\std.Deque().push|fn|push|pub
-        \\std.ArrayList|alias|ArrayList|pub
+        \\std.List|alias|List|pub
         \\
     );
     try put(&tmp, "extracted/attrs.tsv",
         \\path|attr|value
+        \\std.mem|doc|Memory helpers. Lots of them.
         \\std.mem.copy|sig|fn copy(dest: []u8, src: []const u8) void
-        \\std.mem.copy|doc|Copy bytes.
-        \\std.mem.copy|paramdoc|dest: Where they go.
-        \\std.mem.copy|paramdoc|src: Where from.
+        \\std.mem.copy|doc|Copy bytes. They must not overlap.
         \\std.mem.copy|loc|mem.zig:3
+        \\std.mem.old|doc|Deprecated: use copy.
+        \\
+    );
+    try put(&tmp, "extracted/edges.tsv",
+        \\src|type|target|scope
+        \\std.List|alias|std.Deque|local
         \\
     );
     try put(&tmp, "extracted/resolved.tsv",
         \\path|kind|detail
-        \\std.mem.Handle|type|*anyopaque
-        \\std.fs.Handle|type|*anyopaque
-        \\std.mem.Secret.x|field|u8
+        \\std.mem.copy|fn|fn ([]u8, []const u8) void
         \\std.posix.SO.REUSEADDR|const_int|4
         \\
     );
     try put(&tmp, "extracted/status.tsv",
         \\path|status|n_rows
         \\std.mem|resolved|3
+        \\std.os|poison|0
+        \\
+    );
+    try put(&tmp, "extracted/builtins.tsv",
+        \\name|params|sig|doc|example
+        \\@intCast|1|@intCast(int: anytype) anytype|Converts an integer. More text.|
         \\
     );
     const dir = try tmp.dir.realPathFileAlloc(io, ".", a);
@@ -73,35 +93,29 @@ test "datasheet: rows, Zig's report kept, labels beside it, public pages" {
     const c: Ctx = .{ .a = a, .io = io, .env = &env };
 
     const sheet = try zephem.datasheet.build(c, dir);
-    const t = sheet.table;
-    try testing.expectEqual(@as(usize, 13), t.rows.len); // 12 declarations + 1 compiler-only path
+    try testing.expectEqual(@as(usize, 12), sheet.commands); // 11 usable declarations (modules included) + 1 compiler-only path
 
-    const h = try rowOf(t, "std.mem.Handle");
-    try testing.expectEqualStrings("*anyopaque", h[t.col("zig_reports")]); // Zig's report, as is
-    try testing.expectEqualStrings("std.fs.Handle", h[t.col("same_as")]);
-    try testing.expectEqualStrings("shape", h[t.col("related")]);
-    try testing.expectEqualStrings("resolved", h[t.col("compiler")]);
-    try testing.expectEqualStrings("std.mem", h[t.col("module")]);
-
-    const x = try rowOf(t, "std.mem.Secret.x"); // a private parent: still a row
-    try testing.expectEqualStrings("u8", x[t.col("zig_reports")]);
-    try testing.expectEqualStrings("primitive", x[t.col("related")]);
-    try testing.expectEqualStrings("", x[t.col("same_as")]);
-
-    const cp = try rowOf(t, "std.mem.copy");
-    try testing.expectEqualStrings("dest: Where they go. ¶ src: Where from.", cp[t.col("paramdoc")]);
-
-    try testing.expectEqualStrings("resolved", (try rowOf(t, "std.posix.SO.REUSEADDR"))[t.col("kind")]);
-    try testing.expectEqualStrings("std", (try rowOf(t, "std.ArrayList"))[t.col("module")]); // not a module
-    try testing.expectEqualStrings("std.Deque", (try rowOf(t, "std.Deque().push"))[t.col("module")]); // a factory is
-
-    // pages: README, std, then the public modules in source order
+    // the files: README, OVERVIEW, builtins, then a file per module found, in source order
     var names: std.ArrayList([]const u8) = .empty;
-    for (sheet.pages) |p| try names.append(a, p.name);
-    try testing.expectEqualDeep(@as([]const []const u8, &.{ "README.md", "std.md", "std.mem.md", "std.fs.md", "std.Deque.md" }), names.items);
-    const mem_page = sheet.pages[2].body;
-    try testing.expect(std.mem.find(u8, mem_page, "### `std.mem.copy` · fn") != null);
-    try testing.expect(std.mem.find(u8, mem_page, "- `dest`: Where they go.") != null);
-    try testing.expect(std.mem.find(u8, mem_page, "Secret") == null); // private: table only
-    try testing.expect(std.mem.find(u8, sheet.pages[1].body, "std.ArrayList") != null);
+    for (sheet.files) |f| try names.append(a, f.name);
+    try testing.expectEqualDeep(@as([]const []const u8, &.{ "README.md", "OVERVIEW.md", "builtins.tsv", "std.tsv", "std.mem.tsv", "std.os.tsv", "std.Deque.tsv" }), names.items);
+
+    const mem = try file(sheet, "std.mem.tsv");
+    try expectLine(mem, "std.mem.copy\tfn\tfn copy(dest: []u8, src: []const u8) void\tmem.zig:3\tverified\tCopy bytes.");
+    try expectLine(mem, "std.mem.old\tfn\t\t\tdeprecated\tDeprecated: use copy.");
+    try expectLine(mem, "std.mem.Mode.fast\ttag\t\t\tcompiles here\t"); // its module compiled
+    try testing.expect(std.mem.find(u8, mem, "Secret") == null); // private: not usable
+    try expectLine(try file(sheet, "std.os.tsv"), "std.os.thing\tconst\t\t\tfails here\t");
+    try expectLine(try file(sheet, "std.tsv"), "std.List\talias\t= std.Deque\t\tunchecked here\t");
+    try expectLine(try file(sheet, "std.tsv"), "std.posix.SO.REUSEADDR\tresolved\t4\t\tverified\t");
+    try expectLine(try file(sheet, "std.Deque.tsv"), "std.Deque().push\tfn\t\t\tunchecked here\t");
+    try expectLine(try file(sheet, "builtins.tsv"), "@intCast\tbuiltin\t@intCast(int: anytype) anytype\tlangref\tbuiltin\tConverts an integer.");
+
+    // counts, version and kinds come from the map
+    const readme = try file(sheet, "README.md");
+    try testing.expect(std.mem.find(u8, readme, "Zig 9.9.9") != null);
+    try testing.expect(std.mem.find(u8, readme, "(12 commands)") != null);
+    try testing.expect(std.mem.find(u8, readme, "| `tag` | 1 |") != null);
+    // std.mem: 2 fns, 2 types (the module itself and Mode), 1 enum value
+    try expectLine(try file(sheet, "OVERVIEW.md"), "| `std.mem` | Memory helpers. | 2 | 2 | 0 | 1 | 0 |");
 }

@@ -1,0 +1,51 @@
+path	kind	signature	source	status	summary
+std.meta	ns	meta	std.zig:95	verified	
+std.meta.TrailerFlags	fn	fn TrailerFlags(comptime Fields: type) type	meta/trailer_flags.zig:12	verified	This is useful for saving memory when allocating an object that has many optional components.
+std.meta.TrailerFlags()	struct		meta/trailer_flags.zig:13	unchecked here	
+std.meta.TrailerFlags().bits	field	Int	meta/trailer_flags.zig:14	unchecked here	
+std.meta.TrailerFlags().Int	const	@Int(.unsigned, bit_count)	meta/trailer_flags.zig:16	unchecked here	
+std.meta.TrailerFlags().bit_count	const	@typeInfo(Fields).@"struct".field_names.len	meta/trailer_flags.zig:17	unchecked here	
+std.meta.TrailerFlags().FieldEnum	const	std.meta.FieldEnum(Fields)	meta/trailer_flags.zig:19	unchecked here	
+std.meta.TrailerFlags().ActiveFields	const	std.enums.EnumFieldStruct(FieldEnum, bool, false)	meta/trailer_flags.zig:21	unchecked here	
+std.meta.TrailerFlags().FieldValues	const	blk: { var field_names: [bit_count][]const u8 = undefined; var field_types: [bit_count]type = undefined; var field_attrs: [bit_count]std.builtin.Type.Struct.Fie…	meta/trailer_flags.zig:22	unchecked here	
+std.meta.TrailerFlags().has	fn	fn has(self: Self, comptime field: FieldEnum) bool	meta/trailer_flags.zig:44	unchecked here	
+std.meta.TrailerFlags().get	fn	fn get(self: Self, p: [*]align(@alignOf(Fields)) const u8, comptime field: FieldEnum) ?Field(field)	meta/trailer_flags.zig:49	unchecked here	
+std.meta.TrailerFlags().setFlag	fn	fn setFlag(self: *Self, comptime field: FieldEnum) void	meta/trailer_flags.zig:55	unchecked here	
+std.meta.TrailerFlags().init	fn	fn init(fields: ActiveFields) Self	meta/trailer_flags.zig:61	unchecked here	`fields` is a boolean struct where each active field is set to `true`
+std.meta.TrailerFlags().setMany	fn	fn setMany(self: Self, p: [*]align(@alignOf(Fields)) u8, fields: FieldValues) void	meta/trailer_flags.zig:71	unchecked here	`fields` is a struct with each field set to an optional value
+std.meta.TrailerFlags().set	fn	fn set( self: Self, p: [*]align(@alignOf(Fields)) u8, comptime field: FieldEnum, value: Field(field), ) void	meta/trailer_flags.zig:78	unchecked here	
+std.meta.TrailerFlags().ptr	fn	fn ptr(self: Self, p: [*]align(@alignOf(Fields)) u8, comptime field: FieldEnum) *Field(field)	meta/trailer_flags.zig:87	unchecked here	
+std.meta.TrailerFlags().ptrConst	fn	fn ptrConst(self: Self, p: [*]align(@alignOf(Fields)) const u8, comptime field: FieldEnum) *const Field(field)	meta/trailer_flags.zig:94	unchecked here	
+std.meta.TrailerFlags().offset	fn	fn offset(self: Self, comptime field: FieldEnum) usize	meta/trailer_flags.zig:101	unchecked here	
+std.meta.TrailerFlags().Field	fn	fn Field(comptime field: FieldEnum) type	meta/trailer_flags.zig:115	unchecked here	
+std.meta.TrailerFlags().sizeInBytes	fn	fn sizeInBytes(self: Self) usize	meta/trailer_flags.zig:119	unchecked here	
+std.meta.stringToEnum	fn	fn stringToEnum(comptime T: type, tag_name: []const u8) ?T	meta.zig:18	verified	Returns the variant of an enum type corresponding to the provided tag name, or `null` if no such variant exists.
+std.meta.alignment	fn	fn alignment(comptime T: type) comptime_int	meta.zig:33	verified	Returns the alignment of type T.
+std.meta.Child	fn	fn Child(comptime T: type) type	meta.zig:56	verified	Given a parameterized type (array, vector, pointer, optional), returns the "child type".
+std.meta.Elem	fn	fn Elem(comptime T: type) type	meta.zig:75	verified	Given a "memory span" type (array, slice, vector, or pointer to such), returns the "element type".
+std.meta.sentinel	fn	fn sentinel(comptime T: type) ?Elem(T)	meta.zig:107	verified	Given a type which can have a sentinel e.g.
+std.meta.Sentinel	fn	fn Sentinel(comptime T: type, comptime sentinel_val: Elem(T)) type	meta.zig:143	verified	Given a "memory span" type, returns the same type except with the given sentinel value.
+std.meta.containerLayout	fn	fn containerLayout(comptime T: type) Type.ContainerLayout	meta.zig:170	verified	
+std.meta.declarations	fn	fn declarations(comptime T: type) []const [:0]const u8	meta.zig:204	verified	Returns the list of declaration names of namespace types.
+std.meta.declarationInfo	const	@compileError("deprecated in favor of @hasDecl")	meta.zig:246	unchecked here	To be removed after Zig 0.17.0 is tagged.
+std.meta.fields	const	@compileError("deprecated in favor of @typeInfo")	meta.zig:248	unchecked here	To be removed after Zig 0.17.0 is tagged.
+std.meta.fieldInfo	fn	fn fieldInfo(comptime T: type, comptime field: FieldEnum(T)) switch (@typeInfo(T)) { .@"struct" => struct { name: [:0]const u8, type: type, attrs: Type.Struct.FieldAttributes }, .@"union" => struct { name: [:0]const u8, type: type, attrs: Type.Union.FieldAttributes }, .@"enum" => struct { name: [:0]const u8, value: comptime_int }, .error_set => struct { name: [:0]const u8 }, else => @compileError("Expected struct, union, error set or enum type, found '" ++ @typeName(T) ++ "'"), }	meta.zig:253	deprecated	Deprecated in favor of `@typeInfo`.
+std.meta.fieldNames	fn	fn fieldNames(comptime T: type) []const [:0]const u8	meta.zig:309	deprecated	Deprecated in favor of `@typeInfo`.
+std.meta.fieldTypes	fn	fn fieldTypes(comptime T: type) []const type	meta.zig:350	deprecated	Deprecated in favor of `@typeInfo`.
+std.meta.tags	fn	fn tags(comptime T: type) *const [fieldNames(T).len]T	meta.zig:379	verified	Given an enum or error set type, returns a pointer to an array containing all tags for that enum or error set.
+std.meta.FieldEnum	fn	fn FieldEnum(comptime T: type) type	meta.zig:406	verified	Returns an enum with a variant named after each field of `T`.
+std.meta.DeclEnum	fn	fn DeclEnum(comptime T: type) type	meta.zig:481	verified	
+std.meta.BareUnion	fn	fn BareUnion(comptime T: type) type	meta.zig:514	verified	
+std.meta.BackingInt	fn	fn BackingInt(comptime T: type) type	meta.zig:524	verified	For enums, packed unions and packed structs, returns their backing integer type.
+std.meta.Tag	fn	fn Tag(comptime T: type) type	meta.zig:553	verified	
+std.meta.activeTag	fn	fn activeTag(u: anytype) Tag(@TypeOf(u))	meta.zig:576	verified	Returns the active tag of a tagged union
+std.meta.eql	fn	fn eql(a: anytype, b: @TypeOf(a)) bool	meta.zig:601	verified	Compares two of any type for equality.
+std.meta.fieldIndex	fn	fn fieldIndex(comptime T: type, comptime name: []const u8) ?comptime_int	meta.zig:729	verified	Given a type and a name, return the field index according to source order.
+std.meta.Float	fn	fn Float(comptime bit_count: u8) type	meta.zig:737	verified	
+std.meta.ArgsTuple	fn	fn ArgsTuple(comptime Function: type) type	meta.zig:762	verified	For a given function type, returns a tuple type which fields will correspond to the argument types.
+std.meta.isError	fn	fn isError(error_union: anytype) bool	meta.zig:829	verified	Returns whether `error_union` contains an error.
+std.meta.hasFn	fn	fn hasFn(comptime T: type, comptime name: []const u8) bool	meta.zig:840	verified	Returns true if a type has a namespace and the namespace contains `name`; `false` otherwise.
+std.meta.hasMethod	fn	fn hasMethod(comptime T: type, comptime name: []const u8) bool	meta.zig:869	verified	Returns true if a type has a `name` method; `false` otherwise.
+std.meta.hasUniqueRepresentation	fn	fn hasUniqueRepresentation(comptime T: type) bool	meta.zig:914	verified	True if every value of the type `T` has a unique bit pattern representing it.
+std.meta.Slice	fn	fn Slice(comptime Pointer: type) type	meta.zig:1086	verified	Given a pointer type, type-erases the array length if present, returning an equivalent pointer type that is always a slice.
+std.meta.AbsorbSentinel	fn	fn AbsorbSentinel(comptime Pointer: type) type	meta.zig:1107	verified	Given a pointer type, removes the sentinel if present, returning an equivalent pointer type with no sentinel

@@ -1,0 +1,41 @@
+path	kind	signature	source	status	summary
+std.Deque	fn	fn Deque(comptime T: type) type	deque.zig:8	verified	A contiguous, growable, double-ended queue.
+std.Deque()	struct		deque.zig:9	unchecked here	
+std.Deque().buffer	field	[]T	deque.zig:13	unchecked here	A ring buffer.
+std.Deque().head	field	usize	deque.zig:15	unchecked here	The index in buffer where the first item in the logical deque is stored.
+std.Deque().len	field	usize	deque.zig:17	unchecked here	The number of items stored in the logical deque.
+std.Deque().empty	const	Self	deque.zig:20	unchecked here	A Deque containing no elements.
+std.Deque().initCapacity	fn	fn initCapacity(gpa: Allocator, capacity: usize) Allocator.Error!Self	deque.zig:29	unchecked here	Initialize with capacity to hold `capacity` elements.
+std.Deque().initBuffer	fn	fn initBuffer(buffer: []T) Self	deque.zig:40	unchecked here	Initialize with externally-managed memory.
+std.Deque().deinit	fn	fn deinit(deque: *Self, gpa: Allocator) void	deque.zig:49	unchecked here	Release all allocated memory.
+std.Deque().ensureTotalCapacity	fn	fn ensureTotalCapacity(deque: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	deque.zig:57	unchecked here	Modify the deque so that it can hold at least `new_capacity` items.
+std.Deque().ensureTotalCapacityPrecise	fn	fn ensureTotalCapacityPrecise(deque: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	deque.zig:65	unchecked here	If the current capacity is less than `new_capacity`, this function will modify the deque so that it can hold exactly `new_capacity` items.
+std.Deque().ensureUnusedCapacity	fn	fn ensureUnusedCapacity( deque: *Self, gpa: Allocator, additional_count: usize, ) Allocator.Error!void	deque.zig:104	unchecked here	Modify the deque so that it can hold at least `additional_count` **more** items.
+std.Deque().pushFront	fn	fn pushFront(deque: *Self, gpa: Allocator, item: T) error{OutOfMemory}!void	deque.zig:115	unchecked here	Add one item to the front of the deque.
+std.Deque().pushFrontBounded	fn	fn pushFrontBounded(deque: *Self, item: T) error{OutOfMemory}!void	deque.zig:126	unchecked here	Add one item to the front of the deque.
+std.Deque().pushFrontAssumeCapacity	fn	fn pushFrontAssumeCapacity(deque: *Self, item: T) void	deque.zig:136	unchecked here	Add one item to the front of the deque.
+std.Deque().pushBack	fn	fn pushBack(deque: *Self, gpa: Allocator, item: T) error{OutOfMemory}!void	deque.zig:149	unchecked here	Add one item to the back of the deque.
+std.Deque().pushBackBounded	fn	fn pushBackBounded(deque: *Self, item: T) error{OutOfMemory}!void	deque.zig:160	unchecked here	Add one item to the back of the deque.
+std.Deque().pushBackAssumeCapacity	fn	fn pushBackAssumeCapacity(deque: *Self, item: T) void	deque.zig:170	unchecked here	Add one item to the back of the deque.
+std.Deque().pushFrontSlice	fn	fn pushFrontSlice(deque: *Self, gpa: Allocator, items: []const T) error{OutOfMemory}!void	deque.zig:182	unchecked here	Add `items` to the front of the deque.
+std.Deque().pushFrontSliceBounded	fn	fn pushFrontSliceBounded(deque: *Self, items: []const T) error{OutOfMemory}!void	deque.zig:195	unchecked here	Add `items` to the front of the deque.
+std.Deque().pushFrontSliceAssumeCapacity	fn	fn pushFrontSliceAssumeCapacity(deque: *Self, items: []const T) void	deque.zig:207	unchecked here	Add `items` to the front of the deque.
+std.Deque().pushBackSlice	fn	fn pushBackSlice(deque: *Self, gpa: Allocator, items: []const T) error{OutOfMemory}!void	deque.zig:225	unchecked here	Add `items` to the back of the deque.
+std.Deque().pushBackSliceBounded	fn	fn pushBackSliceBounded(deque: *Self, items: []const T) error{OutOfMemory}!void	deque.zig:238	unchecked here	Add `items` to the back of the deque.
+std.Deque().pushBackSliceAssumeCapacity	fn	fn pushBackSliceAssumeCapacity(deque: *Self, items: []const T) void	deque.zig:250	unchecked here	Add `items` to the back of the deque.
+std.Deque().front	fn	fn front(deque: *const Self) ?T	deque.zig:263	unchecked here	Return the first item in the deque or null if empty.
+std.Deque().frontPtr	fn	fn frontPtr(deque: *const Self) ?*T	deque.zig:269	unchecked here	Return pointer to the first item in the deque or null if empty.
+std.Deque().back	fn	fn back(deque: *const Self) ?T	deque.zig:275	unchecked here	Return the last item in the deque or null if empty.
+std.Deque().backPtr	fn	fn backPtr(deque: *const Self) ?*T	deque.zig:281	unchecked here	Return the last item in the deque or null if empty.
+std.Deque().at	fn	fn at(deque: *const Self, index: usize) T	deque.zig:291	unchecked here	Return the item at the given index in the deque.
+std.Deque().atPtr	fn	fn atPtr(deque: *const Self, index: usize) *T	deque.zig:301	unchecked here	Return pointer to the item at the given index in the deque.
+std.Deque().popFront	fn	fn popFront(deque: *Self) ?T	deque.zig:307	unchecked here	Remove and return the first item in the deque or null if empty.
+std.Deque().popBack	fn	fn popBack(deque: *Self) ?T	deque.zig:316	unchecked here	Remove and return the last item in the deque or null if empty.
+std.Deque().Iterator	struct		deque.zig:322	unchecked here	
+std.Deque().Iterator.deque	field	*const Self	deque.zig:323	unchecked here	
+std.Deque().Iterator.index	field	usize	deque.zig:324	unchecked here	
+std.Deque().Iterator.peek	fn	fn peek(it: Iterator) ?T	deque.zig:326	unchecked here	
+std.Deque().Iterator.next	fn	fn next(it: *Iterator) ?T	deque.zig:330	unchecked here	
+std.Deque().Iterator.peekPtr	fn	fn peekPtr(it: Iterator) ?*T	deque.zig:336	unchecked here	
+std.Deque().Iterator.nextPtr	fn	fn nextPtr(it: *Iterator) ?*T	deque.zig:340	unchecked here	
+std.Deque().iterator	fn	fn iterator(deque: *const Self) Iterator	deque.zig:348	unchecked here	Iterates over all items in the deque in order from front to back.

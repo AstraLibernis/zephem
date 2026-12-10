@@ -1,0 +1,18 @@
+path	kind	signature	source	status	summary
+std.BufSet	struct	buf_set.BufSet	buf_set.zig:10	verified	A BufSet is a set of strings.
+std.BufSet.hash_map	field	BufSetHashMap	buf_set.zig:11	verified	
+std.BufSet.Iterator	alias	= std.hash_map.HashMap().KeyIterator	buf_set.zig:14	verified	
+std.BufSet.init	fn	fn init(a: Allocator) BufSet	buf_set.zig:19	verified	Create a BufSet using an allocator.
+std.BufSet.deinit	fn	fn deinit(self: *BufSet) void	buf_set.zig:24	verified	Free a BufSet along with all stored keys.
+std.BufSet.insert	fn	fn insert(self: *BufSet, value: []const u8) !void	buf_set.zig:36	verified	Insert an item into the BufSet.
+std.BufSet.contains	fn	fn contains(self: BufSet, value: []const u8) bool	buf_set.zig:47	verified	Check if the set contains an item matching the passed string
+std.BufSet.remove	fn	fn remove(self: *BufSet, value: []const u8) void	buf_set.zig:52	verified	Remove an item from the set.
+std.BufSet.count	fn	fn count(self: *const BufSet) usize	buf_set.zig:58	verified	Returns the number of items stored in the set
+std.BufSet.iterator	fn	fn iterator(self: *const BufSet) Iterator	buf_set.zig:64	verified	Returns an iterator over the items stored in the set.
+std.BufSet.allocator	fn	fn allocator(self: *const BufSet) Allocator	buf_set.zig:69	verified	Get the allocator used by this set
+std.BufSet.cloneWithAllocator	fn	fn cloneWithAllocator( self: *const BufSet, new_allocator: Allocator, ) Allocator.Error!BufSet	buf_set.zig:74	verified	Creates a copy of this BufSet, using a specified allocator.
+std.BufSet.clone	fn	fn clone(self: *const BufSet) Allocator.Error!BufSet	buf_set.zig:89	verified	Creates a copy of this BufSet, using the same allocator.
+std.BufSet.Iterator.len	resolved	usize		verified	
+std.BufSet.Iterator.metadata	resolved	[*]const hash_map.Custom([]const u8,void,hash_map.StringContext,80).Metadata		verified	
+std.BufSet.Iterator.items	resolved	[*][]const u8		verified	
+std.BufSet.Iterator.next	resolved	fn (*hash_map.Custom([]const u8,void,hash_map.StringContext,80).FieldIterator([]const u8)) ?*[]const u8		verified	

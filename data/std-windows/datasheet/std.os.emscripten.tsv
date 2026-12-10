@@ -1,0 +1,879 @@
+path	kind	signature	source	status	summary
+std.os.emscripten.FILE	alias	= std.c.FILE	os/emscripten.zig:12	verified	
+std.os.emscripten.PF	alias	= std.os.linux.PF	os/emscripten.zig:14	verified	
+std.os.emscripten.AF	alias	= std.os.linux.AF	os/emscripten.zig:15	verified	
+std.os.emscripten.CLOCK	alias	= std.os.linux.CLOCK	os/emscripten.zig:16	verified	
+std.os.emscripten.CPU_SETSIZE	const	128	os/emscripten.zig:18	verified	
+std.os.emscripten.cpu_set_t	const	[16]usize	os/emscripten.zig:19	verified	
+std.os.emscripten.cpu_count_t	const	u10	os/emscripten.zig:20	verified	
+std.os.emscripten.CPU_COUNT	fn	fn CPU_COUNT(set: cpu_set_t) cpu_count_t	os/emscripten.zig:22	verified	
+std.os.emscripten.E	enum	os.emscripten.E	os/emscripten.zig:30	verified	
+std.os.emscripten.E.SUCCESS	tag	@backingInt(wasi.errno_t.SUCCESS)	os/emscripten.zig:31	compiles here	
+std.os.emscripten.E.@"2BIG"	tag	@backingInt(wasi.errno_t.@"2BIG")	os/emscripten.zig:32	compiles here	
+std.os.emscripten.E.ACCES	tag	@backingInt(wasi.errno_t.ACCES)	os/emscripten.zig:33	compiles here	
+std.os.emscripten.E.ADDRINUSE	tag	@backingInt(wasi.errno_t.ADDRINUSE)	os/emscripten.zig:34	compiles here	
+std.os.emscripten.E.ADDRNOTAVAIL	tag	@backingInt(wasi.errno_t.ADDRNOTAVAIL)	os/emscripten.zig:35	compiles here	
+std.os.emscripten.E.AFNOSUPPORT	tag	@backingInt(wasi.errno_t.AFNOSUPPORT)	os/emscripten.zig:36	compiles here	
+std.os.emscripten.E.AGAIN	tag	@backingInt(wasi.errno_t.AGAIN)	os/emscripten.zig:38	compiles here	This is also the error code used for `WOULDBLOCK`.
+std.os.emscripten.E.ALREADY	tag	@backingInt(wasi.errno_t.ALREADY)	os/emscripten.zig:39	compiles here	
+std.os.emscripten.E.BADF	tag	@backingInt(wasi.errno_t.BADF)	os/emscripten.zig:40	compiles here	
+std.os.emscripten.E.BADMSG	tag	@backingInt(wasi.errno_t.BADMSG)	os/emscripten.zig:41	compiles here	
+std.os.emscripten.E.BUSY	tag	@backingInt(wasi.errno_t.BUSY)	os/emscripten.zig:42	compiles here	
+std.os.emscripten.E.CANCELED	tag	@backingInt(wasi.errno_t.CANCELED)	os/emscripten.zig:43	compiles here	
+std.os.emscripten.E.CHILD	tag	@backingInt(wasi.errno_t.CHILD)	os/emscripten.zig:44	compiles here	
+std.os.emscripten.E.CONNABORTED	tag	@backingInt(wasi.errno_t.CONNABORTED)	os/emscripten.zig:45	compiles here	
+std.os.emscripten.E.CONNREFUSED	tag	@backingInt(wasi.errno_t.CONNREFUSED)	os/emscripten.zig:46	compiles here	
+std.os.emscripten.E.CONNRESET	tag	@backingInt(wasi.errno_t.CONNRESET)	os/emscripten.zig:47	compiles here	
+std.os.emscripten.E.DEADLK	tag	@backingInt(wasi.errno_t.DEADLK)	os/emscripten.zig:48	compiles here	
+std.os.emscripten.E.DESTADDRREQ	tag	@backingInt(wasi.errno_t.DESTADDRREQ)	os/emscripten.zig:49	compiles here	
+std.os.emscripten.E.DOM	tag	@backingInt(wasi.errno_t.DOM)	os/emscripten.zig:50	compiles here	
+std.os.emscripten.E.DQUOT	tag	@backingInt(wasi.errno_t.DQUOT)	os/emscripten.zig:51	compiles here	
+std.os.emscripten.E.EXIST	tag	@backingInt(wasi.errno_t.EXIST)	os/emscripten.zig:52	compiles here	
+std.os.emscripten.E.FAULT	tag	@backingInt(wasi.errno_t.FAULT)	os/emscripten.zig:53	compiles here	
+std.os.emscripten.E.FBIG	tag	@backingInt(wasi.errno_t.FBIG)	os/emscripten.zig:54	compiles here	
+std.os.emscripten.E.HOSTUNREACH	tag	@backingInt(wasi.errno_t.HOSTUNREACH)	os/emscripten.zig:55	compiles here	
+std.os.emscripten.E.IDRM	tag	@backingInt(wasi.errno_t.IDRM)	os/emscripten.zig:56	compiles here	
+std.os.emscripten.E.ILSEQ	tag	@backingInt(wasi.errno_t.ILSEQ)	os/emscripten.zig:57	compiles here	
+std.os.emscripten.E.INPROGRESS	tag	@backingInt(wasi.errno_t.INPROGRESS)	os/emscripten.zig:58	compiles here	
+std.os.emscripten.E.INTR	tag	@backingInt(wasi.errno_t.INTR)	os/emscripten.zig:59	compiles here	
+std.os.emscripten.E.INVAL	tag	@backingInt(wasi.errno_t.INVAL)	os/emscripten.zig:60	compiles here	
+std.os.emscripten.E.IO	tag	@backingInt(wasi.errno_t.IO)	os/emscripten.zig:61	compiles here	
+std.os.emscripten.E.ISCONN	tag	@backingInt(wasi.errno_t.ISCONN)	os/emscripten.zig:62	compiles here	
+std.os.emscripten.E.ISDIR	tag	@backingInt(wasi.errno_t.ISDIR)	os/emscripten.zig:63	compiles here	
+std.os.emscripten.E.LOOP	tag	@backingInt(wasi.errno_t.LOOP)	os/emscripten.zig:64	compiles here	
+std.os.emscripten.E.MFILE	tag	@backingInt(wasi.errno_t.MFILE)	os/emscripten.zig:65	compiles here	
+std.os.emscripten.E.MLINK	tag	@backingInt(wasi.errno_t.MLINK)	os/emscripten.zig:66	compiles here	
+std.os.emscripten.E.MSGSIZE	tag	@backingInt(wasi.errno_t.MSGSIZE)	os/emscripten.zig:67	compiles here	
+std.os.emscripten.E.MULTIHOP	tag	@backingInt(wasi.errno_t.MULTIHOP)	os/emscripten.zig:68	compiles here	
+std.os.emscripten.E.NAMETOOLONG	tag	@backingInt(wasi.errno_t.NAMETOOLONG)	os/emscripten.zig:69	compiles here	
+std.os.emscripten.E.NETDOWN	tag	@backingInt(wasi.errno_t.NETDOWN)	os/emscripten.zig:70	compiles here	
+std.os.emscripten.E.NETRESET	tag	@backingInt(wasi.errno_t.NETRESET)	os/emscripten.zig:71	compiles here	
+std.os.emscripten.E.NETUNREACH	tag	@backingInt(wasi.errno_t.NETUNREACH)	os/emscripten.zig:72	compiles here	
+std.os.emscripten.E.NFILE	tag	@backingInt(wasi.errno_t.NFILE)	os/emscripten.zig:73	compiles here	
+std.os.emscripten.E.NOBUFS	tag	@backingInt(wasi.errno_t.NOBUFS)	os/emscripten.zig:74	compiles here	
+std.os.emscripten.E.NODEV	tag	@backingInt(wasi.errno_t.NODEV)	os/emscripten.zig:75	compiles here	
+std.os.emscripten.E.NOENT	tag	@backingInt(wasi.errno_t.NOENT)	os/emscripten.zig:76	compiles here	
+std.os.emscripten.E.NOEXEC	tag	@backingInt(wasi.errno_t.NOEXEC)	os/emscripten.zig:77	compiles here	
+std.os.emscripten.E.NOLCK	tag	@backingInt(wasi.errno_t.NOLCK)	os/emscripten.zig:78	compiles here	
+std.os.emscripten.E.NOLINK	tag	@backingInt(wasi.errno_t.NOLINK)	os/emscripten.zig:79	compiles here	
+std.os.emscripten.E.NOMEM	tag	@backingInt(wasi.errno_t.NOMEM)	os/emscripten.zig:80	compiles here	
+std.os.emscripten.E.NOMSG	tag	@backingInt(wasi.errno_t.NOMSG)	os/emscripten.zig:81	compiles here	
+std.os.emscripten.E.NOPROTOOPT	tag	@backingInt(wasi.errno_t.NOPROTOOPT)	os/emscripten.zig:82	compiles here	
+std.os.emscripten.E.NOSPC	tag	@backingInt(wasi.errno_t.NOSPC)	os/emscripten.zig:83	compiles here	
+std.os.emscripten.E.NOSYS	tag	@backingInt(wasi.errno_t.NOSYS)	os/emscripten.zig:84	compiles here	
+std.os.emscripten.E.NOTCONN	tag	@backingInt(wasi.errno_t.NOTCONN)	os/emscripten.zig:85	compiles here	
+std.os.emscripten.E.NOTDIR	tag	@backingInt(wasi.errno_t.NOTDIR)	os/emscripten.zig:86	compiles here	
+std.os.emscripten.E.NOTEMPTY	tag	@backingInt(wasi.errno_t.NOTEMPTY)	os/emscripten.zig:87	compiles here	
+std.os.emscripten.E.NOTRECOVERABLE	tag	@backingInt(wasi.errno_t.NOTRECOVERABLE)	os/emscripten.zig:88	compiles here	
+std.os.emscripten.E.NOTSOCK	tag	@backingInt(wasi.errno_t.NOTSOCK)	os/emscripten.zig:89	compiles here	
+std.os.emscripten.E.OPNOTSUPP	tag	@backingInt(wasi.errno_t.OPNOTSUPP)	os/emscripten.zig:91	compiles here	This is also the code used for `NOTSUP`.
+std.os.emscripten.E.NOTTY	tag	@backingInt(wasi.errno_t.NOTTY)	os/emscripten.zig:92	compiles here	
+std.os.emscripten.E.NXIO	tag	@backingInt(wasi.errno_t.NXIO)	os/emscripten.zig:93	compiles here	
+std.os.emscripten.E.OVERFLOW	tag	@backingInt(wasi.errno_t.OVERFLOW)	os/emscripten.zig:94	compiles here	
+std.os.emscripten.E.OWNERDEAD	tag	@backingInt(wasi.errno_t.OWNERDEAD)	os/emscripten.zig:95	compiles here	
+std.os.emscripten.E.PERM	tag	@backingInt(wasi.errno_t.PERM)	os/emscripten.zig:96	compiles here	
+std.os.emscripten.E.PIPE	tag	@backingInt(wasi.errno_t.PIPE)	os/emscripten.zig:97	compiles here	
+std.os.emscripten.E.PROTO	tag	@backingInt(wasi.errno_t.PROTO)	os/emscripten.zig:98	compiles here	
+std.os.emscripten.E.PROTONOSUPPORT	tag	@backingInt(wasi.errno_t.PROTONOSUPPORT)	os/emscripten.zig:99	compiles here	
+std.os.emscripten.E.PROTOTYPE	tag	@backingInt(wasi.errno_t.PROTOTYPE)	os/emscripten.zig:100	compiles here	
+std.os.emscripten.E.RANGE	tag	@backingInt(wasi.errno_t.RANGE)	os/emscripten.zig:101	compiles here	
+std.os.emscripten.E.ROFS	tag	@backingInt(wasi.errno_t.ROFS)	os/emscripten.zig:102	compiles here	
+std.os.emscripten.E.SPIPE	tag	@backingInt(wasi.errno_t.SPIPE)	os/emscripten.zig:103	compiles here	
+std.os.emscripten.E.SRCH	tag	@backingInt(wasi.errno_t.SRCH)	os/emscripten.zig:104	compiles here	
+std.os.emscripten.E.STALE	tag	@backingInt(wasi.errno_t.STALE)	os/emscripten.zig:105	compiles here	
+std.os.emscripten.E.TIMEDOUT	tag	@backingInt(wasi.errno_t.TIMEDOUT)	os/emscripten.zig:106	compiles here	
+std.os.emscripten.E.TXTBSY	tag	@backingInt(wasi.errno_t.TXTBSY)	os/emscripten.zig:107	compiles here	
+std.os.emscripten.E.XDEV	tag	@backingInt(wasi.errno_t.XDEV)	os/emscripten.zig:108	compiles here	
+std.os.emscripten.E.NOTCAPABLE	tag	@backingInt(wasi.errno_t.NOTCAPABLE)	os/emscripten.zig:109	compiles here	
+std.os.emscripten.E.ENOSTR	tag	100	os/emscripten.zig:111	compiles here	
+std.os.emscripten.E.EBFONT	tag	101	os/emscripten.zig:112	compiles here	
+std.os.emscripten.E.EBADSLT	tag	102	os/emscripten.zig:113	compiles here	
+std.os.emscripten.E.EBADRQC	tag	103	os/emscripten.zig:114	compiles here	
+std.os.emscripten.E.ENOANO	tag	104	os/emscripten.zig:115	compiles here	
+std.os.emscripten.E.ENOTBLK	tag	105	os/emscripten.zig:116	compiles here	
+std.os.emscripten.E.ECHRNG	tag	106	os/emscripten.zig:117	compiles here	
+std.os.emscripten.E.EL3HLT	tag	107	os/emscripten.zig:118	compiles here	
+std.os.emscripten.E.EL3RST	tag	108	os/emscripten.zig:119	compiles here	
+std.os.emscripten.E.ELNRNG	tag	109	os/emscripten.zig:120	compiles here	
+std.os.emscripten.E.EUNATCH	tag	110	os/emscripten.zig:121	compiles here	
+std.os.emscripten.E.ENOCSI	tag	111	os/emscripten.zig:122	compiles here	
+std.os.emscripten.E.EL2HLT	tag	112	os/emscripten.zig:123	compiles here	
+std.os.emscripten.E.EBADE	tag	113	os/emscripten.zig:124	compiles here	
+std.os.emscripten.E.EBADR	tag	114	os/emscripten.zig:125	compiles here	
+std.os.emscripten.E.EXFULL	tag	115	os/emscripten.zig:126	compiles here	
+std.os.emscripten.E.ENODATA	tag	116	os/emscripten.zig:127	compiles here	
+std.os.emscripten.E.ETIME	tag	117	os/emscripten.zig:128	compiles here	
+std.os.emscripten.E.ENOSR	tag	118	os/emscripten.zig:129	compiles here	
+std.os.emscripten.E.ENONET	tag	119	os/emscripten.zig:130	compiles here	
+std.os.emscripten.E.ENOPKG	tag	120	os/emscripten.zig:131	compiles here	
+std.os.emscripten.E.EREMOTE	tag	121	os/emscripten.zig:132	compiles here	
+std.os.emscripten.E.EADV	tag	122	os/emscripten.zig:133	compiles here	
+std.os.emscripten.E.ESRMNT	tag	123	os/emscripten.zig:134	compiles here	
+std.os.emscripten.E.ECOMM	tag	124	os/emscripten.zig:135	compiles here	
+std.os.emscripten.E.EDOTDOT	tag	125	os/emscripten.zig:136	compiles here	
+std.os.emscripten.E.ENOTUNIQ	tag	126	os/emscripten.zig:137	compiles here	
+std.os.emscripten.E.EBADFD	tag	127	os/emscripten.zig:138	compiles here	
+std.os.emscripten.E.EREMCHG	tag	128	os/emscripten.zig:139	compiles here	
+std.os.emscripten.E.ELIBACC	tag	129	os/emscripten.zig:140	compiles here	
+std.os.emscripten.E.ELIBBAD	tag	130	os/emscripten.zig:141	compiles here	
+std.os.emscripten.E.ELIBSCN	tag	131	os/emscripten.zig:142	compiles here	
+std.os.emscripten.E.ELIBMAX	tag	132	os/emscripten.zig:143	compiles here	
+std.os.emscripten.E.ELIBEXEC	tag	133	os/emscripten.zig:144	compiles here	
+std.os.emscripten.E.ERESTART	tag	134	os/emscripten.zig:145	compiles here	
+std.os.emscripten.E.ESTRPIPE	tag	135	os/emscripten.zig:146	compiles here	
+std.os.emscripten.E.EUSERS	tag	136	os/emscripten.zig:147	compiles here	
+std.os.emscripten.E.ESOCKTNOSUPPORT	tag	137	os/emscripten.zig:148	compiles here	
+std.os.emscripten.E.EOPNOTSUPP	tag	138	os/emscripten.zig:149	compiles here	
+std.os.emscripten.E.EPFNOSUPPORT	tag	139	os/emscripten.zig:150	compiles here	
+std.os.emscripten.E.ESHUTDOWN	tag	140	os/emscripten.zig:151	compiles here	
+std.os.emscripten.E.ETOOMANYREFS	tag	141	os/emscripten.zig:152	compiles here	
+std.os.emscripten.E.EHOSTDOWN	tag	142	os/emscripten.zig:153	compiles here	
+std.os.emscripten.E.EUCLEAN	tag	143	os/emscripten.zig:154	compiles here	
+std.os.emscripten.E.ENOTNAM	tag	144	os/emscripten.zig:155	compiles here	
+std.os.emscripten.E.ENAVAIL	tag	145	os/emscripten.zig:156	compiles here	
+std.os.emscripten.E.EISNAM	tag	146	os/emscripten.zig:157	compiles here	
+std.os.emscripten.E.EREMOTEIO	tag	147	os/emscripten.zig:158	compiles here	
+std.os.emscripten.E.ENOMEDIUM	tag	148	os/emscripten.zig:159	compiles here	
+std.os.emscripten.E.EMEDIUMTYPE	tag	149	os/emscripten.zig:160	compiles here	
+std.os.emscripten.E.ENOKEY	tag	150	os/emscripten.zig:161	compiles here	
+std.os.emscripten.E.EKEYEXPIRED	tag	151	os/emscripten.zig:162	compiles here	
+std.os.emscripten.E.EKEYREVOKED	tag	152	os/emscripten.zig:163	compiles here	
+std.os.emscripten.E.EKEYREJECTED	tag	153	os/emscripten.zig:164	compiles here	
+std.os.emscripten.E.ERFKILL	tag	154	os/emscripten.zig:165	compiles here	
+std.os.emscripten.E.EHWPOISON	tag	155	os/emscripten.zig:166	compiles here	
+std.os.emscripten.E.EL2NSYNC	tag	156	os/emscripten.zig:167	compiles here	
+std.os.emscripten.E._	tag		os/emscripten.zig:168	compiles here	
+std.os.emscripten.F	struct	os.emscripten.F	os/emscripten.zig:171	verified	
+std.os.emscripten.F.DUPFD	const	0	os/emscripten.zig:172	verified	
+std.os.emscripten.F.GETFD	const	1	os/emscripten.zig:173	verified	
+std.os.emscripten.F.SETFD	const	2	os/emscripten.zig:174	verified	
+std.os.emscripten.F.GETFL	const	3	os/emscripten.zig:175	verified	
+std.os.emscripten.F.SETFL	const	4	os/emscripten.zig:176	verified	
+std.os.emscripten.F.SETOWN	const	8	os/emscripten.zig:177	verified	
+std.os.emscripten.F.GETOWN	const	9	os/emscripten.zig:178	verified	
+std.os.emscripten.F.SETSIG	const	10	os/emscripten.zig:179	verified	
+std.os.emscripten.F.GETSIG	const	11	os/emscripten.zig:180	verified	
+std.os.emscripten.F.GETLK	const	12	os/emscripten.zig:181	verified	
+std.os.emscripten.F.SETLK	const	13	os/emscripten.zig:182	verified	
+std.os.emscripten.F.SETLKW	const	14	os/emscripten.zig:183	verified	
+std.os.emscripten.F.SETOWN_EX	const	15	os/emscripten.zig:184	verified	
+std.os.emscripten.F.GETOWN_EX	const	16	os/emscripten.zig:185	verified	
+std.os.emscripten.F.GETOWNER_UIDS	const	17	os/emscripten.zig:186	verified	
+std.os.emscripten.F.RDLCK	const	0	os/emscripten.zig:188	verified	
+std.os.emscripten.F.WRLCK	const	1	os/emscripten.zig:189	verified	
+std.os.emscripten.F.UNLCK	const	2	os/emscripten.zig:190	verified	
+std.os.emscripten.FD_CLOEXEC	const	1	os/emscripten.zig:193	verified	
+std.os.emscripten.F_OK	const	0	os/emscripten.zig:195	verified	
+std.os.emscripten.X_OK	const	1	os/emscripten.zig:196	verified	
+std.os.emscripten.W_OK	const	2	os/emscripten.zig:197	verified	
+std.os.emscripten.R_OK	const	4	os/emscripten.zig:198	verified	
+std.os.emscripten.W	struct	os.emscripten.W	os/emscripten.zig:200	verified	
+std.os.emscripten.W.NOHANG	const	1	os/emscripten.zig:201	verified	
+std.os.emscripten.W.UNTRACED	const	2	os/emscripten.zig:202	verified	
+std.os.emscripten.W.STOPPED	const	2	os/emscripten.zig:203	verified	
+std.os.emscripten.W.EXITED	const	4	os/emscripten.zig:204	verified	
+std.os.emscripten.W.CONTINUED	const	8	os/emscripten.zig:205	verified	
+std.os.emscripten.W.NOWAIT	const	16777216	os/emscripten.zig:206	verified	
+std.os.emscripten.W.EXITSTATUS	fn	fn EXITSTATUS(s: u32) u8	os/emscripten.zig:208	verified	
+std.os.emscripten.W.TERMSIG	fn	fn TERMSIG(s: u32) SIG	os/emscripten.zig:211	verified	
+std.os.emscripten.W.STOPSIG	fn	fn STOPSIG(s: u32) SIG	os/emscripten.zig:214	verified	
+std.os.emscripten.W.IFEXITED	fn	fn IFEXITED(s: u32) bool	os/emscripten.zig:217	verified	
+std.os.emscripten.W.IFSTOPPED	fn	fn IFSTOPPED(s: u32) bool	os/emscripten.zig:220	verified	
+std.os.emscripten.W.IFSIGNALED	fn	fn IFSIGNALED(s: u32) bool	os/emscripten.zig:223	verified	
+std.os.emscripten.Flock	struct	os.emscripten.Flock	os/emscripten.zig:228	verified	
+std.os.emscripten.Flock.type	field	i16	os/emscripten.zig:229	compiles here	
+std.os.emscripten.Flock.whence	field	i16	os/emscripten.zig:230	verified	
+std.os.emscripten.Flock.start	field	off_t	os/emscripten.zig:231	verified	
+std.os.emscripten.Flock.len	field	off_t	os/emscripten.zig:232	verified	
+std.os.emscripten.Flock.pid	field	pid_t	os/emscripten.zig:233	verified	
+std.os.emscripten.IFNAMESIZE	const	16	os/emscripten.zig:236	verified	
+std.os.emscripten.NAME_MAX	const	255	os/emscripten.zig:238	verified	
+std.os.emscripten.PATH_MAX	const	4096	os/emscripten.zig:239	verified	
+std.os.emscripten.IOV_MAX	const	1024	os/emscripten.zig:240	verified	
+std.os.emscripten.IPPORT_RESERVED	const	1024	os/emscripten.zig:242	verified	
+std.os.emscripten.IPPROTO	alias	= std.os.linux.IPPROTO	os/emscripten.zig:244	verified	
+std.os.emscripten.LOCK	struct	os.emscripten.LOCK	os/emscripten.zig:246	verified	
+std.os.emscripten.LOCK.SH	const	1	os/emscripten.zig:247	verified	
+std.os.emscripten.LOCK.EX	const	2	os/emscripten.zig:248	verified	
+std.os.emscripten.LOCK.NB	const	4	os/emscripten.zig:249	verified	
+std.os.emscripten.LOCK.UN	const	8	os/emscripten.zig:250	verified	
+std.os.emscripten.MADV	struct	os.emscripten.MADV	os/emscripten.zig:253	verified	
+std.os.emscripten.MADV.NORMAL	const	0	os/emscripten.zig:254	verified	
+std.os.emscripten.MADV.RANDOM	const	1	os/emscripten.zig:255	verified	
+std.os.emscripten.MADV.SEQUENTIAL	const	2	os/emscripten.zig:256	verified	
+std.os.emscripten.MADV.WILLNEED	const	3	os/emscripten.zig:257	verified	
+std.os.emscripten.MADV.DONTNEED	const	4	os/emscripten.zig:258	verified	
+std.os.emscripten.MADV.FREE	const	8	os/emscripten.zig:259	verified	
+std.os.emscripten.MADV.REMOVE	const	9	os/emscripten.zig:260	verified	
+std.os.emscripten.MADV.DONTFORK	const	10	os/emscripten.zig:261	verified	
+std.os.emscripten.MADV.DOFORK	const	11	os/emscripten.zig:262	verified	
+std.os.emscripten.MADV.MERGEABLE	const	12	os/emscripten.zig:263	verified	
+std.os.emscripten.MADV.UNMERGEABLE	const	13	os/emscripten.zig:264	verified	
+std.os.emscripten.MADV.HUGEPAGE	const	14	os/emscripten.zig:265	verified	
+std.os.emscripten.MADV.NOHUGEPAGE	const	15	os/emscripten.zig:266	verified	
+std.os.emscripten.MADV.DONTDUMP	const	16	os/emscripten.zig:267	verified	
+std.os.emscripten.MADV.DODUMP	const	17	os/emscripten.zig:268	verified	
+std.os.emscripten.MADV.WIPEONFORK	const	18	os/emscripten.zig:269	verified	
+std.os.emscripten.MADV.KEEPONFORK	const	19	os/emscripten.zig:270	verified	
+std.os.emscripten.MADV.COLD	const	20	os/emscripten.zig:271	verified	
+std.os.emscripten.MADV.PAGEOUT	const	21	os/emscripten.zig:272	verified	
+std.os.emscripten.MADV.HWPOISON	const	100	os/emscripten.zig:273	verified	
+std.os.emscripten.MADV.SOFT_OFFLINE	const	101	os/emscripten.zig:274	verified	
+std.os.emscripten.MSF	struct	os.emscripten.MSF	os/emscripten.zig:277	verified	
+std.os.emscripten.MSF.ASYNC	const	1	os/emscripten.zig:278	verified	
+std.os.emscripten.MSF.INVALIDATE	const	2	os/emscripten.zig:279	verified	
+std.os.emscripten.MSF.SYNC	const	4	os/emscripten.zig:280	verified	
+std.os.emscripten.MSG	struct	os.emscripten.MSG	os/emscripten.zig:283	verified	
+std.os.emscripten.MSG.OOB	const	1	os/emscripten.zig:284	verified	
+std.os.emscripten.MSG.PEEK	const	2	os/emscripten.zig:285	verified	
+std.os.emscripten.MSG.DONTROUTE	const	4	os/emscripten.zig:286	verified	
+std.os.emscripten.MSG.CTRUNC	const	8	os/emscripten.zig:287	verified	
+std.os.emscripten.MSG.PROXY	const	16	os/emscripten.zig:288	verified	
+std.os.emscripten.MSG.TRUNC	const	32	os/emscripten.zig:289	verified	
+std.os.emscripten.MSG.DONTWAIT	const	64	os/emscripten.zig:290	verified	
+std.os.emscripten.MSG.EOR	const	128	os/emscripten.zig:291	verified	
+std.os.emscripten.MSG.WAITALL	const	256	os/emscripten.zig:292	verified	
+std.os.emscripten.MSG.FIN	const	512	os/emscripten.zig:293	verified	
+std.os.emscripten.MSG.SYN	const	1024	os/emscripten.zig:294	verified	
+std.os.emscripten.MSG.CONFIRM	const	2048	os/emscripten.zig:295	verified	
+std.os.emscripten.MSG.RST	const	4096	os/emscripten.zig:296	verified	
+std.os.emscripten.MSG.ERRQUEUE	const	8192	os/emscripten.zig:297	verified	
+std.os.emscripten.MSG.NOSIGNAL	const	16384	os/emscripten.zig:298	verified	
+std.os.emscripten.MSG.MORE	const	32768	os/emscripten.zig:299	verified	
+std.os.emscripten.MSG.WAITFORONE	const	65536	os/emscripten.zig:300	verified	
+std.os.emscripten.MSG.BATCH	const	262144	os/emscripten.zig:301	verified	
+std.os.emscripten.MSG.ZEROCOPY	const	67108864	os/emscripten.zig:302	verified	
+std.os.emscripten.MSG.FASTOPEN	const	536870912	os/emscripten.zig:303	verified	
+std.os.emscripten.MSG.CMSG_CLOEXEC	const	1073741824	os/emscripten.zig:304	verified	
+std.os.emscripten.POLL	struct	os.emscripten.POLL	os/emscripten.zig:307	verified	
+std.os.emscripten.POLL.IN	const	1	os/emscripten.zig:308	verified	
+std.os.emscripten.POLL.PRI	const	2	os/emscripten.zig:309	verified	
+std.os.emscripten.POLL.OUT	const	4	os/emscripten.zig:310	verified	
+std.os.emscripten.POLL.ERR	const	8	os/emscripten.zig:311	verified	
+std.os.emscripten.POLL.HUP	const	16	os/emscripten.zig:312	verified	
+std.os.emscripten.POLL.NVAL	const	32	os/emscripten.zig:313	verified	
+std.os.emscripten.POLL.RDNORM	const	64	os/emscripten.zig:314	verified	
+std.os.emscripten.POLL.RDBAND	const	128	os/emscripten.zig:315	verified	
+std.os.emscripten.PROT	struct	os.emscripten.PROT	os/emscripten.zig:318	verified	
+std.os.emscripten.PROT.READ	field	bool	os/emscripten.zig:319	verified	
+std.os.emscripten.PROT.WRITE	field	bool	os/emscripten.zig:320	verified	
+std.os.emscripten.PROT.EXEC	field	bool	os/emscripten.zig:321	verified	
+std.os.emscripten.PROT._	field	u21	os/emscripten.zig:322	verified	
+std.os.emscripten.PROT.GROWSDOWN	field	bool	os/emscripten.zig:323	verified	
+std.os.emscripten.PROT.GROWSUP	field	bool	os/emscripten.zig:324	verified	
+std.os.emscripten.PROT.__	field	u6	os/emscripten.zig:325	verified	
+std.os.emscripten.rlim_t	alias	= u64	os/emscripten.zig:328	verified	
+std.os.emscripten.RLIM	struct	os.emscripten.RLIM	os/emscripten.zig:330	verified	
+std.os.emscripten.RLIM.INFINITY	const	18446744073709551615	os/emscripten.zig:331	verified	
+std.os.emscripten.RLIM.SAVED_MAX	alias	= std.os.emscripten.RLIM.INFINITY	os/emscripten.zig:333	verified	
+std.os.emscripten.RLIM.SAVED_CUR	alias	= std.os.emscripten.RLIM.INFINITY	os/emscripten.zig:334	verified	
+std.os.emscripten.rlimit	alias	= std.c.rlimit	os/emscripten.zig:337	verified	
+std.os.emscripten.rlimit_resource	enum	os.emscripten.rlimit_resource	os/emscripten.zig:339	verified	
+std.os.emscripten.rlimit_resource.CPU	tag		os/emscripten.zig:340	compiles here	
+std.os.emscripten.rlimit_resource.FSIZE	tag		os/emscripten.zig:341	compiles here	
+std.os.emscripten.rlimit_resource.DATA	tag		os/emscripten.zig:342	compiles here	
+std.os.emscripten.rlimit_resource.STACK	tag		os/emscripten.zig:343	compiles here	
+std.os.emscripten.rlimit_resource.CORE	tag		os/emscripten.zig:344	compiles here	
+std.os.emscripten.rlimit_resource.RSS	tag		os/emscripten.zig:345	compiles here	
+std.os.emscripten.rlimit_resource.NPROC	tag		os/emscripten.zig:346	compiles here	
+std.os.emscripten.rlimit_resource.NOFILE	tag		os/emscripten.zig:347	compiles here	
+std.os.emscripten.rlimit_resource.MEMLOCK	tag		os/emscripten.zig:348	compiles here	
+std.os.emscripten.rlimit_resource.AS	tag		os/emscripten.zig:349	compiles here	
+std.os.emscripten.rlimit_resource.LOCKS	tag		os/emscripten.zig:350	compiles here	
+std.os.emscripten.rlimit_resource.SIGPENDING	tag		os/emscripten.zig:351	compiles here	
+std.os.emscripten.rlimit_resource.MSGQUEUE	tag		os/emscripten.zig:352	compiles here	
+std.os.emscripten.rlimit_resource.NICE	tag		os/emscripten.zig:353	compiles here	
+std.os.emscripten.rlimit_resource.RTPRIO	tag		os/emscripten.zig:354	compiles here	
+std.os.emscripten.rlimit_resource.RTTIME	tag		os/emscripten.zig:355	compiles here	
+std.os.emscripten.rlimit_resource._	tag		os/emscripten.zig:356	compiles here	
+std.os.emscripten.rusage	struct	os.emscripten.rusage	os/emscripten.zig:359	verified	
+std.os.emscripten.rusage.utime	field	timeval	os/emscripten.zig:360	verified	
+std.os.emscripten.rusage.stime	field	timeval	os/emscripten.zig:361	verified	
+std.os.emscripten.rusage.maxrss	field	isize	os/emscripten.zig:362	verified	
+std.os.emscripten.rusage.ixrss	field	isize	os/emscripten.zig:363	verified	
+std.os.emscripten.rusage.idrss	field	isize	os/emscripten.zig:364	verified	
+std.os.emscripten.rusage.isrss	field	isize	os/emscripten.zig:365	verified	
+std.os.emscripten.rusage.minflt	field	isize	os/emscripten.zig:366	verified	
+std.os.emscripten.rusage.majflt	field	isize	os/emscripten.zig:367	verified	
+std.os.emscripten.rusage.nswap	field	isize	os/emscripten.zig:368	verified	
+std.os.emscripten.rusage.inblock	field	isize	os/emscripten.zig:369	verified	
+std.os.emscripten.rusage.oublock	field	isize	os/emscripten.zig:370	verified	
+std.os.emscripten.rusage.msgsnd	field	isize	os/emscripten.zig:371	verified	
+std.os.emscripten.rusage.msgrcv	field	isize	os/emscripten.zig:372	verified	
+std.os.emscripten.rusage.nsignals	field	isize	os/emscripten.zig:373	verified	
+std.os.emscripten.rusage.nvcsw	field	isize	os/emscripten.zig:374	verified	
+std.os.emscripten.rusage.nivcsw	field	isize	os/emscripten.zig:375	verified	
+std.os.emscripten.rusage.__reserved	field	[16]isize	os/emscripten.zig:376	verified	
+std.os.emscripten.rusage.SELF	const	0	os/emscripten.zig:378	verified	
+std.os.emscripten.rusage.CHILDREN	const	-1	os/emscripten.zig:379	verified	
+std.os.emscripten.rusage.THREAD	const	1	os/emscripten.zig:380	verified	
+std.os.emscripten.timeval	struct	os.emscripten.timeval	os/emscripten.zig:383	verified	
+std.os.emscripten.timeval.sec	field	i64	os/emscripten.zig:384	verified	
+std.os.emscripten.timeval.usec	field	i32	os/emscripten.zig:385	verified	
+std.os.emscripten.S	struct	os.emscripten.S	os/emscripten.zig:388	verified	
+std.os.emscripten.S.IFMT	const	61440	os/emscripten.zig:389	verified	
+std.os.emscripten.S.IFDIR	const	16384	os/emscripten.zig:391	verified	
+std.os.emscripten.S.IFCHR	const	8192	os/emscripten.zig:392	verified	
+std.os.emscripten.S.IFBLK	const	24576	os/emscripten.zig:393	verified	
+std.os.emscripten.S.IFREG	const	32768	os/emscripten.zig:394	verified	
+std.os.emscripten.S.IFIFO	const	4096	os/emscripten.zig:395	verified	
+std.os.emscripten.S.IFLNK	const	40960	os/emscripten.zig:396	verified	
+std.os.emscripten.S.IFSOCK	const	49152	os/emscripten.zig:397	verified	
+std.os.emscripten.S.ISUID	const	2048	os/emscripten.zig:399	verified	
+std.os.emscripten.S.ISGID	const	1024	os/emscripten.zig:400	verified	
+std.os.emscripten.S.ISVTX	const	512	os/emscripten.zig:401	verified	
+std.os.emscripten.S.IRUSR	const	256	os/emscripten.zig:402	verified	
+std.os.emscripten.S.IWUSR	const	128	os/emscripten.zig:403	verified	
+std.os.emscripten.S.IXUSR	const	64	os/emscripten.zig:404	verified	
+std.os.emscripten.S.IRWXU	const	448	os/emscripten.zig:405	verified	
+std.os.emscripten.S.IRGRP	const	32	os/emscripten.zig:406	verified	
+std.os.emscripten.S.IWGRP	const	16	os/emscripten.zig:407	verified	
+std.os.emscripten.S.IXGRP	const	8	os/emscripten.zig:408	verified	
+std.os.emscripten.S.IRWXG	const	56	os/emscripten.zig:409	verified	
+std.os.emscripten.S.IROTH	const	4	os/emscripten.zig:410	verified	
+std.os.emscripten.S.IWOTH	const	2	os/emscripten.zig:411	verified	
+std.os.emscripten.S.IXOTH	const	1	os/emscripten.zig:412	verified	
+std.os.emscripten.S.IRWXO	const	7	os/emscripten.zig:413	verified	
+std.os.emscripten.S.ISREG	fn	fn ISREG(m: mode_t) bool	os/emscripten.zig:415	verified	
+std.os.emscripten.S.ISDIR	fn	fn ISDIR(m: mode_t) bool	os/emscripten.zig:419	verified	
+std.os.emscripten.S.ISCHR	fn	fn ISCHR(m: mode_t) bool	os/emscripten.zig:423	verified	
+std.os.emscripten.S.ISBLK	fn	fn ISBLK(m: mode_t) bool	os/emscripten.zig:427	verified	
+std.os.emscripten.S.ISFIFO	fn	fn ISFIFO(m: mode_t) bool	os/emscripten.zig:431	verified	
+std.os.emscripten.S.ISLNK	fn	fn ISLNK(m: mode_t) bool	os/emscripten.zig:435	verified	
+std.os.emscripten.S.ISSOCK	fn	fn ISSOCK(m: mode_t) bool	os/emscripten.zig:439	verified	
+std.os.emscripten.SA	struct	os.emscripten.SA	os/emscripten.zig:444	verified	
+std.os.emscripten.SA.NOCLDSTOP	const	1	os/emscripten.zig:445	verified	
+std.os.emscripten.SA.NOCLDWAIT	const	2	os/emscripten.zig:446	verified	
+std.os.emscripten.SA.SIGINFO	const	4	os/emscripten.zig:447	verified	
+std.os.emscripten.SA.RESTART	const	268435456	os/emscripten.zig:448	verified	
+std.os.emscripten.SA.RESETHAND	const	2147483648	os/emscripten.zig:449	verified	
+std.os.emscripten.SA.ONSTACK	const	134217728	os/emscripten.zig:450	verified	
+std.os.emscripten.SA.NODEFER	const	1073741824	os/emscripten.zig:451	verified	
+std.os.emscripten.SA.RESTORER	const	67108864	os/emscripten.zig:452	verified	
+std.os.emscripten.SEEK	struct	os.emscripten.SEEK	os/emscripten.zig:455	verified	
+std.os.emscripten.SEEK.SET	const	0	os/emscripten.zig:456	verified	
+std.os.emscripten.SEEK.CUR	const	1	os/emscripten.zig:457	verified	
+std.os.emscripten.SEEK.END	const	2	os/emscripten.zig:458	verified	
+std.os.emscripten.SHUT	struct	os.emscripten.SHUT	os/emscripten.zig:461	verified	
+std.os.emscripten.SHUT.RD	const	0	os/emscripten.zig:462	verified	
+std.os.emscripten.SHUT.WR	const	1	os/emscripten.zig:463	verified	
+std.os.emscripten.SHUT.RDWR	const	2	os/emscripten.zig:464	verified	
+std.os.emscripten.SIG	alias	= std.os.linux.SIG	os/emscripten.zig:467	verified	
+std.os.emscripten.Sigaction	struct	os.emscripten.Sigaction	os/emscripten.zig:469	verified	
+std.os.emscripten.Sigaction.handler_fn	const	*align(1) const fn (os.linux.SIG__enum) callconv(.c) void	os/emscripten.zig:470	verified	
+std.os.emscripten.Sigaction.sigaction_fn	const	*const fn (os.linux.SIG__enum, *const os.emscripten.siginfo_t, ?*anyopaque) callconv(.c) void	os/emscripten.zig:471	verified	
+std.os.emscripten.Sigaction.handler	field	extern union { handler: ?handler_fn, sigaction: ?sigaction_fn, }	os/emscripten.zig:473	verified	
+std.os.emscripten.Sigaction.handler.handler	field	?handler_fn	os/emscripten.zig:474	unchecked here	
+std.os.emscripten.Sigaction.handler.sigaction	field	?sigaction_fn	os/emscripten.zig:475	unchecked here	
+std.os.emscripten.Sigaction.mask	field	sigset_t	os/emscripten.zig:477	verified	
+std.os.emscripten.Sigaction.flags	field	c_uint	os/emscripten.zig:478	verified	
+std.os.emscripten.Sigaction.restorer	field	?*const fn () callconv(.c) void	os/emscripten.zig:479	verified	
+std.os.emscripten.sigset_t	const	[32]u32	os/emscripten.zig:482	verified	
+std.os.emscripten.sigemptyset	fn	fn sigemptyset() sigset_t	os/emscripten.zig:483	verified	
+std.os.emscripten.siginfo_t	struct	os.emscripten.siginfo_t	os/emscripten.zig:486	verified	
+std.os.emscripten.siginfo_t.signo	field	SIG	os/emscripten.zig:487	verified	
+std.os.emscripten.siginfo_t.errno	field	i32	os/emscripten.zig:488	verified	
+std.os.emscripten.siginfo_t.code	field	i32	os/emscripten.zig:489	verified	
+std.os.emscripten.siginfo_t.fields	field	siginfo_fields_union	os/emscripten.zig:490	verified	
+std.os.emscripten.sigval	union	os.emscripten.sigval	os/emscripten.zig:535	verified	
+std.os.emscripten.sigval.int	field	i32	os/emscripten.zig:536	verified	
+std.os.emscripten.sigval.ptr	field	*anyopaque	os/emscripten.zig:537	verified	
+std.os.emscripten.SIOCGIFINDEX	const	35123	os/emscripten.zig:540	verified	
+std.os.emscripten.SO	struct	os.emscripten.SO	os/emscripten.zig:542	verified	
+std.os.emscripten.SO.DEBUG	const	1	os/emscripten.zig:543	verified	
+std.os.emscripten.SO.REUSEADDR	const	2	os/emscripten.zig:544	verified	
+std.os.emscripten.SO.TYPE	const	3	os/emscripten.zig:545	verified	
+std.os.emscripten.SO.ERROR	const	4	os/emscripten.zig:546	verified	
+std.os.emscripten.SO.DONTROUTE	const	5	os/emscripten.zig:547	verified	
+std.os.emscripten.SO.BROADCAST	const	6	os/emscripten.zig:548	verified	
+std.os.emscripten.SO.SNDBUF	const	7	os/emscripten.zig:549	verified	
+std.os.emscripten.SO.RCVBUF	const	8	os/emscripten.zig:550	verified	
+std.os.emscripten.SO.KEEPALIVE	const	9	os/emscripten.zig:551	verified	
+std.os.emscripten.SO.OOBINLINE	const	10	os/emscripten.zig:552	verified	
+std.os.emscripten.SO.NO_CHECK	const	11	os/emscripten.zig:553	verified	
+std.os.emscripten.SO.PRIORITY	const	12	os/emscripten.zig:554	verified	
+std.os.emscripten.SO.LINGER	const	13	os/emscripten.zig:555	verified	
+std.os.emscripten.SO.BSDCOMPAT	const	14	os/emscripten.zig:556	verified	
+std.os.emscripten.SO.REUSEPORT	const	15	os/emscripten.zig:557	verified	
+std.os.emscripten.SO.PASSCRED	const	16	os/emscripten.zig:558	verified	
+std.os.emscripten.SO.PEERCRED	const	17	os/emscripten.zig:559	verified	
+std.os.emscripten.SO.RCVLOWAT	const	18	os/emscripten.zig:560	verified	
+std.os.emscripten.SO.SNDLOWAT	const	19	os/emscripten.zig:561	verified	
+std.os.emscripten.SO.RCVTIMEO	const	20	os/emscripten.zig:562	verified	
+std.os.emscripten.SO.SNDTIMEO	const	21	os/emscripten.zig:563	verified	
+std.os.emscripten.SO.ACCEPTCONN	const	30	os/emscripten.zig:564	verified	
+std.os.emscripten.SO.PEERSEC	const	31	os/emscripten.zig:565	verified	
+std.os.emscripten.SO.SNDBUFFORCE	const	32	os/emscripten.zig:566	verified	
+std.os.emscripten.SO.RCVBUFFORCE	const	33	os/emscripten.zig:567	verified	
+std.os.emscripten.SO.PROTOCOL	const	38	os/emscripten.zig:568	verified	
+std.os.emscripten.SO.DOMAIN	const	39	os/emscripten.zig:569	verified	
+std.os.emscripten.SO.SECURITY_AUTHENTICATION	const	22	os/emscripten.zig:570	verified	
+std.os.emscripten.SO.SECURITY_ENCRYPTION_TRANSPORT	const	23	os/emscripten.zig:571	verified	
+std.os.emscripten.SO.SECURITY_ENCRYPTION_NETWORK	const	24	os/emscripten.zig:572	verified	
+std.os.emscripten.SO.BINDTODEVICE	const	25	os/emscripten.zig:573	verified	
+std.os.emscripten.SO.ATTACH_FILTER	const	26	os/emscripten.zig:574	verified	
+std.os.emscripten.SO.DETACH_FILTER	const	27	os/emscripten.zig:575	verified	
+std.os.emscripten.SO.GET_FILTER	alias	= std.os.emscripten.SO.ATTACH_FILTER	os/emscripten.zig:576	verified	
+std.os.emscripten.SO.PEERNAME	const	28	os/emscripten.zig:577	verified	
+std.os.emscripten.SO.TIMESTAMP_OLD	const	29	os/emscripten.zig:578	verified	
+std.os.emscripten.SO.PASSSEC	const	34	os/emscripten.zig:579	verified	
+std.os.emscripten.SO.TIMESTAMPNS_OLD	const	35	os/emscripten.zig:580	verified	
+std.os.emscripten.SO.MARK	const	36	os/emscripten.zig:581	verified	
+std.os.emscripten.SO.TIMESTAMPING_OLD	const	37	os/emscripten.zig:582	verified	
+std.os.emscripten.SO.RXQ_OVFL	const	40	os/emscripten.zig:583	verified	
+std.os.emscripten.SO.WIFI_STATUS	const	41	os/emscripten.zig:584	verified	
+std.os.emscripten.SO.PEEK_OFF	const	42	os/emscripten.zig:585	verified	
+std.os.emscripten.SO.NOFCS	const	43	os/emscripten.zig:586	verified	
+std.os.emscripten.SO.LOCK_FILTER	const	44	os/emscripten.zig:587	verified	
+std.os.emscripten.SO.SELECT_ERR_QUEUE	const	45	os/emscripten.zig:588	verified	
+std.os.emscripten.SO.BUSY_POLL	const	46	os/emscripten.zig:589	verified	
+std.os.emscripten.SO.MAX_PACING_RATE	const	47	os/emscripten.zig:590	verified	
+std.os.emscripten.SO.BPF_EXTENSIONS	const	48	os/emscripten.zig:591	verified	
+std.os.emscripten.SO.INCOMING_CPU	const	49	os/emscripten.zig:592	verified	
+std.os.emscripten.SO.ATTACH_BPF	const	50	os/emscripten.zig:593	verified	
+std.os.emscripten.SO.DETACH_BPF	alias	= std.os.emscripten.SO.DETACH_FILTER	os/emscripten.zig:594	verified	
+std.os.emscripten.SO.ATTACH_REUSEPORT_CBPF	const	51	os/emscripten.zig:595	verified	
+std.os.emscripten.SO.ATTACH_REUSEPORT_EBPF	const	52	os/emscripten.zig:596	verified	
+std.os.emscripten.SO.CNX_ADVICE	const	53	os/emscripten.zig:597	verified	
+std.os.emscripten.SO.MEMINFO	const	55	os/emscripten.zig:598	verified	
+std.os.emscripten.SO.INCOMING_NAPI_ID	const	56	os/emscripten.zig:599	verified	
+std.os.emscripten.SO.COOKIE	const	57	os/emscripten.zig:600	verified	
+std.os.emscripten.SO.PEERGROUPS	const	59	os/emscripten.zig:601	verified	
+std.os.emscripten.SO.ZEROCOPY	const	60	os/emscripten.zig:602	verified	
+std.os.emscripten.SO.TXTIME	const	61	os/emscripten.zig:603	verified	
+std.os.emscripten.SO.BINDTOIFINDEX	const	62	os/emscripten.zig:604	verified	
+std.os.emscripten.SO.TIMESTAMP_NEW	const	63	os/emscripten.zig:605	verified	
+std.os.emscripten.SO.TIMESTAMPNS_NEW	const	64	os/emscripten.zig:606	verified	
+std.os.emscripten.SO.TIMESTAMPING_NEW	const	65	os/emscripten.zig:607	verified	
+std.os.emscripten.SO.RCVTIMEO_NEW	const	66	os/emscripten.zig:608	verified	
+std.os.emscripten.SO.SNDTIMEO_NEW	const	67	os/emscripten.zig:609	verified	
+std.os.emscripten.SO.DETACH_REUSEPORT_BPF	const	68	os/emscripten.zig:610	verified	
+std.os.emscripten.SOCK	struct	os.emscripten.SOCK	os/emscripten.zig:613	verified	
+std.os.emscripten.SOCK.STREAM	const	1	os/emscripten.zig:614	verified	
+std.os.emscripten.SOCK.DGRAM	const	2	os/emscripten.zig:615	verified	
+std.os.emscripten.SOCK.RAW	const	3	os/emscripten.zig:616	verified	
+std.os.emscripten.SOCK.RDM	const	4	os/emscripten.zig:617	verified	
+std.os.emscripten.SOCK.SEQPACKET	const	5	os/emscripten.zig:618	verified	
+std.os.emscripten.SOCK.DCCP	const	6	os/emscripten.zig:619	verified	
+std.os.emscripten.SOCK.PACKET	const	10	os/emscripten.zig:620	verified	
+std.os.emscripten.SOCK.CLOEXEC	const	524288	os/emscripten.zig:621	verified	
+std.os.emscripten.SOCK.NONBLOCK	const	2048	os/emscripten.zig:622	verified	
+std.os.emscripten.SOL	struct	os.emscripten.SOL	os/emscripten.zig:625	verified	
+std.os.emscripten.SOL.SOCKET	const	1	os/emscripten.zig:626	verified	
+std.os.emscripten.SOL.IP	const	0	os/emscripten.zig:628	verified	
+std.os.emscripten.SOL.IPV6	const	41	os/emscripten.zig:629	verified	
+std.os.emscripten.SOL.ICMPV6	const	58	os/emscripten.zig:630	verified	
+std.os.emscripten.SOL.RAW	const	255	os/emscripten.zig:632	verified	
+std.os.emscripten.SOL.DECNET	const	261	os/emscripten.zig:633	verified	
+std.os.emscripten.SOL.X25	const	262	os/emscripten.zig:634	verified	
+std.os.emscripten.SOL.PACKET	const	263	os/emscripten.zig:635	verified	
+std.os.emscripten.SOL.ATM	const	264	os/emscripten.zig:636	verified	
+std.os.emscripten.SOL.AAL	const	265	os/emscripten.zig:637	verified	
+std.os.emscripten.SOL.IRDA	const	266	os/emscripten.zig:638	verified	
+std.os.emscripten.SOL.NETBEUI	const	267	os/emscripten.zig:639	verified	
+std.os.emscripten.SOL.LLC	const	268	os/emscripten.zig:640	verified	
+std.os.emscripten.SOL.DCCP	const	269	os/emscripten.zig:641	verified	
+std.os.emscripten.SOL.NETLINK	const	270	os/emscripten.zig:642	verified	
+std.os.emscripten.SOL.TIPC	const	271	os/emscripten.zig:643	verified	
+std.os.emscripten.SOL.RXRPC	const	272	os/emscripten.zig:644	verified	
+std.os.emscripten.SOL.PPPOL2TP	const	273	os/emscripten.zig:645	verified	
+std.os.emscripten.SOL.BLUETOOTH	const	274	os/emscripten.zig:646	verified	
+std.os.emscripten.SOL.PNPIPE	const	275	os/emscripten.zig:647	verified	
+std.os.emscripten.SOL.RDS	const	276	os/emscripten.zig:648	verified	
+std.os.emscripten.SOL.IUCV	const	277	os/emscripten.zig:649	verified	
+std.os.emscripten.SOL.CAIF	const	278	os/emscripten.zig:650	verified	
+std.os.emscripten.SOL.ALG	const	279	os/emscripten.zig:651	verified	
+std.os.emscripten.SOL.NFC	const	280	os/emscripten.zig:652	verified	
+std.os.emscripten.SOL.KCM	const	281	os/emscripten.zig:653	verified	
+std.os.emscripten.SOL.TLS	const	282	os/emscripten.zig:654	verified	
+std.os.emscripten.SOL.XDP	const	283	os/emscripten.zig:655	verified	
+std.os.emscripten.STDIN_FILENO	const	0	os/emscripten.zig:658	verified	
+std.os.emscripten.STDOUT_FILENO	const	1	os/emscripten.zig:659	verified	
+std.os.emscripten.STDERR_FILENO	const	2	os/emscripten.zig:660	verified	
+std.os.emscripten.TCP	struct	os.emscripten.TCP	os/emscripten.zig:662	verified	
+std.os.emscripten.TCP.NODELAY	const	1	os/emscripten.zig:663	verified	
+std.os.emscripten.TCP.MAXSEG	const	2	os/emscripten.zig:664	verified	
+std.os.emscripten.TCP.CORK	const	3	os/emscripten.zig:665	verified	
+std.os.emscripten.TCP.KEEPIDLE	const	4	os/emscripten.zig:666	verified	
+std.os.emscripten.TCP.KEEPINTVL	const	5	os/emscripten.zig:667	verified	
+std.os.emscripten.TCP.KEEPCNT	const	6	os/emscripten.zig:668	verified	
+std.os.emscripten.TCP.SYNCNT	const	7	os/emscripten.zig:669	verified	
+std.os.emscripten.TCP.LINGER2	const	8	os/emscripten.zig:670	verified	
+std.os.emscripten.TCP.DEFER_ACCEPT	const	9	os/emscripten.zig:671	verified	
+std.os.emscripten.TCP.WINDOW_CLAMP	const	10	os/emscripten.zig:672	verified	
+std.os.emscripten.TCP.INFO	const	11	os/emscripten.zig:673	verified	
+std.os.emscripten.TCP.QUICKACK	const	12	os/emscripten.zig:674	verified	
+std.os.emscripten.TCP.CONGESTION	const	13	os/emscripten.zig:675	verified	
+std.os.emscripten.TCP.MD5SIG	const	14	os/emscripten.zig:676	verified	
+std.os.emscripten.TCP.THIN_LINEAR_TIMEOUTS	const	16	os/emscripten.zig:677	verified	
+std.os.emscripten.TCP.THIN_DUPACK	const	17	os/emscripten.zig:678	verified	
+std.os.emscripten.TCP.USER_TIMEOUT	const	18	os/emscripten.zig:679	verified	
+std.os.emscripten.TCP.REPAIR	const	19	os/emscripten.zig:680	verified	
+std.os.emscripten.TCP.REPAIR_QUEUE	const	20	os/emscripten.zig:681	verified	
+std.os.emscripten.TCP.QUEUE_SEQ	const	21	os/emscripten.zig:682	verified	
+std.os.emscripten.TCP.REPAIR_OPTIONS	const	22	os/emscripten.zig:683	verified	
+std.os.emscripten.TCP.FASTOPEN	const	23	os/emscripten.zig:684	verified	
+std.os.emscripten.TCP.TIMESTAMP	const	24	os/emscripten.zig:685	verified	
+std.os.emscripten.TCP.NOTSENT_LOWAT	const	25	os/emscripten.zig:686	verified	
+std.os.emscripten.TCP.CC_INFO	const	26	os/emscripten.zig:687	verified	
+std.os.emscripten.TCP.SAVE_SYN	const	27	os/emscripten.zig:688	verified	
+std.os.emscripten.TCP.SAVED_SYN	const	28	os/emscripten.zig:689	verified	
+std.os.emscripten.TCP.REPAIR_WINDOW	const	29	os/emscripten.zig:690	verified	
+std.os.emscripten.TCP.FASTOPEN_CONNECT	const	30	os/emscripten.zig:691	verified	
+std.os.emscripten.TCP.ULP	const	31	os/emscripten.zig:692	verified	
+std.os.emscripten.TCP.MD5SIG_EXT	const	32	os/emscripten.zig:693	verified	
+std.os.emscripten.TCP.FASTOPEN_KEY	const	33	os/emscripten.zig:694	verified	
+std.os.emscripten.TCP.FASTOPEN_NO_COOKIE	const	34	os/emscripten.zig:695	verified	
+std.os.emscripten.TCP.ZEROCOPY_RECEIVE	const	35	os/emscripten.zig:696	verified	
+std.os.emscripten.TCP.INQ	const	36	os/emscripten.zig:697	verified	
+std.os.emscripten.TCP.CM_INQ	alias	= std.os.emscripten.TCP.INQ	os/emscripten.zig:698	verified	
+std.os.emscripten.TCP.TX_DELAY	const	37	os/emscripten.zig:699	verified	
+std.os.emscripten.TCP.REPAIR_ON	const	1	os/emscripten.zig:701	verified	
+std.os.emscripten.TCP.REPAIR_OFF	const	0	os/emscripten.zig:702	verified	
+std.os.emscripten.TCP.REPAIR_OFF_NO_WP	const	-1	os/emscripten.zig:703	verified	
+std.os.emscripten.TCSA	alias	= std.posix.TCSA	os/emscripten.zig:706	verified	
+std.os.emscripten.addrinfo	alias	= std.c.addrinfo	os/emscripten.zig:707	unchecked here	
+std.os.emscripten.in_port_t	alias	= std.c.in_port_t	os/emscripten.zig:709	verified	
+std.os.emscripten.sa_family_t	alias	= std.c.sa_family_t	os/emscripten.zig:710	verified	
+std.os.emscripten.socklen_t	alias	= std.c.socklen_t	os/emscripten.zig:711	verified	
+std.os.emscripten.sockaddr	alias	= std.c.sockaddr	os/emscripten.zig:712	verified	
+std.os.emscripten.blksize_t	alias	= i32	os/emscripten.zig:714	verified	
+std.os.emscripten.nlink_t	alias	= u32	os/emscripten.zig:715	verified	
+std.os.emscripten.time_t	alias	= c_longlong	os/emscripten.zig:717	verified	
+std.os.emscripten.mode_t	alias	= u32	os/emscripten.zig:718	verified	
+std.os.emscripten.off_t	alias	= i64	os/emscripten.zig:719	verified	
+std.os.emscripten.ino_t	alias	= u64	os/emscripten.zig:720	verified	
+std.os.emscripten.dev_t	alias	= u32	os/emscripten.zig:721	verified	
+std.os.emscripten.blkcnt_t	alias	= i32	os/emscripten.zig:722	verified	
+std.os.emscripten.pid_t	alias	= i32	os/emscripten.zig:724	verified	
+std.os.emscripten.fd_t	alias	= std.c.fd_t	os/emscripten.zig:725	verified	
+std.os.emscripten.uid_t	alias	= u32	os/emscripten.zig:726	verified	
+std.os.emscripten.gid_t	alias	= u32	os/emscripten.zig:727	verified	
+std.os.emscripten.clock_t	alias	= i32	os/emscripten.zig:728	verified	
+std.os.emscripten.dl_phdr_info	struct	os.emscripten.dl_phdr_info	os/emscripten.zig:730	verified	
+std.os.emscripten.dl_phdr_info.addr	field	usize	os/emscripten.zig:731	verified	
+std.os.emscripten.dl_phdr_info.name	field	?[*:0]const u8	os/emscripten.zig:732	verified	
+std.os.emscripten.dl_phdr_info.phdr	field	[*]std.elf.ElfN.Phdr	os/emscripten.zig:733	verified	
+std.os.emscripten.dl_phdr_info.phnum	field	u16	os/emscripten.zig:734	verified	
+std.os.emscripten.msghdr	alias	= std.c.msghdr	os/emscripten.zig:737	verified	
+std.os.emscripten.msghdr_const	alias	= std.c.msghdr	os/emscripten.zig:738	verified	
+std.os.emscripten.nfds_t	alias	= usize	os/emscripten.zig:740	verified	
+std.os.emscripten.pollfd	struct	os.emscripten.pollfd	os/emscripten.zig:741	verified	
+std.os.emscripten.pollfd.fd	field	fd_t	os/emscripten.zig:742	verified	
+std.os.emscripten.pollfd.events	field	i16	os/emscripten.zig:743	verified	
+std.os.emscripten.pollfd.revents	field	i16	os/emscripten.zig:744	verified	
+std.os.emscripten.stack_t	struct	os.emscripten.stack_t	os/emscripten.zig:747	verified	
+std.os.emscripten.stack_t.sp	field	[*]u8	os/emscripten.zig:748	verified	
+std.os.emscripten.stack_t.flags	field	i32	os/emscripten.zig:749	verified	
+std.os.emscripten.stack_t.size	field	usize	os/emscripten.zig:750	verified	
+std.os.emscripten.UTIME	struct	os.emscripten.UTIME	os/emscripten.zig:755	verified	For use with `utimensat` and `futimens`.
+std.os.emscripten.UTIME.NOW	const	timespec	os/emscripten.zig:756	verified	
+std.os.emscripten.UTIME.OMIT	const	timespec	os/emscripten.zig:757	verified	
+std.os.emscripten.timespec	struct	os.emscripten.timespec	os/emscripten.zig:761	verified	
+std.os.emscripten.timespec.sec	field	time_t	os/emscripten.zig:762	verified	
+std.os.emscripten.timespec.nsec	field	c_long	os/emscripten.zig:763	verified	
+std.os.emscripten.timezone	struct	os.emscripten.timezone	os/emscripten.zig:766	verified	
+std.os.emscripten.timezone.minuteswest	field	c_int	os/emscripten.zig:767	verified	
+std.os.emscripten.timezone.dsttime	field	c_int	os/emscripten.zig:768	verified	
+std.os.emscripten.utsname	struct	os.emscripten.utsname	os/emscripten.zig:771	verified	
+std.os.emscripten.utsname.sysname	field	[64:0]u8	os/emscripten.zig:772	verified	
+std.os.emscripten.utsname.nodename	field	[64:0]u8	os/emscripten.zig:773	verified	
+std.os.emscripten.utsname.release	field	[64:0]u8	os/emscripten.zig:774	verified	
+std.os.emscripten.utsname.version	field	[64:0]u8	os/emscripten.zig:775	verified	
+std.os.emscripten.utsname.machine	field	[64:0]u8	os/emscripten.zig:776	verified	
+std.os.emscripten.utsname.domainname	field	[64:0]u8	os/emscripten.zig:777	verified	
+std.os.emscripten.Stat	struct	os.emscripten.Stat	os/emscripten.zig:780	verified	
+std.os.emscripten.Stat.dev	field	dev_t	os/emscripten.zig:781	verified	
+std.os.emscripten.Stat.mode	field	mode_t	os/emscripten.zig:782	verified	
+std.os.emscripten.Stat.nlink	field	nlink_t	os/emscripten.zig:783	verified	
+std.os.emscripten.Stat.uid	field	uid_t	os/emscripten.zig:784	verified	
+std.os.emscripten.Stat.gid	field	gid_t	os/emscripten.zig:785	verified	
+std.os.emscripten.Stat.rdev	field	dev_t	os/emscripten.zig:786	verified	
+std.os.emscripten.Stat.size	field	off_t	os/emscripten.zig:787	verified	
+std.os.emscripten.Stat.blksize	field	blksize_t	os/emscripten.zig:788	verified	
+std.os.emscripten.Stat.blocks	field	blkcnt_t	os/emscripten.zig:789	verified	
+std.os.emscripten.Stat.atim	field	timespec	os/emscripten.zig:790	verified	
+std.os.emscripten.Stat.mtim	field	timespec	os/emscripten.zig:791	verified	
+std.os.emscripten.Stat.ctim	field	timespec	os/emscripten.zig:792	verified	
+std.os.emscripten.Stat.ino	field	ino_t	os/emscripten.zig:793	verified	
+std.os.emscripten.Stat.atime	fn	fn atime(self: @This()) timespec	os/emscripten.zig:795	verified	
+std.os.emscripten.Stat.mtime	fn	fn mtime(self: @This()) timespec	os/emscripten.zig:799	verified	
+std.os.emscripten.Stat.ctime	fn	fn ctime(self: @This()) timespec	os/emscripten.zig:803	verified	
+std.os.emscripten.TIMING	struct	os.emscripten.TIMING	os/emscripten.zig:808	verified	
+std.os.emscripten.TIMING.SETTIMEOUT	const	0	os/emscripten.zig:809	verified	
+std.os.emscripten.TIMING.RAF	const	1	os/emscripten.zig:810	verified	
+std.os.emscripten.TIMING.SETIMMEDIATE	const	2	os/emscripten.zig:811	verified	
+std.os.emscripten.LOG	struct	os.emscripten.LOG	os/emscripten.zig:814	verified	
+std.os.emscripten.LOG.CONSOLE	const	1	os/emscripten.zig:815	verified	
+std.os.emscripten.LOG.WARN	const	2	os/emscripten.zig:816	verified	
+std.os.emscripten.LOG.ERROR	const	4	os/emscripten.zig:817	verified	
+std.os.emscripten.LOG.C_STACK	const	8	os/emscripten.zig:818	verified	
+std.os.emscripten.LOG.JS_STACK	const	16	os/emscripten.zig:819	verified	
+std.os.emscripten.LOG.DEMANGLE	const	32	os/emscripten.zig:820	verified	
+std.os.emscripten.LOG.NO_PATHS	const	64	os/emscripten.zig:821	verified	
+std.os.emscripten.LOG.FUNC_PARAMS	const	128	os/emscripten.zig:822	verified	
+std.os.emscripten.LOG.DEBUG	const	256	os/emscripten.zig:823	verified	
+std.os.emscripten.LOG.INFO	const	512	os/emscripten.zig:824	verified	
+std.os.emscripten.em_callback_func	const	?*const fn () callconv(.c) void	os/emscripten.zig:827	verified	
+std.os.emscripten.em_arg_callback_func	const	?*const fn (?*anyopaque) callconv(.c) void	os/emscripten.zig:828	verified	
+std.os.emscripten.em_str_callback_func	const	?*const fn ([*:0]const u8) callconv(.c) void	os/emscripten.zig:829	verified	
+std.os.emscripten.emscripten_async_wget	fn	fn emscripten_async_wget(url: [*:0]const u8, file: [*:0]const u8, onload: em_str_callback_func, onerror: em_str_callback_func) void	os/emscripten.zig:831	unchecked here	
+std.os.emscripten.em_async_wget_onload_func	const	?*const fn (?*anyopaque, ?*anyopaque, c_int) callconv(.c) void	os/emscripten.zig:833	verified	
+std.os.emscripten.emscripten_async_wget_data	fn	fn emscripten_async_wget_data(url: [*:0]const u8, arg: ?*anyopaque, onload: em_async_wget_onload_func, onerror: em_arg_callback_func) void	os/emscripten.zig:834	unchecked here	
+std.os.emscripten.em_async_wget2_onload_func	const	?*const fn (c_uint, ?*anyopaque, [*:0]const u8) callconv(.c) void	os/emscripten.zig:836	verified	
+std.os.emscripten.em_async_wget2_onstatus_func	const	?*const fn (c_uint, ?*anyopaque, c_int) callconv(.c) void	os/emscripten.zig:837	verified	
+std.os.emscripten.emscripten_async_wget2	fn	fn emscripten_async_wget2(url: [*:0]const u8, file: [*:0]const u8, requesttype: [*:0]const u8, param: [*:0]const u8, arg: ?*anyopaque, onload: em_async_wget2_onload_func, onerror: em_async_wget2_onstatus_func, onprogress: em_async_wget2_onstatus_func) c_int	os/emscripten.zig:839	unchecked here	
+std.os.emscripten.em_async_wget2_data_onload_func	const	?*const fn (c_uint, ?*anyopaque, ?*anyopaque, c_uint) callconv(.c) void	os/emscripten.zig:841	verified	
+std.os.emscripten.em_async_wget2_data_onerror_func	const	?*const fn (c_uint, ?*anyopaque, c_int, [*:0]const u8) callconv(.c) void	os/emscripten.zig:842	verified	
+std.os.emscripten.em_async_wget2_data_onprogress_func	const	?*const fn (c_uint, ?*anyopaque, c_int, c_int) callconv(.c) void	os/emscripten.zig:843	verified	
+std.os.emscripten.emscripten_async_wget2_data	fn	fn emscripten_async_wget2_data(url: [*:0]const u8, requesttype: [*:0]const u8, param: [*:0]const u8, arg: ?*anyopaque, free: c_int, onload: em_async_wget2_data_onload_func, onerror: em_async_wget2_data_onerror_func, onprogress: em_async_wget2_data_onprogress_func) c_int	os/emscripten.zig:845	unchecked here	
+std.os.emscripten.emscripten_async_wget2_abort	fn	fn emscripten_async_wget2_abort(handle: c_int) void	os/emscripten.zig:846	unchecked here	
+std.os.emscripten.emscripten_wget	fn	fn emscripten_wget(url: [*:0]const u8, file: [*:0]const u8) c_int	os/emscripten.zig:847	unchecked here	
+std.os.emscripten.emscripten_wget_data	fn	fn emscripten_wget_data(url: [*:0]const u8, pbuffer: *(?*anyopaque), pnum: *c_int, perror: *c_int) void	os/emscripten.zig:848	unchecked here	
+std.os.emscripten.emscripten_run_script	fn	fn emscripten_run_script(script: [*:0]const u8) void	os/emscripten.zig:849	unchecked here	
+std.os.emscripten.emscripten_run_script_int	fn	fn emscripten_run_script_int(script: [*:0]const u8) c_int	os/emscripten.zig:850	unchecked here	
+std.os.emscripten.emscripten_run_script_string	fn	fn emscripten_run_script_string(script: [*:0]const u8) ?[*:0]u8	os/emscripten.zig:851	unchecked here	
+std.os.emscripten.emscripten_async_run_script	fn	fn emscripten_async_run_script(script: [*:0]const u8, millis: c_int) void	os/emscripten.zig:852	unchecked here	
+std.os.emscripten.emscripten_async_load_script	fn	fn emscripten_async_load_script(script: [*:0]const u8, onload: em_callback_func, onerror: em_callback_func) void	os/emscripten.zig:853	unchecked here	
+std.os.emscripten.emscripten_set_main_loop	fn	fn emscripten_set_main_loop(func: em_callback_func, fps: c_int, simulate_infinite_loop: c_int) void	os/emscripten.zig:854	unchecked here	
+std.os.emscripten.emscripten_set_main_loop_timing	fn	fn emscripten_set_main_loop_timing(mode: c_int, value: c_int) c_int	os/emscripten.zig:855	unchecked here	
+std.os.emscripten.emscripten_get_main_loop_timing	fn	fn emscripten_get_main_loop_timing(mode: *c_int, value: *c_int) void	os/emscripten.zig:856	unchecked here	
+std.os.emscripten.emscripten_set_main_loop_arg	fn	fn emscripten_set_main_loop_arg(func: em_arg_callback_func, arg: ?*anyopaque, fps: c_int, simulate_infinite_loop: c_int) void	os/emscripten.zig:857	unchecked here	
+std.os.emscripten.emscripten_pause_main_loop	fn	fn emscripten_pause_main_loop() void	os/emscripten.zig:858	unchecked here	
+std.os.emscripten.emscripten_resume_main_loop	fn	fn emscripten_resume_main_loop() void	os/emscripten.zig:859	unchecked here	
+std.os.emscripten.emscripten_cancel_main_loop	fn	fn emscripten_cancel_main_loop() void	os/emscripten.zig:860	unchecked here	
+std.os.emscripten.em_socket_callback	const	?*const fn (c_int, ?*anyopaque) callconv(.c) void	os/emscripten.zig:862	verified	
+std.os.emscripten.em_socket_error_callback	const	?*const fn (c_int, c_int, [*:0]const u8, ?*anyopaque) callconv(.c) void	os/emscripten.zig:863	verified	
+std.os.emscripten.emscripten_set_socket_error_callback	fn	fn emscripten_set_socket_error_callback(userData: ?*anyopaque, callback: em_socket_error_callback) void	os/emscripten.zig:865	unchecked here	
+std.os.emscripten.emscripten_set_socket_open_callback	fn	fn emscripten_set_socket_open_callback(userData: ?*anyopaque, callback: em_socket_callback) void	os/emscripten.zig:866	unchecked here	
+std.os.emscripten.emscripten_set_socket_listen_callback	fn	fn emscripten_set_socket_listen_callback(userData: ?*anyopaque, callback: em_socket_callback) void	os/emscripten.zig:867	unchecked here	
+std.os.emscripten.emscripten_set_socket_connection_callback	fn	fn emscripten_set_socket_connection_callback(userData: ?*anyopaque, callback: em_socket_callback) void	os/emscripten.zig:868	unchecked here	
+std.os.emscripten.emscripten_set_socket_message_callback	fn	fn emscripten_set_socket_message_callback(userData: ?*anyopaque, callback: em_socket_callback) void	os/emscripten.zig:869	unchecked here	
+std.os.emscripten.emscripten_set_socket_close_callback	fn	fn emscripten_set_socket_close_callback(userData: ?*anyopaque, callback: em_socket_callback) void	os/emscripten.zig:870	unchecked here	
+std.os.emscripten._emscripten_push_main_loop_blocker	fn	fn _emscripten_push_main_loop_blocker(func: em_arg_callback_func, arg: ?*anyopaque, name: [*:0]const u8) void	os/emscripten.zig:871	unchecked here	
+std.os.emscripten._emscripten_push_uncounted_main_loop_blocker	fn	fn _emscripten_push_uncounted_main_loop_blocker(func: em_arg_callback_func, arg: ?*anyopaque, name: [*:0]const u8) void	os/emscripten.zig:872	unchecked here	
+std.os.emscripten.emscripten_set_main_loop_expected_blockers	fn	fn emscripten_set_main_loop_expected_blockers(num: c_int) void	os/emscripten.zig:873	unchecked here	
+std.os.emscripten.emscripten_async_call	fn	fn emscripten_async_call(func: em_arg_callback_func, arg: ?*anyopaque, millis: c_int) void	os/emscripten.zig:874	unchecked here	
+std.os.emscripten.emscripten_exit_with_live_runtime	fn	fn emscripten_exit_with_live_runtime() noreturn	os/emscripten.zig:875	unchecked here	
+std.os.emscripten.emscripten_force_exit	fn	fn emscripten_force_exit(status: c_int) noreturn	os/emscripten.zig:876	unchecked here	
+std.os.emscripten.emscripten_get_device_pixel_ratio	fn	fn emscripten_get_device_pixel_ratio() f64	os/emscripten.zig:877	unchecked here	
+std.os.emscripten.emscripten_get_window_title	fn	fn emscripten_get_window_title() [*:0]u8	os/emscripten.zig:878	unchecked here	
+std.os.emscripten.emscripten_set_window_title	fn	fn emscripten_set_window_title([*:0]const u8) void	os/emscripten.zig:879	unchecked here	
+std.os.emscripten.emscripten_get_screen_size	fn	fn emscripten_get_screen_size(width: *c_int, height: *c_int) void	os/emscripten.zig:880	unchecked here	
+std.os.emscripten.emscripten_hide_mouse	fn	fn emscripten_hide_mouse() void	os/emscripten.zig:881	unchecked here	
+std.os.emscripten.emscripten_set_canvas_size	fn	fn emscripten_set_canvas_size(width: c_int, height: c_int) void	os/emscripten.zig:882	unchecked here	
+std.os.emscripten.emscripten_get_canvas_size	fn	fn emscripten_get_canvas_size(width: *c_int, height: *c_int, isFullscreen: *c_int) void	os/emscripten.zig:883	unchecked here	
+std.os.emscripten.emscripten_get_now	fn	fn emscripten_get_now() f64	os/emscripten.zig:884	unchecked here	
+std.os.emscripten.emscripten_num_logical_cores	fn	fn emscripten_num_logical_cores() c_int	os/emscripten.zig:885	unchecked here	
+std.os.emscripten.emscripten_random	fn	fn emscripten_random() f32	os/emscripten.zig:886	unchecked here	
+std.os.emscripten.em_idb_onload_func	const	?*const fn (?*anyopaque, ?*anyopaque, c_int) callconv(.c) void	os/emscripten.zig:887	verified	
+std.os.emscripten.emscripten_idb_async_load	fn	fn emscripten_idb_async_load(db_name: [*:0]const u8, file_id: [*:0]const u8, arg: ?*anyopaque, onload: em_idb_onload_func, onerror: em_arg_callback_func) void	os/emscripten.zig:888	unchecked here	
+std.os.emscripten.emscripten_idb_async_store	fn	fn emscripten_idb_async_store(db_name: [*:0]const u8, file_id: [*:0]const u8, ptr: ?*anyopaque, num: c_int, arg: ?*anyopaque, onstore: em_arg_callback_func, onerror: em_arg_callback_func) void	os/emscripten.zig:889	unchecked here	
+std.os.emscripten.emscripten_idb_async_delete	fn	fn emscripten_idb_async_delete(db_name: [*:0]const u8, file_id: [*:0]const u8, arg: ?*anyopaque, ondelete: em_arg_callback_func, onerror: em_arg_callback_func) void	os/emscripten.zig:890	unchecked here	
+std.os.emscripten.em_idb_exists_func	const	?*const fn (?*anyopaque, c_int) callconv(.c) void	os/emscripten.zig:891	verified	
+std.os.emscripten.emscripten_idb_async_exists	fn	fn emscripten_idb_async_exists(db_name: [*:0]const u8, file_id: [*:0]const u8, arg: ?*anyopaque, oncheck: em_idb_exists_func, onerror: em_arg_callback_func) void	os/emscripten.zig:892	unchecked here	
+std.os.emscripten.emscripten_idb_load	fn	fn emscripten_idb_load(db_name: [*:0]const u8, file_id: [*:0]const u8, pbuffer: *?*anyopaque, pnum: *c_int, perror: *c_int) void	os/emscripten.zig:893	unchecked here	
+std.os.emscripten.emscripten_idb_store	fn	fn emscripten_idb_store(db_name: [*:0]const u8, file_id: [*:0]const u8, buffer: *anyopaque, num: c_int, perror: *c_int) void	os/emscripten.zig:894	unchecked here	
+std.os.emscripten.emscripten_idb_delete	fn	fn emscripten_idb_delete(db_name: [*:0]const u8, file_id: [*:0]const u8, perror: *c_int) void	os/emscripten.zig:895	unchecked here	
+std.os.emscripten.emscripten_idb_exists	fn	fn emscripten_idb_exists(db_name: [*:0]const u8, file_id: [*:0]const u8, pexists: *c_int, perror: *c_int) void	os/emscripten.zig:896	unchecked here	
+std.os.emscripten.emscripten_idb_load_blob	fn	fn emscripten_idb_load_blob(db_name: [*:0]const u8, file_id: [*:0]const u8, pblob: *c_int, perror: *c_int) void	os/emscripten.zig:897	unchecked here	
+std.os.emscripten.emscripten_idb_store_blob	fn	fn emscripten_idb_store_blob(db_name: [*:0]const u8, file_id: [*:0]const u8, buffer: *anyopaque, num: c_int, perror: *c_int) void	os/emscripten.zig:898	unchecked here	
+std.os.emscripten.emscripten_idb_read_from_blob	fn	fn emscripten_idb_read_from_blob(blob: c_int, start: c_int, num: c_int, buffer: ?*anyopaque) void	os/emscripten.zig:899	unchecked here	
+std.os.emscripten.emscripten_idb_free_blob	fn	fn emscripten_idb_free_blob(blob: c_int) void	os/emscripten.zig:900	unchecked here	
+std.os.emscripten.emscripten_run_preload_plugins	fn	fn emscripten_run_preload_plugins(file: [*:0]const u8, onload: em_str_callback_func, onerror: em_str_callback_func) c_int	os/emscripten.zig:901	unchecked here	
+std.os.emscripten.em_run_preload_plugins_data_onload_func	const	?*const fn (?*anyopaque, [*:0]const u8) callconv(.c) void	os/emscripten.zig:902	verified	
+std.os.emscripten.emscripten_run_preload_plugins_data	fn	fn emscripten_run_preload_plugins_data(data: [*]u8, size: c_int, suffix: [*:0]const u8, arg: ?*anyopaque, onload: em_run_preload_plugins_data_onload_func, onerror: em_arg_callback_func) void	os/emscripten.zig:903	unchecked here	
+std.os.emscripten.emscripten_lazy_load_code	fn	fn emscripten_lazy_load_code() void	os/emscripten.zig:904	unchecked here	
+std.os.emscripten.worker_handle	alias	= c_int	os/emscripten.zig:905	verified	
+std.os.emscripten.emscripten_create_worker	fn	fn emscripten_create_worker(url: [*:0]const u8) worker_handle	os/emscripten.zig:906	unchecked here	
+std.os.emscripten.emscripten_destroy_worker	fn	fn emscripten_destroy_worker(worker: worker_handle) void	os/emscripten.zig:907	unchecked here	
+std.os.emscripten.em_worker_callback_func	const	?*const fn ([*]u8, c_int, ?*anyopaque) callconv(.c) void	os/emscripten.zig:908	verified	
+std.os.emscripten.emscripten_call_worker	fn	fn emscripten_call_worker(worker: worker_handle, funcname: [*:0]const u8, data: [*]u8, size: c_int, callback: em_worker_callback_func, arg: ?*anyopaque) void	os/emscripten.zig:909	unchecked here	
+std.os.emscripten.emscripten_worker_respond	fn	fn emscripten_worker_respond(data: [*]u8, size: c_int) void	os/emscripten.zig:910	unchecked here	
+std.os.emscripten.emscripten_worker_respond_provisionally	fn	fn emscripten_worker_respond_provisionally(data: [*]u8, size: c_int) void	os/emscripten.zig:911	unchecked here	
+std.os.emscripten.emscripten_get_worker_queue_size	fn	fn emscripten_get_worker_queue_size(worker: worker_handle) c_int	os/emscripten.zig:912	unchecked here	
+std.os.emscripten.emscripten_get_compiler_setting	fn	fn emscripten_get_compiler_setting(name: [*:0]const u8) c_long	os/emscripten.zig:913	unchecked here	
+std.os.emscripten.emscripten_has_asyncify	fn	fn emscripten_has_asyncify() c_int	os/emscripten.zig:914	unchecked here	
+std.os.emscripten.emscripten_debugger	fn	fn emscripten_debugger() void	os/emscripten.zig:915	unchecked here	
+std.os.emscripten.emscripten_get_preloaded_image_data	fn	fn emscripten_get_preloaded_image_data(path: [*:0]const u8, w: *c_int, h: *c_int) ?[*]u8	os/emscripten.zig:917	unchecked here	
+std.os.emscripten.emscripten_get_preloaded_image_data_from_FILE	fn	fn emscripten_get_preloaded_image_data_from_FILE(file: *FILE, w: *c_int, h: *c_int) ?[*]u8	os/emscripten.zig:918	unchecked here	
+std.os.emscripten.emscripten_log	fn	fn emscripten_log(flags: c_int, format: [*:0]const u8, ...) void	os/emscripten.zig:919	unchecked here	
+std.os.emscripten.emscripten_get_callstack	fn	fn emscripten_get_callstack(flags: c_int, out: ?[*]u8, maxbytes: c_int) c_int	os/emscripten.zig:920	unchecked here	
+std.os.emscripten.emscripten_print_double	fn	fn emscripten_print_double(x: f64, to: ?[*]u8, max: c_int) c_int	os/emscripten.zig:921	unchecked here	
+std.os.emscripten.em_scan_func	const	?*const fn (?*anyopaque, ?*anyopaque) callconv(.c) void	os/emscripten.zig:922	verified	
+std.os.emscripten.emscripten_scan_registers	fn	fn emscripten_scan_registers(func: em_scan_func) void	os/emscripten.zig:923	unchecked here	
+std.os.emscripten.emscripten_scan_stack	fn	fn emscripten_scan_stack(func: em_scan_func) void	os/emscripten.zig:924	unchecked here	
+std.os.emscripten.em_dlopen_callback	const	?*const fn (?*anyopaque, ?*anyopaque) callconv(.c) void	os/emscripten.zig:925	verified	
+std.os.emscripten.emscripten_dlopen	fn	fn emscripten_dlopen(filename: [*:0]const u8, flags: c_int, user_data: ?*anyopaque, onsuccess: em_dlopen_callback, onerror: em_arg_callback_func) void	os/emscripten.zig:926	unchecked here	
+std.os.emscripten.emscripten_dlopen_promise	fn	fn emscripten_dlopen_promise(filename: [*:0]const u8, flags: c_int) em_promise_t	os/emscripten.zig:927	unchecked here	
+std.os.emscripten.emscripten_throw_number	fn	fn emscripten_throw_number(number: f64) void	os/emscripten.zig:928	unchecked here	
+std.os.emscripten.emscripten_throw_string	fn	fn emscripten_throw_string(utf8String: [*:0]const u8) void	os/emscripten.zig:929	unchecked here	
+std.os.emscripten.emscripten_sleep	fn	fn emscripten_sleep(ms: c_uint) void	os/emscripten.zig:930	unchecked here	
+std.os.emscripten.PROMISE	struct	os.emscripten.PROMISE	os/emscripten.zig:932	verified	
+std.os.emscripten.PROMISE.FULFILL	const	0	os/emscripten.zig:933	verified	
+std.os.emscripten.PROMISE.MATCH	const	1	os/emscripten.zig:934	verified	
+std.os.emscripten.PROMISE.MATCH_RELEASE	const	2	os/emscripten.zig:935	verified	
+std.os.emscripten.PROMISE.REJECT	const	3	os/emscripten.zig:936	verified	
+std.os.emscripten.struct__em_promise	opaque	os.emscripten.struct__em_promise	os/emscripten.zig:939	verified	
+std.os.emscripten.em_promise_t	const	?*os.emscripten.struct__em_promise	os/emscripten.zig:940	verified	
+std.os.emscripten.enum_em_promise_result_t	alias	= c_uint	os/emscripten.zig:941	verified	
+std.os.emscripten.em_promise_result_t	alias	= std.os.emscripten.enum_em_promise_result_t	os/emscripten.zig:942	verified	
+std.os.emscripten.em_promise_callback_t	const	?*const fn (?*?*anyopaque, ?*anyopaque, ?*anyopaque) callconv(.c) c_uint	os/emscripten.zig:943	verified	
+std.os.emscripten.emscripten_promise_create	fn	fn emscripten_promise_create() em_promise_t	os/emscripten.zig:945	unchecked here	
+std.os.emscripten.emscripten_promise_destroy	fn	fn emscripten_promise_destroy(promise: em_promise_t) void	os/emscripten.zig:946	unchecked here	
+std.os.emscripten.emscripten_promise_resolve	fn	fn emscripten_promise_resolve(promise: em_promise_t, result: em_promise_result_t, value: ?*anyopaque) void	os/emscripten.zig:947	unchecked here	
+std.os.emscripten.emscripten_promise_then	fn	fn emscripten_promise_then(promise: em_promise_t, on_fulfilled: em_promise_callback_t, on_rejected: em_promise_callback_t, data: ?*anyopaque) em_promise_t	os/emscripten.zig:948	unchecked here	
+std.os.emscripten.emscripten_promise_all	fn	fn emscripten_promise_all(promises: [*]em_promise_t, results: ?[*]?*anyopaque, num_promises: usize) em_promise_t	os/emscripten.zig:949	unchecked here	
+std.os.emscripten.struct_em_settled_result_t	struct	os.emscripten.struct_em_settled_result_t	os/emscripten.zig:951	verified	
+std.os.emscripten.struct_em_settled_result_t.result	field	em_promise_result_t	os/emscripten.zig:952	verified	
+std.os.emscripten.struct_em_settled_result_t.value	field	?*anyopaque	os/emscripten.zig:953	verified	
+std.os.emscripten.em_settled_result_t	alias	= std.os.emscripten.struct_em_settled_result_t	os/emscripten.zig:955	verified	
+std.os.emscripten.PF.UNSPEC	resolved	0		verified	
+std.os.emscripten.PF.LOCAL	resolved	1		verified	
+std.os.emscripten.PF.UNIX	resolved	1		verified	
+std.os.emscripten.PF.FILE	resolved	1		verified	
+std.os.emscripten.PF.INET	resolved	2		verified	
+std.os.emscripten.PF.AX25	resolved	3		verified	
+std.os.emscripten.PF.IPX	resolved	4		verified	
+std.os.emscripten.PF.APPLETALK	resolved	5		verified	
+std.os.emscripten.PF.NETROM	resolved	6		verified	
+std.os.emscripten.PF.BRIDGE	resolved	7		verified	
+std.os.emscripten.PF.ATMPVC	resolved	8		verified	
+std.os.emscripten.PF.X25	resolved	9		verified	
+std.os.emscripten.PF.INET6	resolved	10		verified	
+std.os.emscripten.PF.ROSE	resolved	11		verified	
+std.os.emscripten.PF.DECnet	resolved	12		verified	
+std.os.emscripten.PF.NETBEUI	resolved	13		verified	
+std.os.emscripten.PF.SECURITY	resolved	14		verified	
+std.os.emscripten.PF.KEY	resolved	15		verified	
+std.os.emscripten.PF.NETLINK	resolved	16		verified	
+std.os.emscripten.PF.ROUTE	resolved	16		verified	
+std.os.emscripten.PF.PACKET	resolved	17		verified	
+std.os.emscripten.PF.ASH	resolved	18		verified	
+std.os.emscripten.PF.ECONET	resolved	19		verified	
+std.os.emscripten.PF.ATMSVC	resolved	20		verified	
+std.os.emscripten.PF.RDS	resolved	21		verified	
+std.os.emscripten.PF.SNA	resolved	22		verified	
+std.os.emscripten.PF.IRDA	resolved	23		verified	
+std.os.emscripten.PF.PPPOX	resolved	24		verified	
+std.os.emscripten.PF.WANPIPE	resolved	25		verified	
+std.os.emscripten.PF.LLC	resolved	26		verified	
+std.os.emscripten.PF.IB	resolved	27		verified	
+std.os.emscripten.PF.MPLS	resolved	28		verified	
+std.os.emscripten.PF.CAN	resolved	29		verified	
+std.os.emscripten.PF.TIPC	resolved	30		verified	
+std.os.emscripten.PF.BLUETOOTH	resolved	31		verified	
+std.os.emscripten.PF.IUCV	resolved	32		verified	
+std.os.emscripten.PF.RXRPC	resolved	33		verified	
+std.os.emscripten.PF.ISDN	resolved	34		verified	
+std.os.emscripten.PF.PHONET	resolved	35		verified	
+std.os.emscripten.PF.IEEE802154	resolved	36		verified	
+std.os.emscripten.PF.CAIF	resolved	37		verified	
+std.os.emscripten.PF.ALG	resolved	38		verified	
+std.os.emscripten.PF.NFC	resolved	39		verified	
+std.os.emscripten.PF.VSOCK	resolved	40		verified	
+std.os.emscripten.PF.KCM	resolved	41		verified	
+std.os.emscripten.PF.QIPCRTR	resolved	42		verified	
+std.os.emscripten.PF.SMC	resolved	43		verified	
+std.os.emscripten.PF.XDP	resolved	44		verified	
+std.os.emscripten.PF.MAX	resolved	45		verified	
+std.os.emscripten.AF.UNSPEC	resolved	0		verified	
+std.os.emscripten.AF.LOCAL	resolved	1		verified	
+std.os.emscripten.AF.UNIX	resolved	1		verified	
+std.os.emscripten.AF.FILE	resolved	1		verified	
+std.os.emscripten.AF.INET	resolved	2		verified	
+std.os.emscripten.AF.AX25	resolved	3		verified	
+std.os.emscripten.AF.IPX	resolved	4		verified	
+std.os.emscripten.AF.APPLETALK	resolved	5		verified	
+std.os.emscripten.AF.NETROM	resolved	6		verified	
+std.os.emscripten.AF.BRIDGE	resolved	7		verified	
+std.os.emscripten.AF.ATMPVC	resolved	8		verified	
+std.os.emscripten.AF.X25	resolved	9		verified	
+std.os.emscripten.AF.INET6	resolved	10		verified	
+std.os.emscripten.AF.ROSE	resolved	11		verified	
+std.os.emscripten.AF.DECnet	resolved	12		verified	
+std.os.emscripten.AF.NETBEUI	resolved	13		verified	
+std.os.emscripten.AF.SECURITY	resolved	14		verified	
+std.os.emscripten.AF.KEY	resolved	15		verified	
+std.os.emscripten.AF.NETLINK	resolved	16		verified	
+std.os.emscripten.AF.ROUTE	resolved	16		verified	
+std.os.emscripten.AF.PACKET	resolved	17		verified	
+std.os.emscripten.AF.ASH	resolved	18		verified	
+std.os.emscripten.AF.ECONET	resolved	19		verified	
+std.os.emscripten.AF.ATMSVC	resolved	20		verified	
+std.os.emscripten.AF.RDS	resolved	21		verified	
+std.os.emscripten.AF.SNA	resolved	22		verified	
+std.os.emscripten.AF.IRDA	resolved	23		verified	
+std.os.emscripten.AF.PPPOX	resolved	24		verified	
+std.os.emscripten.AF.WANPIPE	resolved	25		verified	
+std.os.emscripten.AF.LLC	resolved	26		verified	
+std.os.emscripten.AF.IB	resolved	27		verified	
+std.os.emscripten.AF.MPLS	resolved	28		verified	
+std.os.emscripten.AF.CAN	resolved	29		verified	
+std.os.emscripten.AF.TIPC	resolved	30		verified	
+std.os.emscripten.AF.BLUETOOTH	resolved	31		verified	
+std.os.emscripten.AF.IUCV	resolved	32		verified	
+std.os.emscripten.AF.RXRPC	resolved	33		verified	
+std.os.emscripten.AF.ISDN	resolved	34		verified	
+std.os.emscripten.AF.PHONET	resolved	35		verified	
+std.os.emscripten.AF.IEEE802154	resolved	36		verified	
+std.os.emscripten.AF.CAIF	resolved	37		verified	
+std.os.emscripten.AF.ALG	resolved	38		verified	
+std.os.emscripten.AF.NFC	resolved	39		verified	
+std.os.emscripten.AF.VSOCK	resolved	40		verified	
+std.os.emscripten.AF.KCM	resolved	41		verified	
+std.os.emscripten.AF.QIPCRTR	resolved	42		verified	
+std.os.emscripten.AF.SMC	resolved	43		verified	
+std.os.emscripten.AF.XDP	resolved	44		verified	
+std.os.emscripten.AF.MAX	resolved	45		verified	
+std.os.emscripten.IPPROTO.IP	resolved	0		verified	
+std.os.emscripten.IPPROTO.HOPOPTS	resolved	0		verified	
+std.os.emscripten.IPPROTO.ICMP	resolved	1		verified	
+std.os.emscripten.IPPROTO.IGMP	resolved	2		verified	
+std.os.emscripten.IPPROTO.IPIP	resolved	4		verified	
+std.os.emscripten.IPPROTO.TCP	resolved	6		verified	
+std.os.emscripten.IPPROTO.EGP	resolved	8		verified	
+std.os.emscripten.IPPROTO.PUP	resolved	12		verified	
+std.os.emscripten.IPPROTO.UDP	resolved	17		verified	
+std.os.emscripten.IPPROTO.IDP	resolved	22		verified	
+std.os.emscripten.IPPROTO.TP	resolved	29		verified	
+std.os.emscripten.IPPROTO.DCCP	resolved	33		verified	
+std.os.emscripten.IPPROTO.IPV6	resolved	41		verified	
+std.os.emscripten.IPPROTO.ROUTING	resolved	43		verified	
+std.os.emscripten.IPPROTO.FRAGMENT	resolved	44		verified	
+std.os.emscripten.IPPROTO.RSVP	resolved	46		verified	
+std.os.emscripten.IPPROTO.GRE	resolved	47		verified	
+std.os.emscripten.IPPROTO.ESP	resolved	50		verified	
+std.os.emscripten.IPPROTO.AH	resolved	51		verified	
+std.os.emscripten.IPPROTO.ICMPV6	resolved	58		verified	
+std.os.emscripten.IPPROTO.NONE	resolved	59		verified	
+std.os.emscripten.IPPROTO.DSTOPTS	resolved	60		verified	
+std.os.emscripten.IPPROTO.MTP	resolved	92		verified	
+std.os.emscripten.IPPROTO.BEETPH	resolved	94		verified	
+std.os.emscripten.IPPROTO.ENCAP	resolved	98		verified	
+std.os.emscripten.IPPROTO.PIM	resolved	103		verified	
+std.os.emscripten.IPPROTO.COMP	resolved	108		verified	
+std.os.emscripten.IPPROTO.SCTP	resolved	132		verified	
+std.os.emscripten.IPPROTO.MH	resolved	135		verified	
+std.os.emscripten.IPPROTO.UDPLITE	resolved	136		verified	
+std.os.emscripten.IPPROTO.MPLS	resolved	137		verified	
+std.os.emscripten.IPPROTO.RAW	resolved	255		verified	
+std.os.emscripten.IPPROTO.MAX	resolved	256		verified	
+std.os.emscripten.SIG.BLOCK	resolved	0		verified	
+std.os.emscripten.SIG.UNBLOCK	resolved	1		verified	
+std.os.emscripten.SIG.SETMASK	resolved	2		verified	
+std.os.emscripten.SIG.ERR	resolved	?*align(1) const fn (os.linux.SIG__enum) callconv(.c) void		verified	
+std.os.emscripten.SIG.DFL	resolved	?*align(1) const fn (os.linux.SIG__enum) callconv(.c) void		verified	
+std.os.emscripten.SIG.IGN	resolved	?*align(1) const fn (os.linux.SIG__enum) callconv(.c) void		verified	
+std.os.emscripten.SIG.POLL	resolved	os.linux.SIG__enum		verified	
+std.os.emscripten.SIG.IOT	resolved	os.linux.SIG__enum		verified	
+std.os.emscripten.sockaddr.family	resolved	u16		verified	
+std.os.emscripten.sockaddr.data	resolved	[14]u8		verified	
+std.os.emscripten.sockaddr.SS_MAXSIZE	resolved	128		verified	
+std.os.emscripten.sockaddr.storage	resolved	os.windows.ws2_32.sockaddr.storage		verified	
+std.os.emscripten.sockaddr.in	resolved	os.windows.ws2_32.sockaddr.in		verified	
+std.os.emscripten.sockaddr.in6	resolved	os.windows.ws2_32.sockaddr.in6		verified	
+std.os.emscripten.sockaddr.un	resolved	os.windows.ws2_32.sockaddr.un		verified	
+std.os.emscripten.em_settled_result_t.result	resolved	c_uint		verified	
+std.os.emscripten.em_settled_result_t.value	resolved	?*anyopaque		verified	
+std.os.emscripten.Flock.@"type"	resolved	i16		verified	

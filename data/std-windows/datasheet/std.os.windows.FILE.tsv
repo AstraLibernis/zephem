@@ -1,0 +1,377 @@
+path	kind	signature	source	status	summary
+std.os.windows.FILE.END_OF_FILE_INFORMATION	struct	os.windows.FILE.END_OF_FILE_INFORMATION	os/windows.zig:172	verified	
+std.os.windows.FILE.END_OF_FILE_INFORMATION.EndOfFile	field	LARGE_INTEGER	os/windows.zig:173	verified	
+std.os.windows.FILE.ALIGNMENT_INFORMATION	struct	os.windows.FILE.ALIGNMENT_INFORMATION	os/windows.zig:176	verified	
+std.os.windows.FILE.ALIGNMENT_INFORMATION.AlignmentRequirement	field	ULONG	os/windows.zig:177	verified	
+std.os.windows.FILE.NAME_INFORMATION	struct	os.windows.FILE.NAME_INFORMATION	os/windows.zig:180	verified	
+std.os.windows.FILE.NAME_INFORMATION.FileNameLength	field	ULONG	os/windows.zig:181	verified	
+std.os.windows.FILE.NAME_INFORMATION.FileName	field	[1]WCHAR	os/windows.zig:182	verified	
+std.os.windows.FILE.DISPOSITION	struct	os.windows.FILE.DISPOSITION	os/windows.zig:185	verified	
+std.os.windows.FILE.DISPOSITION.DELETE	field	bool	os/windows.zig:186	verified	
+std.os.windows.FILE.DISPOSITION.POSIX_SEMANTICS	field	bool	os/windows.zig:187	verified	
+std.os.windows.FILE.DISPOSITION.FORCE_IMAGE_SECTION_CHECK	field	bool	os/windows.zig:188	verified	
+std.os.windows.FILE.DISPOSITION.ON_CLOSE	field	bool	os/windows.zig:189	verified	
+std.os.windows.FILE.DISPOSITION.IGNORE_READONLY_ATTRIBUTE	field	bool	os/windows.zig:190	verified	
+std.os.windows.FILE.DISPOSITION.Reserved5	field	u27	os/windows.zig:191	verified	
+std.os.windows.FILE.DISPOSITION.DO_NOT_DELETE	const	DISPOSITION	os/windows.zig:193	verified	
+std.os.windows.FILE.DISPOSITION.INFORMATION	struct	os.windows.FILE.DISPOSITION.INFORMATION	os/windows.zig:195	verified	
+std.os.windows.FILE.DISPOSITION.INFORMATION.DeleteFile	field	BOOLEAN	os/windows.zig:196	verified	
+std.os.windows.FILE.DISPOSITION.INFORMATION.EX	struct	os.windows.FILE.DISPOSITION.INFORMATION.EX	os/windows.zig:198	verified	
+std.os.windows.FILE.DISPOSITION.INFORMATION.EX.Flags	field	DISPOSITION	os/windows.zig:199	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION	struct	os.windows.FILE.FS_VOLUME_INFORMATION	os/windows.zig:204	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.VolumeCreationTime	field	LARGE_INTEGER	os/windows.zig:205	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.VolumeSerialNumber	field	ULONG	os/windows.zig:206	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.VolumeLabelLength	field	ULONG	os/windows.zig:207	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.SupportsObjects	field	BOOLEAN	os/windows.zig:208	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.VolumeLabel	field	[0]WCHAR	os/windows.zig:209	verified	
+std.os.windows.FILE.FS_VOLUME_INFORMATION.getVolumeLabel	fn	fn getVolumeLabel(fvi: *const FS_VOLUME_INFORMATION) []const WCHAR	os/windows.zig:211	verified	
+std.os.windows.FILE.NAME_FLAGS	struct	os.windows.FILE.NAME_FLAGS	os/windows.zig:218	verified	
+std.os.windows.FILE.NAME_FLAGS.NTFS	field	bool	os/windows.zig:219	verified	
+std.os.windows.FILE.NAME_FLAGS.DOS	field	bool	os/windows.zig:220	verified	
+std.os.windows.FILE.NAME_FLAGS.Reserved2	field	u5	os/windows.zig:221	verified	
+std.os.windows.FILE.NAME_FLAGS.UNSPECIFIED	field	bool	os/windows.zig:222	verified	
+std.os.windows.FILE.NOTIFY	struct	os.windows.FILE.NOTIFY	os/windows.zig:225	verified	
+std.os.windows.FILE.NOTIFY.CHANGE	struct	os.windows.FILE.NOTIFY.CHANGE	os/windows.zig:226	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.FILE_NAME	field	bool	os/windows.zig:227	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.DIR_NAME	field	bool	os/windows.zig:228	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.ATTRIBUTES	field	bool	os/windows.zig:229	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.SIZE	field	bool	os/windows.zig:230	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.LAST_WRITE	field	bool	os/windows.zig:231	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.LAST_ACCESS	field	bool	os/windows.zig:232	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.CREATION	field	bool	os/windows.zig:233	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.EA	field	bool	os/windows.zig:234	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.SECURITY	field	bool	os/windows.zig:235	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.STREAM_NAME	field	bool	os/windows.zig:236	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.STREAM_SIZE	field	bool	os/windows.zig:237	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.STREAM_WRITE	field	bool	os/windows.zig:238	verified	
+std.os.windows.FILE.NOTIFY.CHANGE.Reserved12	field	u20	os/windows.zig:239	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION	struct	os.windows.FILE.NOTIFY.INFORMATION	os/windows.zig:242	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION.NextEntryOffset	field	ULONG	os/windows.zig:243	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION.Action	field	ULONG	os/windows.zig:244	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION.FileNameLength	field	ULONG	os/windows.zig:245	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION.FileName	field	[0]WCHAR	os/windows.zig:246	verified	
+std.os.windows.FILE.NOTIFY.INFORMATION.fileName	fn	fn fileName(info: *INFORMATION) []WCHAR	os/windows.zig:248	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION	struct	os.windows.FILE.NOTIFY.EXTENDED_INFORMATION	os/windows.zig:254	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.NextEntryOffset	field	ULONG	os/windows.zig:255	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.Action	field	ULONG	os/windows.zig:256	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.CreationTime	field	LARGE_INTEGER	os/windows.zig:257	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.LastModificationTime	field	LARGE_INTEGER	os/windows.zig:258	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.LastChangeTime	field	LARGE_INTEGER	os/windows.zig:259	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.LastAccessTime	field	LARGE_INTEGER	os/windows.zig:260	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.AllocatedLength	field	LARGE_INTEGER	os/windows.zig:261	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.FileSize	field	LARGE_INTEGER	os/windows.zig:262	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.FileAttributes	field	ATTRIBUTE	os/windows.zig:263	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.u	field	extern union { ReparsePointTag: ULONG, EaSize: ULONG, }	os/windows.zig:264	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.u.ReparsePointTag	field	ULONG	os/windows.zig:265	unchecked here	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.u.EaSize	field	ULONG	os/windows.zig:266	unchecked here	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.FileId	field	LARGE_INTEGER	os/windows.zig:268	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.ParentFileId	field	LARGE_INTEGER	os/windows.zig:269	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.FileNameLength	field	ULONG	os/windows.zig:270	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.FileName	field	[0]WCHAR	os/windows.zig:271	verified	
+std.os.windows.FILE.NOTIFY.EXTENDED_INFORMATION.fileName	fn	fn fileName(info: *INFORMATION) []WCHAR	os/windows.zig:273	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION	struct	os.windows.FILE.NOTIFY.FULL_INFORMATION	os/windows.zig:279	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.NextEntryOffset	field	ULONG	os/windows.zig:280	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.Action	field	ULONG	os/windows.zig:281	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.CreationTime	field	LARGE_INTEGER	os/windows.zig:282	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.LastModificationTime	field	LARGE_INTEGER	os/windows.zig:283	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.LastChangeTime	field	LARGE_INTEGER	os/windows.zig:284	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.LastAccessTime	field	LARGE_INTEGER	os/windows.zig:285	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.AllocatedLength	field	LARGE_INTEGER	os/windows.zig:286	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileSize	field	LARGE_INTEGER	os/windows.zig:287	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileAttributes	field	ATTRIBUTE	os/windows.zig:288	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.u	field	extern union { ReparsePointTag: ULONG, EaSize: ULONG, }	os/windows.zig:289	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.u.ReparsePointTag	field	ULONG	os/windows.zig:290	unchecked here	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.u.EaSize	field	ULONG	os/windows.zig:291	unchecked here	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileId	field	LARGE_INTEGER	os/windows.zig:293	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.ParentFileId	field	LARGE_INTEGER	os/windows.zig:294	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileNameLength	field	ULONG	os/windows.zig:295	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileNameFlags	field	NAME_FLAGS	os/windows.zig:296	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.FileName	field	[0]WCHAR	os/windows.zig:297	verified	
+std.os.windows.FILE.NOTIFY.FULL_INFORMATION.fileName	fn	fn fileName(info: *INFORMATION) []WCHAR	os/windows.zig:299	verified	
+std.os.windows.FILE.PIPE	struct	os.windows.FILE.PIPE	os/windows.zig:306	verified	
+std.os.windows.FILE.PIPE.TYPE	struct	os.windows.FILE.PIPE.TYPE	os/windows.zig:308	verified	Define the `NamedPipeType` flags for `NtCreateNamedPipeFile`
+std.os.windows.FILE.PIPE.TYPE.TYPE	field	enum(u1) { BYTE_STREAM = 0b0, MESSAGE = 0b1, }	os/windows.zig:309	verified	
+std.os.windows.FILE.PIPE.TYPE.TYPE.BYTE_STREAM	tag	0b0	os/windows.zig:310	unchecked here	
+std.os.windows.FILE.PIPE.TYPE.TYPE.MESSAGE	tag	0b1	os/windows.zig:311	unchecked here	
+std.os.windows.FILE.PIPE.TYPE.REMOTE_CLIENTS	field	enum(u1) { ACCEPT = 0b0, REJECT = 0b1, }	os/windows.zig:313	verified	
+std.os.windows.FILE.PIPE.TYPE.REMOTE_CLIENTS.ACCEPT	tag	0b0	os/windows.zig:314	unchecked here	
+std.os.windows.FILE.PIPE.TYPE.REMOTE_CLIENTS.REJECT	tag	0b1	os/windows.zig:315	unchecked here	
+std.os.windows.FILE.PIPE.TYPE.Reserved2	field	u30	os/windows.zig:317	verified	
+std.os.windows.FILE.PIPE.TYPE.VALID_MASK	const	TYPE	os/windows.zig:319	verified	
+std.os.windows.FILE.PIPE.COMPLETION_MODE	struct	os.windows.FILE.PIPE.COMPLETION_MODE	os/windows.zig:326	verified	Define the `CompletionMode` flags for `NtCreateNamedPipeFile`
+std.os.windows.FILE.PIPE.COMPLETION_MODE.OPERATION	field	enum(u1) { QUEUE = 0b0, COMPLETE = 0b1, }	os/windows.zig:327	verified	
+std.os.windows.FILE.PIPE.COMPLETION_MODE.OPERATION.QUEUE	tag	0b0	os/windows.zig:328	unchecked here	
+std.os.windows.FILE.PIPE.COMPLETION_MODE.OPERATION.COMPLETE	tag	0b1	os/windows.zig:329	unchecked here	
+std.os.windows.FILE.PIPE.COMPLETION_MODE.Reserved1	field	u31	os/windows.zig:331	verified	
+std.os.windows.FILE.PIPE.READ_MODE	struct	os.windows.FILE.PIPE.READ_MODE	os/windows.zig:335	verified	Define the `ReadMode` flags for `NtCreateNamedPipeFile`
+std.os.windows.FILE.PIPE.READ_MODE.MODE	field	enum(u1) { BYTE_STREAM = 0b0, MESSAGE = 0b1, }	os/windows.zig:336	verified	
+std.os.windows.FILE.PIPE.READ_MODE.MODE.BYTE_STREAM	tag	0b0	os/windows.zig:337	unchecked here	
+std.os.windows.FILE.PIPE.READ_MODE.MODE.MESSAGE	tag	0b1	os/windows.zig:338	unchecked here	
+std.os.windows.FILE.PIPE.READ_MODE.Reserved1	field	u31	os/windows.zig:340	verified	
+std.os.windows.FILE.PIPE.CONFIGURATION	enum	os.windows.FILE.PIPE.CONFIGURATION	os/windows.zig:344	verified	Define the `NamedPipeConfiguration` flags for `NtQueryInformationFile`
+std.os.windows.FILE.PIPE.CONFIGURATION.INBOUND	tag	0x00000000	os/windows.zig:345	compiles here	
+std.os.windows.FILE.PIPE.CONFIGURATION.OUTBOUND	tag	0x00000001	os/windows.zig:346	compiles here	
+std.os.windows.FILE.PIPE.CONFIGURATION.FULL_DUPLEX	tag	0x00000002	os/windows.zig:347	compiles here	
+std.os.windows.FILE.PIPE.STATE	enum	os.windows.FILE.PIPE.STATE	os/windows.zig:351	verified	Define the `NamedPipeState` flags for `NtQueryInformationFile`
+std.os.windows.FILE.PIPE.STATE.DISCONNECTED	tag	0x00000001	os/windows.zig:352	compiles here	
+std.os.windows.FILE.PIPE.STATE.LISTENING	tag	0x00000002	os/windows.zig:353	compiles here	
+std.os.windows.FILE.PIPE.STATE.CONNECTED	tag	0x00000003	os/windows.zig:354	compiles here	
+std.os.windows.FILE.PIPE.STATE.CLOSING	tag	0x00000004	os/windows.zig:355	compiles here	
+std.os.windows.FILE.PIPE.END	enum	os.windows.FILE.PIPE.END	os/windows.zig:359	verified	Define the `NamedPipeEnd` flags for `NtQueryInformationFile`
+std.os.windows.FILE.PIPE.END.CLIENT	tag	0x00000000	os/windows.zig:360	compiles here	
+std.os.windows.FILE.PIPE.END.SERVER	tag	0x00000001	os/windows.zig:361	compiles here	
+std.os.windows.FILE.PIPE.INFORMATION	struct	os.windows.FILE.PIPE.INFORMATION	os/windows.zig:364	verified	
+std.os.windows.FILE.PIPE.INFORMATION.ReadMode	field	READ_MODE	os/windows.zig:365	verified	
+std.os.windows.FILE.PIPE.INFORMATION.CompletionMode	field	COMPLETION_MODE	os/windows.zig:366	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION	struct	os.windows.FILE.PIPE.LOCAL_INFORMATION	os/windows.zig:369	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.NamedPipeType	field	TYPE	os/windows.zig:370	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.NamedPipeConfiguration	field	CONFIGURATION	os/windows.zig:371	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.MaximumInstances	field	ULONG	os/windows.zig:372	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.CurrentInstances	field	ULONG	os/windows.zig:373	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.InboundQuota	field	ULONG	os/windows.zig:374	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.ReadDataAvailable	field	ULONG	os/windows.zig:375	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.OutboundQuota	field	ULONG	os/windows.zig:376	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.WriteQuotaAvailable	field	ULONG	os/windows.zig:377	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.NamedPipeState	field	STATE	os/windows.zig:378	verified	
+std.os.windows.FILE.PIPE.LOCAL_INFORMATION.NamedPipeEnd	field	END	os/windows.zig:379	verified	
+std.os.windows.FILE.PIPE.REMOTE_INFORMATION	struct	os.windows.FILE.PIPE.REMOTE_INFORMATION	os/windows.zig:382	verified	
+std.os.windows.FILE.PIPE.REMOTE_INFORMATION.CollectDataTime	field	LARGE_INTEGER	os/windows.zig:383	verified	
+std.os.windows.FILE.PIPE.REMOTE_INFORMATION.MaximumCollectionCount	field	ULONG	os/windows.zig:384	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER	struct	os.windows.FILE.PIPE.WAIT_FOR_BUFFER	os/windows.zig:387	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.Timeout	field	LARGE_INTEGER	os/windows.zig:388	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.NameLength	field	ULONG	os/windows.zig:389	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.TimeoutSpecified	field	BOOLEAN	os/windows.zig:390	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.Name	field	[PATH_MAX_WIDE]WCHAR	os/windows.zig:391	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.WAIT_FOREVER	const	LARGE_INTEGER	os/windows.zig:393	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.init	fn	fn init(opts: struct { Timeout: ?LARGE_INTEGER = null, Name: []const WCHAR, }) WAIT_FOR_BUFFER	os/windows.zig:395	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.getName	fn	fn getName(fpwfb: *const WAIT_FOR_BUFFER) []const WCHAR	os/windows.zig:409	verified	
+std.os.windows.FILE.PIPE.WAIT_FOR_BUFFER.toBuffer	fn	fn toBuffer(fpwfb: *const WAIT_FOR_BUFFER) []const u8	os/windows.zig:413	verified	
+std.os.windows.FILE.ALL_INFORMATION	struct	os.windows.FILE.ALL_INFORMATION	os/windows.zig:420	verified	
+std.os.windows.FILE.ALL_INFORMATION.BasicInformation	field	BASIC_INFORMATION	os/windows.zig:421	verified	
+std.os.windows.FILE.ALL_INFORMATION.StandardInformation	field	STANDARD_INFORMATION	os/windows.zig:422	verified	
+std.os.windows.FILE.ALL_INFORMATION.InternalInformation	field	INTERNAL_INFORMATION	os/windows.zig:423	verified	
+std.os.windows.FILE.ALL_INFORMATION.EaInformation	field	EA_INFORMATION	os/windows.zig:424	verified	
+std.os.windows.FILE.ALL_INFORMATION.AccessInformation	field	ACCESS_INFORMATION	os/windows.zig:425	verified	
+std.os.windows.FILE.ALL_INFORMATION.PositionInformation	field	POSITION_INFORMATION	os/windows.zig:426	verified	
+std.os.windows.FILE.ALL_INFORMATION.ModeInformation	field	MODE.INFORMATION	os/windows.zig:427	verified	
+std.os.windows.FILE.ALL_INFORMATION.AlignmentInformation	field	ALIGNMENT_INFORMATION	os/windows.zig:428	verified	
+std.os.windows.FILE.ALL_INFORMATION.NameInformation	field	NAME_INFORMATION	os/windows.zig:429	verified	
+std.os.windows.FILE.INTERNAL_INFORMATION	struct	os.windows.FILE.INTERNAL_INFORMATION	os/windows.zig:432	verified	
+std.os.windows.FILE.INTERNAL_INFORMATION.IndexNumber	field	LARGE_INTEGER	os/windows.zig:433	verified	
+std.os.windows.FILE.EA_INFORMATION	struct	os.windows.FILE.EA_INFORMATION	os/windows.zig:436	verified	
+std.os.windows.FILE.EA_INFORMATION.EaSize	field	ULONG	os/windows.zig:437	verified	
+std.os.windows.FILE.ACCESS_INFORMATION	struct	os.windows.FILE.ACCESS_INFORMATION	os/windows.zig:440	verified	
+std.os.windows.FILE.ACCESS_INFORMATION.AccessFlags	field	ACCESS_MASK	os/windows.zig:441	verified	
+std.os.windows.FILE.RENAME_INFORMATION	struct	os.windows.FILE.RENAME_INFORMATION	os/windows.zig:448	verified	This is not separated into RENAME_INFORMATION and RENAME_INFORMATION_EX because the only difference is the `Flags` type (BOOLEAN before _EX, ULONG in the _EX), which doesn't affect the struct layout--…
+std.os.windows.FILE.RENAME_INFORMATION.Flags	field	FLAGS	os/windows.zig:449	verified	
+std.os.windows.FILE.RENAME_INFORMATION.RootDirectory	field	?HANDLE	os/windows.zig:450	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FileNameLength	field	ULONG	os/windows.zig:451	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FileName	field	[PATH_MAX_WIDE]WCHAR	os/windows.zig:452	verified	
+std.os.windows.FILE.RENAME_INFORMATION.init	fn	fn init(opts: struct { Flags: FLAGS = .{}, RootDirectory: ?HANDLE = null, FileName: []const WCHAR, }) RENAME_INFORMATION	os/windows.zig:454	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS	struct	os.windows.FILE.RENAME_INFORMATION.FLAGS	os/windows.zig:469	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.REPLACE_IF_EXISTS	field	bool	os/windows.zig:470	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.POSIX_SEMANTICS	field	bool	os/windows.zig:471	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.SUPPRESS_PIN_STATE_INHERITANCE	field	bool	os/windows.zig:472	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.SUPPRESS_STORAGE_RESERVE_INHERITANCE	field	bool	os/windows.zig:473	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.AVAILABLE_SPACE	field	enum(u2) { NO_PRESERVE = 0b00, NO_INCREASE = 0b01, NO_DECREASE = 0b10, PRESERVE = 0b11, }	os/windows.zig:474	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.AVAILABLE_SPACE.NO_PRESERVE	tag	0b00	os/windows.zig:475	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.AVAILABLE_SPACE.NO_INCREASE	tag	0b01	os/windows.zig:476	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.AVAILABLE_SPACE.NO_DECREASE	tag	0b10	os/windows.zig:477	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.AVAILABLE_SPACE.PRESERVE	tag	0b11	os/windows.zig:478	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.IGNORE_READONLY_ATTRIBUTE	field	bool	os/windows.zig:480	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.RESIZE_SR	field	enum(u2) { NO_FORCE = 0b00, FORCE_TARGET = 0b01, FORCE_SOURCE = 0b10, FORCE = 0b11, }	os/windows.zig:481	verified	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.RESIZE_SR.NO_FORCE	tag	0b00	os/windows.zig:482	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.RESIZE_SR.FORCE_TARGET	tag	0b01	os/windows.zig:483	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.RESIZE_SR.FORCE_SOURCE	tag	0b10	os/windows.zig:484	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.RESIZE_SR.FORCE	tag	0b11	os/windows.zig:485	unchecked here	
+std.os.windows.FILE.RENAME_INFORMATION.FLAGS.Reserved9	field	u23	os/windows.zig:487	verified	
+std.os.windows.FILE.RENAME_INFORMATION.getFileName	fn	fn getFileName(ri: *const RENAME_INFORMATION) []const WCHAR	os/windows.zig:490	verified	
+std.os.windows.FILE.RENAME_INFORMATION.toBuffer	fn	fn toBuffer(fri: *RENAME_INFORMATION) []u8	os/windows.zig:494	verified	
+std.os.windows.FILE.INFORMATION_CLASS	enum	os.windows.FILE.INFORMATION_CLASS	os/windows.zig:506	verified	
+std.os.windows.FILE.INFORMATION_CLASS.Directory	tag	1	os/windows.zig:507	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.FullDirectory	tag	2	os/windows.zig:508	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.BothDirectory	tag	3	os/windows.zig:509	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Basic	tag	4	os/windows.zig:510	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Standard	tag	5	os/windows.zig:511	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Internal	tag	6	os/windows.zig:512	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Ea	tag	7	os/windows.zig:513	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Access	tag	8	os/windows.zig:514	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Name	tag	9	os/windows.zig:515	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Rename	tag	10	os/windows.zig:516	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Link	tag	11	os/windows.zig:517	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Names	tag	12	os/windows.zig:518	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Disposition	tag	13	os/windows.zig:519	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Position	tag	14	os/windows.zig:520	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.FullEa	tag	15	os/windows.zig:521	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Mode	tag	16	os/windows.zig:522	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Alignment	tag	17	os/windows.zig:523	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.All	tag	18	os/windows.zig:524	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Allocation	tag	19	os/windows.zig:525	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.EndOfFile	tag	20	os/windows.zig:526	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.AlternateName	tag	21	os/windows.zig:527	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Stream	tag	22	os/windows.zig:528	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Pipe	tag	23	os/windows.zig:529	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.PipeLocal	tag	24	os/windows.zig:530	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.PipeRemote	tag	25	os/windows.zig:531	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.MailslotQuery	tag	26	os/windows.zig:532	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.MailslotSet	tag	27	os/windows.zig:533	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Compression	tag	28	os/windows.zig:534	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ObjectId	tag	29	os/windows.zig:535	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Completion	tag	30	os/windows.zig:536	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.MoveCluster	tag	31	os/windows.zig:537	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Quota	tag	32	os/windows.zig:538	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ReparsePoint	tag	33	os/windows.zig:539	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.NetworkOpen	tag	34	os/windows.zig:540	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.AttributeTag	tag	35	os/windows.zig:541	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Tracking	tag	36	os/windows.zig:542	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdBothDirectory	tag	37	os/windows.zig:543	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdFullDirectory	tag	38	os/windows.zig:544	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ValidDataLength	tag	39	os/windows.zig:545	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ShortName	tag	40	os/windows.zig:546	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IoCompletionNotification	tag	41	os/windows.zig:547	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IoStatusBlockRange	tag	42	os/windows.zig:548	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IoPriorityHint	tag	43	os/windows.zig:549	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.SfioReserve	tag	44	os/windows.zig:550	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.SfioVolume	tag	45	os/windows.zig:551	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.HardLink	tag	46	os/windows.zig:552	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ProcessIdsUsingFile	tag	47	os/windows.zig:553	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.NormalizedName	tag	48	os/windows.zig:554	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.NetworkPhysicalName	tag	49	os/windows.zig:555	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdGlobalTxDirectory	tag	50	os/windows.zig:556	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IsRemoteDevice	tag	51	os/windows.zig:557	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Unused	tag	52	os/windows.zig:558	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.NumaNode	tag	53	os/windows.zig:559	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.StandardLink	tag	54	os/windows.zig:560	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.RemoteProtocol	tag	55	os/windows.zig:561	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.RenameBypassAccessCheck	tag	56	os/windows.zig:562	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.LinkBypassAccessCheck	tag	57	os/windows.zig:563	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.VolumeName	tag	58	os/windows.zig:564	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Id	tag	59	os/windows.zig:565	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdExtdDirectory	tag	60	os/windows.zig:566	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.ReplaceCompletion	tag	61	os/windows.zig:567	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.HardLinkFullId	tag	62	os/windows.zig:568	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdExtdBothDirectory	tag	63	os/windows.zig:569	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.DispositionEx	tag	64	os/windows.zig:570	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.RenameEx	tag	65	os/windows.zig:571	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.RenameExBypassAccessCheck	tag	66	os/windows.zig:572	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.DesiredStorageClass	tag	67	os/windows.zig:573	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Stat	tag	68	os/windows.zig:574	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.MemoryPartition	tag	69	os/windows.zig:575	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.StatLx	tag	70	os/windows.zig:576	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.CaseSensitive	tag	71	os/windows.zig:577	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.LinkEx	tag	72	os/windows.zig:578	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.LinkExBypassAccessCheck	tag	73	os/windows.zig:579	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.StorageReserveId	tag	74	os/windows.zig:580	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.CaseSensitiveForceAccessCheck	tag	75	os/windows.zig:581	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.KnownFolder	tag	76	os/windows.zig:582	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.StatBasic	tag	77	os/windows.zig:583	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Id64ExtdDirectory	tag	78	os/windows.zig:584	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Id64ExtdBothDirectory	tag	79	os/windows.zig:585	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdAllExtdDirectory	tag	80	os/windows.zig:586	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.IdAllExtdBothDirectory	tag	81	os/windows.zig:587	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.StreamReservation	tag	82	os/windows.zig:588	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.MupProvider	tag	83	os/windows.zig:589	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS._	tag		os/windows.zig:590	compiles here	
+std.os.windows.FILE.INFORMATION_CLASS.Maximum	const	@typeInfo(@This()).@"enum".tag_type	os/windows.zig:592	verified	
+std.os.windows.FILE.BASIC_INFORMATION	struct	os.windows.FILE.BASIC_INFORMATION	os/windows.zig:595	verified	
+std.os.windows.FILE.BASIC_INFORMATION.CreationTime	field	LARGE_INTEGER	os/windows.zig:596	verified	
+std.os.windows.FILE.BASIC_INFORMATION.LastAccessTime	field	LARGE_INTEGER	os/windows.zig:597	verified	
+std.os.windows.FILE.BASIC_INFORMATION.LastWriteTime	field	LARGE_INTEGER	os/windows.zig:598	verified	
+std.os.windows.FILE.BASIC_INFORMATION.ChangeTime	field	LARGE_INTEGER	os/windows.zig:599	verified	
+std.os.windows.FILE.BASIC_INFORMATION.FileAttributes	field	ATTRIBUTE	os/windows.zig:600	verified	
+std.os.windows.FILE.STANDARD_INFORMATION	struct	os.windows.FILE.STANDARD_INFORMATION	os/windows.zig:603	verified	
+std.os.windows.FILE.STANDARD_INFORMATION.AllocationSize	field	LARGE_INTEGER	os/windows.zig:604	verified	
+std.os.windows.FILE.STANDARD_INFORMATION.EndOfFile	field	LARGE_INTEGER	os/windows.zig:605	verified	
+std.os.windows.FILE.STANDARD_INFORMATION.NumberOfLinks	field	ULONG	os/windows.zig:606	verified	
+std.os.windows.FILE.STANDARD_INFORMATION.DeletePending	field	BOOLEAN	os/windows.zig:607	verified	
+std.os.windows.FILE.STANDARD_INFORMATION.Directory	field	BOOLEAN	os/windows.zig:608	verified	
+std.os.windows.FILE.POSITION_INFORMATION	struct	os.windows.FILE.POSITION_INFORMATION	os/windows.zig:611	verified	
+std.os.windows.FILE.POSITION_INFORMATION.CurrentByteOffset	field	LARGE_INTEGER	os/windows.zig:612	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION	struct	os.windows.FILE.FULL_EA_INFORMATION	os/windows.zig:615	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION.NextEntryOffset	field	ULONG	os/windows.zig:616	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION.Flags	field	UCHAR	os/windows.zig:617	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION.EaNameLength	field	UCHAR	os/windows.zig:618	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION.EaValueLength	field	USHORT	os/windows.zig:619	verified	
+std.os.windows.FILE.FULL_EA_INFORMATION.EaName	field	[0]CHAR	os/windows.zig:620	verified	
+std.os.windows.FILE.FS_DEVICE_INFORMATION	struct	os.windows.FILE.FS_DEVICE_INFORMATION	os/windows.zig:623	verified	
+std.os.windows.FILE.FS_DEVICE_INFORMATION.DeviceType	field	DEVICE_TYPE	os/windows.zig:624	verified	
+std.os.windows.FILE.FS_DEVICE_INFORMATION.Characteristics	field	ULONG	os/windows.zig:625	verified	
+std.os.windows.FILE.USE_FILE_POINTER_POSITION	const	-2	os/windows.zig:628	verified	
+std.os.windows.FILE.ATTRIBUTE_TAG_INFO	struct	os.windows.FILE.ATTRIBUTE_TAG_INFO	os/windows.zig:632	verified	
+std.os.windows.FILE.ATTRIBUTE_TAG_INFO.FileAttributes	field	DWORD	os/windows.zig:633	verified	
+std.os.windows.FILE.ATTRIBUTE_TAG_INFO.ReparseTag	field	IO_REPARSE_TAG	os/windows.zig:634	verified	
+std.os.windows.FILE.SHARE	struct	os.windows.FILE.SHARE	os/windows.zig:639	verified	
+std.os.windows.FILE.SHARE.READ	field	bool	os/windows.zig:641	verified	The file can be opened for read access by other threads.
+std.os.windows.FILE.SHARE.WRITE	field	bool	os/windows.zig:643	verified	The file can be opened for write access by other threads.
+std.os.windows.FILE.SHARE.DELETE	field	bool	os/windows.zig:645	verified	The file can be opened for delete access by other threads.
+std.os.windows.FILE.SHARE.Reserved3	field	u29	os/windows.zig:646	verified	
+std.os.windows.FILE.SHARE.VALID_FLAGS	const	SHARE	os/windows.zig:648	verified	
+std.os.windows.FILE.ATTRIBUTE	struct	os.windows.FILE.ATTRIBUTE	os/windows.zig:655	verified	
+std.os.windows.FILE.ATTRIBUTE.READONLY	field	bool	os/windows.zig:657	verified	The file is read only.
+std.os.windows.FILE.ATTRIBUTE.HIDDEN	field	bool	os/windows.zig:659	verified	The file is hidden.
+std.os.windows.FILE.ATTRIBUTE.SYSTEM	field	bool	os/windows.zig:661	verified	The file is part of or used exclusively by an operating system.
+std.os.windows.FILE.ATTRIBUTE.Reserved3	field	u1	os/windows.zig:662	verified	
+std.os.windows.FILE.ATTRIBUTE.DIRECTORY	field	bool	os/windows.zig:663	verified	
+std.os.windows.FILE.ATTRIBUTE.ARCHIVE	field	bool	os/windows.zig:665	verified	The file should be archived.
+std.os.windows.FILE.ATTRIBUTE.DEVICE	field	bool	os/windows.zig:666	verified	
+std.os.windows.FILE.ATTRIBUTE.NORMAL	field	bool	os/windows.zig:668	verified	The file does not have other attributes set.
+std.os.windows.FILE.ATTRIBUTE.TEMPORARY	field	bool	os/windows.zig:670	verified	The file is being used for temporary storage.
+std.os.windows.FILE.ATTRIBUTE.SPARSE_FILE	field	bool	os/windows.zig:671	verified	
+std.os.windows.FILE.ATTRIBUTE.REPARSE_POINT	field	bool	os/windows.zig:672	verified	
+std.os.windows.FILE.ATTRIBUTE.COMPRESSED	field	bool	os/windows.zig:673	verified	
+std.os.windows.FILE.ATTRIBUTE.OFFLINE	field	bool	os/windows.zig:676	verified	The data of a file is not immediately available.
+std.os.windows.FILE.ATTRIBUTE.NOT_CONTENT_INDEXED	field	bool	os/windows.zig:677	verified	
+std.os.windows.FILE.ATTRIBUTE.ENCRYPTED	field	bool	os/windows.zig:684	verified	The file or directory is encrypted.
+std.os.windows.FILE.ATTRIBUTE.INTEGRITY_STREAM	field	bool	os/windows.zig:685	verified	
+std.os.windows.FILE.ATTRIBUTE.VIRTUAL	field	bool	os/windows.zig:686	verified	
+std.os.windows.FILE.ATTRIBUTE.NO_SCRUB_DATA	field	bool	os/windows.zig:687	verified	
+std.os.windows.FILE.ATTRIBUTE.EA_or_RECALL_ON_OPEN	field	bool	os/windows.zig:688	verified	
+std.os.windows.FILE.ATTRIBUTE.PINNED	field	bool	os/windows.zig:689	verified	
+std.os.windows.FILE.ATTRIBUTE.UNPINNED	field	bool	os/windows.zig:690	verified	
+std.os.windows.FILE.ATTRIBUTE.Reserved21	field	u1	os/windows.zig:691	verified	
+std.os.windows.FILE.ATTRIBUTE.RECALL_ON_DATA_ACCESS	field	bool	os/windows.zig:692	verified	
+std.os.windows.FILE.ATTRIBUTE.Reserved23	field	u6	os/windows.zig:693	verified	
+std.os.windows.FILE.ATTRIBUTE.STRICTLY_SEQUENTIAL	field	bool	os/windows.zig:694	verified	
+std.os.windows.FILE.ATTRIBUTE.Reserved30	field	u2	os/windows.zig:695	verified	
+std.os.windows.FILE.CREATE_DISPOSITION	enum	os.windows.FILE.CREATE_DISPOSITION	os/windows.zig:701	verified	Define the create disposition values
+std.os.windows.FILE.CREATE_DISPOSITION.SUPERSEDE	tag	0x00000000	os/windows.zig:703	compiles here	If the file already exists, replace it with the given file.
+std.os.windows.FILE.CREATE_DISPOSITION.OPEN	tag	0x00000001	os/windows.zig:706	compiles here	If the file already exists, open it instead of creating a new file.
+std.os.windows.FILE.CREATE_DISPOSITION.CREATE	tag	0x00000002	os/windows.zig:709	compiles here	If the file already exists, fail the request and do not create or open the given file.
+std.os.windows.FILE.CREATE_DISPOSITION.OPEN_IF	tag	0x00000003	os/windows.zig:711	compiles here	If the file already exists, open it.
+std.os.windows.FILE.CREATE_DISPOSITION.OVERWRITE	tag	0x00000004	os/windows.zig:713	compiles here	If the file already exists, open it and overwrite it.
+std.os.windows.FILE.CREATE_DISPOSITION.OVERWRITE_IF	tag	0x00000005	os/windows.zig:715	compiles here	If the file already exists, open it and overwrite it.
+std.os.windows.FILE.CREATE_DISPOSITION.MAXIMUM_DISPOSITION	const	CREATE_DISPOSITION	os/windows.zig:717	verified	
+std.os.windows.FILE.MODE	struct	os.windows.FILE.MODE	os/windows.zig:721	verified	Define the create/open option flags
+std.os.windows.FILE.MODE.DIRECTORY_FILE	field	bool	os/windows.zig:727	verified	The file being created or opened is a directory file.
+std.os.windows.FILE.MODE.WRITE_THROUGH	field	bool	os/windows.zig:732	verified	Applications that write data to the file must actually transfer the data into the file before any requested write operation is considered complete.
+std.os.windows.FILE.MODE.SEQUENTIAL_ONLY	field	bool	os/windows.zig:734	verified	All accesses to the file are sequential.
+std.os.windows.FILE.MODE.NO_INTERMEDIATE_BUFFERING	field	bool	os/windows.zig:738	verified	The file cannot be cached or buffered in a driver's internal buffers.
+std.os.windows.FILE.MODE.IO	field	enum(u2) { /// All operations on the file are performed asynchronously. ASYNCHRONOUS = 0b00, /// All operations on the file are performed synchronously. Any /// wait on behalf of the caller is subject to premature /// termination from alerts. This flag also causes the I/O system /// to maintain the file position context. If this flag is set, the /// DesiredAccess `SYNCHRONIZE` flag also must be set. SYNCHRONOUS_ALERT = 0b01, /// All operations on the file are performed synchronously. Waits /// in the system to synchronize I/O queuing and completion are not /// subject to alerts. This flag also causes the I/O system to /// maintain the file position context. If this flag is set, the /// DesiredAccess `SYNCHRONIZE` flag also must be set. SYNCHRONOUS_NONALERT = 0b10, _, pub const VALID_FLAGS: @This() = @fromBackingInt(@intCast(0b11)); }	os/windows.zig:739	verified	
+std.os.windows.FILE.MODE.IO.ASYNCHRONOUS	tag	0b00	os/windows.zig:741	unchecked here	All operations on the file are performed asynchronously.
+std.os.windows.FILE.MODE.IO.SYNCHRONOUS_ALERT	tag	0b01	os/windows.zig:747	unchecked here	All operations on the file are performed synchronously.
+std.os.windows.FILE.MODE.IO.SYNCHRONOUS_NONALERT	tag	0b10	os/windows.zig:753	unchecked here	All operations on the file are performed synchronously.
+std.os.windows.FILE.MODE.IO._	tag		os/windows.zig:754	unchecked here	
+std.os.windows.FILE.MODE.IO.VALID_FLAGS	const	@This()	os/windows.zig:756	unchecked here	
+std.os.windows.FILE.MODE.NON_DIRECTORY_FILE	field	bool	os/windows.zig:761	verified	The file being opened must not be a directory file or this call fails.
+std.os.windows.FILE.MODE.CREATE_TREE_CONNECTION	field	bool	os/windows.zig:764	verified	Create a tree connection for this file in order to open it over the network.
+std.os.windows.FILE.MODE.COMPLETE_IF_OPLOCKED	field	bool	os/windows.zig:770	verified	Complete this operation immediately with an alternate success code of `STATUS_OPLOCK_BREAK_IN_PROGRESS` if the target file is oplocked, rather than blocking the caller's thread.
+std.os.windows.FILE.MODE.NO_EA_KNOWLEDGE	field	bool	os/windows.zig:776	verified	If the extended attributes on an existing file being opened indicate that the caller must understand EAs to properly interpret the file, fail this request because the caller does not understand how to…
+std.os.windows.FILE.MODE.OPEN_REMOTE_INSTANCE	field	bool	os/windows.zig:777	verified	
+std.os.windows.FILE.MODE.RANDOM_ACCESS	field	bool	os/windows.zig:780	verified	Accesses to the file can be random, so no sequential read-ahead operations should be performed on the file by FSDs or the system.
+std.os.windows.FILE.MODE.DELETE_ON_CLOSE	field	bool	os/windows.zig:784	verified	Delete the file when the last handle to it is passed to `NtClose`.
+std.os.windows.FILE.MODE.OPEN_BY_FILE_ID	field	bool	os/windows.zig:791	verified	The file name that is specified by the `ObjectAttributes` parameter includes the 8-byte file reference number for the file.
+std.os.windows.FILE.MODE.OPEN_FOR_BACKUP_INTENT	field	bool	os/windows.zig:797	verified	The file is being opened for backup intent.
+std.os.windows.FILE.MODE.NO_COMPRESSION	field	bool	os/windows.zig:801	verified	Suppress inheritance of `FILE_ATTRIBUTE.COMPRESSED` from the parent directory.
+std.os.windows.FILE.MODE.OPEN_REQUIRING_OPLOCK	field	bool	os/windows.zig:814	verified	The file is being opened and an opportunistic lock on the file is being requested as a single atomic operation.
+std.os.windows.FILE.MODE.Reserved17	field	u3	os/windows.zig:815	verified	
+std.os.windows.FILE.MODE.RESERVE_OPFILTER	field	bool	os/windows.zig:821	verified	This flag allows an application to request a filter opportunistic lock to prevent other applications from getting share violations.
+std.os.windows.FILE.MODE.OPEN_REPARSE_POINT	field	bool	os/windows.zig:825	verified	Open a file with a reparse point and bypass normal reparse point processing for the file.
+std.os.windows.FILE.MODE.OPEN_NO_RECALL	field	bool	os/windows.zig:829	verified	Instructs any filters that perform offline storage or virtualization to not recall the contents of the file as a result of this open.
+std.os.windows.FILE.MODE.OPEN_FOR_FREE_SPACE_QUERY	field	bool	os/windows.zig:838	verified	This flag instructs the file system to capture the user associated with the calling thread.
+std.os.windows.FILE.MODE.Reserved24	field	u8	os/windows.zig:839	verified	
+std.os.windows.FILE.MODE.VALID_OPTION_FLAGS	const	MODE	os/windows.zig:841	verified	
+std.os.windows.FILE.MODE.VALID_PIPE_OPTION_FLAGS	const	MODE	os/windows.zig:865	verified	
+std.os.windows.FILE.MODE.VALID_MAILSLOT_OPTION_FLAGS	const	MODE	os/windows.zig:870	verified	
+std.os.windows.FILE.MODE.VALID_SET_OPTION_FLAGS	const	MODE	os/windows.zig:875	verified	
+std.os.windows.FILE.MODE.INFORMATION	struct	os.windows.FILE.MODE.INFORMATION	os/windows.zig:883	verified	
+std.os.windows.FILE.MODE.INFORMATION.Mode	field	MODE	os/windows.zig:886	verified	The set of flags that specify the mode in which the file can be accessed.

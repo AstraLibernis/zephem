@@ -227,6 +227,23 @@ lab book E50 and E51) are the instruments for every change below.
 Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
 fixed.
 
+### What zephem is for, and the datasheet (owner, 2026-12-10)
+
+**Purpose.** A true-to-the-language, compiler-measured index of every usable command in Zig, for
+an LLM first (so it never writes a removed or changed API) and, secondarily, a grouped overview
+for a person. Usable = public and reachable from `std`, plus the `@` builtins.
+
+**The datasheet is a pointer, not a copy** (R4 done, E68/E69). `zephem datasheet` writes
+`<map>/datasheet/`: `README.md` (for an LLM: what the index is, how to read a line, the kinds
+found, the file list), one `<module>.tsv` per module (one line per usable command: path · kind ·
+signature · source file:line in `lib/std/` · status · the first sentence of Zig's own doc),
+`builtins.tsv`, and `OVERVIEW.md` (Zig's own module tree with each module's first doc sentence
+and counts). A module over 512 KB is split by sub-namespace, a sub-namespace under 32 KB staying
+with its parent. Everything is found in the map on each run: modules, kinds, counts, the version
+from `PINNED`; nothing about a Zig version is written into zephem. The joined table of every
+column and the per-declaration pages were dropped: they copied the map. `canon.tsv` stays as the
+small labels file (`same as`, `match`).
+
 ### The owner's rule for the map (2026-12-10)
 
 **What Zig reports is the fact.** A declaration's own path and the type the compiler reports are
@@ -269,7 +286,6 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 | # | Package | Findings | Where |
 |---|---|---|---|
 | W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
-| R4 | The datasheet: table, module pages, `canon` column | (D2 done, E66; G17 done, E67; `zephem datasheet` built, E68) — left: retire `canon.tsv`, the pages over GitHub's display size | `lookup.zig`, `docs.zig` |
 | W10 | `std`'s speed | G12, A5, the repeated loads (P1.3 item 3) | `std` command, extractor build |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |

@@ -1,0 +1,471 @@
+path	kind	signature	source	status	summary
+std.pdb	ns	pdb	std.zig:97	verified	Program Data Base debugging information format.
+std.pdb.DbiStreamHeader	struct	pdb.DbiStreamHeader	pdb.zig:21	verified	https://llvm.org/docs/PDB/DbiStream.html#stream-header
+std.pdb.DbiStreamHeader.version_signature	field	i32	pdb.zig:22	verified	
+std.pdb.DbiStreamHeader.version_header	field	u32	pdb.zig:23	verified	
+std.pdb.DbiStreamHeader.age	field	u32	pdb.zig:24	verified	
+std.pdb.DbiStreamHeader.global_stream_index	field	u16	pdb.zig:25	verified	
+std.pdb.DbiStreamHeader.build_number	field	u16	pdb.zig:26	verified	
+std.pdb.DbiStreamHeader.public_stream_index	field	u16	pdb.zig:27	verified	
+std.pdb.DbiStreamHeader.pdb_dll_version	field	u16	pdb.zig:28	verified	
+std.pdb.DbiStreamHeader.sym_record_stream	field	u16	pdb.zig:29	verified	
+std.pdb.DbiStreamHeader.pdb_dll_rbld	field	u16	pdb.zig:30	verified	
+std.pdb.DbiStreamHeader.mod_info_size	field	u32	pdb.zig:31	verified	
+std.pdb.DbiStreamHeader.section_contribution_size	field	u32	pdb.zig:32	verified	
+std.pdb.DbiStreamHeader.section_map_size	field	u32	pdb.zig:33	verified	
+std.pdb.DbiStreamHeader.source_info_size	field	i32	pdb.zig:34	verified	
+std.pdb.DbiStreamHeader.type_server_size	field	i32	pdb.zig:35	verified	
+std.pdb.DbiStreamHeader.mfc_type_server_index	field	u32	pdb.zig:36	verified	
+std.pdb.DbiStreamHeader.optional_dbg_header_size	field	i32	pdb.zig:37	verified	
+std.pdb.DbiStreamHeader.ec_substream_size	field	i32	pdb.zig:38	verified	
+std.pdb.DbiStreamHeader.flags	field	u16	pdb.zig:39	verified	
+std.pdb.DbiStreamHeader.machine	field	u16	pdb.zig:40	verified	
+std.pdb.DbiStreamHeader.padding	field	u32	pdb.zig:41	verified	
+std.pdb.SectionContribEntry	struct	pdb.SectionContribEntry	pdb.zig:44	verified	
+std.pdb.SectionContribEntry.section	field	u16	pdb.zig:46	verified	COFF Section index, 1-based
+std.pdb.SectionContribEntry.padding1	field	[2]u8	pdb.zig:47	verified	
+std.pdb.SectionContribEntry.offset	field	u32	pdb.zig:48	verified	
+std.pdb.SectionContribEntry.size	field	u32	pdb.zig:49	verified	
+std.pdb.SectionContribEntry.characteristics	field	u32	pdb.zig:50	verified	
+std.pdb.SectionContribEntry.module_index	field	u16	pdb.zig:51	verified	
+std.pdb.SectionContribEntry.padding2	field	[2]u8	pdb.zig:52	verified	
+std.pdb.SectionContribEntry.data_crc	field	u32	pdb.zig:53	verified	
+std.pdb.SectionContribEntry.reloc_crc	field	u32	pdb.zig:54	verified	
+std.pdb.ModInfo	struct	pdb.ModInfo	pdb.zig:57	verified	
+std.pdb.ModInfo.unused1	field	u32	pdb.zig:58	verified	
+std.pdb.ModInfo.section_contr	field	SectionContribEntry	pdb.zig:59	verified	
+std.pdb.ModInfo.flags	field	u16	pdb.zig:60	verified	
+std.pdb.ModInfo.module_sym_stream	field	u16	pdb.zig:61	verified	
+std.pdb.ModInfo.sym_byte_size	field	u32	pdb.zig:62	verified	
+std.pdb.ModInfo.c11_byte_size	field	u32	pdb.zig:63	verified	
+std.pdb.ModInfo.c13_byte_size	field	u32	pdb.zig:64	verified	
+std.pdb.ModInfo.source_file_count	field	u16	pdb.zig:65	verified	
+std.pdb.ModInfo.padding	field	[2]u8	pdb.zig:66	verified	
+std.pdb.ModInfo.unused2	field	u32	pdb.zig:67	verified	
+std.pdb.ModInfo.source_file_name_index	field	u32	pdb.zig:68	verified	
+std.pdb.ModInfo.pdb_file_path_name_index	field	u32	pdb.zig:69	verified	
+std.pdb.SectionMapHeader	struct	pdb.SectionMapHeader	pdb.zig:75	verified	
+std.pdb.SectionMapHeader.count	field	u16	pdb.zig:77	verified	Number of segment descriptors
+std.pdb.SectionMapHeader.log_count	field	u16	pdb.zig:80	verified	Number of logical segment descriptors
+std.pdb.SectionMapEntry	struct	pdb.SectionMapEntry	pdb.zig:83	verified	
+std.pdb.SectionMapEntry.flags	field	u16	pdb.zig:85	verified	See the SectionMapEntryFlags enum below.
+std.pdb.SectionMapEntry.ovl	field	u16	pdb.zig:88	verified	Logical overlay number
+std.pdb.SectionMapEntry.group	field	u16	pdb.zig:91	verified	Group index into descriptor array.
+std.pdb.SectionMapEntry.frame	field	u16	pdb.zig:92	verified	
+std.pdb.SectionMapEntry.section_name	field	u16	pdb.zig:95	verified	Byte index of segment / group name in string table, or 0xFFFF.
+std.pdb.SectionMapEntry.class_name	field	u16	pdb.zig:98	verified	Byte index of class in string table, or 0xFFFF.
+std.pdb.SectionMapEntry.offset	field	u32	pdb.zig:101	verified	Byte offset of the logical segment within physical segment.
+std.pdb.SectionMapEntry.section_length	field	u32	pdb.zig:104	verified	Byte count of the segment or group.
+std.pdb.StreamType	enum	pdb.StreamType	pdb.zig:107	verified	
+std.pdb.StreamType.pdb	tag	1	pdb.zig:108	compiles here	
+std.pdb.StreamType.tpi	tag	2	pdb.zig:109	compiles here	
+std.pdb.StreamType.dbi	tag	3	pdb.zig:110	compiles here	
+std.pdb.StreamType.ipi	tag	4	pdb.zig:111	compiles here	
+std.pdb.SymbolKind	enum	pdb.SymbolKind	pdb.zig:116	verified	Duplicate copy of SymbolRecordKind, but using the official CV names.
+std.pdb.SymbolKind.compile	tag	1	pdb.zig:117	compiles here	
+std.pdb.SymbolKind.register_16t	tag	2	pdb.zig:118	compiles here	
+std.pdb.SymbolKind.constant_16t	tag	3	pdb.zig:119	compiles here	
+std.pdb.SymbolKind.udt_16t	tag	4	pdb.zig:120	compiles here	
+std.pdb.SymbolKind.ssearch	tag	5	pdb.zig:121	compiles here	
+std.pdb.SymbolKind.skip	tag	7	pdb.zig:122	compiles here	
+std.pdb.SymbolKind.cvreserve	tag	8	pdb.zig:123	compiles here	
+std.pdb.SymbolKind.objname_st	tag	9	pdb.zig:124	compiles here	
+std.pdb.SymbolKind.endarg	tag	10	pdb.zig:125	compiles here	
+std.pdb.SymbolKind.coboludt_16t	tag	11	pdb.zig:126	compiles here	
+std.pdb.SymbolKind.manyreg_16t	tag	12	pdb.zig:127	compiles here	
+std.pdb.SymbolKind.@"return"	tag	13	pdb.zig:128	compiles here	
+std.pdb.SymbolKind.entrythis	tag	14	pdb.zig:129	compiles here	
+std.pdb.SymbolKind.bprel16	tag	256	pdb.zig:130	compiles here	
+std.pdb.SymbolKind.ldata16	tag	257	pdb.zig:131	compiles here	
+std.pdb.SymbolKind.gdata16	tag	258	pdb.zig:132	compiles here	
+std.pdb.SymbolKind.pub16	tag	259	pdb.zig:133	compiles here	
+std.pdb.SymbolKind.lproc16	tag	260	pdb.zig:134	compiles here	
+std.pdb.SymbolKind.gproc16	tag	261	pdb.zig:135	compiles here	
+std.pdb.SymbolKind.thunk16	tag	262	pdb.zig:136	compiles here	
+std.pdb.SymbolKind.block16	tag	263	pdb.zig:137	compiles here	
+std.pdb.SymbolKind.with16	tag	264	pdb.zig:138	compiles here	
+std.pdb.SymbolKind.label16	tag	265	pdb.zig:139	compiles here	
+std.pdb.SymbolKind.cexmodel16	tag	266	pdb.zig:140	compiles here	
+std.pdb.SymbolKind.vftable16	tag	267	pdb.zig:141	compiles here	
+std.pdb.SymbolKind.regrel16	tag	268	pdb.zig:142	compiles here	
+std.pdb.SymbolKind.bprel32_16t	tag	512	pdb.zig:143	compiles here	
+std.pdb.SymbolKind.ldata32_16t	tag	513	pdb.zig:144	compiles here	
+std.pdb.SymbolKind.gdata32_16t	tag	514	pdb.zig:145	compiles here	
+std.pdb.SymbolKind.pub32_16t	tag	515	pdb.zig:146	compiles here	
+std.pdb.SymbolKind.lproc32_16t	tag	516	pdb.zig:147	compiles here	
+std.pdb.SymbolKind.gproc32_16t	tag	517	pdb.zig:148	compiles here	
+std.pdb.SymbolKind.thunk32_st	tag	518	pdb.zig:149	compiles here	
+std.pdb.SymbolKind.block32_st	tag	519	pdb.zig:150	compiles here	
+std.pdb.SymbolKind.with32_st	tag	520	pdb.zig:151	compiles here	
+std.pdb.SymbolKind.label32_st	tag	521	pdb.zig:152	compiles here	
+std.pdb.SymbolKind.cexmodel32	tag	522	pdb.zig:153	compiles here	
+std.pdb.SymbolKind.vftable32_16t	tag	523	pdb.zig:154	compiles here	
+std.pdb.SymbolKind.regrel32_16t	tag	524	pdb.zig:155	compiles here	
+std.pdb.SymbolKind.lthread32_16t	tag	525	pdb.zig:156	compiles here	
+std.pdb.SymbolKind.gthread32_16t	tag	526	pdb.zig:157	compiles here	
+std.pdb.SymbolKind.slink32	tag	527	pdb.zig:158	compiles here	
+std.pdb.SymbolKind.lprocmips_16t	tag	768	pdb.zig:159	compiles here	
+std.pdb.SymbolKind.gprocmips_16t	tag	769	pdb.zig:160	compiles here	
+std.pdb.SymbolKind.procref_st	tag	1024	pdb.zig:161	compiles here	
+std.pdb.SymbolKind.dataref_st	tag	1025	pdb.zig:162	compiles here	
+std.pdb.SymbolKind.@"align"	tag	1026	pdb.zig:163	compiles here	
+std.pdb.SymbolKind.lprocref_st	tag	1027	pdb.zig:164	compiles here	
+std.pdb.SymbolKind.oem	tag	1028	pdb.zig:165	compiles here	
+std.pdb.SymbolKind.ti16_max	tag	4096	pdb.zig:166	compiles here	
+std.pdb.SymbolKind.register_st	tag	4097	pdb.zig:167	compiles here	
+std.pdb.SymbolKind.constant_st	tag	4098	pdb.zig:168	compiles here	
+std.pdb.SymbolKind.udt_st	tag	4099	pdb.zig:169	compiles here	
+std.pdb.SymbolKind.coboludt_st	tag	4100	pdb.zig:170	compiles here	
+std.pdb.SymbolKind.manyreg_st	tag	4101	pdb.zig:171	compiles here	
+std.pdb.SymbolKind.bprel32_st	tag	4102	pdb.zig:172	compiles here	
+std.pdb.SymbolKind.ldata32_st	tag	4103	pdb.zig:173	compiles here	
+std.pdb.SymbolKind.gdata32_st	tag	4104	pdb.zig:174	compiles here	
+std.pdb.SymbolKind.pub32_st	tag	4105	pdb.zig:175	compiles here	
+std.pdb.SymbolKind.lproc32_st	tag	4106	pdb.zig:176	compiles here	
+std.pdb.SymbolKind.gproc32_st	tag	4107	pdb.zig:177	compiles here	
+std.pdb.SymbolKind.vftable32	tag	4108	pdb.zig:178	compiles here	
+std.pdb.SymbolKind.regrel32_st	tag	4109	pdb.zig:179	compiles here	
+std.pdb.SymbolKind.lthread32_st	tag	4110	pdb.zig:180	compiles here	
+std.pdb.SymbolKind.gthread32_st	tag	4111	pdb.zig:181	compiles here	
+std.pdb.SymbolKind.lprocmips_st	tag	4112	pdb.zig:182	compiles here	
+std.pdb.SymbolKind.gprocmips_st	tag	4113	pdb.zig:183	compiles here	
+std.pdb.SymbolKind.compile2_st	tag	4115	pdb.zig:184	compiles here	
+std.pdb.SymbolKind.manyreg2_st	tag	4116	pdb.zig:185	compiles here	
+std.pdb.SymbolKind.lprocia64_st	tag	4117	pdb.zig:186	compiles here	
+std.pdb.SymbolKind.gprocia64_st	tag	4118	pdb.zig:187	compiles here	
+std.pdb.SymbolKind.localslot_st	tag	4119	pdb.zig:188	compiles here	
+std.pdb.SymbolKind.paramslot_st	tag	4120	pdb.zig:189	compiles here	
+std.pdb.SymbolKind.annotation	tag	4121	pdb.zig:190	compiles here	
+std.pdb.SymbolKind.gmanproc_st	tag	4122	pdb.zig:191	compiles here	
+std.pdb.SymbolKind.lmanproc_st	tag	4123	pdb.zig:192	compiles here	
+std.pdb.SymbolKind.reserved1	tag	4124	pdb.zig:193	compiles here	
+std.pdb.SymbolKind.reserved2	tag	4125	pdb.zig:194	compiles here	
+std.pdb.SymbolKind.reserved3	tag	4126	pdb.zig:195	compiles here	
+std.pdb.SymbolKind.reserved4	tag	4127	pdb.zig:196	compiles here	
+std.pdb.SymbolKind.lmandata_st	tag	4128	pdb.zig:197	compiles here	
+std.pdb.SymbolKind.gmandata_st	tag	4129	pdb.zig:198	compiles here	
+std.pdb.SymbolKind.manframerel_st	tag	4130	pdb.zig:199	compiles here	
+std.pdb.SymbolKind.manregister_st	tag	4131	pdb.zig:200	compiles here	
+std.pdb.SymbolKind.manslot_st	tag	4132	pdb.zig:201	compiles here	
+std.pdb.SymbolKind.manmanyreg_st	tag	4133	pdb.zig:202	compiles here	
+std.pdb.SymbolKind.manregrel_st	tag	4134	pdb.zig:203	compiles here	
+std.pdb.SymbolKind.manmanyreg2_st	tag	4135	pdb.zig:204	compiles here	
+std.pdb.SymbolKind.mantypref	tag	4136	pdb.zig:205	compiles here	
+std.pdb.SymbolKind.unamespace_st	tag	4137	pdb.zig:206	compiles here	
+std.pdb.SymbolKind.st_max	tag	4352	pdb.zig:207	compiles here	
+std.pdb.SymbolKind.with32	tag	4356	pdb.zig:208	compiles here	
+std.pdb.SymbolKind.manyreg	tag	4362	pdb.zig:209	compiles here	
+std.pdb.SymbolKind.lprocmips	tag	4372	pdb.zig:210	compiles here	
+std.pdb.SymbolKind.gprocmips	tag	4373	pdb.zig:211	compiles here	
+std.pdb.SymbolKind.manyreg2	tag	4375	pdb.zig:212	compiles here	
+std.pdb.SymbolKind.lprocia64	tag	4376	pdb.zig:213	compiles here	
+std.pdb.SymbolKind.gprocia64	tag	4377	pdb.zig:214	compiles here	
+std.pdb.SymbolKind.localslot	tag	4378	pdb.zig:215	compiles here	
+std.pdb.SymbolKind.paramslot	tag	4379	pdb.zig:216	compiles here	
+std.pdb.SymbolKind.manframerel	tag	4382	pdb.zig:217	compiles here	
+std.pdb.SymbolKind.manregister	tag	4383	pdb.zig:218	compiles here	
+std.pdb.SymbolKind.manslot	tag	4384	pdb.zig:219	compiles here	
+std.pdb.SymbolKind.manmanyreg	tag	4385	pdb.zig:220	compiles here	
+std.pdb.SymbolKind.manregrel	tag	4386	pdb.zig:221	compiles here	
+std.pdb.SymbolKind.manmanyreg2	tag	4387	pdb.zig:222	compiles here	
+std.pdb.SymbolKind.unamespace	tag	4388	pdb.zig:223	compiles here	
+std.pdb.SymbolKind.dataref	tag	4390	pdb.zig:224	compiles here	
+std.pdb.SymbolKind.annotationref	tag	4392	pdb.zig:225	compiles here	
+std.pdb.SymbolKind.tokenref	tag	4393	pdb.zig:226	compiles here	
+std.pdb.SymbolKind.gmanproc	tag	4394	pdb.zig:227	compiles here	
+std.pdb.SymbolKind.lmanproc	tag	4395	pdb.zig:228	compiles here	
+std.pdb.SymbolKind.attr_framerel	tag	4398	pdb.zig:229	compiles here	
+std.pdb.SymbolKind.attr_register	tag	4399	pdb.zig:230	compiles here	
+std.pdb.SymbolKind.attr_regrel	tag	4400	pdb.zig:231	compiles here	
+std.pdb.SymbolKind.attr_manyreg	tag	4401	pdb.zig:232	compiles here	
+std.pdb.SymbolKind.sepcode	tag	4402	pdb.zig:233	compiles here	
+std.pdb.SymbolKind.local_2005	tag	4403	pdb.zig:234	compiles here	
+std.pdb.SymbolKind.defrange_2005	tag	4404	pdb.zig:235	compiles here	
+std.pdb.SymbolKind.defrange2_2005	tag	4405	pdb.zig:236	compiles here	
+std.pdb.SymbolKind.discarded	tag	4411	pdb.zig:237	compiles here	
+std.pdb.SymbolKind.lprocmips_id	tag	4424	pdb.zig:238	compiles here	
+std.pdb.SymbolKind.gprocmips_id	tag	4425	pdb.zig:239	compiles here	
+std.pdb.SymbolKind.lprocia64_id	tag	4426	pdb.zig:240	compiles here	
+std.pdb.SymbolKind.gprocia64_id	tag	4427	pdb.zig:241	compiles here	
+std.pdb.SymbolKind.defrange_hlsl	tag	4432	pdb.zig:242	compiles here	
+std.pdb.SymbolKind.gdata_hlsl	tag	4433	pdb.zig:243	compiles here	
+std.pdb.SymbolKind.ldata_hlsl	tag	4434	pdb.zig:244	compiles here	
+std.pdb.SymbolKind.local_dpc_groupshared	tag	4436	pdb.zig:245	compiles here	
+std.pdb.SymbolKind.defrange_dpc_ptr_tag	tag	4439	pdb.zig:246	compiles here	
+std.pdb.SymbolKind.dpc_sym_tag_map	tag	4440	pdb.zig:247	compiles here	
+std.pdb.SymbolKind.armswitchtable	tag	4441	pdb.zig:248	compiles here	
+std.pdb.SymbolKind.pogodata	tag	4444	pdb.zig:249	compiles here	
+std.pdb.SymbolKind.inlinesite2	tag	4445	pdb.zig:250	compiles here	
+std.pdb.SymbolKind.mod_typeref	tag	4447	pdb.zig:251	compiles here	
+std.pdb.SymbolKind.ref_minipdb	tag	4448	pdb.zig:252	compiles here	
+std.pdb.SymbolKind.pdbmap	tag	4449	pdb.zig:253	compiles here	
+std.pdb.SymbolKind.gdata_hlsl32	tag	4450	pdb.zig:254	compiles here	
+std.pdb.SymbolKind.ldata_hlsl32	tag	4451	pdb.zig:255	compiles here	
+std.pdb.SymbolKind.gdata_hlsl32_ex	tag	4452	pdb.zig:256	compiles here	
+std.pdb.SymbolKind.ldata_hlsl32_ex	tag	4453	pdb.zig:257	compiles here	
+std.pdb.SymbolKind.fastlink	tag	4455	pdb.zig:258	compiles here	
+std.pdb.SymbolKind.inlinees	tag	4456	pdb.zig:259	compiles here	
+std.pdb.SymbolKind.end	tag	6	pdb.zig:260	compiles here	
+std.pdb.SymbolKind.inlinesite_end	tag	4430	pdb.zig:261	compiles here	
+std.pdb.SymbolKind.proc_id_end	tag	4431	pdb.zig:262	compiles here	
+std.pdb.SymbolKind.thunk32	tag	4354	pdb.zig:263	compiles here	
+std.pdb.SymbolKind.trampoline	tag	4396	pdb.zig:264	compiles here	
+std.pdb.SymbolKind.section	tag	4406	pdb.zig:265	compiles here	
+std.pdb.SymbolKind.coffgroup	tag	4407	pdb.zig:266	compiles here	
+std.pdb.SymbolKind.@"export"	tag	4408	pdb.zig:267	compiles here	
+std.pdb.SymbolKind.lproc32	tag	4367	pdb.zig:268	compiles here	
+std.pdb.SymbolKind.gproc32	tag	4368	pdb.zig:269	compiles here	
+std.pdb.SymbolKind.lproc32_id	tag	4422	pdb.zig:270	compiles here	
+std.pdb.SymbolKind.gproc32_id	tag	4423	pdb.zig:271	compiles here	
+std.pdb.SymbolKind.lproc32_dpc	tag	4437	pdb.zig:272	compiles here	
+std.pdb.SymbolKind.lproc32_dpc_id	tag	4438	pdb.zig:273	compiles here	
+std.pdb.SymbolKind.register	tag	4358	pdb.zig:274	compiles here	
+std.pdb.SymbolKind.pub32	tag	4366	pdb.zig:275	compiles here	
+std.pdb.SymbolKind.procref	tag	4389	pdb.zig:276	compiles here	
+std.pdb.SymbolKind.lprocref	tag	4391	pdb.zig:277	compiles here	
+std.pdb.SymbolKind.envblock	tag	4413	pdb.zig:278	compiles here	
+std.pdb.SymbolKind.inlinesite	tag	4429	pdb.zig:279	compiles here	
+std.pdb.SymbolKind.local	tag	4414	pdb.zig:280	compiles here	
+std.pdb.SymbolKind.defrange	tag	4415	pdb.zig:281	compiles here	
+std.pdb.SymbolKind.defrange_subfield	tag	4416	pdb.zig:282	compiles here	
+std.pdb.SymbolKind.defrange_register	tag	4417	pdb.zig:283	compiles here	
+std.pdb.SymbolKind.defrange_framepointer_rel	tag	4418	pdb.zig:284	compiles here	
+std.pdb.SymbolKind.defrange_subfield_register	tag	4419	pdb.zig:285	compiles here	
+std.pdb.SymbolKind.defrange_framepointer_rel_full_scope	tag	4420	pdb.zig:286	compiles here	
+std.pdb.SymbolKind.defrange_register_rel	tag	4421	pdb.zig:287	compiles here	
+std.pdb.SymbolKind.block32	tag	4355	pdb.zig:288	compiles here	
+std.pdb.SymbolKind.label32	tag	4357	pdb.zig:289	compiles here	
+std.pdb.SymbolKind.objname	tag	4353	pdb.zig:290	compiles here	
+std.pdb.SymbolKind.compile2	tag	4374	pdb.zig:291	compiles here	
+std.pdb.SymbolKind.compile3	tag	4412	pdb.zig:292	compiles here	
+std.pdb.SymbolKind.frameproc	tag	4114	pdb.zig:293	compiles here	
+std.pdb.SymbolKind.callsiteinfo	tag	4409	pdb.zig:294	compiles here	
+std.pdb.SymbolKind.filestatic	tag	4435	pdb.zig:295	compiles here	
+std.pdb.SymbolKind.heapallocsite	tag	4446	pdb.zig:296	compiles here	
+std.pdb.SymbolKind.framecookie	tag	4410	pdb.zig:297	compiles here	
+std.pdb.SymbolKind.callees	tag	4442	pdb.zig:298	compiles here	
+std.pdb.SymbolKind.callers	tag	4443	pdb.zig:299	compiles here	
+std.pdb.SymbolKind.udt	tag	4360	pdb.zig:300	compiles here	
+std.pdb.SymbolKind.coboludt	tag	4361	pdb.zig:301	compiles here	
+std.pdb.SymbolKind.buildinfo	tag	4428	pdb.zig:302	compiles here	
+std.pdb.SymbolKind.bprel32	tag	4363	pdb.zig:303	compiles here	
+std.pdb.SymbolKind.regrel32	tag	4369	pdb.zig:304	compiles here	
+std.pdb.SymbolKind.constant	tag	4359	pdb.zig:305	compiles here	
+std.pdb.SymbolKind.manconstant	tag	4397	pdb.zig:306	compiles here	
+std.pdb.SymbolKind.ldata32	tag	4364	pdb.zig:307	compiles here	
+std.pdb.SymbolKind.gdata32	tag	4365	pdb.zig:308	compiles here	
+std.pdb.SymbolKind.lmandata	tag	4380	pdb.zig:309	compiles here	
+std.pdb.SymbolKind.gmandata	tag	4381	pdb.zig:310	compiles here	
+std.pdb.SymbolKind.lthread32	tag	4370	pdb.zig:311	compiles here	
+std.pdb.SymbolKind.gthread32	tag	4371	pdb.zig:312	compiles here	
+std.pdb.TypeIndex	alias	= u32	pdb.zig:315	verified	
+std.pdb.ProcSym	struct	pdb.ProcSym	pdb.zig:317	verified	
+std.pdb.ProcSym.record_len	field	u16	pdb.zig:318	verified	
+std.pdb.ProcSym.record_kind	field	SymbolKind	pdb.zig:319	verified	
+std.pdb.ProcSym.parent	field	u32	pdb.zig:320	verified	
+std.pdb.ProcSym.end	field	u32	pdb.zig:321	verified	
+std.pdb.ProcSym.next	field	u32	pdb.zig:322	verified	
+std.pdb.ProcSym.code_size	field	u32	pdb.zig:323	verified	
+std.pdb.ProcSym.dbg_start	field	u32	pdb.zig:324	verified	
+std.pdb.ProcSym.dbg_end	field	u32	pdb.zig:325	verified	
+std.pdb.ProcSym.function_type	field	TypeIndex	pdb.zig:326	verified	
+std.pdb.ProcSym.code_offset	field	u32	pdb.zig:327	verified	
+std.pdb.ProcSym.segment	field	u16	pdb.zig:328	verified	
+std.pdb.ProcSym.flags	field	ProcSymFlags	pdb.zig:329	verified	
+std.pdb.ProcSym.name	field	[1]u8	pdb.zig:330	verified	
+std.pdb.ProcSymFlags	struct	pdb.ProcSymFlags	pdb.zig:333	verified	
+std.pdb.ProcSymFlags.has_fp	field	bool	pdb.zig:334	verified	
+std.pdb.ProcSymFlags.has_iret	field	bool	pdb.zig:335	verified	
+std.pdb.ProcSymFlags.has_fret	field	bool	pdb.zig:336	verified	
+std.pdb.ProcSymFlags.is_no_return	field	bool	pdb.zig:337	verified	
+std.pdb.ProcSymFlags.is_unreachable	field	bool	pdb.zig:338	verified	
+std.pdb.ProcSymFlags.has_custom_calling_conv	field	bool	pdb.zig:339	verified	
+std.pdb.ProcSymFlags.is_no_inline	field	bool	pdb.zig:340	verified	
+std.pdb.ProcSymFlags.has_optimized_debug_info	field	bool	pdb.zig:341	verified	
+std.pdb.SectionContrSubstreamVersion	enum	pdb.SectionContrSubstreamVersion	pdb.zig:344	verified	
+std.pdb.SectionContrSubstreamVersion.Ver60	tag	0xeffe0000 + 19970605	pdb.zig:345	compiles here	
+std.pdb.SectionContrSubstreamVersion.V2	tag	0xeffe0000 + 20140516	pdb.zig:346	compiles here	
+std.pdb.SectionContrSubstreamVersion._	tag		pdb.zig:347	compiles here	
+std.pdb.RecordPrefix	struct	pdb.RecordPrefix	pdb.zig:350	verified	
+std.pdb.RecordPrefix.record_len	field	u16	pdb.zig:352	verified	Record length, starting from &record_kind.
+std.pdb.RecordPrefix.record_kind	field	SymbolKind	pdb.zig:355	verified	Record kind enum (SymRecordKind or TypeRecordKind)
+std.pdb.LineFragmentHeader	struct	pdb.LineFragmentHeader	pdb.zig:362	verified	The following variable length array appears immediately after the header.
+std.pdb.LineFragmentHeader.reloc_offset	field	u32	pdb.zig:364	verified	Code offset of line contribution.
+std.pdb.LineFragmentHeader.reloc_segment	field	u16	pdb.zig:367	verified	Code segment of line contribution.
+std.pdb.LineFragmentHeader.flags	field	LineFlags	pdb.zig:368	verified	
+std.pdb.LineFragmentHeader.code_size	field	u32	pdb.zig:371	verified	Code size of this line contribution.
+std.pdb.LineFlags	struct	pdb.LineFlags	pdb.zig:374	verified	
+std.pdb.LineFlags.have_columns	field	bool	pdb.zig:376	verified	CV_LINES_HAVE_COLUMNS
+std.pdb.LineFlags.unused	field	u15	pdb.zig:377	verified	
+std.pdb.LineBlockFragmentHeader	struct	pdb.LineBlockFragmentHeader	pdb.zig:384	verified	The following two variable length arrays appear immediately after the header.
+std.pdb.LineBlockFragmentHeader.name_index	field	u32	pdb.zig:389	verified	Offset of FileChecksum entry in File checksums buffer.
+std.pdb.LineBlockFragmentHeader.num_lines	field	u32	pdb.zig:390	verified	
+std.pdb.LineBlockFragmentHeader.block_size	field	u32	pdb.zig:393	verified	code size of block, in bytes
+std.pdb.LineNumberEntry	struct	pdb.LineNumberEntry	pdb.zig:396	verified	
+std.pdb.LineNumberEntry.offset	field	u32	pdb.zig:398	verified	Offset to start of code bytes for line number
+std.pdb.LineNumberEntry.flags	field	Flags	pdb.zig:399	verified	
+std.pdb.LineNumberEntry.Flags	struct	pdb.LineNumberEntry.Flags	pdb.zig:401	verified	
+std.pdb.LineNumberEntry.Flags.start	field	u24	pdb.zig:403	verified	Start line number
+std.pdb.LineNumberEntry.Flags.end	field	u7	pdb.zig:406	verified	Delta of lines to the end of the expression.
+std.pdb.LineNumberEntry.Flags.is_statement	field	bool	pdb.zig:407	verified	
+std.pdb.ColumnNumberEntry	struct	pdb.ColumnNumberEntry	pdb.zig:411	verified	
+std.pdb.ColumnNumberEntry.start_column	field	u16	pdb.zig:412	verified	
+std.pdb.ColumnNumberEntry.end_column	field	u16	pdb.zig:413	verified	
+std.pdb.FileChecksumEntryHeader	struct	pdb.FileChecksumEntryHeader	pdb.zig:417	verified	Checksum bytes follow.
+std.pdb.FileChecksumEntryHeader.file_name_offset	field	u32	pdb.zig:419	verified	Byte offset of filename in global string table.
+std.pdb.FileChecksumEntryHeader.checksum_size	field	u8	pdb.zig:421	verified	Number of bytes of checksum.
+std.pdb.FileChecksumEntryHeader.checksum_kind	field	u8	pdb.zig:423	verified	FileChecksumKind
+std.pdb.DebugSubsectionKind	enum	pdb.DebugSubsectionKind	pdb.zig:426	verified	
+std.pdb.DebugSubsectionKind.none	tag	0	pdb.zig:427	compiles here	
+std.pdb.DebugSubsectionKind.symbols	tag	0xf1	pdb.zig:428	compiles here	
+std.pdb.DebugSubsectionKind.lines	tag	0xf2	pdb.zig:429	compiles here	
+std.pdb.DebugSubsectionKind.string_table	tag	0xf3	pdb.zig:430	compiles here	
+std.pdb.DebugSubsectionKind.file_checksums	tag	0xf4	pdb.zig:431	compiles here	
+std.pdb.DebugSubsectionKind.frame_data	tag	0xf5	pdb.zig:432	compiles here	
+std.pdb.DebugSubsectionKind.inlinee_lines	tag	0xf6	pdb.zig:433	compiles here	
+std.pdb.DebugSubsectionKind.cross_scope_imports	tag	0xf7	pdb.zig:434	compiles here	
+std.pdb.DebugSubsectionKind.cross_scope_exports	tag	0xf8	pdb.zig:435	compiles here	
+std.pdb.DebugSubsectionKind.il_lines	tag	0xf9	pdb.zig:438	compiles here	
+std.pdb.DebugSubsectionKind.func_md_token_map	tag	0xfa	pdb.zig:439	compiles here	
+std.pdb.DebugSubsectionKind.type_md_token_map	tag	0xfb	pdb.zig:440	compiles here	
+std.pdb.DebugSubsectionKind.merged_assembly_input	tag	0xfc	pdb.zig:441	compiles here	
+std.pdb.DebugSubsectionKind.coff_symbol_rva	tag	0xfd	pdb.zig:443	compiles here	
+std.pdb.DebugSubsectionHeader	struct	pdb.DebugSubsectionHeader	pdb.zig:446	verified	
+std.pdb.DebugSubsectionHeader.kind	field	DebugSubsectionKind	pdb.zig:448	verified	codeview::DebugSubsectionKind enum
+std.pdb.DebugSubsectionHeader.length	field	u32	pdb.zig:451	verified	number of bytes occupied by this record.
+std.pdb.StringTableHeader	struct	pdb.StringTableHeader	pdb.zig:454	verified	
+std.pdb.StringTableHeader.signature	field	u32	pdb.zig:456	verified	PDBStringTableSignature
+std.pdb.StringTableHeader.hash_version	field	u32	pdb.zig:458	verified	1 or 2
+std.pdb.StringTableHeader.byte_size	field	u32	pdb.zig:460	verified	Number of bytes of names buffer.
+std.pdb.SuperBlock	struct	pdb.SuperBlock	pdb.zig:464	verified	
+std.pdb.SuperBlock.expect_magic	const	*const [32:0]u8	pdb.zig:466	verified	The LLVM docs list a space between C / C++ but empirically this is not the case.
+std.pdb.SuperBlock.file_magic	field	[expect_magic.len]u8	pdb.zig:468	verified	
+std.pdb.SuperBlock.block_size	field	u32	pdb.zig:474	verified	The block size of the internal file system.
+std.pdb.SuperBlock.free_block_map_block	field	u32	pdb.zig:480	verified	The index of a block within the file, at which begins a bitfield representing the set of all blocks within the file which are “free” (i.e.
+std.pdb.SuperBlock.num_blocks	field	u32	pdb.zig:484	verified	The total number of blocks in the file.
+std.pdb.SuperBlock.num_directory_bytes	field	u32	pdb.zig:489	verified	The size of the stream directory, in bytes.
+std.pdb.SuperBlock.unknown	field	u32	pdb.zig:491	verified	
+std.pdb.SuperBlock.block_map_addr	field	u32	pdb.zig:507	verified	The index of a block within the MSF file.
+std.pdb.IpiStreamVersion	enum	pdb.IpiStreamVersion	pdb.zig:510	verified	
+std.pdb.IpiStreamVersion.v40	tag	19950410	pdb.zig:511	compiles here	
+std.pdb.IpiStreamVersion.v41	tag	19951122	pdb.zig:512	compiles here	
+std.pdb.IpiStreamVersion.v50	tag	19961031	pdb.zig:513	compiles here	
+std.pdb.IpiStreamVersion.v70	tag	19990903	pdb.zig:514	compiles here	
+std.pdb.IpiStreamVersion.v80	tag	20040203	pdb.zig:515	compiles here	
+std.pdb.IpiStreamVersion._	tag		pdb.zig:516	compiles here	
+std.pdb.IpiStreamHeader	struct	pdb.IpiStreamHeader	pdb.zig:519	verified	
+std.pdb.IpiStreamHeader.version	field	IpiStreamVersion	pdb.zig:520	verified	
+std.pdb.IpiStreamHeader.header_size	field	u32	pdb.zig:521	verified	
+std.pdb.IpiStreamHeader.type_index_begin	field	u32	pdb.zig:522	verified	
+std.pdb.IpiStreamHeader.type_index_end	field	u32	pdb.zig:523	verified	
+std.pdb.IpiStreamHeader.type_record_bytes	field	u32	pdb.zig:524	verified	
+std.pdb.IpiStreamHeader.hash_stream_index	field	u16	pdb.zig:525	verified	
+std.pdb.IpiStreamHeader.hash_aux_stream_index	field	u16	pdb.zig:526	verified	
+std.pdb.IpiStreamHeader.hash_key_size	field	u32	pdb.zig:527	verified	
+std.pdb.IpiStreamHeader.num_hash_buckets	field	u32	pdb.zig:528	verified	
+std.pdb.IpiStreamHeader.hash_value_buffer_offset	field	i32	pdb.zig:529	verified	
+std.pdb.IpiStreamHeader.hash_value_buffer_length	field	u32	pdb.zig:530	verified	
+std.pdb.IpiStreamHeader.index_offset_buffer_offset	field	i32	pdb.zig:531	verified	
+std.pdb.IpiStreamHeader.index_offset_buffer_length	field	u32	pdb.zig:532	verified	
+std.pdb.IpiStreamHeader.hash_adj_buffer_offset	field	i32	pdb.zig:533	verified	
+std.pdb.IpiStreamHeader.hash_adj_buffer_length	field	u32	pdb.zig:534	verified	
+std.pdb.LfRecordPrefix	struct	pdb.LfRecordPrefix	pdb.zig:537	verified	
+std.pdb.LfRecordPrefix.len	field	u16	pdb.zig:538	verified	
+std.pdb.LfRecordPrefix.kind	field	LfRecordKind	pdb.zig:539	verified	
+std.pdb.LfRecordKind	enum	pdb.LfRecordKind	pdb.zig:542	verified	
+std.pdb.LfRecordKind.pointer	tag	0x1002	pdb.zig:543	compiles here	
+std.pdb.LfRecordKind.modifier	tag	0x1001	pdb.zig:544	compiles here	
+std.pdb.LfRecordKind.procedure	tag	0x1008	pdb.zig:545	compiles here	
+std.pdb.LfRecordKind.mfunction	tag	0x1009	pdb.zig:546	compiles here	
+std.pdb.LfRecordKind.label	tag	0x000e	pdb.zig:547	compiles here	
+std.pdb.LfRecordKind.arglist	tag	0x1201	pdb.zig:548	compiles here	
+std.pdb.LfRecordKind.fieldlist	tag	0x1203	pdb.zig:549	compiles here	
+std.pdb.LfRecordKind.array	tag	0x1503	pdb.zig:550	compiles here	
+std.pdb.LfRecordKind.class	tag	0x1504	pdb.zig:551	compiles here	
+std.pdb.LfRecordKind.structure	tag	0x1505	pdb.zig:552	compiles here	
+std.pdb.LfRecordKind.interface	tag	0x1519	pdb.zig:553	compiles here	
+std.pdb.LfRecordKind.@"union"	tag	0x1506	pdb.zig:554	compiles here	
+std.pdb.LfRecordKind.@"enum"	tag	0x1507	pdb.zig:555	compiles here	
+std.pdb.LfRecordKind.typeserver2	tag	0x1515	pdb.zig:556	compiles here	
+std.pdb.LfRecordKind.vftable	tag	0x151d	pdb.zig:557	compiles here	
+std.pdb.LfRecordKind.vtshape	tag	0x000a	pdb.zig:558	compiles here	
+std.pdb.LfRecordKind.bitfield	tag	0x1205	pdb.zig:559	compiles here	
+std.pdb.LfRecordKind.func_id	tag	0x1601	pdb.zig:560	compiles here	
+std.pdb.LfRecordKind.mfunc_id	tag	0x1602	pdb.zig:561	compiles here	
+std.pdb.LfRecordKind.buildinfo	tag	0x1603	pdb.zig:562	compiles here	
+std.pdb.LfRecordKind.substr_list	tag	0x1604	pdb.zig:563	compiles here	
+std.pdb.LfRecordKind.string_id	tag	0x1605	pdb.zig:564	compiles here	
+std.pdb.LfRecordKind.udt_src_line	tag	0x1606	pdb.zig:565	compiles here	
+std.pdb.LfRecordKind.udt_mod_src_line	tag	0x1607	pdb.zig:566	compiles here	
+std.pdb.LfRecordKind.methodlist	tag	0x1206	pdb.zig:567	compiles here	
+std.pdb.LfRecordKind.precomp	tag	0x1509	pdb.zig:568	compiles here	
+std.pdb.LfRecordKind.endprecomp	tag	0x0014	pdb.zig:569	compiles here	
+std.pdb.LfRecordKind.bclass	tag	0x1400	pdb.zig:570	compiles here	
+std.pdb.LfRecordKind.binterface	tag	0x151a	pdb.zig:571	compiles here	
+std.pdb.LfRecordKind.vbclass	tag	0x1401	pdb.zig:572	compiles here	
+std.pdb.LfRecordKind.ivbclass	tag	0x1402	pdb.zig:573	compiles here	
+std.pdb.LfRecordKind.vfunctab	tag	0x1409	pdb.zig:574	compiles here	
+std.pdb.LfRecordKind.stmember	tag	0x150e	pdb.zig:575	compiles here	
+std.pdb.LfRecordKind.method	tag	0x150f	pdb.zig:576	compiles here	
+std.pdb.LfRecordKind.member	tag	0x150d	pdb.zig:577	compiles here	
+std.pdb.LfRecordKind.nesttype	tag	0x1510	pdb.zig:578	compiles here	
+std.pdb.LfRecordKind.onemethod	tag	0x1511	pdb.zig:579	compiles here	
+std.pdb.LfRecordKind.enumerate	tag	0x1502	pdb.zig:580	compiles here	
+std.pdb.LfRecordKind.index	tag	0x1404	pdb.zig:581	compiles here	
+std.pdb.LfRecordKind.pad0	tag	0xf0	pdb.zig:582	compiles here	
+std.pdb.LfRecordKind._	tag		pdb.zig:583	compiles here	
+std.pdb.LfFuncId	struct	pdb.LfFuncId	pdb.zig:586	verified	
+std.pdb.LfFuncId.len	field	u16	pdb.zig:587	verified	
+std.pdb.LfFuncId.kind	field	LfRecordKind	pdb.zig:588	verified	
+std.pdb.LfFuncId.scope_id	field	u32	pdb.zig:589	verified	
+std.pdb.LfFuncId.type	field	u32	pdb.zig:590	compiles here	
+std.pdb.LfFuncId.name	field	[1]u8	pdb.zig:591	verified	
+std.pdb.LfMFuncId	struct	pdb.LfMFuncId	pdb.zig:594	verified	
+std.pdb.LfMFuncId.len	field	u16	pdb.zig:595	verified	
+std.pdb.LfMFuncId.kind	field	LfRecordKind	pdb.zig:596	verified	
+std.pdb.LfMFuncId.parent_type	field	u32	pdb.zig:597	verified	
+std.pdb.LfMFuncId.type	field	u32	pdb.zig:598	compiles here	
+std.pdb.LfMFuncId.name	field	[1]u8	pdb.zig:599	verified	
+std.pdb.InlineSiteSym	struct	pdb.InlineSiteSym	pdb.zig:602	verified	
+std.pdb.InlineSiteSym.record_len	field	u16	pdb.zig:603	verified	
+std.pdb.InlineSiteSym.record_kind	field	SymbolKind	pdb.zig:604	verified	
+std.pdb.InlineSiteSym.parent	field	u32	pdb.zig:605	verified	
+std.pdb.InlineSiteSym.end	field	u32	pdb.zig:606	verified	
+std.pdb.InlineSiteSym.inlinee	field	u32	pdb.zig:607	verified	
+std.pdb.InlineSiteSym2	struct	pdb.InlineSiteSym2	pdb.zig:610	verified	
+std.pdb.InlineSiteSym2.record_len	field	u16	pdb.zig:611	verified	
+std.pdb.InlineSiteSym2.record_kind	field	SymbolKind	pdb.zig:612	verified	
+std.pdb.InlineSiteSym2.parent	field	u32	pdb.zig:613	verified	
+std.pdb.InlineSiteSym2.end	field	u32	pdb.zig:614	verified	
+std.pdb.InlineSiteSym2.inlinee	field	u32	pdb.zig:615	verified	
+std.pdb.InlineSiteSym2.invocations	field	u32	pdb.zig:616	verified	
+std.pdb.InlineeSourceLineSignature	enum	pdb.InlineeSourceLineSignature	pdb.zig:619	verified	
+std.pdb.InlineeSourceLineSignature.normal	tag	0	pdb.zig:619	compiles here	
+std.pdb.InlineeSourceLineSignature.ex	tag	1	pdb.zig:619	compiles here	
+std.pdb.InlineeSourceLineSignature._	tag		pdb.zig:619	compiles here	
+std.pdb.InlineeSourceLine	struct	pdb.InlineeSourceLine	pdb.zig:621	verified	
+std.pdb.InlineeSourceLine.inlinee	field	u32	pdb.zig:622	verified	
+std.pdb.InlineeSourceLine.file_id	field	u32	pdb.zig:623	verified	
+std.pdb.InlineeSourceLine.source_line_num	field	u32	pdb.zig:624	verified	
+std.pdb.InlineeSourceLineEx	struct	pdb.InlineeSourceLineEx	pdb.zig:627	verified	
+std.pdb.InlineeSourceLineEx.inlinee	field	u32	pdb.zig:628	verified	
+std.pdb.InlineeSourceLineEx.file_id	field	u32	pdb.zig:629	verified	
+std.pdb.InlineeSourceLineEx.source_line_num	field	u32	pdb.zig:630	verified	
+std.pdb.InlineeSourceLineEx.count_of_extra_files	field	u32	pdb.zig:631	verified	
+std.pdb.BinaryAnnotationOpcode	enum	pdb.BinaryAnnotationOpcode	pdb.zig:634	verified	
+std.pdb.BinaryAnnotationOpcode.invalid	tag	0	pdb.zig:635	compiles here	
+std.pdb.BinaryAnnotationOpcode.code_offset	tag	1	pdb.zig:636	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_code_offset_base	tag	2	pdb.zig:637	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_code_offset	tag	3	pdb.zig:638	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_code_length	tag	4	pdb.zig:639	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_file	tag	5	pdb.zig:640	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_line_offset	tag	6	pdb.zig:641	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_line_end_delta	tag	7	pdb.zig:642	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_range_kind	tag	8	pdb.zig:643	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_column_start	tag	9	pdb.zig:644	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_column_end_delta	tag	10	pdb.zig:645	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_code_offset_and_line_offset	tag	11	pdb.zig:646	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_code_length_and_code_offset	tag	12	pdb.zig:647	compiles here	
+std.pdb.BinaryAnnotationOpcode.change_column_end	tag	13	pdb.zig:648	compiles here	
+std.pdb.LfFuncId.@"type"	resolved	u32		verified	
+std.pdb.LfMFuncId.@"type"	resolved	u32		verified	

@@ -1,0 +1,804 @@
+path	kind	signature	source	status	summary
+std.macho	ns	macho	std.zig:92	verified	
+std.macho.cpu_type_t	alias	= c_int	macho.zig:10	verified	
+std.macho.cpu_subtype_t	alias	= c_int	macho.zig:11	verified	
+std.macho.vm_prot_t	struct	macho.vm_prot_t	macho.zig:12	verified	
+std.macho.vm_prot_t.READ	field	bool	macho.zig:13	verified	
+std.macho.vm_prot_t.WRITE	field	bool	macho.zig:14	verified	
+std.macho.vm_prot_t.EXEC	field	bool	macho.zig:15	verified	
+std.macho.vm_prot_t._	field	u1	macho.zig:16	verified	
+std.macho.vm_prot_t.COPY	field	bool	macho.zig:22	verified	When a caller finds that they cannot obtain write permission on a mapped entry, the following flag can be used.
+std.macho.vm_prot_t.__	field	u27	macho.zig:23	verified	
+std.macho.mach_header	struct	macho.mach_header	macho.zig:26	verified	
+std.macho.mach_header.magic	field	u32	macho.zig:27	verified	
+std.macho.mach_header.cputype	field	cpu_type_t	macho.zig:28	verified	
+std.macho.mach_header.cpusubtype	field	cpu_subtype_t	macho.zig:29	verified	
+std.macho.mach_header.filetype	field	u32	macho.zig:30	verified	
+std.macho.mach_header.ncmds	field	u32	macho.zig:31	verified	
+std.macho.mach_header.sizeofcmds	field	u32	macho.zig:32	verified	
+std.macho.mach_header.flags	field	u32	macho.zig:33	verified	
+std.macho.mach_header_64	struct	macho.mach_header_64	macho.zig:36	verified	
+std.macho.mach_header_64.magic	field	u32	macho.zig:37	verified	
+std.macho.mach_header_64.cputype	field	cpu_type_t	macho.zig:38	verified	
+std.macho.mach_header_64.cpusubtype	field	cpu_subtype_t	macho.zig:39	verified	
+std.macho.mach_header_64.filetype	field	u32	macho.zig:40	verified	
+std.macho.mach_header_64.ncmds	field	u32	macho.zig:41	verified	
+std.macho.mach_header_64.sizeofcmds	field	u32	macho.zig:42	verified	
+std.macho.mach_header_64.flags	field	u32	macho.zig:43	verified	
+std.macho.mach_header_64.reserved	field	u32	macho.zig:44	verified	
+std.macho.fat_header	struct	macho.fat_header	macho.zig:47	verified	
+std.macho.fat_header.magic	field	u32	macho.zig:48	verified	
+std.macho.fat_header.nfat_arch	field	u32	macho.zig:49	verified	
+std.macho.fat_arch	struct	macho.fat_arch	macho.zig:52	verified	
+std.macho.fat_arch.cputype	field	cpu_type_t	macho.zig:53	verified	
+std.macho.fat_arch.cpusubtype	field	cpu_subtype_t	macho.zig:54	verified	
+std.macho.fat_arch.offset	field	u32	macho.zig:55	verified	
+std.macho.fat_arch.size	field	u32	macho.zig:56	verified	
+std.macho.fat_arch.@"align"	field	u32	macho.zig:57	verified	
+std.macho.load_command	struct	macho.load_command	macho.zig:60	verified	
+std.macho.load_command.cmd	field	LC	macho.zig:61	verified	
+std.macho.load_command.cmdsize	field	u32	macho.zig:62	verified	
+std.macho.uuid_command	struct	macho.uuid_command	macho.zig:67	verified	The uuid load command contains a single 128-bit unique random number that identifies an object produced by the static link editor.
+std.macho.uuid_command.cmd	field	LC	macho.zig:69	verified	LC_UUID
+std.macho.uuid_command.cmdsize	field	u32	macho.zig:72	verified	sizeof(struct uuid_command)
+std.macho.uuid_command.uuid	field	[16]u8	macho.zig:75	verified	the 128-bit uuid
+std.macho.version_min_command	struct	macho.version_min_command	macho.zig:80	verified	The version_min_command contains the min OS version on which this binary was built to run.
+std.macho.version_min_command.cmd	field	LC	macho.zig:82	verified	LC_VERSION_MIN_MACOSX or LC_VERSION_MIN_IPHONEOS or LC_VERSION_MIN_WATCHOS or LC_VERSION_MIN_TVOS
+std.macho.version_min_command.cmdsize	field	u32	macho.zig:85	verified	sizeof(struct version_min_command)
+std.macho.version_min_command.version	field	u32	macho.zig:88	verified	X.Y.Z is encoded in nibbles xxxx.yy.zz
+std.macho.version_min_command.sdk	field	u32	macho.zig:91	verified	X.Y.Z is encoded in nibbles xxxx.yy.zz
+std.macho.source_version_command	struct	macho.source_version_command	macho.zig:96	verified	The source_version_command is an optional load command containing the version of the sources used to build the binary.
+std.macho.source_version_command.cmd	field	LC	macho.zig:98	verified	LC_SOURCE_VERSION
+std.macho.source_version_command.cmdsize	field	u32	macho.zig:101	verified	sizeof(source_version_command)
+std.macho.source_version_command.version	field	u64	macho.zig:104	verified	A.B.C.D.E packed as a24.b10.c10.d10.e10
+std.macho.build_version_command	struct	macho.build_version_command	macho.zig:110	verified	The build_version_command contains the min OS version on which this binary was built to run for its platform.
+std.macho.build_version_command.cmd	field	LC	macho.zig:112	verified	LC_BUILD_VERSION
+std.macho.build_version_command.cmdsize	field	u32	macho.zig:116	verified	sizeof(struct build_version_command) plus ntools * sizeof(struct build_version_command)
+std.macho.build_version_command.platform	field	PLATFORM	macho.zig:119	verified	platform
+std.macho.build_version_command.minos	field	u32	macho.zig:122	verified	X.Y.Z is encoded in nibbles xxxx.yy.zz
+std.macho.build_version_command.sdk	field	u32	macho.zig:125	verified	X.Y.Z is encoded in nibbles xxxx.yy.zz
+std.macho.build_version_command.ntools	field	u32	macho.zig:128	verified	number of tool entries following this
+std.macho.build_tool_version	struct	macho.build_tool_version	macho.zig:131	verified	
+std.macho.build_tool_version.tool	field	TOOL	macho.zig:133	verified	enum for the tool
+std.macho.build_tool_version.version	field	u32	macho.zig:136	verified	version number of the tool
+std.macho.PLATFORM	enum	macho.PLATFORM	macho.zig:139	verified	
+std.macho.PLATFORM.UNKNOWN	tag	0	macho.zig:140	compiles here	
+std.macho.PLATFORM.ANY	tag	0xffffffff	macho.zig:141	compiles here	
+std.macho.PLATFORM.MACOS	tag	1	macho.zig:142	compiles here	
+std.macho.PLATFORM.IOS	tag	2	macho.zig:143	compiles here	
+std.macho.PLATFORM.TVOS	tag	3	macho.zig:144	compiles here	
+std.macho.PLATFORM.WATCHOS	tag	4	macho.zig:145	compiles here	
+std.macho.PLATFORM.BRIDGEOS	tag	5	macho.zig:146	compiles here	
+std.macho.PLATFORM.MACCATALYST	tag	6	macho.zig:147	compiles here	
+std.macho.PLATFORM.IOSSIMULATOR	tag	7	macho.zig:148	compiles here	
+std.macho.PLATFORM.TVOSSIMULATOR	tag	8	macho.zig:149	compiles here	
+std.macho.PLATFORM.WATCHOSSIMULATOR	tag	9	macho.zig:150	compiles here	
+std.macho.PLATFORM.DRIVERKIT	tag	10	macho.zig:151	compiles here	
+std.macho.PLATFORM.VISIONOS	tag	11	macho.zig:152	compiles here	
+std.macho.PLATFORM.VISIONOSSIMULATOR	tag	12	macho.zig:153	compiles here	
+std.macho.PLATFORM._	tag		macho.zig:154	compiles here	
+std.macho.TOOL	enum	macho.TOOL	macho.zig:157	verified	
+std.macho.TOOL.CLANG	tag	0x1	macho.zig:158	compiles here	
+std.macho.TOOL.SWIFT	tag	0x2	macho.zig:159	compiles here	
+std.macho.TOOL.LD	tag	0x3	macho.zig:160	compiles here	
+std.macho.TOOL.LLD	tag	0x4	macho.zig:161	compiles here	
+std.macho.TOOL.ZIG	tag	0x5	macho.zig:162	compiles here	
+std.macho.TOOL._	tag		macho.zig:163	compiles here	
+std.macho.entry_point_command	struct	macho.entry_point_command	macho.zig:170	verified	The entry_point_command is a replacement for thread_command.
+std.macho.entry_point_command.cmd	field	LC	macho.zig:172	verified	LC_MAIN only used in MH_EXECUTE filetypes
+std.macho.entry_point_command.cmdsize	field	u32	macho.zig:175	verified	sizeof(struct entry_point_command)
+std.macho.entry_point_command.entryoff	field	u64	macho.zig:178	verified	file (__TEXT) offset of main()
+std.macho.entry_point_command.stacksize	field	u64	macho.zig:181	verified	if not zero, initial stack size
+std.macho.symtab_command	struct	macho.symtab_command	macho.zig:187	verified	The symtab_command contains the offsets and sizes of the link-edit 4.3BSD "stab" style symbol table information as described in the header files <nlist.h> and <stab.h>.
+std.macho.symtab_command.cmd	field	LC	macho.zig:189	verified	LC_SYMTAB
+std.macho.symtab_command.cmdsize	field	u32	macho.zig:192	verified	sizeof(struct symtab_command)
+std.macho.symtab_command.symoff	field	u32	macho.zig:195	verified	symbol table offset
+std.macho.symtab_command.nsyms	field	u32	macho.zig:198	verified	number of symbol table entries
+std.macho.symtab_command.stroff	field	u32	macho.zig:201	verified	string table offset
+std.macho.symtab_command.strsize	field	u32	macho.zig:204	verified	string table size in bytes
+std.macho.dysymtab_command	struct	macho.dysymtab_command	macho.zig:244	verified	This is the second set of the symbolic information which is used to support the data structures for the dynamically link editor.
+std.macho.dysymtab_command.cmd	field	LC	macho.zig:246	verified	LC_DYSYMTAB
+std.macho.dysymtab_command.cmdsize	field	u32	macho.zig:249	verified	sizeof(struct dysymtab_command)
+std.macho.dysymtab_command.ilocalsym	field	u32	macho.zig:266	verified	index of local symbols
+std.macho.dysymtab_command.nlocalsym	field	u32	macho.zig:269	verified	number of local symbols
+std.macho.dysymtab_command.iextdefsym	field	u32	macho.zig:272	verified	index to externally defined symbols
+std.macho.dysymtab_command.nextdefsym	field	u32	macho.zig:275	verified	number of externally defined symbols
+std.macho.dysymtab_command.iundefsym	field	u32	macho.zig:278	verified	index to undefined symbols
+std.macho.dysymtab_command.nundefsym	field	u32	macho.zig:281	verified	number of undefined symbols
+std.macho.dysymtab_command.tocoff	field	u32	macho.zig:291	verified	file offset to table of contents
+std.macho.dysymtab_command.ntoc	field	u32	macho.zig:294	verified	number of entries in table of contents
+std.macho.dysymtab_command.modtaboff	field	u32	macho.zig:305	verified	file offset to module table
+std.macho.dysymtab_command.nmodtab	field	u32	macho.zig:308	verified	number of module table entries
+std.macho.dysymtab_command.extrefsymoff	field	u32	macho.zig:319	verified	offset to referenced symbol table
+std.macho.dysymtab_command.nextrefsyms	field	u32	macho.zig:322	verified	number of referenced symbol table entries
+std.macho.dysymtab_command.indirectsymoff	field	u32	macho.zig:334	verified	file offset to the indirect symbol table
+std.macho.dysymtab_command.nindirectsyms	field	u32	macho.zig:337	verified	number of indirect symbol table entries
+std.macho.dysymtab_command.extreloff	field	u32	macho.zig:366	verified	offset to external relocation entries
+std.macho.dysymtab_command.nextrel	field	u32	macho.zig:369	verified	number of external relocation entries
+std.macho.dysymtab_command.locreloff	field	u32	macho.zig:376	verified	offset to local relocation entries
+std.macho.dysymtab_command.nlocrel	field	u32	macho.zig:379	verified	number of local relocation entries
+std.macho.linkedit_data_command	struct	macho.linkedit_data_command	macho.zig:384	verified	The linkedit_data_command contains the offsets and sizes of a blob of data in the __LINKEDIT segment.
+std.macho.linkedit_data_command.cmd	field	LC	macho.zig:386	verified	LC_CODE_SIGNATURE, LC_SEGMENT_SPLIT_INFO, LC_FUNCTION_STARTS, LC_DATA_IN_CODE, LC_DYLIB_CODE_SIGN_DRS or LC_LINKER_OPTIMIZATION_HINT.
+std.macho.linkedit_data_command.cmdsize	field	u32	macho.zig:389	verified	sizeof(struct linkedit_data_command)
+std.macho.linkedit_data_command.dataoff	field	u32	macho.zig:392	verified	file offset of data in __LINKEDIT segment
+std.macho.linkedit_data_command.datasize	field	u32	macho.zig:395	verified	file size of data in __LINKEDIT segment
+std.macho.dyld_info_command	struct	macho.dyld_info_command	macho.zig:404	verified	The dyld_info_command contains the file offsets and sizes of the new compressed form of the information dyld needs to load the image.
+std.macho.dyld_info_command.cmd	field	LC	macho.zig:406	verified	LC_DYLD_INFO or LC_DYLD_INFO_ONLY
+std.macho.dyld_info_command.cmdsize	field	u32	macho.zig:409	verified	sizeof(struct dyld_info_command)
+std.macho.dyld_info_command.rebase_off	field	u32	macho.zig:422	verified	file offset to rebase info
+std.macho.dyld_info_command.rebase_size	field	u32	macho.zig:425	verified	size of rebase info
+std.macho.dyld_info_command.bind_off	field	u32	macho.zig:439	verified	file offset to binding info
+std.macho.dyld_info_command.bind_size	field	u32	macho.zig:442	verified	size of binding info
+std.macho.dyld_info_command.weak_bind_off	field	u32	macho.zig:459	verified	file offset to weak binding info
+std.macho.dyld_info_command.weak_bind_size	field	u32	macho.zig:462	verified	size of weak binding info
+std.macho.dyld_info_command.lazy_bind_off	field	u32	macho.zig:476	verified	file offset to lazy binding info
+std.macho.dyld_info_command.lazy_bind_size	field	u32	macho.zig:479	verified	size of lazy binding info
+std.macho.dyld_info_command.export_off	field	u32	macho.zig:513	verified	file offset to lazy binding info
+std.macho.dyld_info_command.export_size	field	u32	macho.zig:516	verified	size of lazy binding info
+std.macho.dylinker_command	struct	macho.dylinker_command	macho.zig:525	verified	A program that uses a dynamic linker contains a dylinker_command to identify the name of the dynamic linker (LC_LOAD_DYLINKER).
+std.macho.dylinker_command.cmd	field	LC	macho.zig:527	verified	LC_ID_DYLINKER, LC_LOAD_DYLINKER, or LC_DYLD_ENVIRONMENT
+std.macho.dylinker_command.cmdsize	field	u32	macho.zig:530	verified	includes pathname string
+std.macho.dylinker_command.name	field	u32	macho.zig:538	verified	A variable length string in a load command is represented by an lc_str union.
+std.macho.dylib_command	struct	macho.dylib_command	macho.zig:546	verified	A dynamically linked shared library (filetype == MH_DYLIB in the mach header) contains a dylib_command (cmd == LC_ID_DYLIB) to identify the library.
+std.macho.dylib_command.cmd	field	LC	macho.zig:548	verified	LC_ID_DYLIB, LC_LOAD_WEAK_DYLIB, LC_LOAD_DYLIB, LC_REEXPORT_DYLIB
+std.macho.dylib_command.cmdsize	field	u32	macho.zig:551	verified	includes pathname string
+std.macho.dylib_command.dylib	field	dylib	macho.zig:554	verified	the library identification
+std.macho.dylib	struct	macho.dylib	macho.zig:564	verified	Dynamically linked shared libraries are identified by two things.
+std.macho.dylib.name	field	u32	macho.zig:566	verified	library's pathname (offset pointing at the end of dylib_command)
+std.macho.dylib.timestamp	field	u32	macho.zig:569	verified	library's build timestamp
+std.macho.dylib.current_version	field	u32	macho.zig:572	verified	library's current version number
+std.macho.dylib.compatibility_version	field	u32	macho.zig:575	verified	library's compatibility version number
+std.macho.rpath_command	struct	macho.rpath_command	macho.zig:580	verified	The rpath_command contains a path which at runtime should be added to the current run path used to find @rpath prefixed dylibs.
+std.macho.rpath_command.cmd	field	LC	macho.zig:582	verified	LC_RPATH
+std.macho.rpath_command.cmdsize	field	u32	macho.zig:585	verified	includes string
+std.macho.rpath_command.path	field	u32	macho.zig:588	verified	path to add to run path
+std.macho.encryption_info_command	struct	macho.encryption_info_command	macho.zig:591	verified	
+std.macho.encryption_info_command.cmd	field	LC	macho.zig:592	verified	
+std.macho.encryption_info_command.cmdsize	field	u32	macho.zig:593	verified	
+std.macho.encryption_info_command.cryptoff	field	u32	macho.zig:595	verified	
+std.macho.encryption_info_command.cryptsize	field	u32	macho.zig:596	verified	
+std.macho.encryption_info_command.cryptid	field	u32	macho.zig:597	verified	
+std.macho.encryption_info_command_64	struct	macho.encryption_info_command_64	macho.zig:600	verified	
+std.macho.encryption_info_command_64.cmd	field	LC	macho.zig:601	verified	
+std.macho.encryption_info_command_64.cmdsize	field	u32	macho.zig:602	verified	
+std.macho.encryption_info_command_64.cryptoff	field	u32	macho.zig:604	verified	
+std.macho.encryption_info_command_64.cryptsize	field	u32	macho.zig:605	verified	
+std.macho.encryption_info_command_64.cryptid	field	u32	macho.zig:606	verified	
+std.macho.encryption_info_command_64._pad	field	u32	macho.zig:607	verified	
+std.macho.segment_command	struct	macho.segment_command	macho.zig:620	verified	The segment load command indicates that a part of this file is to be mapped into the task's address space.
+std.macho.segment_command.cmd	field	LC	macho.zig:622	verified	LC_SEGMENT
+std.macho.segment_command.cmdsize	field	u32	macho.zig:625	verified	includes sizeof section structs
+std.macho.segment_command.segname	field	[16]u8	macho.zig:628	verified	segment name
+std.macho.segment_command.vmaddr	field	u32	macho.zig:631	verified	memory address of this segment
+std.macho.segment_command.vmsize	field	u32	macho.zig:634	verified	memory size of this segment
+std.macho.segment_command.fileoff	field	u32	macho.zig:637	verified	file offset of this segment
+std.macho.segment_command.filesize	field	u32	macho.zig:640	verified	amount to map from the file
+std.macho.segment_command.maxprot	field	vm_prot_t	macho.zig:643	verified	maximum VM protection
+std.macho.segment_command.initprot	field	vm_prot_t	macho.zig:646	verified	initial VM protection
+std.macho.segment_command.nsects	field	u32	macho.zig:649	verified	number of sections in segment
+std.macho.segment_command.flags	field	u32	macho.zig:650	verified	
+std.macho.segment_command_64	struct	macho.segment_command_64	macho.zig:657	verified	The 64-bit segment load command indicates that a part of this file is to be mapped into a 64-bit task's address space.
+std.macho.segment_command_64.cmd	field	LC	macho.zig:659	verified	LC_SEGMENT_64
+std.macho.segment_command_64.cmdsize	field	u32	macho.zig:662	verified	includes sizeof section_64 structs
+std.macho.segment_command_64.segname	field	[16]u8	macho.zig:667	verified	segment name
+std.macho.segment_command_64.vmaddr	field	u64	macho.zig:670	verified	memory address of this segment
+std.macho.segment_command_64.vmsize	field	u64	macho.zig:673	verified	memory size of this segment
+std.macho.segment_command_64.fileoff	field	u64	macho.zig:676	verified	file offset of this segment
+std.macho.segment_command_64.filesize	field	u64	macho.zig:679	verified	amount to map from the file
+std.macho.segment_command_64.maxprot	field	vm_prot_t	macho.zig:682	verified	maximum VM protection
+std.macho.segment_command_64.initprot	field	vm_prot_t	macho.zig:685	verified	initial VM protection
+std.macho.segment_command_64.nsects	field	u32	macho.zig:688	verified	number of sections in segment
+std.macho.segment_command_64.flags	field	u32	macho.zig:689	verified	
+std.macho.segment_command_64.segName	fn	fn segName(seg: *const segment_command_64) []const u8	macho.zig:691	verified	
+std.macho.segment_command_64.isWriteable	fn	fn isWriteable(seg: segment_command_64) bool	macho.zig:695	verified	
+std.macho.PROT	struct	macho.PROT	macho.zig:700	verified	
+std.macho.PROT.NONE	const	vm_prot_t	macho.zig:702	fails here	[MC2] no permissions
+std.macho.PROT.READ	const	vm_prot_t	macho.zig:704	fails here	[MC2] pages can be read
+std.macho.PROT.WRITE	const	vm_prot_t	macho.zig:706	fails here	[MC2] pages can be written
+std.macho.PROT.EXEC	const	vm_prot_t	macho.zig:708	fails here	[MC2] pages can be executed
+std.macho.PROT.COPY	const	vm_prot_t	macho.zig:714	fails here	When a caller finds that they cannot obtain write permission on a mapped entry, the following flag can be used.
+std.macho.section	struct	macho.section	macho.zig:742	verified	A segment is made up of zero or more sections.
+std.macho.section.sectname	field	[16]u8	macho.zig:744	verified	name of this section
+std.macho.section.segname	field	[16]u8	macho.zig:747	verified	segment this section goes in
+std.macho.section.addr	field	u32	macho.zig:750	verified	memory address of this section
+std.macho.section.size	field	u32	macho.zig:753	verified	size in bytes of this section
+std.macho.section.offset	field	u32	macho.zig:756	verified	file offset of this section
+std.macho.section.@"align"	field	u32	macho.zig:759	verified	section alignment (power of 2)
+std.macho.section.reloff	field	u32	macho.zig:762	verified	file offset of relocation entries
+std.macho.section.nreloc	field	u32	macho.zig:765	verified	number of relocation entries
+std.macho.section.flags	field	u32	macho.zig:768	verified	flags (section type and attributes
+std.macho.section.reserved1	field	u32	macho.zig:771	verified	reserved (for offset or index)
+std.macho.section.reserved2	field	u32	macho.zig:774	verified	reserved (for count or sizeof)
+std.macho.section_64	struct	macho.section_64	macho.zig:777	verified	
+std.macho.section_64.sectname	field	[16]u8	macho.zig:779	verified	name of this section
+std.macho.section_64.segname	field	[16]u8	macho.zig:782	verified	segment this section goes in
+std.macho.section_64.addr	field	u64	macho.zig:785	verified	memory address of this section
+std.macho.section_64.size	field	u64	macho.zig:788	verified	size in bytes of this section
+std.macho.section_64.offset	field	u32	macho.zig:791	verified	file offset of this section
+std.macho.section_64.@"align"	field	u32	macho.zig:794	verified	section alignment (power of 2)
+std.macho.section_64.reloff	field	u32	macho.zig:797	verified	file offset of relocation entries
+std.macho.section_64.nreloc	field	u32	macho.zig:800	verified	number of relocation entries
+std.macho.section_64.flags	field	u32	macho.zig:803	verified	flags (section type and attributes
+std.macho.section_64.reserved1	field	u32	macho.zig:806	verified	reserved (for offset or index)
+std.macho.section_64.reserved2	field	u32	macho.zig:809	verified	reserved (for count or sizeof)
+std.macho.section_64.reserved3	field	u32	macho.zig:812	verified	reserved
+std.macho.section_64.sectName	fn	fn sectName(sect: *const section_64) []const u8	macho.zig:814	verified	
+std.macho.section_64.segName	fn	fn segName(sect: *const section_64) []const u8	macho.zig:818	verified	
+std.macho.section_64.@"type"	fn	fn @"type"(sect: section_64) u8	macho.zig:822	verified	
+std.macho.section_64.attrs	fn	fn attrs(sect: section_64) u32	macho.zig:826	verified	
+std.macho.section_64.isCode	fn	fn isCode(sect: section_64) bool	macho.zig:830	verified	
+std.macho.section_64.isZerofill	fn	fn isZerofill(sect: section_64) bool	macho.zig:835	verified	
+std.macho.section_64.isSymbolStubs	fn	fn isSymbolStubs(sect: section_64) bool	macho.zig:840	verified	
+std.macho.section_64.isDebug	fn	fn isDebug(sect: section_64) bool	macho.zig:845	verified	
+std.macho.section_64.isDontDeadStrip	fn	fn isDontDeadStrip(sect: section_64) bool	macho.zig:849	verified	
+std.macho.section_64.isDontDeadStripIfReferencesLive	fn	fn isDontDeadStripIfReferencesLive(sect: section_64) bool	macho.zig:853	verified	
+std.macho.nlist	struct	macho.nlist	macho.zig:863	verified	
+std.macho.nlist.n_strx	field	u32	macho.zig:864	verified	
+std.macho.nlist.n_type	field	u8	macho.zig:865	verified	
+std.macho.nlist.n_sect	field	u8	macho.zig:866	verified	
+std.macho.nlist.n_desc	field	i16	macho.zig:867	verified	
+std.macho.nlist.n_value	field	u32	macho.zig:868	verified	
+std.macho.nlist_64	struct	macho.nlist_64	macho.zig:871	verified	
+std.macho.nlist_64.n_strx	field	u32	macho.zig:872	verified	
+std.macho.nlist_64.n_type	field	packed union(u8) { bits: packed struct(u8) { ext: bool, type: enum(u3) { undf = 0, abs = 1, sect = 7, pbud = 6, indr = 5, _, }, pext: bool, /// Any non-zero value indicates this is an stab, so the `stab` field should be used. is_stab: u3, }, stab: enum(u8) { gsym = N_GSYM, fname = N_FNAME, fun = N_FUN, stsym = N_STSYM, lcsym = N_LCSYM, bnsym = N_BNSYM, ast = N_AST, opt = N_OPT, rsym = N_RSYM, sline = N_SLINE, ensym = N_ENSYM, ssym = N_SSYM, so = N_SO, oso = N_OSO, lsym = N_LSYM, bincl = N_BINCL, sol = N_SOL, params = N_PARAMS, version = N_VERSION, olevel = N_OLEVEL, psym = N_PSYM, eincl = N_EINCL, entry = N_ENTRY, lbrac = N_LBRAC, excl = N_EXCL, rbrac = N_RBRAC, bcomm = N_BCOMM, ecomm = N_ECOMM, ecoml = N_ECOML, leng = N_LENG, _, }, }	macho.zig:873	verified	
+std.macho.nlist_64.n_type.bits	field	packed struct(u8) { ext: bool, type: enum(u3) { undf = 0, abs = 1, sect = 7, pbud = 6, indr = 5, _, }, pext: bool, /// Any non-zero value indicates this is an stab, so the `stab` field should be used. is_stab: u3, }	macho.zig:874	unchecked here	
+std.macho.nlist_64.n_type.bits.ext	field	bool	macho.zig:875	unchecked here	
+std.macho.nlist_64.n_type.bits.type	field	enum(u3) { undf = 0, abs = 1, sect = 7, pbud = 6, indr = 5, _, }	macho.zig:876	unchecked here	
+std.macho.nlist_64.n_type.bits.type.undf	tag	0	macho.zig:877	unchecked here	
+std.macho.nlist_64.n_type.bits.type.abs	tag	1	macho.zig:878	unchecked here	
+std.macho.nlist_64.n_type.bits.type.sect	tag	7	macho.zig:879	unchecked here	
+std.macho.nlist_64.n_type.bits.type.pbud	tag	6	macho.zig:880	unchecked here	
+std.macho.nlist_64.n_type.bits.type.indr	tag	5	macho.zig:881	unchecked here	
+std.macho.nlist_64.n_type.bits.type._	tag		macho.zig:882	unchecked here	
+std.macho.nlist_64.n_type.bits.pext	field	bool	macho.zig:884	unchecked here	
+std.macho.nlist_64.n_type.bits.is_stab	field	u3	macho.zig:886	unchecked here	Any non-zero value indicates this is an stab, so the `stab` field should be used.
+std.macho.nlist_64.n_type.stab	field	enum(u8) { gsym = N_GSYM, fname = N_FNAME, fun = N_FUN, stsym = N_STSYM, lcsym = N_LCSYM, bnsym = N_BNSYM, ast = N_AST, opt = N_OPT, rsym = N_RSYM, sline = N_SLINE, ensym = N_ENSYM, ssym = N_SSYM, so = N_SO, oso = N_OSO, lsym = N_LSYM, bincl = N_BINCL, sol = N_SOL, params = N_PARAMS, version = N_VERSION, olevel = N_OLEVEL, psym = N_PSYM, eincl = N_EINCL, entry = N_ENTRY, lbrac = N_LBRAC, excl = N_EXCL, rbrac = N_RBRAC, bcomm = N_BCOMM, ecomm = N_ECOMM, ecoml = N_ECOML, leng = N_LENG, _, }	macho.zig:888	unchecked here	
+std.macho.nlist_64.n_type.stab.gsym	tag	N_GSYM	macho.zig:889	unchecked here	
+std.macho.nlist_64.n_type.stab.fname	tag	N_FNAME	macho.zig:890	unchecked here	
+std.macho.nlist_64.n_type.stab.fun	tag	N_FUN	macho.zig:891	unchecked here	
+std.macho.nlist_64.n_type.stab.stsym	tag	N_STSYM	macho.zig:892	unchecked here	
+std.macho.nlist_64.n_type.stab.lcsym	tag	N_LCSYM	macho.zig:893	unchecked here	
+std.macho.nlist_64.n_type.stab.bnsym	tag	N_BNSYM	macho.zig:894	unchecked here	
+std.macho.nlist_64.n_type.stab.ast	tag	N_AST	macho.zig:895	unchecked here	
+std.macho.nlist_64.n_type.stab.opt	tag	N_OPT	macho.zig:896	unchecked here	
+std.macho.nlist_64.n_type.stab.rsym	tag	N_RSYM	macho.zig:897	unchecked here	
+std.macho.nlist_64.n_type.stab.sline	tag	N_SLINE	macho.zig:898	unchecked here	
+std.macho.nlist_64.n_type.stab.ensym	tag	N_ENSYM	macho.zig:899	unchecked here	
+std.macho.nlist_64.n_type.stab.ssym	tag	N_SSYM	macho.zig:900	unchecked here	
+std.macho.nlist_64.n_type.stab.so	tag	N_SO	macho.zig:901	unchecked here	
+std.macho.nlist_64.n_type.stab.oso	tag	N_OSO	macho.zig:902	unchecked here	
+std.macho.nlist_64.n_type.stab.lsym	tag	N_LSYM	macho.zig:903	unchecked here	
+std.macho.nlist_64.n_type.stab.bincl	tag	N_BINCL	macho.zig:904	unchecked here	
+std.macho.nlist_64.n_type.stab.sol	tag	N_SOL	macho.zig:905	unchecked here	
+std.macho.nlist_64.n_type.stab.params	tag	N_PARAMS	macho.zig:906	unchecked here	
+std.macho.nlist_64.n_type.stab.version	tag	N_VERSION	macho.zig:907	unchecked here	
+std.macho.nlist_64.n_type.stab.olevel	tag	N_OLEVEL	macho.zig:908	unchecked here	
+std.macho.nlist_64.n_type.stab.psym	tag	N_PSYM	macho.zig:909	unchecked here	
+std.macho.nlist_64.n_type.stab.eincl	tag	N_EINCL	macho.zig:910	unchecked here	
+std.macho.nlist_64.n_type.stab.entry	tag	N_ENTRY	macho.zig:911	unchecked here	
+std.macho.nlist_64.n_type.stab.lbrac	tag	N_LBRAC	macho.zig:912	unchecked here	
+std.macho.nlist_64.n_type.stab.excl	tag	N_EXCL	macho.zig:913	unchecked here	
+std.macho.nlist_64.n_type.stab.rbrac	tag	N_RBRAC	macho.zig:914	unchecked here	
+std.macho.nlist_64.n_type.stab.bcomm	tag	N_BCOMM	macho.zig:915	unchecked here	
+std.macho.nlist_64.n_type.stab.ecomm	tag	N_ECOMM	macho.zig:916	unchecked here	
+std.macho.nlist_64.n_type.stab.ecoml	tag	N_ECOML	macho.zig:917	unchecked here	
+std.macho.nlist_64.n_type.stab.leng	tag	N_LENG	macho.zig:918	unchecked here	
+std.macho.nlist_64.n_type.stab._	tag		macho.zig:919	unchecked here	
+std.macho.nlist_64.n_sect	field	u8	macho.zig:922	verified	
+std.macho.nlist_64.n_desc	field	packed struct(u16) { _pad0: u3 = 0, arm_thumb_def: bool, referenced_dynamically: bool, /// The meaning of this bit is contextual. /// See `N_DESC_DISCARDED` and `N_NO_DEAD_STRIP`. discarded_or_no_dead_strip: bool, weak_ref: bool, /// The meaning of this bit is contextual. /// See `N_WEAK_DEF` and `N_REF_TO_WEAK`. weak_def_or_ref_to_weak: bool, symbol_resolver: bool, alt_entry: bool, _pad2: u6 = 0, }	macho.zig:923	verified	
+std.macho.nlist_64.n_desc._pad0	field	u3	macho.zig:924	unchecked here	
+std.macho.nlist_64.n_desc.arm_thumb_def	field	bool	macho.zig:925	unchecked here	
+std.macho.nlist_64.n_desc.referenced_dynamically	field	bool	macho.zig:926	unchecked here	
+std.macho.nlist_64.n_desc.discarded_or_no_dead_strip	field	bool	macho.zig:929	unchecked here	The meaning of this bit is contextual.
+std.macho.nlist_64.n_desc.weak_ref	field	bool	macho.zig:930	unchecked here	
+std.macho.nlist_64.n_desc.weak_def_or_ref_to_weak	field	bool	macho.zig:933	unchecked here	The meaning of this bit is contextual.
+std.macho.nlist_64.n_desc.symbol_resolver	field	bool	macho.zig:934	unchecked here	
+std.macho.nlist_64.n_desc.alt_entry	field	bool	macho.zig:935	unchecked here	
+std.macho.nlist_64.n_desc._pad2	field	u6	macho.zig:936	unchecked here	
+std.macho.nlist_64.n_value	field	u64	macho.zig:938	verified	
+std.macho.nlist_64.tentative	fn	fn tentative(sym: nlist_64) bool	macho.zig:940	verified	
+std.macho.relocation_info	struct	macho.relocation_info	macho.zig:951	verified	Format of a relocation entry of a Mach-O file.
+std.macho.relocation_info.r_address	field	i32	macho.zig:953	verified	offset in the section to what is being relocated
+std.macho.relocation_info.r_symbolnum	field	u24	macho.zig:956	verified	symbol index if r_extern == 1 or section ordinal if r_extern == 0
+std.macho.relocation_info.r_pcrel	field	u1	macho.zig:959	verified	was relocated pc relative already
+std.macho.relocation_info.r_length	field	u2	macho.zig:962	verified	0=byte, 1=word, 2=long, 3=quad
+std.macho.relocation_info.r_extern	field	u1	macho.zig:965	verified	does not include value of sym referenced
+std.macho.relocation_info.r_type	field	u4	macho.zig:968	verified	if not 0, machine specific relocation type
+std.macho.LC_REQ_DYLD	const	2147483648	macho.zig:978	verified	After MacOS X 10.1 when a new load command is added that is required to be understood by the dynamic linker for the image to execute properly the LC_REQ_DYLD bit will be or'ed into the load command co…
+std.macho.LC	enum	macho.LC	macho.zig:980	verified	
+std.macho.LC.NONE	tag	0x0	macho.zig:982	compiles here	No load command - invalid
+std.macho.LC.SEGMENT	tag	0x1	macho.zig:985	compiles here	segment of this file to be mapped
+std.macho.LC.SYMTAB	tag	0x2	macho.zig:988	compiles here	link-edit stab symbol table info
+std.macho.LC.SYMSEG	tag	0x3	macho.zig:991	compiles here	link-edit gdb symbol table info (obsolete)
+std.macho.LC.THREAD	tag	0x4	macho.zig:994	compiles here	thread
+std.macho.LC.UNIXTHREAD	tag	0x5	macho.zig:997	compiles here	unix thread (includes a stack)
+std.macho.LC.LOADFVMLIB	tag	0x6	macho.zig:1000	compiles here	load a specified fixed VM shared library
+std.macho.LC.IDFVMLIB	tag	0x7	macho.zig:1003	compiles here	fixed VM shared library identification
+std.macho.LC.IDENT	tag	0x8	macho.zig:1006	compiles here	object identification info (obsolete)
+std.macho.LC.FVMFILE	tag	0x9	macho.zig:1009	compiles here	fixed VM file inclusion (internal use)
+std.macho.LC.PREPAGE	tag	0xa	macho.zig:1012	compiles here	prepage command (internal use)
+std.macho.LC.DYSYMTAB	tag	0xb	macho.zig:1015	compiles here	dynamic link-edit symbol table info
+std.macho.LC.LOAD_DYLIB	tag	0xc	macho.zig:1018	compiles here	load a dynamically linked shared library
+std.macho.LC.ID_DYLIB	tag	0xd	macho.zig:1021	compiles here	dynamically linked shared lib ident
+std.macho.LC.LOAD_DYLINKER	tag	0xe	macho.zig:1024	compiles here	load a dynamic linker
+std.macho.LC.ID_DYLINKER	tag	0xf	macho.zig:1027	compiles here	dynamic linker identification
+std.macho.LC.PREBOUND_DYLIB	tag	0x10	macho.zig:1030	compiles here	modules prebound for a dynamically
+std.macho.LC.ROUTINES	tag	0x11	macho.zig:1033	compiles here	image routines
+std.macho.LC.SUB_FRAMEWORK	tag	0x12	macho.zig:1036	compiles here	sub framework
+std.macho.LC.SUB_UMBRELLA	tag	0x13	macho.zig:1039	compiles here	sub umbrella
+std.macho.LC.SUB_CLIENT	tag	0x14	macho.zig:1042	compiles here	sub client
+std.macho.LC.SUB_LIBRARY	tag	0x15	macho.zig:1045	compiles here	sub library
+std.macho.LC.TWOLEVEL_HINTS	tag	0x16	macho.zig:1048	compiles here	two-level namespace lookup hints
+std.macho.LC.PREBIND_CKSUM	tag	0x17	macho.zig:1051	compiles here	prebind checksum
+std.macho.LC.LOAD_WEAK_DYLIB	tag	0x18 | LC_REQ_DYLD	macho.zig:1055	compiles here	load a dynamically linked shared library that is allowed to be missing (all symbols are weak imported).
+std.macho.LC.SEGMENT_64	tag	0x19	macho.zig:1058	compiles here	64-bit segment of this file to be mapped
+std.macho.LC.ROUTINES_64	tag	0x1a	macho.zig:1061	compiles here	64-bit image routines
+std.macho.LC.UUID	tag	0x1b	macho.zig:1064	compiles here	the uuid
+std.macho.LC.RPATH	tag	0x1c | LC_REQ_DYLD	macho.zig:1067	compiles here	runpath additions
+std.macho.LC.CODE_SIGNATURE	tag	0x1d	macho.zig:1070	compiles here	local of code signature
+std.macho.LC.SEGMENT_SPLIT_INFO	tag	0x1e	macho.zig:1073	compiles here	local of info to split segments
+std.macho.LC.REEXPORT_DYLIB	tag	0x1f | LC_REQ_DYLD	macho.zig:1076	compiles here	load and re-export dylib
+std.macho.LC.LAZY_LOAD_DYLIB	tag	0x20	macho.zig:1079	compiles here	delay load of dylib until first use
+std.macho.LC.ENCRYPTION_INFO	tag	0x21	macho.zig:1082	compiles here	encrypted segment information
+std.macho.LC.DYLD_INFO	tag	0x22	macho.zig:1085	compiles here	compressed dyld information
+std.macho.LC.DYLD_INFO_ONLY	tag	0x22 | LC_REQ_DYLD	macho.zig:1088	compiles here	compressed dyld information only
+std.macho.LC.LOAD_UPWARD_DYLIB	tag	0x23 | LC_REQ_DYLD	macho.zig:1091	compiles here	load upward dylib
+std.macho.LC.VERSION_MIN_MACOSX	tag	0x24	macho.zig:1094	compiles here	build for MacOSX min OS version
+std.macho.LC.VERSION_MIN_IPHONEOS	tag	0x25	macho.zig:1097	compiles here	build for iPhoneOS min OS version
+std.macho.LC.FUNCTION_STARTS	tag	0x26	macho.zig:1100	compiles here	compressed table of function start addresses
+std.macho.LC.DYLD_ENVIRONMENT	tag	0x27	macho.zig:1103	compiles here	string for dyld to treat like environment variable
+std.macho.LC.MAIN	tag	0x28 | LC_REQ_DYLD	macho.zig:1106	compiles here	replacement for LC_UNIXTHREAD
+std.macho.LC.DATA_IN_CODE	tag	0x29	macho.zig:1109	compiles here	table of non-instructions in __text
+std.macho.LC.SOURCE_VERSION	tag	0x2A	macho.zig:1112	compiles here	source version used to build binary
+std.macho.LC.DYLIB_CODE_SIGN_DRS	tag	0x2B	macho.zig:1115	compiles here	Code signing DRs copied from linked dylibs
+std.macho.LC.ENCRYPTION_INFO_64	tag	0x2C	macho.zig:1118	compiles here	64-bit encrypted segment information
+std.macho.LC.LINKER_OPTION	tag	0x2D	macho.zig:1121	compiles here	linker options in MH_OBJECT files
+std.macho.LC.LINKER_OPTIMIZATION_HINT	tag	0x2E	macho.zig:1124	compiles here	optimization hints in MH_OBJECT files
+std.macho.LC.VERSION_MIN_TVOS	tag	0x2F	macho.zig:1127	compiles here	build for AppleTV min OS version
+std.macho.LC.VERSION_MIN_WATCHOS	tag	0x30	macho.zig:1130	compiles here	build for Watch min OS version
+std.macho.LC.NOTE	tag	0x31	macho.zig:1133	compiles here	arbitrary data included within a Mach-O file
+std.macho.LC.BUILD_VERSION	tag	0x32	macho.zig:1136	compiles here	build for platform min OS version
+std.macho.LC.DYLD_EXPORTS_TRIE	tag	0x33 | LC_REQ_DYLD	macho.zig:1139	compiles here	used with linkedit_data_command, payload is trie
+std.macho.LC.DYLD_CHAINED_FIXUPS	tag	0x34 | LC_REQ_DYLD	macho.zig:1142	compiles here	used with linkedit_data_command
+std.macho.LC._	tag		macho.zig:1144	compiles here	
+std.macho.MH_MAGIC	const	u32	macho.zig:1148	verified	the mach magic number
+std.macho.MH_CIGAM	const	u32	macho.zig:1151	verified	NXSwapInt(MH_MAGIC)
+std.macho.MH_MAGIC_64	const	u32	macho.zig:1154	verified	the 64-bit mach magic number
+std.macho.MH_CIGAM_64	const	u32	macho.zig:1157	verified	NXSwapInt(MH_MAGIC_64)
+std.macho.MH_OBJECT	const	1	macho.zig:1160	verified	relocatable object file
+std.macho.MH_EXECUTE	const	2	macho.zig:1163	verified	demand paged executable file
+std.macho.MH_FVMLIB	const	3	macho.zig:1166	verified	fixed VM shared library file
+std.macho.MH_CORE	const	4	macho.zig:1169	verified	core file
+std.macho.MH_PRELOAD	const	5	macho.zig:1172	verified	preloaded executable file
+std.macho.MH_DYLIB	const	6	macho.zig:1175	verified	dynamically bound shared library
+std.macho.MH_DYLINKER	const	7	macho.zig:1178	verified	dynamic link editor
+std.macho.MH_BUNDLE	const	8	macho.zig:1181	verified	dynamically bound bundle file
+std.macho.MH_DYLIB_STUB	const	9	macho.zig:1184	verified	shared library stub for static linking only, no section contents
+std.macho.MH_DSYM	const	10	macho.zig:1187	verified	companion file with only debug sections
+std.macho.MH_KEXT_BUNDLE	const	11	macho.zig:1190	verified	x86_64 kexts
+std.macho.MH_NOUNDEFS	const	1	macho.zig:1195	verified	the object file has no undefined references
+std.macho.MH_INCRLINK	const	2	macho.zig:1198	verified	the object file is the output of an incremental link against a base file and can't be link edited again
+std.macho.MH_DYLDLINK	const	4	macho.zig:1201	verified	the object file is input for the dynamic linker and can't be statically link edited again
+std.macho.MH_BINDATLOAD	const	8	macho.zig:1204	verified	the object file's undefined references are bound by the dynamic linker when loaded.
+std.macho.MH_PREBOUND	const	16	macho.zig:1207	verified	the file has its dynamic undefined references prebound.
+std.macho.MH_SPLIT_SEGS	const	32	macho.zig:1210	verified	the file has its read-only and read-write segments split
+std.macho.MH_LAZY_INIT	const	64	macho.zig:1213	verified	the shared library init routine is to be run lazily via catching memory faults to its writeable segments (obsolete)
+std.macho.MH_TWOLEVEL	const	128	macho.zig:1216	verified	the image is using two-level name space bindings
+std.macho.MH_FORCE_FLAT	const	256	macho.zig:1219	verified	the executable is forcing all images to use flat name space bindings
+std.macho.MH_NOMULTIDEFS	const	512	macho.zig:1222	verified	this umbrella guarantees no multiple definitions of symbols in its sub-images so the two-level namespace hints can always be used.
+std.macho.MH_NOFIXPREBINDING	const	1024	macho.zig:1225	verified	do not have dyld notify the prebinding agent about this executable
+std.macho.MH_PREBINDABLE	const	2048	macho.zig:1228	verified	the binary is not prebound but can have its prebinding redone.
+std.macho.MH_ALLMODSBOUND	const	4096	macho.zig:1231	verified	indicates that this binary binds to all two-level namespace modules of its dependent libraries.
+std.macho.MH_SUBSECTIONS_VIA_SYMBOLS	const	8192	macho.zig:1234	verified	safe to divide up the sections into sub-sections via symbols for dead code stripping
+std.macho.MH_CANONICAL	const	16384	macho.zig:1237	verified	the binary has been canonicalized via the unprebind operation
+std.macho.MH_WEAK_DEFINES	const	32768	macho.zig:1240	verified	the final linked image contains external weak symbols
+std.macho.MH_BINDS_TO_WEAK	const	65536	macho.zig:1243	verified	the final linked image uses weak symbols
+std.macho.MH_ALLOW_STACK_EXECUTION	const	131072	macho.zig:1246	verified	When this bit is set, all stacks in the task will be given stack execution privilege.
+std.macho.MH_ROOT_SAFE	const	262144	macho.zig:1249	verified	When this bit is set, the binary declares it is safe for use in processes with uid zero
+std.macho.MH_SETUID_SAFE	const	524288	macho.zig:1252	verified	When this bit is set, the binary declares it is safe for use in processes when issetugid() is true
+std.macho.MH_NO_REEXPORTED_DYLIBS	const	1048576	macho.zig:1255	verified	When this bit is set on a dylib, the static linker does not need to examine dependent dylibs to see if any are re-exported
+std.macho.MH_PIE	const	2097152	macho.zig:1258	verified	When this bit is set, the OS will load the main executable at a random address.
+std.macho.MH_DEAD_STRIPPABLE_DYLIB	const	4194304	macho.zig:1261	verified	Only for use on dylibs.
+std.macho.MH_HAS_TLV_DESCRIPTORS	const	8388608	macho.zig:1264	verified	Contains a section of type S_THREAD_LOCAL_VARIABLES
+std.macho.MH_NO_HEAP_EXECUTION	const	16777216	macho.zig:1267	verified	When this bit is set, the OS will run the main executable with a non-executable heap even on platforms (e.g.
+std.macho.MH_APP_EXTENSION_SAFE	const	33554432	macho.zig:1270	verified	The code was linked for use in an application extension.
+std.macho.MH_NLIST_OUTOFSYNC_WITH_DYLDINFO	const	67108864	macho.zig:1273	verified	The external symbols listed in the nlist symbol table do not include all the symbols listed in the dyld info.
+std.macho.MH_SIM_SUPPORT	const	134217728	macho.zig:1276	verified	Allow LC_MIN_VERSION_MACOS and LC_BUILD_VERSION load commands with the platforms macOS, iOSMac, iOSSimulator, tvOSSimulator and watchOSSimulator.
+std.macho.MH_DYLIB_IN_CACHE	const	2147483648	macho.zig:1279	verified	Only for use on dylibs.
+std.macho.FAT_MAGIC	const	u32	macho.zig:1284	verified	the fat magic number
+std.macho.FAT_CIGAM	const	u32	macho.zig:1287	verified	NXSwapLong(FAT_MAGIC)
+std.macho.FAT_MAGIC_64	const	u32	macho.zig:1290	verified	the 64-bit fat magic number
+std.macho.FAT_CIGAM_64	const	u32	macho.zig:1293	verified	NXSwapLong(FAT_MAGIC_64)
+std.macho.SG_HIGHVM	const	1	macho.zig:1298	verified	Segment flags The file contents for this segment is for the high part of the VM space, the low part is zero filled (for stacks in core files).
+std.macho.SG_FVMLIB	const	2	macho.zig:1301	verified	This segment is the VM that is allocated by a fixed VM library, for overlap checking in the link editor.
+std.macho.SG_NORELOC	const	4	macho.zig:1304	verified	This segment has nothing that was relocated in it and nothing relocated to it, that is it maybe safely replaced without relocation.
+std.macho.SG_PROTECTED_VERSION_1	const	8	macho.zig:1307	verified	This segment is protected.
+std.macho.SG_READ_ONLY	const	16	macho.zig:1309	verified	This segment is made read-only after fixups
+std.macho.SECTION_TYPE	const	255	macho.zig:1316	verified	The flags field of a section structure is separated into two parts a section type and section attributes.
+std.macho.SECTION_ATTRIBUTES	const	4294967040	macho.zig:1319	verified	24 section attributes
+std.macho.S_REGULAR	const	0	macho.zig:1322	verified	regular section
+std.macho.S_ZEROFILL	const	1	macho.zig:1325	verified	zero fill on demand section
+std.macho.S_CSTRING_LITERALS	const	2	macho.zig:1328	verified	section with only literal C string
+std.macho.S_4BYTE_LITERALS	const	3	macho.zig:1331	verified	section with only 4 byte literals
+std.macho.S_8BYTE_LITERALS	const	4	macho.zig:1334	verified	section with only 8 byte literals
+std.macho.S_LITERAL_POINTERS	const	5	macho.zig:1337	verified	section with only pointers to
+std.macho.N_STAB	const	224	macho.zig:1340	verified	if any of these bits set, a symbolic debugging entry
+std.macho.N_PEXT	const	16	macho.zig:1343	verified	private external symbol bit
+std.macho.N_TYPE	const	14	macho.zig:1346	verified	mask for the type bits
+std.macho.N_EXT	const	1	macho.zig:1349	verified	external symbol bit, set for external symbols
+std.macho.N_UNDF	const	0	macho.zig:1352	verified	symbol is undefined
+std.macho.N_ABS	const	2	macho.zig:1355	verified	symbol is absolute
+std.macho.N_SECT	const	14	macho.zig:1358	verified	symbol is defined in the section number given in n_sect
+std.macho.N_PBUD	const	12	macho.zig:1362	verified	symbol is undefined and the image is using a prebound value for the symbol
+std.macho.N_INDR	const	10	macho.zig:1367	verified	symbol is defined to be the same as another symbol; the n_value field is an index into the string table specifying the name of the other symbol
+std.macho.N_GSYM	const	32	macho.zig:1370	verified	global symbol: name,,NO_SECT,type,0
+std.macho.N_FNAME	const	34	macho.zig:1373	verified	procedure name (f77 kludge): name,,NO_SECT,0,0
+std.macho.N_FUN	const	36	macho.zig:1376	verified	procedure: name,,n_sect,linenumber,address
+std.macho.N_STSYM	const	38	macho.zig:1379	verified	static symbol: name,,n_sect,type,address
+std.macho.N_LCSYM	const	40	macho.zig:1382	verified	.lcomm symbol: name,,n_sect,type,address
+std.macho.N_BNSYM	const	46	macho.zig:1385	verified	begin nsect sym: 0,,n_sect,0,address
+std.macho.N_AST	const	50	macho.zig:1388	verified	AST file path: name,,NO_SECT,0,0
+std.macho.N_OPT	const	60	macho.zig:1391	verified	emitted with gcc2_compiled and in gcc source
+std.macho.N_RSYM	const	64	macho.zig:1394	verified	register sym: name,,NO_SECT,type,register
+std.macho.N_SLINE	const	68	macho.zig:1397	verified	src line: 0,,n_sect,linenumber,address
+std.macho.N_ENSYM	const	78	macho.zig:1400	verified	end nsect sym: 0,,n_sect,0,address
+std.macho.N_SSYM	const	96	macho.zig:1403	verified	structure elt: name,,NO_SECT,type,struct_offset
+std.macho.N_SO	const	100	macho.zig:1406	verified	source file name: name,,n_sect,0,address
+std.macho.N_OSO	const	102	macho.zig:1409	verified	object file name: name,,0,0,st_mtime
+std.macho.N_LSYM	const	128	macho.zig:1412	verified	local sym: name,,NO_SECT,type,offset
+std.macho.N_BINCL	const	130	macho.zig:1415	verified	include file beginning: name,,NO_SECT,0,sum
+std.macho.N_SOL	const	132	macho.zig:1418	verified	#included file name: name,,n_sect,0,address
+std.macho.N_PARAMS	const	134	macho.zig:1421	verified	compiler parameters: name,,NO_SECT,0,0
+std.macho.N_VERSION	const	136	macho.zig:1424	verified	compiler version: name,,NO_SECT,0,0
+std.macho.N_OLEVEL	const	138	macho.zig:1427	verified	compiler -O level: name,,NO_SECT,0,0
+std.macho.N_PSYM	const	160	macho.zig:1430	verified	parameter: name,,NO_SECT,type,offset
+std.macho.N_EINCL	const	162	macho.zig:1433	verified	include file end: name,,NO_SECT,0,0
+std.macho.N_ENTRY	const	164	macho.zig:1436	verified	alternate entry: name,,n_sect,linenumber,address
+std.macho.N_LBRAC	const	192	macho.zig:1439	verified	left bracket: 0,,NO_SECT,nesting level,address
+std.macho.N_EXCL	const	194	macho.zig:1442	verified	deleted include file: name,,NO_SECT,0,sum
+std.macho.N_RBRAC	const	224	macho.zig:1445	verified	right bracket: 0,,NO_SECT,nesting level,address
+std.macho.N_BCOMM	const	226	macho.zig:1448	verified	begin common: name,,NO_SECT,0,0
+std.macho.N_ECOMM	const	228	macho.zig:1451	verified	end common: name,,n_sect,0,0
+std.macho.N_ECOML	const	232	macho.zig:1454	verified	end common (local name): 0,,n_sect,0,address
+std.macho.N_LENG	const	254	macho.zig:1457	verified	second stab entry with length information
+std.macho.S_NON_LAZY_SYMBOL_POINTERS	const	6	macho.zig:1471	verified	section with only non-lazy symbol pointers
+std.macho.S_LAZY_SYMBOL_POINTERS	const	7	macho.zig:1474	verified	section with only lazy symbol pointers
+std.macho.S_SYMBOL_STUBS	const	8	macho.zig:1477	verified	section with only symbol stubs, byte size of stub in the reserved2 field
+std.macho.S_MOD_INIT_FUNC_POINTERS	const	9	macho.zig:1480	verified	section with only function pointers for initialization
+std.macho.S_MOD_TERM_FUNC_POINTERS	const	10	macho.zig:1483	verified	section with only function pointers for termination
+std.macho.S_COALESCED	const	11	macho.zig:1486	verified	section contains symbols that are to be coalesced
+std.macho.S_GB_ZEROFILL	const	12	macho.zig:1489	verified	zero fill on demand section (that can be larger than 4 gigabytes)
+std.macho.S_INTERPOSING	const	13	macho.zig:1492	verified	section with only pairs of function pointers for interposing
+std.macho.S_16BYTE_LITERALS	const	14	macho.zig:1495	verified	section with only 16 byte literals
+std.macho.S_DTRACE_DOF	const	15	macho.zig:1498	verified	section contains DTrace Object Format
+std.macho.S_LAZY_DYLIB_SYMBOL_POINTERS	const	16	macho.zig:1501	verified	section with only lazy symbol pointers to lazy loaded dylibs
+std.macho.S_ATTR_DEBUG	const	33554432	macho.zig:1512	verified	a debug section
+std.macho.S_ATTR_PURE_INSTRUCTIONS	const	2147483648	macho.zig:1515	verified	section contains only true machine instructions
+std.macho.S_ATTR_NO_TOC	const	1073741824	macho.zig:1519	verified	section contains coalesced symbols that are not to be in a ranlib table of contents
+std.macho.S_ATTR_STRIP_STATIC_SYMS	const	536870912	macho.zig:1523	verified	ok to strip static symbols in this section in files with the MH_DYLDLINK flag
+std.macho.S_ATTR_NO_DEAD_STRIP	const	268435456	macho.zig:1526	verified	no dead stripping
+std.macho.S_ATTR_LIVE_SUPPORT	const	134217728	macho.zig:1529	verified	blocks are live if they reference live blocks
+std.macho.S_ATTR_SELF_MODIFYING_CODE	const	67108864	macho.zig:1532	verified	used with x86 code stubs written on by dyld
+std.macho.S_ATTR_SOME_INSTRUCTIONS	const	1024	macho.zig:1535	verified	section contains some machine instructions
+std.macho.S_ATTR_EXT_RELOC	const	512	macho.zig:1538	verified	section has external relocation entries
+std.macho.S_ATTR_LOC_RELOC	const	256	macho.zig:1541	verified	section has local relocation entries
+std.macho.S_THREAD_LOCAL_REGULAR	const	17	macho.zig:1544	verified	template of initial values for TLVs
+std.macho.S_THREAD_LOCAL_ZEROFILL	const	18	macho.zig:1547	verified	template of initial values for TLVs
+std.macho.S_THREAD_LOCAL_VARIABLES	const	19	macho.zig:1550	verified	TLV descriptors
+std.macho.S_THREAD_LOCAL_VARIABLE_POINTERS	const	20	macho.zig:1553	verified	pointers to TLV descriptors
+std.macho.S_THREAD_LOCAL_INIT_FUNCTION_POINTERS	const	21	macho.zig:1556	verified	functions to call to initialize TLV values
+std.macho.S_INIT_FUNC_OFFSETS	const	22	macho.zig:1559	verified	32-bit offsets to initializers
+std.macho.CPU_TYPE_X86_64	const	cpu_type_t	macho.zig:1562	verified	CPU type targeting 64-bit Intel-based Macs
+std.macho.CPU_TYPE_ARM64	const	cpu_type_t	macho.zig:1565	verified	CPU type targeting 64-bit ARM-based Macs
+std.macho.CPU_SUBTYPE_X86_64_ALL	const	cpu_subtype_t	macho.zig:1568	verified	All Intel-based Macs
+std.macho.CPU_SUBTYPE_ARM_ALL	const	cpu_subtype_t	macho.zig:1571	verified	All ARM-based Macs
+std.macho.REBASE_TYPE_POINTER	const	u8	macho.zig:1574	verified	
+std.macho.REBASE_TYPE_TEXT_ABSOLUTE32	const	u8	macho.zig:1575	verified	
+std.macho.REBASE_TYPE_TEXT_PCREL32	const	u8	macho.zig:1576	verified	
+std.macho.REBASE_OPCODE_MASK	const	u8	macho.zig:1578	verified	
+std.macho.REBASE_IMMEDIATE_MASK	const	u8	macho.zig:1579	verified	
+std.macho.REBASE_OPCODE_DONE	const	u8	macho.zig:1580	verified	
+std.macho.REBASE_OPCODE_SET_TYPE_IMM	const	u8	macho.zig:1581	verified	
+std.macho.REBASE_OPCODE_SET_SEGMENT_AND_OFFSET_ULEB	const	u8	macho.zig:1582	verified	
+std.macho.REBASE_OPCODE_ADD_ADDR_ULEB	const	u8	macho.zig:1583	verified	
+std.macho.REBASE_OPCODE_ADD_ADDR_IMM_SCALED	const	u8	macho.zig:1584	verified	
+std.macho.REBASE_OPCODE_DO_REBASE_IMM_TIMES	const	u8	macho.zig:1585	verified	
+std.macho.REBASE_OPCODE_DO_REBASE_ULEB_TIMES	const	u8	macho.zig:1586	verified	
+std.macho.REBASE_OPCODE_DO_REBASE_ADD_ADDR_ULEB	const	u8	macho.zig:1587	verified	
+std.macho.REBASE_OPCODE_DO_REBASE_ULEB_TIMES_SKIPPING_ULEB	const	u8	macho.zig:1588	verified	
+std.macho.BIND_TYPE_POINTER	const	u8	macho.zig:1591	verified	
+std.macho.BIND_TYPE_TEXT_ABSOLUTE32	const	u8	macho.zig:1592	verified	
+std.macho.BIND_TYPE_TEXT_PCREL32	const	u8	macho.zig:1593	verified	
+std.macho.BIND_SPECIAL_DYLIB_SELF	const	i8	macho.zig:1595	verified	
+std.macho.BIND_SPECIAL_DYLIB_MAIN_EXECUTABLE	const	i8	macho.zig:1596	verified	
+std.macho.BIND_SPECIAL_DYLIB_FLAT_LOOKUP	const	i8	macho.zig:1597	verified	
+std.macho.BIND_SYMBOL_FLAGS_WEAK_IMPORT	const	u8	macho.zig:1599	verified	
+std.macho.BIND_SYMBOL_FLAGS_NON_WEAK_DEFINITION	const	u8	macho.zig:1600	verified	
+std.macho.BIND_OPCODE_MASK	const	u8	macho.zig:1602	verified	
+std.macho.BIND_IMMEDIATE_MASK	const	u8	macho.zig:1603	verified	
+std.macho.BIND_OPCODE_DONE	const	u8	macho.zig:1604	verified	
+std.macho.BIND_OPCODE_SET_DYLIB_ORDINAL_IMM	const	u8	macho.zig:1605	verified	
+std.macho.BIND_OPCODE_SET_DYLIB_ORDINAL_ULEB	const	u8	macho.zig:1606	verified	
+std.macho.BIND_OPCODE_SET_DYLIB_SPECIAL_IMM	const	u8	macho.zig:1607	verified	
+std.macho.BIND_OPCODE_SET_SYMBOL_TRAILING_FLAGS_IMM	const	u8	macho.zig:1608	verified	
+std.macho.BIND_OPCODE_SET_TYPE_IMM	const	u8	macho.zig:1609	verified	
+std.macho.BIND_OPCODE_SET_ADDEND_SLEB	const	u8	macho.zig:1610	verified	
+std.macho.BIND_OPCODE_SET_SEGMENT_AND_OFFSET_ULEB	const	u8	macho.zig:1611	verified	
+std.macho.BIND_OPCODE_ADD_ADDR_ULEB	const	u8	macho.zig:1612	verified	
+std.macho.BIND_OPCODE_DO_BIND	const	u8	macho.zig:1613	verified	
+std.macho.BIND_OPCODE_DO_BIND_ADD_ADDR_ULEB	const	u8	macho.zig:1614	verified	
+std.macho.BIND_OPCODE_DO_BIND_ADD_ADDR_IMM_SCALED	const	u8	macho.zig:1615	verified	
+std.macho.BIND_OPCODE_DO_BIND_ULEB_TIMES_SKIPPING_ULEB	const	u8	macho.zig:1616	verified	
+std.macho.reloc_type_x86_64	enum	macho.reloc_type_x86_64	macho.zig:1618	verified	
+std.macho.reloc_type_x86_64.X86_64_RELOC_UNSIGNED	tag	0	macho.zig:1620	compiles here	for absolute addresses
+std.macho.reloc_type_x86_64.X86_64_RELOC_SIGNED	tag		macho.zig:1623	compiles here	for signed 32-bit displacement
+std.macho.reloc_type_x86_64.X86_64_RELOC_BRANCH	tag		macho.zig:1626	compiles here	a CALL/JMP instruction with 32-bit displacement
+std.macho.reloc_type_x86_64.X86_64_RELOC_GOT_LOAD	tag		macho.zig:1629	compiles here	a MOVQ load of a GOT entry
+std.macho.reloc_type_x86_64.X86_64_RELOC_GOT	tag		macho.zig:1632	compiles here	other GOT references
+std.macho.reloc_type_x86_64.X86_64_RELOC_SUBTRACTOR	tag		macho.zig:1635	compiles here	must be followed by a X86_64_RELOC_UNSIGNED
+std.macho.reloc_type_x86_64.X86_64_RELOC_SIGNED_1	tag		macho.zig:1638	compiles here	for signed 32-bit displacement with a -1 addend
+std.macho.reloc_type_x86_64.X86_64_RELOC_SIGNED_2	tag		macho.zig:1641	compiles here	for signed 32-bit displacement with a -2 addend
+std.macho.reloc_type_x86_64.X86_64_RELOC_SIGNED_4	tag		macho.zig:1644	compiles here	for signed 32-bit displacement with a -4 addend
+std.macho.reloc_type_x86_64.X86_64_RELOC_TLV	tag		macho.zig:1647	compiles here	for thread local variables
+std.macho.reloc_type_arm64	enum	macho.reloc_type_arm64	macho.zig:1650	verified	
+std.macho.reloc_type_arm64.ARM64_RELOC_UNSIGNED	tag	0	macho.zig:1652	compiles here	For pointers.
+std.macho.reloc_type_arm64.ARM64_RELOC_SUBTRACTOR	tag		macho.zig:1655	compiles here	Must be followed by a ARM64_RELOC_UNSIGNED.
+std.macho.reloc_type_arm64.ARM64_RELOC_BRANCH26	tag		macho.zig:1658	compiles here	A B/BL instruction with 26-bit displacement.
+std.macho.reloc_type_arm64.ARM64_RELOC_PAGE21	tag		macho.zig:1661	compiles here	Pc-rel distance to page of target.
+std.macho.reloc_type_arm64.ARM64_RELOC_PAGEOFF12	tag		macho.zig:1664	compiles here	Offset within page, scaled by r_length.
+std.macho.reloc_type_arm64.ARM64_RELOC_GOT_LOAD_PAGE21	tag		macho.zig:1667	compiles here	Pc-rel distance to page of GOT slot.
+std.macho.reloc_type_arm64.ARM64_RELOC_GOT_LOAD_PAGEOFF12	tag		macho.zig:1670	compiles here	Offset within page of GOT slot, scaled by r_length.
+std.macho.reloc_type_arm64.ARM64_RELOC_POINTER_TO_GOT	tag		macho.zig:1673	compiles here	For pointers to GOT slots.
+std.macho.reloc_type_arm64.ARM64_RELOC_TLVP_LOAD_PAGE21	tag		macho.zig:1676	compiles here	Pc-rel distance to page of TLVP slot.
+std.macho.reloc_type_arm64.ARM64_RELOC_TLVP_LOAD_PAGEOFF12	tag		macho.zig:1679	compiles here	Offset within page of TLVP slot, scaled by r_length.
+std.macho.reloc_type_arm64.ARM64_RELOC_ADDEND	tag		macho.zig:1682	compiles here	Must be followed by PAGE21 or PAGEOFF12.
+std.macho.REFERENCE_FLAG_UNDEFINED_NON_LAZY	const	u16	macho.zig:1686	verified	This symbol is a reference to an external non-lazy (data) symbol.
+std.macho.REFERENCE_FLAG_UNDEFINED_LAZY	const	u16	macho.zig:1689	verified	This symbol is a reference to an external lazy symbol—that is, to a function call.
+std.macho.REFERENCE_FLAG_DEFINED	const	u16	macho.zig:1692	verified	This symbol is defined in this module.
+std.macho.REFERENCE_FLAG_PRIVATE_DEFINED	const	u16	macho.zig:1695	verified	This symbol is defined in this module and is visible only to modules within this shared library.
+std.macho.REFERENCE_FLAG_PRIVATE_UNDEFINED_NON_LAZY	const	u16	macho.zig:1699	verified	This symbol is defined in another module in this file, is a non-lazy (data) symbol, and is visible only to modules within this shared library.
+std.macho.REFERENCE_FLAG_PRIVATE_UNDEFINED_LAZY	const	u16	macho.zig:1703	verified	This symbol is defined in another module in this file, is a lazy (function) symbol, and is visible only to modules within this shared library.
+std.macho.REFERENCED_DYNAMICALLY	const	u16	macho.zig:1708	verified	Must be set for any defined symbol that is referenced by dynamic-loader APIs (such as dlsym and NSLookupSymbolInImage) and not ordinary undefined symbol references.
+std.macho.N_NO_DEAD_STRIP	const	u16	macho.zig:1713	verified	The N_NO_DEAD_STRIP bit of the n_desc field only ever appears in a relocatable .o file (MH_OBJECT filetype).
+std.macho.N_DESC_DISCARDED	const	u16	macho.zig:1716	verified	Used by the dynamic linker at runtime.
+std.macho.N_WEAK_REF	const	u16	macho.zig:1721	verified	Indicates that this symbol is a weak reference.
+std.macho.N_WEAK_DEF	const	u16	macho.zig:1726	verified	Indicates that this symbol is a weak definition.
+std.macho.N_SYMBOL_RESOLVER	const	u16	macho.zig:1732	verified	The N_SYMBOL_RESOLVER bit of the n_desc field indicates that the that the function is actually a resolver function and should be called to get the address of the real function to use.
+std.macho.EXPORT_SYMBOL_FLAGS_KIND_MASK	const	u8	macho.zig:1735	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_KIND_REGULAR	const	u8	macho.zig:1736	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_KIND_THREAD_LOCAL	const	u8	macho.zig:1737	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_KIND_ABSOLUTE	const	u8	macho.zig:1738	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_WEAK_DEFINITION	const	u8	macho.zig:1739	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_REEXPORT	const	u8	macho.zig:1740	verified	
+std.macho.EXPORT_SYMBOL_FLAGS_STUB_AND_RESOLVER	const	u8	macho.zig:1741	verified	
+std.macho.INDIRECT_SYMBOL_LOCAL	const	u32	macho.zig:1748	verified	
+std.macho.INDIRECT_SYMBOL_ABS	const	u32	macho.zig:1749	verified	
+std.macho.CSMAGIC_REQUIREMENT	const	u32	macho.zig:1755	verified	Single Requirement blob
+std.macho.CSMAGIC_REQUIREMENTS	const	u32	macho.zig:1757	verified	Requirements vector (internal requirements)
+std.macho.CSMAGIC_CODEDIRECTORY	const	u32	macho.zig:1759	verified	CodeDirectory blob
+std.macho.CSMAGIC_EMBEDDED_SIGNATURE	const	u32	macho.zig:1761	verified	embedded form of signature data
+std.macho.CSMAGIC_EMBEDDED_SIGNATURE_OLD	const	u32	macho.zig:1763	verified	XXX
+std.macho.CSMAGIC_EMBEDDED_ENTITLEMENTS	const	u32	macho.zig:1765	verified	Embedded entitlements
+std.macho.CSMAGIC_EMBEDDED_DER_ENTITLEMENTS	const	u32	macho.zig:1767	verified	Embedded DER encoded entitlements
+std.macho.CSMAGIC_DETACHED_SIGNATURE	const	u32	macho.zig:1769	verified	Multi-arch collection of embedded signatures
+std.macho.CSMAGIC_BLOBWRAPPER	const	u32	macho.zig:1771	verified	CMS Signature, among other things
+std.macho.CS_SUPPORTSSCATTER	const	u32	macho.zig:1773	verified	
+std.macho.CS_SUPPORTSTEAMID	const	u32	macho.zig:1774	verified	
+std.macho.CS_SUPPORTSCODELIMIT64	const	u32	macho.zig:1775	verified	
+std.macho.CS_SUPPORTSEXECSEG	const	u32	macho.zig:1776	verified	
+std.macho.CSSLOT_CODEDIRECTORY	const	u32	macho.zig:1779	verified	Slot index for CodeDirectory
+std.macho.CSSLOT_INFOSLOT	const	u32	macho.zig:1780	verified	
+std.macho.CSSLOT_REQUIREMENTS	const	u32	macho.zig:1781	verified	
+std.macho.CSSLOT_RESOURCEDIR	const	u32	macho.zig:1782	verified	
+std.macho.CSSLOT_APPLICATION	const	u32	macho.zig:1783	verified	
+std.macho.CSSLOT_ENTITLEMENTS	const	u32	macho.zig:1784	verified	
+std.macho.CSSLOT_DER_ENTITLEMENTS	const	u32	macho.zig:1785	verified	
+std.macho.CSSLOT_ALTERNATE_CODEDIRECTORIES	const	u32	macho.zig:1788	verified	first alternate CodeDirectory, if any
+std.macho.CSSLOT_ALTERNATE_CODEDIRECTORY_MAX	const	u32	macho.zig:1790	verified	Max number of alternate CD slots
+std.macho.CSSLOT_ALTERNATE_CODEDIRECTORY_LIMIT	const	u32	macho.zig:1792	verified	One past the last
+std.macho.CSSLOT_SIGNATURESLOT	const	u32	macho.zig:1795	verified	CMS Signature
+std.macho.CSSLOT_IDENTIFICATIONSLOT	const	u32	macho.zig:1796	verified	
+std.macho.CSSLOT_TICKETSLOT	const	u32	macho.zig:1797	verified	
+std.macho.CSTYPE_INDEX_REQUIREMENTS	const	u32	macho.zig:1800	verified	Compat with amfi
+std.macho.CSTYPE_INDEX_ENTITLEMENTS	const	u32	macho.zig:1802	verified	Compat with amfi
+std.macho.CS_HASHTYPE_SHA1	const	u8	macho.zig:1804	verified	
+std.macho.CS_HASHTYPE_SHA256	const	u8	macho.zig:1805	verified	
+std.macho.CS_HASHTYPE_SHA256_TRUNCATED	const	u8	macho.zig:1806	verified	
+std.macho.CS_HASHTYPE_SHA384	const	u8	macho.zig:1807	verified	
+std.macho.CS_SHA1_LEN	const	u32	macho.zig:1809	verified	
+std.macho.CS_SHA256_LEN	const	u32	macho.zig:1810	verified	
+std.macho.CS_SHA256_TRUNCATED_LEN	const	u32	macho.zig:1811	verified	
+std.macho.CS_CDHASH_LEN	const	u32	macho.zig:1814	verified	Always - larger hashes are truncated
+std.macho.CS_HASH_MAX_SIZE	const	u32	macho.zig:1816	verified	Max size of the hash we'll support
+std.macho.CS_SIGNER_TYPE_UNKNOWN	const	u32	macho.zig:1818	verified	
+std.macho.CS_SIGNER_TYPE_LEGACYVPN	const	u32	macho.zig:1819	verified	
+std.macho.CS_SIGNER_TYPE_MAC_APP_STORE	const	u32	macho.zig:1820	verified	
+std.macho.CS_ADHOC	const	u32	macho.zig:1822	verified	
+std.macho.CS_LINKER_SIGNED	const	u32	macho.zig:1823	verified	
+std.macho.CS_EXECSEG_MAIN_BINARY	const	u32	macho.zig:1825	verified	
+std.macho.CodeDirectory	struct	macho.CodeDirectory	macho.zig:1828	verified	This CodeDirectory is tailored specifically at version 0x20400.
+std.macho.CodeDirectory.magic	field	u32	macho.zig:1830	verified	Magic number (CSMAGIC_CODEDIRECTORY)
+std.macho.CodeDirectory.length	field	u32	macho.zig:1833	verified	Total length of CodeDirectory blob
+std.macho.CodeDirectory.version	field	u32	macho.zig:1836	verified	Compatibility version
+std.macho.CodeDirectory.flags	field	u32	macho.zig:1839	verified	Setup and mode flags
+std.macho.CodeDirectory.hashOffset	field	u32	macho.zig:1842	verified	Offset of hash slot element at index zero
+std.macho.CodeDirectory.identOffset	field	u32	macho.zig:1845	verified	Offset of identifier string
+std.macho.CodeDirectory.nSpecialSlots	field	u32	macho.zig:1848	verified	Number of special hash slots
+std.macho.CodeDirectory.nCodeSlots	field	u32	macho.zig:1851	verified	Number of ordinary (code) hash slots
+std.macho.CodeDirectory.codeLimit	field	u32	macho.zig:1854	verified	Limit to main image signature range
+std.macho.CodeDirectory.hashSize	field	u8	macho.zig:1857	verified	Size of each hash in bytes
+std.macho.CodeDirectory.hashType	field	u8	macho.zig:1860	verified	Type of hash (cdHashType* constants)
+std.macho.CodeDirectory.platform	field	u8	macho.zig:1863	verified	Platform identifier; zero if not platform binary
+std.macho.CodeDirectory.pageSize	field	u8	macho.zig:1866	verified	log2(page size in bytes); 0 => infinite
+std.macho.CodeDirectory.spare2	field	u32	macho.zig:1869	verified	Unused (must be zero)
+std.macho.CodeDirectory.scatterOffset	field	u32	macho.zig:1872	verified	
+std.macho.CodeDirectory.teamOffset	field	u32	macho.zig:1875	verified	
+std.macho.CodeDirectory.spare3	field	u32	macho.zig:1878	verified	
+std.macho.CodeDirectory.codeLimit64	field	u64	macho.zig:1881	verified	
+std.macho.CodeDirectory.execSegBase	field	u64	macho.zig:1884	verified	Offset of executable segment
+std.macho.CodeDirectory.execSegLimit	field	u64	macho.zig:1887	verified	Limit of executable segment
+std.macho.CodeDirectory.execSegFlags	field	u64	macho.zig:1890	verified	Executable segment flags
+std.macho.BlobIndex	struct	macho.BlobIndex	macho.zig:1894	verified	Structure of an embedded-signature SuperBlob
+std.macho.BlobIndex.type	field	u32	macho.zig:1896	compiles here	Type of entry
+std.macho.BlobIndex.offset	field	u32	macho.zig:1899	verified	Offset of entry
+std.macho.SuperBlob	struct	macho.SuperBlob	macho.zig:1904	verified	This structure is followed by GenericBlobs in no particular order as indicated by offsets in index
+std.macho.SuperBlob.magic	field	u32	macho.zig:1906	verified	Magic number
+std.macho.SuperBlob.length	field	u32	macho.zig:1909	verified	Total length of SuperBlob
+std.macho.SuperBlob.count	field	u32	macho.zig:1912	verified	Number of index BlobIndex entries following this struct
+std.macho.GenericBlob	struct	macho.GenericBlob	macho.zig:1915	verified	
+std.macho.GenericBlob.magic	field	u32	macho.zig:1917	verified	Magic number
+std.macho.GenericBlob.length	field	u32	macho.zig:1920	verified	Total length of blob
+std.macho.data_in_code_entry	struct	macho.data_in_code_entry	macho.zig:1926	verified	The LC_DATA_IN_CODE load commands uses a linkedit_data_command to point to an array of data_in_code_entry entries.
+std.macho.data_in_code_entry.offset	field	u32	macho.zig:1928	verified	From mach_header to start of data range.
+std.macho.data_in_code_entry.length	field	u16	macho.zig:1930	verified	Number of bytes in data range.
+std.macho.data_in_code_entry.kind	field	u16	macho.zig:1932	verified	A DICE_KIND value.
+std.macho.LoadCommandIterator	struct	macho.LoadCommandIterator	macho.zig:1935	verified	
+std.macho.LoadCommandIterator.next_index	field	usize	macho.zig:1936	verified	
+std.macho.LoadCommandIterator.ncmds	field	usize	macho.zig:1937	verified	
+std.macho.LoadCommandIterator.r	field	std.Io.Reader	macho.zig:1938	verified	
+std.macho.LoadCommandIterator.LoadCommand	struct	macho.LoadCommandIterator.LoadCommand	macho.zig:1940	verified	
+std.macho.LoadCommandIterator.LoadCommand.hdr	field	load_command	macho.zig:1941	verified	
+std.macho.LoadCommandIterator.LoadCommand.data	field	[]const u8	macho.zig:1942	verified	
+std.macho.LoadCommandIterator.LoadCommand.cast	fn	fn cast(lc: LoadCommand, comptime Cmd: type) ?Cmd	macho.zig:1944	verified	
+std.macho.LoadCommandIterator.LoadCommand.getSections	fn	fn getSections(lc: LoadCommand) []align(1) const section_64	macho.zig:1954	verified	Asserts LoadCommand is of type segment_command_64.
+std.macho.LoadCommandIterator.LoadCommand.getDylibPathName	fn	fn getDylibPathName(lc: LoadCommand) []const u8	macho.zig:1961	verified	Asserts LoadCommand is of type dylib_command.
+std.macho.LoadCommandIterator.LoadCommand.getRpathPathName	fn	fn getRpathPathName(lc: LoadCommand) []const u8	macho.zig:1967	verified	Asserts LoadCommand is of type rpath_command.
+std.macho.LoadCommandIterator.LoadCommand.getBuildVersionTools	fn	fn getBuildVersionTools(lc: LoadCommand) []align(1) const build_tool_version	macho.zig:1974	verified	Asserts LoadCommand is of type build_version_command.
+std.macho.LoadCommandIterator.next	fn	fn next(it: *LoadCommandIterator) error{InvalidMachO}!?LoadCommand	macho.zig:1981	verified	
+std.macho.LoadCommandIterator.init	fn	fn init(hdr: *const mach_header_64, cmds_buf_overlong: []const u8) error{InvalidMachO}!LoadCommandIterator	macho.zig:1997	verified	
+std.macho.compact_unwind_encoding_t	alias	= u32	macho.zig:2009	verified	
+std.macho.compact_unwind_entry	struct	macho.compact_unwind_entry	macho.zig:2013	verified	
+std.macho.compact_unwind_entry.rangeStart	field	u64	macho.zig:2014	verified	
+std.macho.compact_unwind_entry.rangeLength	field	u32	macho.zig:2015	verified	
+std.macho.compact_unwind_entry.compactUnwindEncoding	field	u32	macho.zig:2016	verified	
+std.macho.compact_unwind_entry.personalityFunction	field	u64	macho.zig:2017	verified	
+std.macho.compact_unwind_entry.lsda	field	u64	macho.zig:2018	verified	
+std.macho.UNWIND_SECTION_VERSION	const	1	macho.zig:2026	verified	
+std.macho.unwind_info_section_header	struct	macho.unwind_info_section_header	macho.zig:2028	verified	
+std.macho.unwind_info_section_header.version	field	u32	macho.zig:2030	verified	UNWIND_SECTION_VERSION
+std.macho.unwind_info_section_header.commonEncodingsArraySectionOffset	field	u32	macho.zig:2031	verified	
+std.macho.unwind_info_section_header.commonEncodingsArrayCount	field	u32	macho.zig:2032	verified	
+std.macho.unwind_info_section_header.personalityArraySectionOffset	field	u32	macho.zig:2033	verified	
+std.macho.unwind_info_section_header.personalityArrayCount	field	u32	macho.zig:2034	verified	
+std.macho.unwind_info_section_header.indexSectionOffset	field	u32	macho.zig:2035	verified	
+std.macho.unwind_info_section_header.indexCount	field	u32	macho.zig:2036	verified	
+std.macho.unwind_info_section_header_index_entry	struct	macho.unwind_info_section_header_index_entry	macho.zig:2043	verified	
+std.macho.unwind_info_section_header_index_entry.functionOffset	field	u32	macho.zig:2044	verified	
+std.macho.unwind_info_section_header_index_entry.secondLevelPagesSectionOffset	field	u32	macho.zig:2047	verified	section offset to start of regular or compress page
+std.macho.unwind_info_section_header_index_entry.lsdaIndexArraySectionOffset	field	u32	macho.zig:2050	verified	section offset to start of lsda_index array for this range
+std.macho.unwind_info_section_header_lsda_index_entry	struct	macho.unwind_info_section_header_lsda_index_entry	macho.zig:2053	verified	
+std.macho.unwind_info_section_header_lsda_index_entry.functionOffset	field	u32	macho.zig:2054	verified	
+std.macho.unwind_info_section_header_lsda_index_entry.lsdaOffset	field	u32	macho.zig:2055	verified	
+std.macho.unwind_info_regular_second_level_entry	struct	macho.unwind_info_regular_second_level_entry	macho.zig:2063	verified	
+std.macho.unwind_info_regular_second_level_entry.functionOffset	field	u32	macho.zig:2064	verified	
+std.macho.unwind_info_regular_second_level_entry.encoding	field	compact_unwind_encoding_t	macho.zig:2065	verified	
+std.macho.UNWIND_SECOND_LEVEL	enum	macho.UNWIND_SECOND_LEVEL	macho.zig:2068	verified	
+std.macho.UNWIND_SECOND_LEVEL.REGULAR	tag	2	macho.zig:2069	compiles here	
+std.macho.UNWIND_SECOND_LEVEL.COMPRESSED	tag	3	macho.zig:2070	compiles here	
+std.macho.UNWIND_SECOND_LEVEL._	tag		macho.zig:2071	compiles here	
+std.macho.unwind_info_regular_second_level_page_header	struct	macho.unwind_info_regular_second_level_page_header	macho.zig:2074	verified	
+std.macho.unwind_info_regular_second_level_page_header.kind	field	UNWIND_SECOND_LEVEL	macho.zig:2076	verified	UNWIND_SECOND_LEVEL_REGULAR
+std.macho.unwind_info_regular_second_level_page_header.entryPageOffset	field	u16	macho.zig:2078	verified	
+std.macho.unwind_info_regular_second_level_page_header.entryCount	field	u16	macho.zig:2079	verified	
+std.macho.unwind_info_compressed_second_level_page_header	struct	macho.unwind_info_compressed_second_level_page_header	macho.zig:2083	verified	
+std.macho.unwind_info_compressed_second_level_page_header.kind	field	UNWIND_SECOND_LEVEL	macho.zig:2085	verified	UNWIND_SECOND_LEVEL_COMPRESSED
+std.macho.unwind_info_compressed_second_level_page_header.entryPageOffset	field	u16	macho.zig:2087	verified	
+std.macho.unwind_info_compressed_second_level_page_header.entryCount	field	u16	macho.zig:2088	verified	
+std.macho.unwind_info_compressed_second_level_page_header.encodingsPageOffset	field	u16	macho.zig:2089	verified	
+std.macho.unwind_info_compressed_second_level_page_header.encodingsCount	field	u16	macho.zig:2090	verified	
+std.macho.UnwindInfoCompressedEntry	struct	macho.UnwindInfoCompressedEntry	macho.zig:2095	verified	
+std.macho.UnwindInfoCompressedEntry.funcOffset	field	u24	macho.zig:2096	verified	
+std.macho.UnwindInfoCompressedEntry.encodingIndex	field	u8	macho.zig:2097	verified	
+std.macho.UNWIND_IS_NOT_FUNCTION_START	const	u32	macho.zig:2100	verified	
+std.macho.UNWIND_HAS_LSDA	const	u32	macho.zig:2101	verified	
+std.macho.UNWIND_PERSONALITY_MASK	const	u32	macho.zig:2102	verified	
+std.macho.UNWIND_X86_64_MODE_MASK	const	u32	macho.zig:2105	verified	
+std.macho.UNWIND_X86_64_MODE	enum	macho.UNWIND_X86_64_MODE	macho.zig:2106	verified	
+std.macho.UNWIND_X86_64_MODE.OLD	tag	0	macho.zig:2107	compiles here	
+std.macho.UNWIND_X86_64_MODE.RBP_FRAME	tag	1	macho.zig:2108	compiles here	
+std.macho.UNWIND_X86_64_MODE.STACK_IMMD	tag	2	macho.zig:2109	compiles here	
+std.macho.UNWIND_X86_64_MODE.STACK_IND	tag	3	macho.zig:2110	compiles here	
+std.macho.UNWIND_X86_64_MODE.DWARF	tag	4	macho.zig:2111	compiles here	
+std.macho.UNWIND_X86_64_RBP_FRAME_REGISTERS	const	u32	macho.zig:2113	verified	
+std.macho.UNWIND_X86_64_RBP_FRAME_OFFSET	const	u32	macho.zig:2114	verified	
+std.macho.UNWIND_X86_64_FRAMELESS_STACK_SIZE	const	u32	macho.zig:2116	verified	
+std.macho.UNWIND_X86_64_FRAMELESS_STACK_ADJUST	const	u32	macho.zig:2117	verified	
+std.macho.UNWIND_X86_64_FRAMELESS_STACK_REG_COUNT	const	u32	macho.zig:2118	verified	
+std.macho.UNWIND_X86_64_FRAMELESS_STACK_REG_PERMUTATION	const	u32	macho.zig:2119	verified	
+std.macho.UNWIND_X86_64_DWARF_SECTION_OFFSET	const	u32	macho.zig:2121	verified	
+std.macho.UNWIND_X86_64_REG	enum	macho.UNWIND_X86_64_REG	macho.zig:2123	verified	
+std.macho.UNWIND_X86_64_REG.NONE	tag	0	macho.zig:2124	compiles here	
+std.macho.UNWIND_X86_64_REG.RBX	tag	1	macho.zig:2125	compiles here	
+std.macho.UNWIND_X86_64_REG.R12	tag	2	macho.zig:2126	compiles here	
+std.macho.UNWIND_X86_64_REG.R13	tag	3	macho.zig:2127	compiles here	
+std.macho.UNWIND_X86_64_REG.R14	tag	4	macho.zig:2128	compiles here	
+std.macho.UNWIND_X86_64_REG.R15	tag	5	macho.zig:2129	compiles here	
+std.macho.UNWIND_X86_64_REG.RBP	tag	6	macho.zig:2130	compiles here	
+std.macho.UNWIND_ARM64_MODE_MASK	const	u32	macho.zig:2134	verified	
+std.macho.UNWIND_ARM64_MODE	enum	macho.UNWIND_ARM64_MODE	macho.zig:2135	verified	
+std.macho.UNWIND_ARM64_MODE.OLD	tag	0	macho.zig:2136	compiles here	
+std.macho.UNWIND_ARM64_MODE.FRAMELESS	tag	2	macho.zig:2137	compiles here	
+std.macho.UNWIND_ARM64_MODE.DWARF	tag	3	macho.zig:2138	compiles here	
+std.macho.UNWIND_ARM64_MODE.FRAME	tag	4	macho.zig:2139	compiles here	
+std.macho.UNWIND_ARM64_MODE.FRAME_PAUTH_LR	tag	5	macho.zig:2140	compiles here	
+std.macho.UNWIND_ARM64_FRAME_X19_X20_PAIR	const	u32	macho.zig:2143	verified	
+std.macho.UNWIND_ARM64_FRAME_X21_X22_PAIR	const	u32	macho.zig:2144	verified	
+std.macho.UNWIND_ARM64_FRAME_X23_X24_PAIR	const	u32	macho.zig:2145	verified	
+std.macho.UNWIND_ARM64_FRAME_X25_X26_PAIR	const	u32	macho.zig:2146	verified	
+std.macho.UNWIND_ARM64_FRAME_X27_X28_PAIR	const	u32	macho.zig:2147	verified	
+std.macho.UNWIND_ARM64_FRAME_D8_D9_PAIR	const	u32	macho.zig:2148	verified	
+std.macho.UNWIND_ARM64_FRAME_D10_D11_PAIR	const	u32	macho.zig:2149	verified	
+std.macho.UNWIND_ARM64_FRAME_D12_D13_PAIR	const	u32	macho.zig:2150	verified	
+std.macho.UNWIND_ARM64_FRAME_D14_D15_PAIR	const	u32	macho.zig:2151	verified	
+std.macho.UNWIND_ARM64_FRAMELESS_STACK_SIZE_MASK	const	u32	macho.zig:2153	verified	
+std.macho.UNWIND_ARM64_DWARF_SECTION_OFFSET	const	u32	macho.zig:2154	verified	
+std.macho.CompactUnwindEncoding	struct	macho.CompactUnwindEncoding	macho.zig:2156	verified	
+std.macho.CompactUnwindEncoding.value	field	packed union { x86_64: packed union { frame: packed struct(u24) { reg4: u3, reg3: u3, reg2: u3, reg1: u3, reg0: u3, unused: u1 = 0, frame_offset: u8, }, frameless: packed struct(u24) { stack_reg_permutation: u10, stack_reg_count: u3, stack: packed union { direct: packed struct(u11) { _: u3, stack_size: u8, }, indirect: packed struct(u11) { stack_adjust: u3, sub_offset: u8, }, }, }, dwarf: u24, }, arm64: packed union { frame: packed struct(u24) { x_reg_pairs: packed struct(u5) { x19_x20: u1, x21_x22: u1, x23_x24: u1, x25_x26: u1, x27_x28: u1, }, unused: u3 = 0, d_reg_pairs: packed struct(u4) { d8_d9: u1, d10_d11: u1, d12_d13: u1, d14_d15: u1, }, _: u12, }, frameless: packed struct(u24) { _: u12 = 0, stack_size: u12, }, dwarf: u24, }, }	macho.zig:2157	verified	
+std.macho.CompactUnwindEncoding.value.x86_64	field	packed union { frame: packed struct(u24) { reg4: u3, reg3: u3, reg2: u3, reg1: u3, reg0: u3, unused: u1 = 0, frame_offset: u8, }, frameless: packed struct(u24) { stack_reg_permutation: u10, stack_reg_count: u3, stack: packed union { direct: packed struct(u11) { _: u3, stack_size: u8, }, indirect: packed struct(u11) { stack_adjust: u3, sub_offset: u8, }, }, }, dwarf: u24, }	macho.zig:2158	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame	field	packed struct(u24) { reg4: u3, reg3: u3, reg2: u3, reg1: u3, reg0: u3, unused: u1 = 0, frame_offset: u8, }	macho.zig:2159	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.reg4	field	u3	macho.zig:2160	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.reg3	field	u3	macho.zig:2161	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.reg2	field	u3	macho.zig:2162	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.reg1	field	u3	macho.zig:2163	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.reg0	field	u3	macho.zig:2164	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.unused	field	u1	macho.zig:2165	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frame.frame_offset	field	u8	macho.zig:2166	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless	field	packed struct(u24) { stack_reg_permutation: u10, stack_reg_count: u3, stack: packed union { direct: packed struct(u11) { _: u3, stack_size: u8, }, indirect: packed struct(u11) { stack_adjust: u3, sub_offset: u8, }, }, }	macho.zig:2168	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack_reg_permutation	field	u10	macho.zig:2169	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack_reg_count	field	u3	macho.zig:2170	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack	field	packed union { direct: packed struct(u11) { _: u3, stack_size: u8, }, indirect: packed struct(u11) { stack_adjust: u3, sub_offset: u8, }, }	macho.zig:2171	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.direct	field	packed struct(u11) { _: u3, stack_size: u8, }	macho.zig:2172	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.direct._	field	u3	macho.zig:2173	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.direct.stack_size	field	u8	macho.zig:2174	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.indirect	field	packed struct(u11) { stack_adjust: u3, sub_offset: u8, }	macho.zig:2176	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.indirect.stack_adjust	field	u3	macho.zig:2177	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.frameless.stack.indirect.sub_offset	field	u8	macho.zig:2178	unchecked here	
+std.macho.CompactUnwindEncoding.value.x86_64.dwarf	field	u24	macho.zig:2182	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64	field	packed union { frame: packed struct(u24) { x_reg_pairs: packed struct(u5) { x19_x20: u1, x21_x22: u1, x23_x24: u1, x25_x26: u1, x27_x28: u1, }, unused: u3 = 0, d_reg_pairs: packed struct(u4) { d8_d9: u1, d10_d11: u1, d12_d13: u1, d14_d15: u1, }, _: u12, }, frameless: packed struct(u24) { _: u12 = 0, stack_size: u12, }, dwarf: u24, }	macho.zig:2184	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame	field	packed struct(u24) { x_reg_pairs: packed struct(u5) { x19_x20: u1, x21_x22: u1, x23_x24: u1, x25_x26: u1, x27_x28: u1, }, unused: u3 = 0, d_reg_pairs: packed struct(u4) { d8_d9: u1, d10_d11: u1, d12_d13: u1, d14_d15: u1, }, _: u12, }	macho.zig:2185	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs	field	packed struct(u5) { x19_x20: u1, x21_x22: u1, x23_x24: u1, x25_x26: u1, x27_x28: u1, }	macho.zig:2186	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs.x19_x20	field	u1	macho.zig:2187	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs.x21_x22	field	u1	macho.zig:2188	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs.x23_x24	field	u1	macho.zig:2189	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs.x25_x26	field	u1	macho.zig:2190	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.x_reg_pairs.x27_x28	field	u1	macho.zig:2191	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.unused	field	u3	macho.zig:2193	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.d_reg_pairs	field	packed struct(u4) { d8_d9: u1, d10_d11: u1, d12_d13: u1, d14_d15: u1, }	macho.zig:2194	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.d_reg_pairs.d8_d9	field	u1	macho.zig:2195	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.d_reg_pairs.d10_d11	field	u1	macho.zig:2196	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.d_reg_pairs.d12_d13	field	u1	macho.zig:2197	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame.d_reg_pairs.d14_d15	field	u1	macho.zig:2198	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frame._	field	u12	macho.zig:2200	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frameless	field	packed struct(u24) { _: u12 = 0, stack_size: u12, }	macho.zig:2202	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frameless._	field	u12	macho.zig:2203	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.frameless.stack_size	field	u12	macho.zig:2204	unchecked here	
+std.macho.CompactUnwindEncoding.value.arm64.dwarf	field	u24	macho.zig:2206	unchecked here	
+std.macho.CompactUnwindEncoding.mode	field	packed union { x86_64: UNWIND_X86_64_MODE, arm64: UNWIND_ARM64_MODE, }	macho.zig:2209	verified	
+std.macho.CompactUnwindEncoding.mode.x86_64	field	UNWIND_X86_64_MODE	macho.zig:2210	unchecked here	
+std.macho.CompactUnwindEncoding.mode.arm64	field	UNWIND_ARM64_MODE	macho.zig:2211	unchecked here	
+std.macho.CompactUnwindEncoding.personality_index	field	u2	macho.zig:2213	verified	
+std.macho.CompactUnwindEncoding.has_lsda	field	u1	macho.zig:2214	verified	
+std.macho.CompactUnwindEncoding.start	field	u1	macho.zig:2215	verified	
+std.macho.ARMAG	const	*const [8:0]u8	macho.zig:2222	verified	String that begins an archive file.
+std.macho.ARFMAG	const	*const [2:0]u8	macho.zig:2224	verified	String in ar_fmag at the end of each header.
+std.macho.BlobIndex.@"type"	resolved	u32		verified	

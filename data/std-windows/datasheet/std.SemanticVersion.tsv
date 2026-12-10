@@ -1,0 +1,15 @@
+path	kind	signature	source	status	summary
+std.SemanticVersion	ns	SemanticVersion	std.zig:27	verified	A software version formatted according to the Semantic Versioning 2.0.0 specification.
+std.SemanticVersion.major	field	usize	SemanticVersion.zig:8	verified	
+std.SemanticVersion.minor	field	usize	SemanticVersion.zig:9	verified	
+std.SemanticVersion.patch	field	usize	SemanticVersion.zig:10	verified	
+std.SemanticVersion.pre	field	?[]const u8	SemanticVersion.zig:11	verified	
+std.SemanticVersion.build	field	?[]const u8	SemanticVersion.zig:12	verified	
+std.SemanticVersion.Range	struct	SemanticVersion.Range	SemanticVersion.zig:14	verified	
+std.SemanticVersion.Range.min	field	Version	SemanticVersion.zig:15	verified	
+std.SemanticVersion.Range.max	field	Version	SemanticVersion.zig:16	verified	
+std.SemanticVersion.Range.includesVersion	fn	fn includesVersion(self: Range, ver: Version) bool	SemanticVersion.zig:18	verified	
+std.SemanticVersion.Range.isAtLeast	fn	fn isAtLeast(self: Range, ver: Version) ?bool	SemanticVersion.zig:26	verified	Checks if system is guaranteed to be at least `version` or older than `version`.
+std.SemanticVersion.order	fn	fn order(lhs: Version, rhs: Version) std.math.Order	SemanticVersion.zig:33	verified	
+std.SemanticVersion.parse	fn	fn parse(text: []const u8) !Version	SemanticVersion.zig:85	verified	
+std.SemanticVersion.format	fn	fn format(self: Version, w: *std.Io.Writer) std.Io.Writer.Error!void	SemanticVersion.zig:153	verified	

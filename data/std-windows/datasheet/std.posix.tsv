@@ -1,0 +1,483 @@
+path	kind	signature	source	status	summary
+std.posix	ns	posix	std.zig:99	verified	POSIX API layer.
+std.posix.system	const	if (use_libc) std.c else switch (native_os) { .linux => linux, .plan9 => std.os.plan9, .psp => struct { pub const fd_t = i32; pub const pid_t = void; pub const …	posix.zig:36	unchecked here	A libc-compatible API layer.
+std.posix.system.[then]	alias	= std.c	posix.zig:37	unchecked here	
+std.posix.system.[else]	const	switch (native_os) { .linux => linux, .plan9 => std.os.plan9, .psp => struct { pub const fd_t = i32; pub const pid_t = void; pub const pollfd = void; pub const …	posix.zig:38	unchecked here	
+std.posix.system.[else].[linux]	alias	= std.posix.linux	posix.zig:39	unchecked here	
+std.posix.system.[else].[plan9]	alias	= std.os.plan9	posix.zig:40	unchecked here	
+std.posix.system.[else].[psp]	struct		posix.zig:41	unchecked here	
+std.posix.system.[else].[psp].fd_t	alias	= i32	posix.zig:42	unchecked here	
+std.posix.system.[else].[psp].pid_t	alias	= void	posix.zig:43	unchecked here	
+std.posix.system.[else].[psp].pollfd	alias	= void	posix.zig:44	unchecked here	
+std.posix.system.[else].[psp].uid_t	alias	= void	posix.zig:45	unchecked here	
+std.posix.system.[else].[psp].gid_t	alias	= void	posix.zig:46	unchecked here	
+std.posix.system.[else].[psp].mode_t	alias	= u32	posix.zig:47	unchecked here	
+std.posix.system.[else].[psp].nlink_t	alias	= u32	posix.zig:48	unchecked here	
+std.posix.system.[else].[psp].blksize_t	alias	= u32	posix.zig:49	unchecked here	
+std.posix.system.[else].[psp].ino_t	alias	= u64	posix.zig:50	unchecked here	
+std.posix.system.[else].[psp].IFNAMESIZE	const	{}	posix.zig:51	unchecked here	
+std.posix.system.[else].[psp].SIG	alias	= void	posix.zig:52	unchecked here	
+std.posix.system.[else].[psp].cmsghdr	alias	= void	posix.zig:53	unchecked here	
+std.posix.system.[else].[psp].cmsg_align	const	{}	posix.zig:54	unchecked here	
+std.posix.system.[else].[psp].NAME_MAX	const	255	posix.zig:57	unchecked here	
+std.posix.system.[else].[else]	struct		posix.zig:59	unchecked here	
+std.posix.system.[else].[else].pid_t	alias	= void	posix.zig:60	unchecked here	
+std.posix.system.[else].[else].pollfd	alias	= void	posix.zig:61	unchecked here	
+std.posix.system.[else].[else].fd_t	alias	= void	posix.zig:62	unchecked here	
+std.posix.system.[else].[else].uid_t	alias	= void	posix.zig:63	unchecked here	
+std.posix.system.[else].[else].gid_t	alias	= void	posix.zig:64	unchecked here	
+std.posix.system.[else].[else].mode_t	alias	= u0	posix.zig:65	unchecked here	
+std.posix.system.[else].[else].nlink_t	alias	= u0	posix.zig:66	unchecked here	
+std.posix.system.[else].[else].blksize_t	alias	= void	posix.zig:67	unchecked here	
+std.posix.system.[else].[else].ino_t	alias	= void	posix.zig:68	unchecked here	
+std.posix.system.[else].[else].IFNAMESIZE	const	{}	posix.zig:69	unchecked here	
+std.posix.system.[else].[else].SIG	alias	= void	posix.zig:70	unchecked here	
+std.posix.system.[else].[else].cmsghdr	alias	= void	posix.zig:71	unchecked here	
+std.posix.system.[else].[else].cmsg_align	const	{}	posix.zig:72	unchecked here	
+std.posix.AF	alias	= system.AF	posix.zig:76	verified	
+std.posix.AF_SUN	alias	= system.AF_SUN	posix.zig:77	unchecked here	
+std.posix.AI	alias	= system.AI	posix.zig:78	unchecked here	
+std.posix.ARCH	alias	= system.ARCH	posix.zig:79	verified	
+std.posix.AT	alias	= system.AT	posix.zig:80	verified	
+std.posix.AT_SUN	alias	= system.AT_SUN	posix.zig:81	unchecked here	
+std.posix.CLOCK	alias	= system.CLOCK	posix.zig:82	verified	
+std.posix.CPU_COUNT	alias	= system.CPU_COUNT	posix.zig:83	verified	
+std.posix.CTL	alias	= system.CTL	posix.zig:84	verified	
+std.posix.DT	alias	= system.DT	posix.zig:85	verified	
+std.posix.E	alias	= system.E	posix.zig:86	verified	
+std.posix.Elf_Symndx	alias	= system.Elf_Symndx	posix.zig:87	verified	
+std.posix.F	alias	= system.F	posix.zig:88	verified	
+std.posix.FD_CLOEXEC	alias	= system.FD_CLOEXEC	posix.zig:89	verified	
+std.posix.Flock	alias	= system.Flock	posix.zig:90	verified	
+std.posix.HOST_NAME_MAX	alias	= system.HOST_NAME_MAX	posix.zig:91	verified	
+std.posix.HW	alias	= system.HW	posix.zig:92	verified	
+std.posix.IFNAMESIZE	alias	= system.IFNAMESIZE	posix.zig:93	verified	
+std.posix.IOV_MAX	alias	= system.IOV_MAX	posix.zig:94	verified	
+std.posix.IP	alias	= system.IP	posix.zig:95	verified	
+std.posix.IPV6	alias	= system.IPV6	posix.zig:96	verified	
+std.posix.IPPROTO	alias	= system.IPPROTO	posix.zig:97	verified	
+std.posix.IPTOS	alias	= system.IPTOS	posix.zig:98	verified	
+std.posix.KERN	alias	= system.KERN	posix.zig:99	verified	
+std.posix.Kevent	alias	= system.Kevent	posix.zig:100	verified	
+std.posix.MADV	alias	= system.MADV	posix.zig:101	verified	
+std.posix.MAP	alias	= system.MAP	posix.zig:102	verified	
+std.posix.MAX_ADDR_LEN	alias	= system.MAX_ADDR_LEN	posix.zig:103	unchecked here	
+std.posix.MCL	alias	= system.MCL	posix.zig:104	verified	
+std.posix.MFD	alias	= system.MFD	posix.zig:105	verified	
+std.posix.MLOCK	alias	= system.MLOCK	posix.zig:106	verified	
+std.posix.MREMAP	alias	= system.MREMAP	posix.zig:107	verified	
+std.posix.MSF	alias	= system.MSF	posix.zig:108	verified	
+std.posix.MSG	alias	= system.MSG	posix.zig:109	verified	
+std.posix.NAME_MAX	alias	= system.NAME_MAX	posix.zig:110	verified	
+std.posix.NSIG	alias	= system.NSIG	posix.zig:111	verified	
+std.posix.O	alias	= system.O	posix.zig:112	verified	
+std.posix.PATH_MAX	alias	= system.PATH_MAX	posix.zig:113	verified	
+std.posix.POLL	alias	= system.POLL	posix.zig:114	unchecked here	
+std.posix.POSIX_FADV	alias	= system.POSIX_FADV	posix.zig:115	unchecked here	
+std.posix.PR	alias	= system.PR	posix.zig:116	verified	
+std.posix.PROT	alias	= system.PROT	posix.zig:117	verified	
+std.posix.RLIM	alias	= system.RLIM	posix.zig:118	verified	
+std.posix.S	alias	= system.S	posix.zig:119	verified	
+std.posix.SA	alias	= system.SA	posix.zig:120	verified	
+std.posix.SC	alias	= system.SC	posix.zig:121	verified	
+std.posix.SCM	alias	= system.SCM	posix.zig:122	verified	
+std.posix.SEEK	alias	= system.SEEK	posix.zig:123	verified	
+std.posix.SHUT	alias	= system.SHUT	posix.zig:124	verified	
+std.posix.SIG	alias	= system.SIG	posix.zig:125	verified	
+std.posix.SIOCGIFINDEX	alias	= system.SIOCGIFINDEX	posix.zig:126	verified	
+std.posix.SO	alias	= system.SO	posix.zig:127	verified	
+std.posix.SOCK	alias	= system.SOCK	posix.zig:128	verified	
+std.posix.SOL	alias	= system.SOL	posix.zig:129	verified	
+std.posix.IFF	alias	= system.IFF	posix.zig:130	unchecked here	
+std.posix.STDERR_FILENO	alias	= system.STDERR_FILENO	posix.zig:131	verified	
+std.posix.STDIN_FILENO	alias	= system.STDIN_FILENO	posix.zig:132	verified	
+std.posix.STDOUT_FILENO	alias	= system.STDOUT_FILENO	posix.zig:133	verified	
+std.posix.SYS	alias	= system.SYS	posix.zig:134	verified	
+std.posix.Sigaction	alias	= system.Sigaction	posix.zig:135	verified	
+std.posix.Stat	const	void	posix.zig:142	verified	Windows has no concept of `stat`.
+std.posix.Stat.[windows]	alias	= void	posix.zig:143	unchecked here	
+std.posix.Stat.[linux]	alias	= void	posix.zig:144	unchecked here	
+std.posix.Stat.[else]	alias	= system.Stat	posix.zig:145	unchecked here	
+std.posix.T	alias	= system.T	posix.zig:147	verified	
+std.posix.TCP	alias	= system.TCP	posix.zig:148	verified	
+std.posix.VDSO	alias	= system.VDSO	posix.zig:149	verified	
+std.posix.W	alias	= system.W	posix.zig:150	verified	
+std.posix._SC	alias	= system._SC	posix.zig:151	verified	
+std.posix.addrinfo	alias	= system.addrinfo	posix.zig:152	unchecked here	
+std.posix.blkcnt_t	alias	= system.blkcnt_t	posix.zig:153	verified	
+std.posix.blksize_t	alias	= system.blksize_t	posix.zig:154	verified	
+std.posix.clock_t	alias	= system.clock_t	posix.zig:155	verified	
+std.posix.clockid_t	alias	= system.clockid_t	posix.zig:156	verified	
+std.posix.cmsghdr	alias	= system.cmsghdr	posix.zig:157	verified	
+std.posix.cmsg_align	alias	= system.cmsg_align	posix.zig:158	verified	
+std.posix.timerfd_clockid_t	alias	= system.timerfd_clockid_t	posix.zig:159	verified	
+std.posix.cpu_set_t	alias	= system.cpu_set_t	posix.zig:160	verified	
+std.posix.dev_t	alias	= system.dev_t	posix.zig:161	verified	
+std.posix.dl_phdr_info	alias	= system.dl_phdr_info	posix.zig:162	verified	
+std.posix.fd_t	alias	= system.fd_t	posix.zig:163	verified	
+std.posix.file_obj	alias	= system.file_obj	posix.zig:164	unchecked here	
+std.posix.gid_t	alias	= system.gid_t	posix.zig:165	verified	
+std.posix.ifreq	alias	= system.ifreq	posix.zig:166	verified	
+std.posix.in_pktinfo	alias	= system.in_pktinfo	posix.zig:167	verified	
+std.posix.in6_pktinfo	alias	= system.in6_pktinfo	posix.zig:168	verified	
+std.posix.ino_t	alias	= system.ino_t	posix.zig:169	verified	
+std.posix.linger	alias	= system.linger	posix.zig:170	verified	
+std.posix.mode_t	alias	= system.mode_t	posix.zig:171	verified	
+std.posix.msghdr	alias	= system.msghdr	posix.zig:172	verified	
+std.posix.msghdr_const	alias	= system.msghdr_const	posix.zig:173	verified	
+std.posix.nfds_t	alias	= system.nfds_t	posix.zig:174	verified	
+std.posix.nlink_t	alias	= system.nlink_t	posix.zig:175	verified	
+std.posix.off_t	alias	= system.off_t	posix.zig:176	verified	
+std.posix.pid_t	alias	= system.pid_t	posix.zig:177	verified	
+std.posix.pollfd	alias	= system.pollfd	posix.zig:178	unchecked here	
+std.posix.port_event	alias	= system.port_event	posix.zig:179	verified	
+std.posix.port_notify	alias	= system.port_notify	posix.zig:180	unchecked here	
+std.posix.port_t	alias	= system.port_t	posix.zig:181	verified	
+std.posix.rlim_t	alias	= system.rlim_t	posix.zig:182	verified	
+std.posix.rlimit	alias	= system.rlimit	posix.zig:183	verified	
+std.posix.rlimit_resource	alias	= system.rlimit_resource	posix.zig:184	verified	
+std.posix.rusage	alias	= system.rusage	posix.zig:185	verified	
+std.posix.sa_family_t	alias	= system.sa_family_t	posix.zig:186	verified	
+std.posix.siginfo_t	alias	= system.siginfo_t	posix.zig:187	verified	
+std.posix.sigset_t	alias	= system.sigset_t	posix.zig:188	verified	
+std.posix.sigrtmin	alias	= system.sigrtmin	posix.zig:189	verified	
+std.posix.sigrtmax	alias	= system.sigrtmax	posix.zig:190	verified	
+std.posix.sockaddr	alias	= system.sockaddr	posix.zig:191	verified	
+std.posix.socklen_t	alias	= system.socklen_t	posix.zig:192	verified	
+std.posix.stack_t	alias	= system.stack_t	posix.zig:193	verified	
+std.posix.time_t	alias	= system.time_t	posix.zig:194	verified	
+std.posix.timespec	alias	= system.timespec	posix.zig:195	verified	
+std.posix.timestamp_t	alias	= system.timestamp_t	posix.zig:196	unchecked here	
+std.posix.timeval	alias	= system.timeval	posix.zig:197	verified	
+std.posix.timezone	alias	= system.timezone	posix.zig:198	verified	
+std.posix.UTIME	alias	= system.UTIME	posix.zig:199	verified	
+std.posix.uid_t	alias	= system.uid_t	posix.zig:200	verified	
+std.posix.user_desc	alias	= system.user_desc	posix.zig:201	verified	
+std.posix.utsname	alias	= system.utsname	posix.zig:202	verified	
+std.posix.termios	alias	= system.termios	posix.zig:204	verified	
+std.posix.CSIZE	alias	= system.CSIZE	posix.zig:205	verified	
+std.posix.NCCS	alias	= system.NCCS	posix.zig:206	verified	
+std.posix.cc_t	alias	= system.cc_t	posix.zig:207	verified	
+std.posix.V	alias	= system.V	posix.zig:208	verified	
+std.posix.speed_t	alias	= system.speed_t	posix.zig:209	verified	
+std.posix.tc_iflag_t	alias	= system.tc_iflag_t	posix.zig:210	verified	
+std.posix.tc_oflag_t	alias	= system.tc_oflag_t	posix.zig:211	verified	
+std.posix.tc_cflag_t	alias	= system.tc_cflag_t	posix.zig:212	verified	
+std.posix.tc_lflag_t	alias	= system.tc_lflag_t	posix.zig:213	verified	
+std.posix.F_OK	alias	= system.F_OK	posix.zig:215	verified	
+std.posix.R_OK	alias	= system.R_OK	posix.zig:216	verified	
+std.posix.W_OK	alias	= system.W_OK	posix.zig:217	verified	
+std.posix.X_OK	alias	= system.X_OK	posix.zig:218	verified	
+std.posix.iovec	struct	posix.iovec	posix.zig:220	verified	
+std.posix.iovec.base	field	[*]u8	posix.zig:221	verified	
+std.posix.iovec.len	field	usize	posix.zig:222	verified	
+std.posix.iovec_const	struct	posix.iovec_const	posix.zig:225	verified	
+std.posix.iovec_const.base	field	[*]const u8	posix.zig:226	verified	
+std.posix.iovec_const.len	field	usize	posix.zig:227	verified	
+std.posix.ACCMODE	const	posix.ACCMODE__enum	posix.zig:230	verified	
+std.posix.ACCMODE.[serenity]	enum		posix.zig:241	unchecked here	
+std.posix.ACCMODE.[serenity].NONE	tag	0	posix.zig:242	unchecked here	
+std.posix.ACCMODE.[serenity].RDONLY	tag	1	posix.zig:243	unchecked here	
+std.posix.ACCMODE.[serenity].WRONLY	tag	2	posix.zig:244	unchecked here	
+std.posix.ACCMODE.[serenity].RDWR	tag	3	posix.zig:245	unchecked here	
+std.posix.ACCMODE.[else]	enum		posix.zig:247	unchecked here	
+std.posix.ACCMODE.[else].RDONLY	tag	0	posix.zig:248	unchecked here	
+std.posix.ACCMODE.[else].WRONLY	tag	1	posix.zig:249	unchecked here	
+std.posix.ACCMODE.[else].RDWR	tag	2	posix.zig:250	unchecked here	
+std.posix.TCSA	enum	posix.TCSA	posix.zig:254	verified	
+std.posix.TCSA.NOW	tag		posix.zig:255	compiles here	
+std.posix.TCSA.DRAIN	tag		posix.zig:256	compiles here	
+std.posix.TCSA.FLUSH	tag		posix.zig:257	compiles here	
+std.posix.TCSA._	tag		posix.zig:258	compiles here	
+std.posix.winsize	struct	posix.winsize	posix.zig:261	verified	
+std.posix.winsize.row	field	u16	posix.zig:262	verified	
+std.posix.winsize.col	field	u16	posix.zig:263	verified	
+std.posix.winsize.xpixel	field	u16	posix.zig:264	verified	
+std.posix.winsize.ypixel	field	u16	posix.zig:265	verified	
+std.posix.LOCK	struct	posix.LOCK	posix.zig:268	verified	
+std.posix.LOCK.SH	const	1	posix.zig:269	verified	
+std.posix.LOCK.EX	const	2	posix.zig:270	verified	
+std.posix.LOCK.NB	const	4	posix.zig:271	verified	
+std.posix.LOCK.UN	const	8	posix.zig:272	verified	
+std.posix.LOG	struct	posix.LOG	posix.zig:275	verified	
+std.posix.LOG.EMERG	const	0	posix.zig:277	verified	system is unusable
+std.posix.LOG.ALERT	const	1	posix.zig:279	verified	action must be taken immediately
+std.posix.LOG.CRIT	const	2	posix.zig:281	verified	critical conditions
+std.posix.LOG.ERR	const	3	posix.zig:283	verified	error conditions
+std.posix.LOG.WARNING	const	4	posix.zig:285	verified	warning conditions
+std.posix.LOG.NOTICE	const	5	posix.zig:287	verified	normal but significant condition
+std.posix.LOG.INFO	const	6	posix.zig:289	verified	informational
+std.posix.LOG.DEBUG	const	7	posix.zig:291	verified	debug-level messages
+std.posix.socket_t	alias	= std.posix.fd_t	posix.zig:294	verified	
+std.posix.errno	alias	= system.errno	posix.zig:302	verified	Obtains errno from the return value of a system function call.
+std.posix.RebootError	const	error{PermissionDenied,Unexpected}	posix.zig:304	verified	
+std.posix.RebootCommand	const	switch (native_os) { .linux => union(linux.LINUX_REBOOT.CMD) { RESTART: void, HALT: void, CAD_ON: void, CAD_OFF: void, POWER_OFF: void, RESTART2: [*:0]const u8,…	posix.zig:308	unchecked here	
+std.posix.RebootCommand.[linux]	union		posix.zig:309	unchecked here	
+std.posix.RebootCommand.[linux].RESTART	field	void	posix.zig:310	unchecked here	
+std.posix.RebootCommand.[linux].HALT	field	void	posix.zig:311	unchecked here	
+std.posix.RebootCommand.[linux].CAD_ON	field	void	posix.zig:312	unchecked here	
+std.posix.RebootCommand.[linux].CAD_OFF	field	void	posix.zig:313	unchecked here	
+std.posix.RebootCommand.[linux].POWER_OFF	field	void	posix.zig:314	unchecked here	
+std.posix.RebootCommand.[linux].RESTART2	field	[*:0]const u8	posix.zig:315	unchecked here	
+std.posix.RebootCommand.[linux].SW_SUSPEND	field	void	posix.zig:316	unchecked here	
+std.posix.RebootCommand.[linux].KEXEC	field	void	posix.zig:317	unchecked here	
+std.posix.RebootCommand.[else]	const	@compileError("Unsupported OS")	posix.zig:319	unchecked here	
+std.posix.reboot	fn	fn reboot(cmd: RebootCommand) RebootError!void	posix.zig:322	unchecked here	
+std.posix.RaiseError	alias	= std.posix.UnexpectedError	posix.zig:354	verified	
+std.posix.raise	fn	fn raise(sig: SIG) RaiseError!void	posix.zig:356	verified	
+std.posix.KillError	const	error{PermissionDenied,ProcessNotFound,Unexpected}	posix.zig:382	verified	
+std.posix.kill	fn	fn kill(pid: pid_t, sig: SIG) KillError!void	posix.zig:384	verified	
+std.posix.ReadError	alias	= std.Io.File.Reader.Error	posix.zig:394	verified	
+std.posix.read	fn	fn read(fd: fd_t, buf: []u8) ReadError!usize	posix.zig:406	verified	Returns the number of bytes that were read, which can be less than buf.len.
+std.posix.OpenError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileBusy,FileLocksUnsupported,FileNotFound,FileTooBig,IsDir,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ReadOnlyFileSystem,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,WouldBlock}	posix.zig:439	verified	
+std.posix.openat	fn	fn openat(dir_fd: fd_t, file_path: []const u8, flags: O, mode: mode_t) OpenError!fd_t	posix.zig:447	verified	Open and possibly create a file.
+std.posix.openatZ	fn	fn openatZ(dir_fd: fd_t, file_path: [*:0]const u8, flags: O, mode: mode_t) OpenError!fd_t	posix.zig:463	verified	Open and possibly create a file.
+std.posix.getppid	fn	fn getppid() pid_t	posix.zig:507	verified	
+std.posix.GetSockNameError	const	error{FileDescriptorNotASocket,NetworkDown,SocketNotBound,SocketUnconnected,SystemResources,Unexpected}	posix.zig:511	verified	
+std.posix.getpeername	fn	fn getpeername(sock: socket_t, addr: *sockaddr, addrlen: *socklen_t) GetSockNameError!void	posix.zig:527	verified	
+std.posix.FanotifyInitError	const	error{PermissionDenied,ProcessFdQuotaExceeded,SystemFdQuotaExceeded,SystemResources,Unexpected,UnsupportedFlags}	posix.zig:546	verified	
+std.posix.fanotify_init	fn	fn fanotify_init(flags: std.os.linux.fanotify.InitFlags, event_f_flags: u32) FanotifyInitError!i32	posix.zig:556	verified	
+std.posix.FanotifyMarkError	const	error{CrossDevice,FileNotFound,IsDir,MarkAlreadyExists,NameTooLong,NotAssociatedWithFileSystem,NotDir,OperationUnsupported,PermissionDenied,SystemResources,Unexpected,UserMarkQuotaExceeded}	posix.zig:569	verified	
+std.posix.fanotify_mark	fn	fn fanotify_mark( fanotify_fd: fd_t, flags: std.os.linux.fanotify.MarkFlags, mask: std.os.linux.fanotify.MarkMask, dirfd: fd_t, pathname: ?[]const u8, ) FanotifyMarkError!void	posix.zig:583	verified	
+std.posix.fanotify_markZ	fn	fn fanotify_markZ( fanotify_fd: fd_t, flags: std.os.linux.fanotify.MarkFlags, mask: std.os.linux.fanotify.MarkMask, dirfd: fd_t, pathname: ?[*:0]const u8, ) FanotifyMarkError!void	posix.zig:598	verified	
+std.posix.MMapError	const	error{AccessDenied,LockedMemoryLimitExceeded,MappingAlreadyExists,MemoryMappingNotSupported,OutOfMemory,PermissionDenied,ProcessFdQuotaExceeded,SystemFdQuotaExceeded,Unexpected}	posix.zig:624	verified	
+std.posix.mmap	fn	fn mmap( ptr: ?[*]align(page_size_min) u8, length: usize, prot: PROT, flags: MAP, fd: fd_t, offset: u64, ) MMapError![]align(page_size_min) u8	posix.zig:648	verified	Map files or devices into memory.
+std.posix.munmap	fn	fn munmap(memory: []align(page_size_min) const u8) void	posix.zig:690	verified	Deletes the mappings for the specified address range, causing further references to addresses within the range to generate invalid memory references.
+std.posix.MRemapError	const	error{InvalidSyscallParameters,LockedMemoryLimitExceeded,OutOfMemory,Unexpected}	posix.zig:701	verified	
+std.posix.mremap	fn	fn mremap( old_address: ?[*]align(page_size_min) u8, old_len: usize, new_len: usize, flags: system.MREMAP, new_address: ?[*]align(page_size_min) u8, ) MRemapError![]align(page_size_min) u8	posix.zig:709	verified	
+std.posix.MSyncError	const	error{PermissionDenied,Unexpected,UnmappedMemory}	posix.zig:735	verified	
+std.posix.msync	fn	fn msync(memory: []align(page_size_min) u8, flags: i32) MSyncError!void	posix.zig:740	verified	
+std.posix.SysCtlError	const	error{NameTooLong,PermissionDenied,SystemResources,Unexpected,UnknownName}	posix.zig:750	verified	
+std.posix.sysctl	fn	fn sysctl( name: []const c_int, oldp: ?*anyopaque, oldlenp: ?*usize, newp: ?*anyopaque, newlen: usize, ) SysCtlError!void	posix.zig:757	verified	
+std.posix.getSelfPhdrs	fn	fn getSelfPhdrs() []std.elf.ElfN.Phdr	posix.zig:782	verified	
+std.posix.dl_iterate_phdr	fn	fn dl_iterate_phdr( context: anytype, comptime Error: type, comptime callback: fn (info: *dl_phdr_info, size: usize, context: @TypeOf(context)) Error!void, ) Error!void	posix.zig:789	verified	
+std.posix.SchedGetAffinityError	const	error{PermissionDenied,Unexpected}	posix.zig:859	verified	
+std.posix.sched_getaffinity	fn	fn sched_getaffinity(pid: pid_t) SchedGetAffinityError!cpu_set_t	posix.zig:861	verified	
+std.posix.SigaltstackError	const	error{PermissionDenied,SizeTooSmall,Unexpected}	posix.zig:873	verified	
+std.posix.sigaltstack	fn	fn sigaltstack(ss: ?*const stack_t, old_ss: ?*stack_t) SigaltstackError!void	posix.zig:881	verified	
+std.posix.sigfillset	fn	fn sigfillset() sigset_t	posix.zig:893	verified	Return a filled sigset_t.
+std.posix.sigemptyset	fn	fn sigemptyset() sigset_t	posix.zig:905	verified	Return an empty sigset_t.
+std.posix.sigaddset	fn	fn sigaddset(set: *sigset_t, sig: SIG) void	posix.zig:916	verified	
+std.posix.sigdelset	fn	fn sigdelset(set: *sigset_t, sig: SIG) void	posix.zig:926	verified	
+std.posix.sigismember	fn	fn sigismember(set: *const sigset_t, sig: SIG) bool	posix.zig:936	verified	
+std.posix.sigaction	fn	fn sigaction(sig: SIG, noalias act: ?*const Sigaction, noalias oact: ?*Sigaction) void	posix.zig:948	verified	Examine and change a signal action.
+std.posix.sigprocmask	fn	fn sigprocmask(flags: u32, noalias set: ?*const sigset_t, noalias oldset: ?*sigset_t) void	posix.zig:960	verified	Sets the thread signal mask.
+std.posix.GetHostNameError	const	error{PermissionDenied,Unexpected}	posix.zig:969	verified	
+std.posix.gethostname	fn	fn gethostname(name_buffer: *[HOST_NAME_MAX]u8) GetHostNameError![]u8	posix.zig:971	unchecked here	
+std.posix.uname	fn	fn uname() utsname	posix.zig:992	verified	
+std.posix.PollError	const	error{NetworkDown,SystemResources,Unexpected}	posix.zig:1001	verified	
+std.posix.poll	fn	fn poll(fds: []pollfd, timeout: i32) PollError!usize	posix.zig:1009	unchecked here	
+std.posix.PPollError	const	error{SignalInterrupt,SystemResources,Unexpected}	posix.zig:1028	verified	
+std.posix.ppoll	fn	fn ppoll(fds: []pollfd, timeout: ?*const timespec, mask: ?*const sigset_t) PPollError!usize	posix.zig:1036	unchecked here	
+std.posix.SetSockOptError	const	error{AlreadyConnected,FileDescriptorNotASocket,InvalidProtocolOption,NetworkDown,NoDevice,OperationUnsupported,PermissionDenied,SocketNotBound,SystemResources,TimeoutTooBig,Unexpected}	posix.zig:1055	verified	
+std.posix.setsockopt	fn	fn setsockopt(fd: socket_t, level: i32, optname: u32, opt: []const u8) SetSockOptError!void	posix.zig:1079	verified	Set a socket's options.
+std.posix.MemFdCreateError	const	error{NameTooLong,OutOfMemory,ProcessFdQuotaExceeded,SystemFdQuotaExceeded,SystemOutdated,Unexpected}	posix.zig:1102	verified	
+std.posix.memfd_createZ	fn	fn memfd_createZ(name: [*:0]const u8, flags: u32) MemFdCreateError!fd_t	posix.zig:1111	verified	
+std.posix.memfd_create	fn	fn memfd_create(name: []const u8, flags: u32) MemFdCreateError!fd_t	posix.zig:1146	verified	
+std.posix.getrusage	fn	fn getrusage(who: i32) rusage	posix.zig:1154	verified	
+std.posix.TIOCError	const	error{NotATerminal}	posix.zig:1165	verified	
+std.posix.TermiosGetError	const	error{NotATerminal,Unexpected}	posix.zig:1167	verified	
+std.posix.tcgetattr	fn	fn tcgetattr(handle: fd_t) TermiosGetError!termios	posix.zig:1169	verified	
+std.posix.TermiosSetError	const	error{NotATerminal,ProcessOrphaned,Unexpected}	posix.zig:1182	verified	
+std.posix.tcsetattr	fn	fn tcsetattr(handle: fd_t, optional_action: TCSA, termios_p: termios) TermiosSetError!void	posix.zig:1184	verified	
+std.posix.TermioGetPgrpError	const	error{NotATerminal,Unexpected}	posix.zig:1198	verified	
+std.posix.tcgetpgrp	fn	fn tcgetpgrp(handle: fd_t) TermioGetPgrpError!pid_t	posix.zig:1201	verified	Returns the process group ID for the TTY associated with the given handle.
+std.posix.TermioSetPgrpError	const	error{NotAPgrpMember,NotATerminal,Unexpected}	posix.zig:1215	verified	
+std.posix.tcsetpgrp	fn	fn tcsetpgrp(handle: fd_t, pgrp: pid_t) TermioSetPgrpError!void	posix.zig:1221	verified	Sets the controlling process group ID for given TTY.
+std.posix.signalfd	fn	fn signalfd(fd: fd_t, mask: *const sigset_t, flags: u32) !fd_t	posix.zig:1235	verified	
+std.posix.SyncError	alias	= std.Io.File.SyncError	posix.zig:1248	verified	
+std.posix.sync	fn	fn sync() void	posix.zig:1251	verified	Write all pending file contents and metadata modifications to all filesystems.
+std.posix.syncfs	fn	fn syncfs(fd: fd_t) SyncError!void	posix.zig:1256	verified	Write all pending file contents and metadata modifications to the filesystem which contains the specified file.
+std.posix.fdatasync	fn	fn fdatasync(fd: fd_t) SyncError!void	posix.zig:1269	verified	Write all pending file contents for the specified file descriptor to the underlying filesystem, but not necessarily the metadata.
+std.posix.PrctlError	const	error{AccessDenied,InvalidAddress,InvalidFileDescriptor,OperationUnsupported,PermissionDenied,Unexpected,UnsupportedFeature}	posix.zig:1281	verified	
+std.posix.prctl	fn	fn prctl(option: PR, args: anytype) PrctlError!u31	posix.zig:1296	verified	
+std.posix.GetrlimitError	alias	= std.posix.UnexpectedError	posix.zig:1323	verified	
+std.posix.getrlimit	fn	fn getrlimit(resource: rlimit_resource) GetrlimitError!rlimit	posix.zig:1325	verified	
+std.posix.SetrlimitError	const	error{LimitTooBig,PermissionDenied,Unexpected}	posix.zig:1337	verified	
+std.posix.setrlimit	fn	fn setrlimit(resource: rlimit_resource, limits: rlimit) SetrlimitError!void	posix.zig:1339	verified	
+std.posix.MincoreError	const	error{InvalidAddress,InvalidSyscall,MincoreUnavailable,OutOfMemory,SystemResources,Unexpected}	posix.zig:1351	verified	
+std.posix.mincore	fn	fn mincore(ptr: [*]align(page_size_min) u8, length: usize, vec: [*]u8) MincoreError!void	posix.zig:1368	verified	Determine whether pages are resident in memory.
+std.posix.MadviseError	const	error{AccessDenied,InvalidSyscall,MadviseUnavailable,OutOfMemory,PermissionDenied,SystemResources,Unexpected,WouldExceedMaximumResidentSetSize}	posix.zig:1380	verified	
+std.posix.madvise	fn	fn madvise(ptr: [*]align(page_size_min) u8, length: usize, advice: u32) MadviseError!void	posix.zig:1414	verified	Give advice about use of memory.
+std.posix.PerfEventOpenError	const	error{DeviceBusy,EventNotSupported,EventRequiresUnsupportedCpuFeature,PermissionDenied,ProcessNotFound,ProcessResources,SampleMaxStackOverflow,SampleStackNotSupported,TooBig,TooManyBreakpoints,Unexpected}	posix.zig:1429	verified	
+std.posix.perf_event_open	fn	fn perf_event_open( attr: *system.perf_event_attr, pid: pid_t, cpu: i32, group_fd: fd_t, flags: usize, ) PerfEventOpenError!fd_t	posix.zig:1483	verified	
+std.posix.PtraceError	const	error{DeadLock,DeviceBusy,InputOutput,NameTooLong,OperationUnsupported,OutOfMemory,PermissionDenied,ProcessNotFound,Unexpected}	posix.zig:1516	verified	
+std.posix.ptrace	fn	fn ptrace(request: u32, pid: pid_t, addr: usize, data: usize) PtraceError!void	posix.zig:1527	verified	
+std.posix.NameToFileHandleAtError	const	error{FileNotFound,NameTooLong,NotDir,OperationUnsupported,Unexpected}	posix.zig:1631	verified	
+std.posix.name_to_handle_at	fn	fn name_to_handle_at( dirfd: fd_t, pathname: []const u8, handle: *std.os.linux.file_handle, mount_id: *i32, flags: u32, ) NameToFileHandleAtError!void	posix.zig:1639	verified	
+std.posix.name_to_handle_atZ	fn	fn name_to_handle_atZ( dirfd: fd_t, pathname_z: [*:0]const u8, handle: *std.os.linux.file_handle, mount_id: *i32, flags: u32, ) NameToFileHandleAtError!void	posix.zig:1650	verified	
+std.posix.lfs64_abi	const	false	posix.zig:1669	verified	
+std.posix.UnexpectedError	alias	= std.Io.UnexpectedError	posix.zig:1671	verified	
+std.posix.unexpectedErrno	fn	fn unexpectedErrno(err: E) UnexpectedError	posix.zig:1675	verified	Call this when you made a syscall or something that sets errno and you get an unexpected error.
+std.posix.toPosixPath	fn	fn toPosixPath(file_path: []const u8) error{NameTooLong}![PATH_MAX - 1:0]u8	posix.zig:1684	verified	Used to convert a slice to a null terminated slice on the stack.
+std.posix.AF.UNSPEC	resolved	0		verified	
+std.posix.AF.UNIX	resolved	1		verified	
+std.posix.AF.INET	resolved	2		verified	
+std.posix.AF.IMPLINK	resolved	3		verified	
+std.posix.AF.PUP	resolved	4		verified	
+std.posix.AF.CHAOS	resolved	5		verified	
+std.posix.AF.NS	resolved	6		verified	
+std.posix.AF.IPX	resolved	6		verified	
+std.posix.AF.ISO	resolved	7		verified	
+std.posix.AF.ECMA	resolved	8		verified	
+std.posix.AF.DATAKIT	resolved	9		verified	
+std.posix.AF.CCITT	resolved	10		verified	
+std.posix.AF.SNA	resolved	11		verified	
+std.posix.AF.DECnet	resolved	12		verified	
+std.posix.AF.DLI	resolved	13		verified	
+std.posix.AF.LAT	resolved	14		verified	
+std.posix.AF.HYLINK	resolved	15		verified	
+std.posix.AF.APPLETALK	resolved	16		verified	
+std.posix.AF.NETBIOS	resolved	17		verified	
+std.posix.AF.VOICEVIEW	resolved	18		verified	
+std.posix.AF.FIREFOX	resolved	19		verified	
+std.posix.AF.UNKNOWN1	resolved	20		verified	
+std.posix.AF.BAN	resolved	21		verified	
+std.posix.AF.ATM	resolved	22		verified	
+std.posix.AF.INET6	resolved	23		verified	
+std.posix.AF.CLUSTER	resolved	24		verified	
+std.posix.AF.@"12844"	resolved	25		verified	
+std.posix.AF.IRDA	resolved	26		verified	
+std.posix.AF.NETDES	resolved	28		verified	
+std.posix.AF.MAX	resolved	29		verified	
+std.posix.AF.TCNPROCESS	resolved	29		verified	
+std.posix.AF.TCNMESSAGE	resolved	30		verified	
+std.posix.AF.ICLFXBM	resolved	31		verified	
+std.posix.AF.BTH	resolved	32		verified	
+std.posix.AF.LINK	resolved	33		verified	
+std.posix.AF.HYPERV	resolved	34		verified	
+std.posix.AT.REMOVEDIR	resolved	512		verified	
+std.posix.IPPROTO.IP	resolved	0		verified	
+std.posix.IPPROTO.ICMP	resolved	1		verified	
+std.posix.IPPROTO.IGMP	resolved	2		verified	
+std.posix.IPPROTO.GGP	resolved	3		verified	
+std.posix.IPPROTO.TCP	resolved	6		verified	
+std.posix.IPPROTO.PUP	resolved	12		verified	
+std.posix.IPPROTO.UDP	resolved	17		verified	
+std.posix.IPPROTO.IDP	resolved	22		verified	
+std.posix.IPPROTO.ND	resolved	77		verified	
+std.posix.IPPROTO.RM	resolved	113		verified	
+std.posix.IPPROTO.RAW	resolved	255		verified	
+std.posix.IPPROTO.MAX	resolved	256		verified	
+std.posix.MSG.OOB	resolved	1		verified	
+std.posix.MSG.PEEK	resolved	2		verified	
+std.posix.MSG.DONTROUTE	resolved	4		verified	
+std.posix.MSG.WAITALL	resolved	8		verified	
+std.posix.MSG.INTERRUPT	resolved	16		verified	
+std.posix.MSG.PUSH_IMMEDIATE	resolved	32		verified	
+std.posix.MSG.TRUNC	resolved	256		verified	
+std.posix.MSG.CTRUNC	resolved	512		verified	
+std.posix.MSG.BCAST	resolved	1024		verified	
+std.posix.MSG.MCAST	resolved	2048		verified	
+std.posix.MSG.PARTIAL	resolved	32768		verified	
+std.posix.MSG.MAXIOVLEN	resolved	16		verified	
+std.posix.PROT.READ	resolved	bool		verified	
+std.posix.PROT.WRITE	resolved	bool		verified	
+std.posix.PROT.EXEC	resolved	bool		verified	
+std.posix.PROT._	resolved	u29		verified	
+std.posix.SEEK.SET	resolved	0		verified	
+std.posix.SEEK.CUR	resolved	1		verified	
+std.posix.SEEK.END	resolved	2		verified	
+std.posix.SHUT.RD	resolved	0		verified	
+std.posix.SHUT.WR	resolved	1		verified	
+std.posix.SHUT.RDWR	resolved	2		verified	
+std.posix.SIG.DFL	resolved	0		verified	
+std.posix.SIG.IGN	resolved	1		verified	
+std.posix.SIG.GET	resolved	2		verified	
+std.posix.SIG.SGE	resolved	3		verified	
+std.posix.SIG.ACK	resolved	4		verified	
+std.posix.SIG.ERR	resolved	-1		verified	
+std.posix.SO.DEBUG	resolved	1		verified	
+std.posix.SO.ACCEPTCONN	resolved	2		verified	
+std.posix.SO.REUSEADDR	resolved	4		verified	
+std.posix.SO.KEEPALIVE	resolved	8		verified	
+std.posix.SO.DONTROUTE	resolved	16		verified	
+std.posix.SO.BROADCAST	resolved	32		verified	
+std.posix.SO.USELOOPBACK	resolved	64		verified	
+std.posix.SO.LINGER	resolved	128		verified	
+std.posix.SO.OOBINLINE	resolved	256		verified	
+std.posix.SO.SNDBUF	resolved	4097		verified	
+std.posix.SO.RCVBUF	resolved	4098		verified	
+std.posix.SO.SNDLOWAT	resolved	4099		verified	
+std.posix.SO.RCVLOWAT	resolved	4100		verified	
+std.posix.SO.SNDTIMEO	resolved	4101		verified	
+std.posix.SO.RCVTIMEO	resolved	4102		verified	
+std.posix.SO.ERROR	resolved	4103		verified	
+std.posix.SO.TYPE	resolved	4104		verified	
+std.posix.SO.BSP_STATE	resolved	4105		verified	
+std.posix.SO.GROUP_ID	resolved	8193		verified	
+std.posix.SO.GROUP_PRIORITY	resolved	8194		verified	
+std.posix.SO.MAX_MSG_SIZE	resolved	8195		verified	
+std.posix.SO.CONDITIONAL_ACCEPT	resolved	12290		verified	
+std.posix.SO.PAUSE_ACCEPT	resolved	12291		verified	
+std.posix.SO.COMPARTMENT_ID	resolved	12292		verified	
+std.posix.SO.RANDOMIZE_PORT	resolved	12293		verified	
+std.posix.SO.PORT_SCALABILITY	resolved	12294		verified	
+std.posix.SO.REUSE_UNICASTPORT	resolved	12295		verified	
+std.posix.SO.REUSE_MULTICASTPORT	resolved	12296		verified	
+std.posix.SO.ORIGINAL_DST	resolved	12303		verified	
+std.posix.SO.PROTOCOL_INFOA	resolved	8196		verified	
+std.posix.SO.PROTOCOL_INFOW	resolved	8197		verified	
+std.posix.SO.CONNDATA	resolved	28672		verified	
+std.posix.SO.CONNOPT	resolved	28673		verified	
+std.posix.SO.DISCDATA	resolved	28674		verified	
+std.posix.SO.DISCOPT	resolved	28675		verified	
+std.posix.SO.CONNDATALEN	resolved	28676		verified	
+std.posix.SO.CONNOPTLEN	resolved	28677		verified	
+std.posix.SO.DISCDATALEN	resolved	28678		verified	
+std.posix.SO.DISCOPTLEN	resolved	28679		verified	
+std.posix.SO.OPENTYPE	resolved	28680		verified	
+std.posix.SO.SYNCHRONOUS_ALERT	resolved	16		verified	
+std.posix.SO.SYNCHRONOUS_NONALERT	resolved	32		verified	
+std.posix.SO.MAXDG	resolved	28681		verified	
+std.posix.SO.MAXPATHDG	resolved	28682		verified	
+std.posix.SO.UPDATE_ACCEPT_CONTEXT	resolved	28683		verified	
+std.posix.SO.CONNECT_TIME	resolved	28684		verified	
+std.posix.SO.UPDATE_CONNECT_CONTEXT	resolved	28688		verified	
+std.posix.SO.UNIX_PATH	resolved	2550136832		verified	
+std.posix.SOCK.STREAM	resolved	1		verified	
+std.posix.SOCK.DGRAM	resolved	2		verified	
+std.posix.SOCK.RAW	resolved	3		verified	
+std.posix.SOCK.RDM	resolved	4		verified	
+std.posix.SOCK.SEQPACKET	resolved	5		verified	
+std.posix.SOL.IRLMP	resolved	255		verified	
+std.posix.SOL.SOCKET	resolved	65535		verified	
+std.posix.TCP.NODELAY	resolved	1		verified	
+std.posix.TCP.EXPEDITED_1122	resolved	2		verified	
+std.posix.TCP.OFFLOAD_NO_PREFERENCE	resolved	0		verified	
+std.posix.TCP.OFFLOAD_NOT_PREFERRED	resolved	1		verified	
+std.posix.TCP.OFFLOAD_PREFERRED	resolved	2		verified	
+std.posix.TCP.KEEPALIVE	resolved	3		verified	
+std.posix.TCP.MAXSEG	resolved	4		verified	
+std.posix.TCP.MAXRT	resolved	5		verified	
+std.posix.TCP.STDURG	resolved	6		verified	
+std.posix.TCP.NOURG	resolved	7		verified	
+std.posix.TCP.ATMARK	resolved	8		verified	
+std.posix.TCP.NOSYNRETRIES	resolved	9		verified	
+std.posix.TCP.TIMESTAMPS	resolved	10		verified	
+std.posix.TCP.OFFLOAD_PREFERENCE	resolved	11		verified	
+std.posix.TCP.CONGESTION_ALGORITHM	resolved	12		verified	
+std.posix.TCP.DELAY_FIN_ACK	resolved	13		verified	
+std.posix.TCP.MAXRTMS	resolved	14		verified	
+std.posix.TCP.FASTOPEN	resolved	15		verified	
+std.posix.TCP.KEEPCNT	resolved	16		verified	
+std.posix.TCP.KEEPINTVL	resolved	17		verified	
+std.posix.TCP.FAIL_CONNECT_ON_ICMP_ERROR	resolved	18		verified	
+std.posix.TCP.ICMP_ERROR_INFO	resolved	19		verified	
+std.posix.TCP.BSDURGENT	resolved	28672		verified	
+std.posix.sockaddr.family	resolved	u16		verified	
+std.posix.sockaddr.data	resolved	[14]u8		verified	
+std.posix.sockaddr.SS_MAXSIZE	resolved	128		verified	
+std.posix.sockaddr.storage	resolved	os.windows.ws2_32.sockaddr.storage		verified	
+std.posix.sockaddr.in	resolved	os.windows.ws2_32.sockaddr.in		verified	
+std.posix.sockaddr.in6	resolved	os.windows.ws2_32.sockaddr.in6		verified	
+std.posix.sockaddr.un	resolved	os.windows.ws2_32.sockaddr.un		verified	
+std.posix.stack_t.sp	resolved	[*]u8		verified	
+std.posix.stack_t.size	resolved	isize		verified	
+std.posix.stack_t.flags	resolved	i32		verified	
+std.posix.timespec.sec	resolved	void		verified	
+std.posix.timespec.nsec	resolved	c_long		verified	
+std.posix.timeval.sec	resolved	c_long		verified	
+std.posix.timeval.usec	resolved	c_long		verified	
+std.posix.timezone.minuteswest	resolved	c_int		verified	
+std.posix.timezone.dsttime	resolved	c_int		verified	

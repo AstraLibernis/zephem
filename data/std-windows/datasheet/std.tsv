@@ -1,0 +1,94 @@
+path	kind	signature	source	status	summary
+std.AutoHashMap	alias	= std.hash_map.AutoHashMap	std.zig:1	verified	
+std.AutoHashMapUnmanaged	alias	= std.hash_map.AutoHashMapUnmanaged	std.zig:2	verified	
+std.StaticStringMap	alias	= std.static_string_map.StaticStringMap	std.zig:7	verified	
+std.StaticStringMapWithEql	alias	= std.static_string_map.StaticStringMapWithEql	std.zig:8	verified	
+std.DynamicBitSet	alias	= std.bit_set.DynamicBitSet	std.zig:13	deprecated	Deprecated: use `bit_set.DynamicManaged`.
+std.DynamicBitSetUnmanaged	alias	= std.bit_set.DynamicBitSetUnmanaged	std.zig:15	deprecated	Deprecated: use `bit_set.Dynamic`.
+std.EnumArray	alias	= std.enums.EnumArray	std.zig:16	verified	
+std.EnumMap	alias	= std.enums.EnumMap	std.zig:17	verified	
+std.EnumSet	alias	= std.enums.EnumSet	std.zig:18	verified	
+std.HashMap	alias	= std.hash_map.HashMap	std.zig:19	verified	
+std.HashMapUnmanaged	alias	= std.hash_map.HashMapUnmanaged	std.zig:20	verified	
+std.StaticBitSet	alias	= std.bit_set.StaticBitSet	std.zig:30	deprecated	Deprecated: use `bit_set.Static`.
+std.StringHashMap	alias	= std.hash_map.StringHashMap	std.zig:31	verified	
+std.StringHashMapUnmanaged	alias	= std.hash_map.StringHashMapUnmanaged	std.zig:32	verified	
+std.Tz	alias	= std.tz.Tz	std.zig:36	verified	
+std.ArrayHashMapUnmanaged	alias	= std.array_hash_map.Custom	std.zig:40	deprecated	Deprecated; use `array_hash_map.Custom`.
+std.AutoArrayHashMapUnmanaged	alias	= std.array_hash_map.Auto	std.zig:42	deprecated	Deprecated; use `array_hash_map.Auto`.
+std.StringArrayHashMapUnmanaged	alias	= std.array_hash_map.String	std.zig:44	deprecated	Deprecated; use `array_hash_map.String`.
+std.ArrayList	fn	fn ArrayList(comptime T: type) type	std.zig:52	verified	A contiguous, growable list of items in memory.
+std.ArrayListAligned	alias	= std.array_list.Aligned	std.zig:58	deprecated	Deprecated; use `array_list.Aligned`.
+std.ArrayListAlignedUnmanaged	alias	= std.array_list.Aligned	std.zig:60	deprecated	Deprecated; use `array_list.Aligned`.
+std.ArrayListUnmanaged	alias	= std.ArrayList	std.zig:62	deprecated	Deprecated; use `ArrayList`.
+std.builtin	alias	= std.lang	std.zig:71	deprecated	Deprecated; use `lang`.
+std.options	const	Options	std.zig:119	verified	Compile-time known settings overridable by the root source file.
+std.options.[then]	alias	= root.std_options	std.zig:119	unchecked here	
+std.options.[else]	const	.{}	std.zig:119	unchecked here	
+std.DynamicBitSet.allocator	resolved	mem.Allocator		verified	
+std.DynamicBitSet.unmanaged	resolved	bit_set.Dynamic		verified	
+std.DynamicBitSet.MaskInt	resolved	usize		verified	
+std.DynamicBitSet.ShiftInt	resolved	u6		verified	
+std.DynamicBitSet.initEmpty	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.initEmpty)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.DynamicBitSet.initFull	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.initFull)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.DynamicBitSet.resize	resolved	fn (*bit_set.DynamicManaged, usize, bool) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.resize)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.DynamicBitSet.deinit	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.clone	resolved	fn (*const bit_set.DynamicManaged, mem.Allocator) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.clone)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.DynamicBitSet.capacity	resolved	fn (bit_set.DynamicManaged) callconv(.@"inline") usize		verified	
+std.DynamicBitSet.isSet	resolved	fn (bit_set.DynamicManaged, usize) bool		verified	
+std.DynamicBitSet.count	resolved	fn (bit_set.DynamicManaged) usize		verified	
+std.DynamicBitSet.setValue	resolved	fn (*bit_set.DynamicManaged, usize, bool) void		verified	
+std.DynamicBitSet.set	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.DynamicBitSet.setRangeValue	resolved	fn (*bit_set.DynamicManaged, bit_set.Range, bool) void		verified	
+std.DynamicBitSet.unset	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.DynamicBitSet.toggle	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.DynamicBitSet.toggleSet	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.toggleAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.setUnion	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.setIntersection	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.unsetAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.setAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.DynamicBitSet.findFirstSet	resolved	fn (bit_set.DynamicManaged) ?usize		verified	
+std.DynamicBitSet.findLastSet	resolved	fn (bit_set.DynamicManaged) ?usize		verified	
+std.DynamicBitSet.toggleFirstSet	resolved	fn (*bit_set.DynamicManaged) ?usize		verified	
+std.DynamicBitSet.eql	resolved	fn (bit_set.DynamicManaged, bit_set.DynamicManaged) bool		verified	
+std.DynamicBitSet.iterator	resolved	fn (*const bit_set.DynamicManaged, comptime bit_set.IteratorOptions) anytype		verified	
+std.DynamicBitSet.Iterator	resolved	fn (comptime bit_set.IteratorOptions) type		verified	
+std.DynamicBitSetUnmanaged.bit_length	resolved	usize		verified	
+std.DynamicBitSetUnmanaged.masks	resolved	[*]usize		verified	
+std.DynamicBitSetUnmanaged.MaskInt	resolved	usize		verified	
+std.DynamicBitSetUnmanaged.ShiftInt	resolved	u6		verified	
+std.DynamicBitSetUnmanaged.initEmpty	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.initEmpty)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.DynamicBitSetUnmanaged.initFull	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.initFull)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.DynamicBitSetUnmanaged.resize	resolved	fn (*bit_set.Dynamic, mem.Allocator, usize, bool) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.resize)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.DynamicBitSetUnmanaged.deinit	resolved	fn (*bit_set.Dynamic, mem.Allocator) void		verified	
+std.DynamicBitSetUnmanaged.clone	resolved	fn (*const bit_set.Dynamic, mem.Allocator) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.clone)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.DynamicBitSetUnmanaged.capacity	resolved	fn (bit_set.Dynamic) callconv(.@"inline") usize		verified	
+std.DynamicBitSetUnmanaged.isSet	resolved	fn (bit_set.Dynamic, usize) bool		verified	
+std.DynamicBitSetUnmanaged.count	resolved	fn (bit_set.Dynamic) usize		verified	
+std.DynamicBitSetUnmanaged.setValue	resolved	fn (*bit_set.Dynamic, usize, bool) void		verified	
+std.DynamicBitSetUnmanaged.set	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.DynamicBitSetUnmanaged.setRangeValue	resolved	fn (*bit_set.Dynamic, bit_set.Range, bool) void		verified	
+std.DynamicBitSetUnmanaged.unset	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.DynamicBitSetUnmanaged.unsetAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.setAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.toggle	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.DynamicBitSetUnmanaged.toggleSet	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.toggleAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.setUnion	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.setIntersection	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.DynamicBitSetUnmanaged.findFirstSet	resolved	fn (bit_set.Dynamic) ?usize		verified	
+std.DynamicBitSetUnmanaged.findLastSet	resolved	fn (bit_set.Dynamic) ?usize		verified	
+std.DynamicBitSetUnmanaged.toggleFirstSet	resolved	fn (*bit_set.Dynamic) ?usize		verified	
+std.DynamicBitSetUnmanaged.eql	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.DynamicBitSetUnmanaged.subsetOf	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.DynamicBitSetUnmanaged.supersetOf	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.DynamicBitSetUnmanaged.iterator	resolved	fn (*const bit_set.Dynamic, comptime bit_set.IteratorOptions) anytype		verified	
+std.DynamicBitSetUnmanaged.Iterator	resolved	fn (comptime bit_set.IteratorOptions) type		verified	
+std.Tz.allocator	resolved	mem.Allocator		verified	
+std.Tz.transitions	resolved	[]const tz.Transition		verified	
+std.Tz.timetypes	resolved	[]const tz.Timetype		verified	
+std.Tz.leapseconds	resolved	[]const tz.Leapsecond		verified	
+std.Tz.footer	resolved	?[]const u8		verified	
+std.Tz.parse	resolved	fn (mem.Allocator, *Io.Reader) @typeInfo(@typeInfo(@TypeOf(tz.Tz.parse)).@"fn".return_type.?).error_union.error_set!tz.Tz		verified	
+std.Tz.deinit	resolved	fn (*tz.Tz) void		verified	

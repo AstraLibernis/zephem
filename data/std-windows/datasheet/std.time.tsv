@@ -1,0 +1,87 @@
+path	kind	signature	source	status	summary
+std.time	ns	time	std.zig:106	verified	
+std.time.epoch	ns	time.epoch	time.zig:1	verified	Epoch reference times in terms of their difference from UTC 1970-01-01 in seconds.
+std.time.epoch.posix	const	0	time/epoch.zig:8	verified	Jan 01, 1970 AD
+std.time.epoch.dos	const	315532800	time/epoch.zig:10	verified	Jan 01, 1980 AD
+std.time.epoch.ios	const	978307200	time/epoch.zig:12	verified	Jan 01, 2001 AD
+std.time.epoch.openvms	const	-3506716800	time/epoch.zig:14	verified	Nov 17, 1858 AD
+std.time.epoch.zos	const	-2208988800	time/epoch.zig:16	verified	Jan 01, 1900 AD
+std.time.epoch.windows	const	-11644473600	time/epoch.zig:18	verified	Jan 01, 1601 AD
+std.time.epoch.amiga	const	252460800	time/epoch.zig:20	verified	Jan 01, 1978 AD
+std.time.epoch.pickos	const	-63244800	time/epoch.zig:22	verified	Dec 31, 1967 AD
+std.time.epoch.gps	const	315964800	time/epoch.zig:24	verified	Jan 06, 1980 AD
+std.time.epoch.clr	const	-62135769600	time/epoch.zig:26	verified	Jan 01, 0001 AD
+std.time.epoch.unix	alias	= std.time.epoch.posix	time/epoch.zig:28	verified	
+std.time.epoch.android	alias	= std.time.epoch.posix	time/epoch.zig:29	verified	
+std.time.epoch.os2	alias	= std.time.epoch.dos	time/epoch.zig:30	verified	
+std.time.epoch.bios	alias	= std.time.epoch.dos	time/epoch.zig:31	verified	
+std.time.epoch.vfat	alias	= std.time.epoch.dos	time/epoch.zig:32	verified	
+std.time.epoch.ntfs	alias	= std.time.epoch.windows	time/epoch.zig:33	verified	
+std.time.epoch.ntp	alias	= std.time.epoch.zos	time/epoch.zig:34	verified	
+std.time.epoch.jbase	alias	= std.time.epoch.pickos	time/epoch.zig:35	verified	
+std.time.epoch.aros	alias	= std.time.epoch.amiga	time/epoch.zig:36	verified	
+std.time.epoch.morphos	alias	= std.time.epoch.amiga	time/epoch.zig:37	verified	
+std.time.epoch.brew	alias	= std.time.epoch.gps	time/epoch.zig:38	verified	
+std.time.epoch.atsc	alias	= std.time.epoch.gps	time/epoch.zig:39	verified	
+std.time.epoch.go	alias	= std.time.epoch.clr	time/epoch.zig:40	verified	
+std.time.epoch.Year	alias	= u16	time/epoch.zig:43	verified	The type that holds the current year, i.e.
+std.time.epoch.epoch_year	const	1970	time/epoch.zig:45	verified	
+std.time.epoch.secs_per_day	const	u17	time/epoch.zig:46	verified	
+std.time.epoch.isLeapYear	fn	fn isLeapYear(year: Year) bool	time/epoch.zig:48	verified	
+std.time.epoch.getDaysInYear	fn	fn getDaysInYear(year: Year) u9	time/epoch.zig:63	verified	
+std.time.epoch.Month	enum	time.epoch.Month	time/epoch.zig:67	verified	
+std.time.epoch.Month.jan	tag	1	time/epoch.zig:68	compiles here	
+std.time.epoch.Month.feb	tag		time/epoch.zig:69	compiles here	
+std.time.epoch.Month.mar	tag		time/epoch.zig:70	compiles here	
+std.time.epoch.Month.apr	tag		time/epoch.zig:71	compiles here	
+std.time.epoch.Month.may	tag		time/epoch.zig:72	compiles here	
+std.time.epoch.Month.jun	tag		time/epoch.zig:73	compiles here	
+std.time.epoch.Month.jul	tag		time/epoch.zig:74	compiles here	
+std.time.epoch.Month.aug	tag		time/epoch.zig:75	compiles here	
+std.time.epoch.Month.sep	tag		time/epoch.zig:76	compiles here	
+std.time.epoch.Month.oct	tag		time/epoch.zig:77	compiles here	
+std.time.epoch.Month.nov	tag		time/epoch.zig:78	compiles here	
+std.time.epoch.Month.dec	tag		time/epoch.zig:79	compiles here	
+std.time.epoch.Month.numeric	fn	fn numeric(self: Month) u4	time/epoch.zig:83	verified	return the numeric calendar value for the given month i.e.
+std.time.epoch.getDaysInMonth	fn	fn getDaysInMonth(year: Year, month: Month) u5	time/epoch.zig:89	verified	Get the number of days in the given month and year
+std.time.epoch.YearAndDay	struct	time.epoch.YearAndDay	time/epoch.zig:109	verified	
+std.time.epoch.YearAndDay.year	field	Year	time/epoch.zig:110	verified	
+std.time.epoch.YearAndDay.day	field	u9	time/epoch.zig:112	verified	The number of days into the year (0 to 365)
+std.time.epoch.YearAndDay.calculateMonthDay	fn	fn calculateMonthDay(self: YearAndDay) MonthAndDay	time/epoch.zig:114	verified	
+std.time.epoch.MonthAndDay	struct	time.epoch.MonthAndDay	time/epoch.zig:128	verified	
+std.time.epoch.MonthAndDay.month	field	Month	time/epoch.zig:129	verified	
+std.time.epoch.MonthAndDay.day_index	field	u5	time/epoch.zig:130	verified	
+std.time.epoch.EpochDay	struct	time.epoch.EpochDay	time/epoch.zig:134	verified	days since epoch Jan 1, 1970
+std.time.epoch.EpochDay.day	field	u47	time/epoch.zig:135	verified	
+std.time.epoch.EpochDay.calculateYearDay	fn	fn calculateYearDay(self: EpochDay) YearAndDay	time/epoch.zig:136	verified	
+std.time.epoch.DaySeconds	struct	time.epoch.DaySeconds	time/epoch.zig:151	verified	seconds since start of day
+std.time.epoch.DaySeconds.secs	field	u17	time/epoch.zig:152	verified	
+std.time.epoch.DaySeconds.getHoursIntoDay	fn	fn getHoursIntoDay(self: DaySeconds) u5	time/epoch.zig:155	verified	the number of hours past the start of the day (0 to 23)
+std.time.epoch.DaySeconds.getMinutesIntoHour	fn	fn getMinutesIntoHour(self: DaySeconds) u6	time/epoch.zig:159	verified	the number of minutes past the hour (0 to 59)
+std.time.epoch.DaySeconds.getSecondsIntoMinute	fn	fn getSecondsIntoMinute(self: DaySeconds) u6	time/epoch.zig:163	verified	the number of seconds past the start of the minute (0 to 59)
+std.time.epoch.EpochSeconds	struct	time.epoch.EpochSeconds	time/epoch.zig:169	verified	seconds since epoch Jan 1, 1970 at 12:00 AM
+std.time.epoch.EpochSeconds.secs	field	u64	time/epoch.zig:170	verified	
+std.time.epoch.EpochSeconds.getEpochDay	fn	fn getEpochDay(self: EpochSeconds) EpochDay	time/epoch.zig:174	verified	Returns the number of days since the epoch as an EpochDay.
+std.time.epoch.EpochSeconds.getDaySeconds	fn	fn getDaySeconds(self: EpochSeconds) DaySeconds	time/epoch.zig:180	verified	Returns the number of seconds into the day as DaySeconds.
+std.time.ns_per_us	const	1000	time.zig:4	verified	
+std.time.ns_per_ms	const	1000000	time.zig:5	verified	
+std.time.ns_per_s	const	1000000000	time.zig:6	verified	
+std.time.ns_per_min	const	60000000000	time.zig:7	verified	
+std.time.ns_per_hour	const	3600000000000	time.zig:8	verified	
+std.time.ns_per_day	const	86400000000000	time.zig:9	verified	
+std.time.ns_per_week	const	604800000000000	time.zig:10	verified	
+std.time.us_per_ms	const	1000	time.zig:13	verified	
+std.time.us_per_s	const	1000000	time.zig:14	verified	
+std.time.us_per_min	const	60000000	time.zig:15	verified	
+std.time.us_per_hour	const	3600000000	time.zig:16	verified	
+std.time.us_per_day	const	86400000000	time.zig:17	verified	
+std.time.us_per_week	const	604800000000	time.zig:18	verified	
+std.time.ms_per_s	const	1000	time.zig:21	verified	
+std.time.ms_per_min	const	60000	time.zig:22	verified	
+std.time.ms_per_hour	const	3600000	time.zig:23	verified	
+std.time.ms_per_day	const	86400000	time.zig:24	verified	
+std.time.ms_per_week	const	604800000	time.zig:25	verified	
+std.time.s_per_min	const	60	time.zig:28	verified	
+std.time.s_per_hour	const	3600	time.zig:29	verified	
+std.time.s_per_day	const	86400	time.zig:30	verified	
+std.time.s_per_week	const	604800	time.zig:31	verified	
