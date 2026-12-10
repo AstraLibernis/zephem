@@ -17,6 +17,7 @@ const rel = @import("../relation.zig");
 const util = @import("../util.zig");
 const solo = @import("../depth/solo.zig");
 const warm = @import("../depth/warm.zig");
+const batch = @import("../depth/batch.zig");
 
 const names = [_][]const u8{ "extracted/status.tsv", "extracted/resolved.tsv", "extracted/poison.tsv" };
 const scratch_root = ".zig-cache/zephem-depth";
@@ -37,7 +38,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
         \\usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
         \\                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-        \\                    [--log FILE] [--warm]
+        \\                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+        \\                    [--run-cache DIR]
         \\
         \\  run the L5 reflection sweep: containers are probed ~50 per object file, then the
         \\  clean ones reflected ~50 per binary (see src/depth.zig)
@@ -47,6 +49,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
         \\  --warm     the probe's and rescue's analyse checks go to one kept-running compiler
         \\             per lane (experimental: lab E75)
+        \\  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+        \\             (experimental: lab E76)
+        \\  --run-batch N  containers per run binary (default 50)
+        \\  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;
@@ -72,6 +78,13 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             log = argv.value(c, args, &i, "--log", usage);
         } else if (std.mem.eql(u8, arg, "--warm")) {
             warm_on = true;
+        } else if (std.mem.eql(u8, arg, "--self-hosted")) {
+            solo.run_options.self_hosted = true;
+        } else if (std.mem.eql(u8, arg, "--run-batch")) {
+            batch.run_batch = argv.intValue(c, usize, args, &i, "--run-batch", usage);
+            if (batch.run_batch < 1) argv.reject(c, arg, usage);
+        } else if (std.mem.eql(u8, arg, "--run-cache")) {
+            solo.run_options.cache_dir = argv.value(c, args, &i, "--run-cache", usage);
         } else argv.reject(c, arg, usage);
     }
 

@@ -36,6 +36,9 @@ const One = solo.One;
 const SweepCtx = solo.SweepCtx;
 
 const batch_size = 50;
+/// Containers per run binary (`zephem depth --run-batch N`): each new binary pays a first-launch
+/// scan (~0.6-1.5 s on Windows, lab E76) besides its build, so fewer, larger binaries may win.
+pub var run_batch: usize = batch_size;
 
 pub const Phases = struct { probe_ms: u64 = 0, run_ms: u64 = 0 };
 
@@ -76,7 +79,7 @@ pub fn sweepBatched(a: std.mem.Allocator, io: std.Io, sctx: SweepCtx, jobs: usiz
 
     // 2. run
     t = std.Io.Clock.awake.now(io);
-    const run_groups = try chunk(a, clean.items, batch_size);
+    const run_groups = try chunk(a, clean.items, run_batch);
     const ran = try proc.parMap([]Verdict, a, jobs, run_groups.len, BatchCtx{ .s = sctx, .groups = run_groups }, runGroup);
     for (ran) |vs| for (vs) |v| {
         results[v.i] = v.one;

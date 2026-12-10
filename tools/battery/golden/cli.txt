@@ -112,7 +112,8 @@ usage: zephem std [--check] [--depth N]
 --- stdout
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -122,12 +123,17 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 --- stderr
 === run depth --help (exit 0)
 --- stdout
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -137,6 +143,10 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 --- stderr
 === run overlays -h (exit 0)
 --- stdout
@@ -329,7 +339,8 @@ zephem: --only requires a value
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -339,6 +350,10 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run depth --bogus (exit 2)
 --- stdout
 --- stderr
@@ -346,7 +361,8 @@ zephem: unrecognised argument: --bogus
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -356,6 +372,10 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run depth --jobs x (exit 2)
 --- stdout
 --- stderr
@@ -363,7 +383,8 @@ zephem: --jobs expects a number, got: x
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -373,6 +394,10 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run docs --bogus (exit 2)
 --- stdout
 --- stderr
@@ -468,7 +493,8 @@ zephem: --only requires a value
 
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
-                    [--log FILE] [--warm]
+                    [--log FILE] [--warm] [--self-hosted] [--run-batch N]
+                    [--run-cache DIR]
 
   run the L5 reflection sweep: containers are probed ~50 per object file, then the
   clean ones reflected ~50 per binary (see src/depth.zig)
@@ -478,6 +504,10 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
   --warm     the probe's and rescue's analyse checks go to one kept-running compiler
              per lane (experimental: lab E75)
+  --self-hosted  `zig run` builds with Zig's own code generator (-fno-llvm), not LLVM
+             (experimental: lab E76)
+  --run-batch N  containers per run binary (default 50)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === ZEPHEM_DATA=$WORK/emptymap run std --check (exit 3)
 --- stdout
 [check]    proving reproducibility  (zig 0.17.1, depth 24)

@@ -57,10 +57,26 @@ pub fn resetCompiles() void {
 /// How a scratch file is compiled: `zig run`, or analysis only (`build-obj -fno-emit-bin`).
 pub const How = enum { run, analyse };
 
+/// How `zig run` builds (the sweep study, lab E76). `self_hosted`: Zig's own code generator
+/// (`-fno-llvm`), ~4x quicker to build than LLVM with identical rows once `norm` strips the
+/// anonymous-type counters. `cache_dir`: a cache of the sweep's own, so it can be cleared to
+/// measure a cold run (unset: Zig's default cache).
+pub const RunOptions = struct { self_hosted: bool = false, cache_dir: ?[]const u8 = null };
+pub var run_options: RunOptions = .{};
+
+fn runArgv(a: std.mem.Allocator, zig_exe: []const u8, file: []const u8) ![]const []const u8 {
+    var argv: std.ArrayList([]const u8) = .empty;
+    try argv.appendSlice(a, &.{ zig_exe, "run" });
+    if (run_options.self_hosted) try argv.append(a, "-fno-llvm");
+    if (run_options.cache_dir) |d| try argv.appendSlice(a, &.{ "--cache-dir", d });
+    try argv.append(a, file);
+    return argv.items;
+}
+
 pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, file: []const u8, timeout_s: u32) !proc.Output {
     const t = std.Io.Clock.awake.now(io);
     const out = switch (how) {
-        .run => proc.runTimed(a, io, &.{ zig_exe, "run", file }, timeout_s),
+        .run => proc.runTimed(a, io, try runArgv(a, zig_exe, file), timeout_s),
         .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", file }, timeout_s),
     };
     if (compile_log.on) compile_log.add(io, how, file, null, t, if (out) |o| o.exit_code else |_| -1);
