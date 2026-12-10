@@ -99,6 +99,16 @@ never folded into the base.
    is never truncated. `verify-diff` counts an omitted report section as 0 (a patch-release
    diff has no moves or deprecations). zephem's own source uses the 0.17 successors of the
    deprecated std APIs; the extractor still builds on 0.16.
+14. **fixes, the datasheet, and a faster sweep** (2026-12-09 → 12-10) — the bench
+   reorganisation's findings fixed a package at a time (below), with the owner's decisions: no
+   version history, current Zig only, four unused overlays gone, what Zig reports is the fact.
+   The datasheet became an index that points into Zig's source (one file per module, the
+   command, its signature, status and Zig's own first doc sentence). `zephem regen` rebuilds the
+   map and every output in one run and starts a depth sweep only with `--sweep`. The sweep was
+   taken apart in the lab (E72-E80) and rebuilt: kept-running compilers, 200 containers per run
+   binary, an adaptive rescue search with checks written as one function per decl; a full
+   Windows sweep is several times faster (timings in the lab book, E77-E80) and byte-identical to
+   the committed map.
 
 ---
 
@@ -174,8 +184,13 @@ the map says. Every problem it found was written down, not fixed: they are all b
 5. **Each change is recorded** as an experiment in the provenance lab book; the finding's line
    here is deleted when it is fixed (the record keeps the history).
 6. **Load limits.** Heavy jobs on the tablet use 2-4 lanes (three hard stops under all-core load);
-   the full depth sweep is an hour of all-core work, so it is proven on the fixed 500-container
-   sample unless the owner asks for the full run.
+   `zephem depth` defaults to the CPUs but at most one lane per 2 GB of RAM (3 here). A sweep
+   runs only when the owner asks; a sweep change is proven on the fixed 500-container sample or
+   the 33 containers that need a rescue, and becomes a default only after a full sweep is
+   byte-identical to the committed map.
+7. **What Zig says under a default compile is the fact.** A speed-up that changes the code
+   generator, linker or `builtin` values changes the facts (F43: `-fno-llvm` changed 140 rows) and
+   is not used.
 
 ### Phase 0 — baseline and instruments (before any fix)
 
@@ -284,7 +299,7 @@ finding's line is deleted from its phase when it is fixed or its code is deleted
 
 | # | Package | Findings | Where |
 |---|---|---|---|
-| W9 | The depth sweep | C4, C5, C9 (C1 fixed, E56) | `src/depth/` |
+| W9 | The depth sweep | C4 (C1 fixed, E56; C5, C9 fixed, E81) | `src/depth/` |
 | W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70) | `std` command |
 | W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
 | R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
@@ -311,7 +326,12 @@ describing the previous files (G7). W8 is done (E64): `deps` reports an unparsab
 the package's dependencies or calling it "exports no module" (G4); a local package is keyed
 `local-<name>-<8 hex of its project-relative path>`, so two local packages with one name are
 both kept, with a warning, and older versions are pruned only after the whole graph is mapped
-(G5).
+(G5). C5 and C9 are fixed (E81): a failure of this machine during a sweep (out of memory, a
+scratch file that cannot be written, a compiler that cannot be started) is recorded once by
+whichever lane meets it, the other lanes stop taking work, and `zephem depth` exits 3 naming the
+cause with nothing written. Before, a batch panicked the process, the solo path wrote `spawn
+failed` as a container's poison reason (the new test shows the old code even counting such a
+container as resolved with no rows), and the rescue silently left its container poison.
 
 ### Phase 2 — wrong answers (the map, a query or a report says something false)
 
@@ -319,22 +339,18 @@ both kept, with a warning, and older versions are pruned only after the whole gr
   extractor. Remove the flag (and the "depth 24" in the output) or wire it.
 ### Phase 3 — failures that are silent, misleading or crash
 
-- **C5** a probe or run batch that hits OOM or a scratch-write error panics the whole sweep
-  instead of falling back to solo. Return errors.
 - **G3** (the rest; the bare error is fixed, E62) with `$ZEPHEM_DATA` set, the docs read one map
   and are written under `data/std/`. Part of R5 (docs from the host's map).
-- **C9 A local failure is recorded as a poison container**: in `soloReflect` a failed scratch
-  write, a spawn failure or out of memory becomes a poison row (`spawn failed`), as if std had
-  failed to compile. HONEST POISON rejects it afterwards, but the report then blames a poison
-  reason, not the local cause. Fail the sweep with the cause instead.
 
 ### Phase 4 — runtime (only what phase 0 measured)
 
 - **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
   hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
-- The depth sweep's remaining ideas (see "Performance" below): peeling std-error culprits instead
-  of halving, and the incremental dev mode.
+- The depth sweep: done for now (2026-12-10, see "Performance" below). Open in the lab: the best
+  lane count against memory (H-2026-12-10-4) and the first-launch scan of each new binary
+  (H-2026-12-10-5, needs the owner's approval for any Defender setting). Not yet run on Linux:
+  the next Linux sweep is compared with the committed Linux map before its output is trusted.
 
 ### Phase 5 — checks, tests and cleanup
 
@@ -413,7 +429,34 @@ most of a `zig run` of one container is **analysing std's startup code** (`start
 costs nearly as much; the per-container reflection itself is a small fraction of that when 50
 containers share one binary, with byte-identical rows. So the old one-process-per-container sweep
 paid that fixed cost once per container, and adding lanes did not help there (the CPU was already
-full). The open sweep study (lab book H-2026-12-10-1..5) measures the same on this Windows tablet.
+full). The sweep study of 2026-12-10 (lab book E72-E80) measured the same on the Windows tablet
+(most of each fresh compile is a fixed start-up paid before it reaches the container, E73) and
+rebuilt the engine
+around it; the items marked 2026-12-10 below are its result.
+
+- ✅ **Kept-running compilers** (2026-12-10, `src/depth/warm.zig`, E74-E77) — every analyse-only
+  check (probes, rescue) goes to one `zig build-obj -fincremental --listen=-` compiler per lane,
+  which re-checks a rewritten file without that start-up (E74, E75). It slows as it
+  accumulates, so it restarts when it moves to another job (the probe, or one rescued
+  container). The error text is the CLI's, byte for byte. `--cold` keeps one fresh compiler per
+  check to re-prove the same bytes.
+- ✅ **200 containers per run binary** (2026-12-10, E76-E77) — a run binary costs a build and, on
+  Windows, a scan on its first launch (a relaunch is far cheaper): fewer, larger binaries.
+- ✅ **The adaptive rescue search, checks as one function per decl** (2026-12-10, E78-E80) — a
+  failing container's bad decls are found in groups sized from the failure rate seen (one at a
+  time where most fail, up to 64 where few do), a failing group split in quarters, not halves;
+  each check is written as one function per decl with a direct `@field`, cheaper per decl than
+  the old filter that scanned every decl of the container. On the 33 Windows containers that
+  need a rescue: 2,194 checks to 1,612, about half the lane time (E79, E80). `--rescue adaptive`
+  (the old filter) and `--rescue halves` (the old search) are kept to re-prove the same bytes.
+- ✗ **Zig's own code generator for run binaries** (`-fno-llvm`, 2026-12-10, E76-E77) — builds
+  quicker but changes facts: `std.lang.VaList` is disabled only under LLVM, and `std.os.wasi`
+  links only without LLD (140 rows). The map records a default compile (F43).
+- ✗ **Naming every failing decl from one compile** (2026-12-10, E80; the "peel" idea below, with
+  structured reference traces instead of text matching) — it names WHICH decls fail with no
+  false blame, but an error two decls share is reported once, so the other can be given its
+  second error (`std.heap.brk_allocator`); exact reasons would need a check per named decl,
+  slower than the adaptive search. What it taught (checks as one function per decl) was kept.
 
 - ✅ **Probe-then-run batching** (2026-09-28, `src/depth.zig`) — ~50 containers per object file,
   analysis only (`build-obj -fno-emit-bin`), finds the failing ones: an error inside the generated
@@ -422,12 +465,13 @@ full). The open sweep study (lab book H-2026-12-10-1..5) measures the same on th
   binary, each introduced by a marker line. Any batch that still fails (a link-only error, a
   timeout) splits in half down to the solo path, so the solo path is the base case of both.
   Proven byte-identical to `--solo` over the full sweep (all three files), and `--check` passes.
-  Roughly ten times faster than the solo sweep on the same machine (lab book E71). Of the batched
-  time, most is the probe phase — mostly batches split because of std-located errors.
+  Roughly ten times faster than the solo sweep on the same machine (lab book E71). Until
+  2026-12-10 most of the batched time was the probe and the rescue, mostly compiles split because
+  of std-located errors (now the items above).
 - ✅ **The `()` skip** (above) removes the guaranteed-fail compiles. Small, correct.
-- ◐ **Peel std-error culprits instead of halving** — the probe phase's remaining cost. Tried
-  2026-09-28 and backed out untested: the first version lost the reference trace when a `note:`
-  line sat between an error and its trace, and re-probed the same batch forever.
+- ✗ **Peel std-error culprits instead of halving** — tried 2026-09-28 and backed out untested
+  (the text matching lost the reference trace when a `note:` line sat between an error and its
+  trace). Re-tried 2026-12-10 with structured traces: see "Naming every failing decl" above.
 - ✗ **Batching blindly** (2026-07-17) — every batch held a failing container (~23% fail), so every
   batch bisected and paid solo cost plus the failed recompiles. Probing first is what fixed it.
 - ✗ **Reporting the rows through `@compileError`** (no binary at all) — slower: comptime string
@@ -437,7 +481,8 @@ full). The open sweep study (lab book H-2026-12-10-1..5) measures the same on th
   change the reflected data (`std.debug` reflects differently). Rejected: the map describes a
   normal build.
 - ◐ **Incremental dev mode** (reuse prior verdicts, re-reflect only changed containers) — a large
-  win for iteration, but *not* the reproducible build, which must ask the compiler cold. Not built.
+  win for iteration, but *not* the reproducible build, which must ask the compiler. Not built.
+  (Not the kept-running compilers above: those still ask the compiler about every container.)
 
 ## Known hardening (from the 2026-06-19 adversarial audit)
 
