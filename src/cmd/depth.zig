@@ -18,6 +18,7 @@ const util = @import("../util.zig");
 const solo = @import("../depth/solo.zig");
 const warm = @import("../depth/warm.zig");
 const batch = @import("../depth/batch.zig");
+const rescue = @import("../depth/rescue.zig");
 
 const names = [_][]const u8{ "extracted/status.tsv", "extracted/resolved.tsv", "extracted/poison.tsv" };
 const scratch_root = ".zig-cache/zephem-depth";
@@ -31,6 +32,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     var jobs: usize = 0;
     var out: ?[]const u8 = null;
     var log: ?[]const u8 = null;
+    var rescue_dump: ?[]const u8 = null;
     var commit = false;
     var check = false;
     var mode: depth.Mode = .batched;
@@ -38,6 +40,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
         \\                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
         \\                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+        \\                    [--rescue-dump FILE]
         \\
         \\  run the L5 reflection sweep: containers are probed ~50 per object file on one
         \\  kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -50,6 +53,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\  --cold     a fresh compiler for every check instead of kept-running ones (the
         \\             previous engine, kept to re-prove the same bytes)
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+        \\  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
         \\  --run-batch N  containers per run binary (default 200)
         \\  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
         \\
@@ -73,6 +77,8 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
             jobs = argv.intValue(c, usize, args, &i, "--jobs", usage);
         } else if (std.mem.eql(u8, arg, "--out")) {
             out = argv.value(c, args, &i, "--out", usage);
+        } else if (std.mem.eql(u8, arg, "--rescue-dump")) {
+            rescue_dump = argv.value(c, args, &i, "--rescue-dump", usage);
         } else if (std.mem.eql(u8, arg, "--log")) {
             log = argv.value(c, args, &i, "--log", usage);
         } else if (std.mem.eql(u8, arg, "--cold")) {
@@ -130,6 +136,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const engine = if (mode == .solo) "solo" else if (warm.enabled) "batched, kept-running compilers" else "batched, cold";
     try w.print("[L5] reflecting {d} container(s) — {s}, {d} lanes, {d}s timeout per compile\n", .{ all_targets.len, engine, jcount, timeout_s });
     if (log != null) solo.compile_log.on = true;
+    if (rescue_dump != null) rescue.dump_on = true;
     const counts = try depth.sweep(c, all_targets, skips, values, env.zig_exe, template, env.std_dir, try std.Io.Dir.path.join(a, &.{ scratch_root, "scratch" }), outdir, timeout_s, jcount, mode);
     if (log) |path| {
         var body: std.ArrayList(u8) = .empty;
@@ -137,6 +144,13 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         try body.appendSlice(a, solo.compile_log.lines.items);
         try util.writeFile(c.io, path, body.items);
         try w.print("[L5] compile log → {s}\n", .{path});
+    }
+    if (rescue_dump) |path| {
+        var body: std.ArrayList(u8) = .empty;
+        try body.appendSlice(a, "container\tpos\tdecl\tverdict\n");
+        try body.appendSlice(a, rescue.dump_lines.items);
+        try util.writeFile(c.io, path, body.items);
+        try w.print("[L5] rescue dump → {s}\n", .{path});
     }
     try w.print("[L5] resolved: {d} containers + {d} partial, {d} rows   poison: {d} containers + {d} decls   private: {d}   skipped: {d} (no expression reaches it, or a value its parent reflects)   attempted: {d} of {d} listed\n", .{ counts.resolved_containers, counts.partial, counts.resolved_rows, counts.poison, counts.decl_poison, counts.private, counts.skipped, counts.attempted, counts.listed });
     if (mode == .batched) try w.print("[L5] probe {d} ms ({d} compiles) · run {d} ms ({d} compiles) · {d} solo · rescue {d} ms ({d} compiles)\n", .{ counts.probe_ms, counts.probe_compiles, counts.run_ms, counts.run_compiles, counts.solo_compiles, counts.rescue_ms, counts.rescue_compiles });

@@ -73,6 +73,16 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
         try goods[ch.k].appendSlice(a, sp.good);
         try bads[ch.k].appendSlice(a, sp.bad);
     }
+    if (dump_on) for (names, goods, ok, 0..) |maybe, g, o, k| if (maybe) |ns| if (o) {
+        // the ground truth for the rescue workbench: every decl, in the order tested, and
+        // whether it analyses cleanly (anything not clean failed on its own)
+        for (ns, 0..) |n, pos| {
+            const clean = for (g.items) |x| {
+                if (std.mem.eql(u8, x, n)) break true;
+            } else false;
+            try dump_lines.print(a, "{s}\t{d}\t{s}\t{s}\n", .{ sctx.targets[failed.items[k]], pos, n, if (clean) "ok" else "fail" });
+        }
+    };
 
     const Ctx3 = struct { sctx: SweepCtx, idx: []const usize, goods: []const std.ArrayList([]const u8), bads: []const std.ArrayList([]const u8), ok: []const bool };
     const rescued = try proc.parMap(?One, a, jobs, failed.items.len, Ctx3{ .sctx = sctx, .idx = failed.items, .goods = goods, .bads = bads, .ok = ok }, struct {
@@ -93,6 +103,11 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
         results[i] = one;
     };
 }
+
+/// `zephem depth --rescue-dump FILE`: one line per rescued decl (container, position, name,
+/// ok|fail), the ground truth for testing other search strategies offline (lab E78).
+pub var dump_on = false;
+pub var dump_lines: std.ArrayList(u8) = .empty;
 
 /// Decls per rescue chunk: small enough that a chunk of libc externs bisects in a few seconds,
 /// large enough that a clean chunk costs one compile.

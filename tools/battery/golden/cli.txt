@@ -113,6 +113,7 @@ usage: zephem std [--check] [--depth N]
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -125,6 +126,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 --- stderr
@@ -133,6 +135,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -145,6 +148,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 --- stderr
@@ -340,6 +344,7 @@ zephem: --only requires a value
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -352,6 +357,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run depth --bogus (exit 2)
@@ -362,6 +368,7 @@ zephem: unrecognised argument: --bogus
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -374,6 +381,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run depth --jobs x (exit 2)
@@ -384,6 +392,7 @@ zephem: --jobs expects a number, got: x
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -396,6 +405,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run docs --bogus (exit 2)
@@ -494,6 +504,7 @@ zephem: --only requires a value
 usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
                     [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
                     [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue-dump FILE]
 
   run the L5 reflection sweep: containers are probed ~50 per object file on one
   kept-running compiler per lane, then the clean ones reflected ~200 per binary
@@ -506,6 +517,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --cold     a fresh compiler for every check instead of kept-running ones (the
              previous engine, kept to re-prove the same bytes)
   --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
   --run-batch N  containers per run binary (default 200)
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === ZEPHEM_DATA=$WORK/emptymap run std --check (exit 3)
