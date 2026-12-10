@@ -8,6 +8,28 @@ usually a release or two out of date: `std.io.getStdOut`, `GeneralPurposeAllocat
 `PATH`, never from memory. `zephem deps` does the same for your project's packages
 ([below](#your-projects-dependencies)).
 
+## For an LLM: start here
+
+**Before writing Zig against std, read the datasheet** for the OS you target. It is the complete,
+compiler-measured list of everything you can use in this Zig, one line per command: the name to
+write, its kind, its signature as Zig writes it, a status (`verified`, `deprecated`, `fails here`
+…), Zig's own one-sentence description, and the `file:line` in Zig's `lib/std/` where its full
+signature and docs live. **If a name is not in it, it does not exist in this version: do not
+write it.**
+
+- Windows: [`data/std-windows/datasheet/README.md`](data/std-windows/datasheet/README.md), then
+  the module's file, named by its path (`std.mem.tsv`, `std.Io.tsv`, …; a large module's big
+  sub-namespaces get files of their own, such as `std.os.linux.BPF.tsv`, all listed in that
+  README), and `builtins.tsv` for the `@` builtins.
+- Linux: `data/std/datasheet/`, written on the next Linux regeneration (each OS's map is made on
+  that OS).
+- A person wanting the shape of std first: `OVERVIEW.md` in the same folder (Zig's own module
+  tree, each module's first doc sentence and its counts).
+
+The datasheet is an index into Zig, not a copy of it: for anything more than the line gives, open
+the `file:line` it names. With zephem built, `zephem look` and `zephem map` answer the same
+questions from the command line (below).
+
 ## Try it
 
 ```sh
