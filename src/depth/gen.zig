@@ -177,6 +177,44 @@ pub fn rescueProbe(a: std.mem.Allocator, src: []const u8) ![]const u8 {
     , .{src});
 }
 
+/// `src` (no ONLY set) plus one analysis-only `export fn zephem_d<k>` per decl of `names`, each
+/// with its own copy of `emit`'s per-decl step and a direct `@field`, so one compile reports each
+/// failing decl's own error (lab E80): an error in its body falls in its line range, one inside
+/// std names `zephem_d<k>` in its reference trace. `ranges` gets each function's first and last
+/// line (1-based). The direct `@field` also skips the ONLY filter's scan of every decl of the
+/// container, ~3x cheaper per decl.
+pub fn perDeclProbe(a: std.mem.Allocator, src: []const u8, names: []const []const u8, ranges: [][2]usize) ![]const u8 {
+    var w: std.Io.Writer.Allocating = .init(a);
+    try w.writer.writeAll(src);
+    var line = std.mem.count(u8, src, "\n");
+    for (names, 0..) |d, k| {
+        const body = try a.print(
+            \\export fn zephem_d{d}() void {{
+            \\    @setEvalBranchQuota(2_000_000);
+            \\    var wbuf: [1 << 16]u8 = undefined;
+            \\    var dw: std.Io.Writer = .fixed(&wbuf);
+            \\    const w = &dw;
+            \\    const d = {s};
+            \\    const field = @field(TARGET, d);
+            \\    const child = TARGET_PATH ++ "." ++ comptime quoteId(d);
+            \\    if (@TypeOf(field) == type) {{
+            \\        w.print("{{s}}\ttype\t{{s}}\n", .{{ child, @typeName(field) }}) catch {{}};
+            \\        const skip = comptime inSkip(&SKIP, d);
+            \\        if (DESCEND > 0 and comptime isContainer(field) and !skip) emit(w, &SKIP, child, field, DESCEND - 1, false) catch {{}};
+            \\    }} else {{
+            \\        emitScalar(w, child, field) catch {{}};
+            \\    }}
+            \\}}
+            \\
+        , .{ k, try zigString(a, d) });
+        const nl = std.mem.count(u8, body, "\n");
+        ranges[k] = .{ line + 1, line + nl };
+        line += nl;
+        try w.writer.writeAll(body);
+    }
+    return w.written();
+}
+
 /// `src` plus a `main` reflecting the container (its ONLY set) to stdout.
 pub fn reflectMain(a: std.mem.Allocator, src: []const u8) ![]const u8 {
     return a.print("{s}{s}" ++

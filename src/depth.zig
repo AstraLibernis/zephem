@@ -185,5 +185,37 @@ pub fn selfTest(c: Ctx, zig_exe: []const u8, template: []const u8, scratch_dir: 
     for (gen.selftest_want) |row| if (std.mem.find(u8, res.stdout, row) == null) {
         return try c.a.print("the template ran but did not emit `{s}`; it printed:\n{s}", .{ std.mem.trimEnd(u8, row, "\n"), res.stdout });
     };
+    return roundOneSelfTest(c, zig_exe, template, scratch_dir, timeout_s);
+}
+
+/// The `direct` rescue checks decls through `gen.perDeclProbe`'s generated functions; a bug in
+/// them would fail every check and blame every decl (it did once, lab E80). So before a sweep: a
+/// struct of four clean decls and one `@compileError`, through `gen.perDeclProbe`, must name
+/// exactly that one.
+fn roundOneSelfTest(c: Ctx, zig_exe: []const u8, template: []const u8, scratch_dir: []const u8, timeout_s: u32) !?[]const u8 {
+    const names = [_][]const u8{ "n", "flag", "T", "f", "bad" };
+    const base = try gen.rescueSource(c.a, template, "std", &.{}, null);
+    const retargeted = try util.replaceAll(c.a, base, "const TARGET = @import(\"std\");", "const TARGET = ZephemRoundOne;");
+    if (std.mem.eql(u8, retargeted, base)) return "round-1 self-test: the template's TARGET line was not found";
+    const src = try c.a.print("{s}\n{s}", .{
+        retargeted,
+        \\const ZephemRoundOne = struct {
+        \\    pub const n: u32 = 7;
+        \\    pub const flag = true;
+        \\    pub const T = u8;
+        \\    pub fn f() void {}
+        \\    pub const bad = @compileError("zephem round-1 self-test");
+        \\};
+        \\
+    });
+    var ranges: [names.len][2]usize = undefined;
+    const body = try gen.perDeclProbe(c.a, src, &names, &ranges);
+    const file = try std.Io.Dir.path.join(c.a, &.{ scratch_dir, "selftest-round1.zig" });
+    try util.writeFile(c.io, file, body);
+    const res = try solo.compile(c.a, c.io, zig_exe, .analyse, file, timeout_s);
+    const first = try rescue.attribute(c.a, res.stderr, file, &ranges);
+    for (first, names) |e, n| if ((e != null) != std.mem.eql(u8, n, "bad")) {
+        return try c.a.print("round-1 self-test: decl `{s}` {s}; the compile said:\n{s}", .{ n, if (e != null) "was blamed but is clean" else "fails but was not named", res.stderr });
+    };
     return null;
 }

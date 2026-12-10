@@ -77,7 +77,7 @@ pub fn compile(a: std.mem.Allocator, io: std.Io, zig_exe: []const u8, how: How, 
     const t = std.Io.Clock.awake.now(io);
     const out = switch (how) {
         .run => proc.runTimed(a, io, try runArgv(a, zig_exe, file), timeout_s),
-        .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", file }, timeout_s),
+        .analyse => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", warm.proc_ref_trace, file }, timeout_s),
     };
     if (compile_log.on) compile_log.add(io, how, file, null, t, if (out) |o| o.exit_code else |_| -1);
     return out;

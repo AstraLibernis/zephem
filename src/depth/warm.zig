@@ -12,6 +12,11 @@ const std = @import("std");
 const Io = std.Io;
 const proc = @import("../proc.zig");
 const util = @import("../util.zig");
+/// Every analyse check, warm or cold, asks for this deep a reference trace, so an error inside
+/// std leads back to the generated function that reached it (the pre-sweep round-1 self-test,
+/// lab E80) and both engines render the same text. It only adds lines after each error; the
+/// first error line, which every poison reason is taken from, is unchanged.
+pub const proc_ref_trace = "-freference-trace=200";
 
 /// One kept-running compiler and the root file it watches.
 pub const Warm = struct {
@@ -31,7 +36,7 @@ pub const Warm = struct {
         w.buf = try pa.create(Io.File.MultiReader.Buffer(2));
         w.mr = try pa.create(Io.File.MultiReader);
         w.child = try std.process.spawn(io, .{
-            .argv = &.{ zig_exe, "build-obj", "-fno-emit-bin", "-fincremental", "--cache-dir", w.cache, "--listen=-", w.file },
+            .argv = &.{ zig_exe, "build-obj", "-fno-emit-bin", proc_ref_trace, "-fincremental", "--cache-dir", w.cache, "--listen=-", w.file },
             .stdin = .pipe,
             .stdout = .pipe,
             .stderr = .pipe,
@@ -124,7 +129,7 @@ pub const Pool = struct {
         }
         file.* = w.file;
         return w.check(a, io, zig_exe, body, timeout_s) catch |err| switch (err) {
-            error.Crashed => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", w.file }, timeout_s),
+            error.Crashed => proc.runTimed(a, io, &.{ zig_exe, "build-obj", "-fno-emit-bin", proc_ref_trace, w.file }, timeout_s),
             else => |e| return e,
         };
     }

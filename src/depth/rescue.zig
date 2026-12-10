@@ -46,7 +46,7 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
         var s: usize = 0;
         const step: usize = switch (strategy) {
             .halves => rescue_chunk,
-            .adaptive => adaptive_segment,
+            .adaptive, .direct => adaptive_segment,
         };
         while (s < ns.len) : (s += step) try chunks.append(a, .{ .k = k, .set = ns[s..@min(s + step, ns.len)] });
     };
@@ -60,7 +60,7 @@ pub fn rescueAll(a: std.mem.Allocator, sctx: SweepCtx, jobs: usize, results: []O
             var bad: std.ArrayList([]const u8) = .empty;
             (switch (strategy) {
                 .halves => r.bisect(ch.set, &good, &bad),
-                .adaptive => r.adaptive(ch.set, &good, &bad),
+                .adaptive, .direct => r.adaptive(ch.set, &good, &bad),
             }) catch return .{ .good = &.{}, .bad = &.{}, .ok = false };
             return .{ .good = good.items, .bad = bad.items, .ok = true };
         }
@@ -117,12 +117,15 @@ pub var dump_on = false;
 pub var dump_lines: std.ArrayList(u8) = .empty;
 
 /// How the rescue searches a container for its failing decls (`zephem depth --rescue S`):
-/// `adaptive` (default), segments of 64 walked in groups sized from the failure rate seen;
-/// `halves`, chunks of 16 halved on failure, kept to re-prove the same bytes. On the 33 Windows
-/// containers that need a rescue: 1,612 compiles vs 2,194 and ~30% less lane time, output
-/// identical; a full Windows sweep with it is byte-identical to the committed map (lab E79).
-pub const Strategy = enum { halves, adaptive };
-pub var strategy: Strategy = .adaptive;
+/// - `direct` (default): the adaptive search, each check written as one function per decl (a
+///   direct `@field`) instead of the ONLY filter that scans every decl of the container: same
+///   checks and verdicts, ~29% less lane time on the 33 Windows containers that need a rescue
+///   (lab E80); a full Windows sweep with it is byte-identical to the committed map.
+/// - `adaptive`: segments of 64 walked in groups sized from the failure rate seen, checks via the
+///   ONLY filter: 1,612 compiles vs 2,194 for `halves`, ~30% less lane time (lab E79).
+/// - `halves`: chunks of 16 halved on failure. The last two are kept to re-prove the same bytes.
+pub const Strategy = enum { halves, adaptive, direct };
+pub var strategy: Strategy = .direct;
 
 /// Decls per adaptive segment: the unit handed to a lane (E78: 32, 64 and 128 model the same).
 const adaptive_segment = 64;
@@ -130,6 +133,43 @@ const adaptive_segment = 64;
 /// Decls per rescue chunk: small enough that a chunk of libc externs bisects in a few seconds,
 /// large enough that a clean chunk costs one compile.
 const rescue_chunk = 16;
+
+/// The first error line a per-decl compile (`gen.perDeclProbe`, written to `file`, functions in
+/// `ranges`) gave each decl, or null for a decl it named no error for. An error belongs to decl
+/// k when it lies in k's function, or when its reference trace names `zephem_d<k>`. Used by the
+/// pre-sweep self-test to prove the generated functions blame exactly the failing decl.
+///
+/// Not used to record reasons (lab E80): which decls fail it gets right (no false blame in
+/// 3,490), but an error two decls share is reported once, for one of them, so the other may be
+/// given its second error (std.heap.brk_allocator: `:187` instead of its own first, `:15`).
+pub fn attribute(a: std.mem.Allocator, stderr: []const u8, file: []const u8, ranges: []const [2]usize) ![]?[]const u8 {
+    const first = try a.alloc(?[]const u8, ranges.len);
+    @memset(first, null);
+    var head: ?[]const u8 = null; // the current error's first line, until it is attributed
+    var lines = std.mem.splitScalar(u8, stderr, '\n');
+    while (lines.next()) |raw| {
+        if (raw.len > 0 and raw[0] != ' ' and raw[0] != '\t') if (std.mem.find(u8, raw, ": error: ")) |at| {
+            head = raw;
+            if (norm.genLine(raw[0..at], file)) |ln| for (ranges, 0..) |rg, k| {
+                if (ln >= rg[0] and ln <= rg[1]) {
+                    if (first[k] == null) first[k] = raw;
+                    head = null;
+                    break;
+                }
+            };
+            continue;
+        };
+        const h = head orelse continue;
+        const at = std.mem.find(u8, raw, "zephem_d") orelse continue;
+        var end = at + "zephem_d".len;
+        while (end < raw.len and std.ascii.isDigit(raw[end])) end += 1;
+        const k = std.fmt.parseInt(usize, raw[at + "zephem_d".len .. end], 10) catch continue;
+        if (k >= ranges.len) continue;
+        if (first[k] == null) first[k] = h;
+        head = null;
+    }
+    return first;
+}
 
 /// One container's rescue compiles. Thread-safe like `reflectOne`: page-allocator only, scratch
 /// files unique per (container, chunk, compile).
@@ -170,7 +210,10 @@ const Rescue = struct {
     /// Analyse `set`: true when it fails. A set that passes is recorded good; a single decl that
     /// fails becomes a poison row (none for a map container: its own status row says it).
     fn tryset(r: *Rescue, set: []const []const u8, good: *std.ArrayList([]const u8), bad: *std.ArrayList([]const u8)) !bool {
-        const body = try gen.rescueProbe(r.a, try r.source(set));
+        const body = if (strategy == .direct) blk: {
+            const ranges = try r.a.alloc([2]usize, set.len);
+            break :blk try gen.perDeclProbe(r.a, try r.source(null), set, ranges);
+        } else try gen.rescueProbe(r.a, try r.source(set));
         const out = try r.compile(.analyse, body);
         if (out.exit_code == 0) {
             try good.appendSlice(r.a, set);

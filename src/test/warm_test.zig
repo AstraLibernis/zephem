@@ -49,7 +49,7 @@ test "a warm check reports what a fresh compile reports, survives a hang, and re
     try testing.expectEqual(@as(u8, 1), bad.exit_code);
     try testing.expect(std.mem.find(u8, bad.stderr, "no_such_one") != null);
     try testing.expect(std.mem.find(u8, bad.stderr, "no_such_two") != null);
-    const cold = try proc.runTimed(a, io, &.{ "zig", "build-obj", "-fno-emit-bin", file }, 60);
+    const cold = try proc.runTimed(a, io, &.{ "zig", "build-obj", "-fno-emit-bin", warm.proc_ref_trace, file }, 60);
     try testing.expect(cold.exit_code != 0);
     try testing.expectEqualStrings(cold.stderr, bad.stderr);
 

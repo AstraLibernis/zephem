@@ -53,9 +53,10 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         \\  --cold     a fresh compiler for every check instead of kept-running ones (the
         \\             previous engine, kept to re-prove the same bytes)
         \\  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
-        \\  --rescue S how a failing container's bad decls are found: adaptive (default; group
-        \\             size follows the failure rate seen, lab E79) or halves (chunks of 16,
-        \\             halved: the previous search, kept to re-prove the same bytes)
+        \\  --rescue S how a failing container's bad decls are found: direct (default: group
+        \\             size follows the failure rate seen, each check one function per decl;
+        \\             lab E79, E80); adaptive (the same search through the ONLY filter) or
+        \\             halves (chunks of 16, halved) are kept to re-prove the same bytes
         \\  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
         \\  --run-batch N  containers per run binary (default 200)
         \\  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
