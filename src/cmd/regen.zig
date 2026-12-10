@@ -4,11 +4,12 @@
 //! cmd/regen.zig — the `zephem regen` subcommand: regenerate the map and every output from this
 //! Zig in one run, in dependency order, and say what each step cost:
 //!
-//!   std → depth sweep (only when its inputs changed) → overlays → datasheet → docs → lookup
+//!   std → [depth sweep, with --sweep] → overlays → datasheet → docs → lookup
 //!
-//! A sweep is long (minutes), so it runs only when `sweepNeeded` says its inputs (PINNED,
-//! nodes.tsv, index.tsv) changed; `--no-sweep` stops there instead, so no output is ever built
-//! on top of a sweep that no longer matches the map.
+//! The depth sweep runs only when asked (`--sweep`; the owner's decision, 2026-12-10): it takes
+//! minutes and matters only when Zig or the platform changes. Without it the outputs are built
+//! from the last sweep, and when that no longer matches the map (`sweepNeeded`: PINNED,
+//! nodes.tsv or index.tsv changed) regen says so, at the start and in its summary.
 const std = @import("std");
 const stdio = @import("../stdio.zig");
 const argv = @import("../args.zig");
@@ -24,29 +25,30 @@ const cmd_lookup = @import("../lookup.zig");
 
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
-        \\usage: zephem regen [--no-sweep] [--jobs N]
+        \\usage: zephem regen [--sweep [--jobs N]]
         \\
         \\  regenerate the map and every output from this Zig, in order:
-        \\  std, the depth sweep (only when its inputs changed), overlays, datasheet,
-        \\  docs, lookup; each step's time is reported
+        \\  std, overlays, datasheet, docs, lookup; each step's time is reported.
+        \\  The compiler facts come from the last depth sweep; regen says when it is stale.
         \\
-        \\  --no-sweep   stop if a sweep is needed instead of running it (minutes)
+        \\  --sweep      run the depth sweep first (minutes)
         \\  --jobs N     lanes for the sweep (default: every core)
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;
-    var no_sweep = false;
+    var sweep = false;
     var jobs: ?[]const u8 = null;
     var i: usize = 0;
     while (i < args.len) : (i += 1) {
-        if (std.mem.eql(u8, args[i], "--no-sweep")) {
-            no_sweep = true;
+        if (std.mem.eql(u8, args[i], "--sweep")) {
+            sweep = true;
         } else if (std.mem.eql(u8, args[i], "--jobs")) {
             _ = argv.intValue(c, usize, args, &i, "--jobs", usage); // validated here, passed as text
             jobs = args[i];
         } else argv.reject(c, args[i], usage);
     }
 
+    if (jobs != null and !sweep) argv.usageError(c, "zephem regen: --jobs is for the sweep; add --sweep\n\n", .{}, usage);
     const a = c.a;
     var ow = stdio.stdout().writerStreaming(c.io, try a.alloc(u8, 4096));
     const w = &ow.interface;
@@ -55,22 +57,23 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
 
     try step(c, w, &times, "std", cmd_std.run, &.{});
     const dir = try vars.dataDir(c);
-    if (try cmd_depth.sweepNeeded(c, dir)) |why| {
-        if (no_sweep) {
-            try w.print("regen: ✗ stopped — a depth sweep is needed ({s}); run `zephem regen` without --no-sweep\n", .{why});
-            try w.flush();
-            std.process.exit(1);
-        }
-        try w.print("regen: a depth sweep is needed ({s}) — running it\n", .{why});
+    var stale: ?[]const u8 = null;
+    if (sweep) {
         const depth_args: []const []const u8 = if (jobs) |j| &.{ "--commit", "--jobs", j } else &.{"--commit"};
         try step(c, w, &times, "depth", cmd_depth.run, depth_args);
+    } else if (try cmd_depth.sweepNeeded(c, dir)) |why| {
+        stale = why;
+        try w.print("regen: ⚠ the depth sweep is stale ({s}); the outputs use the last one. Run `zephem regen --sweep` to refresh it\n", .{why});
+        try times.append(a, .{ "depth", "STALE, not run" });
     } else try times.append(a, .{ "depth", "current, not run" });
     try step(c, w, &times, "overlays", cmd_overlays.run, &.{});
     try step(c, w, &times, "datasheet", cmd_datasheet.run, &.{});
     try step(c, w, &times, "docs", cmd_docs.run, &.{});
     try step(c, w, &times, "lookup", cmd_lookup.run, &.{});
 
-    try w.writeAll("\nregen: ✓ the map and its outputs are regenerated\n");
+    if (stale) |why| {
+        try w.print("\nregen: ✓ the map and its outputs are regenerated — ⚠ from a stale depth sweep ({s})\n", .{why});
+    } else try w.writeAll("\nregen: ✓ the map and its outputs are regenerated\n");
     for (times.items) |t| try w.print("  {s:<10} {s}\n", .{ t[0], t[1] });
     try w.print("  {s:<10} {d} ms\n", .{ "total", batch.msSince(c.io, t0) });
     try w.flush();

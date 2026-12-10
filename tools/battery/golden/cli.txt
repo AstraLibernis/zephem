@@ -179,13 +179,13 @@ usage: zephem datasheet [--check]
 --- stderr
 === run regen -h (exit 0)
 --- stdout
-usage: zephem regen [--no-sweep] [--jobs N]
+usage: zephem regen [--sweep [--jobs N]]
 
   regenerate the map and every output from this Zig, in order:
-  std, the depth sweep (only when its inputs changed), overlays, datasheet,
-  docs, lookup; each step's time is reported
+  std, overlays, datasheet, docs, lookup; each step's time is reported.
+  The compiler facts come from the last depth sweep; regen says when it is stale.
 
-  --no-sweep   stop if a sweep is needed instead of running it (minutes)
+  --sweep      run the depth sweep first (minutes)
   --jobs N     lanes for the sweep (default: every core)
 --- stderr
 === run deps --help (exit 0)
@@ -419,13 +419,13 @@ usage: zephem datasheet [--check]
 --- stderr
 zephem: unrecognised argument: --bogus
 
-usage: zephem regen [--no-sweep] [--jobs N]
+usage: zephem regen [--sweep [--jobs N]]
 
   regenerate the map and every output from this Zig, in order:
-  std, the depth sweep (only when its inputs changed), overlays, datasheet,
-  docs, lookup; each step's time is reported
+  std, overlays, datasheet, docs, lookup; each step's time is reported.
+  The compiler facts come from the last depth sweep; regen says when it is stale.
 
-  --no-sweep   stop if a sweep is needed instead of running it (minutes)
+  --sweep      run the depth sweep first (minutes)
   --jobs N     lanes for the sweep (default: every core)
 === run deps a b (exit 2)
 --- stdout
