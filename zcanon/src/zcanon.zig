@@ -441,10 +441,29 @@ const Run = struct {
         return r;
     }
 
+    /// Wait, within `ZCANON_WAIT_MS` (default 0: never), for each project's build check to
+    /// finish a build newer than this run's edit, asking it again every 10 ms (Z4). Called after
+    /// the quick check, so the wait overlaps nothing the hook still has to do. A project whose
+    /// build check is down, or that does not answer, is not waited for.
+    fn awaitFresh(r: *Run) void {
+        const c = r.c;
+        const budget_ms = std.fmt.parseInt(u32, c.get("ZCANON_WAIT_MS") orelse "0", 10) catch 0;
+        if (budget_ms == 0) return;
+        const deadline = std.Io.Clock.awake.now(c.io).nanoseconds + @as(i96, budget_ms) * std.time.ns_per_ms;
+        for (r.sem.items) |*s| {
+            while (s.reply.sem != .down and s.reply.finished_ns < s.newest_edit) {
+                if (std.Io.Clock.awake.now(c.io).nanoseconds >= deadline) return;
+                c.io.sleep(.fromMilliseconds(10), .awake) catch return;
+                s.reply = daemon.request(c, s.root, .status, null) orelse break;
+            }
+        }
+    }
+
     /// The background compiler's results, one block per project with errors, plus notices for
     /// projects where it is off, starting, or down. Call after every `analyze`.
     fn semanticBlocks(r: *Run, view: hook.View, body: *std.Io.Writer.Allocating, notices: *std.ArrayList([]const u8)) !void {
         const c = r.c;
+        r.awaitFresh();
         for (r.sem.items) |s| {
             const rep = s.reply;
             switch (rep.sem) {

@@ -683,6 +683,37 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
     try testing.expect(std.mem.find(u8, old.stdout, "build check not running") != null);
 }
 
+// Z4: with a wait budget the hook asks the build check again until its result is newer than the
+// edit, so an edit's own type error reaches the model with that edit, not the next one.
+test "cli: Z4: with ZCANON_WAIT_MS the build check's result for this very edit is reported" {
+    var s = try box("wait");
+    defer s.deinit();
+    _ = try s.write("proj/build.zig", demo_build);
+    const main = try s.write("proj/main.zig", "pub fn main() void {}\n");
+    const proj = try s.path("proj");
+    const on = [_][2][]const u8{ .{ "ZCANON_DAEMON", "1" }, .{ "ZCANON_WAIT_MS", "3000" } };
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
+
+    // Start the build check and let its first build finish.
+    _ = try s.hookEnv(main, &on);
+    for (0..300) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler ok") != null) break;
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
+
+    // One edit plants a type error: that same hook run reports it, fresh.
+    _ = try s.write("proj/main.zig", "pub fn main() void {\n    const x: u32 = \"five\";\n    _ = x;\n}\n");
+    const bad = (try h.additionalContext(s.gpa(), (try s.hookEnv(main, &on)).stdout)) orelse "";
+    try testing.expect(std.mem.find(u8, bad, "main.zig:2:20  expected type 'u32'") != null);
+    try testing.expect(std.mem.find(u8, bad, "from the build before this edit") == null);
+
+    // The next edit removes it: that same hook run no longer shows it.
+    _ = try s.write("proj/main.zig", "pub fn main() void {}\n");
+    const fixed = (try h.additionalContext(s.gpa(), (try s.hookEnv(main, &on)).stdout)) orelse "";
+    try testing.expect(std.mem.find(u8, fixed, "expected type") == null);
+}
+
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
 // the hook without a flag, and `zcanon quick` can still switch it off on its own.
 const unknown_std_src =
