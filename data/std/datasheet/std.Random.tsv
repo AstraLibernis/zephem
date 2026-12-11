@@ -1,0 +1,143 @@
+path	kind	signature	source	status	summary
+std.Random	ns	Random	std.zig:26	verified	The engines provided here should be initialized from an external source.
+std.Random.DefaultPrng	alias	= std.Random.Xoshiro256	Random.zig:13	verified	Fast unbiased random numbers.
+std.Random.DefaultCsprng	alias	= std.Random.ChaCha	Random.zig:16	verified	Cryptographically secure random numbers.
+std.Random.Ascon	ns	Random.Ascon	Random.zig:18	verified	CSPRNG based on the Reverie construction, a permutation-based PRNG with forward security, instantiated with the Ascon(128,12,8) permutation.
+std.Random.Ascon.state	field	Ascon	Random/Ascon.zig:17	verified	
+std.Random.Ascon.secret_seed_length	const	32	Random/Ascon.zig:20	verified	
+std.Random.Ascon.init	fn	fn init(secret_seed: [secret_seed_length]u8) Self	Random/Ascon.zig:23	verified	The seed must be uniform, secret and `secret_seed_length` bytes long.
+std.Random.Ascon.addEntropy	fn	fn addEntropy(self: *Self, bytes: []const u8) void	Random/Ascon.zig:30	verified	Inserts entropy to refresh the internal state.
+std.Random.Ascon.random	fn	fn random(self: *Self) std.Random	Random/Ascon.zig:42	verified	Returns a `std.Random` structure backed by the current RNG.
+std.Random.Ascon.fill	fn	fn fill(self: *Self, buf: []u8) void	Random/Ascon.zig:47	verified	Fills the buffer with random bytes.
+std.Random.ChaCha	ns	Random.ChaCha	Random.zig:19	verified	CSPRNG based on the ChaCha8 stream cipher, with forward security.
+std.Random.ChaCha.state	field	State	Random/ChaCha.zig:14	verified	
+std.Random.ChaCha.offset	field	usize	Random/ChaCha.zig:15	verified	
+std.Random.ChaCha.secret_seed_length	alias	= std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().key_length	Random/ChaCha.zig:19	verified	
+std.Random.ChaCha.init	fn	fn init(secret_seed: [secret_seed_length]u8) Self	Random/ChaCha.zig:22	verified	The seed must be uniform, secret and `secret_seed_length` bytes long.
+std.Random.ChaCha.addEntropy	fn	fn addEntropy(self: *Self, bytes: []const u8) void	Random/ChaCha.zig:29	verified	Inserts entropy to refresh the internal state.
+std.Random.ChaCha.random	fn	fn random(self: *Self) std.Random	Random/ChaCha.zig:56	verified	Returns a `std.Random` structure backed by the current RNG.
+std.Random.ChaCha.fill	fn	fn fill(self: *Self, buf_: []u8) void	Random/ChaCha.zig:67	verified	Fills the buffer with random bytes.
+std.Random.Isaac64	ns	Random.Isaac64	Random.zig:21	verified	ISAAC64 - http://www.burtleburtle.net/bob/rand/isaacafa.html Follows the general idea of the implementation from here with a few shortcuts.
+std.Random.Isaac64.r	field	[256]u64	Random/Isaac64.zig:10	verified	
+std.Random.Isaac64.m	field	[256]u64	Random/Isaac64.zig:11	verified	
+std.Random.Isaac64.a	field	u64	Random/Isaac64.zig:12	verified	
+std.Random.Isaac64.b	field	u64	Random/Isaac64.zig:13	verified	
+std.Random.Isaac64.c	field	u64	Random/Isaac64.zig:14	verified	
+std.Random.Isaac64.i	field	usize	Random/Isaac64.zig:15	verified	
+std.Random.Isaac64.init	fn	fn init(init_s: u64) Isaac64	Random/Isaac64.zig:17	verified	
+std.Random.Isaac64.random	fn	fn random(self: *Isaac64) std.Random	Random/Isaac64.zig:32	verified	
+std.Random.Isaac64.fill	fn	fn fill(self: *Isaac64, buf: []u8) void	Random/Isaac64.zig:152	verified	
+std.Random.Pcg	ns	Random.Pcg	Random.zig:22	verified	PCG32 - http://www.pcg-random.org/ PRNG
+std.Random.Pcg.s	field	u64	Random/Pcg.zig:10	verified	
+std.Random.Pcg.i	field	u64	Random/Pcg.zig:11	verified	
+std.Random.Pcg.init	fn	fn init(init_s: u64) Pcg	Random/Pcg.zig:13	verified	
+std.Random.Pcg.random	fn	fn random(self: *Pcg) std.Random	Random/Pcg.zig:23	verified	
+std.Random.Pcg.fill	fn	fn fill(self: *Pcg, buf: []u8) void	Random/Pcg.zig:51	verified	
+std.Random.Xoroshiro128	ns	Random.Xoroshiro128	Random.zig:23	verified	Xoroshiro128+ - https://prng.di.unimi.it/xoroshiro128plus.c PRNG
+std.Random.Xoroshiro128.s	field	[2]u64	Random/Xoroshiro128.zig:9	verified	
+std.Random.Xoroshiro128.init	fn	fn init(init_s: u64) Xoroshiro128	Random/Xoroshiro128.zig:11	verified	
+std.Random.Xoroshiro128.random	fn	fn random(self: *Xoroshiro128) std.Random	Random/Xoroshiro128.zig:18	verified	
+std.Random.Xoroshiro128.next	fn	fn next(self: *Xoroshiro128) u64	Random/Xoroshiro128.zig:22	verified	
+std.Random.Xoroshiro128.jump	fn	fn jump(self: *Xoroshiro128) void	Random/Xoroshiro128.zig:35	verified	
+std.Random.Xoroshiro128.seed	fn	fn seed(self: *Xoroshiro128, init_s: u64) void	Random/Xoroshiro128.zig:59	verified	
+std.Random.Xoroshiro128.fill	fn	fn fill(self: *Xoroshiro128, buf: []u8) void	Random/Xoroshiro128.zig:67	verified	
+std.Random.Xoshiro256	ns	Random.Xoshiro256	Random.zig:24	verified	Xoshiro256++ - https://prng.di.unimi.it/xoshiro256plusplus.c PRNG
+std.Random.Xoshiro256.s	field	[4]u64	Random/Xoshiro256.zig:9	verified	
+std.Random.Xoshiro256.init	fn	fn init(init_s: u64) Xoshiro256	Random/Xoshiro256.zig:11	verified	
+std.Random.Xoshiro256.random	fn	fn random(self: *Xoshiro256) std.Random	Random/Xoshiro256.zig:20	verified	
+std.Random.Xoshiro256.next	fn	fn next(self: *Xoshiro256) u64	Random/Xoshiro256.zig:24	verified	
+std.Random.Xoshiro256.jump	fn	fn jump(self: *Xoshiro256) void	Random/Xoshiro256.zig:42	verified	
+std.Random.Xoshiro256.seed	fn	fn seed(self: *Xoshiro256, init_s: u64) void	Random/Xoshiro256.zig:57	verified	
+std.Random.Xoshiro256.fill	fn	fn fill(self: *Xoshiro256, buf: []u8) void	Random/Xoshiro256.zig:67	verified	
+std.Random.Sfc64	ns	Random.Sfc64	Random.zig:25	verified	Sfc64 pseudo-random number generator from Practically Random.
+std.Random.Sfc64.a	field	u64	Random/Sfc64.zig:9	verified	
+std.Random.Sfc64.b	field	u64	Random/Sfc64.zig:10	verified	
+std.Random.Sfc64.c	field	u64	Random/Sfc64.zig:11	verified	
+std.Random.Sfc64.counter	field	u64	Random/Sfc64.zig:12	verified	
+std.Random.Sfc64.init	fn	fn init(init_s: u64) Sfc64	Random/Sfc64.zig:18	verified	
+std.Random.Sfc64.random	fn	fn random(self: *Sfc64) std.Random	Random/Sfc64.zig:25	verified	
+std.Random.Sfc64.fill	fn	fn fill(self: *Sfc64, buf: []u8) void	Random/Sfc64.zig:49	verified	
+std.Random.RomuTrio	ns	Random.RomuTrio	Random.zig:26	verified	
+std.Random.RomuTrio.x_state	field	u64	Random/RomuTrio.zig:10	verified	
+std.Random.RomuTrio.y_state	field	u64	Random/RomuTrio.zig:11	verified	
+std.Random.RomuTrio.z_state	field	u64	Random/RomuTrio.zig:12	verified	
+std.Random.RomuTrio.init	fn	fn init(init_s: u64) RomuTrio	Random/RomuTrio.zig:14	verified	
+std.Random.RomuTrio.random	fn	fn random(self: *RomuTrio) std.Random	Random/RomuTrio.zig:20	verified	
+std.Random.RomuTrio.seedWithBuf	fn	fn seedWithBuf(self: *RomuTrio, buf: [24]u8) void	Random/RomuTrio.zig:36	verified	
+std.Random.RomuTrio.seed	fn	fn seed(self: *RomuTrio, init_s: u64) void	Random/RomuTrio.zig:43	verified	
+std.Random.RomuTrio.fill	fn	fn fill(self: *RomuTrio, buf: []u8) void	Random/RomuTrio.zig:52	verified	
+std.Random.SplitMix64	ns	Random.SplitMix64	Random.zig:27	verified	Generator to extend 64-bit seed values into longer sequences.
+std.Random.SplitMix64.s	field	u64	Random/SplitMix64.zig:8	verified	
+std.Random.SplitMix64.init	fn	fn init(seed: u64) SplitMix64	Random/SplitMix64.zig:10	verified	
+std.Random.SplitMix64.next	fn	fn next(self: *SplitMix64) u64	Random/SplitMix64.zig:14	verified	
+std.Random.ziggurat	ns	Random.ziggurat	Random.zig:28	verified	Implements [ZIGNOR][1] (Jurgen A.
+std.Random.ziggurat.next_f64	fn	fn next_f64(random: Random, comptime tables: ZigTable) f64	Random/ziggurat.zig:15	verified	
+std.Random.ziggurat.ZigTable	struct	Random.ziggurat.ZigTable	Random/ziggurat.zig:53	verified	
+std.Random.ziggurat.ZigTable.r	field	f64	Random/ziggurat.zig:54	verified	
+std.Random.ziggurat.ZigTable.x	field	[257]f64	Random/ziggurat.zig:55	verified	
+std.Random.ziggurat.ZigTable.f	field	[257]f64	Random/ziggurat.zig:56	verified	
+std.Random.ziggurat.ZigTable.pdf	field	fn (f64) f64	Random/ziggurat.zig:59	verified	
+std.Random.ziggurat.ZigTable.is_symmetric	field	bool	Random/ziggurat.zig:61	verified	
+std.Random.ziggurat.ZigTable.zero_case	field	fn (Random, f64) f64	Random/ziggurat.zig:63	verified	
+std.Random.ziggurat.ZigTableGen	fn	fn ZigTableGen( comptime is_symmetric: bool, comptime r: f64, comptime v: f64, comptime f: fn (f64) f64, comptime f_inv: fn (f64) f64, comptime zero_case: fn (Random, f64) f64, ) ZigTable	Random/ziggurat.zig:67	verified	
+std.Random.ziggurat.NormDist	const	Random.ziggurat.ZigTable	Random/ziggurat.zig:99	verified	
+std.Random.ziggurat.norm_r	const	comptime_float	Random/ziggurat.zig:104	verified	
+std.Random.ziggurat.norm_v	const	comptime_float	Random/ziggurat.zig:105	verified	
+std.Random.ziggurat.norm_f	fn	fn norm_f(x: f64) f64	Random/ziggurat.zig:107	verified	
+std.Random.ziggurat.norm_f_inv	fn	fn norm_f_inv(y: f64) f64	Random/ziggurat.zig:110	verified	
+std.Random.ziggurat.norm_zero_case	fn	fn norm_zero_case(random: Random, u: f64) f64	Random/ziggurat.zig:113	verified	
+std.Random.ziggurat.ExpDist	const	Random.ziggurat.ZigTable	Random/ziggurat.zig:142	verified	
+std.Random.ziggurat.exp_r	const	comptime_float	Random/ziggurat.zig:147	verified	
+std.Random.ziggurat.exp_v	const	comptime_float	Random/ziggurat.zig:148	verified	
+std.Random.ziggurat.exp_f	fn	fn exp_f(x: f64) f64	Random/ziggurat.zig:150	verified	
+std.Random.ziggurat.exp_f_inv	fn	fn exp_f_inv(y: f64) f64	Random/ziggurat.zig:153	verified	
+std.Random.ziggurat.exp_zero_case	fn	fn exp_zero_case(random: Random, _: f64) f64	Random/ziggurat.zig:156	verified	
+std.Random.lcg	ns	Random.lcg	Random.zig:29	verified	Linear congruential generator X(n+1) = (a * Xn + c) mod m PRNG
+std.Random.lcg.Wrapping	fn	fn Wrapping(comptime T: type) type	Random/lcg.zig:11	verified	Linear congruent generator where the modulo is `std.math.maxInt(T)`, wrapping over the integer.
+std.Random.lcg.Wrapping()	struct		Random/lcg.zig:12	unchecked here	
+std.Random.lcg.Wrapping().xi	field	T	Random/lcg.zig:13	unchecked here	
+std.Random.lcg.Wrapping().a	field	T	Random/lcg.zig:14	unchecked here	
+std.Random.lcg.Wrapping().c	field	T	Random/lcg.zig:15	unchecked here	
+std.Random.lcg.Wrapping().init	fn	fn init(xi: T, a: T, c: T) LcgSelf	Random/lcg.zig:17	unchecked here	
+std.Random.lcg.Wrapping().next	fn	fn next(lcg: *LcgSelf) T	Random/lcg.zig:21	unchecked here	
+std.Random.ptr	field	*anyopaque	Random.zig:34	verified	Any comparison of this field may result in illegal behavior, since it may be set to `undefined` in cases where the random implementation does not have any associated state.
+std.Random.fillFn	field	*const fn (ptr: *anyopaque, buf: []u8) void	Random.zig:35	verified	
+std.Random.IoSource	struct	Random.IoSource	Random.zig:37	verified	
+std.Random.IoSource.io	field	std.Io	Random.zig:38	verified	
+std.Random.IoSource.interface	fn	fn interface(this: *const @This()) std.Random	Random.zig:40	verified	
+std.Random.init	fn	fn init(pointer: anytype, comptime fillFn: fn (ptr: @TypeOf(pointer), buf: []u8) void) Random	Random.zig:53	verified	
+std.Random.bytes	fn	fn bytes(r: Random, buf: []u8) void	Random.zig:72	verified	Read random bytes into the specified buffer until full.
+std.Random.array	fn	fn array(r: Random, comptime E: type, comptime N: usize) [N]E	Random.zig:76	verified	
+std.Random.boolean	fn	fn boolean(r: Random) bool	Random.zig:82	verified	
+std.Random.enumValue	fn	fn enumValue(r: Random, comptime EnumType: type) EnumType	Random.zig:91	verified	Returns a random value from an enum, evenly distributed.
+std.Random.enumValueWithIndex	fn	fn enumValueWithIndex(r: Random, comptime EnumType: type, comptime Index: type) EnumType	Random.zig:105	verified	Returns a random value from an enum, evenly distributed.
+std.Random.int	fn	fn int(r: Random, comptime T: type) T	Random.zig:126	verified	Returns a random int `i` such that `minInt(T) <= i <= maxInt(T)`.
+std.Random.uintLessThanBiased	fn	fn uintLessThanBiased(r: Random, comptime T: type, less_than: T) T	Random.zig:145	verified	Constant-time implementation off `uintLessThan`.
+std.Random.uintLessThan	fn	fn uintLessThan(r: Random, comptime T: type, less_than: T) T	Random.zig:159	verified	Returns an evenly distributed random unsigned integer `0 <= i < less_than`.
+std.Random.uintAtMostBiased	fn	fn uintAtMostBiased(r: Random, comptime T: type, at_most: T) T	Random.zig:190	verified	Constant-time implementation off `uintAtMost`.
+std.Random.uintAtMost	fn	fn uintAtMost(r: Random, comptime T: type, at_most: T) T	Random.zig:202	verified	Returns an evenly distributed random unsigned integer `0 <= i <= at_most`.
+std.Random.intRangeLessThanBiased	fn	fn intRangeLessThanBiased(r: Random, comptime T: type, at_least: T, less_than: T) T	Random.zig:213	verified	Constant-time implementation off `intRangeLessThan`.
+std.Random.intRangeLessThan	fn	fn intRangeLessThan(r: Random, comptime T: type, at_least: T, less_than: T) T	Random.zig:232	verified	Returns an evenly distributed random integer `at_least <= i < less_than`.
+std.Random.intRangeAtMostBiased	fn	fn intRangeAtMostBiased(r: Random, comptime T: type, at_least: T, at_most: T) T	Random.zig:250	verified	Constant-time implementation off `intRangeAtMostBiased`.
+std.Random.intRangeAtMost	fn	fn intRangeAtMost(r: Random, comptime T: type, at_least: T, at_most: T) T	Random.zig:269	verified	Returns an evenly distributed random integer `at_least <= i <= at_most`.
+std.Random.float	fn	fn float(r: Random, comptime T: type) T	Random.zig:286	verified	Return a floating point value evenly distributed in the range [0, 1).
+std.Random.floatNorm	fn	fn floatNorm(r: Random, comptime T: type) T	Random.zig:343	verified	Return a floating point value normally distributed with mean = 0, stddev = 1.
+std.Random.floatExp	fn	fn floatExp(r: Random, comptime T: type) T	Random.zig:355	verified	Return an exponentially distributed float with a rate parameter of 1.
+std.Random.shuffle	fn	fn shuffle(r: Random, comptime T: type, buf: []T) void	Random.zig:369	verified	Shuffle a slice into a random order.
+std.Random.shuffleWithIndex	fn	fn shuffleWithIndex(r: Random, comptime T: type, buf: []T, comptime Index: type) void	Random.zig:385	verified	Shuffle a slice into a random order, using an index of a specified type to maintain distribution across targets.
+std.Random.weightedIndex	fn	fn weightedIndex(r: Random, comptime T: type, proportions: []const T) usize	Random.zig:407	verified	Randomly selects an index into `proportions`, where the likelihood of each index is weighted by that proportion.
+std.Random.limitRangeBiased	fn	fn limitRangeBiased(comptime T: type, random_int: T, less_than: T) T	Random.zig:441	verified	Convert a random integer 0 <= random_int <= maxValue(T), into an integer 0 <= result < less_than.
+std.Random.DefaultPrng.s	resolved	[4]u64		verified	
+std.Random.DefaultPrng.init	resolved	fn (u64) Random.Xoshiro256		verified	
+std.Random.DefaultPrng.random	resolved	fn (*Random.Xoshiro256) Random		verified	
+std.Random.DefaultPrng.next	resolved	fn (*Random.Xoshiro256) u64		verified	
+std.Random.DefaultPrng.jump	resolved	fn (*Random.Xoshiro256) void		verified	
+std.Random.DefaultPrng.seed	resolved	fn (*Random.Xoshiro256, u64) void		verified	
+std.Random.DefaultPrng.fill	resolved	fn (*Random.Xoshiro256, []u8) void		verified	
+std.Random.DefaultCsprng.state	resolved	[512]u8		verified	
+std.Random.DefaultCsprng.offset	resolved	usize		verified	
+std.Random.DefaultCsprng.secret_seed_length	resolved	32		verified	
+std.Random.DefaultCsprng.init	resolved	fn ([32]u8) Random.ChaCha		verified	
+std.Random.DefaultCsprng.addEntropy	resolved	fn (*Random.ChaCha, []const u8) void		verified	
+std.Random.DefaultCsprng.random	resolved	fn (*Random.ChaCha) Random		verified	
+std.Random.DefaultCsprng.fill	resolved	fn (*Random.ChaCha, []u8) void		verified	

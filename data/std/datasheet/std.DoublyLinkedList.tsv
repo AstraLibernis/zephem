@@ -1,0 +1,17 @@
+path	kind	signature	source	status	summary
+std.DoublyLinkedList	ns	DoublyLinkedList	std.zig:10	verified	A doubly-linked list has a pair of pointers to both the head and tail of the list.
+std.DoublyLinkedList.first	field	?*Node	DoublyLinkedList.zig:18	verified	
+std.DoublyLinkedList.last	field	?*Node	DoublyLinkedList.zig:19	verified	
+std.DoublyLinkedList.Node	struct	DoublyLinkedList.Node	DoublyLinkedList.zig:24	verified	This struct contains only the prev and next pointers and not any data payload.
+std.DoublyLinkedList.Node.prev	field	?*Node	DoublyLinkedList.zig:25	verified	
+std.DoublyLinkedList.Node.next	field	?*Node	DoublyLinkedList.zig:26	verified	
+std.DoublyLinkedList.insertAfter	fn	fn insertAfter(list: *DoublyLinkedList, existing_node: *Node, new_node: *Node) void	DoublyLinkedList.zig:29	verified	
+std.DoublyLinkedList.insertBefore	fn	fn insertBefore(list: *DoublyLinkedList, existing_node: *Node, new_node: *Node) void	DoublyLinkedList.zig:43	verified	
+std.DoublyLinkedList.concatByMoving	fn	fn concatByMoving(list1: *DoublyLinkedList, list2: *DoublyLinkedList) void	DoublyLinkedList.zig:62	verified	Concatenate list2 onto the end of list1, removing all entries from the former.
+std.DoublyLinkedList.append	fn	fn append(list: *DoublyLinkedList, new_node: *Node) void	DoublyLinkedList.zig:80	verified	Insert a new node at the end of the list.
+std.DoublyLinkedList.prepend	fn	fn prepend(list: *DoublyLinkedList, new_node: *Node) void	DoublyLinkedList.zig:94	verified	Insert a new node at the beginning of the list.
+std.DoublyLinkedList.remove	fn	fn remove(list: *DoublyLinkedList, node: *const Node) void	DoublyLinkedList.zig:112	verified	Remove a node from the list.
+std.DoublyLinkedList.popLast	fn	fn popLast(list: *DoublyLinkedList) ?*Node	DoublyLinkedList.zig:131	verified	Remove and return a pointer to the last node in the list.
+std.DoublyLinkedList.pop	alias	= std.DoublyLinkedList.popLast	DoublyLinkedList.zig:138	deprecated	Deprecated in favor of `popLast`
+std.DoublyLinkedList.popFirst	fn	fn popFirst(list: *DoublyLinkedList) ?*Node	DoublyLinkedList.zig:141	verified	Remove and return a pointer to the first node in the list.
+std.DoublyLinkedList.len	fn	fn len(list: DoublyLinkedList) usize	DoublyLinkedList.zig:151	verified	Iterate over all nodes, returning the count.

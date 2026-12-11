@@ -1,0 +1,333 @@
+path	kind	signature	source	status	summary
+std.process	ns	process	std.zig:100	verified	
+std.process.Child	ns	process.Child	process.zig:19	verified	
+std.process.Child.Id	const	i32	process/Child.zig:13	verified	
+std.process.Child.Id.[windows]	alias	= std.os.windows.HANDLE	process/Child.zig:14	unchecked here	
+std.process.Child.Id.[wasi]	alias	= void	process/Child.zig:15	unchecked here	
+std.process.Child.Id.[else]	alias	= std.posix.pid_t	process/Child.zig:16	unchecked here	
+std.process.Child.id	field	?Id	process/Child.zig:22	verified	After `wait` or `kill` is called, this becomes `null`.
+std.process.Child.thread_handle	field	if (native_os == .windows) std.os.windows.HANDLE else void	process/Child.zig:23	verified	
+std.process.Child.stdin	field	?File	process/Child.zig:26	verified	The writing end of the child process's standard input pipe.
+std.process.Child.stdout	field	?File	process/Child.zig:29	verified	The reading end of the child process's standard output pipe.
+std.process.Child.stderr	field	?File	process/Child.zig:32	verified	The reading end of the child process's standard error pipe.
+std.process.Child.resource_usage_statistics	field	ResourceUsageStatistics	process/Child.zig:37	verified	This is available after calling wait if `request_resource_usage_statistics` was set to `true` before calling `spawn`.
+std.process.Child.request_resource_usage_statistics	field	bool	process/Child.zig:38	verified	
+std.process.Child.ResourceUsageStatistics	struct	process.Child.ResourceUsageStatistics	process/Child.zig:40	verified	
+std.process.Child.ResourceUsageStatistics.rusage	field	@TypeOf(rusage_init)	process/Child.zig:41	verified	
+std.process.Child.ResourceUsageStatistics.getMaxRss	fn	fn getMaxRss(rus: ResourceUsageStatistics) ?usize	process/Child.zig:45	verified	Returns the peak resident set size of the child process, in bytes, if available.
+std.process.Child.Term	union	process.Child.Term	process/Child.zig:94	verified	
+std.process.Child.Term.exited	field	u8	process/Child.zig:95	verified	
+std.process.Child.Term.signal	field	std.posix.SIG	process/Child.zig:96	verified	
+std.process.Child.Term.stopped	field	std.posix.SIG	process/Child.zig:97	verified	
+std.process.Child.Term.unknown	field	u32	process/Child.zig:98	verified	
+std.process.Child.Term.success	fn	fn success(t: Term) bool	process/Child.zig:100	verified	
+std.process.Child.Term.format	fn	fn format(t: Term, w: *Io.Writer) Io.Writer.Error!void	process/Child.zig:107	verified	
+std.process.Child.Cwd	union	process.Child.Cwd	process/Child.zig:117	verified	
+std.process.Child.Cwd.inherit	field	void	process/Child.zig:119	verified	CWD of the child is the same as the current CWD.
+std.process.Child.Cwd.dir	field	Io.Dir	process/Child.zig:122	verified	On POSIX systems, `fchdir` is called after `fork` using this handle.
+std.process.Child.Cwd.path	field	[]const u8	process/Child.zig:125	verified	On POSIX systems, `chdir` is called after `fork` using this path.
+std.process.Child.kill	fn	fn kill(child: *Child, io: Io) void	process/Child.zig:134	verified	Requests for the operating system to forcibly terminate the child process, then blocks until it terminates, then cleans up all resources.
+std.process.Child.WaitError	const	error{AccessDenied,Canceled,Unexpected}	process/Child.zig:145	verified	
+std.process.Child.wait	fn	fn wait(child: *Child, io: Io) WaitError!Term	process/Child.zig:150	verified	Blocks until child process terminates and then cleans up all resources.
+std.process.Args	ns	process.Args	process.zig:20	verified	
+std.process.Args.vector	field	Vector	process/Args.zig:11	verified	
+std.process.Args.Vector	const	[]const [*:0]const u8	process/Args.zig:15	verified	On WASI without libc, this is `void` because the environment has to be queried and heap-allocated at runtime.
+std.process.Args.Vector.[windows]	const	[]const u16	process/Args.zig:16	unchecked here	
+std.process.Args.Vector.[wasi]	const	switch (builtin.link_libc) { false => void, true => []const [*:0]const u8, }	process/Args.zig:17	unchecked here	
+std.process.Args.Vector.[wasi].[false]	alias	= void	process/Args.zig:18	unchecked here	
+std.process.Args.Vector.[wasi].[true]	const	[]const [*:0]const u8	process/Args.zig:19	unchecked here	
+std.process.Args.Vector.[freestanding,other]	alias	= void	process/Args.zig:21	unchecked here	
+std.process.Args.Vector.[else]	const	[]const [*:0]const u8	process/Args.zig:22	unchecked here	
+std.process.Args.Iterator	struct	process.Args.Iterator	process/Args.zig:26	verified	Cross-platform access to command line one argument at a time.
+std.process.Args.Iterator.inner	field	Inner	process/Args.zig:33	verified	
+std.process.Args.Iterator.init	fn	fn init(a: Args) Iterator	process/Args.zig:37	verified	Initialize the args iterator.
+std.process.Args.Iterator.InitError	alias	= Inner.InitError	process/Args.zig:43	verified	
+std.process.Args.Iterator.initAllocator	fn	fn initAllocator(a: Args, gpa: Allocator) InitError!Iterator	process/Args.zig:46	verified	You must deinitialize iterator's internal buffers by calling `deinit` when done.
+std.process.Args.Iterator.next	fn	fn next(it: *Iterator) ?[:0]const u8	process/Args.zig:62	verified	Return subsequent argument, or `null` if no more remaining.
+std.process.Args.Iterator.skip	fn	fn skip(it: *Iterator) bool	process/Args.zig:68	verified	Parse past 1 argument without capturing it.
+std.process.Args.Iterator.deinit	fn	fn deinit(it: *Iterator) void	process/Args.zig:74	verified	Required to release resources if the iterator was initialized with `initAllocator` function.
+std.process.Args.Iterator.Windows	struct	process.Args.Iterator.Windows	process/Args.zig:98	verified	Iterator that implements the Windows command-line parsing algorithm.
+std.process.Args.Iterator.Windows.allocator	field	Allocator	process/Args.zig:99	verified	
+std.process.Args.Iterator.Windows.cmd_line	field	[]const u16	process/Args.zig:101	verified	Encoded as WTF-16 LE.
+std.process.Args.Iterator.Windows.index	field	usize	process/Args.zig:102	verified	
+std.process.Args.Iterator.Windows.buffer	field	[]u8	process/Args.zig:105	verified	Owned by the iterator.
+std.process.Args.Iterator.Windows.start	field	usize	process/Args.zig:106	verified	
+std.process.Args.Iterator.Windows.end	field	usize	process/Args.zig:107	verified	
+std.process.Args.Iterator.Windows.InitError	const	error{OutOfMemory}	process/Args.zig:109	verified	
+std.process.Args.Iterator.Windows.init	fn	fn init(gpa: Allocator, cmd_line_w: []const u16) Windows.InitError!Windows	process/Args.zig:115	verified	`cmd_line_w` *must* be a WTF16-LE-encoded string.
+std.process.Args.Iterator.Windows.next	fn	fn next(self: *Windows) ?[:0]const u8	process/Args.zig:138	verified	Returns the next argument and advances the iterator.
+std.process.Args.Iterator.Windows.skip	fn	fn skip(self: *Windows) bool	process/Args.zig:144	verified	Skips the next argument and advances the iterator.
+std.process.Args.Iterator.Windows.deinit	fn	fn deinit(self: *Windows) void	process/Args.zig:346	verified	Frees the iterator's copy of the command-line string and all previously returned argument slices.
+std.process.Args.Iterator.Posix	struct	process.Args.Iterator.Posix	process/Args.zig:351	verified	
+std.process.Args.Iterator.Posix.remaining	field	Vector	process/Args.zig:352	verified	
+std.process.Args.Iterator.Posix.InitError	const	error{}	process/Args.zig:354	verified	
+std.process.Args.Iterator.Posix.init	fn	fn init(a: Args) Posix	process/Args.zig:356	verified	
+std.process.Args.Iterator.Posix.next	fn	fn next(it: *Posix) ?[:0]const u8	process/Args.zig:360	verified	
+std.process.Args.Iterator.Posix.skip	fn	fn skip(it: *Posix) bool	process/Args.zig:367	verified	
+std.process.Args.Iterator.Wasi	struct	process.Args.Iterator.Wasi	process/Args.zig:374	verified	
+std.process.Args.Iterator.Wasi.allocator	field	Allocator	process/Args.zig:375	verified	
+std.process.Args.Iterator.Wasi.index	field	usize	process/Args.zig:376	verified	
+std.process.Args.Iterator.Wasi.args	field	[][:0]u8	process/Args.zig:377	verified	
+std.process.Args.Iterator.Wasi.InitError	const	error{OutOfMemory,Unexpected}	process/Args.zig:379	verified	
+std.process.Args.Iterator.Wasi.init	fn	fn init(allocator: Allocator) Wasi.InitError!Wasi	process/Args.zig:383	verified	You must call deinit to free the internal buffer of the iterator after you are done.
+std.process.Args.Iterator.Wasi.next	fn	fn next(self: *Wasi) ?[:0]const u8	process/Args.zig:424	verified	
+std.process.Args.Iterator.Wasi.skip	fn	fn skip(self: *Wasi) bool	process/Args.zig:432	verified	
+std.process.Args.Iterator.Wasi.deinit	fn	fn deinit(self: *Wasi) void	process/Args.zig:440	verified	Call to free the internal buffer of the iterator.
+std.process.Args.iterate	fn	fn iterate(a: Args) Iterator	process/Args.zig:456	verified	Holds the command-line arguments, with the program name as the first entry.
+std.process.Args.iterateAllocator	fn	fn iterateAllocator(a: Args, gpa: Allocator) Iterator.InitError!Iterator	process/Args.zig:462	verified	You must deinitialize iterator's internal buffers by calling `deinit` when done.
+std.process.Args.ToSliceError	const	error{OutOfMemory,Unexpected}	process/Args.zig:466	verified	
+std.process.Args.toSlice	fn	fn toSlice(a: Args, arena: Allocator) ToSliceError![]const [:0]const u8	process/Args.zig:479	verified	Returned value may reference several allocations and may point into `a`.
+std.process.Args.IteratorGeneralOptions	struct	process.Args.IteratorGeneralOptions	process/Args.zig:734	verified	Optional parameters for `IteratorGeneral`
+std.process.Args.IteratorGeneralOptions.comments	field	bool	process/Args.zig:735	verified	
+std.process.Args.IteratorGeneralOptions.single_quotes	field	bool	process/Args.zig:736	verified	
+std.process.Args.IteratorGeneral	fn	fn IteratorGeneral(comptime options: IteratorGeneralOptions) type	process/Args.zig:740	verified	A general Iterator to parse a string into a set of arguments
+std.process.Args.IteratorGeneral()	struct		process/Args.zig:741	unchecked here	
+std.process.Args.IteratorGeneral().allocator	field	Allocator	process/Args.zig:742	unchecked here	
+std.process.Args.IteratorGeneral().index	field	usize	process/Args.zig:743	unchecked here	
+std.process.Args.IteratorGeneral().cmd_line	field	[]const u8	process/Args.zig:744	unchecked here	
+std.process.Args.IteratorGeneral().free_cmd_line_on_deinit	field	bool	process/Args.zig:747	unchecked here	Should the cmd_line field be free'd (using the allocator) on deinit()?
+std.process.Args.IteratorGeneral().buffer	field	[]u8	process/Args.zig:751	unchecked here	buffer MUST be long enough to hold the cmd_line plus a null terminator.
+std.process.Args.IteratorGeneral().start	field	usize	process/Args.zig:752	unchecked here	
+std.process.Args.IteratorGeneral().end	field	usize	process/Args.zig:753	unchecked here	
+std.process.Args.IteratorGeneral().InitError	const	error{OutOfMemory}	process/Args.zig:757	unchecked here	
+std.process.Args.IteratorGeneral().init	fn	fn init(allocator: Allocator, cmd_line_utf8: []const u8) InitError!Self	process/Args.zig:760	unchecked here	cmd_line_utf8 MUST remain valid and constant while using this instance
+std.process.Args.IteratorGeneral().initTakeOwnership	fn	fn initTakeOwnership(allocator: Allocator, cmd_line_utf8: []const u8) InitError!Self	process/Args.zig:773	unchecked here	cmd_line_utf8 will be free'd (with the allocator) on deinit()
+std.process.Args.IteratorGeneral().skip	fn	fn skip(self: *Self) bool	process/Args.zig:814	unchecked here	
+std.process.Args.IteratorGeneral().next	fn	fn next(self: *Self) ?[:0]const u8	process/Args.zig:854	unchecked here	Returns a slice of the internal buffer that contains the next argument.
+std.process.Args.IteratorGeneral().deinit	fn	fn deinit(self: *Self) void	process/Args.zig:927	unchecked here	Call to free the internal buffer of the iterator.
+std.process.Environ	ns	process.Environ	process.zig:21	verified	
+std.process.Environ.block	field	Block	process/Environ.zig:15	verified	Unmodified, unprocessed data provided by the operating system.
+std.process.Environ.empty	const	Environ	process/Environ.zig:17	verified	
+std.process.Environ.Block	const	process.Environ.PosixBlock	process/Environ.zig:25	verified	On WASI without libc, this is `void` because the environment has to be queried and heap-allocated at runtime.
+std.process.Environ.Block.[windows]	alias	= std.process.Environ.GlobalBlock	process/Environ.zig:26	unchecked here	
+std.process.Environ.Block.[wasi,emscripten]	const	switch (builtin.link_libc) { false => GlobalBlock, true => PosixBlock, }	process/Environ.zig:27	unchecked here	
+std.process.Environ.Block.[wasi,emscripten].[false]	alias	= std.process.Environ.GlobalBlock	process/Environ.zig:28	unchecked here	
+std.process.Environ.Block.[wasi,emscripten].[true]	alias	= std.process.Environ.PosixBlock	process/Environ.zig:29	unchecked here	
+std.process.Environ.Block.[freestanding,other]	alias	= std.process.Environ.GlobalBlock	process/Environ.zig:31	unchecked here	
+std.process.Environ.Block.[else]	alias	= std.process.Environ.PosixBlock	process/Environ.zig:32	unchecked here	
+std.process.Environ.GlobalBlock	struct	process.Environ.GlobalBlock	process/Environ.zig:35	verified	
+std.process.Environ.GlobalBlock.use_global	field	bool	process/Environ.zig:36	verified	
+std.process.Environ.GlobalBlock.empty	const	GlobalBlock	process/Environ.zig:38	verified	
+std.process.Environ.GlobalBlock.global	const	GlobalBlock	process/Environ.zig:39	verified	
+std.process.Environ.GlobalBlock.deinit	fn	fn deinit(_: GlobalBlock, _: Allocator) void	process/Environ.zig:41	verified	
+std.process.Environ.GlobalBlock.isEmpty	fn	fn isEmpty(block: GlobalBlock) bool	process/Environ.zig:43	verified	
+std.process.Environ.PosixBlock	struct	process.Environ.PosixBlock	process/Environ.zig:48	verified	
+std.process.Environ.PosixBlock.slice	field	[:null]const ?[*:0]const u8	process/Environ.zig:49	verified	
+std.process.Environ.PosixBlock.empty	const	PosixBlock	process/Environ.zig:51	verified	
+std.process.Environ.PosixBlock.deinit	fn	fn deinit(block: PosixBlock, gpa: Allocator) void	process/Environ.zig:53	verified	
+std.process.Environ.PosixBlock.isEmpty	fn	fn isEmpty(block: PosixBlock) bool	process/Environ.zig:58	verified	
+std.process.Environ.PosixBlock.View	struct	process.Environ.PosixBlock.View	process/Environ.zig:62	verified	
+std.process.Environ.PosixBlock.View.slice	field	[]const [*:0]const u8	process/Environ.zig:63	verified	
+std.process.Environ.PosixBlock.View.isEmpty	fn	fn isEmpty(v: View) bool	process/Environ.zig:65	verified	
+std.process.Environ.PosixBlock.view	fn	fn view(block: PosixBlock) View	process/Environ.zig:69	verified	
+std.process.Environ.WindowsBlock	struct	process.Environ.WindowsBlock	process/Environ.zig:74	verified	
+std.process.Environ.WindowsBlock.slice	field	[:0]const u16	process/Environ.zig:75	verified	
+std.process.Environ.WindowsBlock.empty	const	WindowsBlock	process/Environ.zig:77	verified	
+std.process.Environ.WindowsBlock.deinit	fn	fn deinit(block: WindowsBlock, gpa: Allocator) void	process/Environ.zig:79	verified	
+std.process.Environ.WindowsBlock.isEmpty	fn	fn isEmpty(block: WindowsBlock) bool	process/Environ.zig:83	verified	
+std.process.Environ.WindowsBlock.View	struct	process.Environ.WindowsBlock.View	process/Environ.zig:87	verified	
+std.process.Environ.WindowsBlock.View.ptr	field	[*:0]const u16	process/Environ.zig:88	verified	
+std.process.Environ.WindowsBlock.View.isEmpty	fn	fn isEmpty(v: View) bool	process/Environ.zig:90	verified	
+std.process.Environ.WindowsBlock.view	fn	fn view(block: WindowsBlock) View	process/Environ.zig:94	verified	
+std.process.Environ.Map	struct	process.Environ.Map	process/Environ.zig:100	verified	Each key and each value are allocated independently and owned by this data structure.
+std.process.Environ.Map.array_hash_map	field	ArrayHashMap	process/Environ.zig:101	verified	
+std.process.Environ.Map.allocator	field	Allocator	process/Environ.zig:102	verified	
+std.process.Environ.Map.Size	alias	= usize	process/Environ.zig:106	verified	
+std.process.Environ.Map.EnvNameHashContext	struct	process.Environ.Map.EnvNameHashContext	process/Environ.zig:108	verified	
+std.process.Environ.Map.EnvNameHashContext.hash	fn	fn hash(self: @This(), s: []const u8) u32	process/Environ.zig:109	verified	
+std.process.Environ.Map.EnvNameHashContext.eql	fn	fn eql(self: @This(), a: []const u8, b: []const u8, b_index: usize) bool	process/Environ.zig:132	verified	
+std.process.Environ.Map.validateKeyForPut	fn	fn validateKeyForPut(key: []const u8) bool	process/Environ.zig:145	verified	
+std.process.Environ.Map.validateKeyForFetch	fn	fn validateKeyForFetch(key: []const u8) bool	process/Environ.zig:155	verified	
+std.process.Environ.Map.init	fn	fn init(allocator: Allocator) Map	process/Environ.zig:163	verified	Create a Map backed by a specific allocator.
+std.process.Environ.Map.deinit	fn	fn deinit(self: *Map) void	process/Environ.zig:169	verified	Free the backing storage of the map, as well as all of the stored keys and values.
+std.process.Environ.Map.keys	fn	fn keys(map: *const Map) [][]const u8	process/Environ.zig:177	verified	
+std.process.Environ.Map.values	fn	fn values(map: *const Map) [][]const u8	process/Environ.zig:181	verified	
+std.process.Environ.Map.putPosixBlock	fn	fn putPosixBlock(map: *Map, view: PosixBlock.View) Allocator.Error!void	process/Environ.zig:185	verified	
+std.process.Environ.Map.putWindowsBlock	fn	fn putWindowsBlock(map: *Map, view: WindowsBlock.View) Allocator.Error!void	process/Environ.zig:199	verified	
+std.process.Environ.Map.putMove	fn	fn putMove(self: *Map, key: []u8, value: []u8) Allocator.Error!void	process/Environ.zig:238	verified	Same as `put` but the key and value become owned by the Map rather than being copied.
+std.process.Environ.Map.put	fn	fn put(self: *Map, key: []const u8, value: []const u8) Allocator.Error!void	process/Environ.zig:257	verified	`key` and `value` are copied into the Map.
+std.process.Environ.Map.getPtr	fn	fn getPtr(self: Map, key: []const u8) ?*[]const u8	process/Environ.zig:277	verified	Find the address of the value associated with a key.
+std.process.Environ.Map.get	fn	fn get(self: Map, key: []const u8) ?[]const u8	process/Environ.zig:286	verified	Return the map's copy of the value associated with a key.
+std.process.Environ.Map.contains	fn	fn contains(m: *const Map, key: []const u8) bool	process/Environ.zig:292	verified	On Windows, asserts that `key` is valid [WTF-8](https://wtf-8.codeberg.page/).
+std.process.Environ.Map.swapRemove	fn	fn swapRemove(self: *Map, key: []const u8) bool	process/Environ.zig:305	verified	If there is an entry with a matching key, it is deleted from the hash map.
+std.process.Environ.Map.orderedRemove	fn	fn orderedRemove(self: *Map, key: []const u8) bool	process/Environ.zig:322	verified	If there is an entry with a matching key, it is deleted from the map.
+std.process.Environ.Map.count	fn	fn count(self: Map) Size	process/Environ.zig:332	verified	Returns the number of KV pairs stored in the map.
+std.process.Environ.Map.iterator	fn	fn iterator(self: *const Map) ArrayHashMap.Iterator	process/Environ.zig:337	verified	Returns an iterator over entries in the map.
+std.process.Environ.Map.clone	fn	fn clone(m: *const Map, gpa: Allocator) Allocator.Error!Map	process/Environ.zig:343	verified	Returns a full copy of `em` allocated with `gpa`, which is not necessarily the same allocator used to allocate `em`.
+std.process.Environ.Map.putAll	fn	fn putAll(m: *Map, other: *const Map) Allocator.Error!void	process/Environ.zig:354	verified	Adds all the key-value pairs from `other` into this `m`.
+std.process.Environ.Map.clearRetainingCapacity	fn	fn clearRetainingCapacity(m: *Map) void	process/Environ.zig:370	verified	Set the length to zero, freeing all key and value memory, not freeing the allocation for the entries.
+std.process.Environ.Map.createPosixBlock	fn	fn createPosixBlock( map: *const Map, gpa: Allocator, options: CreatePosixBlockOptions, ) Allocator.Error!PosixBlock	process/Environ.zig:381	verified	Creates a null-delimited environment variable block in the format expected by POSIX, from a hash map plus options.
+std.process.Environ.Map.createWindowsBlock	fn	fn createWindowsBlock( map: *const Map, gpa: Allocator, options: CreateWindowsBlockOptions, ) error{ OutOfMemory, InvalidWtf8 }!WindowsBlock	process/Environ.zig:441	verified	Caller owns result.
+std.process.Environ.CreateMapError	const	error{OutOfMemory,Unexpected}	process/Environ.zig:498	verified	
+std.process.Environ.createMap	fn	fn createMap(env: Environ, allocator: Allocator) CreateMapError!Map	process/Environ.zig:506	verified	Allocates a `Map` and copies environment block into it.
+std.process.Environ.ContainsError	const	error{InvalidWtf8,OutOfMemory,Unexpected}	process/Environ.zig:546	verified	
+std.process.Environ.contains	fn	fn contains(environ: Environ, gpa: Allocator, key: []const u8) ContainsError!bool	process/Environ.zig:564	verified	On Windows, if `key` is not valid [WTF-8](https://wtf-8.codeberg.page/), then `error.InvalidWtf8` is returned.
+std.process.Environ.containsUnempty	fn	fn containsUnempty(environ: Environ, gpa: Allocator, key: []const u8) ContainsError!bool	process/Environ.zig:578	verified	On Windows, if `key` is not valid [WTF-8](https://wtf-8.codeberg.page/), then `error.InvalidWtf8` is returned.
+std.process.Environ.containsConstant	fn	fn containsConstant(environ: Environ, comptime key: []const u8) bool	process/Environ.zig:595	verified	This function is unavailable on WASI without libc due to the memory allocation requirement.
+std.process.Environ.containsUnemptyConstant	fn	fn containsUnemptyConstant(environ: Environ, comptime key: []const u8) bool	process/Environ.zig:613	verified	This function is unavailable on WASI without libc due to the memory allocation requirement.
+std.process.Environ.getPosix	fn	fn getPosix(environ: Environ, key: []const u8) ?[:0]const u8	process/Environ.zig:630	verified	This function is unavailable on WASI without libc due to the memory allocation requirement.
+std.process.Environ.getWindows	fn	fn getWindows(environ: Environ, key: [*:0]const u16) ?[:0]const u16	process/Environ.zig:655	verified	Windows-only.
+std.process.Environ.GetAllocError	const	error{EnvironmentVariableMissing,InvalidWtf8,OutOfMemory}	process/Environ.zig:692	verified	
+std.process.Environ.getAlloc	fn	fn getAlloc(environ: Environ, gpa: Allocator, key: []const u8) GetAllocError![]u8	process/Environ.zig:713	verified	Caller owns returned memory.
+std.process.Environ.CreatePosixBlockOptions	struct	process.Environ.CreatePosixBlockOptions	process/Environ.zig:721	verified	
+std.process.Environ.CreatePosixBlockOptions.zig_progress_fd	field	?i32	process/Environ.zig:725	verified	`null` means to leave the `ZIG_PROGRESS` environment variable unmodified.
+std.process.Environ.createPosixBlock	fn	fn createPosixBlock( existing: Environ, gpa: Allocator, options: CreatePosixBlockOptions, ) Allocator.Error!PosixBlock	process/Environ.zig:730	verified	Creates a null-delimited environment variable block in the format expected by POSIX, from a different one.
+std.process.Environ.CreateWindowsBlockOptions	struct	process.Environ.CreateWindowsBlockOptions	process/Environ.zig:789	verified	
+std.process.Environ.CreateWindowsBlockOptions.zig_progress_handle	field	?std.os.windows.HANDLE	process/Environ.zig:793	verified	`null` means to leave the `ZIG_PROGRESS` environment variable unmodified.
+std.process.Environ.createWindowsBlock	fn	fn createWindowsBlock( existing: Environ, gpa: Allocator, options: CreateWindowsBlockOptions, ) Allocator.Error!WindowsBlock	process/Environ.zig:798	verified	Creates a null-delimited environment variable block in the format expected by POSIX, from a different one.
+std.process.Preopens	ns	process.Preopens	process.zig:22	verified	
+std.process.Preopens.map	field	Map	process/Preopens.zig:10	verified	
+std.process.Preopens.empty	const	Preopens	process/Preopens.zig:12	verified	
+std.process.Preopens.empty.[wasi]	const	.{ .map = .empty }	process/Preopens.zig:13	unchecked here	
+std.process.Preopens.empty.[else]	const	.{ .map = {} }	process/Preopens.zig:14	unchecked here	
+std.process.Preopens.Map	const	void	process/Preopens.zig:17	verified	
+std.process.Preopens.Map.[wasi]	const	std.array_hash_map.String(void)	process/Preopens.zig:19	unchecked here	
+std.process.Preopens.Map.[else]	alias	= void	process/Preopens.zig:20	unchecked here	
+std.process.Preopens.Resource	union	process.Preopens.Resource	process/Preopens.zig:23	verified	
+std.process.Preopens.Resource.file	field	Io.File	process/Preopens.zig:24	verified	
+std.process.Preopens.Resource.dir	field	Io.Dir	process/Preopens.zig:25	verified	
+std.process.Preopens.get	fn	fn get(p: *const Preopens, name: []const u8) ?Resource	process/Preopens.zig:28	verified	
+std.process.Preopens.InitError	const	error{OutOfMemory,Unexpected}	process/Preopens.zig:47	verified	
+std.process.Preopens.init	fn	fn init(arena: Allocator) InitError!Preopens	process/Preopens.zig:49	verified	
+std.process.Init	struct	process.Init	process.zig:31	verified	A standard set of pre-initialized useful APIs for programs to take advantage of.
+std.process.Init.minimal	field	Minimal	process.zig:33	verified	`Init` is a superset of `Minimal`; the latter is included here.
+std.process.Init.arena	field	*std.heap.ArenaAllocator	process.zig:36	verified	Permanent storage for the entire process, cleaned automatically on exit.
+std.process.Init.gpa	field	Allocator	process.zig:40	verified	A default-selected general purpose allocator for temporary heap allocations.
+std.process.Init.io	field	Io	process.zig:43	verified	An appropriate default Io implementation based on the target configuration.
+std.process.Init.environ_map	field	*Environ.Map	process.zig:45	verified	Environment variables, initialized with `gpa`.
+std.process.Init.preopens	field	Preopens	process.zig:49	verified	Named files that have been provided by the parent process.
+std.process.Init.Minimal	struct	process.Init.Minimal	process.zig:52	verified	Alternative to `Init` as the first parameter of the main function.
+std.process.Init.Minimal.environ	field	Environ	process.zig:54	verified	Environment variables.
+std.process.Init.Minimal.args	field	Args	process.zig:56	verified	Command line arguments.
+std.process.CurrentPathError	const	error{Canceled,CurrentDirUnlinked,NameTooLong,PathExceedsLimit,Unexpected}	process.zig:60	verified	
+std.process.currentPath	fn	fn currentPath(io: Io, buffer: []u8) CurrentPathError!usize	process.zig:74	verified	On Windows, the result is encoded as [WTF-8](https://wtf-8.codeberg.page/).
+std.process.CurrentPathAllocError	const	error{Canceled,CurrentDirUnlinked,NameTooLong,OutOfMemory,PathExceedsLimit,Unexpected}	process.zig:78	verified	
+std.process.currentPathAlloc	fn	fn currentPathAlloc(io: Io, allocator: Allocator) CurrentPathAllocError![:0]u8	process.zig:87	verified	Shortcut for calling `currentPath` with a buffer of size `max_path_bytes`.
+std.process.UserInfo	struct	process.UserInfo	process.zig:98	verified	
+std.process.UserInfo.uid	field	posix.uid_t	process.zig:99	verified	
+std.process.UserInfo.gid	field	posix.gid_t	process.zig:100	verified	
+std.process.getUserInfo	fn	fn getUserInfo(io: Io, name: []const u8) !UserInfo	process.zig:104	verified	POSIX function which gets a uid from username.
+std.process.posixGetUserInfo	fn	fn posixGetUserInfo(io: Io, name: []const u8) !UserInfo	process.zig:127	verified	TODO this reads /etc/passwd.
+std.process.getBaseAddress	fn	fn getBaseAddress() usize	process.zig:234	verified	
+std.process.can_replace	const	true	process.zig:256	verified	Tells whether the target operating system supports replacing the current process image.
+std.process.can_replace.[windows,haiku,wasi,tvos,watchos]	const	false	process.zig:257	unchecked here	
+std.process.can_replace.[else]	const	true	process.zig:258	unchecked here	
+std.process.can_spawn	const	true	process.zig:262	verified	Tells whether spawning child processes is supported.
+std.process.can_spawn.[wasi,tvos,watchos]	const	false	process.zig:263	unchecked here	
+std.process.can_spawn.[else]	const	true	process.zig:264	unchecked here	
+std.process.ReplaceError	const	error{AccessDenied,BadPathName,Canceled,FileBusy,FileNotFound,FileSystem,InvalidExe,IsDir,NameTooLong,NotDir,OperationUnsupported,OutOfMemory,PermissionDenied,ProcessFdQuotaExceeded,SystemFdQuotaExceeded,SystemResources,Unexpected}	process.zig:267	verified	
+std.process.ReplaceOptions	struct	process.ReplaceOptions	process.zig:284	verified	
+std.process.ReplaceOptions.exe	field	Exe	process.zig:285	verified	
+std.process.ReplaceOptions.argv	field	[]const []const u8	process.zig:286	verified	
+std.process.ReplaceOptions.cwd	field	Child.Cwd	process.zig:289	verified	Set to change the current working directory when spawning the child process.
+std.process.ReplaceOptions.environ_map	field	?*const Environ.Map	process.zig:292	verified	Replaces the environment when provided.
+std.process.ReplaceOptions.expand_arg0	field	ArgExpansion	process.zig:293	verified	
+std.process.ReplaceOptions.inherit_dirs	field	[]const Dir	process.zig:295	verified	
+std.process.ReplaceOptions.inherit_files	field	[]const File	process.zig:296	verified	
+std.process.ReplaceOptions.start_suspended	field	bool	process.zig:300	verified	Start child process in suspended state.
+std.process.ReplaceOptions.Exe	union	process.ReplaceOptions.Exe	process.zig:302	verified	
+std.process.ReplaceOptions.Exe.detect	field	void	process.zig:306	verified	`argv[0]` is the name of the program to execute.
+std.process.ReplaceOptions.Exe.search	field	void	process.zig:309	verified	`argv[0]` is the name of the program to execute, resolved into a file path based on PATH from the parent environment.
+std.process.ReplaceOptions.Exe.path	field	Dir	process.zig:312	verified	`argv[0]` is the file path of the program to execute, relative to `Dir` payload.
+std.process.ReplaceOptions.Exe.file	field	File	process.zig:314	verified	`File` payload is the program to execute.
+std.process.ReplaceOptions.Exe.explicit	field	struct { dir: Dir, path: []const u8 }	process.zig:317	verified	`path` is the file path of the program to execute, relative to `dir`.
+std.process.ReplaceOptions.Exe.explicit.dir	field	Dir	process.zig:317	unchecked here	
+std.process.ReplaceOptions.Exe.explicit.path	field	[]const u8	process.zig:317	unchecked here	
+std.process.replace	fn	fn replace(io: Io, options: ReplaceOptions) ReplaceError	process.zig:325	verified	Replaces the current process image with the executed process.
+std.process.ArgExpansion	enum	process.ArgExpansion	process.zig:329	verified	
+std.process.ArgExpansion.expand	tag		process.zig:329	compiles here	
+std.process.ArgExpansion.no_expand	tag		process.zig:329	compiles here	
+std.process.WindowsExtension	enum	process.WindowsExtension	process.zig:332	verified	File name extensions supported natively by `CreateProcess()` on Windows.
+std.process.WindowsExtension.bat	tag		process.zig:333	compiles here	
+std.process.WindowsExtension.cmd	tag		process.zig:334	compiles here	
+std.process.WindowsExtension.com	tag		process.zig:335	compiles here	
+std.process.WindowsExtension.exe	tag		process.zig:336	compiles here	
+std.process.WindowsExtension.max_len	const	3	process.zig:339	verified	Length of the longest supported extension (in ASCII characters)
+std.process.SpawnError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileBusy,FileLocksUnsupported,FileNotFound,FileSystem,FileTooBig,InvalidBatchScriptArg,InvalidExe,InvalidName,InvalidProcessGroupId,InvalidUserId,InvalidWtf8,IsDir,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,OperationUnsupported,OutOfMemory,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessAlreadyExec,ProcessFdQuotaExceeded,ReadOnlyFileSystem,ResourceLimitReached,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,UnrecognizedVolume,WouldBlock}	process.zig:342	verified	
+std.process.SpawnOptions	struct	process.SpawnOptions	process.zig:383	verified	
+std.process.SpawnOptions.exe	field	ReplaceOptions.Exe	process.zig:384	verified	
+std.process.SpawnOptions.argv	field	[]const []const u8	process.zig:385	verified	
+std.process.SpawnOptions.cwd	field	Child.Cwd	process.zig:388	verified	Set to change the current working directory when spawning the child process.
+std.process.SpawnOptions.environ_map	field	?*const Environ.Map	process.zig:392	verified	Replaces the child environment when provided.
+std.process.SpawnOptions.expand_arg0	field	ArgExpansion	process.zig:393	verified	
+std.process.SpawnOptions.progress_node	field	std.Progress.Node	process.zig:402	verified	When populated, a pipe will be created for the child process to communicate progress back to the parent.
+std.process.SpawnOptions.stdin	field	StdIo	process.zig:404	verified	
+std.process.SpawnOptions.stdout	field	StdIo	process.zig:405	verified	
+std.process.SpawnOptions.stderr	field	StdIo	process.zig:406	verified	
+std.process.SpawnOptions.inherit_dirs	field	[]const Dir	process.zig:407	verified	
+std.process.SpawnOptions.inherit_files	field	[]const File	process.zig:408	verified	
+std.process.SpawnOptions.request_resource_usage_statistics	field	bool	process.zig:416	verified	Set to true to obtain rusage information for the child process.
+std.process.SpawnOptions.uid	field	?posix.uid_t	process.zig:419	verified	Set to change the user id when spawning the child process.
+std.process.SpawnOptions.gid	field	?posix.gid_t	process.zig:421	verified	Set to change the group id when spawning the child process.
+std.process.SpawnOptions.pgid	field	?posix.pid_t	process.zig:423	verified	Set to change the process group id when spawning the child process.
+std.process.SpawnOptions.start_suspended	field	bool	process.zig:427	verified	Start child process in suspended state.
+std.process.SpawnOptions.create_no_window	field	bool	process.zig:429	verified	Windows-only.
+std.process.SpawnOptions.StdIo	union	process.SpawnOptions.StdIo	process.zig:432	verified	Behavior of the child process's standard input, output, and error streams.
+std.process.SpawnOptions.StdIo.inherit	field	void	process.zig:434	verified	Inherit the corresponding stream from the parent process.
+std.process.SpawnOptions.StdIo.file	field	File	process.zig:442	verified	Pass an already open file from the parent to the child.
+std.process.SpawnOptions.StdIo.ignore	field	void	process.zig:445	verified	Pass a null stream to the child process by opening "/dev/null" on POSIX and "NUL" on Windows.
+std.process.SpawnOptions.StdIo.pipe	field	void	process.zig:451	verified	Create a new pipe for the stream.
+std.process.SpawnOptions.StdIo.close	field	void	process.zig:457	verified	Spawn the child process with the corresponding stream missing.
+std.process.spawn	fn	fn spawn(io: Io, options: SpawnOptions) SpawnError!Child	process.zig:462	verified	Creates a child process.
+std.process.RunError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,ConcurrencyUnavailable,ConnectionResetByPeer,DeviceBusy,FileBusy,FileLocksUnsupported,FileNotFound,FileSystem,FileTooBig,InputOutput,InvalidBatchScriptArg,InvalidExe,InvalidName,InvalidProcessGroupId,InvalidUserId,InvalidWtf8,IsDir,LockViolation,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotOpenForReading,OperationUnsupported,OutOfMemory,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessAlreadyExec,ProcessFdQuotaExceeded,ReadOnlyFileSystem,ResourceLimitReached,SocketUnconnected,StreamTooLong,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Timeout,Unexpected,UnrecognizedVolume,WouldBlock}	process.zig:466	verified	
+std.process.RunOptions	struct	process.RunOptions	process.zig:470	verified	
+std.process.RunOptions.exe	field	ReplaceOptions.Exe	process.zig:471	verified	
+std.process.RunOptions.argv	field	[]const []const u8	process.zig:472	verified	
+std.process.RunOptions.stderr_limit	field	Io.Limit	process.zig:473	verified	
+std.process.RunOptions.stdout_limit	field	Io.Limit	process.zig:474	verified	
+std.process.RunOptions.reserve_amount	field	usize	process.zig:476	verified	How many bytes to initially allocate for stderr and stdout.
+std.process.RunOptions.cwd	field	Child.Cwd	process.zig:479	verified	Set to change the current working directory when spawning the child process.
+std.process.RunOptions.environ_map	field	?*const Environ.Map	process.zig:483	verified	Replaces the child environment when provided.
+std.process.RunOptions.expand_arg0	field	ArgExpansion	process.zig:484	verified	
+std.process.RunOptions.progress_node	field	std.Progress.Node	process.zig:493	verified	When populated, a pipe will be created for the child process to communicate progress back to the parent.
+std.process.RunOptions.create_no_window	field	bool	process.zig:495	verified	Windows-only.
+std.process.RunOptions.timeout	field	Io.Timeout	process.zig:496	verified	
+std.process.RunResult	struct	process.RunResult	process.zig:499	verified	
+std.process.RunResult.term	field	Child.Term	process.zig:500	verified	
+std.process.RunResult.stdout	field	[]u8	process.zig:501	verified	
+std.process.RunResult.stderr	field	[]u8	process.zig:502	verified	
+std.process.run	fn	fn run(gpa: Allocator, io: Io, options: RunOptions) RunError!RunResult	process.zig:507	verified	Spawns a child process, waits for it, collecting stdout and stderr, and then returns.
+std.process.TotalSystemMemoryError	const	error{UnknownTotalSystemMemory}	process.zig:562	verified	
+std.process.totalSystemMemory	fn	fn totalSystemMemory() TotalSystemMemoryError!u64	process.zig:570	verified	Returns the total system memory, in bytes as a u64.
+std.process.cleanExit	fn	fn cleanExit(io: Io) void	process.zig:648	verified	Indicate intent to terminate with a successful exit code.
+std.process.raiseFileDescriptorLimit	fn	fn raiseFileDescriptorLimit() void	process.zig:658	verified	Request ability to have more open file descriptors simultaneously.
+std.process.fatal	fn	fn fatal(comptime format: []const u8, format_arguments: anytype) noreturn	process.zig:698	verified	Logs an error and then terminates the process with exit code 1.
+std.process.ExecutablePathBaseError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileNotFound,FileSystem,FileTooBig,InputOutput,IsDir,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotLink,OperationUnsupported,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ProcessNotFound,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,UnrecognizedVolume}	process.zig:703	verified	
+std.process.ExecutablePathAllocError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileNotFound,FileSystem,FileTooBig,InputOutput,IsDir,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotLink,OperationUnsupported,OutOfMemory,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ProcessNotFound,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,UnrecognizedVolume}	process.zig:740	verified	
+std.process.executablePathAlloc	fn	fn executablePathAlloc(io: Io, allocator: Allocator) ExecutablePathAllocError![:0]u8	process.zig:742	verified	
+std.process.ExecutablePathError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileNotFound,FileSystem,FileTooBig,InputOutput,IsDir,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotLink,OperationUnsupported,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ProcessNotFound,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,UnrecognizedVolume}	process.zig:751	verified	
+std.process.executablePath	fn	fn executablePath(io: Io, out_buffer: []u8) ExecutablePathError!usize	process.zig:769	verified	Get the path to the current executable, following symlinks.
+std.process.executableDirPath	fn	fn executableDirPath(io: Io, out_buffer: []u8) ExecutablePathError!usize	process.zig:779	verified	Get the directory path that contains the current executable.
+std.process.executableDirPathAlloc	fn	fn executableDirPathAlloc(io: Io, allocator: Allocator) ExecutablePathAllocError![]u8	process.zig:787	verified	Same as `executableDirPath` except allocates the result.
+std.process.OpenExecutableError	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,FileBusy,FileLocksUnsupported,FileNotFound,FileSystem,FileTooBig,InputOutput,IsDir,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotLink,OperationUnsupported,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ProcessNotFound,ReadOnlyFileSystem,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,UnrecognizedVolume,WouldBlock}	process.zig:796	verified	
+std.process.openExecutable	fn	fn openExecutable(io: Io, flags: Dir.OpenFileOptions) OpenExecutableError!File	process.zig:798	verified	
+std.process.abort	fn	fn abort() noreturn	process.zig:808	verified	Causes abnormal process termination.
+std.process.exit	fn	fn exit(status: u8) noreturn	process.zig:865	verified	Exits all threads of the program with the specified status code.
+std.process.SetCurrentDirError	const	error{AccessDenied,BadPathName,Canceled,FileNotFound,FileSystem,NameTooLong,NoDevice,NotDir,OperationUnsupported,Unexpected,UnrecognizedVolume}	process.zig:889	verified	
+std.process.setCurrentDir	fn	fn setCurrentDir(io: Io, dir: Io.Dir) !void	process.zig:910	verified	Changes the current working directory to the open directory handle.
+std.process.SetCurrentPathError	const	error{AccessDenied,BadPathName,Canceled,FileNotFound,FileSystem,InvalidWtf8,NameTooLong,NoDevice,NotDir,OperationUnsupported,SymLinkLoop,SystemResources,Unexpected}	process.zig:914	verified	
+std.process.setCurrentPath	fn	fn setCurrentPath(io: Io, path: []const u8) !void	process.zig:939	verified	Changes the current working directory to the given path.
+std.process.LockMemoryError	const	error{LockedMemoryLimitExceeded,PermissionDenied,SystemResources,Unexpected,UnsupportedOperation}	process.zig:943	verified	
+std.process.LockMemoryOptions	struct	process.LockMemoryOptions	process.zig:950	verified	
+std.process.LockMemoryOptions.on_fault	field	bool	process.zig:954	verified	Lock pages that are currently resident and mark the entire range so that the remaining nonresident pages are locked when they are populated by a page fault.
+std.process.lockMemory	fn	fn lockMemory(memory: []align(std.heap.page_size_min) const u8, options: LockMemoryOptions) LockMemoryError!void	process.zig:964	verified	Request part of the calling process's virtual address space to be in RAM, preventing that memory from being paged to the swap area.
+std.process.UnlockMemoryError	const	error{OutOfMemory,PermissionDenied,SystemResources,Unexpected}	process.zig:992	verified	
+std.process.unlockMemory	fn	fn unlockMemory(memory: []align(std.heap.page_size_min) const u8) UnlockMemoryError!void	process.zig:1004	verified	Withdraw request for process's virtual address space to be in RAM.
+std.process.LockMemoryAllOptions	struct	process.LockMemoryAllOptions	process.zig:1016	verified	
+std.process.LockMemoryAllOptions.current	field	bool	process.zig:1017	verified	
+std.process.LockMemoryAllOptions.future	field	bool	process.zig:1018	verified	
+std.process.LockMemoryAllOptions.on_fault	field	bool	process.zig:1020	verified	Asserted to be used together with `current` or `future`, or both.
+std.process.lockMemoryAll	fn	fn lockMemoryAll(options: LockMemoryAllOptions) LockMemoryError!void	process.zig:1023	verified	
+std.process.unlockMemoryAll	fn	fn unlockMemoryAll() UnlockMemoryError!void	process.zig:1047	verified	
+std.process.ProtectMemoryError	const	error{AccessDenied,OutOfMemory,PermissionDenied,Unexpected,UnsupportedOperation}	process.zig:1058	verified	
+std.process.MemoryProtection	struct	process.MemoryProtection	process.zig:1074	verified	
+std.process.MemoryProtection.read	field	bool	process.zig:1075	verified	
+std.process.MemoryProtection.write	field	bool	process.zig:1076	verified	
+std.process.MemoryProtection.execute	field	bool	process.zig:1077	verified	
+std.process.protectMemory	fn	fn protectMemory(memory: []align(std.heap.page_size_min) u8, protection: MemoryProtection) ProtectMemoryError!void	process.zig:1080	verified	
+std.process.Environ.Block.slice	resolved	[:null]const ?[*:0]const u8		verified	
+std.process.Environ.Block.empty	resolved	process.Environ.PosixBlock		verified	
+std.process.Environ.Block.deinit	resolved	fn (process.Environ.PosixBlock, mem.Allocator) void		verified	
+std.process.Environ.Block.isEmpty	resolved	fn (process.Environ.PosixBlock) bool		verified	
+std.process.Environ.Block.View	resolved	process.Environ.PosixBlock.View		verified	
+std.process.Environ.Block.view	resolved	fn (process.Environ.PosixBlock) process.Environ.PosixBlock.View		verified	

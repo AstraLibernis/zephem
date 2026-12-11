@@ -1,0 +1,5 @@
+path	kind	signature	source	status	summary
+std.leb	ns	leb128	std.zig:90	verified	
+std.leb.writeUnsignedFixed	fn	fn writeUnsignedFixed(comptime l: usize, ptr: *[l]u8, int: @Int(.unsigned, l * 7)) void	leb128.zig:12	verified	This is an "advanced" function.
+std.leb.writeUnsignedExtended	fn	fn writeUnsignedExtended(slice: []u8, arg: anytype) void	leb128.zig:18	verified	Same as `writeUnsignedFixed` but with a runtime-known length.
+std.leb.writeSignedFixed	fn	fn writeSignedFixed(comptime l: usize, ptr: *[l]u8, int: @Int(.signed, l * 7)) void	leb128.zig:68	verified	This is an "advanced" function.

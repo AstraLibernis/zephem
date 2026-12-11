@@ -1,0 +1,475 @@
+path	kind	signature	source	status	summary
+std.http	ns	http	std.zig:88	verified	
+std.http.Client	ns	http.Client	http.zig:7	verified	HTTP(S) Client implementation.
+std.http.Client.disable_tls	alias	= std.options.http_disable_tls	http/Client.zig:23	verified	
+std.http.Client.allocator	field	Allocator	http/Client.zig:26	unchecked here	Used for all client allocations.
+std.http.Client.io	field	Io	http/Client.zig:28	unchecked here	Used for opening TCP connections.
+std.http.Client.ca_bundle_lock	field	if (disable_tls) void else Io.RwLock	http/Client.zig:30	unchecked here	
+std.http.Client.ca_bundle	field	if (disable_tls) void else std.crypto.Certificate.Bundle	http/Client.zig:31	unchecked here	
+std.http.Client.tls_buffer_size	field	if (disable_tls) u0 else usize	http/Client.zig:33	unchecked here	Used both for the reader and writer buffers.
+std.http.Client.ssl_key_log	field	?*std.crypto.tls.Client.SslKeyLog	http/Client.zig:37	unchecked here	If non-null, ssl secrets are logged to a stream.
+std.http.Client.now	field	?Io.Timestamp	http/Client.zig:43	unchecked here	The time used to decide whether certificates are expired.
+std.http.Client.connection_pool	field	ConnectionPool	http/Client.zig:46	unchecked here	The pool of connections that can be reused (and currently in use).
+std.http.Client.read_buffer_size	field	usize	http/Client.zig:51	unchecked here	Each `Connection` allocates this amount for the reader buffer.
+std.http.Client.write_buffer_size	field	usize	http/Client.zig:53	unchecked here	Each `Connection` allocates this amount for the writer buffer.
+std.http.Client.http_proxy	field	?*Proxy	http/Client.zig:58	unchecked here	If populated, all http traffic travels through this third party.
+std.http.Client.https_proxy	field	?*Proxy	http/Client.zig:62	unchecked here	If populated, all https traffic travels through this third party.
+std.http.Client.ConnectionPool	struct	http.Client.ConnectionPool	http/Client.zig:65	verified	A Least-Recently-Used cache of open connections to be reused.
+std.http.Client.ConnectionPool.mutex	field	Io.Mutex	http/Client.zig:66	verified	
+std.http.Client.ConnectionPool.used	field	std.DoublyLinkedList	http/Client.zig:68	verified	Open connections that are currently in use.
+std.http.Client.ConnectionPool.free	field	std.DoublyLinkedList	http/Client.zig:70	verified	Open connections that are not currently in use.
+std.http.Client.ConnectionPool.free_len	field	usize	http/Client.zig:71	verified	
+std.http.Client.ConnectionPool.free_size	field	usize	http/Client.zig:72	verified	
+std.http.Client.ConnectionPool.Criteria	struct	http.Client.ConnectionPool.Criteria	http/Client.zig:75	verified	The criteria for a connection to be considered a match.
+std.http.Client.ConnectionPool.Criteria.host	field	HostName	http/Client.zig:76	verified	
+std.http.Client.ConnectionPool.Criteria.port	field	u16	http/Client.zig:77	verified	
+std.http.Client.ConnectionPool.Criteria.protocol	field	Protocol	http/Client.zig:78	verified	
+std.http.Client.ConnectionPool.findConnection	fn	fn findConnection(pool: *ConnectionPool, io: Io, criteria: Criteria) Io.Cancelable!?*Connection	http/Client.zig:85	verified	Finds and acquires a connection from the connection pool matching the criteria.
+std.http.Client.ConnectionPool.acquireUnsafe	fn	fn acquireUnsafe(pool: *ConnectionPool, connection: *Connection) void	http/Client.zig:106	verified	Acquires an existing connection from the connection pool.
+std.http.Client.ConnectionPool.acquire	fn	fn acquire(pool: *ConnectionPool, io: Io, connection: *Connection) Io.Cancelable!void	http/Client.zig:114	verified	Acquires an existing connection from the connection pool.
+std.http.Client.ConnectionPool.release	fn	fn release(pool: *ConnectionPool, connection: *Connection, io: Io) void	http/Client.zig:125	verified	Tries to release a connection back to the connection pool.
+std.http.Client.ConnectionPool.addUsed	fn	fn addUsed(pool: *ConnectionPool, io: Io, connection: *Connection) Io.Cancelable!void	http/Client.zig:151	verified	Adds a newly created node to the pool of used connections.
+std.http.Client.ConnectionPool.resize	fn	fn resize(pool: *ConnectionPool, io: Io, new_size: usize) Io.Cancelable!void	http/Client.zig:163	verified	Resizes the connection pool.
+std.http.Client.ConnectionPool.deinit	fn	fn deinit(pool: *ConnectionPool, io: Io) void	http/Client.zig:182	verified	Frees the connection pool and closes all connections within.
+std.http.Client.Protocol	enum	http.Client.Protocol	http/Client.zig:203	verified	
+std.http.Client.Protocol.plain	tag		http/Client.zig:204	compiles here	
+std.http.Client.Protocol.tls	tag		http/Client.zig:205	compiles here	
+std.http.Client.Protocol.fromScheme	fn	fn fromScheme(scheme: []const u8) ?Protocol	http/Client.zig:214	verified	
+std.http.Client.Protocol.fromUri	fn	fn fromUri(uri: Uri) ?Protocol	http/Client.zig:224	verified	
+std.http.Client.Connection	struct	http.Client.Connection	http/Client.zig:229	verified	
+std.http.Client.Connection.client	field	*Client	http/Client.zig:230	verified	
+std.http.Client.Connection.stream_writer	field	Io.net.Stream.Writer	http/Client.zig:231	verified	
+std.http.Client.Connection.stream_reader	field	Io.net.Stream.Reader	http/Client.zig:232	verified	
+std.http.Client.Connection.pool_node	field	std.DoublyLinkedList.Node	http/Client.zig:234	verified	Entry in `ConnectionPool.used` or `ConnectionPool.free`.
+std.http.Client.Connection.port	field	u16	http/Client.zig:235	verified	
+std.http.Client.Connection.host_len	field	u8	http/Client.zig:236	verified	
+std.http.Client.Connection.proxied	field	bool	http/Client.zig:237	verified	
+std.http.Client.Connection.closing	field	bool	http/Client.zig:238	verified	
+std.http.Client.Connection.protocol	field	Protocol	http/Client.zig:239	verified	
+std.http.Client.Connection.ReadError	const	error{AccessDenied,Canceled,ConnectionResetByPeer,ConnectionTimedOut,NetworkDown,SocketUnconnected,SystemResources,TlsAlert,TlsBadLength,TlsBadRecordMac,TlsConnectionTruncated,TlsDecodeError,TlsIllegalParameter,TlsRecordOverflow,TlsSequenceOverflow,TlsUnexpectedMessage,Unexpected}	http/Client.zig:385	verified	
+std.http.Client.Connection.getReadError	fn	fn getReadError(c: *const Connection) ?ReadError	http/Client.zig:387	verified	
+std.http.Client.Connection.host	fn	fn host(c: *Connection) HostName	http/Client.zig:404	verified	
+std.http.Client.Connection.destroy	fn	fn destroy(c: *Connection, io: Io) void	http/Client.zig:420	verified	If this is called without calling `flush` or `end`, data will be dropped unsent.
+std.http.Client.Connection.writer	fn	fn writer(c: *Connection) *Writer	http/Client.zig:437	verified	HTTP protocol from client to server.
+std.http.Client.Connection.reader	fn	fn reader(c: *Connection) *Reader	http/Client.zig:450	verified	HTTP protocol from server to client.
+std.http.Client.Connection.flush	fn	fn flush(c: *Connection) Writer.Error!void	http/Client.zig:461	verified	
+std.http.Client.Connection.end	fn	fn end(c: *Connection) Writer.Error!void	http/Client.zig:473	verified	If the connection is a TLS connection, sends the close_notify alert.
+std.http.Client.Response	struct	http.Client.Response	http/Client.zig:483	verified	
+std.http.Client.Response.request	field	*Request	http/Client.zig:484	verified	
+std.http.Client.Response.head	field	Head	http/Client.zig:487	verified	Pointers in this struct are invalidated when the response body stream is initialized.
+std.http.Client.Response.Head	struct	http.Client.Response.Head	http/Client.zig:489	verified	
+std.http.Client.Response.Head.bytes	field	[]const u8	http/Client.zig:490	verified	
+std.http.Client.Response.Head.version	field	http.Version	http/Client.zig:491	verified	
+std.http.Client.Response.Head.status	field	http.Status	http/Client.zig:492	verified	
+std.http.Client.Response.Head.reason	field	[]const u8	http/Client.zig:493	verified	
+std.http.Client.Response.Head.location	field	?[]const u8	http/Client.zig:494	verified	
+std.http.Client.Response.Head.content_type	field	?[]const u8	http/Client.zig:495	verified	
+std.http.Client.Response.Head.content_disposition	field	?[]const u8	http/Client.zig:496	verified	
+std.http.Client.Response.Head.keep_alive	field	bool	http/Client.zig:498	verified	
+std.http.Client.Response.Head.content_length	field	?u64	http/Client.zig:501	verified	If present, the number of bytes in the response body.
+std.http.Client.Response.Head.transfer_encoding	field	http.TransferEncoding	http/Client.zig:503	verified	
+std.http.Client.Response.Head.content_encoding	field	http.ContentEncoding	http/Client.zig:504	verified	
+std.http.Client.Response.Head.ParseError	const	error{HttpConnectionHeaderUnsupported,HttpContentEncodingUnsupported,HttpHeaderContinuationsUnsupported,HttpHeadersInvalid,HttpTransferEncodingUnsupported,InvalidContentLength}	http/Client.zig:506	verified	
+std.http.Client.Response.Head.parse	fn	fn parse(bytes: []const u8) ParseError!Head	http/Client.zig:515	verified	
+std.http.Client.Response.Head.iterateHeaders	fn	fn iterateHeaders(h: Head) http.HeaderIterator	http/Client.zig:639	verified	
+std.http.Client.Response.reader	fn	fn reader(response: *Response, transfer_buffer: []u8) *Reader	http/Client.zig:731	verified	If compressed body has been negotiated this will return compressed bytes.
+std.http.Client.Response.readerDecompressing	fn	fn readerDecompressing( response: *Response, transfer_buffer: []u8, decompress: *http.Decompress, decompress_buffer: []u8, ) *Reader	http/Client.zig:748	verified	If compressed body has been negotiated this will return decompressed bytes.
+std.http.Client.Response.bodyErr	fn	fn bodyErr(response: *const Response) ?http.Reader.BodyError	http/Client.zig:769	verified	After receiving `error.ReadFailed` from the `Reader` returned by `reader` or `readerDecompressing`, this function accesses the more specific error code.
+std.http.Client.Response.iterateTrailers	fn	fn iterateTrailers(response: *const Response) http.HeaderIterator	http/Client.zig:773	verified	
+std.http.Client.Request	struct	http.Client.Request	http/Client.zig:784	verified	
+std.http.Client.Request.uri	field	Uri	http/Client.zig:790	verified	This field is provided so that clients can observe redirected URIs.
+std.http.Client.Request.client	field	*Client	http/Client.zig:791	verified	
+std.http.Client.Request.connection	field	?*Connection	http/Client.zig:793	verified	This is null when the connection is released.
+std.http.Client.Request.reader	field	http.Reader	http/Client.zig:794	verified	
+std.http.Client.Request.keep_alive	field	bool	http/Client.zig:795	verified	
+std.http.Client.Request.method	field	http.Method	http/Client.zig:797	verified	
+std.http.Client.Request.version	field	http.Version	http/Client.zig:798	verified	
+std.http.Client.Request.transfer_encoding	field	TransferEncoding	http/Client.zig:799	verified	
+std.http.Client.Request.redirect_behavior	field	RedirectBehavior	http/Client.zig:800	verified	
+std.http.Client.Request.accept_encoding	field	@TypeOf(default_accept_encoding)	http/Client.zig:801	verified	
+std.http.Client.Request.handle_continue	field	bool	http/Client.zig:804	verified	Whether the request should handle a 100-continue response before sending the request body.
+std.http.Client.Request.headers	field	Headers	http/Client.zig:807	verified	Standard headers that have default, but overridable, behavior.
+std.http.Client.Request.response_content_length	field	?u64	http/Client.zig:811	verified	Populated in `receiveHead`; used in `deinit` to determine whether to discard the response body to reuse the connection.
+std.http.Client.Request.response_transfer_encoding	field	http.TransferEncoding	http/Client.zig:814	verified	Populated in `receiveHead`; used in `deinit` to determine whether to discard the response body to reuse the connection.
+std.http.Client.Request.payload_pending	field	bool	http/Client.zig:817	verified	Used in `deinit` to determine whether the payload has been sent, making it safe to reuse the connection.
+std.http.Client.Request.extra_headers	field	[]const http.Header	http/Client.zig:822	verified	These headers are kept including when following a redirect to a different domain.
+std.http.Client.Request.privileged_headers	field	[]const http.Header	http/Client.zig:827	verified	These headers are stripped when following a redirect to a different domain.
+std.http.Client.Request.default_accept_encoding	const	[@typeInfo(http.ContentEncoding).@"enum".field_names.len]bool	http/Client.zig:829	verified	
+std.http.Client.Request.TransferEncoding	union	http.Client.Request.TransferEncoding	http/Client.zig:837	verified	
+std.http.Client.Request.TransferEncoding.content_length	field	u64	http/Client.zig:838	verified	
+std.http.Client.Request.TransferEncoding.chunked	field	void	http/Client.zig:839	verified	
+std.http.Client.Request.TransferEncoding.none	field	void	http/Client.zig:840	verified	
+std.http.Client.Request.Headers	struct	http.Client.Request.Headers	http/Client.zig:843	verified	
+std.http.Client.Request.Headers.host	field	Value	http/Client.zig:844	verified	
+std.http.Client.Request.Headers.authorization	field	Value	http/Client.zig:845	verified	
+std.http.Client.Request.Headers.user_agent	field	Value	http/Client.zig:846	verified	
+std.http.Client.Request.Headers.connection	field	Value	http/Client.zig:847	verified	
+std.http.Client.Request.Headers.accept_encoding	field	Value	http/Client.zig:848	verified	
+std.http.Client.Request.Headers.content_type	field	Value	http/Client.zig:849	verified	
+std.http.Client.Request.Headers.Value	union	http.Client.Request.Headers.Value	http/Client.zig:851	verified	
+std.http.Client.Request.Headers.Value.default	field	void	http/Client.zig:852	verified	
+std.http.Client.Request.Headers.Value.omit	field	void	http/Client.zig:853	verified	
+std.http.Client.Request.Headers.Value.override	field	[]const u8	http/Client.zig:854	verified	
+std.http.Client.Request.RedirectBehavior	enum	http.Client.Request.RedirectBehavior	http/Client.zig:860	verified	Any value other than `not_allowed` or `unhandled` means that integer represents how many remaining redirects are allowed.
+std.http.Client.Request.RedirectBehavior.not_allowed	tag	0	http/Client.zig:862	compiles here	The next redirect will cause an error.
+std.http.Client.Request.RedirectBehavior.unhandled	tag	std.math.maxInt(u16)	http/Client.zig:865	compiles here	Redirects are passed to the client to analyze the redirect response directly.
+std.http.Client.Request.RedirectBehavior._	tag		http/Client.zig:866	compiles here	
+std.http.Client.Request.RedirectBehavior.init	fn	fn init(n: u16) RedirectBehavior	http/Client.zig:868	verified	
+std.http.Client.Request.RedirectBehavior.subtractOne	fn	fn subtractOne(rb: *RedirectBehavior) void	http/Client.zig:873	verified	
+std.http.Client.Request.RedirectBehavior.remaining	fn	fn remaining(rb: RedirectBehavior) u16	http/Client.zig:881	verified	
+std.http.Client.Request.deinit	fn	fn deinit(r: *Request) void	http/Client.zig:888	verified	Returns the request's `Connection` back to the pool of the `Client`.
+std.http.Client.Request.sendBodiless	fn	fn sendBodiless(r: *Request) Writer.Error!void	http/Client.zig:911	verified	Sends and flushes a complete request as only HTTP head, no body.
+std.http.Client.Request.sendBodilessUnflushed	fn	fn sendBodilessUnflushed(r: *Request) Writer.Error!void	http/Client.zig:917	verified	Sends but does not flush a complete request as only HTTP head, no body.
+std.http.Client.Request.sendBody	fn	fn sendBody(r: *Request, buffer: []u8) Writer.Error!http.BodyWriter	http/Client.zig:926	verified	Transfers the HTTP head over the connection and flushes.
+std.http.Client.Request.sendBodyComplete	fn	fn sendBodyComplete(r: *Request, body: []u8) Writer.Error!void	http/Client.zig:933	verified	Transfers the HTTP head and body over the connection and flushes.
+std.http.Client.Request.sendBodyUnflushed	fn	fn sendBodyUnflushed(r: *Request, buffer: []u8) Writer.Error!http.BodyWriter	http/Client.zig:946	verified	Transfers the HTTP head over the connection, which is not flushed until `BodyWriter.flush` or `BodyWriter.end` is called.
+std.http.Client.Request.ReceiveHeadError	const	error{AccessDenied,AddressFamilyUnsupported,AddressInUse,AddressUnavailable,Canceled,CertificateBundleLoadFailure,ConnectionPending,ConnectionRefused,ConnectionResetByPeer,DetectingNetworkConfigurationFailed,HostUnreachable,HttpChunkInvalid,HttpChunkTruncated,HttpConnectionClosing,HttpContentEncodingUnsupported,HttpHeadersInvalid,HttpHeadersOversize,HttpRedirectLocationInvalid,HttpRedirectLocationMissing,HttpRedirectLocationOversize,HttpRequestTruncated,InvalidDnsAAAARecord,InvalidDnsARecord,InvalidDnsCnameRecord,InvalidHostName,NameServerFailure,NetworkDown,NetworkUnreachable,NoAddressReturned,OptionUnsupported,OutOfMemory,ProcessFdQuotaExceeded,ProtocolUnsupportedByAddressFamily,ProtocolUnsupportedBySystem,ReadFailed,RedirectRequiresResend,ResolvConfParseFailed,SocketModeUnsupported,SystemFdQuotaExceeded,SystemResources,Timeout,TlsInitializationFailed,TooManyHttpRedirects,Unexpected,UnknownHostName,UnsupportedUriScheme,UriMissingHost,WouldBlock,WriteFailed}	http/Client.zig:1092	verified	
+std.http.Client.Request.receiveHead	fn	fn receiveHead(r: *Request, redirect_buffer: []u8) ReceiveHeadError!Response	http/Client.zig:1134	verified	If handling redirects and the request has no payload, then this function will automatically follow redirects.
+std.http.Client.Proxy	struct	http.Client.Proxy	http/Client.zig:1302	verified	
+std.http.Client.Proxy.protocol	field	Protocol	http/Client.zig:1303	verified	
+std.http.Client.Proxy.host	field	HostName	http/Client.zig:1304	verified	
+std.http.Client.Proxy.authorization	field	?[]const u8	http/Client.zig:1305	verified	
+std.http.Client.Proxy.port	field	u16	http/Client.zig:1306	verified	
+std.http.Client.Proxy.supports_connect	field	bool	http/Client.zig:1307	verified	
+std.http.Client.deinit	fn	fn deinit(client: *Client) void	http/Client.zig:1314	verified	Release all associated resources with the client.
+std.http.Client.initDefaultProxies	fn	fn initDefaultProxies(client: *Client, arena: Allocator, environ_map: *const std.process.Environ.Map) !void	http/Client.zig:1328	verified	Populates `http_proxy` and `https_proxy` via standard proxy environment variables.
+std.http.Client.basic_authorization	struct	http.Client.basic_authorization	http/Client.zig:1383	verified	
+std.http.Client.basic_authorization.max_user_len	const	255	http/Client.zig:1384	verified	
+std.http.Client.basic_authorization.max_password_len	const	255	http/Client.zig:1385	verified	
+std.http.Client.basic_authorization.max_value_len	const	690	http/Client.zig:1386	verified	
+std.http.Client.basic_authorization.valueLength	fn	fn valueLength(user_len: usize, password_len: usize) usize	http/Client.zig:1388	verified	
+std.http.Client.basic_authorization.valueLengthFromUri	fn	fn valueLengthFromUri(uri: Uri) usize	http/Client.zig:1392	verified	
+std.http.Client.basic_authorization.value	fn	fn value(uri: Uri, out: []u8) []u8	http/Client.zig:1408	verified	
+std.http.Client.basic_authorization.write	fn	fn write(uri: Uri, out: *Writer) Writer.Error!void	http/Client.zig:1414	verified	
+std.http.Client.ConnectTcpError	const	error{AccessDenied,AddressFamilyUnsupported,AddressInUse,AddressUnavailable,Canceled,ConnectionPending,ConnectionRefused,ConnectionResetByPeer,DetectingNetworkConfigurationFailed,HostUnreachable,InvalidDnsAAAARecord,InvalidDnsARecord,InvalidDnsCnameRecord,NameServerFailure,NetworkDown,NetworkUnreachable,NoAddressReturned,OptionUnsupported,OutOfMemory,ProcessFdQuotaExceeded,ProtocolUnsupportedByAddressFamily,ProtocolUnsupportedBySystem,ResolvConfParseFailed,SocketModeUnsupported,SystemFdQuotaExceeded,SystemResources,Timeout,TlsInitializationFailed,Unexpected,UnknownHostName,WouldBlock}	http/Client.zig:1426	verified	
+std.http.Client.connectTcp	fn	fn connectTcp( client: *Client, host: HostName, port: u16, protocol: Protocol, ) ConnectTcpError!*Connection	http/Client.zig:1433	verified	Reuses a `Connection` if one matching `host` and `port` is already open.
+std.http.Client.ConnectTcpOptions	struct	http.Client.ConnectTcpOptions	http/Client.zig:1442	verified	
+std.http.Client.ConnectTcpOptions.host	field	HostName	http/Client.zig:1443	verified	
+std.http.Client.ConnectTcpOptions.port	field	u16	http/Client.zig:1444	verified	
+std.http.Client.ConnectTcpOptions.protocol	field	Protocol	http/Client.zig:1445	verified	
+std.http.Client.ConnectTcpOptions.proxied_host	field	?HostName	http/Client.zig:1447	verified	
+std.http.Client.ConnectTcpOptions.proxied_port	field	?u16	http/Client.zig:1448	verified	
+std.http.Client.ConnectTcpOptions.timeout	field	Io.Timeout	http/Client.zig:1449	verified	
+std.http.Client.connectTcpOptions	fn	fn connectTcpOptions(client: *Client, options: ConnectTcpOptions) ConnectTcpError!*Connection	http/Client.zig:1452	verified	
+std.http.Client.ConnectUnixError	const	Allocator.Error || std.posix.SocketError || error{NameTooLong} || std.posix.ConnectError || Io.Cancelable	http/Client.zig:1492	unchecked here	
+std.http.Client.connectUnix	fn	fn connectUnix(client: *Client, path: []const u8) ConnectUnixError!*Connection	http/Client.zig:1497	unchecked here	Connect to `path` as a unix domain socket.
+std.http.Client.connectProxied	fn	fn connectProxied( client: *Client, proxy: *Proxy, proxied_host: HostName, proxied_port: u16, ) !*Connection	http/Client.zig:1533	verified	Connect to `proxied_host:proxied_port` using the specified proxy with HTTP CONNECT.
+std.http.Client.ConnectError	const	error{AccessDenied,AddressFamilyUnsupported,AddressInUse,AddressUnavailable,Canceled,CertificateBundleLoadFailure,ConnectionPending,ConnectionRefused,ConnectionResetByPeer,DetectingNetworkConfigurationFailed,HostUnreachable,InvalidDnsAAAARecord,InvalidDnsARecord,InvalidDnsCnameRecord,InvalidHostName,NameServerFailure,NetworkDown,NetworkUnreachable,NoAddressReturned,OptionUnsupported,OutOfMemory,ProcessFdQuotaExceeded,ProtocolUnsupportedByAddressFamily,ProtocolUnsupportedBySystem,ResolvConfParseFailed,SocketModeUnsupported,SystemFdQuotaExceeded,SystemResources,Timeout,TlsInitializationFailed,Unexpected,UnknownHostName,UnsupportedUriScheme,UriMissingHost,WouldBlock}	http/Client.zig:1598	verified	
+std.http.Client.connect	fn	fn connect( client: *Client, host: HostName, port: u16, protocol: Protocol, ) ConnectError!*Connection	http/Client.zig:1607	verified	Connect to `host:port` using the specified protocol.
+std.http.Client.RequestError	const	error{AccessDenied,AddressFamilyUnsupported,AddressInUse,AddressUnavailable,Canceled,CertificateBundleLoadFailure,ConnectionPending,ConnectionRefused,ConnectionResetByPeer,DetectingNetworkConfigurationFailed,HostUnreachable,InvalidDnsAAAARecord,InvalidDnsARecord,InvalidDnsCnameRecord,InvalidHostName,NameServerFailure,NetworkDown,NetworkUnreachable,NoAddressReturned,OptionUnsupported,OutOfMemory,ProcessFdQuotaExceeded,ProtocolUnsupportedByAddressFamily,ProtocolUnsupportedBySystem,ResolvConfParseFailed,SocketModeUnsupported,SystemFdQuotaExceeded,SystemResources,Timeout,TlsInitializationFailed,Unexpected,UnknownHostName,UnsupportedUriScheme,UriMissingHost,WouldBlock}	http/Client.zig:1636	verified	
+std.http.Client.RequestOptions	struct	http.Client.RequestOptions	http/Client.zig:1643	verified	
+std.http.Client.RequestOptions.version	field	http.Version	http/Client.zig:1644	verified	
+std.http.Client.RequestOptions.handle_continue	field	bool	http/Client.zig:1653	verified	Automatically ignore 100 Continue responses.
+std.http.Client.RequestOptions.keep_alive	field	bool	http/Client.zig:1657	verified	If false, close the connection after the one request.
+std.http.Client.RequestOptions.redirect_behavior	field	Request.RedirectBehavior	http/Client.zig:1664	verified	This field specifies whether to automatically follow redirects, and if so, how many redirects to follow before returning an error.
+std.http.Client.RequestOptions.connection	field	?*Connection	http/Client.zig:1667	verified	Must be an already acquired connection.
+std.http.Client.RequestOptions.headers	field	Request.Headers	http/Client.zig:1670	verified	Standard headers that have default, but overridable, behavior.
+std.http.Client.RequestOptions.extra_headers	field	[]const http.Header	http/Client.zig:1674	verified	These headers are kept including when following a redirect to a different domain.
+std.http.Client.RequestOptions.privileged_headers	field	[]const http.Header	http/Client.zig:1678	verified	These headers are stripped when following a redirect to a different domain.
+std.http.Client.request	fn	fn request( client: *Client, method: http.Method, uri: Uri, options: RequestOptions, ) RequestError!Request	http/Client.zig:1691	verified	Open a connection to the host specified by `uri` and prepare to send a HTTP request.
+std.http.Client.FetchOptions	struct	http.Client.FetchOptions	http/Client.zig:1768	verified	
+std.http.Client.FetchOptions.redirect_buffer	field	?[]u8	http/Client.zig:1771	verified	`null` means it will be heap-allocated.
+std.http.Client.FetchOptions.decompress_buffer	field	?[]u8	http/Client.zig:1773	verified	`null` means it will be heap-allocated.
+std.http.Client.FetchOptions.redirect_behavior	field	?Request.RedirectBehavior	http/Client.zig:1774	verified	
+std.http.Client.FetchOptions.response_writer	field	?*Writer	http/Client.zig:1776	verified	If the server sends a body, it will be written here.
+std.http.Client.FetchOptions.location	field	Location	http/Client.zig:1778	verified	
+std.http.Client.FetchOptions.method	field	?http.Method	http/Client.zig:1779	verified	
+std.http.Client.FetchOptions.payload	field	?[]const u8	http/Client.zig:1780	verified	
+std.http.Client.FetchOptions.raw_uri	field	bool	http/Client.zig:1781	verified	
+std.http.Client.FetchOptions.keep_alive	field	bool	http/Client.zig:1782	verified	
+std.http.Client.FetchOptions.headers	field	Request.Headers	http/Client.zig:1785	verified	Standard headers that have default, but overridable, behavior.
+std.http.Client.FetchOptions.extra_headers	field	[]const http.Header	http/Client.zig:1789	verified	These headers are kept including when following a redirect to a different domain.
+std.http.Client.FetchOptions.privileged_headers	field	[]const http.Header	http/Client.zig:1793	verified	These headers are stripped when following a redirect to a different domain.
+std.http.Client.FetchOptions.Location	union	http.Client.FetchOptions.Location	http/Client.zig:1795	verified	
+std.http.Client.FetchOptions.Location.url	field	[]const u8	http/Client.zig:1796	verified	
+std.http.Client.FetchOptions.Location.uri	field	Uri	http/Client.zig:1797	verified	
+std.http.Client.FetchResult	struct	http.Client.FetchResult	http/Client.zig:1801	verified	
+std.http.Client.FetchResult.status	field	http.Status	http/Client.zig:1802	verified	
+std.http.Client.FetchError	const	error{AccessDenied,AddressFamilyUnsupported,AddressInUse,AddressUnavailable,Canceled,CertificateBundleLoadFailure,ConnectionPending,ConnectionRefused,ConnectionResetByPeer,DetectingNetworkConfigurationFailed,HostUnreachable,HttpChunkInvalid,HttpChunkTruncated,HttpConnectionClosing,HttpContentEncodingUnsupported,HttpHeadersInvalid,HttpHeadersOversize,HttpRedirectLocationInvalid,HttpRedirectLocationMissing,HttpRedirectLocationOversize,HttpRequestTruncated,InvalidDnsAAAARecord,InvalidDnsARecord,InvalidDnsCnameRecord,InvalidFormat,InvalidHostName,InvalidPort,NameServerFailure,NetworkDown,NetworkUnreachable,NoAddressReturned,OptionUnsupported,OutOfMemory,ProcessFdQuotaExceeded,ProtocolUnsupportedByAddressFamily,ProtocolUnsupportedBySystem,ReadFailed,RedirectRequiresResend,ResolvConfParseFailed,SocketModeUnsupported,StreamTooLong,SystemFdQuotaExceeded,SystemResources,Timeout,TlsInitializationFailed,TooManyHttpRedirects,Unexpected,UnexpectedCharacter,UnknownHostName,UnsupportedCompressionMethod,UnsupportedUriScheme,UriMissingHost,WouldBlock,WriteFailed}	http/Client.zig:1805	verified	
+std.http.Client.fetch	fn	fn fetch(client: *Client, options: FetchOptions) FetchError!FetchResult	http/Client.zig:1815	verified	Perform a one-shot HTTP request with the provided options.
+std.http.Server	ns	http.Server	http.zig:8	verified	Handles a single connection lifecycle.
+std.http.Server.out	field	*Writer	http/Server.zig:15	verified	Data from the HTTP server to the HTTP client.
+std.http.Server.reader	field	http.Reader	http/Server.zig:16	verified	
+std.http.Server.init	fn	fn init(in: *Reader, out: *Writer) Server	http/Server.zig:25	verified	Initialize an HTTP server that can respond to multiple requests on the same connection.
+std.http.Server.ReceiveHeadError	const	error{HttpConnectionClosing,HttpHeadersInvalid,HttpHeadersOversize,HttpRequestTruncated,ReadFailed}	http/Server.zig:39	verified	
+std.http.Server.receiveHead	fn	fn receiveHead(s: *Server) ReceiveHeadError!Request	http/Server.zig:47	verified	
+std.http.Server.Request	struct	http.Server.Request	http/Server.zig:58	verified	
+std.http.Server.Request.server	field	*Server	http/Server.zig:59	verified	
+std.http.Server.Request.head	field	Head	http/Server.zig:62	verified	Pointers in this struct are invalidated when the request body stream is initialized.
+std.http.Server.Request.head_buffer	field	[]const u8	http/Server.zig:63	verified	
+std.http.Server.Request.respond_err	field	?RespondError	http/Server.zig:64	verified	
+std.http.Server.Request.RespondError	const	error{HttpExpectationFailed}	http/Server.zig:66	verified	
+std.http.Server.Request.Head	struct	http.Server.Request.Head	http/Server.zig:71	verified	
+std.http.Server.Request.Head.method	field	http.Method	http/Server.zig:72	verified	
+std.http.Server.Request.Head.target	field	[]const u8	http/Server.zig:73	verified	
+std.http.Server.Request.Head.version	field	http.Version	http/Server.zig:74	verified	
+std.http.Server.Request.Head.expect	field	?[]const u8	http/Server.zig:75	verified	
+std.http.Server.Request.Head.content_type	field	?[]const u8	http/Server.zig:76	verified	
+std.http.Server.Request.Head.content_length	field	?u64	http/Server.zig:77	verified	
+std.http.Server.Request.Head.transfer_encoding	field	http.TransferEncoding	http/Server.zig:78	verified	
+std.http.Server.Request.Head.transfer_compression	field	http.ContentEncoding	http/Server.zig:79	verified	
+std.http.Server.Request.Head.keep_alive	field	bool	http/Server.zig:80	verified	
+std.http.Server.Request.Head.ParseError	const	error{CompressionUnsupported,HttpConnectionHeaderUnsupported,HttpHeaderContinuationsUnsupported,HttpHeadersInvalid,HttpTransferEncodingUnsupported,InvalidContentLength,MissingFinalNewline,UnknownHttpMethod}	http/Server.zig:82	verified	
+std.http.Server.Request.Head.parse	fn	fn parse(bytes: []const u8) ParseError!Head	http/Server.zig:93	verified	
+std.http.Server.Request.iterateHeaders	fn	fn iterateHeaders(r: *const Request) http.HeaderIterator	http/Server.zig:238	verified	
+std.http.Server.Request.RespondOptions	struct	http.Server.Request.RespondOptions	http/Server.zig:302	verified	
+std.http.Server.Request.RespondOptions.version	field	http.Version	http/Server.zig:303	verified	
+std.http.Server.Request.RespondOptions.status	field	http.Status	http/Server.zig:304	verified	
+std.http.Server.Request.RespondOptions.reason	field	?[]const u8	http/Server.zig:305	verified	
+std.http.Server.Request.RespondOptions.keep_alive	field	bool	http/Server.zig:306	verified	
+std.http.Server.Request.RespondOptions.extra_headers	field	[]const http.Header	http/Server.zig:307	verified	
+std.http.Server.Request.RespondOptions.transfer_encoding	field	?http.TransferEncoding	http/Server.zig:308	verified	
+std.http.Server.Request.respond	fn	fn respond( request: *Request, content: []const u8, options: RespondOptions, ) ExpectContinueError!void	http/Server.zig:325	verified	Send an entire HTTP response to the client, including headers and body.
+std.http.Server.Request.respondUnflushed	fn	fn respondUnflushed( request: *Request, content: []const u8, options: RespondOptions, ) ExpectContinueError!void	http/Server.zig:334	verified	
+std.http.Server.Request.RespondStreamingOptions	struct	http.Server.Request.RespondStreamingOptions	http/Server.zig:391	verified	
+std.http.Server.Request.RespondStreamingOptions.content_length	field	?u64	http/Server.zig:394	verified	If provided, the response will use the content-length header; otherwise it will use transfer-encoding: chunked.
+std.http.Server.Request.RespondStreamingOptions.respond_options	field	RespondOptions	http/Server.zig:396	verified	Options that are shared with the `respond` method.
+std.http.Server.Request.respondStreaming	fn	fn respondStreaming( request: *Request, buffer: []u8, options: RespondStreamingOptions, ) ExpectContinueError!http.BodyWriter	http/Server.zig:414	verified	The header is not guaranteed to be sent until `BodyWriter.flush` or `BodyWriter.end` is called.
+std.http.Server.Request.UpgradeRequest	union	http.Server.Request.UpgradeRequest	http/Server.zig:495	verified	
+std.http.Server.Request.UpgradeRequest.websocket	field	?[]const u8	http/Server.zig:496	verified	
+std.http.Server.Request.UpgradeRequest.other	field	[]const u8	http/Server.zig:497	verified	
+std.http.Server.Request.UpgradeRequest.none	field	void	http/Server.zig:498	verified	
+std.http.Server.Request.upgradeRequested	fn	fn upgradeRequested(request: *const Request) UpgradeRequest	http/Server.zig:502	verified	Does not invalidate `request.head`.
+std.http.Server.Request.WebSocketOptions	struct	http.Server.Request.WebSocketOptions	http/Server.zig:524	verified	
+std.http.Server.Request.WebSocketOptions.key	field	[]const u8	http/Server.zig:526	verified	The value from `UpgradeRequest.websocket` (sec-websocket-key header value).
+std.http.Server.Request.WebSocketOptions.reason	field	?[]const u8	http/Server.zig:527	verified	
+std.http.Server.Request.WebSocketOptions.extra_headers	field	[]const http.Header	http/Server.zig:528	verified	
+std.http.Server.Request.respondWebSocket	fn	fn respondWebSocket(request: *Request, options: WebSocketOptions) ExpectContinueError!WebSocket	http/Server.zig:533	verified	The header is not guaranteed to be sent until `WebSocket.flush` is called on the returned struct.
+std.http.Server.Request.readerExpectContinue	fn	fn readerExpectContinue(request: *Request, buffer: []u8) ExpectContinueError!*Reader	http/Server.zig:579	verified	In the case that the request contains "expect: 100-continue", this function writes the continuation header, which means it can fail with a write error.
+std.http.Server.Request.readerExpectNone	fn	fn readerExpectNone(request: *Request, buffer: []u8) *Reader	http/Server.zig:593	verified	Asserts the expect header is `null`.
+std.http.Server.Request.ExpectContinueError	const	error{HttpExpectationFailed,WriteFailed}	http/Server.zig:601	verified	
+std.http.Server.Request.writeExpectContinue	fn	fn writeExpectContinue(request: *Request) ExpectContinueError!void	http/Server.zig:609	verified	
+std.http.Server.WebSocket	struct	http.Server.WebSocket	http/Server.zig:655	verified	See https://tools.ietf.org/html/rfc6455
+std.http.Server.WebSocket.key	field	[]const u8	http/Server.zig:656	verified	
+std.http.Server.WebSocket.input	field	*Reader	http/Server.zig:657	verified	
+std.http.Server.WebSocket.output	field	*Writer	http/Server.zig:658	verified	
+std.http.Server.WebSocket.Header0	struct	http.Server.WebSocket.Header0	http/Server.zig:660	verified	
+std.http.Server.WebSocket.Header0.opcode	field	Opcode	http/Server.zig:661	verified	
+std.http.Server.WebSocket.Header0.rsv3	field	u1	http/Server.zig:662	verified	
+std.http.Server.WebSocket.Header0.rsv2	field	u1	http/Server.zig:663	verified	
+std.http.Server.WebSocket.Header0.rsv1	field	u1	http/Server.zig:664	verified	
+std.http.Server.WebSocket.Header0.fin	field	bool	http/Server.zig:665	verified	
+std.http.Server.WebSocket.Header1	struct	http.Server.WebSocket.Header1	http/Server.zig:668	verified	
+std.http.Server.WebSocket.Header1.payload_len	field	enum(u7) { len16 = 126, len64 = 127, _, }	http/Server.zig:669	verified	
+std.http.Server.WebSocket.Header1.payload_len.len16	tag	126	http/Server.zig:670	unchecked here	
+std.http.Server.WebSocket.Header1.payload_len.len64	tag	127	http/Server.zig:671	unchecked here	
+std.http.Server.WebSocket.Header1.payload_len._	tag		http/Server.zig:672	unchecked here	
+std.http.Server.WebSocket.Header1.mask	field	bool	http/Server.zig:674	verified	
+std.http.Server.WebSocket.Opcode	enum	http.Server.WebSocket.Opcode	http/Server.zig:677	verified	
+std.http.Server.WebSocket.Opcode.continuation	tag	0	http/Server.zig:678	compiles here	
+std.http.Server.WebSocket.Opcode.text	tag	1	http/Server.zig:679	compiles here	
+std.http.Server.WebSocket.Opcode.binary	tag	2	http/Server.zig:680	compiles here	
+std.http.Server.WebSocket.Opcode.connection_close	tag	8	http/Server.zig:681	compiles here	
+std.http.Server.WebSocket.Opcode.ping	tag	9	http/Server.zig:682	compiles here	
+std.http.Server.WebSocket.Opcode.pong	tag	10	http/Server.zig:685	compiles here	"A Pong frame MAY be sent unsolicited.
+std.http.Server.WebSocket.Opcode._	tag		http/Server.zig:686	compiles here	
+std.http.Server.WebSocket.ReadSmallTextMessageError	const	error{ConnectionClose,EndOfStream,MessageOversize,MissingMaskBit,ReadFailed,UnexpectedOpCode}	http/Server.zig:689	verified	
+std.http.Server.WebSocket.SmallMessage	struct	http.Server.WebSocket.SmallMessage	http/Server.zig:698	verified	
+std.http.Server.WebSocket.SmallMessage.opcode	field	Opcode	http/Server.zig:700	verified	Can be text, binary, or ping.
+std.http.Server.WebSocket.SmallMessage.data	field	[]u8	http/Server.zig:701	verified	
+std.http.Server.WebSocket.readSmallMessage	fn	fn readSmallMessage(ws: *WebSocket) ReadSmallTextMessageError!SmallMessage	http/Server.zig:707	verified	Reads the next message from the WebSocket stream, failing if the message does not fit into the input buffer.
+std.http.Server.WebSocket.writeMessage	fn	fn writeMessage(ws: *WebSocket, data: []const u8, op: Opcode) Writer.Error!void	http/Server.zig:756	verified	
+std.http.Server.WebSocket.writeMessageUnflushed	fn	fn writeMessageUnflushed(ws: *WebSocket, data: []const u8, op: Opcode) Writer.Error!void	http/Server.zig:762	verified	
+std.http.Server.WebSocket.writeMessageVec	fn	fn writeMessageVec(ws: *WebSocket, data: [][]const u8, op: Opcode) Writer.Error!void	http/Server.zig:767	verified	
+std.http.Server.WebSocket.writeMessageVecUnflushed	fn	fn writeMessageVecUnflushed(ws: *WebSocket, data: [][]const u8, op: Opcode) Writer.Error!void	http/Server.zig:772	verified	
+std.http.Server.WebSocket.flush	fn	fn flush(ws: *WebSocket) Writer.Error!void	http/Server.zig:806	verified	
+std.http.HeadParser	ns	http.HeadParser	http.zig:9	verified	Finds the end of an HTTP head in a stream.
+std.http.HeadParser.state	field	State	http/HeadParser.zig:3	verified	
+std.http.HeadParser.State	enum	http.HeadParser.State	http/HeadParser.zig:5	verified	
+std.http.HeadParser.State.start	tag		http/HeadParser.zig:6	compiles here	
+std.http.HeadParser.State.seen_n	tag		http/HeadParser.zig:7	compiles here	
+std.http.HeadParser.State.seen_r	tag		http/HeadParser.zig:8	compiles here	
+std.http.HeadParser.State.seen_rn	tag		http/HeadParser.zig:9	compiles here	
+std.http.HeadParser.State.seen_rnr	tag		http/HeadParser.zig:10	compiles here	
+std.http.HeadParser.State.finished	tag		http/HeadParser.zig:11	compiles here	
+std.http.HeadParser.feed	fn	fn feed(p: *HeadParser, bytes: []const u8) usize	http/HeadParser.zig:20	verified	Returns the number of bytes consumed by headers.
+std.http.ChunkParser	ns	http.ChunkParser	http.zig:10	verified	Parser for transfer-encoding: chunked.
+std.http.ChunkParser.state	field	State	http/ChunkParser.zig:6	verified	
+std.http.ChunkParser.chunk_len	field	u64	http/ChunkParser.zig:7	verified	
+std.http.ChunkParser.init	const	ChunkParser	http/ChunkParser.zig:9	verified	
+std.http.ChunkParser.State	enum	http.ChunkParser.State	http/ChunkParser.zig:14	verified	
+std.http.ChunkParser.State.head_size	tag		http/ChunkParser.zig:15	compiles here	
+std.http.ChunkParser.State.head_ext	tag		http/ChunkParser.zig:16	compiles here	
+std.http.ChunkParser.State.head_r	tag		http/ChunkParser.zig:17	compiles here	
+std.http.ChunkParser.State.data	tag		http/ChunkParser.zig:18	compiles here	
+std.http.ChunkParser.State.data_suffix	tag		http/ChunkParser.zig:19	compiles here	
+std.http.ChunkParser.State.data_suffix_r	tag		http/ChunkParser.zig:20	compiles here	
+std.http.ChunkParser.State.invalid	tag		http/ChunkParser.zig:21	compiles here	
+std.http.ChunkParser.feed	fn	fn feed(p: *ChunkParser, bytes: []const u8) usize	http/ChunkParser.zig:35	verified	Returns the number of bytes consumed by the chunk size.
+std.http.HeaderIterator	ns	http.HeaderIterator	http.zig:11	verified	
+std.http.HeaderIterator.bytes	field	[]const u8	http/HeaderIterator.zig:1	verified	
+std.http.HeaderIterator.index	field	usize	http/HeaderIterator.zig:2	verified	
+std.http.HeaderIterator.is_trailer	field	bool	http/HeaderIterator.zig:3	verified	
+std.http.HeaderIterator.init	fn	fn init(bytes: []const u8) HeaderIterator	http/HeaderIterator.zig:5	verified	
+std.http.HeaderIterator.next	fn	fn next(it: *HeaderIterator) ?std.http.Header	http/HeaderIterator.zig:13	verified	
+std.http.Version	enum	http.Version	http.zig:13	verified	
+std.http.Version.@"HTTP/1.0"	tag		http.zig:14	compiles here	
+std.http.Version.@"HTTP/1.1"	tag		http.zig:15	compiles here	
+std.http.Method	enum	http.Method	http.zig:25	verified	https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods https://datatracker.ietf.org/doc/html/rfc7231#section-4 Initial definition https://datatracker.ietf.org/doc/html/rfc5789#section-2 PATCH https…
+std.http.Method.GET	tag		http.zig:26	compiles here	
+std.http.Method.HEAD	tag		http.zig:27	compiles here	
+std.http.Method.POST	tag		http.zig:28	compiles here	
+std.http.Method.PUT	tag		http.zig:29	compiles here	
+std.http.Method.DELETE	tag		http.zig:30	compiles here	
+std.http.Method.CONNECT	tag		http.zig:31	compiles here	
+std.http.Method.OPTIONS	tag		http.zig:32	compiles here	
+std.http.Method.TRACE	tag		http.zig:33	compiles here	
+std.http.Method.PATCH	tag		http.zig:34	compiles here	
+std.http.Method.QUERY	tag		http.zig:35	compiles here	
+std.http.Method.requestHasBody	fn	fn requestHasBody(m: Method) bool	http.zig:39	verified	Returns true if a request of this method is allowed to have a body Actual behavior from servers may vary and should still be checked
+std.http.Method.responseHasBody	fn	fn responseHasBody(m: Method) bool	http.zig:48	verified	Returns true if a response to this method is allowed to have a body Actual behavior from clients may vary and should still be checked
+std.http.Method.safe	fn	fn safe(m: Method) bool	http.zig:60	verified	An HTTP method is safe if it doesn't alter the state of the server.
+std.http.Method.idempotent	fn	fn idempotent(m: Method) bool	http.zig:74	verified	An HTTP method is idempotent if an identical request can be made once or several times in a row with the same effect while leaving the server in the same state.
+std.http.Method.cacheable	fn	fn cacheable(m: Method) bool	http.zig:87	verified	A cacheable response can be stored to be retrieved and used later, saving a new request to the server.
+std.http.Status	enum	http.Status	http.zig:96	verified	https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
+std.http.Status.@"continue"	tag	100	http.zig:97	compiles here	
+std.http.Status.switching_protocols	tag	101	http.zig:98	compiles here	
+std.http.Status.processing	tag	102	http.zig:99	compiles here	
+std.http.Status.early_hints	tag	103	http.zig:100	compiles here	
+std.http.Status.ok	tag	200	http.zig:102	compiles here	
+std.http.Status.created	tag	201	http.zig:103	compiles here	
+std.http.Status.accepted	tag	202	http.zig:104	compiles here	
+std.http.Status.non_authoritative_info	tag	203	http.zig:105	compiles here	
+std.http.Status.no_content	tag	204	http.zig:106	compiles here	
+std.http.Status.reset_content	tag	205	http.zig:107	compiles here	
+std.http.Status.partial_content	tag	206	http.zig:108	compiles here	
+std.http.Status.multi_status	tag	207	http.zig:109	compiles here	
+std.http.Status.already_reported	tag	208	http.zig:110	compiles here	
+std.http.Status.im_used	tag	226	http.zig:111	compiles here	
+std.http.Status.multiple_choice	tag	300	http.zig:113	compiles here	
+std.http.Status.moved_permanently	tag	301	http.zig:114	compiles here	
+std.http.Status.found	tag	302	http.zig:115	compiles here	
+std.http.Status.see_other	tag	303	http.zig:116	compiles here	
+std.http.Status.not_modified	tag	304	http.zig:117	compiles here	
+std.http.Status.use_proxy	tag	305	http.zig:118	compiles here	
+std.http.Status.temporary_redirect	tag	307	http.zig:119	compiles here	
+std.http.Status.permanent_redirect	tag	308	http.zig:120	compiles here	
+std.http.Status.bad_request	tag	400	http.zig:122	compiles here	
+std.http.Status.unauthorized	tag	401	http.zig:123	compiles here	
+std.http.Status.payment_required	tag	402	http.zig:124	compiles here	
+std.http.Status.forbidden	tag	403	http.zig:125	compiles here	
+std.http.Status.not_found	tag	404	http.zig:126	compiles here	
+std.http.Status.method_not_allowed	tag	405	http.zig:127	compiles here	
+std.http.Status.not_acceptable	tag	406	http.zig:128	compiles here	
+std.http.Status.proxy_auth_required	tag	407	http.zig:129	compiles here	
+std.http.Status.request_timeout	tag	408	http.zig:130	compiles here	
+std.http.Status.conflict	tag	409	http.zig:131	compiles here	
+std.http.Status.gone	tag	410	http.zig:132	compiles here	
+std.http.Status.length_required	tag	411	http.zig:133	compiles here	
+std.http.Status.precondition_failed	tag	412	http.zig:134	compiles here	
+std.http.Status.payload_too_large	tag	413	http.zig:135	compiles here	
+std.http.Status.uri_too_long	tag	414	http.zig:136	compiles here	
+std.http.Status.unsupported_media_type	tag	415	http.zig:137	compiles here	
+std.http.Status.range_not_satisfiable	tag	416	http.zig:138	compiles here	
+std.http.Status.expectation_failed	tag	417	http.zig:139	compiles here	
+std.http.Status.teapot	tag	418	http.zig:140	compiles here	
+std.http.Status.misdirected_request	tag	421	http.zig:141	compiles here	
+std.http.Status.unprocessable_entity	tag	422	http.zig:142	compiles here	
+std.http.Status.locked	tag	423	http.zig:143	compiles here	
+std.http.Status.failed_dependency	tag	424	http.zig:144	compiles here	
+std.http.Status.too_early	tag	425	http.zig:145	compiles here	
+std.http.Status.upgrade_required	tag	426	http.zig:146	compiles here	
+std.http.Status.precondition_required	tag	428	http.zig:147	compiles here	
+std.http.Status.too_many_requests	tag	429	http.zig:148	compiles here	
+std.http.Status.request_header_fields_too_large	tag	431	http.zig:149	compiles here	
+std.http.Status.unavailable_for_legal_reasons	tag	451	http.zig:150	compiles here	
+std.http.Status.internal_server_error	tag	500	http.zig:152	compiles here	
+std.http.Status.not_implemented	tag	501	http.zig:153	compiles here	
+std.http.Status.bad_gateway	tag	502	http.zig:154	compiles here	
+std.http.Status.service_unavailable	tag	503	http.zig:155	compiles here	
+std.http.Status.gateway_timeout	tag	504	http.zig:156	compiles here	
+std.http.Status.http_version_not_supported	tag	505	http.zig:157	compiles here	
+std.http.Status.variant_also_negotiates	tag	506	http.zig:158	compiles here	
+std.http.Status.insufficient_storage	tag	507	http.zig:159	compiles here	
+std.http.Status.loop_detected	tag	508	http.zig:160	compiles here	
+std.http.Status.not_extended	tag	510	http.zig:161	compiles here	
+std.http.Status.network_authentication_required	tag	511	http.zig:162	compiles here	
+std.http.Status._	tag		http.zig:164	compiles here	
+std.http.Status.phrase	fn	fn phrase(self: Status) ?[]const u8	http.zig:166	verified	
+std.http.Status.Class	enum	http.Status.Class	http.zig:244	verified	
+std.http.Status.Class.informational	tag		http.zig:245	compiles here	
+std.http.Status.Class.success	tag		http.zig:246	compiles here	
+std.http.Status.Class.redirect	tag		http.zig:247	compiles here	
+std.http.Status.Class.client_error	tag		http.zig:248	compiles here	
+std.http.Status.Class.server_error	tag		http.zig:249	compiles here	
+std.http.Status.class	fn	fn class(self: Status) Class	http.zig:252	verified	
+std.http.TransferEncoding	enum	http.TransferEncoding	http.zig:274	verified	compression is intentionally omitted here since it is handled in `ContentEncoding`.
+std.http.TransferEncoding.chunked	tag		http.zig:275	compiles here	
+std.http.TransferEncoding.none	tag		http.zig:276	compiles here	
+std.http.ContentEncoding	enum	http.ContentEncoding	http.zig:279	verified	
+std.http.ContentEncoding.zstd	tag		http.zig:280	compiles here	
+std.http.ContentEncoding.gzip	tag		http.zig:281	compiles here	
+std.http.ContentEncoding.deflate	tag		http.zig:282	compiles here	
+std.http.ContentEncoding.compress	tag		http.zig:283	compiles here	
+std.http.ContentEncoding.identity	tag		http.zig:284	compiles here	
+std.http.ContentEncoding.fromString	fn	fn fromString(s: []const u8) ?ContentEncoding	http.zig:286	verified	
+std.http.ContentEncoding.minBufferCapacity	fn	fn minBufferCapacity(ce: ContentEncoding) usize	http.zig:299	verified	
+std.http.Connection	enum	http.Connection	http.zig:308	verified	
+std.http.Connection.keep_alive	tag		http.zig:309	compiles here	
+std.http.Connection.close	tag		http.zig:310	compiles here	
+std.http.Side	enum	http.Side	http.zig:313	verified	
+std.http.Side.request	tag		http.zig:314	compiles here	
+std.http.Side.response	tag		http.zig:315	compiles here	
+std.http.Header	struct	http.Header	http.zig:318	verified	
+std.http.Header.name	field	[]const u8	http.zig:319	verified	
+std.http.Header.value	field	[]const u8	http.zig:320	verified	
+std.http.Reader	struct	http.Reader	http.zig:323	verified	
+std.http.Reader.in	field	*std.Io.Reader	http.zig:324	verified	
+std.http.Reader.interface	field	std.Io.Reader	http.zig:328	verified	This is preallocated memory that might be used by `bodyReader`.
+std.http.Reader.state	field	State	http.zig:332	verified	Keeps track of whether the stream is ready to accept a new request, making invalid API usage cause assertion failures rather than HTTP protocol violations.
+std.http.Reader.trailers	field	[]const u8	http.zig:338	verified	HTTP trailer bytes.
+std.http.Reader.body_err	field	?BodyError	http.zig:339	verified	
+std.http.Reader.max_head_len	field	usize	http.zig:340	verified	
+std.http.Reader.side	field	Side	http.zig:342	verified	Whether this is a reader over a request, sent by a client; or a response, sent by a server.
+std.http.Reader.RemainingChunkLen	enum	http.Reader.RemainingChunkLen	http.zig:344	verified	
+std.http.Reader.RemainingChunkLen.head	tag	0	http.zig:345	compiles here	
+std.http.Reader.RemainingChunkLen.n	tag	1	http.zig:346	compiles here	
+std.http.Reader.RemainingChunkLen.rn	tag	2	http.zig:347	compiles here	
+std.http.Reader.RemainingChunkLen._	tag		http.zig:348	compiles here	
+std.http.Reader.RemainingChunkLen.init	fn	fn init(integer: u64) RemainingChunkLen	http.zig:350	verified	
+std.http.Reader.RemainingChunkLen.int	fn	fn int(rcl: RemainingChunkLen) u64	http.zig:354	verified	
+std.http.Reader.State	union	http.Reader.State	http.zig:359	verified	
+std.http.Reader.State.ready	field	void	http.zig:361	verified	The stream is available to be used for the first time, or reused.
+std.http.Reader.State.received_head	field	void	http.zig:362	verified	
+std.http.Reader.State.body_none	field	void	http.zig:364	verified	The stream goes until the connection is closed.
+std.http.Reader.State.body_remaining_content_length	field	u64	http.zig:365	verified	
+std.http.Reader.State.body_remaining_chunk_len	field	RemainingChunkLen	http.zig:366	verified	
+std.http.Reader.State.closing	field	void	http.zig:369	verified	The stream would be eligible for another HTTP request, however the client and server did not negotiate a persistent connection.
+std.http.Reader.BodyError	const	error{HttpChunkInvalid,HttpChunkTruncated,HttpHeadersOversize}	http.zig:372	verified	
+std.http.Reader.HeadError	const	error{HttpConnectionClosing,HttpHeadersOversize,HttpRequestTruncated,ReadFailed}	http.zig:378	verified	
+std.http.Reader.receiveHead	fn	fn receiveHead(reader: *Reader) HeadError![]const u8	http.zig:398	verified	Buffers the entire head inside `in`.
+std.http.Reader.bodyReader	fn	fn bodyReader( reader: *Reader, transfer_buffer: []u8, transfer_encoding: TransferEncoding, content_length: ?u64, ) *std.Io.Reader	http.zig:433	verified	If compressed body has been negotiated this will return compressed bytes.
+std.http.Reader.bodyReaderDecompressing	fn	fn bodyReaderDecompressing( reader: *Reader, transfer_buffer: []u8, transfer_encoding: TransferEncoding, content_length: ?u64, content_encoding: ContentEncoding, decompress: *Decompress, decompress_buffer: []u8, ) *std.Io.Reader	http.zig:490	verified	If compressed body has been negotiated this will return decompressed bytes.
+std.http.Decompress	union	http.Decompress	http.zig:725	verified	
+std.http.Decompress.flate	field	std.compress.flate.Decompress	http.zig:726	verified	
+std.http.Decompress.zstd	field	std.compress.zstd.Decompress	http.zig:727	verified	
+std.http.Decompress.none	field	*std.Io.Reader	http.zig:728	verified	
+std.http.Decompress.init	fn	fn init( decompress: *Decompress, transfer_reader: *std.Io.Reader, buffer: []u8, content_encoding: ContentEncoding, ) *std.Io.Reader	http.zig:730	verified	
+std.http.BodyWriter	struct	http.BodyWriter	http.zig:759	verified	Request or response body.
+std.http.BodyWriter.http_protocol_output	field	*Writer	http.zig:762	verified	Until the lifetime of `BodyWriter` ends, it is illegal to modify the state of this other than via methods of `BodyWriter`.
+std.http.BodyWriter.state	field	State	http.zig:763	verified	
+std.http.BodyWriter.writer	field	Writer	http.zig:764	verified	
+std.http.BodyWriter.client_request	field	?*Client.Request	http.zig:767	verified	Associated `Client.Request`, if applicable, used to tell the request that the body has been written and the connection is safe to reuse.
+std.http.BodyWriter.Error	alias	= std.Io.Writer.Error	http.zig:769	verified	
+std.http.BodyWriter.State	union	http.BodyWriter.State	http.zig:780	verified	
+std.http.BodyWriter.State.none	field	void	http.zig:782	verified	End of connection signals the end of the stream.
+std.http.BodyWriter.State.content_length	field	u64	http.zig:784	verified	As a debugging utility, counts down to zero as bytes are written.
+std.http.BodyWriter.State.chunk_len	field	usize	http.zig:789	verified	Each chunk is wrapped in a header and trailer.
+std.http.BodyWriter.State.end	field	void	http.zig:791	verified	Cleanly finished stream; connection can be reused.
+std.http.BodyWriter.State.init_chunked	const	State	http.zig:793	verified	
+std.http.BodyWriter.isEliding	fn	fn isEliding(w: *const BodyWriter) bool	http.zig:796	verified	
+std.http.BodyWriter.flush	fn	fn flush(w: *BodyWriter) Error!void	http.zig:801	verified	Sends all buffered data across `BodyWriter.http_protocol_output`.
+std.http.BodyWriter.end	fn	fn end(w: *BodyWriter) Error!void	http.zig:820	verified	When using content-length, asserts that the amount of data sent matches the value sent in the header, then flushes `http_protocol_output`.
+std.http.BodyWriter.endUnflushed	fn	fn endUnflushed(w: *BodyWriter) Error!void	http.zig:838	verified	When using content-length, asserts that the amount of data sent matches the value sent in the header.
+std.http.BodyWriter.EndChunkedOptions	struct	http.BodyWriter.EndChunkedOptions	http.zig:856	verified	
+std.http.BodyWriter.EndChunkedOptions.trailers	field	[]const Header	http.zig:857	verified	
+std.http.BodyWriter.endChunked	fn	fn endChunked(w: *BodyWriter, options: EndChunkedOptions) Error!void	http.zig:870	verified	Writes the end-of-stream message and any optional trailers, flushing the underlying stream.
+std.http.BodyWriter.endChunkedUnflushed	fn	fn endChunkedUnflushed(w: *BodyWriter, options: EndChunkedOptions) Error!void	http.zig:887	verified	Writes the end-of-stream message and any optional trailers.
+std.http.BodyWriter.contentLengthDrain	fn	fn contentLengthDrain(w: *Writer, data: []const []const u8, splat: usize) Error!usize	http.zig:911	verified	
+std.http.BodyWriter.noneDrain	fn	fn noneDrain(w: *Writer, data: []const []const u8, splat: usize) Error!usize	http.zig:920	verified	
+std.http.BodyWriter.elidingDrain	fn	fn elidingDrain(w: *Writer, data: []const []const u8, splat: usize) Error!usize	http.zig:928	verified	
+std.http.BodyWriter.elidingSendFile	fn	fn elidingSendFile(w: *Writer, file_reader: *File.Reader, limit: std.Io.Limit) Writer.FileError!usize	http.zig:942	verified	
+std.http.BodyWriter.noneSendFile	fn	fn noneSendFile(w: *Writer, file_reader: *File.Reader, limit: std.Io.Limit) Writer.FileError!usize	http.zig:969	verified	Returns `null` if size cannot be computed without making any syscalls.
+std.http.BodyWriter.contentLengthSendFile	fn	fn contentLengthSendFile(w: *Writer, file_reader: *File.Reader, limit: std.Io.Limit) Writer.FileError!usize	http.zig:977	verified	
+std.http.BodyWriter.chunkedSendFile	fn	fn chunkedSendFile(w: *Writer, file_reader: *File.Reader, limit: std.Io.Limit) Writer.FileError!usize	http.zig:986	verified	
+std.http.BodyWriter.chunkedDrain	fn	fn chunkedDrain(w: *Writer, data: []const []const u8, splat: usize) Error!usize	http.zig:1022	verified	

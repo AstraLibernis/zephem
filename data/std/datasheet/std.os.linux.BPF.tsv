@@ -1,0 +1,1074 @@
+path	kind	signature	source	status	summary
+std.os.linux.BPF.btf	ns	os.linux.bpf.btf	os/linux/bpf.zig:12	verified	
+std.os.linux.BPF.btf.magic	const	60319	os/linux/bpf/btf.zig:3	verified	
+std.os.linux.BPF.btf.version	const	1	os/linux/bpf/btf.zig:4	verified	
+std.os.linux.BPF.btf.ext	ns	os.linux.bpf.btf_ext	os/linux/bpf/btf.zig:6	verified	
+std.os.linux.BPF.btf.ext.Header	struct	os.linux.bpf.btf_ext.Header	os/linux/bpf/btf_ext.zig:1	verified	
+std.os.linux.BPF.btf.ext.Header.magic	field	u16	os/linux/bpf/btf_ext.zig:2	verified	
+std.os.linux.BPF.btf.ext.Header.version	field	u8	os/linux/bpf/btf_ext.zig:3	verified	
+std.os.linux.BPF.btf.ext.Header.flags	field	u8	os/linux/bpf/btf_ext.zig:4	verified	
+std.os.linux.BPF.btf.ext.Header.hdr_len	field	u32	os/linux/bpf/btf_ext.zig:5	verified	
+std.os.linux.BPF.btf.ext.Header.func_info_off	field	u32	os/linux/bpf/btf_ext.zig:8	verified	All offsets are in bytes relative to the end of this header
+std.os.linux.BPF.btf.ext.Header.func_info_len	field	u32	os/linux/bpf/btf_ext.zig:9	verified	
+std.os.linux.BPF.btf.ext.Header.line_info_off	field	u32	os/linux/bpf/btf_ext.zig:10	verified	
+std.os.linux.BPF.btf.ext.Header.line_info_len	field	u32	os/linux/bpf/btf_ext.zig:11	verified	
+std.os.linux.BPF.btf.ext.InfoSec	struct	os.linux.bpf.btf_ext.InfoSec	os/linux/bpf/btf_ext.zig:14	verified	
+std.os.linux.BPF.btf.ext.InfoSec.sec_name_off	field	u32	os/linux/bpf/btf_ext.zig:15	verified	
+std.os.linux.BPF.btf.ext.InfoSec.num_info	field	u32	os/linux/bpf/btf_ext.zig:16	verified	
+std.os.linux.BPF.btf.Header	struct	os.linux.bpf.btf.Header	os/linux/bpf/btf.zig:9	verified	All offsets are in bytes relative to the end of this header
+std.os.linux.BPF.btf.Header.magic	field	u16	os/linux/bpf/btf.zig:10	verified	
+std.os.linux.BPF.btf.Header.version	field	u8	os/linux/bpf/btf.zig:11	verified	
+std.os.linux.BPF.btf.Header.flags	field	u8	os/linux/bpf/btf.zig:12	verified	
+std.os.linux.BPF.btf.Header.hdr_len	field	u32	os/linux/bpf/btf.zig:13	verified	
+std.os.linux.BPF.btf.Header.type_off	field	u32	os/linux/bpf/btf.zig:16	verified	offset of type section
+std.os.linux.BPF.btf.Header.type_len	field	u32	os/linux/bpf/btf.zig:19	verified	length of type section
+std.os.linux.BPF.btf.Header.str_off	field	u32	os/linux/bpf/btf.zig:22	verified	offset of string section
+std.os.linux.BPF.btf.Header.str_len	field	u32	os/linux/bpf/btf.zig:25	verified	length of string section
+std.os.linux.BPF.btf.max_type	const	1048575	os/linux/bpf/btf.zig:29	verified	Max number of type identifiers
+std.os.linux.BPF.btf.max_name_offset	const	16777215	os/linux/bpf/btf.zig:32	verified	Max offset into string section
+std.os.linux.BPF.btf.max_vlen	const	65535	os/linux/bpf/btf.zig:35	verified	Max number of struct/union/enum member of func args
+std.os.linux.BPF.btf.Type	struct	os.linux.bpf.btf.Type	os/linux/bpf/btf.zig:37	verified	
+std.os.linux.BPF.btf.Type.name_off	field	u32	os/linux/bpf/btf.zig:38	verified	
+std.os.linux.BPF.btf.Type.info	field	packed struct(u32) { /// number of struct's members vlen: u16, unused_1: u8, kind: Kind, unused_2: u2, /// used by Struct, Union, and Fwd kind_flag: bool, }	os/linux/bpf/btf.zig:39	verified	
+std.os.linux.BPF.btf.Type.info.vlen	field	u16	os/linux/bpf/btf.zig:41	unchecked here	number of struct's members
+std.os.linux.BPF.btf.Type.info.unused_1	field	u8	os/linux/bpf/btf.zig:43	unchecked here	
+std.os.linux.BPF.btf.Type.info.kind	field	Kind	os/linux/bpf/btf.zig:44	unchecked here	
+std.os.linux.BPF.btf.Type.info.unused_2	field	u2	os/linux/bpf/btf.zig:45	unchecked here	
+std.os.linux.BPF.btf.Type.info.kind_flag	field	bool	os/linux/bpf/btf.zig:48	unchecked here	used by Struct, Union, and Fwd
+std.os.linux.BPF.btf.Type.size_type	field	extern union { size: u32, typ: u32 }	os/linux/bpf/btf.zig:56	verified	size is used by Int, Enum, Struct, Union, and DataSec, it tells the size of the type it is describing type is used by Ptr, Typedef, Volatile, Const, Restrict, Func, FuncProto, and Var.
+std.os.linux.BPF.btf.Type.size_type.size	field	u32	os/linux/bpf/btf.zig:56	unchecked here	
+std.os.linux.BPF.btf.Type.size_type.typ	field	u32	os/linux/bpf/btf.zig:56	unchecked here	
+std.os.linux.BPF.btf.Kind	enum	os.linux.bpf.btf.Kind	os/linux/bpf/btf.zig:60	verified	For some kinds, Type is immediately followed by extra data
+std.os.linux.BPF.btf.Kind.unknown	tag		os/linux/bpf/btf.zig:61	compiles here	
+std.os.linux.BPF.btf.Kind.int	tag		os/linux/bpf/btf.zig:62	compiles here	
+std.os.linux.BPF.btf.Kind.ptr	tag		os/linux/bpf/btf.zig:63	compiles here	
+std.os.linux.BPF.btf.Kind.array	tag		os/linux/bpf/btf.zig:64	compiles here	
+std.os.linux.BPF.btf.Kind.@"struct"	tag		os/linux/bpf/btf.zig:65	compiles here	
+std.os.linux.BPF.btf.Kind.@"union"	tag		os/linux/bpf/btf.zig:66	compiles here	
+std.os.linux.BPF.btf.Kind.@"enum"	tag		os/linux/bpf/btf.zig:67	compiles here	
+std.os.linux.BPF.btf.Kind.fwd	tag		os/linux/bpf/btf.zig:68	compiles here	
+std.os.linux.BPF.btf.Kind.typedef	tag		os/linux/bpf/btf.zig:69	compiles here	
+std.os.linux.BPF.btf.Kind.@"volatile"	tag		os/linux/bpf/btf.zig:70	compiles here	
+std.os.linux.BPF.btf.Kind.@"const"	tag		os/linux/bpf/btf.zig:71	compiles here	
+std.os.linux.BPF.btf.Kind.restrict	tag		os/linux/bpf/btf.zig:72	compiles here	
+std.os.linux.BPF.btf.Kind.func	tag		os/linux/bpf/btf.zig:73	compiles here	
+std.os.linux.BPF.btf.Kind.func_proto	tag		os/linux/bpf/btf.zig:74	compiles here	
+std.os.linux.BPF.btf.Kind.@"var"	tag		os/linux/bpf/btf.zig:75	compiles here	
+std.os.linux.BPF.btf.Kind.datasec	tag		os/linux/bpf/btf.zig:76	compiles here	
+std.os.linux.BPF.btf.Kind.float	tag		os/linux/bpf/btf.zig:77	compiles here	
+std.os.linux.BPF.btf.Kind.decl_tag	tag		os/linux/bpf/btf.zig:78	compiles here	
+std.os.linux.BPF.btf.Kind.type_tag	tag		os/linux/bpf/btf.zig:79	compiles here	
+std.os.linux.BPF.btf.Kind.enum64	tag		os/linux/bpf/btf.zig:80	compiles here	
+std.os.linux.BPF.btf.IntInfo	struct	os.linux.bpf.btf.IntInfo	os/linux/bpf/btf.zig:84	verified	int kind is followed by this struct
+std.os.linux.BPF.btf.IntInfo.bits	field	u8	os/linux/bpf/btf.zig:85	verified	
+std.os.linux.BPF.btf.IntInfo.reserved_1	field	u8	os/linux/bpf/btf.zig:86	verified	
+std.os.linux.BPF.btf.IntInfo.offset	field	u8	os/linux/bpf/btf.zig:87	verified	
+std.os.linux.BPF.btf.IntInfo.encoding	field	enum(u4) { signed = 1 << 0, char = 1 << 1, boolean = 1 << 2, }	os/linux/bpf/btf.zig:88	verified	
+std.os.linux.BPF.btf.IntInfo.encoding.signed	tag	1 << 0	os/linux/bpf/btf.zig:89	unchecked here	
+std.os.linux.BPF.btf.IntInfo.encoding.char	tag	1 << 1	os/linux/bpf/btf.zig:90	unchecked here	
+std.os.linux.BPF.btf.IntInfo.encoding.boolean	tag	1 << 2	os/linux/bpf/btf.zig:91	unchecked here	
+std.os.linux.BPF.btf.IntInfo.reserved_2	field	u4	os/linux/bpf/btf.zig:93	verified	
+std.os.linux.BPF.btf.Enum	struct	os.linux.bpf.btf.Enum	os/linux/bpf/btf.zig:101	verified	enum kind is followed by this struct
+std.os.linux.BPF.btf.Enum.name_off	field	u32	os/linux/bpf/btf.zig:102	verified	
+std.os.linux.BPF.btf.Enum.val	field	i32	os/linux/bpf/btf.zig:103	verified	
+std.os.linux.BPF.btf.Enum64	struct	os.linux.bpf.btf.Enum64	os/linux/bpf/btf.zig:107	verified	enum64 kind is followed by this struct
+std.os.linux.BPF.btf.Enum64.name_off	field	u32	os/linux/bpf/btf.zig:108	verified	
+std.os.linux.BPF.btf.Enum64.val_lo32	field	i32	os/linux/bpf/btf.zig:109	verified	
+std.os.linux.BPF.btf.Enum64.val_hi32	field	i32	os/linux/bpf/btf.zig:110	verified	
+std.os.linux.BPF.btf.Array	struct	os.linux.bpf.btf.Array	os/linux/bpf/btf.zig:114	verified	array kind is followed by this struct
+std.os.linux.BPF.btf.Array.typ	field	u32	os/linux/bpf/btf.zig:115	verified	
+std.os.linux.BPF.btf.Array.index_type	field	u32	os/linux/bpf/btf.zig:116	verified	
+std.os.linux.BPF.btf.Array.nelems	field	u32	os/linux/bpf/btf.zig:117	verified	
+std.os.linux.BPF.btf.Member	struct	os.linux.bpf.btf.Member	os/linux/bpf/btf.zig:122	verified	struct and union kinds are followed by multiple Member structs.
+std.os.linux.BPF.btf.Member.name_off	field	u32	os/linux/bpf/btf.zig:123	verified	
+std.os.linux.BPF.btf.Member.typ	field	u32	os/linux/bpf/btf.zig:124	verified	
+std.os.linux.BPF.btf.Member.offset	field	packed struct(u32) { bit: u24, bitfield_size: u8, }	os/linux/bpf/btf.zig:129	verified	if the kind_flag is set, offset contains both member bitfield size and bit offset, the bitfield size is set for bitfield members.
+std.os.linux.BPF.btf.Member.offset.bit	field	u24	os/linux/bpf/btf.zig:130	unchecked here	
+std.os.linux.BPF.btf.Member.offset.bitfield_size	field	u8	os/linux/bpf/btf.zig:131	unchecked here	
+std.os.linux.BPF.btf.Param	struct	os.linux.bpf.btf.Param	os/linux/bpf/btf.zig:136	verified	func_proto is followed by multiple Params, the exact number is stored in vlen
+std.os.linux.BPF.btf.Param.name_off	field	u32	os/linux/bpf/btf.zig:137	verified	
+std.os.linux.BPF.btf.Param.typ	field	u32	os/linux/bpf/btf.zig:138	verified	
+std.os.linux.BPF.btf.VarLinkage	enum	os.linux.bpf.btf.VarLinkage	os/linux/bpf/btf.zig:141	verified	
+std.os.linux.BPF.btf.VarLinkage.static	tag		os/linux/bpf/btf.zig:142	compiles here	
+std.os.linux.BPF.btf.VarLinkage.global_allocated	tag		os/linux/bpf/btf.zig:143	compiles here	
+std.os.linux.BPF.btf.VarLinkage.global_extern	tag		os/linux/bpf/btf.zig:144	compiles here	
+std.os.linux.BPF.btf.FuncLinkage	enum	os.linux.bpf.btf.FuncLinkage	os/linux/bpf/btf.zig:147	verified	
+std.os.linux.BPF.btf.FuncLinkage.static	tag		os/linux/bpf/btf.zig:148	compiles here	
+std.os.linux.BPF.btf.FuncLinkage.global	tag		os/linux/bpf/btf.zig:149	compiles here	
+std.os.linux.BPF.btf.FuncLinkage.external	tag		os/linux/bpf/btf.zig:150	compiles here	
+std.os.linux.BPF.btf.Var	struct	os.linux.bpf.btf.Var	os/linux/bpf/btf.zig:155	verified	var kind is followed by a single Var struct to describe additional information related to the variable such as its linkage
+std.os.linux.BPF.btf.Var.linkage	field	u32	os/linux/bpf/btf.zig:156	verified	
+std.os.linux.BPF.btf.VarSecInfo	struct	os.linux.bpf.btf.VarSecInfo	os/linux/bpf/btf.zig:161	verified	datasec kind is followed by multiple VarSecInfo to describe all Var kind types it contains along with it's in-section offset as well as size.
+std.os.linux.BPF.btf.VarSecInfo.typ	field	u32	os/linux/bpf/btf.zig:162	verified	
+std.os.linux.BPF.btf.VarSecInfo.offset	field	u32	os/linux/bpf/btf.zig:163	verified	
+std.os.linux.BPF.btf.VarSecInfo.size	field	u32	os/linux/bpf/btf.zig:164	verified	
+std.os.linux.BPF.btf.DeclTag	struct	os.linux.bpf.btf.DeclTag	os/linux/bpf/btf.zig:173	verified	
+std.os.linux.BPF.btf.DeclTag.component_idx	field	u32	os/linux/bpf/btf.zig:174	verified	
+std.os.linux.BPF.kern	ns	os.linux.bpf.kern	os/linux/bpf.zig:13	verified	
+std.os.linux.BPF.kern.helpers	const	os.linux.bpf.kern.helpers__struct	os/linux/bpf/kern.zig:9	verified	
+std.os.linux.BPF.kern.helpers.[then]	ns		os/linux/bpf/kern.zig:9	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_lookup_elem	const	*align(1) const fn (map: *const kern.MapDef, key: ?*const anyopaque) ?*anyopaque	os/linux/bpf/helpers.zig:14	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_update_elem	const	*align(1) const fn (map: *const kern.MapDef, key: ?*const anyopaque, value: ?*const anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:15	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_delete_elem	const	*align(1) const fn (map: *const kern.MapDef, key: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:16	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:17	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ktime_get_ns	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:18	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].trace_printk	const	*align(1) const fn (fmt: [*:0]const u8, fmt_size: u32, arg1: u64, arg2: u64, arg3: u64) c_long	os/linux/bpf/helpers.zig:19	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_prandom_u32	const	*align(1) const fn () u32	os/linux/bpf/helpers.zig:20	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_smp_processor_id	const	*align(1) const fn () u32	os/linux/bpf/helpers.zig:21	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_store_bytes	const	*align(1) const fn (skb: *kern.SkBuff, offset: u32, from: ?*const anyopaque, len: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:22	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].l3_csum_replace	const	*align(1) const fn (skb: *kern.SkBuff, offset: u32, from: u64, to: u64, size: u64) c_long	os/linux/bpf/helpers.zig:23	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].l4_csum_replace	const	*align(1) const fn (skb: *kern.SkBuff, offset: u32, from: u64, to: u64, flags: u64) c_long	os/linux/bpf/helpers.zig:24	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tail_call	const	*align(1) const fn (ctx: ?*anyopaque, prog_array_map: *const kern.MapDef, index: u32) c_long	os/linux/bpf/helpers.zig:25	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].clone_redirect	const	*align(1) const fn (skb: *kern.SkBuff, ifindex: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:26	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_pid_tgid	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:27	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_uid_gid	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:28	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_comm	const	*align(1) const fn (buf: ?*anyopaque, size_of_buf: u32) c_long	os/linux/bpf/helpers.zig:29	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_cgroup_classid	const	*align(1) const fn (skb: *kern.SkBuff) u32	os/linux/bpf/helpers.zig:30	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_vlan_push	const	*align(1) const fn (skb: *kern.SkBuff, vlan_proto: u16, vlan_tci: u16) c_long	os/linux/bpf/helpers.zig:32	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_vlan_pop	const	*align(1) const fn (skb: *kern.SkBuff) c_long	os/linux/bpf/helpers.zig:33	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_get_tunnel_key	const	*align(1) const fn (skb: *kern.SkBuff, key: *kern.TunnelKey, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:34	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_set_tunnel_key	const	*align(1) const fn (skb: *kern.SkBuff, key: *kern.TunnelKey, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:35	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].perf_event_read	const	*align(1) const fn (map: *const kern.MapDef, flags: u64) u64	os/linux/bpf/helpers.zig:36	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].redirect	const	*align(1) const fn (ifindex: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:37	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_route_realm	const	*align(1) const fn (skb: *kern.SkBuff) u32	os/linux/bpf/helpers.zig:38	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].perf_event_output	const	*align(1) const fn (ctx: ?*anyopaque, map: *const kern.MapDef, flags: u64, data: ?*anyopaque, size: u64) c_long	os/linux/bpf/helpers.zig:39	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_load_bytes	const	*align(1) const fn (skb: ?*anyopaque, offset: u32, to: ?*anyopaque, len: u32) c_long	os/linux/bpf/helpers.zig:40	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_stackid	const	*align(1) const fn (ctx: ?*anyopaque, map: *const kern.MapDef, flags: u64) c_long	os/linux/bpf/helpers.zig:41	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].csum_diff	const	*align(1) const fn (from: *u32, from_size: u32, to: *u32, to_size: u32, seed: u32) i64	os/linux/bpf/helpers.zig:43	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_get_tunnel_opt	const	*align(1) const fn (skb: *kern.SkBuff, opt: ?*anyopaque, size: u32) c_long	os/linux/bpf/helpers.zig:44	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_set_tunnel_opt	const	*align(1) const fn (skb: *kern.SkBuff, opt: ?*anyopaque, size: u32) c_long	os/linux/bpf/helpers.zig:45	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_change_proto	const	*align(1) const fn (skb: *kern.SkBuff, proto: u16, flags: u64) c_long	os/linux/bpf/helpers.zig:47	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_change_type	const	*align(1) const fn (skb: *kern.SkBuff, skb_type: u32) c_long	os/linux/bpf/helpers.zig:48	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_under_cgroup	const	*align(1) const fn (skb: *kern.SkBuff, map: ?*const anyopaque, index: u32) c_long	os/linux/bpf/helpers.zig:49	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_hash_recalc	const	*align(1) const fn (skb: *kern.SkBuff) u32	os/linux/bpf/helpers.zig:50	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_task	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:51	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_write_user	const	*align(1) const fn (dst: ?*anyopaque, src: ?*const anyopaque, len: u32) c_long	os/linux/bpf/helpers.zig:52	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].current_task_under_cgroup	const	*align(1) const fn (map: *const kern.MapDef, index: u32) c_long	os/linux/bpf/helpers.zig:53	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_change_tail	const	*align(1) const fn (skb: *kern.SkBuff, len: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:54	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_pull_data	const	*align(1) const fn (skb: *kern.SkBuff, len: u32) c_long	os/linux/bpf/helpers.zig:55	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].csum_update	const	*align(1) const fn (skb: *kern.SkBuff, csum: u32) i64	os/linux/bpf/helpers.zig:56	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].set_hash_invalid	const	*align(1) const fn (skb: *kern.SkBuff) void	os/linux/bpf/helpers.zig:57	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_numa_node_id	const	*align(1) const fn () c_long	os/linux/bpf/helpers.zig:58	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_change_head	const	*align(1) const fn (skb: *kern.SkBuff, len: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:59	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_adjust_head	const	*align(1) const fn (xdp_md: *kern.XdpMd, delta: c_int) c_long	os/linux/bpf/helpers.zig:60	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read_str	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:61	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_socket_cookie	const	*align(1) const fn (ctx: ?*anyopaque) u64	os/linux/bpf/helpers.zig:62	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_socket_uid	const	*align(1) const fn (skb: *kern.SkBuff) u32	os/linux/bpf/helpers.zig:63	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].set_hash	const	*align(1) const fn (skb: *kern.SkBuff, hash: u32) c_long	os/linux/bpf/helpers.zig:64	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].setsockopt	const	*align(1) const fn (bpf_socket: *kern.SockOps, level: c_int, optname: c_int, optval: ?*anyopaque, optlen: c_int) c_long	os/linux/bpf/helpers.zig:65	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_adjust_room	const	*align(1) const fn (skb: *kern.SkBuff, len_diff: i32, mode: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:66	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].redirect_map	const	*align(1) const fn (map: *const kern.MapDef, key: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:67	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_redirect_map	const	*align(1) const fn (skb: *kern.SkBuff, map: *const kern.MapDef, key: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:68	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sock_map_update	const	*align(1) const fn (skops: *kern.SockOps, map: *const kern.MapDef, key: ?*anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:69	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_adjust_meta	const	*align(1) const fn (xdp_md: *kern.XdpMd, delta: c_int) c_long	os/linux/bpf/helpers.zig:70	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].perf_event_read_value	const	*align(1) const fn (map: *const kern.MapDef, flags: u64, buf: *kern.PerfEventValue, buf_size: u32) c_long	os/linux/bpf/helpers.zig:71	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].perf_prog_read_value	const	*align(1) const fn (ctx: *kern.PerfEventData, buf: *kern.PerfEventValue, buf_size: u32) c_long	os/linux/bpf/helpers.zig:72	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].getsockopt	const	*align(1) const fn (bpf_socket: ?*anyopaque, level: c_int, optname: c_int, optval: ?*anyopaque, optlen: c_int) c_long	os/linux/bpf/helpers.zig:73	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].override_return	const	*align(1) const fn (regs: *PtRegs, rc: u64) c_long	os/linux/bpf/helpers.zig:74	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sock_ops_cb_flags_set	const	*align(1) const fn (bpf_sock: *kern.SockOps, argval: c_int) c_long	os/linux/bpf/helpers.zig:75	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_redirect_map	const	*align(1) const fn (msg: *kern.SkMsgMd, map: *const kern.MapDef, key: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:76	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_apply_bytes	const	*align(1) const fn (msg: *kern.SkMsgMd, bytes: u32) c_long	os/linux/bpf/helpers.zig:77	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_cork_bytes	const	*align(1) const fn (msg: *kern.SkMsgMd, bytes: u32) c_long	os/linux/bpf/helpers.zig:78	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_pull_data	const	*align(1) const fn (msg: *kern.SkMsgMd, start: u32, end: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:79	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].bind	const	*align(1) const fn (ctx: *kern.BpfSockAddr, addr: *kern.SockAddr, addr_len: c_int) c_long	os/linux/bpf/helpers.zig:80	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_adjust_tail	const	*align(1) const fn (xdp_md: *kern.XdpMd, delta: c_int) c_long	os/linux/bpf/helpers.zig:81	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_get_xfrm_state	const	*align(1) const fn (skb: *kern.SkBuff, index: u32, xfrm_state: *kern.XfrmState, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:82	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_stack	const	*align(1) const fn (ctx: ?*anyopaque, buf: ?*anyopaque, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:83	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_load_bytes_relative	const	*align(1) const fn (skb: ?*const anyopaque, offset: u32, to: ?*anyopaque, len: u32, start_header: u32) c_long	os/linux/bpf/helpers.zig:84	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].fib_lookup	const	*align(1) const fn (ctx: ?*anyopaque, params: *kern.FibLookup, plen: c_int, flags: u32) c_long	os/linux/bpf/helpers.zig:85	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sock_hash_update	const	*align(1) const fn (skops: *kern.SockOps, map: *const kern.MapDef, key: ?*anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:86	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_redirect_hash	const	*align(1) const fn (msg: *kern.SkMsgMd, map: *const kern.MapDef, key: ?*anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:87	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_redirect_hash	const	*align(1) const fn (skb: *kern.SkBuff, map: *const kern.MapDef, key: ?*anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:88	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].lwt_push_encap	const	*align(1) const fn (skb: *kern.SkBuff, typ: u32, hdr: ?*anyopaque, len: u32) c_long	os/linux/bpf/helpers.zig:89	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].lwt_seg6_store_bytes	const	*align(1) const fn (skb: *kern.SkBuff, offset: u32, from: ?*const anyopaque, len: u32) c_long	os/linux/bpf/helpers.zig:90	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].lwt_seg6_adjust_srh	const	*align(1) const fn (skb: *kern.SkBuff, offset: u32, delta: i32) c_long	os/linux/bpf/helpers.zig:91	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].lwt_seg6_action	const	*align(1) const fn (skb: *kern.SkBuff, action: u32, param: ?*anyopaque, param_len: u32) c_long	os/linux/bpf/helpers.zig:92	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].rc_repeat	const	*align(1) const fn (ctx: ?*anyopaque) c_long	os/linux/bpf/helpers.zig:93	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].rc_keydown	const	*align(1) const fn (ctx: ?*anyopaque, protocol: u32, scancode: u64, toggle: u32) c_long	os/linux/bpf/helpers.zig:94	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_cgroup_id	const	*align(1) const fn (skb: *kern.SkBuff) u64	os/linux/bpf/helpers.zig:95	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_cgroup_id	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:96	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_local_storage	const	*align(1) const fn (map: ?*anyopaque, flags: u64) ?*anyopaque	os/linux/bpf/helpers.zig:97	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_select_reuseport	const	*align(1) const fn (reuse: *kern.SkReusePortMd, map: *const kern.MapDef, key: ?*anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:98	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_ancestor_cgroup_id	const	*align(1) const fn (skb: *kern.SkBuff, ancestor_level: c_int) u64	os/linux/bpf/helpers.zig:99	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_lookup_tcp	const	*align(1) const fn (ctx: ?*anyopaque, tuple: *kern.SockTuple, tuple_size: u32, netns: u64, flags: u64) ?*kern.Sock	os/linux/bpf/helpers.zig:100	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_lookup_udp	const	*align(1) const fn (ctx: ?*anyopaque, tuple: *kern.SockTuple, tuple_size: u32, netns: u64, flags: u64) ?*kern.Sock	os/linux/bpf/helpers.zig:101	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_release	const	*align(1) const fn (sock: *kern.Sock) c_long	os/linux/bpf/helpers.zig:102	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_push_elem	const	*align(1) const fn (map: *const kern.MapDef, value: ?*const anyopaque, flags: u64) c_long	os/linux/bpf/helpers.zig:103	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_pop_elem	const	*align(1) const fn (map: *const kern.MapDef, value: ?*anyopaque) c_long	os/linux/bpf/helpers.zig:104	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_peek_elem	const	*align(1) const fn (map: *const kern.MapDef, value: ?*anyopaque) c_long	os/linux/bpf/helpers.zig:105	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_push_data	const	*align(1) const fn (msg: *kern.SkMsgMd, start: u32, len: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:106	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].msg_pop_data	const	*align(1) const fn (msg: *kern.SkMsgMd, start: u32, len: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:107	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].rc_pointer_rel	const	*align(1) const fn (ctx: ?*anyopaque, rel_x: i32, rel_y: i32) c_long	os/linux/bpf/helpers.zig:108	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].spin_lock	const	*align(1) const fn (lock: *kern.SpinLock) c_long	os/linux/bpf/helpers.zig:109	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].spin_unlock	const	*align(1) const fn (lock: *kern.SpinLock) c_long	os/linux/bpf/helpers.zig:110	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_fullsock	const	*align(1) const fn (sk: *kern.Sock) ?*SkFullSock	os/linux/bpf/helpers.zig:111	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_sock	const	*align(1) const fn (sk: *kern.Sock) ?*kern.TcpSock	os/linux/bpf/helpers.zig:112	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_ecn_set_ce	const	*align(1) const fn (skb: *kern.SkBuff) c_long	os/linux/bpf/helpers.zig:113	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_listener_sock	const	*align(1) const fn (sk: *kern.Sock) ?*kern.Sock	os/linux/bpf/helpers.zig:114	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_lookup_tcp	const	*align(1) const fn (ctx: ?*anyopaque, tuple: *kern.SockTuple, tuple_size: u32, netns: u64, flags: u64) ?*kern.Sock	os/linux/bpf/helpers.zig:115	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_check_syncookie	const	*align(1) const fn (sk: *kern.Sock, iph: ?*anyopaque, iph_len: u32, th: *TcpHdr, th_len: u32) c_long	os/linux/bpf/helpers.zig:116	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sysctl_get_name	const	*align(1) const fn (ctx: *kern.SysCtl, buf: ?*u8, buf_len: c_ulong, flags: u64) c_long	os/linux/bpf/helpers.zig:117	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sysctl_get_current_value	const	*align(1) const fn (ctx: *kern.SysCtl, buf: ?*u8, buf_len: c_ulong) c_long	os/linux/bpf/helpers.zig:118	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sysctl_get_new_value	const	*align(1) const fn (ctx: *kern.SysCtl, buf: ?*u8, buf_len: c_ulong) c_long	os/linux/bpf/helpers.zig:119	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sysctl_set_new_value	const	*align(1) const fn (ctx: *kern.SysCtl, buf: ?*const u8, buf_len: c_ulong) c_long	os/linux/bpf/helpers.zig:120	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].strtol	const	*align(1) const fn (buf: *const u8, buf_len: c_ulong, flags: u64, res: *c_long) c_long	os/linux/bpf/helpers.zig:121	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].strtoul	const	*align(1) const fn (buf: *const u8, buf_len: c_ulong, flags: u64, res: *c_ulong) c_long	os/linux/bpf/helpers.zig:122	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_storage_get	const	*align(1) const fn (map: *const kern.MapDef, sk: *kern.Sock, value: ?*anyopaque, flags: u64) ?*anyopaque	os/linux/bpf/helpers.zig:123	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_storage_delete	const	*align(1) const fn (map: *const kern.MapDef, sk: *kern.Sock) c_long	os/linux/bpf/helpers.zig:124	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].send_signal	const	*align(1) const fn (sig: u32) c_long	os/linux/bpf/helpers.zig:125	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_gen_syncookie	const	*align(1) const fn (sk: *kern.Sock, iph: ?*anyopaque, iph_len: u32, th: *TcpHdr, th_len: u32) i64	os/linux/bpf/helpers.zig:126	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_output	const	*align(1) const fn (ctx: ?*anyopaque, map: *const kern.MapDef, flags: u64, data: ?*anyopaque, size: u64) c_long	os/linux/bpf/helpers.zig:127	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read_user	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:128	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read_kernel	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:129	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read_user_str	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:130	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].probe_read_kernel_str	const	*align(1) const fn (dst: ?*anyopaque, size: u32, unsafe_ptr: ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:131	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_send_ack	const	*align(1) const fn (tp: ?*anyopaque, rcv_nxt: u32) c_long	os/linux/bpf/helpers.zig:132	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].send_signal_thread	const	*align(1) const fn (sig: u32) c_long	os/linux/bpf/helpers.zig:133	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].jiffies64	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:134	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].read_branch_records	const	*align(1) const fn (ctx: *kern.PerfEventData, buf: ?*anyopaque, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:135	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_ns_current_pid_tgid	const	*align(1) const fn (dev: u64, ino: u64, nsdata: *kern.PidNsInfo, size: u32) c_long	os/linux/bpf/helpers.zig:136	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_output	const	*align(1) const fn (ctx: ?*anyopaque, map: *const kern.MapDef, flags: u64, data: ?*anyopaque, size: u64) c_long	os/linux/bpf/helpers.zig:137	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_netns_cookie	const	*align(1) const fn (ctx: ?*anyopaque) u64	os/linux/bpf/helpers.zig:138	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_ancestor_cgroup_id	const	*align(1) const fn (ancestor_level: c_int) u64	os/linux/bpf/helpers.zig:139	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_assign	const	*align(1) const fn (skb: *kern.SkBuff, sk: *kern.Sock, flags: u64) c_long	os/linux/bpf/helpers.zig:140	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ktime_get_boot_ns	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:141	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].seq_printf	const	*align(1) const fn (m: *kern.SeqFile, fmt: ?*const u8, fmt_size: u32, data: ?*const anyopaque, data_len: u32) c_long	os/linux/bpf/helpers.zig:142	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].seq_write	const	*align(1) const fn (m: *kern.SeqFile, data: ?*const u8, len: u32) c_long	os/linux/bpf/helpers.zig:143	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_cgroup_id	const	*align(1) const fn (sk: *kern.BpfSock) u64	os/linux/bpf/helpers.zig:144	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sk_ancestor_cgroup_id	const	*align(1) const fn (sk: *kern.BpfSock, ancestor_level: c_long) u64	os/linux/bpf/helpers.zig:145	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_output	const	*align(1) const fn (ringbuf: ?*anyopaque, data: ?*anyopaque, size: u64, flags: u64) c_long	os/linux/bpf/helpers.zig:146	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_reserve	const	*align(1) const fn (ringbuf: ?*anyopaque, size: u64, flags: u64) ?*anyopaque	os/linux/bpf/helpers.zig:147	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_submit	const	*align(1) const fn (data: ?*anyopaque, flags: u64) void	os/linux/bpf/helpers.zig:148	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_discard	const	*align(1) const fn (data: ?*anyopaque, flags: u64) void	os/linux/bpf/helpers.zig:149	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_query	const	*align(1) const fn (ringbuf: ?*anyopaque, flags: u64) u64	os/linux/bpf/helpers.zig:150	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].csum_level	const	*align(1) const fn (skb: *kern.SkBuff, level: u64) c_long	os/linux/bpf/helpers.zig:151	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_tcp6_sock	const	*align(1) const fn (sk: ?*anyopaque) ?*kern.Tcp6Sock	os/linux/bpf/helpers.zig:152	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_tcp_sock	const	*align(1) const fn (sk: ?*anyopaque) ?*kern.TcpSock	os/linux/bpf/helpers.zig:153	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_tcp_timewait_sock	const	*align(1) const fn (sk: ?*anyopaque) ?*kern.TcpTimewaitSock	os/linux/bpf/helpers.zig:154	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_tcp_request_sock	const	*align(1) const fn (sk: ?*anyopaque) ?*kern.TcpRequestSock	os/linux/bpf/helpers.zig:155	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_udp6_sock	const	*align(1) const fn (sk: ?*anyopaque) ?*kern.Udp6Sock	os/linux/bpf/helpers.zig:156	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_task_stack	const	*align(1) const fn (task: ?*anyopaque, buf: ?*anyopaque, size: u32, flags: u64) c_long	os/linux/bpf/helpers.zig:157	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].load_hdr_opt	const	*align(1) const fn (?*kern.BpfSockOps, ?*anyopaque, u32, u64) c_long	os/linux/bpf/helpers.zig:158	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].store_hdr_opt	const	*align(1) const fn (?*kern.BpfSockOps, ?*const anyopaque, u32, u64) c_long	os/linux/bpf/helpers.zig:159	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].reserve_hdr_opt	const	*align(1) const fn (?*kern.BpfSockOps, u32, u64) c_long	os/linux/bpf/helpers.zig:160	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].inode_storage_get	const	*align(1) const fn (?*anyopaque, ?*anyopaque, ?*anyopaque, u64) ?*anyopaque	os/linux/bpf/helpers.zig:161	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].inode_storage_delete	const	*align(1) const fn (?*anyopaque, ?*anyopaque) c_int	os/linux/bpf/helpers.zig:162	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].d_path	const	*align(1) const fn (?*kern.Path, [*c]u8, u32) c_long	os/linux/bpf/helpers.zig:163	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].copy_from_user	const	*align(1) const fn (?*anyopaque, u32, ?*const anyopaque) c_long	os/linux/bpf/helpers.zig:164	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].snprintf_btf	const	*align(1) const fn ([*c]u8, u32, ?*kern.BTFPtr, u32, u64) c_long	os/linux/bpf/helpers.zig:165	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].seq_printf_btf	const	*align(1) const fn (?*kern.SeqFile, ?*kern.BTFPtr, u32, u64) c_long	os/linux/bpf/helpers.zig:166	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_cgroup_classid	const	*align(1) const fn (?*kern.SkBuff) u64	os/linux/bpf/helpers.zig:167	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].redirect_neigh	const	*align(1) const fn (u32, ?*kern.BpfRedirNeigh, c_int, u64) c_long	os/linux/bpf/helpers.zig:168	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].per_cpu_ptr	const	*align(1) const fn (?*const anyopaque, u32) ?*anyopaque	os/linux/bpf/helpers.zig:169	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].this_cpu_ptr	const	*align(1) const fn (?*const anyopaque) ?*anyopaque	os/linux/bpf/helpers.zig:170	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].redirect_peer	const	*align(1) const fn (u32, u64) c_long	os/linux/bpf/helpers.zig:171	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].task_storage_get	const	*align(1) const fn (?*anyopaque, ?*kern.Task, ?*anyopaque, u64) ?*anyopaque	os/linux/bpf/helpers.zig:172	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].task_storage_delete	const	*align(1) const fn (?*anyopaque, ?*kern.Task) c_long	os/linux/bpf/helpers.zig:173	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_current_task_btf	const	*align(1) const fn () ?*kern.Task	os/linux/bpf/helpers.zig:174	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].bprm_opts_set	const	*align(1) const fn (?*kern.BinPrm, u64) c_long	os/linux/bpf/helpers.zig:175	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ktime_get_coarse_ns	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:176	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ima_inode_hash	const	*align(1) const fn (?*kern.Inode, ?*anyopaque, u32) c_long	os/linux/bpf/helpers.zig:177	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sock_from_file	const	*align(1) const fn (?*kern.File) ?*kern.Socket	os/linux/bpf/helpers.zig:178	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].check_mtu	const	*align(1) const fn (?*anyopaque, u32, [*c]u32, i32, u64) c_long	os/linux/bpf/helpers.zig:179	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].for_each_map_elem	const	*align(1) const fn (?*anyopaque, ?*anyopaque, ?*anyopaque, u64) c_long	os/linux/bpf/helpers.zig:180	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].snprintf	const	*align(1) const fn ([*c]u8, u32, [*c]const u8, [*c]u64, u32) c_long	os/linux/bpf/helpers.zig:181	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sys_bpf	const	*align(1) const fn (u32, ?*anyopaque, u32) c_long	os/linux/bpf/helpers.zig:182	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].btf_find_by_name_kind	const	*align(1) const fn ([*c]u8, c_int, u32, c_int) c_long	os/linux/bpf/helpers.zig:183	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].sys_close	const	*align(1) const fn (u32) c_long	os/linux/bpf/helpers.zig:184	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].timer_init	const	*align(1) const fn (?*kern.BpfTimer, ?*anyopaque, u64) c_long	os/linux/bpf/helpers.zig:185	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].timer_set_callback	const	*align(1) const fn (?*kern.BpfTimer, ?*anyopaque) c_long	os/linux/bpf/helpers.zig:186	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].timer_start	const	*align(1) const fn (?*kern.BpfTimer, u64, u64) c_long	os/linux/bpf/helpers.zig:187	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].timer_cancel	const	*align(1) const fn (?*kern.BpfTimer) c_long	os/linux/bpf/helpers.zig:188	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_func_ip	const	*align(1) const fn (?*anyopaque) u64	os/linux/bpf/helpers.zig:189	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_attach_cookie	const	*align(1) const fn (?*anyopaque) u64	os/linux/bpf/helpers.zig:190	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].task_pt_regs	const	*align(1) const fn (?*kern.Task) c_long	os/linux/bpf/helpers.zig:191	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_branch_snapshot	const	*align(1) const fn (?*anyopaque, u32, u64) c_long	os/linux/bpf/helpers.zig:192	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].trace_vprintk	const	*align(1) const fn ([*c]const u8, u32, ?*const anyopaque, u32) c_long	os/linux/bpf/helpers.zig:193	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_unix_sock	const	*align(1) const fn (?*anyopaque) ?*kern.UnixSock	os/linux/bpf/helpers.zig:194	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].kallsyms_lookup_name	const	*align(1) const fn ([*c]const u8, c_int, c_int, [*c]u64) c_long	os/linux/bpf/helpers.zig:195	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].find_vma	const	*align(1) const fn (?*kern.Task, u64, ?*anyopaque, ?*anyopaque, u64) c_long	os/linux/bpf/helpers.zig:196	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].loop	const	*align(1) const fn (u32, ?*anyopaque, ?*anyopaque, u64) c_long	os/linux/bpf/helpers.zig:197	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].strncmp	const	*align(1) const fn ([*c]const u8, u32, [*c]const u8) c_long	os/linux/bpf/helpers.zig:198	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_func_arg	const	*align(1) const fn (?*anyopaque, u32, [*c]u64) c_long	os/linux/bpf/helpers.zig:199	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_func_ret	const	*align(1) const fn (?*anyopaque, [*c]u64) c_long	os/linux/bpf/helpers.zig:200	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_func_arg_cnt	const	*align(1) const fn (?*anyopaque) c_long	os/linux/bpf/helpers.zig:201	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].get_retval	const	*align(1) const fn () c_int	os/linux/bpf/helpers.zig:202	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].set_retval	const	*align(1) const fn (c_int) c_int	os/linux/bpf/helpers.zig:203	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_get_buff_len	const	*align(1) const fn (?*kern.XdpMd) u64	os/linux/bpf/helpers.zig:204	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_load_bytes	const	*align(1) const fn (?*kern.XdpMd, u32, ?*anyopaque, u32) c_long	os/linux/bpf/helpers.zig:205	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].xdp_store_bytes	const	*align(1) const fn (?*kern.XdpMd, u32, ?*anyopaque, u32) c_long	os/linux/bpf/helpers.zig:206	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].copy_from_user_task	const	*align(1) const fn (?*anyopaque, u32, ?*const anyopaque, ?*kern.Task, u64) c_long	os/linux/bpf/helpers.zig:207	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skb_set_tstamp	const	*align(1) const fn (?*kern.SkBuff, u64, u32) c_long	os/linux/bpf/helpers.zig:208	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ima_file_hash	const	*align(1) const fn (?*kern.File, ?*anyopaque, u32) c_long	os/linux/bpf/helpers.zig:209	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].kptr_xchg	const	*align(1) const fn (?*anyopaque, ?*anyopaque) ?*anyopaque	os/linux/bpf/helpers.zig:210	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].map_lookup_percpu_elem	const	*align(1) const fn (?*anyopaque, ?*const anyopaque, u32) ?*anyopaque	os/linux/bpf/helpers.zig:211	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].skc_to_mptcp_sock	const	*align(1) const fn (?*anyopaque) ?*kern.MpTcpSock	os/linux/bpf/helpers.zig:212	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].dynptr_from_mem	const	*align(1) const fn (?*anyopaque, u32, u64, ?*kern.BpfDynPtr) c_long	os/linux/bpf/helpers.zig:213	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_reserve_dynptr	const	*align(1) const fn (?*anyopaque, u32, u64, ?*kern.BpfDynPtr) c_long	os/linux/bpf/helpers.zig:214	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_submit_dynptr	const	*align(1) const fn (?*kern.BpfDynPtr, u64) void	os/linux/bpf/helpers.zig:215	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ringbuf_discard_dynptr	const	*align(1) const fn (?*kern.BpfDynPtr, u64) void	os/linux/bpf/helpers.zig:216	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].dynptr_read	const	*align(1) const fn (?*anyopaque, u32, ?*kern.BpfDynPtr, u32, u64) c_long	os/linux/bpf/helpers.zig:217	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].dynptr_write	const	*align(1) const fn (?*kern.BpfDynPtr, u32, ?*anyopaque, u32, u64) c_long	os/linux/bpf/helpers.zig:218	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].dynptr_data	const	*align(1) const fn (?*kern.BpfDynPtr, u32, u32) ?*anyopaque	os/linux/bpf/helpers.zig:219	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_raw_gen_syncookie_ipv4	const	*align(1) const fn (?*kern.IpHdr, ?*TcpHdr, u32) i64	os/linux/bpf/helpers.zig:220	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_raw_gen_syncookie_ipv6	const	*align(1) const fn (?*kern.Ipv6Hdr, ?*TcpHdr, u32) i64	os/linux/bpf/helpers.zig:221	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_raw_check_syncookie_ipv4	const	*align(1) const fn (?*kern.IpHdr, ?*TcpHdr) c_long	os/linux/bpf/helpers.zig:222	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].tcp_raw_check_syncookie_ipv6	const	*align(1) const fn (?*kern.Ipv6Hdr, ?*TcpHdr) c_long	os/linux/bpf/helpers.zig:223	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].ktime_get_tai_ns	const	*align(1) const fn () u64	os/linux/bpf/helpers.zig:224	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].user_ringbuf_drain	const	*align(1) const fn (?*anyopaque, ?*anyopaque, ?*anyopaque, u64) c_long	os/linux/bpf/helpers.zig:225	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].cgrp_storage_get	const	*align(1) const fn (?*anyopaque, ?*kern.Cgroup, ?*anyopaque, u64) ?*anyopaque	os/linux/bpf/helpers.zig:226	unchecked here	
+std.os.linux.BPF.kern.helpers.[then].cgrp_storage_delete	const	*align(1) const fn (?*anyopaque, ?*kern.Cgroup) c_long	os/linux/bpf/helpers.zig:227	unchecked here	
+std.os.linux.BPF.kern.helpers.[else]	struct		os/linux/bpf/kern.zig:9	unchecked here	
+std.os.linux.BPF.kern.BinPrm	opaque	os.linux.bpf.kern.BinPrm	os/linux/bpf/kern.zig:11	verified	
+std.os.linux.BPF.kern.BTFPtr	opaque	os.linux.bpf.kern.BTFPtr	os/linux/bpf/kern.zig:12	verified	
+std.os.linux.BPF.kern.BpfDynPtr	opaque	os.linux.bpf.kern.BpfDynPtr	os/linux/bpf/kern.zig:13	verified	
+std.os.linux.BPF.kern.BpfRedirNeigh	opaque	os.linux.bpf.kern.BpfRedirNeigh	os/linux/bpf/kern.zig:14	verified	
+std.os.linux.BPF.kern.BpfSock	opaque	os.linux.bpf.kern.BpfSock	os/linux/bpf/kern.zig:15	verified	
+std.os.linux.BPF.kern.BpfSockAddr	opaque	os.linux.bpf.kern.BpfSockAddr	os/linux/bpf/kern.zig:16	verified	
+std.os.linux.BPF.kern.BpfSockOps	opaque	os.linux.bpf.kern.BpfSockOps	os/linux/bpf/kern.zig:17	verified	
+std.os.linux.BPF.kern.BpfTimer	opaque	os.linux.bpf.kern.BpfTimer	os/linux/bpf/kern.zig:18	verified	
+std.os.linux.BPF.kern.Cgroup	opaque	os.linux.bpf.kern.Cgroup	os/linux/bpf/kern.zig:19	verified	
+std.os.linux.BPF.kern.FibLookup	opaque	os.linux.bpf.kern.FibLookup	os/linux/bpf/kern.zig:20	verified	
+std.os.linux.BPF.kern.File	opaque	os.linux.bpf.kern.File	os/linux/bpf/kern.zig:21	verified	
+std.os.linux.BPF.kern.Inode	opaque	os.linux.bpf.kern.Inode	os/linux/bpf/kern.zig:22	verified	
+std.os.linux.BPF.kern.IpHdr	opaque	os.linux.bpf.kern.IpHdr	os/linux/bpf/kern.zig:23	verified	
+std.os.linux.BPF.kern.Ipv6Hdr	opaque	os.linux.bpf.kern.Ipv6Hdr	os/linux/bpf/kern.zig:24	verified	
+std.os.linux.BPF.kern.MapDef	opaque	os.linux.bpf.kern.MapDef	os/linux/bpf/kern.zig:25	verified	
+std.os.linux.BPF.kern.MpTcpSock	opaque	os.linux.bpf.kern.MpTcpSock	os/linux/bpf/kern.zig:26	verified	
+std.os.linux.BPF.kern.Path	opaque	os.linux.bpf.kern.Path	os/linux/bpf/kern.zig:27	verified	
+std.os.linux.BPF.kern.PerfEventData	opaque	os.linux.bpf.kern.PerfEventData	os/linux/bpf/kern.zig:28	verified	
+std.os.linux.BPF.kern.PerfEventValue	opaque	os.linux.bpf.kern.PerfEventValue	os/linux/bpf/kern.zig:29	verified	
+std.os.linux.BPF.kern.PidNsInfo	opaque	os.linux.bpf.kern.PidNsInfo	os/linux/bpf/kern.zig:30	verified	
+std.os.linux.BPF.kern.SeqFile	opaque	os.linux.bpf.kern.SeqFile	os/linux/bpf/kern.zig:31	verified	
+std.os.linux.BPF.kern.SkBuff	opaque	os.linux.bpf.kern.SkBuff	os/linux/bpf/kern.zig:32	verified	
+std.os.linux.BPF.kern.SkMsgMd	opaque	os.linux.bpf.kern.SkMsgMd	os/linux/bpf/kern.zig:33	verified	
+std.os.linux.BPF.kern.SkReusePortMd	opaque	os.linux.bpf.kern.SkReusePortMd	os/linux/bpf/kern.zig:34	verified	
+std.os.linux.BPF.kern.Sock	opaque	os.linux.bpf.kern.Sock	os/linux/bpf/kern.zig:35	verified	
+std.os.linux.BPF.kern.Socket	opaque	os.linux.bpf.kern.Socket	os/linux/bpf/kern.zig:36	verified	
+std.os.linux.BPF.kern.SockAddr	opaque	os.linux.bpf.kern.SockAddr	os/linux/bpf/kern.zig:37	verified	
+std.os.linux.BPF.kern.SockOps	opaque	os.linux.bpf.kern.SockOps	os/linux/bpf/kern.zig:38	verified	
+std.os.linux.BPF.kern.SockTuple	opaque	os.linux.bpf.kern.SockTuple	os/linux/bpf/kern.zig:39	verified	
+std.os.linux.BPF.kern.SpinLock	opaque	os.linux.bpf.kern.SpinLock	os/linux/bpf/kern.zig:40	verified	
+std.os.linux.BPF.kern.SysCtl	opaque	os.linux.bpf.kern.SysCtl	os/linux/bpf/kern.zig:41	verified	
+std.os.linux.BPF.kern.Task	opaque	os.linux.bpf.kern.Task	os/linux/bpf/kern.zig:42	verified	
+std.os.linux.BPF.kern.Tcp6Sock	opaque	os.linux.bpf.kern.Tcp6Sock	os/linux/bpf/kern.zig:43	verified	
+std.os.linux.BPF.kern.TcpRequestSock	opaque	os.linux.bpf.kern.TcpRequestSock	os/linux/bpf/kern.zig:44	verified	
+std.os.linux.BPF.kern.TcpSock	opaque	os.linux.bpf.kern.TcpSock	os/linux/bpf/kern.zig:45	verified	
+std.os.linux.BPF.kern.TcpTimewaitSock	opaque	os.linux.bpf.kern.TcpTimewaitSock	os/linux/bpf/kern.zig:46	verified	
+std.os.linux.BPF.kern.TunnelKey	opaque	os.linux.bpf.kern.TunnelKey	os/linux/bpf/kern.zig:47	verified	
+std.os.linux.BPF.kern.Udp6Sock	opaque	os.linux.bpf.kern.Udp6Sock	os/linux/bpf/kern.zig:48	verified	
+std.os.linux.BPF.kern.UnixSock	opaque	os.linux.bpf.kern.UnixSock	os/linux/bpf/kern.zig:49	verified	
+std.os.linux.BPF.kern.XdpMd	opaque	os.linux.bpf.kern.XdpMd	os/linux/bpf/kern.zig:50	verified	
+std.os.linux.BPF.kern.XfrmState	opaque	os.linux.bpf.kern.XfrmState	os/linux/bpf/kern.zig:51	verified	
+std.os.linux.BPF.LD	const	0	os/linux/bpf.zig:16	verified	
+std.os.linux.BPF.LDX	const	1	os/linux/bpf.zig:17	verified	
+std.os.linux.BPF.ST	const	2	os/linux/bpf.zig:18	verified	
+std.os.linux.BPF.STX	const	3	os/linux/bpf.zig:19	verified	
+std.os.linux.BPF.ALU	const	4	os/linux/bpf.zig:20	verified	
+std.os.linux.BPF.JMP	const	5	os/linux/bpf.zig:21	verified	
+std.os.linux.BPF.RET	const	6	os/linux/bpf.zig:22	verified	
+std.os.linux.BPF.MISC	const	7	os/linux/bpf.zig:23	verified	
+std.os.linux.BPF.W	const	0	os/linux/bpf.zig:26	verified	32-bit
+std.os.linux.BPF.H	const	8	os/linux/bpf.zig:28	verified	16-bit
+std.os.linux.BPF.B	const	16	os/linux/bpf.zig:30	verified	8-bit
+std.os.linux.BPF.DW	const	24	os/linux/bpf.zig:32	verified	64-bit
+std.os.linux.BPF.IMM	const	0	os/linux/bpf.zig:34	verified	
+std.os.linux.BPF.ABS	const	32	os/linux/bpf.zig:35	verified	
+std.os.linux.BPF.IND	const	64	os/linux/bpf.zig:36	verified	
+std.os.linux.BPF.MEM	const	96	os/linux/bpf.zig:37	verified	
+std.os.linux.BPF.LEN	const	128	os/linux/bpf.zig:38	verified	
+std.os.linux.BPF.MSH	const	160	os/linux/bpf.zig:39	verified	
+std.os.linux.BPF.ADD	const	0	os/linux/bpf.zig:42	verified	
+std.os.linux.BPF.SUB	const	16	os/linux/bpf.zig:43	verified	
+std.os.linux.BPF.MUL	const	32	os/linux/bpf.zig:44	verified	
+std.os.linux.BPF.DIV	const	48	os/linux/bpf.zig:45	verified	
+std.os.linux.BPF.OR	const	64	os/linux/bpf.zig:46	verified	
+std.os.linux.BPF.AND	const	80	os/linux/bpf.zig:47	verified	
+std.os.linux.BPF.LSH	const	96	os/linux/bpf.zig:48	verified	
+std.os.linux.BPF.RSH	const	112	os/linux/bpf.zig:49	verified	
+std.os.linux.BPF.NEG	const	128	os/linux/bpf.zig:50	verified	
+std.os.linux.BPF.MOD	const	144	os/linux/bpf.zig:51	verified	
+std.os.linux.BPF.XOR	const	160	os/linux/bpf.zig:52	verified	
+std.os.linux.BPF.JA	const	0	os/linux/bpf.zig:55	verified	
+std.os.linux.BPF.JEQ	const	16	os/linux/bpf.zig:56	verified	
+std.os.linux.BPF.JGT	const	32	os/linux/bpf.zig:57	verified	
+std.os.linux.BPF.JGE	const	48	os/linux/bpf.zig:58	verified	
+std.os.linux.BPF.JSET	const	64	os/linux/bpf.zig:59	verified	
+std.os.linux.BPF.TAX	const	0	os/linux/bpf.zig:63	verified	copy A into X
+std.os.linux.BPF.TXA	const	128	os/linux/bpf.zig:65	verified	copy X into A
+std.os.linux.BPF.K	const	0	os/linux/bpf.zig:68	verified	
+std.os.linux.BPF.X	const	8	os/linux/bpf.zig:69	verified	
+std.os.linux.BPF.MAXINSNS	const	4096	os/linux/bpf.zig:71	verified	
+std.os.linux.BPF.JMP32	const	6	os/linux/bpf.zig:75	verified	jmp mode in word width
+std.os.linux.BPF.ALU64	const	7	os/linux/bpf.zig:78	verified	alu mode in double word width
+std.os.linux.BPF.XADD	const	192	os/linux/bpf.zig:82	verified	exclusive add
+std.os.linux.BPF.MOV	const	176	os/linux/bpf.zig:86	verified	mov reg to reg
+std.os.linux.BPF.ARSH	const	192	os/linux/bpf.zig:89	verified	sign extending arithmetic shift right */
+std.os.linux.BPF.END	const	208	os/linux/bpf.zig:93	verified	flags for endianness conversion:
+std.os.linux.BPF.TO_LE	const	0	os/linux/bpf.zig:96	verified	convert to little-endian */
+std.os.linux.BPF.TO_BE	const	8	os/linux/bpf.zig:99	verified	convert to big-endian
+std.os.linux.BPF.FROM_LE	alias	= std.os.linux.BPF.TO_LE	os/linux/bpf.zig:100	verified	
+std.os.linux.BPF.FROM_BE	alias	= std.os.linux.BPF.TO_BE	os/linux/bpf.zig:101	verified	
+std.os.linux.BPF.JNE	const	80	os/linux/bpf.zig:105	verified	jump != *
+std.os.linux.BPF.JLT	const	160	os/linux/bpf.zig:108	verified	LT is unsigned, '<'
+std.os.linux.BPF.JLE	const	176	os/linux/bpf.zig:111	verified	LE is unsigned, '<=' *
+std.os.linux.BPF.JSGT	const	96	os/linux/bpf.zig:114	verified	SGT is signed '>', GT in x86
+std.os.linux.BPF.JSGE	const	112	os/linux/bpf.zig:117	verified	SGE is signed '>=', GE in x86
+std.os.linux.BPF.JSLT	const	192	os/linux/bpf.zig:120	verified	SLT is signed, '<'
+std.os.linux.BPF.JSLE	const	208	os/linux/bpf.zig:123	verified	SLE is signed, '<='
+std.os.linux.BPF.CALL	const	128	os/linux/bpf.zig:126	verified	function call
+std.os.linux.BPF.EXIT	const	144	os/linux/bpf.zig:129	verified	function return
+std.os.linux.BPF.F_ALLOW_OVERRIDE	const	1	os/linux/bpf.zig:133	verified	Flag for prog_attach command.
+std.os.linux.BPF.F_ALLOW_MULTI	const	2	os/linux/bpf.zig:137	verified	Flag for prog_attach command.
+std.os.linux.BPF.F_REPLACE	const	4	os/linux/bpf.zig:140	verified	Flag for prog_attach command.
+std.os.linux.BPF.F_STRICT_ALIGNMENT	const	1	os/linux/bpf.zig:145	verified	If BPF_F_STRICT_ALIGNMENT is used in BPF_PROG_LOAD command, the verifier will perform strict alignment checking as if the kernel has been built with CONFIG_EFFICIENT_UNALIGNED_ACCESS not set, and NET_…
+std.os.linux.BPF.F_ANY_ALIGNMENT	const	2	os/linux/bpf.zig:156	verified	If BPF_F_ANY_ALIGNMENT is used in BPF_PROF_LOAD command, the verifier will allow any alignment whatsoever.
+std.os.linux.BPF.F_TEST_RND_HI32	const	4	os/linux/bpf.zig:173	verified	BPF_F_TEST_RND_HI32 is used in BPF_PROG_LOAD command for testing purpose.
+std.os.linux.BPF.F_SLEEPABLE	const	16	os/linux/bpf.zig:180	verified	If BPF_F_SLEEPABLE is used in BPF_PROG_LOAD command, the verifier will restrict map and helper usage for such programs.
+std.os.linux.BPF.PSEUDO_MAP_FD	const	1	os/linux/bpf.zig:190	verified	When BPF ldimm64's insn[0].src_reg != 0 then this can have two extensions: insn[0].src_reg: BPF_PSEUDO_MAP_FD BPF_PSEUDO_MAP_VALUE insn[0].imm: map fd map fd insn[1].imm: 0 offset into value insn[0].o…
+std.os.linux.BPF.PSEUDO_MAP_VALUE	const	2	os/linux/bpf.zig:191	verified	
+std.os.linux.BPF.PSEUDO_CALL	const	1	os/linux/bpf.zig:195	verified	when bpf_call->src_reg == BPF_PSEUDO_CALL, bpf_call->imm == pc-relative offset to another bpf function
+std.os.linux.BPF.ANY	const	0	os/linux/bpf.zig:198	verified	flag for BPF_MAP_UPDATE_ELEM command.
+std.os.linux.BPF.NOEXIST	const	1	os/linux/bpf.zig:201	verified	flag for BPF_MAP_UPDATE_ELEM command.
+std.os.linux.BPF.EXIST	const	2	os/linux/bpf.zig:204	verified	flag for BPF_MAP_UPDATE_ELEM command.
+std.os.linux.BPF.F_LOCK	const	4	os/linux/bpf.zig:207	verified	flag for BPF_MAP_UPDATE_ELEM command.
+std.os.linux.BPF.BPF_F_NO_PREALLOC	const	1	os/linux/bpf.zig:210	verified	flag for BPF_MAP_CREATE command */
+std.os.linux.BPF.BPF_F_NO_COMMON_LRU	const	2	os/linux/bpf.zig:216	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_NUMA_NODE	const	4	os/linux/bpf.zig:219	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_RDONLY	const	8	os/linux/bpf.zig:223	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_WRONLY	const	16	os/linux/bpf.zig:227	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_STACK_BUILD_ID	const	32	os/linux/bpf.zig:231	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_ZERO_SEED	const	64	os/linux/bpf.zig:235	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_RDONLY_PROG	const	128	os/linux/bpf.zig:239	verified	flag for BPF_MAP_CREATE command Flags for accessing BPF object from program side.
+std.os.linux.BPF.BPF_F_WRONLY_PROG	const	256	os/linux/bpf.zig:243	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_CLONE	const	512	os/linux/bpf.zig:247	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.BPF_F_MMAPABLE	const	1024	os/linux/bpf.zig:250	verified	flag for BPF_MAP_CREATE command.
+std.os.linux.BPF.Helper	enum	os.linux.bpf.Helper	os/linux/bpf.zig:254	verified	These values correspond to "syscalls" within the BPF program's environment, each one is documented in std.os.linux.BPF.kern
+std.os.linux.BPF.Helper.unspec	tag		os/linux/bpf.zig:255	compiles here	
+std.os.linux.BPF.Helper.map_lookup_elem	tag		os/linux/bpf.zig:256	compiles here	
+std.os.linux.BPF.Helper.map_update_elem	tag		os/linux/bpf.zig:257	compiles here	
+std.os.linux.BPF.Helper.map_delete_elem	tag		os/linux/bpf.zig:258	compiles here	
+std.os.linux.BPF.Helper.probe_read	tag		os/linux/bpf.zig:259	compiles here	
+std.os.linux.BPF.Helper.ktime_get_ns	tag		os/linux/bpf.zig:260	compiles here	
+std.os.linux.BPF.Helper.trace_printk	tag		os/linux/bpf.zig:261	compiles here	
+std.os.linux.BPF.Helper.get_prandom_u32	tag		os/linux/bpf.zig:262	compiles here	
+std.os.linux.BPF.Helper.get_smp_processor_id	tag		os/linux/bpf.zig:263	compiles here	
+std.os.linux.BPF.Helper.skb_store_bytes	tag		os/linux/bpf.zig:264	compiles here	
+std.os.linux.BPF.Helper.l3_csum_replace	tag		os/linux/bpf.zig:265	compiles here	
+std.os.linux.BPF.Helper.l4_csum_replace	tag		os/linux/bpf.zig:266	compiles here	
+std.os.linux.BPF.Helper.tail_call	tag		os/linux/bpf.zig:267	compiles here	
+std.os.linux.BPF.Helper.clone_redirect	tag		os/linux/bpf.zig:268	compiles here	
+std.os.linux.BPF.Helper.get_current_pid_tgid	tag		os/linux/bpf.zig:269	compiles here	
+std.os.linux.BPF.Helper.get_current_uid_gid	tag		os/linux/bpf.zig:270	compiles here	
+std.os.linux.BPF.Helper.get_current_comm	tag		os/linux/bpf.zig:271	compiles here	
+std.os.linux.BPF.Helper.get_cgroup_classid	tag		os/linux/bpf.zig:272	compiles here	
+std.os.linux.BPF.Helper.skb_vlan_push	tag		os/linux/bpf.zig:273	compiles here	
+std.os.linux.BPF.Helper.skb_vlan_pop	tag		os/linux/bpf.zig:274	compiles here	
+std.os.linux.BPF.Helper.skb_get_tunnel_key	tag		os/linux/bpf.zig:275	compiles here	
+std.os.linux.BPF.Helper.skb_set_tunnel_key	tag		os/linux/bpf.zig:276	compiles here	
+std.os.linux.BPF.Helper.perf_event_read	tag		os/linux/bpf.zig:277	compiles here	
+std.os.linux.BPF.Helper.redirect	tag		os/linux/bpf.zig:278	compiles here	
+std.os.linux.BPF.Helper.get_route_realm	tag		os/linux/bpf.zig:279	compiles here	
+std.os.linux.BPF.Helper.perf_event_output	tag		os/linux/bpf.zig:280	compiles here	
+std.os.linux.BPF.Helper.skb_load_bytes	tag		os/linux/bpf.zig:281	compiles here	
+std.os.linux.BPF.Helper.get_stackid	tag		os/linux/bpf.zig:282	compiles here	
+std.os.linux.BPF.Helper.csum_diff	tag		os/linux/bpf.zig:283	compiles here	
+std.os.linux.BPF.Helper.skb_get_tunnel_opt	tag		os/linux/bpf.zig:284	compiles here	
+std.os.linux.BPF.Helper.skb_set_tunnel_opt	tag		os/linux/bpf.zig:285	compiles here	
+std.os.linux.BPF.Helper.skb_change_proto	tag		os/linux/bpf.zig:286	compiles here	
+std.os.linux.BPF.Helper.skb_change_type	tag		os/linux/bpf.zig:287	compiles here	
+std.os.linux.BPF.Helper.skb_under_cgroup	tag		os/linux/bpf.zig:288	compiles here	
+std.os.linux.BPF.Helper.get_hash_recalc	tag		os/linux/bpf.zig:289	compiles here	
+std.os.linux.BPF.Helper.get_current_task	tag		os/linux/bpf.zig:290	compiles here	
+std.os.linux.BPF.Helper.probe_write_user	tag		os/linux/bpf.zig:291	compiles here	
+std.os.linux.BPF.Helper.current_task_under_cgroup	tag		os/linux/bpf.zig:292	compiles here	
+std.os.linux.BPF.Helper.skb_change_tail	tag		os/linux/bpf.zig:293	compiles here	
+std.os.linux.BPF.Helper.skb_pull_data	tag		os/linux/bpf.zig:294	compiles here	
+std.os.linux.BPF.Helper.csum_update	tag		os/linux/bpf.zig:295	compiles here	
+std.os.linux.BPF.Helper.set_hash_invalid	tag		os/linux/bpf.zig:296	compiles here	
+std.os.linux.BPF.Helper.get_numa_node_id	tag		os/linux/bpf.zig:297	compiles here	
+std.os.linux.BPF.Helper.skb_change_head	tag		os/linux/bpf.zig:298	compiles here	
+std.os.linux.BPF.Helper.xdp_adjust_head	tag		os/linux/bpf.zig:299	compiles here	
+std.os.linux.BPF.Helper.probe_read_str	tag		os/linux/bpf.zig:300	compiles here	
+std.os.linux.BPF.Helper.get_socket_cookie	tag		os/linux/bpf.zig:301	compiles here	
+std.os.linux.BPF.Helper.get_socket_uid	tag		os/linux/bpf.zig:302	compiles here	
+std.os.linux.BPF.Helper.set_hash	tag		os/linux/bpf.zig:303	compiles here	
+std.os.linux.BPF.Helper.setsockopt	tag		os/linux/bpf.zig:304	compiles here	
+std.os.linux.BPF.Helper.skb_adjust_room	tag		os/linux/bpf.zig:305	compiles here	
+std.os.linux.BPF.Helper.redirect_map	tag		os/linux/bpf.zig:306	compiles here	
+std.os.linux.BPF.Helper.sk_redirect_map	tag		os/linux/bpf.zig:307	compiles here	
+std.os.linux.BPF.Helper.sock_map_update	tag		os/linux/bpf.zig:308	compiles here	
+std.os.linux.BPF.Helper.xdp_adjust_meta	tag		os/linux/bpf.zig:309	compiles here	
+std.os.linux.BPF.Helper.perf_event_read_value	tag		os/linux/bpf.zig:310	compiles here	
+std.os.linux.BPF.Helper.perf_prog_read_value	tag		os/linux/bpf.zig:311	compiles here	
+std.os.linux.BPF.Helper.getsockopt	tag		os/linux/bpf.zig:312	compiles here	
+std.os.linux.BPF.Helper.override_return	tag		os/linux/bpf.zig:313	compiles here	
+std.os.linux.BPF.Helper.sock_ops_cb_flags_set	tag		os/linux/bpf.zig:314	compiles here	
+std.os.linux.BPF.Helper.msg_redirect_map	tag		os/linux/bpf.zig:315	compiles here	
+std.os.linux.BPF.Helper.msg_apply_bytes	tag		os/linux/bpf.zig:316	compiles here	
+std.os.linux.BPF.Helper.msg_cork_bytes	tag		os/linux/bpf.zig:317	compiles here	
+std.os.linux.BPF.Helper.msg_pull_data	tag		os/linux/bpf.zig:318	compiles here	
+std.os.linux.BPF.Helper.bind	tag		os/linux/bpf.zig:319	compiles here	
+std.os.linux.BPF.Helper.xdp_adjust_tail	tag		os/linux/bpf.zig:320	compiles here	
+std.os.linux.BPF.Helper.skb_get_xfrm_state	tag		os/linux/bpf.zig:321	compiles here	
+std.os.linux.BPF.Helper.get_stack	tag		os/linux/bpf.zig:322	compiles here	
+std.os.linux.BPF.Helper.skb_load_bytes_relative	tag		os/linux/bpf.zig:323	compiles here	
+std.os.linux.BPF.Helper.fib_lookup	tag		os/linux/bpf.zig:324	compiles here	
+std.os.linux.BPF.Helper.sock_hash_update	tag		os/linux/bpf.zig:325	compiles here	
+std.os.linux.BPF.Helper.msg_redirect_hash	tag		os/linux/bpf.zig:326	compiles here	
+std.os.linux.BPF.Helper.sk_redirect_hash	tag		os/linux/bpf.zig:327	compiles here	
+std.os.linux.BPF.Helper.lwt_push_encap	tag		os/linux/bpf.zig:328	compiles here	
+std.os.linux.BPF.Helper.lwt_seg6_store_bytes	tag		os/linux/bpf.zig:329	compiles here	
+std.os.linux.BPF.Helper.lwt_seg6_adjust_srh	tag		os/linux/bpf.zig:330	compiles here	
+std.os.linux.BPF.Helper.lwt_seg6_action	tag		os/linux/bpf.zig:331	compiles here	
+std.os.linux.BPF.Helper.rc_repeat	tag		os/linux/bpf.zig:332	compiles here	
+std.os.linux.BPF.Helper.rc_keydown	tag		os/linux/bpf.zig:333	compiles here	
+std.os.linux.BPF.Helper.skb_cgroup_id	tag		os/linux/bpf.zig:334	compiles here	
+std.os.linux.BPF.Helper.get_current_cgroup_id	tag		os/linux/bpf.zig:335	compiles here	
+std.os.linux.BPF.Helper.get_local_storage	tag		os/linux/bpf.zig:336	compiles here	
+std.os.linux.BPF.Helper.sk_select_reuseport	tag		os/linux/bpf.zig:337	compiles here	
+std.os.linux.BPF.Helper.skb_ancestor_cgroup_id	tag		os/linux/bpf.zig:338	compiles here	
+std.os.linux.BPF.Helper.sk_lookup_tcp	tag		os/linux/bpf.zig:339	compiles here	
+std.os.linux.BPF.Helper.sk_lookup_udp	tag		os/linux/bpf.zig:340	compiles here	
+std.os.linux.BPF.Helper.sk_release	tag		os/linux/bpf.zig:341	compiles here	
+std.os.linux.BPF.Helper.map_push_elem	tag		os/linux/bpf.zig:342	compiles here	
+std.os.linux.BPF.Helper.map_pop_elem	tag		os/linux/bpf.zig:343	compiles here	
+std.os.linux.BPF.Helper.map_peek_elem	tag		os/linux/bpf.zig:344	compiles here	
+std.os.linux.BPF.Helper.msg_push_data	tag		os/linux/bpf.zig:345	compiles here	
+std.os.linux.BPF.Helper.msg_pop_data	tag		os/linux/bpf.zig:346	compiles here	
+std.os.linux.BPF.Helper.rc_pointer_rel	tag		os/linux/bpf.zig:347	compiles here	
+std.os.linux.BPF.Helper.spin_lock	tag		os/linux/bpf.zig:348	compiles here	
+std.os.linux.BPF.Helper.spin_unlock	tag		os/linux/bpf.zig:349	compiles here	
+std.os.linux.BPF.Helper.sk_fullsock	tag		os/linux/bpf.zig:350	compiles here	
+std.os.linux.BPF.Helper.tcp_sock	tag		os/linux/bpf.zig:351	compiles here	
+std.os.linux.BPF.Helper.skb_ecn_set_ce	tag		os/linux/bpf.zig:352	compiles here	
+std.os.linux.BPF.Helper.get_listener_sock	tag		os/linux/bpf.zig:353	compiles here	
+std.os.linux.BPF.Helper.skc_lookup_tcp	tag		os/linux/bpf.zig:354	compiles here	
+std.os.linux.BPF.Helper.tcp_check_syncookie	tag		os/linux/bpf.zig:355	compiles here	
+std.os.linux.BPF.Helper.sysctl_get_name	tag		os/linux/bpf.zig:356	compiles here	
+std.os.linux.BPF.Helper.sysctl_get_current_value	tag		os/linux/bpf.zig:357	compiles here	
+std.os.linux.BPF.Helper.sysctl_get_new_value	tag		os/linux/bpf.zig:358	compiles here	
+std.os.linux.BPF.Helper.sysctl_set_new_value	tag		os/linux/bpf.zig:359	compiles here	
+std.os.linux.BPF.Helper.strtol	tag		os/linux/bpf.zig:360	compiles here	
+std.os.linux.BPF.Helper.strtoul	tag		os/linux/bpf.zig:361	compiles here	
+std.os.linux.BPF.Helper.sk_storage_get	tag		os/linux/bpf.zig:362	compiles here	
+std.os.linux.BPF.Helper.sk_storage_delete	tag		os/linux/bpf.zig:363	compiles here	
+std.os.linux.BPF.Helper.send_signal	tag		os/linux/bpf.zig:364	compiles here	
+std.os.linux.BPF.Helper.tcp_gen_syncookie	tag		os/linux/bpf.zig:365	compiles here	
+std.os.linux.BPF.Helper.skb_output	tag		os/linux/bpf.zig:366	compiles here	
+std.os.linux.BPF.Helper.probe_read_user	tag		os/linux/bpf.zig:367	compiles here	
+std.os.linux.BPF.Helper.probe_read_kernel	tag		os/linux/bpf.zig:368	compiles here	
+std.os.linux.BPF.Helper.probe_read_user_str	tag		os/linux/bpf.zig:369	compiles here	
+std.os.linux.BPF.Helper.probe_read_kernel_str	tag		os/linux/bpf.zig:370	compiles here	
+std.os.linux.BPF.Helper.tcp_send_ack	tag		os/linux/bpf.zig:371	compiles here	
+std.os.linux.BPF.Helper.send_signal_thread	tag		os/linux/bpf.zig:372	compiles here	
+std.os.linux.BPF.Helper.jiffies64	tag		os/linux/bpf.zig:373	compiles here	
+std.os.linux.BPF.Helper.read_branch_records	tag		os/linux/bpf.zig:374	compiles here	
+std.os.linux.BPF.Helper.get_ns_current_pid_tgid	tag		os/linux/bpf.zig:375	compiles here	
+std.os.linux.BPF.Helper.xdp_output	tag		os/linux/bpf.zig:376	compiles here	
+std.os.linux.BPF.Helper.get_netns_cookie	tag		os/linux/bpf.zig:377	compiles here	
+std.os.linux.BPF.Helper.get_current_ancestor_cgroup_id	tag		os/linux/bpf.zig:378	compiles here	
+std.os.linux.BPF.Helper.sk_assign	tag		os/linux/bpf.zig:379	compiles here	
+std.os.linux.BPF.Helper.ktime_get_boot_ns	tag		os/linux/bpf.zig:380	compiles here	
+std.os.linux.BPF.Helper.seq_printf	tag		os/linux/bpf.zig:381	compiles here	
+std.os.linux.BPF.Helper.seq_write	tag		os/linux/bpf.zig:382	compiles here	
+std.os.linux.BPF.Helper.sk_cgroup_id	tag		os/linux/bpf.zig:383	compiles here	
+std.os.linux.BPF.Helper.sk_ancestor_cgroup_id	tag		os/linux/bpf.zig:384	compiles here	
+std.os.linux.BPF.Helper.ringbuf_output	tag		os/linux/bpf.zig:385	compiles here	
+std.os.linux.BPF.Helper.ringbuf_reserve	tag		os/linux/bpf.zig:386	compiles here	
+std.os.linux.BPF.Helper.ringbuf_submit	tag		os/linux/bpf.zig:387	compiles here	
+std.os.linux.BPF.Helper.ringbuf_discard	tag		os/linux/bpf.zig:388	compiles here	
+std.os.linux.BPF.Helper.ringbuf_query	tag		os/linux/bpf.zig:389	compiles here	
+std.os.linux.BPF.Helper.csum_level	tag		os/linux/bpf.zig:390	compiles here	
+std.os.linux.BPF.Helper.skc_to_tcp6_sock	tag		os/linux/bpf.zig:391	compiles here	
+std.os.linux.BPF.Helper.skc_to_tcp_sock	tag		os/linux/bpf.zig:392	compiles here	
+std.os.linux.BPF.Helper.skc_to_tcp_timewait_sock	tag		os/linux/bpf.zig:393	compiles here	
+std.os.linux.BPF.Helper.skc_to_tcp_request_sock	tag		os/linux/bpf.zig:394	compiles here	
+std.os.linux.BPF.Helper.skc_to_udp6_sock	tag		os/linux/bpf.zig:395	compiles here	
+std.os.linux.BPF.Helper.get_task_stack	tag		os/linux/bpf.zig:396	compiles here	
+std.os.linux.BPF.Helper.load_hdr_opt	tag		os/linux/bpf.zig:397	compiles here	
+std.os.linux.BPF.Helper.store_hdr_opt	tag		os/linux/bpf.zig:398	compiles here	
+std.os.linux.BPF.Helper.reserve_hdr_opt	tag		os/linux/bpf.zig:399	compiles here	
+std.os.linux.BPF.Helper.inode_storage_get	tag		os/linux/bpf.zig:400	compiles here	
+std.os.linux.BPF.Helper.inode_storage_delete	tag		os/linux/bpf.zig:401	compiles here	
+std.os.linux.BPF.Helper.d_path	tag		os/linux/bpf.zig:402	compiles here	
+std.os.linux.BPF.Helper.copy_from_user	tag		os/linux/bpf.zig:403	compiles here	
+std.os.linux.BPF.Helper.snprintf_btf	tag		os/linux/bpf.zig:404	compiles here	
+std.os.linux.BPF.Helper.seq_printf_btf	tag		os/linux/bpf.zig:405	compiles here	
+std.os.linux.BPF.Helper.skb_cgroup_classid	tag		os/linux/bpf.zig:406	compiles here	
+std.os.linux.BPF.Helper.redirect_neigh	tag		os/linux/bpf.zig:407	compiles here	
+std.os.linux.BPF.Helper.per_cpu_ptr	tag		os/linux/bpf.zig:408	compiles here	
+std.os.linux.BPF.Helper.this_cpu_ptr	tag		os/linux/bpf.zig:409	compiles here	
+std.os.linux.BPF.Helper.redirect_peer	tag		os/linux/bpf.zig:410	compiles here	
+std.os.linux.BPF.Helper.task_storage_get	tag		os/linux/bpf.zig:411	compiles here	
+std.os.linux.BPF.Helper.task_storage_delete	tag		os/linux/bpf.zig:412	compiles here	
+std.os.linux.BPF.Helper.get_current_task_btf	tag		os/linux/bpf.zig:413	compiles here	
+std.os.linux.BPF.Helper.bprm_opts_set	tag		os/linux/bpf.zig:414	compiles here	
+std.os.linux.BPF.Helper.ktime_get_coarse_ns	tag		os/linux/bpf.zig:415	compiles here	
+std.os.linux.BPF.Helper.ima_inode_hash	tag		os/linux/bpf.zig:416	compiles here	
+std.os.linux.BPF.Helper.sock_from_file	tag		os/linux/bpf.zig:417	compiles here	
+std.os.linux.BPF.Helper.check_mtu	tag		os/linux/bpf.zig:418	compiles here	
+std.os.linux.BPF.Helper.for_each_map_elem	tag		os/linux/bpf.zig:419	compiles here	
+std.os.linux.BPF.Helper.snprintf	tag		os/linux/bpf.zig:420	compiles here	
+std.os.linux.BPF.Helper.sys_bpf	tag		os/linux/bpf.zig:421	compiles here	
+std.os.linux.BPF.Helper.btf_find_by_name_kind	tag		os/linux/bpf.zig:422	compiles here	
+std.os.linux.BPF.Helper.sys_close	tag		os/linux/bpf.zig:423	compiles here	
+std.os.linux.BPF.Helper.timer_init	tag		os/linux/bpf.zig:424	compiles here	
+std.os.linux.BPF.Helper.timer_set_callback	tag		os/linux/bpf.zig:425	compiles here	
+std.os.linux.BPF.Helper.timer_start	tag		os/linux/bpf.zig:426	compiles here	
+std.os.linux.BPF.Helper.timer_cancel	tag		os/linux/bpf.zig:427	compiles here	
+std.os.linux.BPF.Helper.get_func_ip	tag		os/linux/bpf.zig:428	compiles here	
+std.os.linux.BPF.Helper.get_attach_cookie	tag		os/linux/bpf.zig:429	compiles here	
+std.os.linux.BPF.Helper.task_pt_regs	tag		os/linux/bpf.zig:430	compiles here	
+std.os.linux.BPF.Helper.get_branch_snapshot	tag		os/linux/bpf.zig:431	compiles here	
+std.os.linux.BPF.Helper.trace_vprintk	tag		os/linux/bpf.zig:432	compiles here	
+std.os.linux.BPF.Helper.skc_to_unix_sock	tag		os/linux/bpf.zig:433	compiles here	
+std.os.linux.BPF.Helper.kallsyms_lookup_name	tag		os/linux/bpf.zig:434	compiles here	
+std.os.linux.BPF.Helper.find_vma	tag		os/linux/bpf.zig:435	compiles here	
+std.os.linux.BPF.Helper.loop	tag		os/linux/bpf.zig:436	compiles here	
+std.os.linux.BPF.Helper.strncmp	tag		os/linux/bpf.zig:437	compiles here	
+std.os.linux.BPF.Helper.get_func_arg	tag		os/linux/bpf.zig:438	compiles here	
+std.os.linux.BPF.Helper.get_func_ret	tag		os/linux/bpf.zig:439	compiles here	
+std.os.linux.BPF.Helper.get_func_arg_cnt	tag		os/linux/bpf.zig:440	compiles here	
+std.os.linux.BPF.Helper.get_retval	tag		os/linux/bpf.zig:441	compiles here	
+std.os.linux.BPF.Helper.set_retval	tag		os/linux/bpf.zig:442	compiles here	
+std.os.linux.BPF.Helper.xdp_get_buff_len	tag		os/linux/bpf.zig:443	compiles here	
+std.os.linux.BPF.Helper.xdp_load_bytes	tag		os/linux/bpf.zig:444	compiles here	
+std.os.linux.BPF.Helper.xdp_store_bytes	tag		os/linux/bpf.zig:445	compiles here	
+std.os.linux.BPF.Helper.copy_from_user_task	tag		os/linux/bpf.zig:446	compiles here	
+std.os.linux.BPF.Helper.skb_set_tstamp	tag		os/linux/bpf.zig:447	compiles here	
+std.os.linux.BPF.Helper.ima_file_hash	tag		os/linux/bpf.zig:448	compiles here	
+std.os.linux.BPF.Helper.kptr_xchg	tag		os/linux/bpf.zig:449	compiles here	
+std.os.linux.BPF.Helper.map_lookup_percpu_elem	tag		os/linux/bpf.zig:450	compiles here	
+std.os.linux.BPF.Helper.skc_to_mptcp_sock	tag		os/linux/bpf.zig:451	compiles here	
+std.os.linux.BPF.Helper.dynptr_from_mem	tag		os/linux/bpf.zig:452	compiles here	
+std.os.linux.BPF.Helper.ringbuf_reserve_dynptr	tag		os/linux/bpf.zig:453	compiles here	
+std.os.linux.BPF.Helper.ringbuf_submit_dynptr	tag		os/linux/bpf.zig:454	compiles here	
+std.os.linux.BPF.Helper.ringbuf_discard_dynptr	tag		os/linux/bpf.zig:455	compiles here	
+std.os.linux.BPF.Helper.dynptr_read	tag		os/linux/bpf.zig:456	compiles here	
+std.os.linux.BPF.Helper.dynptr_write	tag		os/linux/bpf.zig:457	compiles here	
+std.os.linux.BPF.Helper.dynptr_data	tag		os/linux/bpf.zig:458	compiles here	
+std.os.linux.BPF.Helper.tcp_raw_gen_syncookie_ipv4	tag		os/linux/bpf.zig:459	compiles here	
+std.os.linux.BPF.Helper.tcp_raw_gen_syncookie_ipv6	tag		os/linux/bpf.zig:460	compiles here	
+std.os.linux.BPF.Helper.tcp_raw_check_syncookie_ipv4	tag		os/linux/bpf.zig:461	compiles here	
+std.os.linux.BPF.Helper.tcp_raw_check_syncookie_ipv6	tag		os/linux/bpf.zig:462	compiles here	
+std.os.linux.BPF.Helper.ktime_get_tai_ns	tag		os/linux/bpf.zig:463	compiles here	
+std.os.linux.BPF.Helper.user_ringbuf_drain	tag		os/linux/bpf.zig:464	compiles here	
+std.os.linux.BPF.Helper.cgrp_storage_get	tag		os/linux/bpf.zig:465	compiles here	
+std.os.linux.BPF.Helper.cgrp_storage_delete	tag		os/linux/bpf.zig:466	compiles here	
+std.os.linux.BPF.Helper._	tag		os/linux/bpf.zig:467	compiles here	
+std.os.linux.BPF.Insn	struct	os.linux.bpf.Insn	os/linux/bpf.zig:473	verified	a single BPF instruction
+std.os.linux.BPF.Insn.code	field	u8	os/linux/bpf.zig:474	verified	
+std.os.linux.BPF.Insn.dst	field	u4	os/linux/bpf.zig:475	verified	
+std.os.linux.BPF.Insn.src	field	u4	os/linux/bpf.zig:476	verified	
+std.os.linux.BPF.Insn.off	field	i16	os/linux/bpf.zig:477	verified	
+std.os.linux.BPF.Insn.imm	field	i32	os/linux/bpf.zig:478	verified	
+std.os.linux.BPF.Insn.Reg	enum	os.linux.bpf.Insn.Reg	os/linux/bpf.zig:482	verified	r0 - r9 are general purpose 64-bit registers, r10 points to the stack frame
+std.os.linux.BPF.Insn.Reg.r0	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r1	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r2	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r3	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r4	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r5	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r6	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r7	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r8	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r9	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.Reg.r10	tag		os/linux/bpf.zig:482	compiles here	
+std.os.linux.BPF.Insn.AluOp	enum	os.linux.bpf.Insn.AluOp	os/linux/bpf.zig:494	verified	
+std.os.linux.BPF.Insn.AluOp.add	tag	ADD	os/linux/bpf.zig:495	compiles here	
+std.os.linux.BPF.Insn.AluOp.sub	tag	SUB	os/linux/bpf.zig:496	compiles here	
+std.os.linux.BPF.Insn.AluOp.mul	tag	MUL	os/linux/bpf.zig:497	compiles here	
+std.os.linux.BPF.Insn.AluOp.div	tag	DIV	os/linux/bpf.zig:498	compiles here	
+std.os.linux.BPF.Insn.AluOp.alu_or	tag	OR	os/linux/bpf.zig:499	compiles here	
+std.os.linux.BPF.Insn.AluOp.alu_and	tag	AND	os/linux/bpf.zig:500	compiles here	
+std.os.linux.BPF.Insn.AluOp.lsh	tag	LSH	os/linux/bpf.zig:501	compiles here	
+std.os.linux.BPF.Insn.AluOp.rsh	tag	RSH	os/linux/bpf.zig:502	compiles here	
+std.os.linux.BPF.Insn.AluOp.neg	tag	NEG	os/linux/bpf.zig:503	compiles here	
+std.os.linux.BPF.Insn.AluOp.mod	tag	MOD	os/linux/bpf.zig:504	compiles here	
+std.os.linux.BPF.Insn.AluOp.xor	tag	XOR	os/linux/bpf.zig:505	compiles here	
+std.os.linux.BPF.Insn.AluOp.mov	tag	MOV	os/linux/bpf.zig:506	compiles here	
+std.os.linux.BPF.Insn.AluOp.arsh	tag	ARSH	os/linux/bpf.zig:507	compiles here	
+std.os.linux.BPF.Insn.Size	enum	os.linux.bpf.Insn.Size	os/linux/bpf.zig:510	verified	
+std.os.linux.BPF.Insn.Size.byte	tag	B	os/linux/bpf.zig:511	compiles here	
+std.os.linux.BPF.Insn.Size.half_word	tag	H	os/linux/bpf.zig:512	compiles here	
+std.os.linux.BPF.Insn.Size.word	tag	W	os/linux/bpf.zig:513	compiles here	
+std.os.linux.BPF.Insn.Size.double_word	tag	DW	os/linux/bpf.zig:514	compiles here	
+std.os.linux.BPF.Insn.JmpOp	enum	os.linux.bpf.Insn.JmpOp	os/linux/bpf.zig:517	verified	
+std.os.linux.BPF.Insn.JmpOp.ja	tag	JA	os/linux/bpf.zig:518	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jeq	tag	JEQ	os/linux/bpf.zig:519	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jgt	tag	JGT	os/linux/bpf.zig:520	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jge	tag	JGE	os/linux/bpf.zig:521	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jset	tag	JSET	os/linux/bpf.zig:522	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jlt	tag	JLT	os/linux/bpf.zig:523	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jle	tag	JLE	os/linux/bpf.zig:524	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jne	tag	JNE	os/linux/bpf.zig:525	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jsgt	tag	JSGT	os/linux/bpf.zig:526	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jsge	tag	JSGE	os/linux/bpf.zig:527	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jslt	tag	JSLT	os/linux/bpf.zig:528	compiles here	
+std.os.linux.BPF.Insn.JmpOp.jsle	tag	JSLE	os/linux/bpf.zig:529	compiles here	
+std.os.linux.BPF.Insn.alu	fn	fn alu(comptime width: comptime_int, op: AluOp, dst: Reg, src: anytype) Insn	os/linux/bpf.zig:563	verified	
+std.os.linux.BPF.Insn.mov	fn	fn mov(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:573	verified	
+std.os.linux.BPF.Insn.add	fn	fn add(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:577	verified	
+std.os.linux.BPF.Insn.sub	fn	fn sub(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:581	verified	
+std.os.linux.BPF.Insn.mul	fn	fn mul(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:585	verified	
+std.os.linux.BPF.Insn.div	fn	fn div(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:589	verified	
+std.os.linux.BPF.Insn.alu_or	fn	fn alu_or(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:593	verified	
+std.os.linux.BPF.Insn.alu_and	fn	fn alu_and(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:597	verified	
+std.os.linux.BPF.Insn.lsh	fn	fn lsh(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:601	verified	
+std.os.linux.BPF.Insn.rsh	fn	fn rsh(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:605	verified	
+std.os.linux.BPF.Insn.neg	fn	fn neg(dst: Reg) Insn	os/linux/bpf.zig:609	verified	
+std.os.linux.BPF.Insn.mod	fn	fn mod(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:613	verified	
+std.os.linux.BPF.Insn.xor	fn	fn xor(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:617	verified	
+std.os.linux.BPF.Insn.arsh	fn	fn arsh(dst: Reg, src: anytype) Insn	os/linux/bpf.zig:621	verified	
+std.os.linux.BPF.Insn.jmp	fn	fn jmp(op: JmpOp, dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:625	verified	
+std.os.linux.BPF.Insn.ja	fn	fn ja(off: i16) Insn	os/linux/bpf.zig:629	verified	
+std.os.linux.BPF.Insn.jeq	fn	fn jeq(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:633	verified	
+std.os.linux.BPF.Insn.jgt	fn	fn jgt(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:637	verified	
+std.os.linux.BPF.Insn.jge	fn	fn jge(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:641	verified	
+std.os.linux.BPF.Insn.jlt	fn	fn jlt(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:645	verified	
+std.os.linux.BPF.Insn.jle	fn	fn jle(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:649	verified	
+std.os.linux.BPF.Insn.jset	fn	fn jset(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:653	verified	
+std.os.linux.BPF.Insn.jne	fn	fn jne(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:657	verified	
+std.os.linux.BPF.Insn.jsgt	fn	fn jsgt(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:661	verified	
+std.os.linux.BPF.Insn.jsge	fn	fn jsge(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:665	verified	
+std.os.linux.BPF.Insn.jslt	fn	fn jslt(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:669	verified	
+std.os.linux.BPF.Insn.jsle	fn	fn jsle(dst: Reg, src: anytype, off: i16) Insn	os/linux/bpf.zig:673	verified	
+std.os.linux.BPF.Insn.xadd	fn	fn xadd(dst: Reg, src: Reg) Insn	os/linux/bpf.zig:677	verified	
+std.os.linux.BPF.Insn.ld_abs	fn	fn ld_abs(size: Size, dst: Reg, src: Reg, imm: i32) Insn	os/linux/bpf.zig:697	verified	
+std.os.linux.BPF.Insn.ld_ind	fn	fn ld_ind(size: Size, dst: Reg, src: Reg, imm: i32) Insn	os/linux/bpf.zig:701	verified	
+std.os.linux.BPF.Insn.ldx	fn	fn ldx(size: Size, dst: Reg, src: Reg, off: i16) Insn	os/linux/bpf.zig:705	verified	
+std.os.linux.BPF.Insn.ld_dw1	fn	fn ld_dw1(dst: Reg, imm: u64) Insn	os/linux/bpf.zig:735	verified	
+std.os.linux.BPF.Insn.ld_dw2	fn	fn ld_dw2(imm: u64) Insn	os/linux/bpf.zig:739	verified	
+std.os.linux.BPF.Insn.ld_map_fd1	fn	fn ld_map_fd1(dst: Reg, map_fd: fd_t) Insn	os/linux/bpf.zig:743	verified	
+std.os.linux.BPF.Insn.ld_map_fd2	fn	fn ld_map_fd2(map_fd: fd_t) Insn	os/linux/bpf.zig:747	verified	
+std.os.linux.BPF.Insn.st	fn	fn st(size: Size, dst: Reg, off: i16, imm: i32) Insn	os/linux/bpf.zig:751	verified	
+std.os.linux.BPF.Insn.stx	fn	fn stx(size: Size, dst: Reg, off: i16, src: Reg) Insn	os/linux/bpf.zig:761	verified	
+std.os.linux.BPF.Insn.le	fn	fn le(comptime size: Size, dst: Reg) Insn	os/linux/bpf.zig:789	verified	
+std.os.linux.BPF.Insn.be	fn	fn be(comptime size: Size, dst: Reg) Insn	os/linux/bpf.zig:793	verified	
+std.os.linux.BPF.Insn.call	fn	fn call(helper: Helper) Insn	os/linux/bpf.zig:797	verified	
+std.os.linux.BPF.Insn.exit	fn	fn exit() Insn	os/linux/bpf.zig:808	verified	exit BPF program
+std.os.linux.BPF.Cmd	enum	os.linux.bpf.Cmd	os/linux/bpf.zig:937	verified	
+std.os.linux.BPF.Cmd.map_create	tag		os/linux/bpf.zig:943	compiles here	Create a map and return a file descriptor that refers to the map.
+std.os.linux.BPF.Cmd.map_lookup_elem	tag		os/linux/bpf.zig:948	compiles here	Look up an element by key in a specified map and return its value.
+std.os.linux.BPF.Cmd.map_update_elem	tag		os/linux/bpf.zig:953	compiles here	Create or update an element (key/value pair) in a specified map.
+std.os.linux.BPF.Cmd.map_delete_elem	tag		os/linux/bpf.zig:958	compiles here	Look up and delete an element by key in a specified map.
+std.os.linux.BPF.Cmd.map_get_next_key	tag		os/linux/bpf.zig:962	compiles here	Look up an element by key in a specified map and return the key of the next element.
+std.os.linux.BPF.Cmd.prog_load	tag		os/linux/bpf.zig:969	compiles here	Verify and load an eBPF program, returning a new file descriptor associated with the program.
+std.os.linux.BPF.Cmd.obj_pin	tag		os/linux/bpf.zig:974	compiles here	Pin a map or eBPF program to a path within the minimal BPF filesystem uses ObjAttr
+std.os.linux.BPF.Cmd.obj_get	tag		os/linux/bpf.zig:979	compiles here	Get the file descriptor of a BPF object pinned to a certain path uses ObjAttr
+std.os.linux.BPF.Cmd.prog_attach	tag		os/linux/bpf.zig:982	compiles here	uses ProgAttachAttr
+std.os.linux.BPF.Cmd.prog_detach	tag		os/linux/bpf.zig:985	compiles here	uses ProgAttachAttr
+std.os.linux.BPF.Cmd.prog_test_run	tag		os/linux/bpf.zig:988	compiles here	uses TestRunAttr
+std.os.linux.BPF.Cmd.prog_get_next_id	tag		os/linux/bpf.zig:991	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.map_get_next_id	tag		os/linux/bpf.zig:994	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.prog_get_fd_by_id	tag		os/linux/bpf.zig:997	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.map_get_fd_by_id	tag		os/linux/bpf.zig:1000	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.obj_get_info_by_fd	tag		os/linux/bpf.zig:1003	compiles here	uses InfoAttr
+std.os.linux.BPF.Cmd.prog_query	tag		os/linux/bpf.zig:1006	compiles here	uses QueryAttr
+std.os.linux.BPF.Cmd.raw_tracepoint_open	tag		os/linux/bpf.zig:1009	compiles here	uses RawTracepointAttr
+std.os.linux.BPF.Cmd.btf_load	tag		os/linux/bpf.zig:1012	compiles here	uses BtfLoadAttr
+std.os.linux.BPF.Cmd.btf_get_fd_by_id	tag		os/linux/bpf.zig:1015	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.task_fd_query	tag		os/linux/bpf.zig:1018	compiles here	uses TaskFdQueryAttr
+std.os.linux.BPF.Cmd.map_lookup_and_delete_elem	tag		os/linux/bpf.zig:1021	compiles here	uses MapElemAttr
+std.os.linux.BPF.Cmd.map_freeze	tag		os/linux/bpf.zig:1022	compiles here	
+std.os.linux.BPF.Cmd.btf_get_next_id	tag		os/linux/bpf.zig:1025	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.map_lookup_batch	tag		os/linux/bpf.zig:1028	compiles here	uses MapBatchAttr
+std.os.linux.BPF.Cmd.map_lookup_and_delete_batch	tag		os/linux/bpf.zig:1031	compiles here	uses MapBatchAttr
+std.os.linux.BPF.Cmd.map_update_batch	tag		os/linux/bpf.zig:1034	compiles here	uses MapBatchAttr
+std.os.linux.BPF.Cmd.map_delete_batch	tag		os/linux/bpf.zig:1037	compiles here	uses MapBatchAttr
+std.os.linux.BPF.Cmd.link_create	tag		os/linux/bpf.zig:1040	compiles here	uses LinkCreateAttr
+std.os.linux.BPF.Cmd.link_update	tag		os/linux/bpf.zig:1043	compiles here	uses LinkUpdateAttr
+std.os.linux.BPF.Cmd.link_get_fd_by_id	tag		os/linux/bpf.zig:1046	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.link_get_next_id	tag		os/linux/bpf.zig:1049	compiles here	uses GetIdAttr
+std.os.linux.BPF.Cmd.enable_stats	tag		os/linux/bpf.zig:1052	compiles here	uses EnableStatsAttr
+std.os.linux.BPF.Cmd.iter_create	tag		os/linux/bpf.zig:1055	compiles here	uses IterCreateAttr
+std.os.linux.BPF.Cmd.link_detach	tag		os/linux/bpf.zig:1056	compiles here	
+std.os.linux.BPF.Cmd._	tag		os/linux/bpf.zig:1057	compiles here	
+std.os.linux.BPF.MapType	enum	os.linux.bpf.MapType	os/linux/bpf.zig:1060	verified	
+std.os.linux.BPF.MapType.unspec	tag		os/linux/bpf.zig:1061	compiles here	
+std.os.linux.BPF.MapType.hash	tag		os/linux/bpf.zig:1062	compiles here	
+std.os.linux.BPF.MapType.array	tag		os/linux/bpf.zig:1063	compiles here	
+std.os.linux.BPF.MapType.prog_array	tag		os/linux/bpf.zig:1064	compiles here	
+std.os.linux.BPF.MapType.perf_event_array	tag		os/linux/bpf.zig:1065	compiles here	
+std.os.linux.BPF.MapType.percpu_hash	tag		os/linux/bpf.zig:1066	compiles here	
+std.os.linux.BPF.MapType.percpu_array	tag		os/linux/bpf.zig:1067	compiles here	
+std.os.linux.BPF.MapType.stack_trace	tag		os/linux/bpf.zig:1068	compiles here	
+std.os.linux.BPF.MapType.cgroup_array	tag		os/linux/bpf.zig:1069	compiles here	
+std.os.linux.BPF.MapType.lru_hash	tag		os/linux/bpf.zig:1070	compiles here	
+std.os.linux.BPF.MapType.lru_percpu_hash	tag		os/linux/bpf.zig:1071	compiles here	
+std.os.linux.BPF.MapType.lpm_trie	tag		os/linux/bpf.zig:1072	compiles here	
+std.os.linux.BPF.MapType.array_of_maps	tag		os/linux/bpf.zig:1073	compiles here	
+std.os.linux.BPF.MapType.hash_of_maps	tag		os/linux/bpf.zig:1074	compiles here	
+std.os.linux.BPF.MapType.devmap	tag		os/linux/bpf.zig:1075	compiles here	
+std.os.linux.BPF.MapType.sockmap	tag		os/linux/bpf.zig:1076	compiles here	
+std.os.linux.BPF.MapType.cpumap	tag		os/linux/bpf.zig:1077	compiles here	
+std.os.linux.BPF.MapType.xskmap	tag		os/linux/bpf.zig:1078	compiles here	
+std.os.linux.BPF.MapType.sockhash	tag		os/linux/bpf.zig:1079	compiles here	
+std.os.linux.BPF.MapType.cgroup_storage_deprecated	tag		os/linux/bpf.zig:1080	compiles here	
+std.os.linux.BPF.MapType.reuseport_sockarray	tag		os/linux/bpf.zig:1081	compiles here	
+std.os.linux.BPF.MapType.percpu_cgroup_storage	tag		os/linux/bpf.zig:1082	compiles here	
+std.os.linux.BPF.MapType.queue	tag		os/linux/bpf.zig:1083	compiles here	
+std.os.linux.BPF.MapType.stack	tag		os/linux/bpf.zig:1084	compiles here	
+std.os.linux.BPF.MapType.sk_storage	tag		os/linux/bpf.zig:1085	compiles here	
+std.os.linux.BPF.MapType.devmap_hash	tag		os/linux/bpf.zig:1086	compiles here	
+std.os.linux.BPF.MapType.struct_ops	tag		os/linux/bpf.zig:1087	compiles here	
+std.os.linux.BPF.MapType.ringbuf	tag		os/linux/bpf.zig:1122	compiles here	An ordered and shared CPU version of perf_event_array.
+std.os.linux.BPF.MapType.inode_storage	tag		os/linux/bpf.zig:1123	compiles here	
+std.os.linux.BPF.MapType.task_storage	tag		os/linux/bpf.zig:1124	compiles here	
+std.os.linux.BPF.MapType.bloom_filter	tag		os/linux/bpf.zig:1125	compiles here	
+std.os.linux.BPF.MapType.user_ringbuf	tag		os/linux/bpf.zig:1126	compiles here	
+std.os.linux.BPF.MapType.cgroup_storage	tag		os/linux/bpf.zig:1127	compiles here	
+std.os.linux.BPF.MapType.arena	tag		os/linux/bpf.zig:1128	compiles here	
+std.os.linux.BPF.MapType._	tag		os/linux/bpf.zig:1130	compiles here	
+std.os.linux.BPF.ProgType	enum	os.linux.bpf.ProgType	os/linux/bpf.zig:1133	verified	
+std.os.linux.BPF.ProgType.unspec	tag		os/linux/bpf.zig:1134	compiles here	
+std.os.linux.BPF.ProgType.socket_filter	tag		os/linux/bpf.zig:1137	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.kprobe	tag		os/linux/bpf.zig:1140	compiles here	context type: bpf_user_pt_regs_t
+std.os.linux.BPF.ProgType.sched_cls	tag		os/linux/bpf.zig:1143	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.sched_act	tag		os/linux/bpf.zig:1146	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.tracepoint	tag		os/linux/bpf.zig:1149	compiles here	context type: u64
+std.os.linux.BPF.ProgType.xdp	tag		os/linux/bpf.zig:1152	compiles here	context type: xdp_md
+std.os.linux.BPF.ProgType.perf_event	tag		os/linux/bpf.zig:1155	compiles here	context type: bpf_perf_event_data
+std.os.linux.BPF.ProgType.cgroup_skb	tag		os/linux/bpf.zig:1158	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.cgroup_sock	tag		os/linux/bpf.zig:1161	compiles here	context type: bpf_sock
+std.os.linux.BPF.ProgType.lwt_in	tag		os/linux/bpf.zig:1164	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.lwt_out	tag		os/linux/bpf.zig:1167	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.lwt_xmit	tag		os/linux/bpf.zig:1170	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.sock_ops	tag		os/linux/bpf.zig:1173	compiles here	context type: bpf_sock_ops
+std.os.linux.BPF.ProgType.sk_skb	tag		os/linux/bpf.zig:1176	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.cgroup_device	tag		os/linux/bpf.zig:1179	compiles here	context type: bpf_cgroup_dev_ctx
+std.os.linux.BPF.ProgType.sk_msg	tag		os/linux/bpf.zig:1182	compiles here	context type: sk_msg_md
+std.os.linux.BPF.ProgType.raw_tracepoint	tag		os/linux/bpf.zig:1185	compiles here	context type: bpf_raw_tracepoint_args
+std.os.linux.BPF.ProgType.cgroup_sock_addr	tag		os/linux/bpf.zig:1188	compiles here	context type: bpf_sock_addr
+std.os.linux.BPF.ProgType.lwt_seg6local	tag		os/linux/bpf.zig:1191	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.lirc_mode2	tag		os/linux/bpf.zig:1194	compiles here	context type: u32
+std.os.linux.BPF.ProgType.sk_reuseport	tag		os/linux/bpf.zig:1197	compiles here	context type: sk_reuseport_md
+std.os.linux.BPF.ProgType.flow_dissector	tag		os/linux/bpf.zig:1200	compiles here	context type: __sk_buff
+std.os.linux.BPF.ProgType.cgroup_sysctl	tag		os/linux/bpf.zig:1203	compiles here	context type: bpf_sysctl
+std.os.linux.BPF.ProgType.raw_tracepoint_writable	tag		os/linux/bpf.zig:1206	compiles here	context type: bpf_raw_tracepoint_args
+std.os.linux.BPF.ProgType.cgroup_sockopt	tag		os/linux/bpf.zig:1209	compiles here	context type: bpf_sockopt
+std.os.linux.BPF.ProgType.tracing	tag		os/linux/bpf.zig:1212	compiles here	context type: void *
+std.os.linux.BPF.ProgType.struct_ops	tag		os/linux/bpf.zig:1215	compiles here	context type: void *
+std.os.linux.BPF.ProgType.ext	tag		os/linux/bpf.zig:1218	compiles here	context type: void *
+std.os.linux.BPF.ProgType.lsm	tag		os/linux/bpf.zig:1221	compiles here	context type: void *
+std.os.linux.BPF.ProgType.sk_lookup	tag		os/linux/bpf.zig:1224	compiles here	context type: bpf_sk_lookup
+std.os.linux.BPF.ProgType.syscall	tag		os/linux/bpf.zig:1227	compiles here	context type: void *
+std.os.linux.BPF.ProgType.netfilter	tag		os/linux/bpf.zig:1230	compiles here	context type: bpf_nf_ctx
+std.os.linux.BPF.ProgType._	tag		os/linux/bpf.zig:1232	compiles here	
+std.os.linux.BPF.AttachType	enum	os.linux.bpf.AttachType	os/linux/bpf.zig:1235	verified	
+std.os.linux.BPF.AttachType.cgroup_inet_ingress	tag		os/linux/bpf.zig:1236	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet_egress	tag		os/linux/bpf.zig:1237	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet_sock_create	tag		os/linux/bpf.zig:1238	compiles here	
+std.os.linux.BPF.AttachType.cgroup_sock_ops	tag		os/linux/bpf.zig:1239	compiles here	
+std.os.linux.BPF.AttachType.sk_skb_stream_parser	tag		os/linux/bpf.zig:1240	compiles here	
+std.os.linux.BPF.AttachType.sk_skb_stream_verdict	tag		os/linux/bpf.zig:1241	compiles here	
+std.os.linux.BPF.AttachType.cgroup_device	tag		os/linux/bpf.zig:1242	compiles here	
+std.os.linux.BPF.AttachType.sk_msg_verdict	tag		os/linux/bpf.zig:1243	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet4_bind	tag		os/linux/bpf.zig:1244	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet6_bind	tag		os/linux/bpf.zig:1245	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet4_connect	tag		os/linux/bpf.zig:1246	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet6_connect	tag		os/linux/bpf.zig:1247	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet4_post_bind	tag		os/linux/bpf.zig:1248	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet6_post_bind	tag		os/linux/bpf.zig:1249	compiles here	
+std.os.linux.BPF.AttachType.cgroup_udp4_sendmsg	tag		os/linux/bpf.zig:1250	compiles here	
+std.os.linux.BPF.AttachType.cgroup_udp6_sendmsg	tag		os/linux/bpf.zig:1251	compiles here	
+std.os.linux.BPF.AttachType.lirc_mode2	tag		os/linux/bpf.zig:1252	compiles here	
+std.os.linux.BPF.AttachType.flow_dissector	tag		os/linux/bpf.zig:1253	compiles here	
+std.os.linux.BPF.AttachType.cgroup_sysctl	tag		os/linux/bpf.zig:1254	compiles here	
+std.os.linux.BPF.AttachType.cgroup_udp4_recvmsg	tag		os/linux/bpf.zig:1255	compiles here	
+std.os.linux.BPF.AttachType.cgroup_udp6_recvmsg	tag		os/linux/bpf.zig:1256	compiles here	
+std.os.linux.BPF.AttachType.cgroup_getsockopt	tag		os/linux/bpf.zig:1257	compiles here	
+std.os.linux.BPF.AttachType.cgroup_setsockopt	tag		os/linux/bpf.zig:1258	compiles here	
+std.os.linux.BPF.AttachType.trace_raw_tp	tag		os/linux/bpf.zig:1259	compiles here	
+std.os.linux.BPF.AttachType.trace_fentry	tag		os/linux/bpf.zig:1260	compiles here	
+std.os.linux.BPF.AttachType.trace_fexit	tag		os/linux/bpf.zig:1261	compiles here	
+std.os.linux.BPF.AttachType.modify_return	tag		os/linux/bpf.zig:1262	compiles here	
+std.os.linux.BPF.AttachType.lsm_mac	tag		os/linux/bpf.zig:1263	compiles here	
+std.os.linux.BPF.AttachType.trace_iter	tag		os/linux/bpf.zig:1264	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet4_getpeername	tag		os/linux/bpf.zig:1265	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet6_getpeername	tag		os/linux/bpf.zig:1266	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet4_getsockname	tag		os/linux/bpf.zig:1267	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet6_getsockname	tag		os/linux/bpf.zig:1268	compiles here	
+std.os.linux.BPF.AttachType.xdp_devmap	tag		os/linux/bpf.zig:1269	compiles here	
+std.os.linux.BPF.AttachType.cgroup_inet_sock_release	tag		os/linux/bpf.zig:1270	compiles here	
+std.os.linux.BPF.AttachType.xdp_cpumap	tag		os/linux/bpf.zig:1271	compiles here	
+std.os.linux.BPF.AttachType.sk_lookup	tag		os/linux/bpf.zig:1272	compiles here	
+std.os.linux.BPF.AttachType.xdp	tag		os/linux/bpf.zig:1273	compiles here	
+std.os.linux.BPF.AttachType.sk_skb_verdict	tag		os/linux/bpf.zig:1274	compiles here	
+std.os.linux.BPF.AttachType.sk_reuseport_select	tag		os/linux/bpf.zig:1275	compiles here	
+std.os.linux.BPF.AttachType.sk_reuseport_select_or_migrate	tag		os/linux/bpf.zig:1276	compiles here	
+std.os.linux.BPF.AttachType.perf_event	tag		os/linux/bpf.zig:1277	compiles here	
+std.os.linux.BPF.AttachType.trace_kprobe_multi	tag		os/linux/bpf.zig:1278	compiles here	
+std.os.linux.BPF.AttachType.lsm_cgroup	tag		os/linux/bpf.zig:1279	compiles here	
+std.os.linux.BPF.AttachType.struct_ops	tag		os/linux/bpf.zig:1280	compiles here	
+std.os.linux.BPF.AttachType.netfilter	tag		os/linux/bpf.zig:1281	compiles here	
+std.os.linux.BPF.AttachType.tcx_ingress	tag		os/linux/bpf.zig:1282	compiles here	
+std.os.linux.BPF.AttachType.tcx_egress	tag		os/linux/bpf.zig:1283	compiles here	
+std.os.linux.BPF.AttachType.trace_uprobe_multi	tag		os/linux/bpf.zig:1284	compiles here	
+std.os.linux.BPF.AttachType.cgroup_unix_connect	tag		os/linux/bpf.zig:1285	compiles here	
+std.os.linux.BPF.AttachType.cgroup_unix_sendmsg	tag		os/linux/bpf.zig:1286	compiles here	
+std.os.linux.BPF.AttachType.cgroup_unix_recvmsg	tag		os/linux/bpf.zig:1287	compiles here	
+std.os.linux.BPF.AttachType.cgroup_unix_getpeername	tag		os/linux/bpf.zig:1288	compiles here	
+std.os.linux.BPF.AttachType.cgroup_unix_getsockname	tag		os/linux/bpf.zig:1289	compiles here	
+std.os.linux.BPF.AttachType.netkit_primary	tag		os/linux/bpf.zig:1290	compiles here	
+std.os.linux.BPF.AttachType.netkit_peer	tag		os/linux/bpf.zig:1291	compiles here	
+std.os.linux.BPF.AttachType.trace_kprobe_session	tag		os/linux/bpf.zig:1292	compiles here	
+std.os.linux.BPF.AttachType._	tag		os/linux/bpf.zig:1293	compiles here	
+std.os.linux.BPF.MapCreateAttr	struct	os.linux.bpf.MapCreateAttr	os/linux/bpf.zig:1298	verified	struct used by Cmd.map_create command
+std.os.linux.BPF.MapCreateAttr.map_type	field	u32	os/linux/bpf.zig:1300	verified	one of MapType
+std.os.linux.BPF.MapCreateAttr.key_size	field	u32	os/linux/bpf.zig:1303	verified	size of key in bytes
+std.os.linux.BPF.MapCreateAttr.value_size	field	u32	os/linux/bpf.zig:1306	verified	size of value in bytes
+std.os.linux.BPF.MapCreateAttr.max_entries	field	u32	os/linux/bpf.zig:1309	verified	max number of entries in a map
+std.os.linux.BPF.MapCreateAttr.map_flags	field	u32	os/linux/bpf.zig:1312	verified	.map_create related flags
+std.os.linux.BPF.MapCreateAttr.inner_map_fd	field	fd_t	os/linux/bpf.zig:1315	verified	fd pointing to the inner map
+std.os.linux.BPF.MapCreateAttr.numa_node	field	u32	os/linux/bpf.zig:1318	verified	numa node (effective only if MapCreateFlags.numa_node is set)
+std.os.linux.BPF.MapCreateAttr.map_name	field	[obj_name_len]u8	os/linux/bpf.zig:1319	verified	
+std.os.linux.BPF.MapCreateAttr.map_ifindex	field	u32	os/linux/bpf.zig:1322	verified	ifindex of netdev to create on
+std.os.linux.BPF.MapCreateAttr.btf_fd	field	fd_t	os/linux/bpf.zig:1325	verified	fd pointing to a BTF type data
+std.os.linux.BPF.MapCreateAttr.btf_key_type_id	field	u32	os/linux/bpf.zig:1328	verified	BTF type_id of the key
+std.os.linux.BPF.MapCreateAttr.bpf_value_type_id	field	u32	os/linux/bpf.zig:1331	verified	BTF type_id of the value
+std.os.linux.BPF.MapCreateAttr.btf_vmlinux_value_type_id	field	u32	os/linux/bpf.zig:1334	verified	BTF type_id of a kernel struct stored as the map value
+std.os.linux.BPF.MapElemAttr	struct	os.linux.bpf.MapElemAttr	os/linux/bpf.zig:1338	verified	struct used by Cmd.map_*_elem commands
+std.os.linux.BPF.MapElemAttr.map_fd	field	fd_t	os/linux/bpf.zig:1339	verified	
+std.os.linux.BPF.MapElemAttr.key	field	u64	os/linux/bpf.zig:1340	verified	
+std.os.linux.BPF.MapElemAttr.result	field	extern union { value: u64, next_key: u64, }	os/linux/bpf.zig:1341	verified	
+std.os.linux.BPF.MapElemAttr.result.value	field	u64	os/linux/bpf.zig:1342	unchecked here	
+std.os.linux.BPF.MapElemAttr.result.next_key	field	u64	os/linux/bpf.zig:1343	unchecked here	
+std.os.linux.BPF.MapElemAttr.flags	field	u64	os/linux/bpf.zig:1345	verified	
+std.os.linux.BPF.MapBatchAttr	struct	os.linux.bpf.MapBatchAttr	os/linux/bpf.zig:1349	verified	struct used by Cmd.map_*_batch commands
+std.os.linux.BPF.MapBatchAttr.in_batch	field	u64	os/linux/bpf.zig:1351	verified	start batch, NULL to start from beginning
+std.os.linux.BPF.MapBatchAttr.out_batch	field	u64	os/linux/bpf.zig:1354	verified	output: next start batch
+std.os.linux.BPF.MapBatchAttr.keys	field	u64	os/linux/bpf.zig:1355	verified	
+std.os.linux.BPF.MapBatchAttr.values	field	u64	os/linux/bpf.zig:1356	verified	
+std.os.linux.BPF.MapBatchAttr.count	field	u32	os/linux/bpf.zig:1361	verified	input/output: input: # of key/value elements output: # of filled elements
+std.os.linux.BPF.MapBatchAttr.map_fd	field	fd_t	os/linux/bpf.zig:1362	verified	
+std.os.linux.BPF.MapBatchAttr.elem_flags	field	u64	os/linux/bpf.zig:1363	verified	
+std.os.linux.BPF.MapBatchAttr.flags	field	u64	os/linux/bpf.zig:1364	verified	
+std.os.linux.BPF.ProgLoadAttr	struct	os.linux.bpf.ProgLoadAttr	os/linux/bpf.zig:1368	verified	struct used by Cmd.prog_load command
+std.os.linux.BPF.ProgLoadAttr.prog_type	field	u32	os/linux/bpf.zig:1370	verified	one of ProgType
+std.os.linux.BPF.ProgLoadAttr.insn_cnt	field	u32	os/linux/bpf.zig:1371	verified	
+std.os.linux.BPF.ProgLoadAttr.insns	field	u64	os/linux/bpf.zig:1372	verified	
+std.os.linux.BPF.ProgLoadAttr.license	field	u64	os/linux/bpf.zig:1373	verified	
+std.os.linux.BPF.ProgLoadAttr.log_level	field	u32	os/linux/bpf.zig:1376	verified	verbosity level of verifier
+std.os.linux.BPF.ProgLoadAttr.log_size	field	u32	os/linux/bpf.zig:1379	verified	size of user buffer
+std.os.linux.BPF.ProgLoadAttr.log_buf	field	u64	os/linux/bpf.zig:1382	verified	user supplied buffer
+std.os.linux.BPF.ProgLoadAttr.kern_version	field	u32	os/linux/bpf.zig:1385	verified	not used
+std.os.linux.BPF.ProgLoadAttr.prog_flags	field	u32	os/linux/bpf.zig:1386	verified	
+std.os.linux.BPF.ProgLoadAttr.prog_name	field	[obj_name_len]u8	os/linux/bpf.zig:1387	verified	
+std.os.linux.BPF.ProgLoadAttr.prog_ifindex	field	u32	os/linux/bpf.zig:1390	verified	ifindex of netdev to prep for.
+std.os.linux.BPF.ProgLoadAttr.expected_attach_type	field	u32	os/linux/bpf.zig:1395	verified	For some prog types expected attach type must be known at load time to verify attach type specific parts of prog (context accesses, allowed helpers, etc).
+std.os.linux.BPF.ProgLoadAttr.prog_btf_fd	field	fd_t	os/linux/bpf.zig:1398	verified	fd pointing to BTF type data
+std.os.linux.BPF.ProgLoadAttr.func_info_rec_size	field	u32	os/linux/bpf.zig:1401	verified	userspace bpf_func_info size
+std.os.linux.BPF.ProgLoadAttr.func_info	field	u64	os/linux/bpf.zig:1402	verified	
+std.os.linux.BPF.ProgLoadAttr.func_info_cnt	field	u32	os/linux/bpf.zig:1405	verified	number of bpf_func_info records
+std.os.linux.BPF.ProgLoadAttr.line_info_rec_size	field	u32	os/linux/bpf.zig:1408	verified	userspace bpf_line_info size
+std.os.linux.BPF.ProgLoadAttr.line_info	field	u64	os/linux/bpf.zig:1409	verified	
+std.os.linux.BPF.ProgLoadAttr.line_info_cnt	field	u32	os/linux/bpf.zig:1412	verified	number of bpf_line_info records
+std.os.linux.BPF.ProgLoadAttr.attact_btf_id	field	u32	os/linux/bpf.zig:1415	verified	in-kernel BTF type id to attach to
+std.os.linux.BPF.ProgLoadAttr.attach_prog_id	field	u32	os/linux/bpf.zig:1418	verified	0 to attach to vmlinux
+std.os.linux.BPF.ObjAttr	struct	os.linux.bpf.ObjAttr	os/linux/bpf.zig:1422	verified	struct used by Cmd.obj_* commands
+std.os.linux.BPF.ObjAttr.pathname	field	u64	os/linux/bpf.zig:1423	verified	
+std.os.linux.BPF.ObjAttr.bpf_fd	field	fd_t	os/linux/bpf.zig:1424	verified	
+std.os.linux.BPF.ObjAttr.file_flags	field	u32	os/linux/bpf.zig:1425	verified	
+std.os.linux.BPF.ProgAttachAttr	struct	os.linux.bpf.ProgAttachAttr	os/linux/bpf.zig:1429	verified	struct used by Cmd.prog_attach/detach commands
+std.os.linux.BPF.ProgAttachAttr.target_fd	field	fd_t	os/linux/bpf.zig:1431	verified	container object to attach to
+std.os.linux.BPF.ProgAttachAttr.attach_bpf_fd	field	fd_t	os/linux/bpf.zig:1434	verified	eBPF program to attach
+std.os.linux.BPF.ProgAttachAttr.attach_type	field	u32	os/linux/bpf.zig:1436	verified	
+std.os.linux.BPF.ProgAttachAttr.attach_flags	field	u32	os/linux/bpf.zig:1437	verified	
+std.os.linux.BPF.ProgAttachAttr.replace_bpf_fd	field	fd_t	os/linux/bpf.zig:1441	verified	previously attached eBPF program to replace if .replace is used
+std.os.linux.BPF.TestRunAttr	struct	os.linux.bpf.TestRunAttr	os/linux/bpf.zig:1445	verified	struct used by Cmd.prog_test_run command
+std.os.linux.BPF.TestRunAttr.prog_fd	field	fd_t	os/linux/bpf.zig:1446	verified	
+std.os.linux.BPF.TestRunAttr.retval	field	u32	os/linux/bpf.zig:1447	verified	
+std.os.linux.BPF.TestRunAttr.data_size_in	field	u32	os/linux/bpf.zig:1450	verified	input: len of data_in
+std.os.linux.BPF.TestRunAttr.data_size_out	field	u32	os/linux/bpf.zig:1453	verified	input/output: len of data_out.
+std.os.linux.BPF.TestRunAttr.data_in	field	u64	os/linux/bpf.zig:1454	verified	
+std.os.linux.BPF.TestRunAttr.data_out	field	u64	os/linux/bpf.zig:1455	verified	
+std.os.linux.BPF.TestRunAttr.repeat	field	u32	os/linux/bpf.zig:1456	verified	
+std.os.linux.BPF.TestRunAttr.duration	field	u32	os/linux/bpf.zig:1457	verified	
+std.os.linux.BPF.TestRunAttr.ctx_size_in	field	u32	os/linux/bpf.zig:1460	verified	input: len of ctx_in
+std.os.linux.BPF.TestRunAttr.ctx_size_out	field	u32	os/linux/bpf.zig:1463	verified	input/output: len of ctx_out.
+std.os.linux.BPF.TestRunAttr.ctx_in	field	u64	os/linux/bpf.zig:1464	verified	
+std.os.linux.BPF.TestRunAttr.ctx_out	field	u64	os/linux/bpf.zig:1465	verified	
+std.os.linux.BPF.GetIdAttr	struct	os.linux.bpf.GetIdAttr	os/linux/bpf.zig:1469	verified	struct used by Cmd.*_get_*_id commands
+std.os.linux.BPF.GetIdAttr.id	field	extern union { start_id: u32, prog_id: u32, map_id: u32, btf_id: u32, link_id: u32, }	os/linux/bpf.zig:1470	verified	
+std.os.linux.BPF.GetIdAttr.id.start_id	field	u32	os/linux/bpf.zig:1471	unchecked here	
+std.os.linux.BPF.GetIdAttr.id.prog_id	field	u32	os/linux/bpf.zig:1472	unchecked here	
+std.os.linux.BPF.GetIdAttr.id.map_id	field	u32	os/linux/bpf.zig:1473	unchecked here	
+std.os.linux.BPF.GetIdAttr.id.btf_id	field	u32	os/linux/bpf.zig:1474	unchecked here	
+std.os.linux.BPF.GetIdAttr.id.link_id	field	u32	os/linux/bpf.zig:1475	unchecked here	
+std.os.linux.BPF.GetIdAttr.next_id	field	u32	os/linux/bpf.zig:1477	verified	
+std.os.linux.BPF.GetIdAttr.open_flags	field	u32	os/linux/bpf.zig:1478	verified	
+std.os.linux.BPF.InfoAttr	struct	os.linux.bpf.InfoAttr	os/linux/bpf.zig:1482	verified	struct used by Cmd.obj_get_info_by_fd command
+std.os.linux.BPF.InfoAttr.bpf_fd	field	fd_t	os/linux/bpf.zig:1483	verified	
+std.os.linux.BPF.InfoAttr.info_len	field	u32	os/linux/bpf.zig:1484	verified	
+std.os.linux.BPF.InfoAttr.info	field	u64	os/linux/bpf.zig:1485	verified	
+std.os.linux.BPF.QueryAttr	struct	os.linux.bpf.QueryAttr	os/linux/bpf.zig:1489	verified	struct used by Cmd.prog_query command
+std.os.linux.BPF.QueryAttr.target_fd	field	fd_t	os/linux/bpf.zig:1491	verified	container object to query
+std.os.linux.BPF.QueryAttr.attach_type	field	u32	os/linux/bpf.zig:1492	verified	
+std.os.linux.BPF.QueryAttr.query_flags	field	u32	os/linux/bpf.zig:1493	verified	
+std.os.linux.BPF.QueryAttr.attach_flags	field	u32	os/linux/bpf.zig:1494	verified	
+std.os.linux.BPF.QueryAttr.prog_ids	field	u64	os/linux/bpf.zig:1495	verified	
+std.os.linux.BPF.QueryAttr.prog_cnt	field	u32	os/linux/bpf.zig:1496	verified	
+std.os.linux.BPF.RawTracepointAttr	struct	os.linux.bpf.RawTracepointAttr	os/linux/bpf.zig:1500	verified	struct used by Cmd.raw_tracepoint_open command
+std.os.linux.BPF.RawTracepointAttr.name	field	u64	os/linux/bpf.zig:1501	verified	
+std.os.linux.BPF.RawTracepointAttr.prog_fd	field	fd_t	os/linux/bpf.zig:1502	verified	
+std.os.linux.BPF.BtfLoadAttr	struct	os.linux.bpf.BtfLoadAttr	os/linux/bpf.zig:1506	verified	struct used by Cmd.btf_load command
+std.os.linux.BPF.BtfLoadAttr.btf	field	u64	os/linux/bpf.zig:1507	verified	
+std.os.linux.BPF.BtfLoadAttr.btf_log_buf	field	u64	os/linux/bpf.zig:1508	verified	
+std.os.linux.BPF.BtfLoadAttr.btf_size	field	u32	os/linux/bpf.zig:1509	verified	
+std.os.linux.BPF.BtfLoadAttr.btf_log_size	field	u32	os/linux/bpf.zig:1510	verified	
+std.os.linux.BPF.BtfLoadAttr.btf_log_level	field	u32	os/linux/bpf.zig:1511	verified	
+std.os.linux.BPF.TaskFdQueryAttr	struct	os.linux.bpf.TaskFdQueryAttr	os/linux/bpf.zig:1515	verified	struct used by Cmd.task_fd_query
+std.os.linux.BPF.TaskFdQueryAttr.pid	field	pid_t	os/linux/bpf.zig:1517	verified	input: pid
+std.os.linux.BPF.TaskFdQueryAttr.fd	field	fd_t	os/linux/bpf.zig:1520	verified	input: fd
+std.os.linux.BPF.TaskFdQueryAttr.flags	field	u32	os/linux/bpf.zig:1523	verified	input: flags
+std.os.linux.BPF.TaskFdQueryAttr.buf_len	field	u32	os/linux/bpf.zig:1526	verified	input/output: buf len
+std.os.linux.BPF.TaskFdQueryAttr.buf	field	u64	os/linux/bpf.zig:1532	verified	input/output: tp_name for tracepoint symbol for kprobe filename for uprobe
+std.os.linux.BPF.TaskFdQueryAttr.prog_id	field	u32	os/linux/bpf.zig:1535	verified	output: prod_id
+std.os.linux.BPF.TaskFdQueryAttr.fd_type	field	u32	os/linux/bpf.zig:1538	verified	output: BPF_FD_TYPE
+std.os.linux.BPF.TaskFdQueryAttr.probe_offset	field	u64	os/linux/bpf.zig:1541	verified	output: probe_offset
+std.os.linux.BPF.TaskFdQueryAttr.probe_addr	field	u64	os/linux/bpf.zig:1544	verified	output: probe_addr
+std.os.linux.BPF.LinkCreateAttr	struct	os.linux.bpf.LinkCreateAttr	os/linux/bpf.zig:1548	verified	struct used by Cmd.link_create command
+std.os.linux.BPF.LinkCreateAttr.prog_fd	field	fd_t	os/linux/bpf.zig:1550	verified	eBPF program to attach
+std.os.linux.BPF.LinkCreateAttr.target_fd	field	fd_t	os/linux/bpf.zig:1553	verified	object to attach to
+std.os.linux.BPF.LinkCreateAttr.attach_type	field	u32	os/linux/bpf.zig:1554	verified	
+std.os.linux.BPF.LinkCreateAttr.flags	field	u32	os/linux/bpf.zig:1557	verified	extra flags
+std.os.linux.BPF.LinkUpdateAttr	struct	os.linux.bpf.LinkUpdateAttr	os/linux/bpf.zig:1561	verified	struct used by Cmd.link_update command
+std.os.linux.BPF.LinkUpdateAttr.link_fd	field	fd_t	os/linux/bpf.zig:1562	verified	
+std.os.linux.BPF.LinkUpdateAttr.new_prog_fd	field	fd_t	os/linux/bpf.zig:1565	verified	new program to update link with
+std.os.linux.BPF.LinkUpdateAttr.flags	field	u32	os/linux/bpf.zig:1568	verified	extra flags
+std.os.linux.BPF.LinkUpdateAttr.old_prog_fd	field	fd_t	os/linux/bpf.zig:1572	verified	expected link's program fd, it is specified only if BPF_F_REPLACE is set in flags
+std.os.linux.BPF.EnableStatsAttr	struct	os.linux.bpf.EnableStatsAttr	os/linux/bpf.zig:1576	verified	struct used by Cmd.enable_stats command
+std.os.linux.BPF.EnableStatsAttr.type	field	u32	os/linux/bpf.zig:1577	compiles here	
+std.os.linux.BPF.IterCreateAttr	struct	os.linux.bpf.IterCreateAttr	os/linux/bpf.zig:1581	verified	struct used by Cmd.iter_create command
+std.os.linux.BPF.IterCreateAttr.link_fd	field	fd_t	os/linux/bpf.zig:1582	verified	
+std.os.linux.BPF.IterCreateAttr.flags	field	u32	os/linux/bpf.zig:1583	verified	
+std.os.linux.BPF.Attr	union	os.linux.bpf.Attr	os/linux/bpf.zig:1587	verified	Mega struct that is passed to the bpf() syscall
+std.os.linux.BPF.Attr.map_create	field	MapCreateAttr	os/linux/bpf.zig:1588	verified	
+std.os.linux.BPF.Attr.map_elem	field	MapElemAttr	os/linux/bpf.zig:1589	verified	
+std.os.linux.BPF.Attr.map_batch	field	MapBatchAttr	os/linux/bpf.zig:1590	verified	
+std.os.linux.BPF.Attr.prog_load	field	ProgLoadAttr	os/linux/bpf.zig:1591	verified	
+std.os.linux.BPF.Attr.obj	field	ObjAttr	os/linux/bpf.zig:1592	verified	
+std.os.linux.BPF.Attr.prog_attach	field	ProgAttachAttr	os/linux/bpf.zig:1593	verified	
+std.os.linux.BPF.Attr.test_run	field	TestRunAttr	os/linux/bpf.zig:1594	verified	
+std.os.linux.BPF.Attr.get_id	field	GetIdAttr	os/linux/bpf.zig:1595	verified	
+std.os.linux.BPF.Attr.info	field	InfoAttr	os/linux/bpf.zig:1596	verified	
+std.os.linux.BPF.Attr.query	field	QueryAttr	os/linux/bpf.zig:1597	verified	
+std.os.linux.BPF.Attr.raw_tracepoint	field	RawTracepointAttr	os/linux/bpf.zig:1598	verified	
+std.os.linux.BPF.Attr.btf_load	field	BtfLoadAttr	os/linux/bpf.zig:1599	verified	
+std.os.linux.BPF.Attr.task_fd_query	field	TaskFdQueryAttr	os/linux/bpf.zig:1600	verified	
+std.os.linux.BPF.Attr.link_create	field	LinkCreateAttr	os/linux/bpf.zig:1601	verified	
+std.os.linux.BPF.Attr.link_update	field	LinkUpdateAttr	os/linux/bpf.zig:1602	verified	
+std.os.linux.BPF.Attr.enable_stats	field	EnableStatsAttr	os/linux/bpf.zig:1603	verified	
+std.os.linux.BPF.Attr.iter_create	field	IterCreateAttr	os/linux/bpf.zig:1604	verified	
+std.os.linux.BPF.Log	struct	os.linux.bpf.Log	os/linux/bpf.zig:1607	verified	
+std.os.linux.BPF.Log.level	field	u32	os/linux/bpf.zig:1608	verified	
+std.os.linux.BPF.Log.buf	field	[]u8	os/linux/bpf.zig:1609	verified	
+std.os.linux.BPF.map_create	fn	fn map_create(map_type: MapType, key_size: u32, value_size: u32, max_entries: u32) !fd_t	os/linux/bpf.zig:1612	verified	
+std.os.linux.BPF.map_lookup_elem	fn	fn map_lookup_elem(fd: fd_t, key: []const u8, value: []u8) !void	os/linux/bpf.zig:1637	verified	
+std.os.linux.BPF.map_update_elem	fn	fn map_update_elem(fd: fd_t, key: []const u8, value: []const u8, flags: u64) !void	os/linux/bpf.zig:1658	verified	
+std.os.linux.BPF.map_delete_elem	fn	fn map_delete_elem(fd: fd_t, key: []const u8) !void	os/linux/bpf.zig:1681	verified	
+std.os.linux.BPF.map_get_next_key	fn	fn map_get_next_key(fd: fd_t, key: []const u8, next_key: []u8) !bool	os/linux/bpf.zig:1701	verified	
+std.os.linux.BPF.prog_load	fn	fn prog_load( prog_type: ProgType, insns: []const Insn, log: ?*Log, license: []const u8, kern_version: u32, flags: u32, ) !fd_t	os/linux/bpf.zig:1760	verified	
+std.os.linux.BPF.EnableStatsAttr.@"type"	resolved	u32		verified	

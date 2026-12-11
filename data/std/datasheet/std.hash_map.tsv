@@ -1,0 +1,89 @@
+path	kind	signature	source	status	summary
+std.hash_map	ns	hash_map	std.zig:86	verified	
+std.hash_map.getAutoHashFn	fn	fn getAutoHashFn(comptime K: type, comptime Context: type) (fn (Context, K) u64)	hash_map.zig:11	verified	
+std.hash_map.getAutoEqlFn	fn	fn getAutoEqlFn(comptime K: type, comptime Context: type) (fn (Context, K, K) bool)	hash_map.zig:37	verified	
+std.hash_map.AutoHashMap	fn	fn AutoHashMap(comptime K: type, comptime V: type) type	hash_map.zig:46	verified	
+std.hash_map.AutoHashMapUnmanaged	fn	fn AutoHashMapUnmanaged(comptime K: type, comptime V: type) type	hash_map.zig:50	verified	
+std.hash_map.AutoContext	fn	fn AutoContext(comptime K: type) type	hash_map.zig:54	verified	
+std.hash_map.AutoContext()	struct		hash_map.zig:55	unchecked here	
+std.hash_map.AutoContext().hash	const	getAutoHashFn(K, @This())	hash_map.zig:56	unchecked here	
+std.hash_map.AutoContext().eql	const	getAutoEqlFn(K, @This())	hash_map.zig:57	unchecked here	
+std.hash_map.StringHashMap	fn	fn StringHashMap(comptime V: type) type	hash_map.zig:64	verified	Builtin hashmap for strings as keys.
+std.hash_map.StringHashMapUnmanaged	fn	fn StringHashMapUnmanaged(comptime V: type) type	hash_map.zig:70	verified	Key memory is managed by the caller.
+std.hash_map.StringContext	struct	hash_map.StringContext	hash_map.zig:74	verified	
+std.hash_map.StringContext.hash	fn	fn hash(self: @This(), s: []const u8) u64	hash_map.zig:75	verified	
+std.hash_map.StringContext.eql	fn	fn eql(self: @This(), a: []const u8, b: []const u8) bool	hash_map.zig:79	verified	
+std.hash_map.eqlString	fn	fn eqlString(a: []const u8, b: []const u8) bool	hash_map.zig:85	verified	
+std.hash_map.hashString	fn	fn hashString(s: []const u8) u64	hash_map.zig:89	verified	
+std.hash_map.StringIndexContext	struct	hash_map.StringIndexContext	hash_map.zig:93	verified	
+std.hash_map.StringIndexContext.bytes	field	*const std.ArrayList(u8)	hash_map.zig:94	verified	
+std.hash_map.StringIndexContext.eql	fn	fn eql(_: @This(), a: u32, b: u32) bool	hash_map.zig:96	verified	
+std.hash_map.StringIndexContext.hash	fn	fn hash(ctx: @This(), key: u32) u64	hash_map.zig:100	verified	
+std.hash_map.StringIndexAdapter	struct	hash_map.StringIndexAdapter	hash_map.zig:105	verified	
+std.hash_map.StringIndexAdapter.bytes	field	*const std.ArrayList(u8)	hash_map.zig:106	verified	
+std.hash_map.StringIndexAdapter.eql	fn	fn eql(ctx: @This(), a: []const u8, b: u32) bool	hash_map.zig:108	verified	
+std.hash_map.StringIndexAdapter.hash	fn	fn hash(_: @This(), adapted_key: []const u8) u64	hash_map.zig:112	verified	
+std.hash_map.default_max_load_percentage	const	80	hash_map.zig:118	verified	
+std.hash_map.HashMap	fn	fn HashMap( comptime K: type, comptime V: type, comptime Context: type, comptime max_load_percentage: u64, ) type	hash_map.zig:135	verified	General purpose hash table.
+std.hash_map.HashMap()	struct		hash_map.zig:141	unchecked here	
+std.hash_map.HashMap().unmanaged	field	Unmanaged	hash_map.zig:142	unchecked here	
+std.hash_map.HashMap().allocator	field	Allocator	hash_map.zig:143	unchecked here	
+std.hash_map.HashMap().ctx	field	Context	hash_map.zig:144	unchecked here	
+std.hash_map.HashMap().Unmanaged	const	HashMapUnmanaged(K, V, Context, max_load_percentage)	hash_map.zig:147	unchecked here	The type of the unmanaged hash map underlying this wrapper
+std.hash_map.HashMap().Entry	alias	= std.hash_map.Custom().Entry	hash_map.zig:149	unchecked here	An entry, containing pointers to a key and value stored in the map
+std.hash_map.HashMap().KV	alias	= std.hash_map.Custom().KV	hash_map.zig:151	unchecked here	A copy of a key and value which are no longer in the map
+std.hash_map.HashMap().Hash	alias	= std.hash_map.Custom().Hash	hash_map.zig:153	unchecked here	The integer type that is the result of hashing
+std.hash_map.HashMap().Iterator	alias	= std.hash_map.Custom().Iterator	hash_map.zig:155	unchecked here	The iterator type returned by iterator()
+std.hash_map.HashMap().KeyIterator	alias	= std.hash_map.Custom().KeyIterator	hash_map.zig:157	unchecked here	
+std.hash_map.HashMap().ValueIterator	alias	= std.hash_map.Custom().ValueIterator	hash_map.zig:158	unchecked here	
+std.hash_map.HashMap().Size	alias	= std.hash_map.Custom().Size	hash_map.zig:161	unchecked here	The integer type used to store the size of the map
+std.hash_map.HashMap().GetOrPutResult	alias	= std.hash_map.Custom().GetOrPutResult	hash_map.zig:163	unchecked here	The type returned from getOrPut and variants
+std.hash_map.HashMap().init	fn	fn init(allocator: Allocator) Self	hash_map.zig:170	unchecked here	Create a managed hash map with an empty context.
+std.hash_map.HashMap().initContext	fn	fn initContext(allocator: Allocator, ctx: Context) Self	hash_map.zig:182	unchecked here	Create a managed hash map with a context
+std.hash_map.HashMap().lockPointers	fn	fn lockPointers(self: *Self) void	hash_map.zig:199	unchecked here	Puts the hash map into a state where any method call that would cause an existing key or value pointer to become invalidated will instead trigger an assertion.
+std.hash_map.HashMap().unlockPointers	fn	fn unlockPointers(self: *Self) void	hash_map.zig:204	unchecked here	Undoes one call to `lockPointers`.
+std.hash_map.HashMap().deinit	fn	fn deinit(self: *Self) void	hash_map.zig:212	unchecked here	Release the backing array and invalidate this map.
+std.hash_map.HashMap().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	hash_map.zig:221	unchecked here	Empty the map, but keep the backing allocation for future use.
+std.hash_map.HashMap().clearAndFree	fn	fn clearAndFree(self: *Self) void	hash_map.zig:229	unchecked here	Empty the map and release the backing allocation.
+std.hash_map.HashMap().count	fn	fn count(self: Self) Size	hash_map.zig:234	unchecked here	Return the number of items in the map.
+std.hash_map.HashMap().iterator	fn	fn iterator(self: *const Self) Iterator	hash_map.zig:240	unchecked here	Create an iterator over the entries in the map.
+std.hash_map.HashMap().keyIterator	fn	fn keyIterator(self: Self) KeyIterator	hash_map.zig:246	unchecked here	Create an iterator over the keys in the map.
+std.hash_map.HashMap().valueIterator	fn	fn valueIterator(self: Self) ValueIterator	hash_map.zig:252	unchecked here	Create an iterator over the values in the map.
+std.hash_map.HashMap().getOrPut	fn	fn getOrPut(self: *Self, key: K) Allocator.Error!GetOrPutResult	hash_map.zig:262	unchecked here	If key exists this function cannot fail.
+std.hash_map.HashMap().getOrPutAdapted	fn	fn getOrPutAdapted(self: *Self, key: anytype, ctx: anytype) Allocator.Error!GetOrPutResult	hash_map.zig:272	unchecked here	If key exists this function cannot fail.
+std.hash_map.HashMap().getOrPutAssumeCapacity	fn	fn getOrPutAssumeCapacity(self: *Self, key: K) GetOrPutResult	hash_map.zig:283	unchecked here	If there is an existing item with `key`, then the result's `Entry` pointers point to it, and found_existing is true.
+std.hash_map.HashMap().getOrPutAssumeCapacityAdapted	fn	fn getOrPutAssumeCapacityAdapted(self: *Self, key: anytype, ctx: anytype) GetOrPutResult	hash_map.zig:294	unchecked here	If there is an existing item with `key`, then the result's `Entry` pointers point to it, and found_existing is true.
+std.hash_map.HashMap().getOrPutValue	fn	fn getOrPutValue(self: *Self, key: K, value: V) Allocator.Error!Entry	hash_map.zig:298	unchecked here	
+std.hash_map.HashMap().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, expected_count: Size) Allocator.Error!void	hash_map.zig:304	unchecked here	Increases capacity, guaranteeing that insertions up until the `expected_count` will not cause an allocation, and therefore cannot fail.
+std.hash_map.HashMap().ensureUnusedCapacity	fn	fn ensureUnusedCapacity(self: *Self, additional_count: Size) Allocator.Error!void	hash_map.zig:311	unchecked here	Increases capacity, guaranteeing that insertions up until `additional_count` **more** items will not cause an allocation, and therefore cannot fail.
+std.hash_map.HashMap().capacity	fn	fn capacity(self: Self) Size	hash_map.zig:317	unchecked here	Returns the number of total elements which may be present before it is no longer guaranteed that no allocations will be performed.
+std.hash_map.HashMap().put	fn	fn put(self: *Self, key: K, value: V) Allocator.Error!void	hash_map.zig:323	unchecked here	Clobbers any existing data.
+std.hash_map.HashMap().putNoClobber	fn	fn putNoClobber(self: *Self, key: K, value: V) Allocator.Error!void	hash_map.zig:329	unchecked here	Inserts a key-value pair into the hash map, asserting that no previous entry with the same key is already present
+std.hash_map.HashMap().putAssumeCapacity	fn	fn putAssumeCapacity(self: *Self, key: K, value: V) void	hash_map.zig:336	unchecked here	Asserts there is enough capacity to store the new key-value pair.
+std.hash_map.HashMap().putAssumeCapacityNoClobber	fn	fn putAssumeCapacityNoClobber(self: *Self, key: K, value: V) void	hash_map.zig:343	unchecked here	Asserts there is enough capacity to store the new key-value pair.
+std.hash_map.HashMap().fetchPut	fn	fn fetchPut(self: *Self, key: K, value: V) Allocator.Error!?KV	hash_map.zig:348	unchecked here	Inserts a new `Entry` into the hash map, returning the previous one, if any.
+std.hash_map.HashMap().fetchPutAssumeCapacity	fn	fn fetchPutAssumeCapacity(self: *Self, key: K, value: V) ?KV	hash_map.zig:354	unchecked here	Inserts a new `Entry` into the hash map, returning the previous one, if any.
+std.hash_map.HashMap().fetchRemove	fn	fn fetchRemove(self: *Self, key: K) ?KV	hash_map.zig:359	unchecked here	Removes a value from the map and returns the removed kv pair.
+std.hash_map.HashMap().fetchRemoveAdapted	fn	fn fetchRemoveAdapted(self: *Self, key: anytype, ctx: anytype) ?KV	hash_map.zig:363	unchecked here	
+std.hash_map.HashMap().get	fn	fn get(self: Self, key: K) ?V	hash_map.zig:368	unchecked here	Finds the value associated with a key in the map
+std.hash_map.HashMap().getAdapted	fn	fn getAdapted(self: Self, key: anytype, ctx: anytype) ?V	hash_map.zig:371	unchecked here	
+std.hash_map.HashMap().getPtr	fn	fn getPtr(self: Self, key: K) ?*V	hash_map.zig:375	unchecked here	
+std.hash_map.HashMap().getPtrAdapted	fn	fn getPtrAdapted(self: Self, key: anytype, ctx: anytype) ?*V	hash_map.zig:378	unchecked here	
+std.hash_map.HashMap().getKey	fn	fn getKey(self: Self, key: K) ?K	hash_map.zig:383	unchecked here	Finds the actual key associated with an adapted key in the map
+std.hash_map.HashMap().getKeyAdapted	fn	fn getKeyAdapted(self: Self, key: anytype, ctx: anytype) ?K	hash_map.zig:386	unchecked here	
+std.hash_map.HashMap().getKeyPtr	fn	fn getKeyPtr(self: Self, key: K) ?*K	hash_map.zig:390	unchecked here	
+std.hash_map.HashMap().getKeyPtrAdapted	fn	fn getKeyPtrAdapted(self: Self, key: anytype, ctx: anytype) ?*K	hash_map.zig:393	unchecked here	
+std.hash_map.HashMap().getEntry	fn	fn getEntry(self: Self, key: K) ?Entry	hash_map.zig:398	unchecked here	Finds the key and value associated with a key in the map
+std.hash_map.HashMap().getEntryAdapted	fn	fn getEntryAdapted(self: Self, key: anytype, ctx: anytype) ?Entry	hash_map.zig:402	unchecked here	
+std.hash_map.HashMap().contains	fn	fn contains(self: Self, key: K) bool	hash_map.zig:407	unchecked here	Check if the map contains a key
+std.hash_map.HashMap().containsAdapted	fn	fn containsAdapted(self: Self, key: anytype, ctx: anytype) bool	hash_map.zig:411	unchecked here	
+std.hash_map.HashMap().remove	fn	fn remove(self: *Self, key: K) bool	hash_map.zig:421	unchecked here	If there is an `Entry` with a matching key, it is deleted from the hash map, and this function returns true.
+std.hash_map.HashMap().removeAdapted	fn	fn removeAdapted(self: *Self, key: anytype, ctx: anytype) bool	hash_map.zig:427	unchecked here	TODO: answer the question in these doc comments, does this increase the unused capacity by one?
+std.hash_map.HashMap().removeByPtr	fn	fn removeByPtr(self: *Self, key_ptr: *const K) void	hash_map.zig:437	unchecked here	Delete the entry with key pointed to by key_ptr from the hash map.
+std.hash_map.HashMap().clone	fn	fn clone(self: Self) Allocator.Error!Self	hash_map.zig:442	unchecked here	Creates a copy of this map, using the same allocator
+std.hash_map.HashMap().cloneWithAllocator	fn	fn cloneWithAllocator(self: Self, new_allocator: Allocator) Allocator.Error!Self	hash_map.zig:448	unchecked here	Creates a copy of this map, using a specified allocator
+std.hash_map.HashMap().cloneWithContext	fn	fn cloneWithContext(self: Self, new_ctx: anytype) Allocator.Error!HashMap(K, V, @TypeOf(new_ctx), max_load_percentage)	hash_map.zig:454	unchecked here	Creates a copy of this map, using a specified context
+std.hash_map.HashMap().cloneWithAllocatorAndContext	fn	fn cloneWithAllocatorAndContext( self: Self, new_allocator: Allocator, new_ctx: anytype, ) Allocator.Error!HashMap(K, V, @TypeOf(new_ctx), max_load_percentage)	hash_map.zig:460	unchecked here	Creates a copy of this map, using a specified allocator and context.
+std.hash_map.HashMap().move	fn	fn move(self: *Self) Self	hash_map.zig:471	unchecked here	Set the map to an empty state, making deinitialization a no-op, and returning a copy of the original.
+std.hash_map.HashMap().rehash	fn	fn rehash(self: *Self) void	hash_map.zig:489	unchecked here	Rehash the map, in-place.
+std.hash_map.HashMapUnmanaged	alias	= std.hash_map.Custom	hash_map.zig:506	verified	A HashMap based on open addressing and linear probing.

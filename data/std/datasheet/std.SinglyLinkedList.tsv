@@ -1,0 +1,14 @@
+path	kind	signature	source	status	summary
+std.SinglyLinkedList	ns	SinglyLinkedList	std.zig:28	verified	A singly-linked list is headed by a single forward pointer.
+std.SinglyLinkedList.first	field	?*Node	SinglyLinkedList.zig:20	verified	
+std.SinglyLinkedList.Node	struct	SinglyLinkedList.Node	SinglyLinkedList.zig:25	verified	This struct contains only a next pointer and not any data payload.
+std.SinglyLinkedList.Node.next	field	?*Node	SinglyLinkedList.zig:26	verified	
+std.SinglyLinkedList.Node.insertAfter	fn	fn insertAfter(node: *Node, new_node: *Node) void	SinglyLinkedList.zig:28	verified	
+std.SinglyLinkedList.Node.removeNext	fn	fn removeNext(node: *Node) ?*Node	SinglyLinkedList.zig:34	verified	Remove the node after the one provided, returning it.
+std.SinglyLinkedList.Node.findLast	fn	fn findLast(node: *Node) *Node	SinglyLinkedList.zig:45	verified	Iterate over the singly-linked list from this node, until the final node is found.
+std.SinglyLinkedList.Node.countChildren	fn	fn countChildren(node: *const Node) usize	SinglyLinkedList.zig:57	verified	Iterate over each next node, returning the count of all nodes except the starting one.
+std.SinglyLinkedList.Node.reverse	fn	fn reverse(indirect: *?*Node) void	SinglyLinkedList.zig:70	verified	Reverse the list starting from this node in-place.
+std.SinglyLinkedList.prepend	fn	fn prepend(list: *SinglyLinkedList, new_node: *Node) void	SinglyLinkedList.zig:83	verified	
+std.SinglyLinkedList.remove	fn	fn remove(list: *SinglyLinkedList, node: *const Node) void	SinglyLinkedList.zig:90	verified	Remove `node` from the list.
+std.SinglyLinkedList.popFirst	fn	fn popFirst(list: *SinglyLinkedList) ?*Node	SinglyLinkedList.zig:103	verified	Remove and return the first node in the list.
+std.SinglyLinkedList.len	fn	fn len(list: SinglyLinkedList) usize	SinglyLinkedList.zig:113	verified	Iterate over all nodes, returning the count.

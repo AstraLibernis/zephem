@@ -1,0 +1,114 @@
+path	kind	signature	source	status	summary
+std.tar	ns	tar	std.zig:104	verified	Tar archive is single ordinary file which can contain many files (or directories, symlinks, ...).
+std.tar.Writer	ns	tar.Writer	tar.zig:24	verified	
+std.tar.Writer.Options	struct	tar.Writer.Options	tar/Writer.zig:12	verified	Options for writing file/dir/link.
+std.tar.Writer.Options.mode	field	u32	tar/Writer.zig:14	verified	File system permission mode.
+std.tar.Writer.Options.mtime	field	u64	tar/Writer.zig:16	verified	File system modification time.
+std.tar.Writer.underlying_writer	field	*Io.Writer	tar/Writer.zig:19	verified	
+std.tar.Writer.prefix	field	[]const u8	tar/Writer.zig:21	verified	Assumed to use `/` for any path separators.
+std.tar.Writer.setRoot	fn	fn setRoot(w: *Writer, root: []const u8) Error!void	tar/Writer.zig:31	verified	Sets prefix for all other write* method paths.
+std.tar.Writer.writeDir	fn	fn writeDir(w: *Writer, sub_path: []const u8, options: Options) Error!void	tar/Writer.zig:38	verified	
+std.tar.Writer.WriteFileError	const	error{AccessDenied,Canceled,EndOfStream,NameTooLong,OctalOverflow,PermissionDenied,ReadFailed,Streaming,SystemResources,Unexpected,Unimplemented,WriteFailed}	tar/Writer.zig:42	verified	
+std.tar.Writer.writeFileTimestamp	fn	fn writeFileTimestamp( w: *Writer, sub_path: []const u8, file_reader: *Io.File.Reader, mtime: Io.Timestamp, ) WriteFileError!void	tar/Writer.zig:44	verified	
+std.tar.Writer.writeFile	fn	fn writeFile( w: *Writer, sub_path: []const u8, file_reader: *Io.File.Reader, mtime: u64, ) WriteFileError!void	tar/Writer.zig:54	verified	
+std.tar.Writer.WriteFileStreamError	const	error{EndOfStream,NameTooLong,OctalOverflow,ReadFailed,WriteFailed}	tar/Writer.zig:77	verified	
+std.tar.Writer.writeFileStream	fn	fn writeFileStream( w: *Writer, sub_path: []const u8, size: u64, reader: *Io.Reader, options: Options, ) WriteFileStreamError!void	tar/Writer.zig:81	verified	Writes file reading file content from `reader`.
+std.tar.Writer.writeFileBytes	fn	fn writeFileBytes( w: *Writer, sub_path: []const u8, content: []const u8, options: Options, ) Error!void	tar/Writer.zig:95	verified	Writes file using bytes buffer `content` for size and file content.
+std.tar.Writer.writeLink	fn	fn writeLink(w: *Writer, sub_path: []const u8, link_name: []const u8, options: Options) Error!void	tar/Writer.zig:107	verified	
+std.tar.Writer.finishPedantically	fn	fn finishPedantically(w: *Writer) Io.Writer.Error!void	tar/Writer.zig:179	verified	According to the specification, tar should finish with two zero blocks, but "reasonable system must not assume that such a block exists when reading an archive".
+std.tar.Writer.Header	struct	tar.Writer.Header	tar/Writer.zig:186	verified	A struct that is exactly 512 bytes and matches tar file format.
+std.tar.Writer.Header.name	field	[100]u8	tar/Writer.zig:196	verified	
+std.tar.Writer.Header.mode	field	[7:0]u8	tar/Writer.zig:197	verified	
+std.tar.Writer.Header.uid	field	[7:0]u8	tar/Writer.zig:198	verified	
+std.tar.Writer.Header.gid	field	[7:0]u8	tar/Writer.zig:199	verified	
+std.tar.Writer.Header.size	field	[11:0]u8	tar/Writer.zig:200	verified	
+std.tar.Writer.Header.mtime	field	[11:0]u8	tar/Writer.zig:201	verified	
+std.tar.Writer.Header.checksum	field	[7:0]u8	tar/Writer.zig:202	verified	
+std.tar.Writer.Header.typeflag	field	FileType	tar/Writer.zig:203	verified	
+std.tar.Writer.Header.linkname	field	[100]u8	tar/Writer.zig:204	verified	
+std.tar.Writer.Header.magic	field	[6]u8	tar/Writer.zig:205	verified	
+std.tar.Writer.Header.version	field	[2]u8	tar/Writer.zig:206	verified	
+std.tar.Writer.Header.uname	field	[32]u8	tar/Writer.zig:207	verified	
+std.tar.Writer.Header.gname	field	[32]u8	tar/Writer.zig:208	verified	
+std.tar.Writer.Header.devmajor	field	[7:0]u8	tar/Writer.zig:209	verified	
+std.tar.Writer.Header.devminor	field	[7:0]u8	tar/Writer.zig:210	verified	
+std.tar.Writer.Header.prefix	field	[155]u8	tar/Writer.zig:211	verified	
+std.tar.Writer.Header.pad	field	[12]u8	tar/Writer.zig:212	verified	
+std.tar.Writer.Header.FileType	enum	tar.Writer.Header.FileType	tar/Writer.zig:214	verified	
+std.tar.Writer.Header.FileType.regular	tag	'0'	tar/Writer.zig:215	compiles here	
+std.tar.Writer.Header.FileType.symbolic_link	tag	'2'	tar/Writer.zig:216	compiles here	
+std.tar.Writer.Header.FileType.directory	tag	'5'	tar/Writer.zig:217	compiles here	
+std.tar.Writer.Header.FileType.gnu_long_name	tag	'L'	tar/Writer.zig:218	compiles here	
+std.tar.Writer.Header.FileType.gnu_long_link	tag	'K'	tar/Writer.zig:219	compiles here	
+std.tar.Writer.Header.init	fn	fn init(typeflag: FileType) Header	tar/Writer.zig:229	verified	
+std.tar.Writer.Header.setSize	fn	fn setSize(w: *Header, size: u64) error{OctalOverflow}!void	tar/Writer.zig:241	verified	
+std.tar.Writer.Header.setMode	fn	fn setMode(w: *Header, mode: u32) error{OctalOverflow}!void	tar/Writer.zig:257	verified	
+std.tar.Writer.Header.setMtime	fn	fn setMtime(w: *Header, mtime: u64) error{OctalOverflow}!void	tar/Writer.zig:262	verified	
+std.tar.Writer.Header.updateChecksum	fn	fn updateChecksum(w: *Header) !void	tar/Writer.zig:266	verified	
+std.tar.Writer.Header.write	fn	fn write(h: *Header, bw: *Io.Writer) error{ OctalOverflow, WriteFailed }!void	tar/Writer.zig:273	verified	
+std.tar.Writer.Header.setLinkname	fn	fn setLinkname(w: *Header, link: []const u8) !void	tar/Writer.zig:278	verified	
+std.tar.Writer.Header.setPath	fn	fn setPath(w: *Header, prefix: []const u8, sub_path: []const u8) !void	tar/Writer.zig:283	verified	
+std.tar.Diagnostics	struct	tar.Diagnostics	tar.zig:30	verified	Provide this to receive detailed error messages.
+std.tar.Diagnostics.allocator	field	std.mem.Allocator	tar.zig:31	verified	
+std.tar.Diagnostics.errors	field	std.ArrayList(Error)	tar.zig:32	verified	
+std.tar.Diagnostics.entries	field	usize	tar.zig:34	verified	
+std.tar.Diagnostics.root_dir	field	[]const u8	tar.zig:35	verified	
+std.tar.Diagnostics.Error	union	tar.Diagnostics.Error	tar.zig:37	verified	
+std.tar.Diagnostics.Error.unable_to_create_sym_link	field	struct { code: anyerror, file_name: []const u8, link_name: []const u8, }	tar.zig:38	verified	
+std.tar.Diagnostics.Error.unable_to_create_sym_link.code	field	anyerror	tar.zig:39	unchecked here	
+std.tar.Diagnostics.Error.unable_to_create_sym_link.file_name	field	[]const u8	tar.zig:40	unchecked here	
+std.tar.Diagnostics.Error.unable_to_create_sym_link.link_name	field	[]const u8	tar.zig:41	unchecked here	
+std.tar.Diagnostics.Error.unable_to_create_file	field	struct { code: anyerror, file_name: []const u8, }	tar.zig:43	verified	
+std.tar.Diagnostics.Error.unable_to_create_file.code	field	anyerror	tar.zig:44	unchecked here	
+std.tar.Diagnostics.Error.unable_to_create_file.file_name	field	[]const u8	tar.zig:45	unchecked here	
+std.tar.Diagnostics.Error.unsupported_file_type	field	struct { file_name: []const u8, file_type: Header.Kind, }	tar.zig:47	verified	
+std.tar.Diagnostics.Error.unsupported_file_type.file_name	field	[]const u8	tar.zig:48	unchecked here	
+std.tar.Diagnostics.Error.unsupported_file_type.file_type	field	Header.Kind	tar.zig:49	unchecked here	
+std.tar.Diagnostics.Error.components_outside_stripped_prefix	field	struct { file_name: []const u8, }	tar.zig:51	verified	
+std.tar.Diagnostics.Error.components_outside_stripped_prefix.file_name	field	[]const u8	tar.zig:52	unchecked here	
+std.tar.Diagnostics.deinit	fn	fn deinit(d: *Diagnostics) void	tar.zig:99	verified	
+std.tar.PipeOptions	alias	= std.tar.ExtractOptions	tar.zig:124	deprecated	Deprecated, renamed to `ExtractOptions`.
+std.tar.ExtractOptions	struct	tar.ExtractOptions	tar.zig:126	verified	
+std.tar.ExtractOptions.strip_components	field	u32	tar.zig:128	verified	Number of directory levels to skip when extracting files.
+std.tar.ExtractOptions.mode_mode	field	ModeMode	tar.zig:130	verified	How to handle the "mode" property of files from within the tar file.
+std.tar.ExtractOptions.exclude_empty_directories	field	bool	tar.zig:132	verified	Prevents creation of empty directories.
+std.tar.ExtractOptions.diagnostics	field	?*Diagnostics	tar.zig:134	verified	Collects error messages during unpacking
+std.tar.ExtractOptions.ModeMode	enum	tar.ExtractOptions.ModeMode	tar.zig:136	verified	
+std.tar.ExtractOptions.ModeMode.ignore	tag		tar.zig:139	compiles here	The mode from the tar file is completely ignored.
+std.tar.ExtractOptions.ModeMode.executable_bit_only	tag		tar.zig:143	compiles here	The mode from the tar file is inspected for the owner executable bit only.
+std.tar.FileKind	enum	tar.FileKind	tar.zig:301	verified	Type of the file returned by iterator `next` method.
+std.tar.FileKind.directory	tag		tar.zig:302	compiles here	
+std.tar.FileKind.sym_link	tag		tar.zig:303	compiles here	
+std.tar.FileKind.file	tag		tar.zig:304	compiles here	
+std.tar.Iterator	struct	tar.Iterator	tar.zig:308	verified	Iterator over entries in the tar file represented by reader.
+std.tar.Iterator.reader	field	*Io.Reader	tar.zig:309	verified	
+std.tar.Iterator.diagnostics	field	?*Diagnostics	tar.zig:310	verified	
+std.tar.Iterator.header_buffer	field	[Header.SIZE]u8	tar.zig:313	verified	
+std.tar.Iterator.file_name_buffer	field	[]u8	tar.zig:314	verified	
+std.tar.Iterator.link_name_buffer	field	[]u8	tar.zig:315	verified	
+std.tar.Iterator.padding	field	usize	tar.zig:318	verified	
+std.tar.Iterator.unread_file_bytes	field	u64	tar.zig:320	verified	
+std.tar.Iterator.Options	struct	tar.Iterator.Options	tar.zig:324	verified	Options for iterator.
+std.tar.Iterator.Options.file_name_buffer	field	[]u8	tar.zig:326	verified	Use a buffer with length `std.fs.max_path_bytes` to match file system capabilities.
+std.tar.Iterator.Options.link_name_buffer	field	[]u8	tar.zig:328	verified	Use a buffer with length `std.fs.max_path_bytes` to match file system capabilities.
+std.tar.Iterator.Options.diagnostics	field	?*Diagnostics	tar.zig:330	verified	Collects error messages during unpacking
+std.tar.Iterator.init	fn	fn init(reader: *Io.Reader, options: Options) Iterator	tar.zig:335	verified	Iterates over files in tar archive.
+std.tar.Iterator.File	struct	tar.Iterator.File	tar.zig:344	verified	
+std.tar.Iterator.File.name	field	[]const u8	tar.zig:345	verified	
+std.tar.Iterator.File.link_name	field	[]const u8	tar.zig:346	verified	
+std.tar.Iterator.File.size	field	u64	tar.zig:347	verified	
+std.tar.Iterator.File.mode	field	u32	tar.zig:348	verified	
+std.tar.Iterator.File.kind	field	FileKind	tar.zig:349	verified	
+std.tar.Iterator.next	fn	fn next(self: *Iterator) !?File	tar.zig:390	verified	Iterates through the tar archive as if it is a series of files.
+std.tar.Iterator.streamRemaining	fn	fn streamRemaining(it: *Iterator, file: File, w: *Io.Writer) Io.Reader.StreamError!void	tar.zig:480	verified	
+std.tar.PaxIterator	struct	tar.PaxIterator	tar.zig:504	verified	
+std.tar.PaxIterator.size	field	usize	tar.zig:505	verified	
+std.tar.PaxIterator.reader	field	*Io.Reader	tar.zig:506	verified	
+std.tar.PaxIterator.next	fn	fn next(self: *Self) !?Attribute	tar.zig:531	verified	
+std.tar.pipeToFileSystem	alias	= std.tar.extract	tar.zig:586	deprecated	Deprecated, renamed to `extract`.
+std.tar.extract	fn	fn extract(io: Io, dir: Io.Dir, reader: *Io.Reader, options: ExtractOptions) !void	tar.zig:590	verified	Ingests tar file from `reader`, populating file contents within `dir`.
+std.tar.PipeOptions.strip_components	resolved	u32		verified	
+std.tar.PipeOptions.mode_mode	resolved	tar.ExtractOptions.ModeMode		verified	
+std.tar.PipeOptions.exclude_empty_directories	resolved	bool		verified	
+std.tar.PipeOptions.diagnostics	resolved	?*tar.Diagnostics		verified	
+std.tar.PipeOptions.ModeMode	resolved	tar.ExtractOptions.ModeMode		verified	

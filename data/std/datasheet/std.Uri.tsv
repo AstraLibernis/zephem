@@ -1,0 +1,51 @@
+path	kind	signature	source	status	summary
+std.Uri	ns	Uri	std.zig:37	verified	Uniform Resource Identifier (URI) parsing roughly adhering to <https://tools.ietf.org/html/rfc3986>.
+std.Uri.scheme	field	[]const u8	Uri.zig:11	unchecked here	
+std.Uri.user	field	?Component	Uri.zig:12	unchecked here	
+std.Uri.password	field	?Component	Uri.zig:13	unchecked here	
+std.Uri.host	field	?Component	Uri.zig:14	unchecked here	
+std.Uri.port	field	?u16	Uri.zig:15	unchecked here	
+std.Uri.path	field	Component	Uri.zig:16	unchecked here	
+std.Uri.query	field	?Component	Uri.zig:17	unchecked here	
+std.Uri.fragment	field	?Component	Uri.zig:18	unchecked here	
+std.Uri.getHost	const	@compileError("This function has been moved to std.Io.net.HostName.fromUri")	Uri.zig:20	unchecked here	
+std.Uri.getHostAlloc	const	@compileError("This function has been deleted. See std.Io.net.HostName.fromUri instead")	Uri.zig:21	unchecked here	
+std.Uri.Component	union	Uri.Component	Uri.zig:23	verified	
+std.Uri.Component.raw	field	[]const u8	Uri.zig:26	verified	Invalid characters in this component must be percent encoded before being printed as part of a URI.
+std.Uri.Component.percent_encoded	field	[]const u8	Uri.zig:29	verified	This component is already percent-encoded, it can be printed directly as part of a URI.
+std.Uri.Component.empty	const	Component	Uri.zig:31	verified	
+std.Uri.Component.isEmpty	fn	fn isEmpty(component: Component) bool	Uri.zig:33	verified	
+std.Uri.Component.toRaw	fn	fn toRaw(component: Component, buffer: []u8) error{NoSpaceLeft}![]const u8	Uri.zig:40	verified	Returned value may point into `buffer` or be the original string.
+std.Uri.Component.toRawMaybeAlloc	fn	fn toRawMaybeAlloc(component: Component, arena: Allocator) Allocator.Error![]const u8	Uri.zig:51	verified	Allocates the result with `arena` only if needed, so the result should not be freed.
+std.Uri.Component.formatRaw	fn	fn formatRaw(component: Component, w: *Writer) Writer.Error!void	Uri.zig:61	verified	
+std.Uri.Component.formatEscaped	fn	fn formatEscaped(component: Component, w: *Writer) Writer.Error!void	Uri.zig:84	verified	
+std.Uri.Component.formatUser	fn	fn formatUser(component: Component, w: *Writer) Writer.Error!void	Uri.zig:91	verified	
+std.Uri.Component.formatPassword	fn	fn formatPassword(component: Component, w: *Writer) Writer.Error!void	Uri.zig:98	verified	
+std.Uri.Component.formatHost	fn	fn formatHost(component: Component, w: *Writer) Writer.Error!void	Uri.zig:105	verified	
+std.Uri.Component.formatPath	fn	fn formatPath(component: Component, w: *Writer) Writer.Error!void	Uri.zig:112	verified	
+std.Uri.Component.formatQuery	fn	fn formatQuery(component: Component, w: *Writer) Writer.Error!void	Uri.zig:119	verified	
+std.Uri.Component.formatFragment	fn	fn formatFragment(component: Component, w: *Writer) Writer.Error!void	Uri.zig:126	verified	
+std.Uri.Component.percentEncode	fn	fn percentEncode(w: *Writer, raw: []const u8, comptime isValidChar: fn (u8) bool) Writer.Error!void	Uri.zig:133	verified	
+std.Uri.percentDecodeBackwards	fn	fn percentDecodeBackwards(output: []u8, input: []const u8) []u8	Uri.zig:147	verified	Percent decodes all %XX where XX is a valid hex number.
+std.Uri.percentDecodeInPlace	fn	fn percentDecodeInPlace(buffer: []u8) []u8	Uri.zig:171	verified	Percent decodes all %XX where XX is a valid hex number.
+std.Uri.ParseError	const	error{InvalidFormat,InvalidHostName,InvalidPort,UnexpectedCharacter}	Uri.zig:175	verified	
+std.Uri.parseAfterScheme	fn	fn parseAfterScheme(scheme: []const u8, text: []const u8) ParseError!Uri	Uri.zig:181	verified	Parses the URI or returns an error.
+std.Uri.format	fn	fn format(uri: *const Uri, writer: *Writer) Writer.Error!void	Uri.zig:263	verified	
+std.Uri.writeToStream	fn	fn writeToStream(uri: *const Uri, writer: *Writer, flags: Format.Flags) Writer.Error!void	Uri.zig:267	verified	
+std.Uri.Format	struct	Uri.Format	Uri.zig:310	verified	
+std.Uri.Format.uri	field	*const Uri	Uri.zig:311	verified	
+std.Uri.Format.flags	field	Flags	Uri.zig:312	verified	
+std.Uri.Format.Flags	struct	Uri.Format.Flags	Uri.zig:314	verified	
+std.Uri.Format.Flags.scheme	field	bool	Uri.zig:316	verified	When true, include the scheme part of the URI.
+std.Uri.Format.Flags.authentication	field	bool	Uri.zig:318	verified	When true, include the user and password part of the URI.
+std.Uri.Format.Flags.authority	field	bool	Uri.zig:320	verified	When true, include the authority part of the URI.
+std.Uri.Format.Flags.path	field	bool	Uri.zig:322	verified	When true, include the path part of the URI.
+std.Uri.Format.Flags.query	field	bool	Uri.zig:324	verified	When true, include the query part of the URI.
+std.Uri.Format.Flags.fragment	field	bool	Uri.zig:326	verified	When true, include the fragment part of the URI.
+std.Uri.Format.Flags.port	field	bool	Uri.zig:328	verified	When true, include the port part of the URI.
+std.Uri.Format.Flags.all	const	Flags	Uri.zig:330	verified	
+std.Uri.Format.default	fn	fn default(f: Format, writer: *Writer) Writer.Error!void	Uri.zig:341	verified	
+std.Uri.fmt	fn	fn fmt(uri: *const Uri, flags: Format.Flags) std.fmt.Alt(Format, Format.default)	Uri.zig:346	verified	
+std.Uri.parse	fn	fn parse(text: []const u8) ParseError!Uri	Uri.zig:352	verified	The return value will contain strings pointing into the original `text`.
+std.Uri.ResolveInPlaceError	const	error{InvalidFormat,InvalidHostName,InvalidPort,NoSpaceLeft,UnexpectedCharacter}	Uri.zig:360	verified	
+std.Uri.resolveInPlace	fn	fn resolveInPlace(base: Uri, new_len: usize, aux_buf: *[]u8) ResolveInPlaceError!Uri	Uri.zig:371	verified	Resolves a URI against a base URI, conforming to [RFC 3986, Section 5](https://www.rfc-editor.org/rfc/rfc3986#section-5) Assumes new location is already copied to the beginning of `aux_buf.*`.

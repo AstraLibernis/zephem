@@ -1,0 +1,129 @@
+name	kind	signature	source	status	summary
+@addWithOverflow	builtin	@addWithOverflow(a: anytype, b: anytype) struct { @TypeOf(a, b), u1 }	langref	builtin	Performs a + b and returns a tuple with the result and a possible overflow bit.
+@addrSpaceCast	builtin	@addrSpaceCast(ptr: anytype) anytype	langref	builtin	Converts a pointer from one address space to another.
+@alignCast	builtin	@alignCast(ptr: anytype) anytype	langref	builtin	ptr can be *T, ?*T, or []T.
+@alignOf	builtin	@alignOf(comptime T: type) comptime_int	langref	builtin	This function returns the number of bytes that this type should be aligned to for the current target to match the C ABI.
+@as	builtin	@as(comptime T: type, expression) T	langref	builtin	Performs Type Coercion.
+@atomicLoad	builtin	@atomicLoad(comptime T: type, ptr: *const T, comptime ordering: AtomicOrder) T	langref	builtin	This builtin function atomically dereferences a pointer to a T and returns the value.
+@atomicRmw	builtin	@atomicRmw(comptime T: type, ptr: *T, comptime op: AtomicRmwOp, operand: T, comptime ordering: AtomicOrder) T	langref	builtin	This builtin function dereferences a pointer to a T and atomically modifies the value and returns the previous value.
+@atomicStore	builtin	@atomicStore(comptime T: type, ptr: *T, value: T, comptime ordering: AtomicOrder) void	langref	builtin	This builtin function dereferences a pointer to a T and atomically stores the given value.
+@bitCast	builtin	@bitCast(value: anytype) anytype	langref	builtin	Converts a value of one type to another type.
+@bitOffsetOf	builtin	@bitOffsetOf(comptime T: type, comptime field_name: []const u8) comptime_int	langref	builtin	Returns the bit offset of a field relative to its containing struct.
+@intFromBool	builtin	@intFromBool(value: bool) u1	langref	builtin	Converts true to @as(u1, 1) and false to @as(u1, 0).
+@bitSizeOf	builtin	@bitSizeOf(comptime T: type) comptime_int	langref	builtin	This function returns the number of bits it takes to store T in memory if the type were a field in a packed struct/union.
+@branchHint	builtin	@branchHint(hint: BranchHint) void	langref	builtin	Hints to the optimizer how likely a given branch of control flow is to be reached.
+@breakpoint	builtin	@breakpoint() void	langref	builtin	This function inserts a platform-specific debug trap instruction which causes debuggers to break there.
+@disableInstrumentation	builtin		langref	builtin	
+@disableIntrinsics	builtin		langref	builtin	
+@mulAdd	builtin	@mulAdd(comptime T: type, a: T, b: T, c: T) T	langref	builtin	Fused multiply-add, similar to (a * b) + c, except only rounds once, and is thus more accurate.
+@byteSwap	builtin	@byteSwap(operand: anytype) T	langref	builtin	@TypeOf(operand) must be an integer type or an integer vector type with bit count evenly divisible by 8.
+@bitReverse	builtin	@bitReverse(integer: anytype) T	langref	builtin	@TypeOf(anytype) accepts any integer type or integer vector type.
+@offsetOf	builtin	@offsetOf(comptime T: type, comptime field_name: []const u8) comptime_int	langref	builtin	Returns the byte offset of a field relative to its containing struct.
+@call	builtin	@call(modifier: std.lang.CallModifier, function: anytype, args: anytype) anytype	langref	builtin	Calls a function, in the same way that invoking an expression with parentheses does: @call allows more flexibility than normal function call syntax does.
+@clz	builtin	@clz(operand: anytype) anytype	langref	builtin	@TypeOf(operand) must be an integer type or an integer vector type.
+@cmpxchgStrong	builtin	@cmpxchgStrong(comptime T: type, ptr: *T, expected_value: T, new_value: T, success_order: AtomicOrder, fail_order: AtomicOrder) ?T	langref	builtin	This function performs a strong atomic compare-and-exchange operation, returning null if the current value is the given expected value.
+@cmpxchgWeak	builtin	@cmpxchgWeak(comptime T: type, ptr: *T, expected_value: T, new_value: T, success_order: AtomicOrder, fail_order: AtomicOrder) ?T	langref	builtin	This function performs a weak atomic compare-and-exchange operation, returning null if the current value is the given expected value.
+@compileError	builtin	@compileError(comptime msg: []const u8) noreturn	langref	builtin	This function, when semantically analyzed, causes a compile error with the message msg.
+@compileLog	builtin	@compileLog(...) void	langref	builtin	This function prints the arguments passed to it at compile-time.
+@constCast	builtin	@constCast(value: anytype) DestType	langref	builtin	Remove const qualifier from a pointer.
+@ctz	builtin	@ctz(operand: anytype) anytype	langref	builtin	@TypeOf(operand) must be an integer type or an integer vector type.
+@cVaArg	builtin	@cVaArg(operand: *std.lang.VaList, comptime T: type) T	langref	builtin	Implements the C macro va_arg.
+@cVaCopy	builtin	@cVaCopy(src: *std.lang.VaList) std.lang.VaList	langref	builtin	Implements the C macro va_copy.
+@cVaEnd	builtin	@cVaEnd(src: *std.lang.VaList) void	langref	builtin	Implements the C macro va_end.
+@cVaStart	builtin	@cVaStart() std.lang.VaList	langref	builtin	Implements the C macro va_start.
+@divExact	builtin	@divExact(numerator: T, denominator: T) T	langref	builtin	Exact division.
+@divFloor	builtin	@divFloor(numerator: T, denominator: T) T	langref	builtin	Floored division.
+@divCeil	builtin	@divCeil(numerator: T, denominator: T) T	langref	builtin	Ceiled division.
+@divTrunc	builtin	@divTrunc(numerator: T, denominator: T) T	langref	builtin	Truncated division.
+@embedFile	builtin	@embedFile(comptime path: []const u8) *const [N:0]u8	langref	builtin	This function returns a compile time constant pointer to null-terminated, fixed-size array with length equal to the byte count of the file given by path.
+@intFromEnum	builtin	@intFromEnum(enum_or_tagged_union: anytype) anytype	langref	builtin	Deprecated.
+@errorName	builtin	@errorName(err: anyerror) [:0]const u8	langref	builtin	This function returns the string representation of an error.
+@errorReturnTrace	builtin	@errorReturnTrace() ?*std.lang.StackTrace	langref	builtin	If the binary is built with error return tracing, and this function is invoked in a function that calls a function with an error or error union return type, returns a stack trace object.
+@intFromError	builtin	@intFromError(err: anytype) @Int(.unsigned, @bitSizeOf(anyerror))	langref	builtin	Supports the following types: The Global Error Set Error Set Type Error Union Type Converts an error to the integer representation of an error.
+@errorCast	builtin	@errorCast(value: anytype) anytype	langref	builtin	Converts an error set or error union value from one error set to another error set.
+@export	builtin	@export(comptime ptr: *const anyopaque, comptime options: std.lang.ExportOptions) void	langref	builtin	Creates a symbol in the output object file which refers to the target of ptr.
+@extern	builtin	@extern(T: type, comptime options: std.lang.ExternOptions) T	langref	builtin	Creates a reference to an external symbol in the output object file.
+@field	builtin	@field(lhs: anytype, comptime field_name: []const u8) (field)	langref	builtin	Performs field access by a compile-time string.
+@fieldParentPtr	builtin	@fieldParentPtr(comptime field_name: []const u8, field_ptr: *T) anytype	langref	builtin	Given a pointer to a struct or union field, returns a pointer to the struct or union containing that field.
+@FieldType	builtin	@FieldType(comptime Type: type, comptime field_name: []const u8) type	langref	builtin	Given a type and the name of one of its fields, returns the type of that field.
+@floatCast	builtin	@floatCast(value: anytype) anytype	langref	builtin	Convert from one float type to another.
+@intFromFloat	builtin	@intFromFloat(float: anytype) anytype	langref	builtin	Deprecated.
+@frame	builtin		langref	builtin	
+@Frame	builtin		langref	builtin	
+@frameAddress	builtin	@frameAddress() usize	langref	builtin	This function returns the base pointer of the current stack frame.
+@hasDecl	builtin	@hasDecl(comptime Namespace: type, comptime name: []const u8) bool	langref	builtin	Returns whether or not a Namespace has a public declaration matching name.
+@hasField	builtin	@hasField(comptime T: type, comptime name: []const u8) bool	langref	builtin	Returns whether the field name of a struct, union, or enum exists.
+@import	builtin	@import(comptime target: []const u8) anytype	langref	builtin	Imports the file at target, adding it to the compilation if it is not already added.
+@inComptime	builtin	@inComptime() bool	langref	builtin	Returns whether the builtin was run in a comptime context.
+@intCast	builtin	@intCast(int: anytype) anytype	langref	builtin	Converts an integer to another integer while keeping the same numerical value.
+@backingInt	builtin	@backingInt(enum_or_bitpack: T) BackingInt(T)	langref	builtin	Converts an enum, a packed struct or a packed union value to its backing integer.
+@fromBackingInt	builtin	@fromBackingInt(backing_int: BackingInt(T)) T	langref	builtin	Converts an integer into a enum, a packed struct or a packed union value.
+@enumFromInt	builtin	@enumFromInt(integer: anytype) anytype	langref	builtin	Deprecated.
+@errorFromInt	builtin	@errorFromInt(value: @Int(.unsigned, @bitSizeOf(anyerror))) anyerror	langref	builtin	Converts from the integer representation of an error into The Global Error Set type.
+@floatFromInt	builtin	@floatFromInt(int: anytype) anytype	langref	builtin	Converts an integer to the closest floating point representation.
+@ptrFromInt	builtin	@ptrFromInt(address: usize) anytype	langref	builtin	Converts an integer to a pointer.
+@max	builtin	@max(...) T	langref	builtin	Takes two or more arguments and returns the biggest value included (the maximum).
+@memcpy	builtin	@memcpy(noalias dest, noalias source) void	langref	builtin	This function copies bytes from one region of memory to another.
+@memset	builtin	@memset(dest, elem) void	langref	builtin	This function sets all the elements of a memory region to elem.
+@memmove	builtin	@memmove(dest, source) void	langref	builtin	This function copies bytes from one region of memory to another, but unlike @memcpy the regions may overlap.
+@min	builtin	@min(...) T	langref	builtin	Takes two or more arguments and returns the smallest value included (the minimum).
+@wasmMemorySize	builtin	@wasmMemorySize(index: u32) usize	langref	builtin	This function returns the size of the Wasm memory identified by index as an unsigned value in units of Wasm pages.
+@wasmMemoryGrow	builtin	@wasmMemoryGrow(index: u32, delta: usize) isize	langref	builtin	This function increases the size of the Wasm memory identified by index by delta in units of unsigned number of Wasm pages.
+@mod	builtin	@mod(numerator: T, denominator: T) T	langref	builtin	Modulus division.
+@mulWithOverflow	builtin	@mulWithOverflow(a: anytype, b: anytype) struct { @TypeOf(a, b), u1 }	langref	builtin	Performs a * b and returns a tuple with the result and a possible overflow bit.
+@panic	builtin	@panic(message: []const u8) noreturn	langref	builtin	Invokes the panic handler function.
+@popCount	builtin	@popCount(operand: anytype) anytype	langref	builtin	@TypeOf(operand) must be an integer type.
+@prefetch	builtin	@prefetch(ptr: anytype, comptime options: PrefetchOptions) void	langref	builtin	This builtin tells the compiler to emit a prefetch instruction if supported by the target CPU.
+@ptrCast	builtin	@ptrCast(value: anytype) anytype	langref	builtin	Converts a pointer of one type to a pointer of another type.
+@intFromPtr	builtin	@intFromPtr(value: anytype) usize	langref	builtin	Converts value to a usize which is the address of the pointer.
+@rem	builtin	@rem(numerator: T, denominator: T) T	langref	builtin	Remainder division.
+@returnAddress	builtin	@returnAddress() usize	langref	builtin	This function returns the address of the next machine code instruction that will be executed when the current function returns.
+@select	builtin	@select(comptime T: type, pred: @Vector(len, bool), a: @Vector(len, T), b: @Vector(len, T)) @Vector(len, T)	langref	builtin	Selects values element-wise from a or b based on pred.
+@setEvalBranchQuota	builtin	@setEvalBranchQuota(comptime new_quota: u32) void	langref	builtin	Increase the maximum number of backwards branches that compile-time code execution can use before giving up and making a compile error.
+@setFloatMode	builtin	@setFloatMode(comptime mode: FloatMode) void	langref	builtin	Changes the current scope's rules about how floating point operations are defined.
+@setRuntimeSafety	builtin	@setRuntimeSafety(comptime safety_on: bool) void	langref	builtin	Sets whether runtime safety checks are enabled for the scope that contains the function call.
+@shlExact	builtin	@shlExact(value: T, shift_amt: Log2T) T	langref	builtin	Performs the left shift operation (<<).
+@shlWithOverflow	builtin	@shlWithOverflow(a: anytype, shift_amt: Log2T) struct { @TypeOf(a), u1 }	langref	builtin	Performs a << b and returns a tuple with the result and a possible overflow bit.
+@shrExact	builtin	@shrExact(value: T, shift_amt: Log2T) T	langref	builtin	Performs the right shift operation (>>).
+@shuffle	builtin	@shuffle(comptime E: type, a: @Vector(a_len, E), b: @Vector(b_len, E), comptime mask: @Vector(mask_len, i32)) @Vector(mask_len, E)	langref	builtin	Constructs a new vector by selecting elements from a and b based on mask.
+@sizeOf	builtin	@sizeOf(comptime T: type) comptime_int	langref	builtin	This function returns the number of bytes it takes to store T in memory.
+@splat	builtin	@splat(element: anytype) anytype	langref	builtin	Produces an array or vector where each element is the value element.
+@reduce	builtin	@reduce(comptime op: std.lang.ReduceOp, value: anytype) E	langref	builtin	Transforms a vector into a scalar value (of type E) by performing a sequential horizontal reduction of its elements using the specified operator op.
+@src	builtin	@src() std.lang.SourceLocation	langref	builtin	Returns a SourceLocation struct representing the function's name and location in the source code.
+@sqrt	builtin	@sqrt(value: anytype) @TypeOf(value)	langref	builtin	Performs the square root of a floating point number.
+@sin	builtin	@sin(value: anytype) @TypeOf(value)	langref	builtin	Sine trigonometric function on a floating point number in radians.
+@cos	builtin	@cos(value: anytype) @TypeOf(value)	langref	builtin	Cosine trigonometric function on a floating point number in radians.
+@tan	builtin	@tan(value: anytype) @TypeOf(value)	langref	builtin	Tangent trigonometric function on a floating point number in radians.
+@exp	builtin	@exp(value: anytype) @TypeOf(value)	langref	builtin	Base-e exponential function on a floating point number.
+@exp2	builtin	@exp2(value: anytype) @TypeOf(value)	langref	builtin	Base-2 exponential function on a floating point number.
+@log	builtin	@log(value: anytype) @TypeOf(value)	langref	builtin	Returns the natural logarithm of a floating point number.
+@log2	builtin	@log2(value: anytype) @TypeOf(value)	langref	builtin	Returns the logarithm to the base 2 of a floating point number.
+@log10	builtin	@log10(value: anytype) @TypeOf(value)	langref	builtin	Returns the logarithm to the base 10 of a floating point number.
+@abs	builtin	@abs(value: anytype) anytype	langref	builtin	Returns the absolute value of an integer or a floating point number.
+@floor	builtin	@floor(value: anytype) @TypeOf(value)	langref	builtin	Returns the largest integral value not greater than the given floating point number.
+@ceil	builtin	@ceil(value: anytype) @TypeOf(value)	langref	builtin	Returns the smallest integral value not less than the given floating point number.
+@trunc	builtin	@trunc(value: anytype) @TypeOf(value)	langref	builtin	Rounds the given floating point number to an integer, towards zero.
+@round	builtin	@round(value: anytype) @TypeOf(value)	langref	builtin	Rounds the given floating point number to the nearest integer.
+@subWithOverflow	builtin	@subWithOverflow(a: anytype, b: anytype) struct { @TypeOf(a, b), u1 }	langref	builtin	Performs a - b and returns a tuple with the result and a possible overflow bit.
+@tagName	builtin	@tagName(value: anytype) [:0]const u8	langref	builtin	Converts an enum value or union value to a string literal representing the name.If the enum is non-exhaustive and the tag value does not map to a name, it invokes safety-checked Illegal Behavior.
+@This	builtin	@This() type	langref	builtin	Returns the innermost struct, enum, or union that this function call is inside.
+@trap	builtin	@trap() noreturn	langref	builtin	This function inserts a platform-specific trap/jam instruction which can be used to exit the program abnormally.
+@truncate	builtin	@truncate(integer: anytype) anytype	langref	builtin	This function truncates bits from an integer type, resulting in a smaller or same-sized integer type.
+@EnumLiteral	builtin	@EnumLiteral() type	langref	builtin	Returns the comptime-only "enum literal" type.
+@Int	builtin	@Int(comptime signedness: std.lang.Signedness, comptime bits: u16) type	langref	builtin	Returns an integer type with the given signedness and bit width.
+@Tuple	builtin	@Tuple(comptime field_types: []const type) type	langref	builtin	Returns a tuple type with the given field types.
+@Pointer	builtin	@Pointer( comptime size: std.lang.Type.Pointer.Size, comptime attrs: std.lang.Type.Pointer.Attributes, comptime Element: type, comptime sentinel: ?Element, ) type	langref	builtin	Returns a pointer type with the properties specified by the arguments.
+@Fn	builtin	@Fn( comptime param_types: []const type, comptime param_attrs: *const [param_types.len]std.lang.Type.Fn.ParamAttributes, comptime ReturnType: type, comptime attrs: std.lang.Type.Fn.Attributes, ) type	langref	builtin	Returns a function type with the properties specified by the arguments.
+@Struct	builtin	@Struct( comptime layout: std.lang.Type.ContainerLayout, comptime BackingInt: ?type, comptime field_names: []const []const u8, comptime field_types: *const [field_names.len]type, comptime field_attrs: *const [field_names.len]std.lang.Type.Struct.FieldAttributes, ) type	langref	builtin	Returns a struct type with the properties specified by the arguments.
+@Union	builtin	@Union( comptime layout: std.lang.Type.ContainerLayout, /// Either the enum tag type, or the integer backing type, depending on `layout`. comptime ArgType: ?type, comptime field_names: []const []const u8, comptime field_types: *const [field_names.len]type, comptime field_attrs: *const [field_names.len]std.lang.Type.Union.FieldAttributes, ) type	langref	builtin	Returns a union type with the properties specified by the arguments.
+@Enum	builtin	@Enum( comptime TagInt: type, comptime mode: std.lang.Type.Enum.Mode, comptime field_names: []const []const u8, comptime field_values: *const [field_names.len]TagInt, ) type	langref	builtin	Returns an enum type with the properties specified by the arguments.
+@SpirvType	builtin	@SpirvType(comptime options: std.lang.Type.Spirv) type	langref	builtin	Returns a SPIR-V type with the properties specified by the arguments.
+@typeInfo	builtin	@typeInfo(comptime T: type) std.lang.Type	langref	builtin	Provides type reflection.
+@typeName	builtin	@typeName(T: type) *const [N:0]u8	langref	builtin	This function returns the string representation of a type, as an array.
+@TypeOf	builtin	@TypeOf(...) type	langref	builtin	@TypeOf is a special builtin function that takes any (non-zero) number of expressions as parameters and returns the type of the result, using Peer Type Resolution.
+@unionInit	builtin	@unionInit(comptime Union: type, comptime active_field_name: []const u8, init_expr) Union	langref	builtin	This is the same thing as union initialization syntax, except that the field name is a comptime-known value rather than an identifier token.
+@Vector	builtin	@Vector(len: comptime_int, Element: type) type	langref	builtin	Creates Vectors.
+@volatileCast	builtin	@volatileCast(value: anytype) DestType	langref	builtin	Remove volatile qualifier from a pointer.
+@workItemId	builtin	@workItemId(comptime dimension: u32) u32	langref	builtin	Returns the index of the work item in the work group in dimension dimension.
+@workGroupSize	builtin	@workGroupSize(comptime dimension: u32) u32	langref	builtin	Returns the number of work items that a work group has in dimension dimension.
+@workGroupId	builtin	@workGroupId(comptime dimension: u32) u32	langref	builtin	Returns the index of the work group in the current kernel invocation in dimension dimension.

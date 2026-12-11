@@ -1,0 +1,148 @@
+path	kind	signature	source	status	summary
+std.heap	ns	heap	std.zig:87	verified	
+std.heap.ArenaAllocator	ns	heap.ArenaAllocator	heap.zig:12	verified	This allocator takes an existing allocator, wraps it, and provides an interface where you can allocate and then free it all together.
+std.heap.ArenaAllocator.child_allocator	field	Allocator	heap/ArenaAllocator.zig:10	verified	
+std.heap.ArenaAllocator.state	field	State	heap/ArenaAllocator.zig:11	verified	
+std.heap.ArenaAllocator.State	struct	heap.ArenaAllocator.State	heap/ArenaAllocator.zig:17	verified	Inner state of ArenaAllocator.
+std.heap.ArenaAllocator.State.used_list	field	?*Node	heap/ArenaAllocator.zig:18	verified	
+std.heap.ArenaAllocator.State.free_list	field	?*Node	heap/ArenaAllocator.zig:19	verified	
+std.heap.ArenaAllocator.State.init	const	State	heap/ArenaAllocator.zig:21	verified	
+std.heap.ArenaAllocator.State.promote	fn	fn promote(state: State, child_allocator: Allocator) ArenaAllocator	heap/ArenaAllocator.zig:26	verified	
+std.heap.ArenaAllocator.allocator	fn	fn allocator(arena: *ArenaAllocator) Allocator	heap/ArenaAllocator.zig:34	verified	
+std.heap.ArenaAllocator.init	fn	fn init(child_allocator: Allocator) ArenaAllocator	heap/ArenaAllocator.zig:46	verified	
+std.heap.ArenaAllocator.deinit	fn	fn deinit(arena: ArenaAllocator) void	heap/ArenaAllocator.zig:51	verified	Not threadsafe.
+std.heap.ArenaAllocator.queryCapacity	fn	fn queryCapacity(arena: ArenaAllocator) usize	heap/ArenaAllocator.zig:68	verified	Queries the current memory use of this arena.
+std.heap.ArenaAllocator.ResetMode	union	heap.ArenaAllocator.ResetMode	heap/ArenaAllocator.zig:86	verified	
+std.heap.ArenaAllocator.ResetMode.free_all	field	void	heap/ArenaAllocator.zig:88	verified	Releases all allocated memory in the arena.
+std.heap.ArenaAllocator.ResetMode.retain_capacity	field	void	heap/ArenaAllocator.zig:94	verified	This will pre-heat the arena for future allocations by allocating a large enough buffer for all previously done allocations.
+std.heap.ArenaAllocator.ResetMode.retain_with_limit	field	usize	heap/ArenaAllocator.zig:97	verified	This is the same as `retain_capacity`, but the memory will be shrunk to this value if it exceeds the limit.
+std.heap.ArenaAllocator.reset	fn	fn reset(arena: *ArenaAllocator, mode: ResetMode) bool	heap/ArenaAllocator.zig:112	verified	Resets the arena allocator and frees all allocated memory.
+std.heap.SmpAllocator	ns	heap.SmpAllocator	heap.zig:13	verified	An allocator that is designed for ReleaseFast optimization mode, with multi-threading enabled.
+std.heap.SmpAllocator.cpu_count	field	u32	heap/SmpAllocator.zig:41	verified	
+std.heap.SmpAllocator.threads	field	[max_thread_count]Thread	heap/SmpAllocator.zig:42	verified	
+std.heap.SmpAllocator.vtable	const	Allocator.VTable	heap/SmpAllocator.zig:107	verified	
+std.heap.SafeAllocator	ns	heap.SafeAllocator	heap.zig:14	verified	Provides the following guarantees: * `deinit` reports all leaks and frees all backing memory.
+std.heap.SafeAllocator.Options	struct	heap.SafeAllocator.Options	heap/SafeAllocator.zig:41	verified	
+std.heap.SafeAllocator.Options.stack_trace_frames	field	usize	heap/SafeAllocator.zig:45	verified	
+std.heap.SafeAllocator.Options.check_write_after_free	field	bool	heap/SafeAllocator.zig:46	verified	
+std.heap.SafeAllocator.Options.canary	field	u32	heap/SafeAllocator.zig:49	verified	A unique value used to check that allocations created by other `SafeAllocator` instances are not passed to this one.
+std.heap.SafeAllocator.Options.bucket_size_log2	field	u5	heap/SafeAllocator.zig:58	verified	Controls the block size and alignment of allocation buckets.
+std.heap.SafeAllocator.Options.block_size_log2	field	u5	heap/SafeAllocator.zig:66	verified	Controls the block size of internal metadata.
+std.heap.SafeAllocator.backing	field	mem.Allocator	heap/SafeAllocator.zig:72	verified	
+std.heap.SafeAllocator.threads	field	[128]Thread	heap/SafeAllocator.zig:74	verified	
+std.heap.SafeAllocator.bucket_size_log2	field	u5	heap/SafeAllocator.zig:76	verified	
+std.heap.SafeAllocator.block_size_log2	field	u5	heap/SafeAllocator.zig:77	verified	
+std.heap.SafeAllocator.stack_trace_size	field	usize	heap/SafeAllocator.zig:79	verified	In `usize`s
+std.heap.SafeAllocator.allocs_entry_count	field	usize	heap/SafeAllocator.zig:81	verified	In `usize`s
+std.heap.SafeAllocator.large_alloc_threshold	field	usize	heap/SafeAllocator.zig:82	verified	
+std.heap.SafeAllocator.canary	field	u32	heap/SafeAllocator.zig:84	verified	
+std.heap.SafeAllocator.check_write_after_free	field	bool	heap/SafeAllocator.zig:85	verified	
+std.heap.SafeAllocator.init	fn	fn init( backing: mem.Allocator, options: Options, ) SafeAllocator	heap/SafeAllocator.zig:621	verified	
+std.heap.SafeAllocator.deinit	fn	fn deinit(s: *SafeAllocator) usize	heap/SafeAllocator.zig:653	verified	Returns the number of leaks
+std.heap.SafeAllocator.deinitLog	fn	fn deinitLog(s: *SafeAllocator, log: bool) usize	heap/SafeAllocator.zig:658	verified	Same as `deinit`, expect if `log` is `false`, it will not log leaks.
+std.heap.SafeAllocator.allocator	fn	fn allocator(s: *SafeAllocator) mem.Allocator	heap/SafeAllocator.zig:749	verified	Returned allocator is thread-safe
+std.heap.FixedBufferAllocator	ns	heap.FixedBufferAllocator	heap.zig:15	verified	
+std.heap.FixedBufferAllocator.end_index	field	usize	heap/FixedBufferAllocator.zig:8	verified	
+std.heap.FixedBufferAllocator.buffer	field	[]u8	heap/FixedBufferAllocator.zig:9	verified	
+std.heap.FixedBufferAllocator.init	fn	fn init(buffer: []u8) FixedBufferAllocator	heap/FixedBufferAllocator.zig:11	verified	
+std.heap.FixedBufferAllocator.allocator	fn	fn allocator(self: *FixedBufferAllocator) Allocator	heap/FixedBufferAllocator.zig:19	verified	Using this at the same time as the interface returned by `threadSafeAllocator` is not thread safe.
+std.heap.FixedBufferAllocator.threadSafeAllocator	fn	fn threadSafeAllocator(self: *FixedBufferAllocator) Allocator	heap/FixedBufferAllocator.zig:34	verified	Provides a lock free thread safe `Allocator` interface to the underlying `FixedBufferAllocator` Using this at the same time as the interface returned by `allocator` is not thread safe.
+std.heap.FixedBufferAllocator.ownsPtr	fn	fn ownsPtr(self: *FixedBufferAllocator, ptr: [*]u8) bool	heap/FixedBufferAllocator.zig:46	verified	
+std.heap.FixedBufferAllocator.ownsSlice	fn	fn ownsSlice(self: *FixedBufferAllocator, slice: []u8) bool	heap/FixedBufferAllocator.zig:50	verified	
+std.heap.FixedBufferAllocator.isLastAllocation	fn	fn isLastAllocation(self: *FixedBufferAllocator, buf: []u8) bool	heap/FixedBufferAllocator.zig:58	verified	This has false negatives when the last allocation had an adjusted_index.
+std.heap.FixedBufferAllocator.alloc	fn	fn alloc(ctx: *anyopaque, n: usize, alignment: mem.Alignment, ra: usize) ?[*]u8	heap/FixedBufferAllocator.zig:62	verified	
+std.heap.FixedBufferAllocator.resize	fn	fn resize( ctx: *anyopaque, buf: []u8, alignment: mem.Alignment, new_size: usize, return_address: usize, ) bool	heap/FixedBufferAllocator.zig:74	verified	
+std.heap.FixedBufferAllocator.remap	fn	fn remap( context: *anyopaque, memory: []u8, alignment: mem.Alignment, new_len: usize, return_address: usize, ) ?[*]u8	heap/FixedBufferAllocator.zig:104	verified	
+std.heap.FixedBufferAllocator.free	fn	fn free( ctx: *anyopaque, buf: []u8, alignment: mem.Alignment, return_address: usize, ) void	heap/FixedBufferAllocator.zig:114	verified	
+std.heap.FixedBufferAllocator.reset	fn	fn reset(self: *FixedBufferAllocator) void	heap/FixedBufferAllocator.zig:226	verified	
+std.heap.BufferFirstAllocator	ns	heap.BufferFirstAllocator	heap.zig:16	verified	An allocator that attempts to allocate from the given buffer, falling back to `fallback_allocator` if this fails.
+std.heap.BufferFirstAllocator.fallback_allocator	field	Allocator	heap/BufferFirstAllocator.zig:14	verified	
+std.heap.BufferFirstAllocator.fixed_buffer_allocator	field	FixedBufferAllocator	heap/BufferFirstAllocator.zig:15	verified	
+std.heap.BufferFirstAllocator.init	fn	fn init(buffer: []u8, fallback_allocator: Allocator) BufferFirstAllocator	heap/BufferFirstAllocator.zig:17	verified	
+std.heap.BufferFirstAllocator.allocator	fn	fn allocator(self: *BufferFirstAllocator) Allocator	heap/BufferFirstAllocator.zig:24	verified	
+std.heap.PageAllocator	ns	heap.PageAllocator	heap.zig:17	verified	
+std.heap.PageAllocator.vtable	const	Allocator.VTable	heap/PageAllocator.zig:15	verified	
+std.heap.PageAllocator.map	fn	fn map(n: usize, alignment: Alignment) ?[*]u8	heap/PageAllocator.zig:45	verified	
+std.heap.PageAllocator.unmap	fn	fn unmap(memory: []align(page_size_min) u8) void	heap/PageAllocator.zig:188	verified	
+std.heap.PageAllocator.realloc	fn	fn realloc(uncasted_memory: []u8, alignment: Alignment, new_len: usize, may_move: bool) ?[*]u8	heap/PageAllocator.zig:199	verified	
+std.heap.WasmAllocator	const	if (builtin.single_threaded) BrkAllocator else @compileError("unimplemented")	heap.zig:18	unchecked here	
+std.heap.WasmAllocator.[then]	alias	= std.heap.BrkAllocator	heap.zig:18	unchecked here	
+std.heap.WasmAllocator.[else]	const	@compileError("unimplemented")	heap.zig:18	unchecked here	
+std.heap.BrkAllocator	ns		heap.zig:19	fails here	Supports single-threaded targets that have a sbrk-like primitive which includes Linux and WebAssembly.
+std.heap.BrkAllocator.next_addrs	field	[size_class_count]usize	heap/BrkAllocator.zig:18	fails here	
+std.heap.BrkAllocator.frees	field	[size_class_count]usize	heap/BrkAllocator.zig:20	fails here	For each size class, points to the freed pointer.
+std.heap.BrkAllocator.big_frees	field	[big_size_class_count]usize	heap/BrkAllocator.zig:22	fails here	For each big size class, points to the freed pointer.
+std.heap.BrkAllocator.prev_brk	field	usize	heap/BrkAllocator.zig:23	fails here	
+std.heap.BrkAllocator.vtable	const	Allocator.VTable	heap/BrkAllocator.zig:27	fails here	
+std.heap.BrkAllocator.Error	alias	= std.mem.Allocator.Error	heap/BrkAllocator.zig:34	fails here	
+std.heap.DebugAllocatorConfig	struct	heap.debug_allocator.Config	heap/debug_allocator.zig:112	deprecated	Deprecated; use `SafeAllocator.Options`.
+std.heap.DebugAllocatorConfig.stack_trace_frames	field	usize	heap/debug_allocator.zig:114	verified	Number of stack frames to capture.
+std.heap.DebugAllocatorConfig.enable_memory_limit	field	bool	heap/debug_allocator.zig:121	verified	If true, the allocator will have two fields: * `total_requested_bytes` which tracks the total allocated bytes of memory requested.
+std.heap.DebugAllocatorConfig.safety	field	bool	heap/debug_allocator.zig:124	verified	Whether to enable safety checks.
+std.heap.DebugAllocatorConfig.thread_safe	field	bool	heap/debug_allocator.zig:127	verified	Whether the allocator may be used simultaneously from multiple threads.
+std.heap.DebugAllocatorConfig.never_unmap	field	bool	heap/debug_allocator.zig:132	verified	This is a temporary debugging trick you can use to turn segfaults into more helpful logged error messages with stack trace details.
+std.heap.DebugAllocatorConfig.retain_metadata	field	bool	heap/debug_allocator.zig:139	verified	This is a temporary debugging aid that retains metadata about allocations indefinitely.
+std.heap.DebugAllocatorConfig.verbose_log	field	bool	heap/debug_allocator.zig:142	verified	Enables emitting info messages with the size and address of every allocation.
+std.heap.DebugAllocatorConfig.backing_allocator_zeroes	field	bool	heap/debug_allocator.zig:145	verified	Tell whether the backing allocator returns already-zeroed memory.
+std.heap.DebugAllocatorConfig.resize_stack_traces	field	bool	heap/debug_allocator.zig:149	verified	When resizing an allocation, refresh the stack trace with the resize callsite.
+std.heap.DebugAllocatorConfig.canary	field	usize	heap/debug_allocator.zig:153	verified	Magic value that distinguishes allocations owned by this allocator from other regions of memory.
+std.heap.DebugAllocatorConfig.page_size	field	usize	heap/debug_allocator.zig:159	verified	The size of allocations requested from the backing allocator for subdividing into slots for small allocations.
+std.heap.DebugAllocator	fn	fn DebugAllocator(comptime config: Config) type	heap/debug_allocator.zig:163	verified	Default initialization of this struct is deprecated; use `.init` instead.
+std.heap.DebugAllocator()	struct		heap/debug_allocator.zig:164	unchecked here	
+std.heap.DebugAllocator().backing_allocator	field	Allocator	heap/debug_allocator.zig:165	unchecked here	
+std.heap.DebugAllocator().buckets	field	[small_bucket_count]?*BucketHeader	heap/debug_allocator.zig:167	unchecked here	Tracks the active bucket, which is the one that has free slots in it.
+std.heap.DebugAllocator().large_allocations	field	LargeAllocTable	heap/debug_allocator.zig:168	unchecked here	
+std.heap.DebugAllocator().total_requested_bytes	field	@TypeOf(total_requested_bytes_init)	heap/debug_allocator.zig:169	unchecked here	
+std.heap.DebugAllocator().requested_memory_limit	field	@TypeOf(requested_memory_limit_init)	heap/debug_allocator.zig:170	unchecked here	
+std.heap.DebugAllocator().mutex	field	@TypeOf(mutex_init)	heap/debug_allocator.zig:171	unchecked here	
+std.heap.DebugAllocator().init	const	Self	heap/debug_allocator.zig:175	unchecked here	
+std.heap.DebugAllocator().Error	alias	= std.mem.Allocator.Error	heap/debug_allocator.zig:204	unchecked here	
+std.heap.DebugAllocator().allocator	fn	fn allocator(self: *Self) Allocator	heap/debug_allocator.zig:318	unchecked here	
+std.heap.DebugAllocator().detectLeaks	fn	fn detectLeaks(self: *Self) usize	heap/debug_allocator.zig:440	unchecked here	Emits log messages for leaks and then returns the number of detected leaks (0 if no leaks were detected).
+std.heap.DebugAllocator().flushRetainedMetadata	fn	fn flushRetainedMetadata(self: *Self) void	heap/debug_allocator.zig:482	unchecked here	
+std.heap.DebugAllocator().deinit	fn	fn deinit(self: *Self) std.heap.Check	heap/debug_allocator.zig:495	unchecked here	Returns `std.heap.Check.leak` if there were leaks; `std.heap.Check.ok` otherwise.
+std.heap.DebugAllocator().deinitWithoutLeakChecks	fn	fn deinitWithoutLeakChecks(self: *Self) void	heap/debug_allocator.zig:503	unchecked here	Like `deinit`, but does not check for memory leaks.
+std.heap.Check	enum	heap.Check	heap.zig:26	deprecated	Deprecated.
+std.heap.Check.ok	tag		heap.zig:26	compiles here	
+std.heap.Check.leak	tag		heap.zig:26	compiles here	
+std.heap.MemoryPool	fn	fn MemoryPool(comptime Item: type) type	heap.zig:32	verified	A memory pool that can allocate objects of a single type very quickly.
+std.heap.memory_pool	ns	heap.memory_pool	heap.zig:35	verified	
+std.heap.memory_pool.Aligned	fn	fn Aligned(comptime Item: type, comptime alignment: Alignment) type	heap/memory_pool.zig:12	verified	A memory pool that can allocate objects of a single type very quickly.
+std.heap.memory_pool.Options	struct	heap.memory_pool.Options	heap/memory_pool.zig:16	verified	
+std.heap.memory_pool.Options.alignment	field	?Alignment	heap/memory_pool.zig:18	verified	The alignment of the memory pool items.
+std.heap.memory_pool.Options.growable	field	bool	heap/memory_pool.zig:22	verified	If `true`, the memory pool can allocate additional items after a initial setup.
+std.heap.memory_pool.Extra	fn	fn Extra(comptime Item: type, comptime pool_options: Options) type	heap/memory_pool.zig:29	verified	A memory pool that can allocate objects of a single type very quickly.
+std.heap.memory_pool.Extra()	struct		heap/memory_pool.zig:37	unchecked here	
+std.heap.memory_pool.Extra().arena_state	field	std.heap.ArenaAllocator.State	heap/memory_pool.zig:40	unchecked here	
+std.heap.memory_pool.Extra().free_list	field	std.SinglyLinkedList	heap/memory_pool.zig:41	unchecked here	
+std.heap.memory_pool.Extra().item_size	const	@max(@sizeOf(Node), @sizeOf(Item))	heap/memory_pool.zig:45	unchecked here	Size of the memory pool items.
+std.heap.memory_pool.Extra().item_alignment	const	Alignment	heap/memory_pool.zig:49	unchecked here	Alignment of the memory pool items.
+std.heap.memory_pool.Extra().empty	const	Pool	heap/memory_pool.zig:55	unchecked here	A MemoryPool containing no elements.
+std.heap.memory_pool.Extra().initCapacity	fn	fn initCapacity(allocator: Allocator, num: usize) Allocator.Error!Pool	heap/memory_pool.zig:63	unchecked here	Creates a new memory pool and pre-allocates `num` items.
+std.heap.memory_pool.Extra().deinit	fn	fn deinit(pool: *Pool, allocator: Allocator) void	heap/memory_pool.zig:71	unchecked here	Destroys the memory pool and frees all allocated memory.
+std.heap.memory_pool.Extra().addCapacity	fn	fn addCapacity(pool: *Pool, allocator: Allocator, num: usize) Allocator.Error!void	heap/memory_pool.zig:79	unchecked here	Pre-allocates `num` items and adds them to the memory pool.
+std.heap.memory_pool.Extra().ResetMode	alias	= std.heap.ArenaAllocator.ResetMode	heap/memory_pool.zig:87	unchecked here	
+std.heap.memory_pool.Extra().reset	fn	fn reset(pool: *Pool, allocator: Allocator, mode: ResetMode) bool	heap/memory_pool.zig:98	unchecked here	Resets the memory pool and destroys all allocated items.
+std.heap.memory_pool.Extra().create	fn	fn create(pool: *Pool, allocator: Allocator) Allocator.Error!ItemPtr	heap/memory_pool.zig:113	unchecked here	Creates a new item and adds it to the memory pool.
+std.heap.memory_pool.Extra().destroy	fn	fn destroy(pool: *Pool, ptr: ItemPtr) void	heap/memory_pool.zig:127	unchecked here	Destroys a previously created item.
+std.heap.page_size_min	const	usize	heap.zig:46	verified	comptime-known minimum page size of the target.
+std.heap.page_size_min.[given]	alias	= std.options.page_size_min	heap.zig:46	unchecked here	
+std.heap.page_size_min.[orelse]	const	(page_size_min_default orelse @compileError(@tagName(builtin.cpu.arch) ++ "-" ++ @tagName(builtin.os.tag) ++ " has unknown page_size_min; populate std.options.p…	heap.zig:46	unchecked here	
+std.heap.page_size_max	const	usize	heap.zig:54	verified	comptime-known maximum page size of the target.
+std.heap.page_size_max.[given]	alias	= std.options.page_size_max	heap.zig:54	unchecked here	
+std.heap.page_size_max.[orelse]	const	(page_size_max_default orelse if (builtin.os.tag == .freestanding or builtin.os.tag == .other) @compileError("freestanding/other page_size_max must provided wit…	heap.zig:54	unchecked here	
+std.heap.pageSize	fn	fn pageSize() usize	heap.zig:62	verified	If the page size is comptime-known, return value is comptime.
+std.heap.defaultQueryPageSize	fn	fn defaultQueryPageSize() usize	heap.zig:73	verified	The default implementation of `std.options.queryPageSize`.
+std.heap.c_allocator	const	Allocator	heap.zig:137	unchecked here	A wrapper around the C memory allocation API which supports the full `Allocator` interface, including arbitrary alignment.
+std.heap.page_allocator	const	Allocator	heap.zig:339	verified	On operating systems that support memory mapping, this allocator makes a syscall directly for every allocation and free.
+std.heap.page_allocator.[then]	alias	= root.os.heap.page_allocator	heap.zig:342	unchecked here	
+std.heap.page_allocator.[else]	const	if (builtin.target.cpu.arch.isWasm()) .{ .ptr = undefined, .vtable = &WasmAllocator.vtable, } else .{ .ptr = undefined, .vtable = &PageAllocator.vtable, }	heap.zig:343	unchecked here	
+std.heap.page_allocator.[else].[then]	const	.{ .ptr = undefined, .vtable = &WasmAllocator.vtable, }	heap.zig:343	unchecked here	
+std.heap.page_allocator.[else].[else]	const	.{ .ptr = undefined, .vtable = &PageAllocator.vtable, }	heap.zig:346	unchecked here	
+std.heap.smp_allocator	const	Allocator	heap.zig:351	verified	
+std.heap.wasm_allocator	const	Allocator	heap.zig:357	unchecked here	This allocator is fast, small, and specific to WebAssembly.
+std.heap.brk_allocator	const	Allocator	heap.zig:363	unchecked here	Supports single-threaded WebAssembly and Linux.
+std.heap.testAllocator	fn	fn testAllocator(base_allocator: mem.Allocator) !void	heap.zig:430	verified	This one should not try alignments that exceed what C malloc can handle.
+std.heap.testAllocatorAligned	fn	fn testAllocatorAligned(base_allocator: mem.Allocator) !void	heap.zig:479	verified	
+std.heap.testAllocatorLargeAlignment	fn	fn testAllocatorLargeAlignment(base_allocator: mem.Allocator) !void	heap.zig:506	verified	
+std.heap.testAllocatorAlignedShrink	fn	fn testAllocatorAlignedShrink(base_allocator: mem.Allocator) !void	heap.zig:535	verified	

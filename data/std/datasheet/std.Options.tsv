@@ -1,0 +1,33 @@
+path	kind	signature	source	status	summary
+std.Options	struct	std.Options	std.zig:121	verified	
+std.Options.enable_segfault_handler	field	bool	std.zig:122	verified	
+std.Options.signal_stack_size	field	?u64	std.zig:132	verified	If set, `std.start` and `std.Thread` will configure an per-thread alternative signal stack of this size.
+std.Options.log_level	field	log.Level	std.zig:135	verified	The current log level.
+std.Options.log_scope_levels	field	[]const log.ScopeLevel	std.zig:137	verified	
+std.Options.logFn	field	fn ( comptime message_level: log.Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype, ) void	std.zig:139	verified	
+std.Options.page_size_min	field	?usize	std.zig:147	verified	Overrides `std.heap.page_size_min`.
+std.Options.page_size_max	field	?usize	std.zig:149	verified	Overrides `std.heap.page_size_max`.
+std.Options.queryPageSize	field	fn () usize	std.zig:151	verified	Overrides default implementation for determining OS page size at runtime.
+std.Options.fmt_max_depth	field	usize	std.zig:153	verified	
+std.Options.http_disable_tls	field	bool	std.zig:160	verified	By default, std.http.Client will support HTTPS connections.
+std.Options.http_enable_ssl_key_log_file	field	bool	std.zig:165	verified	This enables `std.http.Client` to log ssl secrets to the file specified by the SSLKEYLOGFILE env var.
+std.Options.side_channels_mitigations	field	crypto.SideChannelsMitigations	std.zig:167	verified	
+std.Options.allow_stack_tracing	field	bool	std.zig:185	verified	Whether to allow capturing and writing stack traces.
+std.Options.networking	field	bool	std.zig:188	verified	Allows disabling networking in std.Io implementations.
+std.Options.unexpected_error_tracing	field	bool	std.zig:195	verified	Whether or not `error.Unexpected` will print its value and a stack trace.
+std.Options.logTerminalMode	alias	= std.log.defaultTerminalMode	std.zig:202	verified	TODO This is a separate decl instead of a field as a workaround around compilation errors due to zig not being lazy enough.
+std.Options.elf_debug_info_search_paths	const	?fn (exe_path: []const u8) switch (@import("builtin").object_format) { .elf => debug.ElfFile.DebugInfoSearchPaths, else => void, }	std.zig:206	verified	TODO This is a separate decl instead of a field as a workaround around compilation errors due to zig not being lazy enough.
+std.Options.elf_debug_info_search_paths.[then]	alias	= root.std_options_elf_debug_info_search_paths	std.zig:210	unchecked here	
+std.Options.elf_debug_info_search_paths.[else]	const	null	std.zig:212	unchecked here	
+std.Options.debug_threaded_io	const	?*Io.Threaded	std.zig:214	verified	
+std.Options.debug_threaded_io.[then]	alias	= root.std_options_debug_threaded_io	std.zig:215	unchecked here	
+std.Options.debug_threaded_io.[else]	alias	= std.Io.Threaded.global_single_threaded	std.zig:217	unchecked here	
+std.Options.debug_io	const	Io	std.zig:228	verified	The `Io` instance that `std.debug` uses for `std.debug.print`, capturing stack traces, loading debug info, finding the executable's own path, and environment variables that affect terminal mode detect…
+std.Options.debug_io.[then]	alias	= root.std_options_debug_io	std.zig:228	unchecked here	
+std.Options.debug_io.[else]	const	debug_threaded_io.?.io()	std.zig:228	unchecked here	
+std.Options.FilePermissions	const	?type	std.zig:231	verified	Overrides `std.Io.File.Permissions`.
+std.Options.FilePermissions.[then]	alias	= root.std_options_FilePermissions	std.zig:231	unchecked here	
+std.Options.FilePermissions.[else]	const	null	std.zig:231	unchecked here	
+std.Options.cwd	const	?fn () Io.Dir	std.zig:234	verified	Overrides `std.Io.Dir.cwd`.
+std.Options.cwd.[then]	alias	= root.std_options_cwd	std.zig:234	unchecked here	
+std.Options.cwd.[else]	const	null	std.zig:234	unchecked here	

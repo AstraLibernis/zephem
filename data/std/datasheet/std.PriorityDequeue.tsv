@@ -1,0 +1,29 @@
+path	kind	signature	source	status	summary
+std.PriorityDequeue	fn	fn PriorityDequeue(comptime T: type, comptime Context: type, comptime compareFn: fn (context: Context, a: T, b: T) Order) type	priority_dequeue.zig:18	verified	Priority Dequeue for storing generic data.
+std.PriorityDequeue()	struct		priority_dequeue.zig:19	unchecked here	
+std.PriorityDequeue().items	field	[]T	priority_dequeue.zig:22	unchecked here	
+std.PriorityDequeue().len	field	usize	priority_dequeue.zig:23	unchecked here	
+std.PriorityDequeue().context	field	Context	priority_dequeue.zig:24	unchecked here	
+std.PriorityDequeue().empty	const	Self	priority_dequeue.zig:27	unchecked here	A priority dequeue containing no elements.
+std.PriorityDequeue().initContext	fn	fn initContext(context: Context) Self	priority_dequeue.zig:34	unchecked here	Initialize and return a new priority dequeue with context.
+std.PriorityDequeue().deinit	fn	fn deinit(self: *Self, allocator: Allocator) void	priority_dequeue.zig:43	unchecked here	Free memory used by the dequeue.
+std.PriorityDequeue().push	fn	fn push(self: *Self, allocator: Allocator, elem: T) !void	priority_dequeue.zig:49	unchecked here	Insert a new element, maintaining priority.
+std.PriorityDequeue().pushSlice	fn	fn pushSlice(self: *Self, allocator: Allocator, items: []const T) !void	priority_dequeue.zig:55	unchecked here	Add each element in `items` to the dequeue.
+std.PriorityDequeue().peekMin	fn	fn peekMin(self: *const Self) ?T	priority_dequeue.zig:140	unchecked here	Look at the smallest element in the dequeue.
+std.PriorityDequeue().peekMax	fn	fn peekMax(self: *const Self) ?T	priority_dequeue.zig:146	unchecked here	Look at the largest element in the dequeue.
+std.PriorityDequeue().popMin	fn	fn popMin(self: *Self) ?T	priority_dequeue.zig:161	unchecked here	Remove and return the smallest element from the dequeue, or `null` if empty
+std.PriorityDequeue().popMax	fn	fn popMax(self: *Self) ?T	priority_dequeue.zig:166	unchecked here	Remove and return the largest element from the dequeue, or `null` if empty
+std.PriorityDequeue().popIndex	fn	fn popIndex(self: *Self, index: usize) T	priority_dequeue.zig:173	unchecked here	Remove and return element at index.
+std.PriorityDequeue().count	fn	fn count(self: *const Self) usize	priority_dequeue.zig:318	unchecked here	Return the number of elements remaining in the dequeue
+std.PriorityDequeue().capacity	fn	fn capacity(self: *const Self) usize	priority_dequeue.zig:324	unchecked here	Return the number of elements that can be added to the dequeue before more memory is allocated.
+std.PriorityDequeue().fromOwnedSlice	fn	fn fromOwnedSlice(items: []T, context: Context) Self	priority_dequeue.zig:330	unchecked here	Dequeue takes ownership of the passed in slice.
+std.PriorityDequeue().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, allocator: Allocator, new_capacity: usize) !void	priority_dequeue.zig:349	unchecked here	Ensure that the dequeue can fit at least `new_capacity` items.
+std.PriorityDequeue().ensureUnusedCapacity	fn	fn ensureUnusedCapacity(self: *Self, allocator: Allocator, additional_count: usize) !void	priority_dequeue.zig:360	unchecked here	Ensure that the dequeue can fit at least `additional_count` **more** items.
+std.PriorityDequeue().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, allocator: Allocator, new_len: usize) void	priority_dequeue.zig:365	unchecked here	Reduce allocated capacity to `new_len`.
+std.PriorityDequeue().update	fn	fn update(self: *Self, elem: T, new_elem: T) !void	priority_dequeue.zig:379	unchecked here	
+std.PriorityDequeue().Iterator	struct		priority_dequeue.zig:392	unchecked here	
+std.PriorityDequeue().Iterator.queue	field	*PriorityDequeue(T, Context, compareFn)	priority_dequeue.zig:393	unchecked here	
+std.PriorityDequeue().Iterator.count	field	usize	priority_dequeue.zig:394	unchecked here	
+std.PriorityDequeue().Iterator.next	fn	fn next(it: *Iterator) ?T	priority_dequeue.zig:396	unchecked here	
+std.PriorityDequeue().Iterator.reset	fn	fn reset(it: *Iterator) void	priority_dequeue.zig:403	unchecked here	
+std.PriorityDequeue().iterator	fn	fn iterator(self: *Self) Iterator	priority_dequeue.zig:411	unchecked here	Return an iterator that walks the queue without consuming it.

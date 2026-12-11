@@ -1,0 +1,24 @@
+path	kind	signature	source	status	summary
+std.sort	ns	sort	std.zig:101	verified	
+std.sort.Mode	enum	sort.Mode	sort.zig:7	verified	
+std.sort.Mode.stable	tag		sort.zig:7	compiles here	
+std.sort.Mode.unstable	tag		sort.zig:7	compiles here	
+std.sort.block	fn	fn block( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) void	sort/block.zig:100	verified	Stable in-place sort.
+std.sort.pdq	fn	fn pdq( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (context: @TypeOf(context), lhs: T, rhs: T) bool, ) void	sort/pdq.zig:11	verified	Unstable in-place sort.
+std.sort.pdqContext	fn	fn pdqContext(a: usize, b: usize, context: anytype) void	sort/pdq.zig:52	verified	Unstable in-place sort.
+std.sort.insertion	fn	fn insertion( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) void	sort.zig:16	verified	Stable in-place sort.
+std.sort.insertionContext	fn	fn insertionContext(a: usize, b: usize, context: anytype) void	sort.zig:42	verified	Stable in-place sort.
+std.sort.heap	fn	fn heap( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) void	sort.zig:57	verified	Unstable in-place sort.
+std.sort.heapContext	fn	fn heapContext(a: usize, b: usize, context: anytype) void	sort.zig:83	verified	Unstable in-place sort.
+std.sort.asc	fn	fn asc(comptime T: type) fn (void, T, T) bool	sort.zig:132	verified	Use to generate a comparator function for a given type.
+std.sort.desc	fn	fn desc(comptime T: type) fn (void, T, T) bool	sort.zig:141	verified	Use to generate a comparator function for a given type.
+std.sort.binarySearch	fn	fn binarySearch( comptime T: type, items: []const T, context: anytype, comptime compareFn: fn (@TypeOf(context), T) std.math.Order, ) ?usize	sort.zig:450	verified	Returns the index of an element in `items` returning `.eq` when given to `compareFn`.
+std.sort.lowerBound	fn	fn lowerBound( comptime T: type, items: []const T, context: anytype, comptime compareFn: fn (@TypeOf(context), T) std.math.Order, ) usize	sort.zig:534	verified	Returns the index of the first element in `items` that is greater than or equal to `context`, as determined by `compareFn`.
+std.sort.upperBound	fn	fn upperBound( comptime T: type, items: []const T, context: anytype, comptime compareFn: fn (@TypeOf(context), T) std.math.Order, ) usize	sort.zig:604	verified	Returns the index of the first element in `items` that is greater than `context`, as determined by `compareFn`.
+std.sort.partitionPoint	fn	fn partitionPoint( comptime T: type, items: []const T, context: anytype, comptime predicate: fn (@TypeOf(context), T) bool, ) usize	sort.zig:675	verified	Returns the index of the partition point of `items` in relation to the given predicate.
+std.sort.equalRange	fn	fn equalRange( comptime T: type, items: []const T, context: anytype, comptime compareFn: fn (@TypeOf(context), T) std.math.Order, ) struct { usize, usize }	sort.zig:771	verified	Returns a tuple of the lower and upper indices in `items` between which all elements return `.eq` when given to `compareFn`.
+std.sort.argMin	fn	fn argMin( comptime T: type, items: []const T, context: anytype, comptime lessThan: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) ?usize	sort.zig:846	verified	
+std.sort.min	fn	fn min( comptime T: type, items: []const T, context: anytype, comptime lessThan: fn (context: @TypeOf(context), lhs: T, rhs: T) bool, ) ?T	sort.zig:878	verified	
+std.sort.argMax	fn	fn argMax( comptime T: type, items: []const T, context: anytype, comptime lessThan: fn (context: @TypeOf(context), lhs: T, rhs: T) bool, ) ?usize	sort.zig:898	verified	
+std.sort.max	fn	fn max( comptime T: type, items: []const T, context: anytype, comptime lessThan: fn (context: @TypeOf(context), lhs: T, rhs: T) bool, ) ?T	sort.zig:930	verified	
+std.sort.isSorted	fn	fn isSorted( comptime T: type, items: []const T, context: anytype, comptime lessThan: fn (context: @TypeOf(context), lhs: T, rhs: T) bool, ) bool	sort.zig:950	verified	

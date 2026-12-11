@@ -1,0 +1,12 @@
+path	kind	signature	source	status	summary
+std.BufMap	struct	buf_map.BufMap	buf_map.zig:9	verified	BufMap copies keys and values before they go into the map and frees them when they get removed.
+std.BufMap.hash_map	field	BufMapHashMap	buf_map.zig:10	verified	
+std.BufMap.init	fn	fn init(allocator: Allocator) BufMap	buf_map.zig:17	verified	Create a BufMap backed by a specific allocator.
+std.BufMap.deinit	fn	fn deinit(self: *BufMap) void	buf_map.zig:23	verified	Free the backing storage of the map, as well as all of the stored keys and values.
+std.BufMap.putMove	fn	fn putMove(self: *BufMap, key: []u8, value: []u8) !void	buf_map.zig:36	verified	Same as `put` but the key and value become owned by the BufMap rather than being copied.
+std.BufMap.put	fn	fn put(self: *BufMap, key: []const u8, value: []const u8) !void	buf_map.zig:47	verified	`key` and `value` are copied into the BufMap.
+std.BufMap.getPtr	fn	fn getPtr(self: BufMap, key: []const u8) ?*[]const u8	buf_map.zig:64	verified	Find the address of the value associated with a key.
+std.BufMap.get	fn	fn get(self: BufMap, key: []const u8) ?[]const u8	buf_map.zig:71	verified	Return the map's copy of the value associated with a key.
+std.BufMap.remove	fn	fn remove(self: *BufMap, key: []const u8) void	buf_map.zig:77	verified	Removes the item from the map and frees its value.
+std.BufMap.count	fn	fn count(self: BufMap) BufMapHashMap.Size	buf_map.zig:84	verified	Returns the number of KV pairs stored in the map.
+std.BufMap.iterator	fn	fn iterator(self: *const BufMap) BufMapHashMap.Iterator	buf_map.zig:89	verified	Returns an iterator over entries in the map.

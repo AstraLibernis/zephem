@@ -1,0 +1,120 @@
+path	kind	signature	source	status	summary
+std.testing	ns	testing	std.zig:105	verified	
+std.testing.random_seed	const	u32	testing.zig:11	verified	Provides deterministic randomness in unit tests.
+std.testing.FailingAllocator	ns	testing.FailingAllocator	testing.zig:13	verified	Allocator that fails after N allocations, useful for making sure out of memory conditions are handled correctly.
+std.testing.FailingAllocator.alloc_index	field	usize	testing/FailingAllocator.zig:7	verified	
+std.testing.FailingAllocator.resize_index	field	usize	testing/FailingAllocator.zig:8	verified	
+std.testing.FailingAllocator.internal_allocator	field	mem.Allocator	testing/FailingAllocator.zig:9	verified	
+std.testing.FailingAllocator.allocated_bytes	field	usize	testing/FailingAllocator.zig:10	verified	
+std.testing.FailingAllocator.freed_bytes	field	usize	testing/FailingAllocator.zig:11	verified	
+std.testing.FailingAllocator.allocations	field	usize	testing/FailingAllocator.zig:12	verified	
+std.testing.FailingAllocator.deallocations	field	usize	testing/FailingAllocator.zig:13	verified	
+std.testing.FailingAllocator.stack_addresses	field	[num_stack_frames]usize	testing/FailingAllocator.zig:14	verified	
+std.testing.FailingAllocator.has_induced_failure	field	bool	testing/FailingAllocator.zig:15	verified	
+std.testing.FailingAllocator.fail_index	field	usize	testing/FailingAllocator.zig:16	verified	
+std.testing.FailingAllocator.resize_fail_index	field	usize	testing/FailingAllocator.zig:17	verified	
+std.testing.FailingAllocator.Config	struct	testing.FailingAllocator.Config	testing/FailingAllocator.zig:21	verified	
+std.testing.FailingAllocator.Config.fail_index	field	usize	testing/FailingAllocator.zig:24	verified	The number of successful allocations you can expect from this allocator.
+std.testing.FailingAllocator.Config.resize_fail_index	field	usize	testing/FailingAllocator.zig:27	verified	Number of successful resizes to expect from this allocator.
+std.testing.FailingAllocator.init	fn	fn init(internal_allocator: mem.Allocator, config: Config) FailingAllocator	testing/FailingAllocator.zig:30	verified	
+std.testing.FailingAllocator.allocator	fn	fn allocator(self: *FailingAllocator) mem.Allocator	testing/FailingAllocator.zig:46	verified	
+std.testing.FailingAllocator.getStackTrace	fn	fn getStackTrace(self: *FailingAllocator) std.debug.StackTrace	testing/FailingAllocator.zig:134	verified	Only valid once `has_induced_failure == true`
+std.testing.failing_allocator	const	mem.Allocator	testing.zig:14	verified	
+std.testing.allocator_instance	const	std.heap.SafeAllocator	testing.zig:20	verified	
+std.testing.allocator	const	if (builtin.is_test) allocator_instance.allocator() else @compileError("not testing")	testing.zig:21	unchecked here	
+std.testing.allocator.[then]	const	allocator_instance.allocator()	testing.zig:21	unchecked here	
+std.testing.allocator.[else]	const	@compileError("not testing")	testing.zig:21	unchecked here	
+std.testing.io_instance	const	Io.Threaded	testing.zig:23	verified	
+std.testing.io	const	if (builtin.is_test) io_instance.io() else @compileError("not testing")	testing.zig:24	unchecked here	
+std.testing.io.[then]	const	io_instance.io()	testing.zig:24	unchecked here	
+std.testing.io.[else]	const	@compileError("not testing")	testing.zig:24	unchecked here	
+std.testing.environ	const	Environ	testing.zig:26	unchecked here	
+std.testing.environ.[then]	const	undefined	testing.zig:26	unchecked here	
+std.testing.environ.[else]	const	@compileError("not testing")	testing.zig:26	unchecked here	
+std.testing.log_level	const	log.Level	testing.zig:29	verified	TODO https://github.com/ziglang/zig/issues/5738
+std.testing.backend_can_print	const	true	testing.zig:32	verified	
+std.testing.backend_can_print.[stage2_aarch64,stage2_loongarch,stage2_powerpc,stage2_riscv64,stage2_spirv]	const	false	testing.zig:38	unchecked here	
+std.testing.backend_can_print.[else]	const	true	testing.zig:39	unchecked here	
+std.testing.failPrint	fn	fn failPrint(comptime fmt: []const u8, args: anytype) void	testing.zig:43	verified	Helper function for printing test failure information.
+std.testing.expectEqual	fn	fn expectEqual(expected: anytype, actual: anytype) !void	testing.zig:55	verified	This function is intended to be used only in tests.
+std.testing.expectApproxEqAbs	fn	fn expectApproxEqAbs(expected: anytype, actual: anytype, tolerance: anytype) !void	testing.zig:258	verified	This function is intended to be used only in tests.
+std.testing.expectApproxEqRel	fn	fn expectApproxEqRel(expected: anytype, actual: anytype, tolerance: anytype) !void	testing.zig:294	verified	This function is intended to be used only in tests.
+std.testing.expectEqualSlices	fn	fn expectEqualSlices(comptime T: type, expected: []const T, actual: []const T) !void	testing.zig:331	verified	This function is intended to be used only in tests.
+std.testing.expectEqualSentinel	fn	fn expectEqualSentinel(comptime T: type, comptime sentinel: T, expected: [:sentinel]const T, actual: [:sentinel]const T) !void	testing.zig:541	verified	This function is intended to be used only in tests.
+std.testing.expect	fn	fn expect(ok: bool) !void	testing.zig:583	verified	This function is intended to be used only in tests.
+std.testing.TmpDir	struct	testing.TmpDir	testing.zig:587	verified	
+std.testing.TmpDir.dir	field	Io.Dir	testing.zig:588	verified	
+std.testing.TmpDir.parent_dir	field	Io.Dir	testing.zig:589	verified	
+std.testing.TmpDir.sub_path	field	[sub_path_len]u8	testing.zig:590	verified	
+std.testing.TmpDir.parent_dir_path	const	[]const u8	testing.zig:596	deprecated	Deprecated.
+std.testing.TmpDir.cleanup	fn	fn cleanup(self: *TmpDir) void	testing.zig:598	verified	
+std.testing.tmpDir	fn	fn tmpDir(opts: Io.Dir.OpenOptions) TmpDir	testing.zig:606	verified	
+std.testing.expectError	fn	fn expectError(expected_error: anyerror, actual_error_union: anytype) !void	testing.zig:631	verified	This function is intended to be used only in tests.
+std.testing.expectFmt	fn	fn expectFmt(expected: []const u8, comptime template: []const u8, args: anytype) !void	testing.zig:659	verified	This function is intended to be used only in tests.
+std.testing.expectEqualStrings	fn	fn expectEqualStrings(expected: []const u8, actual: []const u8) !void	testing.zig:671	verified	it prints diagnostics to stderr to show how they are not equal, then returns an error.
+std.testing.expectStringStartsWith	fn	fn expectStringStartsWith(actual: []const u8, expected_starts_with: []const u8) !void	testing.zig:706	verified	This function is intended to be used only in test.
+std.testing.expectStringEndsWith	fn	fn expectStringEndsWith(actual: []const u8, expected_ends_with: []const u8) !void	testing.zig:732	verified	This function is intended to be used only in test.
+std.testing.expectEqualDeep	fn	fn expectEqualDeep(expected: anytype, actual: anytype) error{TestExpectedEqual}!void	testing.zig:769	verified	This function is intended to be used only in tests.
+std.testing.failPrintIndicatorLine	fn	fn failPrintIndicatorLine(source: []const u8, indicator_index: usize) void	testing.zig:1033	verified	Helper function for printing test failure information.
+std.testing.failPrintWithVisibleNewlines	fn	fn failPrintWithVisibleNewlines(source: []const u8) void	testing.zig:1053	verified	Helper function for printing test failure information.
+std.testing.failPrintLine	fn	fn failPrintLine(line: []const u8) void	testing.zig:1062	verified	Helper function for printing test failure information.
+std.testing.checkAllAllocationFailures	fn	fn checkAllAllocationFailures( backing_allocator: std.mem.Allocator, comptime test_fn: anytype, extra_args: CheckAllAllocationFailuresExtraArgs(@TypeOf(test_fn)), ) !void	testing.zig:1145	verified	Exhaustively check that allocation failures within `test_fn` are handled without introducing memory leaks.
+std.testing.refAllDecls	fn	fn refAllDecls(comptime T: type) void	testing.zig:1264	verified	Given a type, references all the declarations inside, so that the semantic analyzer sees them.
+std.testing.Smith	ns	testing.Smith	testing.zig:1271	verified	Used in conjuncation with `std.testing.fuzz` to generate values
+std.testing.Smith.in	field	?[]const u8	testing/Smith.zig:12	verified	Null if the fuzzer is being used, in which case this struct will not be mutated.
+std.testing.Smith.Weight	alias	= std.Build.abi.fuzz.Weight	testing/Smith.zig:14	verified	
+std.testing.Smith.baselineWeights	fn	fn baselineWeights(T: type) []const Weight	testing/Smith.zig:50	verified	Returns an array of weights containing each possible value of `T`.
+std.testing.Smith.value	fn	fn value(s: *Smith, T: type) T	testing/Smith.zig:199	verified	
+std.testing.Smith.valueWeighted	fn	fn valueWeighted(s: *Smith, T: type, weights: []const Weight) T	testing/Smith.zig:205	verified	
+std.testing.Smith.valueRangeAtMost	fn	fn valueRangeAtMost(s: *Smith, T: type, at_least: T, at_most: T) T	testing/Smith.zig:211	verified	
+std.testing.Smith.valueRangeLessThan	fn	fn valueRangeLessThan(s: *Smith, T: type, at_least: T, less_than: T) T	testing/Smith.zig:217	verified	
+std.testing.Smith.index	fn	fn index(s: *Smith, len: usize) usize	testing/Smith.zig:226	verified	It is asserted `len` is nonzero.
+std.testing.Smith.boolWeighted	fn	fn boolWeighted(s: *Smith, false_weight: u64, true_weight: u64) bool	testing/Smith.zig:235	verified	It is asserted that the weight of `false` is non-zero.
+std.testing.Smith.eos	fn	fn eos(s: *Smith) bool	testing/Smith.zig:244	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.eosWeighted	fn	fn eosWeighted(s: *Smith, weights: []const Weight) bool	testing/Smith.zig:255	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.eosWeightedSimple	fn	fn eosWeightedSimple(s: *Smith, false_weight: u64, true_weight: u64) bool	testing/Smith.zig:267	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.bytes	fn	fn bytes(s: *Smith, out: []u8) void	testing/Smith.zig:273	verified	
+std.testing.Smith.bytesWeighted	fn	fn bytesWeighted(s: *Smith, out: []u8, weights: []const Weight) void	testing/Smith.zig:279	verified	
+std.testing.Smith.slice	fn	fn slice(s: *Smith, buf: []u8) u32	testing/Smith.zig:288	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.Smith.sliceWeightedBytes	fn	fn sliceWeightedBytes(s: *Smith, buf: []u8, byte_weights: []const Weight) u32	testing/Smith.zig:298	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.Smith.sliceWeighted	fn	fn sliceWeighted( s: *Smith, buf: []u8, len_weights: []const Weight, byte_weights: []const Weight, ) u32	testing/Smith.zig:308	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.Smith.valueWithHash	fn	fn valueWithHash(s: *Smith, T: type, hash: u32) T	testing/Smith.zig:378	verified	
+std.testing.Smith.valueWeightedWithHash	fn	fn valueWeightedWithHash(s: *Smith, T: type, weights: []const Weight, hash: u32) T	testing/Smith.zig:450	verified	
+std.testing.Smith.valueRangeAtMostWithHash	fn	fn valueRangeAtMostWithHash(s: *Smith, T: type, at_least: T, at_most: T, hash: u32) T	testing/Smith.zig:473	verified	
+std.testing.Smith.valueRangeLessThanWithHash	fn	fn valueRangeLessThanWithHash(s: *Smith, T: type, at_least: T, less_than: T, hash: u32) T	testing/Smith.zig:486	verified	
+std.testing.Smith.indexWithHash	fn	fn indexWithHash(s: *Smith, len: usize, hash: u32) usize	testing/Smith.zig:501	verified	It is asserted `len` is nonzero.
+std.testing.Smith.boolWeightedWithHash	fn	fn boolWeightedWithHash(s: *Smith, false_weight: u64, true_weight: u64, hash: u32) bool	testing/Smith.zig:509	verified	It is asserted that the weight of `false` is non-zero.
+std.testing.Smith.eosWithHash	fn	fn eosWithHash(s: *Smith, hash: u32) bool	testing/Smith.zig:519	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.eosWeightedWithHash	fn	fn eosWeightedWithHash(s: *Smith, weights: []const Weight, hash: u32) bool	testing/Smith.zig:528	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.eosWeightedSimpleWithHash	fn	fn eosWeightedSimpleWithHash(s: *Smith, false_weight: u64, true_weight: u64, hash: u32) bool	testing/Smith.zig:558	verified	This is similar to `value(bool)` however it is gauraunteed to eventually return `true` and provides the fuzzer with an extra hint about the data.
+std.testing.Smith.bytesWithHash	fn	fn bytesWithHash(s: *Smith, out: []u8, hash: u32) void	testing/Smith.zig:566	verified	
+std.testing.Smith.bytesWeightedWithHash	fn	fn bytesWeightedWithHash(s: *Smith, out: []u8, weights: []const Weight, hash: u32) void	testing/Smith.zig:571	verified	
+std.testing.Smith.sliceWithHash	fn	fn sliceWithHash(s: *Smith, buf: []u8, hash: u32) u32	testing/Smith.zig:597	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.Smith.sliceWeightedBytesWithHash	fn	fn sliceWeightedBytesWithHash( s: *Smith, buf: []u8, byte_weights: []const Weight, hash: u32, ) u32	testing/Smith.zig:605	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.Smith.sliceWeightedWithHash	fn	fn sliceWeightedWithHash( s: *Smith, buf: []u8, len_weights: []const Weight, byte_weights: []const Weight, hash: u32, ) u32	testing/Smith.zig:623	verified	Returns the length of the filled slice It is asserted that `buf.len` fits within a u32
+std.testing.FuzzInputOptions	struct	testing.FuzzInputOptions	testing.zig:1273	verified	
+std.testing.FuzzInputOptions.corpus	field	[]const []const u8	testing.zig:1274	verified	
+std.testing.fuzz	fn	fn fuzz( context: anytype, comptime testOne: fn (context: @TypeOf(context), smith: *Smith) anyerror!void, options: FuzzInputOptions, ) anyerror!void	testing.zig:1278	verified	Inline to avoid coverage instrumentation.
+std.testing.Reader	struct	testing.Reader	testing.zig:1287	verified	A `Io.Reader` that writes a predetermined list of buffers during `stream`.
+std.testing.Reader.calls	field	[]const Call	testing.zig:1288	verified	
+std.testing.Reader.interface	field	Io.Reader	testing.zig:1289	verified	
+std.testing.Reader.next_call_index	field	usize	testing.zig:1290	verified	
+std.testing.Reader.next_offset	field	usize	testing.zig:1291	verified	
+std.testing.Reader.artificial_limit	field	Io.Limit	testing.zig:1293	verified	Further reduces how many bytes are written in each `stream` call.
+std.testing.Reader.Call	struct	testing.Reader.Call	testing.zig:1295	verified	
+std.testing.Reader.Call.buffer	field	[]const u8	testing.zig:1296	verified	
+std.testing.Reader.init	fn	fn init(buffer: []u8, calls: []const Call) Reader	testing.zig:1299	verified	
+std.testing.ReaderIndirect	struct	testing.ReaderIndirect	testing.zig:1331	verified	A `Io.Reader` that gets its data from another `Io.Reader`, and always writes to its own buffer (and returns 0) during `stream` and `readVec`.
+std.testing.ReaderIndirect.in	field	*Io.Reader	testing.zig:1332	verified	
+std.testing.ReaderIndirect.interface	field	Io.Reader	testing.zig:1333	verified	
+std.testing.ReaderIndirect.init	fn	fn init(in: *Io.Reader, buffer: []u8) ReaderIndirect	testing.zig:1335	verified	
+std.testing.WriterIndirect	struct	testing.WriterIndirect	testing.zig:1394	verified	A `Io.Writer` that writes its data to another `Io.Writer`, and only writes new data to its own buffer during `drain`.
+std.testing.WriterIndirect.out	field	*Io.Writer	testing.zig:1395	verified	
+std.testing.WriterIndirect.interface	field	Io.Writer	testing.zig:1396	verified	
+std.testing.WriterIndirect.init	fn	fn init(out: *Io.Writer, buffer: []u8) WriterIndirect	testing.zig:1398	verified	
+std.testing.Smith.Weight.min	resolved	u64		verified	
+std.testing.Smith.Weight.max	resolved	u64		verified	
+std.testing.Smith.Weight.weight	resolved	u64		verified	
+std.testing.Smith.Weight.value	resolved	fn (type, anytype, u64) callconv(.@"inline") Build.abi.fuzz.Weight		verified	
+std.testing.Smith.Weight.rangeAtMost	resolved	fn (type, anytype, anytype, u64) callconv(.@"inline") Build.abi.fuzz.Weight		verified	
+std.testing.Smith.Weight.rangeLessThan	resolved	fn (type, anytype, anytype, u64) callconv(.@"inline") Build.abi.fuzz.Weight		verified	

@@ -1,0 +1,8 @@
+path	kind	signature	source	status	summary
+std.DynLib	struct	dynamic_library.DynLib	dynamic_library.zig:14	verified	Cross-platform dynamic library loading and symbol lookup.
+std.DynLib.inner	field	InnerType	dynamic_library.zig:27	verified	
+std.DynLib.Error	const	error{AccessDenied,AntivirusInterference,BadPathName,Canceled,DeviceBusy,ElfHashTableNotFound,ElfStringSectionNotFound,ElfSymSectionNotFound,FileBusy,FileLocksUnsupported,FileNotFound,FileTooBig,IsDir,LockedMemoryLimitExceeded,MappingAlreadyExists,MemoryMappingNotSupported,MissingDynamicLinkingInformation,NameTooLong,NetworkNotFound,NoDevice,NoSpaceLeft,NotDir,NotDynamicLibrary,NotElfFile,OutOfMemory,PathAlreadyExists,PermissionDenied,PipeBusy,ProcessFdQuotaExceeded,ReadOnlyFileSystem,Streaming,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected,WouldBlock}	dynamic_library.zig:29	verified	
+std.DynLib.open	fn	fn open(path: []const u8) Error!DynLib	dynamic_library.zig:32	verified	Trusts the file.
+std.DynLib.openZ	fn	fn openZ(path_c: [*:0]const u8) Error!DynLib	dynamic_library.zig:41	verified	Trusts the file.
+std.DynLib.close	fn	fn close(self: *DynLib) void	dynamic_library.zig:50	verified	Trusts the file.
+std.DynLib.lookup	fn	fn lookup(self: *DynLib, comptime T: type, name: [:0]const u8) ?T	dynamic_library.zig:54	verified	

@@ -1,0 +1,91 @@
+path	kind	signature	source	status	summary
+std.zon	ns	zon	std.zig:113	verified	ZON parsing and stringification.
+std.zon.parse	ns	zon.parse	zon.zig:42	verified	Use `fromSlice`/`fromSliceNoAlloc` to parse a ZON string into a Zig value.
+std.zon.parse.Diagnostics	struct	zon.parse.Diagnostics	zon/parse.zig:27	verified	Errors encountered while parsing ZON.
+std.zon.parse.Diagnostics.errors	field	[]const Error	zon/parse.zig:28	verified	
+std.zon.parse.Diagnostics.log	fn	fn log(self: *const Diagnostics, path: []const u8) void	zon/parse.zig:31	verified	Log the failure with `std.log.err`.
+std.zon.parse.Diagnostics.fatal	fn	fn fatal(self: *const Diagnostics, path: []const u8) noreturn	zon/parse.zig:63	verified	Log the failure with `std.log.err`, and then terminate the process with exit code 1.
+std.zon.parse.Diagnostics.fmt	fn	fn fmt(self: *const Diagnostics, path: []const u8) Formatter	zon/parse.zig:92	verified	Formats a human readable description of any errors.
+std.zon.parse.Diagnostics.Formatter	struct	zon.parse.Diagnostics.Formatter	zon/parse.zig:115	verified	
+std.zon.parse.Diagnostics.Formatter.path	field	[]const u8	zon/parse.zig:116	verified	
+std.zon.parse.Diagnostics.Formatter.errors	field	[]const Error	zon/parse.zig:117	verified	
+std.zon.parse.Diagnostics.Formatter.format	fn	fn format(self: *const @This(), w: *std.Io.Writer) std.Io.Writer.Error!void	zon/parse.zig:119	verified	
+std.zon.parse.Diagnostics.Error	struct	zon.parse.Diagnostics.Error	zon/parse.zig:141	verified	
+std.zon.parse.Diagnostics.Error.msg	field	[]const u8	zon/parse.zig:142	verified	
+std.zon.parse.Diagnostics.Error.loc	field	Ast.Location	zon/parse.zig:143	verified	
+std.zon.parse.Diagnostics.Error.token	field	Ast.OptionalTokenIndex	zon/parse.zig:144	verified	
+std.zon.parse.Diagnostics.Error.node_or_offset	field	u32	zon/parse.zig:147	verified	If `token == .none`, this is an `Ast.Node.Index`.
+std.zon.parse.Diagnostics.Error.notes	field	[]Note	zon/parse.zig:148	verified	
+std.zon.parse.Diagnostics.Note	struct	zon.parse.Diagnostics.Note	zon/parse.zig:168	verified	
+std.zon.parse.Diagnostics.Note.msg	field	[]const u8	zon/parse.zig:169	verified	
+std.zon.parse.Diagnostics.Note.loc	field	Ast.Location	zon/parse.zig:170	verified	
+std.zon.parse.Diagnostics.Note.token	field	Ast.OptionalTokenIndex	zon/parse.zig:171	verified	
+std.zon.parse.Diagnostics.Note.node_or_offset	field	u32	zon/parse.zig:174	verified	If `token == .none`, this is an `Ast.Node.Index`.
+std.zon.parse.Options	struct	zon.parse.Options	zon/parse.zig:193	verified	
+std.zon.parse.Options.gpa	field	Allocator	zon/parse.zig:195	verified	Used for scratch allocations.
+std.zon.parse.Options.arena	field	Allocator	zon/parse.zig:197	verified	Used for allocating diagnostics and results.
+std.zon.parse.Options.source	field	[:0]const u8	zon/parse.zig:199	verified	The ZON source to parse.
+std.zon.parse.Options.diagnostics	field	*Diagnostics	zon/parse.zig:202	verified	Initialized by the callee with a human readable description of any parse errors that occured.
+std.zon.parse.Options.ignore_unknown_fields	field	bool	zon/parse.zig:204	verified	If true, unknown fields do not error.
+std.zon.parse.fromSlice	fn	fn fromSlice(T: type, options: Options) error{ OutOfMemory, ParseZon }!T	zon/parse.zig:208	verified	Parses the given slice as ZON, writing any errors to `options.diagnostics`.
+std.zon.parse.fromSliceNoAlloc	fn	fn fromSliceNoAlloc(T: type, options: Options) error{ OutOfMemory, ParseZon }!T	zon/parse.zig:257	verified	Like `fromSlice` but the result type may not contain pointers, allowing it to outlive `options.arena`.
+std.zon.parse.updateFromSlice	fn	fn updateFromSlice( T: type, value: *T, options: Options, ) error{ OutOfMemory, ParseZon }!void	zon/parse.zig:268	verified	Similar to `fromSlice`, but updates the existing contents of `value` in place.
+std.zon.parse.updateFromSliceNoAlloc	fn	fn updateFromSliceNoAlloc( T: type, value: *T, options: Options, ) error{ OutOfMemory, ParseZon }!void	zon/parse.zig:345	verified	Like `updateFromSlice` but the `T` may not contain pointers, allowing `value` to outlive `options.arena`.
+std.zon.parse.FromZoirOptions	struct	zon.parse.FromZoirOptions	zon/parse.zig:379	verified	
+std.zon.parse.FromZoirOptions.arena	field	Allocator	zon/parse.zig:381	verified	Used for allocating diagnostics and results.
+std.zon.parse.FromZoirOptions.ast	field	*const Ast	zon/parse.zig:383	verified	The AST for this ZON value.
+std.zon.parse.FromZoirOptions.zoir	field	*const Zoir	zon/parse.zig:385	verified	The zig object intermediate representation of this ZON value.
+std.zon.parse.FromZoirOptions.node	field	Zoir.Node.Index	zon/parse.zig:387	verified	The node to start parsing at.
+std.zon.parse.FromZoirOptions.diagnostics	field	*Diagnostics	zon/parse.zig:390	verified	Initialized by the callee with a human readable description of any parse errors that occured.
+std.zon.parse.FromZoirOptions.ignore_unknown_fields	field	bool	zon/parse.zig:392	verified	If true, unknown fields do not error.
+std.zon.parse.fromZoir	fn	fn fromZoir(T: type, options: FromZoirOptions) error{ OutOfMemory, ParseZon }!T	zon/parse.zig:396	verified	Like `fromSlice`, but operates on `Zoir` instead of ZON source.
+std.zon.parse.fromZoirNoAlloc	fn	fn fromZoirNoAlloc(T: type, options: FromZoirOptions) error{ OutOfMemory, ParseZon }!T	zon/parse.zig:403	verified	Like `fromSliceNoAlloc`, but operates on `Zoir` instead of ZON source.
+std.zon.parse.updateFromZoir	fn	fn updateFromZoir( T: type, value: *T, options: FromZoirOptions, ) error{ OutOfMemory, ParseZon }!void	zon/parse.zig:409	verified	Like `updateFromSlice`, but operates on `Zoir` instead of ZON source.
+std.zon.parse.updateFromZoirNoAlloc	fn	fn updateFromZoirNoAlloc( T: type, value: *T, options: FromZoirOptions, ) error{ OutOfMemory, ParseZon }!void	zon/parse.zig:418	verified	Like `updateFromSliceNoAlloc`, but operates on `Zoir` instead of ZON source.
+std.zon.stringify	ns	zon.stringify	zon.zig:43	verified	ZON can be serialized with `serialize`.
+std.zon.stringify.SerializeOptions	struct	zon.stringify.SerializeOptions	zon/stringify.zig:29	verified	
+std.zon.stringify.SerializeOptions.whitespace	field	bool	zon/stringify.zig:31	verified	If false, whitespace is omitted.
+std.zon.stringify.SerializeOptions.emit_codepoint_literals	field	Serializer.EmitCodepointLiterals	zon/stringify.zig:33	verified	Determines when to emit Unicode code point literals as opposed to integer literals.
+std.zon.stringify.SerializeOptions.emit_strings_as_containers	field	bool	zon/stringify.zig:36	verified	If true, slices of `u8`s, and pointers to arrays of `u8` are serialized as containers.
+std.zon.stringify.SerializeOptions.emit_default_optional_fields	field	bool	zon/stringify.zig:39	verified	If false, struct fields are not written if they are equal to their default value.
+std.zon.stringify.SerializeOptions.escape_non_ascii	field	bool	zon/stringify.zig:41	verified	If true, non-ASCII unicode characters are escaped.
+std.zon.stringify.serialize	fn	fn serialize(val: anytype, options: SerializeOptions, writer: *Writer) Writer.Error!void	zon/stringify.zig:47	verified	Serialize the given value as ZON.
+std.zon.stringify.serializeMaxDepth	fn	fn serializeMaxDepth( val: anytype, options: SerializeOptions, writer: *Writer, depth: usize, ) Serializer.DepthError!void	zon/stringify.zig:64	verified	Like `serialize`, but recursive types are allowed.
+std.zon.stringify.serializeArbitraryDepth	fn	fn serializeArbitraryDepth( val: anytype, options: SerializeOptions, writer: *Writer, ) Serializer.Error!void	zon/stringify.zig:85	verified	Like `serialize`, but recursive types are allowed.
+std.zon.Serializer	nsref	zon.Serializer	zon.zig:44	verified	
+std.zon.fmt	fn	fn fmt(value: anytype, options: stringify.SerializeOptions) Formatter(@TypeOf(value))	zon.zig:47	verified	Returns a formatter that formats the given value using stringify.
+std.zon.Formatter	fn	fn Formatter(comptime T: type) type	zon.zig:74	verified	Formats the given value using stringify.
+std.zon.Formatter()	struct		zon.zig:75	unchecked here	
+std.zon.Formatter().value	field	T	zon.zig:76	unchecked here	
+std.zon.Formatter().options	field	stringify.SerializeOptions	zon.zig:77	unchecked here	
+std.zon.Formatter().format	fn	fn format(self: @This(), writer: *std.Io.Writer) std.Io.Writer.Error!void	zon.zig:79	unchecked here	
+std.zon.Serializer.options	resolved	zon.Serializer.Options		verified	
+std.zon.Serializer.indent_level	resolved	u8		verified	
+std.zon.Serializer.writer	resolved	*Io.Writer		verified	
+std.zon.Serializer.Error	resolved	error{WriteFailed}		verified	
+std.zon.Serializer.DepthError	resolved	error{ExceededMaxDepth,WriteFailed}		verified	
+std.zon.Serializer.Options	resolved	zon.Serializer.Options		verified	
+std.zon.Serializer.ContainerOptions	resolved	zon.Serializer.ContainerOptions		verified	
+std.zon.Serializer.ValueOptions	resolved	zon.Serializer.ValueOptions		verified	
+std.zon.Serializer.EmitCodepointLiterals	resolved	zon.Serializer.EmitCodepointLiterals		verified	
+std.zon.Serializer.value	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions) error{WriteFailed}!void		verified	
+std.zon.Serializer.valueMaxDepth	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions, usize) error{ExceededMaxDepth,WriteFailed}!void		verified	
+std.zon.Serializer.valueArbitraryDepth	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions) error{WriteFailed}!void		verified	
+std.zon.Serializer.int	resolved	fn (*zon.Serializer, anytype) error{WriteFailed}!void		verified	
+std.zon.Serializer.float	resolved	fn (*zon.Serializer, anytype) error{WriteFailed}!void		verified	
+std.zon.Serializer.ident	resolved	fn (*zon.Serializer, []const u8) error{WriteFailed}!void		verified	
+std.zon.Serializer.CodePointError	resolved	error{InvalidCodepoint,WriteFailed}		verified	
+std.zon.Serializer.CodePointOptions	resolved	zon.Serializer.CodePointOptions		verified	
+std.zon.Serializer.codePoint	resolved	fn (*zon.Serializer, u21, zon.Serializer.CodePointOptions) error{InvalidCodepoint,WriteFailed}!void		verified	
+std.zon.Serializer.tuple	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions) error{WriteFailed}!void		verified	
+std.zon.Serializer.tupleMaxDepth	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions, usize) error{ExceededMaxDepth,WriteFailed}!void		verified	
+std.zon.Serializer.tupleArbitraryDepth	resolved	fn (*zon.Serializer, anytype, zon.Serializer.ValueOptions) error{WriteFailed}!void		verified	
+std.zon.Serializer.StringOptions	resolved	zon.Serializer.StringOptions		verified	
+std.zon.Serializer.string	resolved	fn (*zon.Serializer, []const u8, zon.Serializer.StringOptions) error{WriteFailed}!void		verified	
+std.zon.Serializer.MultilineStringOptions	resolved	zon.Serializer.MultilineStringOptions		verified	
+std.zon.Serializer.MultilineStringError	resolved	error{InnerCarriageReturn,WriteFailed}		verified	
+std.zon.Serializer.multilineString	resolved	fn (*zon.Serializer, []const u8, zon.Serializer.MultilineStringOptions) error{InnerCarriageReturn,WriteFailed}!void		verified	
+std.zon.Serializer.beginStruct	resolved	fn (*zon.Serializer, zon.Serializer.ContainerOptions) error{WriteFailed}!zon.Serializer.Struct		verified	
+std.zon.Serializer.beginTuple	resolved	fn (*zon.Serializer, zon.Serializer.ContainerOptions) error{WriteFailed}!zon.Serializer.Tuple		verified	
+std.zon.Serializer.Tuple	resolved	zon.Serializer.Tuple		verified	
+std.zon.Serializer.Struct	resolved	zon.Serializer.Struct		verified	

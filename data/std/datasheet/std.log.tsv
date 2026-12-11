@@ -1,0 +1,35 @@
+path	kind	signature	source	status	summary
+std.log	ns	log	std.zig:91	verified	std.log is a standardized interface for logging which allows for the logging of programs and libraries using this interface to be formatted and filtered by the implementer of the `std.options.logFn` f…
+std.log.Level	enum	log.Level	log.zig:30	verified	
+std.log.Level.err	tag		log.zig:33	compiles here	Error: something has gone wrong.
+std.log.Level.warn	tag		log.zig:36	compiles here	Warning: it is uncertain if something has gone wrong or not, but the circumstances would be worth investigating.
+std.log.Level.info	tag		log.zig:38	compiles here	Info: general messages about the state of the program.
+std.log.Level.debug	tag		log.zig:40	compiles here	Debug: messages only useful for debugging.
+std.log.Level.asText	fn	fn asText(comptime self: Level) []const u8	log.zig:43	verified	Returns a string literal of the given level in full text form.
+std.log.default_level	const	Level	log.zig:54	verified	The default log level is based on build mode.
+std.log.default_level.[debug]	const	.debug	log.zig:55	unchecked here	
+std.log.default_level.[safe,fast,small]	const	.info	log.zig:56	unchecked here	
+std.log.ScopeLevel	struct	log.ScopeLevel	log.zig:59	verified	
+std.log.ScopeLevel.scope	field	@EnumLiteral()	log.zig:60	verified	
+std.log.ScopeLevel.level	field	Level	log.zig:61	verified	
+std.log.logEnabled	fn	fn logEnabled(comptime level: Level, comptime scope: @EnumLiteral()) bool	log.zig:76	verified	Determine if a specific log message level and scope combination are enabled for logging.
+std.log.terminalMode	alias	= std.Options.logTerminalMode	log.zig:83	verified	
+std.log.defaultTerminalMode	fn	fn defaultTerminalMode() std.Io.Terminal.Mode	log.zig:85	verified	
+std.log.defaultLog	fn	fn defaultLog( comptime level: Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype, ) void	log.zig:96	verified	The default implementation for the log function.
+std.log.defaultLogFileTerminal	fn	fn defaultLogFileTerminal( comptime level: Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype, t: std.Io.Terminal, ) std.Io.Writer.Error!void	log.zig:111	verified	
+std.log.scoped	fn	fn scoped(comptime scope: @EnumLiteral()) type	log.zig:137	verified	Returns a scoped logging namespace that logs all messages using the scope provided here.
+std.log.scoped()	struct		log.zig:138	unchecked here	
+std.log.scoped().err	fn	fn err( comptime format: []const u8, args: anytype, ) void	log.zig:142	unchecked here	Log an error message.
+std.log.scoped().warn	fn	fn warn( comptime format: []const u8, args: anytype, ) void	log.zig:153	unchecked here	Log a warning message.
+std.log.scoped().info	fn	fn info( comptime format: []const u8, args: anytype, ) void	log.zig:162	unchecked here	Log an info message.
+std.log.scoped().debug	fn	fn debug( comptime format: []const u8, args: anytype, ) void	log.zig:171	unchecked here	Log a debug message.
+std.log.default_log_scope	const	@EnumLiteral()	log.zig:180	verified	
+std.log.default	const	log.scoped(.default)	log.zig:183	verified	The default scoped logging namespace.
+std.log.err	alias	= std.log.scoped().err	log.zig:188	verified	Log an error message using the default scope.
+std.log.warn	alias	= std.log.scoped().warn	log.zig:193	verified	Log a warning message using the default scope.
+std.log.info	alias	= std.log.scoped().info	log.zig:197	verified	Log an info message using the default scope.
+std.log.debug	alias	= std.log.scoped().debug	log.zig:201	verified	Log a debug message using the default scope.
+std.log.default.err	resolved	fn (comptime []const u8, anytype) void		verified	
+std.log.default.warn	resolved	fn (comptime []const u8, anytype) void		verified	
+std.log.default.info	resolved	fn (comptime []const u8, anytype) void		verified	
+std.log.default.debug	resolved	fn (comptime []const u8, anytype) void		verified	

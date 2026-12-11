@@ -1,0 +1,1329 @@
+path	kind	signature	source	status	summary
+std.zig	ns	zig	std.zig:111	verified	Builds of the Zig compiler are distributed partly in source form.
+std.zig.ErrorBundle	ns	zig.ErrorBundle	zig.zig:20	verified	To support incremental compilation, errors are stored in various places so that they can be created and destroyed appropriately.
+std.zig.ErrorBundle.string_bytes	field	[]const u8	zig/ErrorBundle.zig:17	verified	
+std.zig.ErrorBundle.extra	field	[]const u32	zig/ErrorBundle.zig:19	verified	The first thing in this array is an `ErrorMessageList`.
+std.zig.ErrorBundle.String	alias	= u32	zig/ErrorBundle.zig:22	verified	Index into `string_bytes`.
+std.zig.ErrorBundle.OptionalString	alias	= u32	zig/ErrorBundle.zig:24	verified	Index into `string_bytes`, or null.
+std.zig.ErrorBundle.empty	const	ErrorBundle	zig/ErrorBundle.zig:27	verified	Special encoding when there are no errors.
+std.zig.ErrorBundle.MessageIndex	enum	zig.ErrorBundle.MessageIndex	zig/ErrorBundle.zig:33	verified	
+std.zig.ErrorBundle.MessageIndex._	tag		zig/ErrorBundle.zig:34	compiles here	
+std.zig.ErrorBundle.SourceLocationIndex	enum	zig.ErrorBundle.SourceLocationIndex	zig/ErrorBundle.zig:38	verified	
+std.zig.ErrorBundle.SourceLocationIndex.none	tag	0	zig/ErrorBundle.zig:39	compiles here	
+std.zig.ErrorBundle.SourceLocationIndex._	tag		zig/ErrorBundle.zig:40	compiles here	
+std.zig.ErrorBundle.ErrorMessageList	struct	zig.ErrorBundle.ErrorMessageList	zig/ErrorBundle.zig:44	verified	There will be a MessageIndex for each len at start.
+std.zig.ErrorBundle.ErrorMessageList.len	field	u32	zig/ErrorBundle.zig:45	verified	
+std.zig.ErrorBundle.ErrorMessageList.start	field	u32	zig/ErrorBundle.zig:46	verified	
+std.zig.ErrorBundle.ErrorMessageList.compile_log_text	field	OptionalString	zig/ErrorBundle.zig:48	verified	null-terminated string index.
+std.zig.ErrorBundle.SourceLocation	struct	zig.ErrorBundle.SourceLocation	zig/ErrorBundle.zig:53	verified	Trailing: * ReferenceTrace for each reference_trace_len
+std.zig.ErrorBundle.SourceLocation.src_path	field	String	zig/ErrorBundle.zig:54	verified	
+std.zig.ErrorBundle.SourceLocation.line	field	u32	zig/ErrorBundle.zig:55	verified	
+std.zig.ErrorBundle.SourceLocation.column	field	u32	zig/ErrorBundle.zig:56	verified	
+std.zig.ErrorBundle.SourceLocation.span_start	field	u32	zig/ErrorBundle.zig:58	verified	byte offset of starting token
+std.zig.ErrorBundle.SourceLocation.span_main	field	u32	zig/ErrorBundle.zig:60	verified	byte offset of main error location
+std.zig.ErrorBundle.SourceLocation.span_end	field	u32	zig/ErrorBundle.zig:62	verified	byte offset of end of last token
+std.zig.ErrorBundle.SourceLocation.source_line	field	OptionalString	zig/ErrorBundle.zig:64	verified	Does not include the trailing newline.
+std.zig.ErrorBundle.SourceLocation.reference_trace_len	field	u32	zig/ErrorBundle.zig:65	verified	
+std.zig.ErrorBundle.ErrorMessage	struct	zig.ErrorBundle.ErrorMessage	zig/ErrorBundle.zig:70	verified	Trailing: * MessageIndex for each notes_len.
+std.zig.ErrorBundle.ErrorMessage.msg	field	String	zig/ErrorBundle.zig:71	verified	
+std.zig.ErrorBundle.ErrorMessage.count	field	u32	zig/ErrorBundle.zig:73	verified	Usually one, but incremented for redundant messages.
+std.zig.ErrorBundle.ErrorMessage.src_loc	field	SourceLocationIndex	zig/ErrorBundle.zig:74	verified	
+std.zig.ErrorBundle.ErrorMessage.notes_len	field	u32	zig/ErrorBundle.zig:75	verified	
+std.zig.ErrorBundle.ReferenceTrace	struct	zig.ErrorBundle.ReferenceTrace	zig/ErrorBundle.zig:78	verified	
+std.zig.ErrorBundle.ReferenceTrace.decl_name	field	String	zig/ErrorBundle.zig:83	verified	null terminated string index Except for the sentinel ReferenceTrace element, in which case: * 0 means remaining references hidden * >0 means N references hidden
+std.zig.ErrorBundle.ReferenceTrace.src_loc	field	SourceLocationIndex	zig/ErrorBundle.zig:86	verified	Index into extra of a SourceLocation If this is 0, this is the sentinel ReferenceTrace element.
+std.zig.ErrorBundle.deinit	fn	fn deinit(eb: *ErrorBundle, gpa: Allocator) void	zig/ErrorBundle.zig:89	verified	
+std.zig.ErrorBundle.errorMessageCount	fn	fn errorMessageCount(eb: ErrorBundle) u32	zig/ErrorBundle.zig:95	verified	
+std.zig.ErrorBundle.getErrorMessageList	fn	fn getErrorMessageList(eb: ErrorBundle) ErrorMessageList	zig/ErrorBundle.zig:100	verified	
+std.zig.ErrorBundle.getMessages	fn	fn getMessages(eb: ErrorBundle) []const MessageIndex	zig/ErrorBundle.zig:104	verified	
+std.zig.ErrorBundle.getErrorMessage	fn	fn getErrorMessage(eb: ErrorBundle, index: MessageIndex) ErrorMessage	zig/ErrorBundle.zig:109	verified	
+std.zig.ErrorBundle.getSourceLocation	fn	fn getSourceLocation(eb: ErrorBundle, index: SourceLocationIndex) SourceLocation	zig/ErrorBundle.zig:113	verified	
+std.zig.ErrorBundle.getNotes	fn	fn getNotes(eb: ErrorBundle, index: MessageIndex) []const MessageIndex	zig/ErrorBundle.zig:118	verified	
+std.zig.ErrorBundle.getCompileLogOutput	fn	fn getCompileLogOutput(eb: ErrorBundle) [:0]const u8	zig/ErrorBundle.zig:124	verified	
+std.zig.ErrorBundle.nullTerminatedString	fn	fn nullTerminatedString(eb: ErrorBundle, index: String) [:0]const u8	zig/ErrorBundle.zig:151	verified	Given an index into `string_bytes` returns the null-terminated string found there.
+std.zig.ErrorBundle.RenderOptions	struct	zig.ErrorBundle.RenderOptions	zig/ErrorBundle.zig:160	verified	
+std.zig.ErrorBundle.RenderOptions.include_reference_trace	field	bool	zig/ErrorBundle.zig:161	verified	
+std.zig.ErrorBundle.RenderOptions.include_source_line	field	bool	zig/ErrorBundle.zig:162	verified	
+std.zig.ErrorBundle.RenderOptions.include_log_text	field	bool	zig/ErrorBundle.zig:163	verified	
+std.zig.ErrorBundle.RenderToStderrError	const	error{AccessDenied,BrokenPipe,Canceled,DeviceBusy,DiskQuota,FileBusy,FileTooBig,InputOutput,LockViolation,NoDevice,NoSpaceLeft,NotOpenForWriting,PermissionDenied,SystemResources,Unexpected,WouldBlock}	zig/ErrorBundle.zig:166	verified	
+std.zig.ErrorBundle.renderToStderr	fn	fn renderToStderr(eb: ErrorBundle, io: Io, options: RenderOptions, color: std.zig.Color) RenderToStderrError!void	zig/ErrorBundle.zig:168	verified	
+std.zig.ErrorBundle.renderToWriter	fn	fn renderToWriter(eb: ErrorBundle, options: RenderOptions, w: *Writer) Writer.Error!void	zig/ErrorBundle.zig:178	verified	
+std.zig.ErrorBundle.renderToTerminal	fn	fn renderToTerminal(eb: ErrorBundle, options: RenderOptions, t: Io.Terminal) Io.Terminal.SetColorError!void	zig/ErrorBundle.zig:185	verified	
+std.zig.ErrorBundle.readAlloc	fn	fn readAlloc( r: *Io.Reader, gpa: Allocator, extra_len: u32, string_bytes_len: u32, ) Io.Reader.ReadAllocError!ErrorBundle	zig/ErrorBundle.zig:200	verified	
+std.zig.ErrorBundle.Wip	struct	zig.ErrorBundle.Wip	zig/ErrorBundle.zig:356	verified	
+std.zig.ErrorBundle.Wip.gpa	field	Allocator	zig/ErrorBundle.zig:357	verified	
+std.zig.ErrorBundle.Wip.string_bytes	field	std.ArrayList(u8)	zig/ErrorBundle.zig:358	verified	
+std.zig.ErrorBundle.Wip.extra	field	std.ArrayList(u32)	zig/ErrorBundle.zig:360	verified	The first thing in this array is a ErrorMessageList.
+std.zig.ErrorBundle.Wip.root_list	field	std.ArrayList(MessageIndex)	zig/ErrorBundle.zig:361	verified	
+std.zig.ErrorBundle.Wip.init	fn	fn init(gpa: Allocator) !Wip	zig/ErrorBundle.zig:363	verified	
+std.zig.ErrorBundle.Wip.deinit	fn	fn deinit(wip: *Wip) void	zig/ErrorBundle.zig:384	verified	
+std.zig.ErrorBundle.Wip.toOwnedBundle	fn	fn toOwnedBundle(wip: *Wip, compile_log_text: []const u8) !ErrorBundle	zig/ErrorBundle.zig:392	verified	
+std.zig.ErrorBundle.Wip.tmpBundle	fn	fn tmpBundle(wip: Wip) ErrorBundle	zig/ErrorBundle.zig:432	verified	
+std.zig.ErrorBundle.Wip.addString	fn	fn addString(wip: *Wip, s: []const u8) Allocator.Error!String	zig/ErrorBundle.zig:439	verified	
+std.zig.ErrorBundle.Wip.printString	fn	fn printString(wip: *Wip, comptime fmt: []const u8, args: anytype) Allocator.Error!String	zig/ErrorBundle.zig:448	verified	
+std.zig.ErrorBundle.Wip.addRootErrorMessage	fn	fn addRootErrorMessage(wip: *Wip, em: ErrorMessage) Allocator.Error!void	zig/ErrorBundle.zig:456	verified	
+std.zig.ErrorBundle.Wip.addRootErrorMessageWithNotes	fn	fn addRootErrorMessageWithNotes( wip: *Wip, msg: ErrorMessage, notes: []const ErrorMessage, ) !void	zig/ErrorBundle.zig:461	verified	
+std.zig.ErrorBundle.Wip.addErrorMessage	fn	fn addErrorMessage(wip: *Wip, em: ErrorMessage) Allocator.Error!MessageIndex	zig/ErrorBundle.zig:473	verified	
+std.zig.ErrorBundle.Wip.addErrorMessageAssumeCapacity	fn	fn addErrorMessageAssumeCapacity(wip: *Wip, em: ErrorMessage) MessageIndex	zig/ErrorBundle.zig:477	verified	
+std.zig.ErrorBundle.Wip.addSourceLocation	fn	fn addSourceLocation(wip: *Wip, sl: SourceLocation) Allocator.Error!SourceLocationIndex	zig/ErrorBundle.zig:481	verified	
+std.zig.ErrorBundle.Wip.addReferenceTrace	fn	fn addReferenceTrace(wip: *Wip, rt: ReferenceTrace) Allocator.Error!void	zig/ErrorBundle.zig:485	verified	
+std.zig.ErrorBundle.Wip.addBundleAsNotes	fn	fn addBundleAsNotes(wip: *Wip, other: ErrorBundle) Allocator.Error!void	zig/ErrorBundle.zig:489	verified	
+std.zig.ErrorBundle.Wip.addBundleAsRoots	fn	fn addBundleAsRoots(wip: *Wip, other: ErrorBundle) !void	zig/ErrorBundle.zig:506	verified	
+std.zig.ErrorBundle.Wip.reserveNotes	fn	fn reserveNotes(wip: *Wip, notes_len: u32) !u32	zig/ErrorBundle.zig:521	verified	
+std.zig.ErrorBundle.Wip.addZirErrorMessages	fn	fn addZirErrorMessages( eb: *ErrorBundle.Wip, zir: std.zig.Zir, tree: std.zig.Ast, source: [:0]const u8, src_path: []const u8, ) !void	zig/ErrorBundle.zig:528	verified	
+std.zig.ErrorBundle.Wip.addZoirErrorMessages	fn	fn addZoirErrorMessages( eb: *ErrorBundle.Wip, zoir: std.zig.Zoir, tree: std.zig.Ast, source: [:0]const u8, src_path: []const u8, ) !void	zig/ErrorBundle.zig:614	verified	
+std.zig.Server	ns	zig.Server	zig.zig:21	verified	
+std.zig.Server.in	field	*Reader	zig/Server.zig:13	verified	
+std.zig.Server.out	field	*Writer	zig/Server.zig:14	verified	
+std.zig.Server.build_system_version	const	u32	zig/Server.zig:22	verified	The ABI version of the build system protocol.
+std.zig.Server.Message	struct	zig.Server.Message	zig/Server.zig:24	verified	
+std.zig.Server.Message.Header	struct	zig.Server.Message.Header	zig/Server.zig:25	verified	
+std.zig.Server.Message.Header.tag	field	Tag	zig/Server.zig:26	verified	
+std.zig.Server.Message.Header.bytes_len	field	u32	zig/Server.zig:28	verified	Size of the body only; does not include this Header.
+std.zig.Server.Message.Tag	enum	zig.Server.Message.Tag	zig/Server.zig:31	verified	
+std.zig.Server.Message.Tag.zig_version	tag		zig/Server.zig:33	compiles here	Body is a UTF-8 string.
+std.zig.Server.Message.Tag.error_bundle	tag		zig/Server.zig:35	compiles here	Body is an ErrorBundle.
+std.zig.Server.Message.Tag.emit_digest	tag		zig/Server.zig:37	compiles here	Body is a EmitDigest.
+std.zig.Server.Message.Tag.test_metadata	tag		zig/Server.zig:39	compiles here	Body is a TestMetadata
+std.zig.Server.Message.Tag.test_results	tag		zig/Server.zig:41	compiles here	Body is a TestResults
+std.zig.Server.Message.Tag.test_started	tag		zig/Server.zig:47	compiles here	Does not have a body.
+std.zig.Server.Message.Tag.file_system_inputs	tag		zig/Server.zig:55	compiles here	Body is a series of strings, delimited by null bytes.
+std.zig.Server.Message.Tag.coverage_id	tag		zig/Server.zig:63	compiles here	Body is: - a u64le that indicates the file path within the cache used to store coverage information.
+std.zig.Server.Message.Tag.fuzz_start_addr	tag		zig/Server.zig:67	compiles here	Body is a u64le that indicates the function pointer virtual memory address of the fuzz unit test.
+std.zig.Server.Message.Tag.fuzz_test_change	tag		zig/Server.zig:70	compiles here	Body is: - u32le test index.
+std.zig.Server.Message.Tag.broadcast_fuzz_input	tag		zig/Server.zig:74	compiles here	Body is: - u32le test index - input in remaining bytes
+std.zig.Server.Message.Tag.time_report	tag		zig/Server.zig:76	compiles here	Body is a TimeReport.
+std.zig.Server.Message.Tag.discovered_inputs	tag		zig/Server.zig:80	compiles here	Body is a sequence of: - root_dir: InputDir, - sub_path: [:0]u8,
+std.zig.Server.Message.Tag.config	tag		zig/Server.zig:82	compiles here	Body is a Config.
+std.zig.Server.Message.Tag.bsp_handshake	tag	0x80000000	zig/Server.zig:87	compiles here	The first message sent by the server over the build system protocol.
+std.zig.Server.Message.Tag.bsp_configuration	tag		zig/Server.zig:91	compiles here	Notifies that a new configuration file is available.
+std.zig.Server.Message.Tag.bsp_configuration_failed	tag		zig/Server.zig:95	compiles here	build.zig itself failed to build from source.
+std.zig.Server.Message.Tag.bsp_build_started	tag		zig/Server.zig:98	compiles here	Does not have a body.
+std.zig.Server.Message.Tag.bsp_build_completed	tag		zig/Server.zig:101	compiles here	Does not have a body.
+std.zig.Server.Message.Tag.bsp_step_started	tag		zig/Server.zig:104	compiles here	Body is a `Configuration.Step.Index`.
+std.zig.Server.Message.Tag.bsp_step_completed	tag		zig/Server.zig:107	compiles here	Body is a `BuildStepCompleted`.
+std.zig.Server.Message.Tag._	tag		zig/Server.zig:109	compiles here	
+std.zig.Server.Message.Handshake	struct	zig.Server.Message.Handshake	zig/Server.zig:114	verified	Trailing: * base_paths: BasePaths,
+std.zig.Server.Message.Handshake.version	field	u32	zig/Server.zig:116	verified	See `build_system_version`.
+std.zig.Server.Message.Handshake.flags	field	Flags	zig/Server.zig:117	verified	
+std.zig.Server.Message.Handshake.Flags	struct	zig.Server.Message.Handshake.Flags	zig/Server.zig:119	verified	
+std.zig.Server.Message.Handshake.Flags.file_system_watch_supported	field	bool	zig/Server.zig:120	verified	
+std.zig.Server.Message.Handshake.Flags.unused	field	u31	zig/Server.zig:121	verified	
+std.zig.Server.Message.BuildStepCompleted	struct	zig.Server.Message.BuildStepCompleted	zig/Server.zig:131	verified	Trailing: * error_bundle: ErrorBundle, * generated_file: [generated_files_len]GeneratedFile, * path_bytes: [_]u8, // for each GeneratedFile - PathPrefix - sub_path: [_]u8,
+std.zig.Server.Message.BuildStepCompleted.step_index	field	Configuration.Step.Index	zig/Server.zig:132	verified	
+std.zig.Server.Message.BuildStepCompleted.status	field	Status	zig/Server.zig:133	verified	
+std.zig.Server.Message.BuildStepCompleted.error_bundle	field	ErrorBundle	zig/Server.zig:134	verified	
+std.zig.Server.Message.BuildStepCompleted.generated_files_len	field	u32	zig/Server.zig:135	verified	
+std.zig.Server.Message.BuildStepCompleted.Status	enum	zig.Server.Message.BuildStepCompleted.Status	zig/Server.zig:141	verified	
+std.zig.Server.Message.BuildStepCompleted.Status.success	tag		zig/Server.zig:142	compiles here	
+std.zig.Server.Message.BuildStepCompleted.Status.failure	tag		zig/Server.zig:143	compiles here	
+std.zig.Server.Message.BuildStepCompleted.Status.skipped	tag		zig/Server.zig:144	compiles here	
+std.zig.Server.Message.BuildStepCompleted.Status.skipped_oom	tag		zig/Server.zig:145	compiles here	
+std.zig.Server.Message.GeneratedFile	struct	zig.Server.Message.GeneratedFile	zig/Server.zig:149	verified	
+std.zig.Server.Message.GeneratedFile.index	field	Configuration.GeneratedFileIndex	zig/Server.zig:150	verified	
+std.zig.Server.Message.GeneratedFile.path_len	field	u32	zig/Server.zig:152	verified	Includes only the path bytes, not the prefix or null byte.
+std.zig.Server.Message.PathPrefix	enum	zig.Server.Message.PathPrefix	zig/Server.zig:155	verified	
+std.zig.Server.Message.PathPrefix.cwd	tag		zig/Server.zig:156	compiles here	
+std.zig.Server.Message.PathPrefix.zig_lib	tag		zig/Server.zig:157	compiles here	
+std.zig.Server.Message.PathPrefix.local_cache	tag		zig/Server.zig:158	compiles here	
+std.zig.Server.Message.PathPrefix.global_cache	tag		zig/Server.zig:159	compiles here	
+std.zig.Server.Message.PathPrefix.build_root	tag		zig/Server.zig:160	compiles here	
+std.zig.Server.Message.ErrorBundle	struct	zig.Server.Message.ErrorBundle	zig/Server.zig:167	verified	Trailing: * extra: [extra_len]u32, * string_bytes: [string_bytes_len]u8, See `std.zig.ErrorBundle`.
+std.zig.Server.Message.ErrorBundle.extra_len	field	u32	zig/Server.zig:168	verified	
+std.zig.Server.Message.ErrorBundle.string_bytes_len	field	u32	zig/Server.zig:169	verified	
+std.zig.Server.Message.TestMetadata	struct	zig.Server.Message.TestMetadata	zig/Server.zig:179	verified	Trailing: * name: [tests_len]u32 - null-terminated string_bytes index * expected_panic_msg: [tests_len]u32, - null-terminated string_bytes index - 0 means does not expect panic * string_bytes: [string…
+std.zig.Server.Message.TestMetadata.string_bytes_len	field	u32	zig/Server.zig:180	verified	
+std.zig.Server.Message.TestMetadata.tests_len	field	u32	zig/Server.zig:181	verified	
+std.zig.Server.Message.TestResults	struct	zig.Server.Message.TestResults	zig/Server.zig:184	verified	
+std.zig.Server.Message.TestResults.index	field	u32	zig/Server.zig:185	verified	
+std.zig.Server.Message.TestResults.flags	field	Flags	zig/Server.zig:186	verified	
+std.zig.Server.Message.TestResults.Flags	struct	zig.Server.Message.TestResults.Flags	zig/Server.zig:188	verified	
+std.zig.Server.Message.TestResults.Flags.status	field	Status	zig/Server.zig:189	verified	
+std.zig.Server.Message.TestResults.Flags.fuzz	field	bool	zig/Server.zig:190	verified	
+std.zig.Server.Message.TestResults.Flags.log_err_count	field	u30	zig/Server.zig:191	verified	
+std.zig.Server.Message.TestResults.Flags.leak_count	field	u31	zig/Server.zig:192	verified	
+std.zig.Server.Message.TestResults.Status	enum	zig.Server.Message.TestResults.Status	zig/Server.zig:195	verified	
+std.zig.Server.Message.TestResults.Status.pass	tag		zig/Server.zig:195	compiles here	
+std.zig.Server.Message.TestResults.Status.fail	tag		zig/Server.zig:195	compiles here	
+std.zig.Server.Message.TestResults.Status.skip	tag		zig/Server.zig:195	compiles here	
+std.zig.Server.Message.TimeReport	struct	zig.Server.Message.TimeReport	zig/Server.zig:199	verified	Trailing is the same as in `std.Build.abi.time_report.CompileResult`, excluding `step_name`.
+std.zig.Server.Message.TimeReport.stats	field	std.Build.abi.time_report.CompileResult.Stats	zig/Server.zig:200	verified	
+std.zig.Server.Message.TimeReport.llvm_pass_timings_len	field	u32	zig/Server.zig:201	verified	
+std.zig.Server.Message.TimeReport.files_len	field	u32	zig/Server.zig:202	verified	
+std.zig.Server.Message.TimeReport.decls_len	field	u32	zig/Server.zig:203	verified	
+std.zig.Server.Message.TimeReport.flags	field	Flags	zig/Server.zig:204	verified	
+std.zig.Server.Message.TimeReport.Flags	struct	zig.Server.Message.TimeReport.Flags	zig/Server.zig:205	verified	
+std.zig.Server.Message.TimeReport.Flags.use_llvm	field	bool	zig/Server.zig:206	verified	
+std.zig.Server.Message.TimeReport.Flags.unused	field	u31	zig/Server.zig:207	verified	
+std.zig.Server.Message.EmitDigest	struct	zig.Server.Message.EmitDigest	zig/Server.zig:213	verified	Trailing: * the hex digest of the cache directory within the /o/ subdirectory.
+std.zig.Server.Message.EmitDigest.flags	field	Flags	zig/Server.zig:214	verified	
+std.zig.Server.Message.EmitDigest.Flags	struct	zig.Server.Message.EmitDigest.Flags	zig/Server.zig:216	verified	
+std.zig.Server.Message.EmitDigest.Flags.cache_hit	field	bool	zig/Server.zig:217	verified	
+std.zig.Server.Message.EmitDigest.Flags.reserved	field	u7	zig/Server.zig:218	verified	
+std.zig.Server.Message.InputDir	enum	zig.Server.Message.InputDir	zig/Server.zig:223	verified	A reference to one of the `.input_dir`s from the `.args` message.
+std.zig.Server.Message.InputDir.cwd	tag		zig/Server.zig:225	compiles here	Server cwd relative path, or absolute path.
+std.zig.Server.Message.InputDir._	tag		zig/Server.zig:227	compiles here	Numbered in the order that `.input_dir`s appear in the `.args` message.
+std.zig.Server.Message.Config	struct	zig.Server.Message.Config	zig/Server.zig:231	verified	Properties of the output binary target that are decided by the compiler.
+std.zig.Server.Message.Config.flags	field	Flags	zig/Server.zig:232	verified	
+std.zig.Server.Message.Config.Flags	struct	zig.Server.Message.Config.Flags	zig/Server.zig:234	verified	
+std.zig.Server.Message.Config.Flags.output_mode	field	std.lang.OutputMode	zig/Server.zig:235	verified	
+std.zig.Server.Message.Config.Flags.link_mode	field	std.lang.LinkMode	zig/Server.zig:236	verified	
+std.zig.Server.Message.Config.Flags.link_libc	field	bool	zig/Server.zig:237	verified	
+std.zig.Server.Message.Config.Flags.link_libcpp	field	bool	zig/Server.zig:238	verified	
+std.zig.Server.Message.Config.Flags.link_libunwind	field	bool	zig/Server.zig:239	verified	
+std.zig.Server.Message.Config.Flags.pie	field	bool	zig/Server.zig:240	verified	
+std.zig.Server.Message.Config.Flags.unused	field	u1	zig/Server.zig:241	verified	
+std.zig.Server.receiveMessage	fn	fn receiveMessage(s: *Server) !InMessage.Header	zig/Server.zig:246	verified	
+std.zig.Server.receiveBody_u8	fn	fn receiveBody_u8(s: *Server) !u8	zig/Server.zig:250	verified	
+std.zig.Server.receiveBody_u32	fn	fn receiveBody_u32(s: *Server) !u32	zig/Server.zig:253	verified	
+std.zig.Server.receiveBody_u64	fn	fn receiveBody_u64(s: *Server) !u64	zig/Server.zig:256	verified	
+std.zig.Server.serveStringMessage	fn	fn serveStringMessage(s: *Server, tag: OutMessage.Tag, msg: []const u8) !void	zig/Server.zig:260	verified	
+std.zig.Server.serveMessageHeader	fn	fn serveMessageHeader(s: *const Server, header: OutMessage.Header) !void	zig/Server.zig:270	verified	Don't forget to flush!
+std.zig.Server.serveBodylessMessage	fn	fn serveBodylessMessage(s: *const Server, tag: OutMessage.Tag) Writer.Error!void	zig/Server.zig:274	verified	
+std.zig.Server.serveU32Message	fn	fn serveU32Message(s: *const Server, tag: OutMessage.Tag, int: u32) !void	zig/Server.zig:279	verified	
+std.zig.Server.serveU64Message	fn	fn serveU64Message(s: *const Server, tag: OutMessage.Tag, int: u64) !void	zig/Server.zig:288	verified	
+std.zig.Server.serveCoverageIdMessage	fn	fn serveCoverageIdMessage(s: *const Server, id: u64, runs: u64, unique: u64, cov: u64) !void	zig/Server.zig:298	verified	
+std.zig.Server.serveBroadcastFuzzInputMessage	fn	fn serveBroadcastFuzzInputMessage(s: *const Server, test_i: u32, bytes: []const u8) !void	zig/Server.zig:310	verified	
+std.zig.Server.serveEmitDigest	fn	fn serveEmitDigest( s: *Server, digest: *const [Cache.bin_digest_len]u8, header: OutMessage.EmitDigest, ) !void	zig/Server.zig:320	verified	
+std.zig.Server.serveTestResults	fn	fn serveTestResults(s: *Server, msg: OutMessage.TestResults) !void	zig/Server.zig:334	verified	
+std.zig.Server.serveErrorBundle	fn	fn serveErrorBundle(s: *Server, tag: Message.Tag, error_bundle: std.zig.ErrorBundle) !void	zig/Server.zig:343	verified	
+std.zig.Server.allocErrorBundle	fn	fn allocErrorBundle(gpa: Allocator, body: []const u8) error{ OutOfMemory, EndOfStream }!std.zig.ErrorBundle	zig/Server.zig:360	verified	
+std.zig.Server.TestMetadata	struct	zig.Server.TestMetadata	zig/Server.zig:372	verified	
+std.zig.Server.TestMetadata.names	field	[]const u32	zig/Server.zig:373	verified	
+std.zig.Server.TestMetadata.expected_panic_msgs	field	[]const u32	zig/Server.zig:374	verified	
+std.zig.Server.TestMetadata.string_bytes	field	[]const u8	zig/Server.zig:375	verified	
+std.zig.Server.serveTestMetadata	fn	fn serveTestMetadata(s: *Server, test_metadata: TestMetadata) !void	zig/Server.zig:378	verified	
+std.zig.Server.serveConfig	fn	fn serveConfig(s: *Server, config: OutMessage.Config) !void	zig/Server.zig:398	verified	
+std.zig.Client	ns	zig.Client	zig.zig:22	verified	
+std.zig.Client.in	field	*Reader	zig/Client.zig:13	verified	
+std.zig.Client.out	field	*Writer	zig/Client.zig:14	verified	
+std.zig.Client.Message	struct	zig.Client.Message	zig/Client.zig:16	verified	
+std.zig.Client.Message.Header	struct	zig.Client.Message.Header	zig/Client.zig:17	verified	
+std.zig.Client.Message.Header.tag	field	Tag	zig/Client.zig:18	verified	
+std.zig.Client.Message.Header.bytes_len	field	u32	zig/Client.zig:20	verified	Size of the body only; does not include this Header.
+std.zig.Client.Message.Tag	enum	zig.Client.Message.Tag	zig/Client.zig:23	verified	
+std.zig.Client.Message.Tag.exit	tag		zig/Client.zig:26	compiles here	Tells the compiler to shut down cleanly.
+std.zig.Client.Message.Tag.update	tag		zig/Client.zig:33	compiles here	Tells the compiler to detect changes in source files and update the affected output compilation artifacts.
+std.zig.Client.Message.Tag.run	tag		zig/Client.zig:36	compiles here	Tells the compiler to execute the executable as a child process.
+std.zig.Client.Message.Tag.hot_update	tag		zig/Client.zig:43	compiles here	Tells the compiler to detect changes in source files and update the affected output compilation artifacts.
+std.zig.Client.Message.Tag.query_test_metadata	tag		zig/Client.zig:47	compiles here	Ask the test runner for metadata about all the unit tests that can be run.
+std.zig.Client.Message.Tag.run_test	tag		zig/Client.zig:50	compiles here	Ask the test runner to run a particular test.
+std.zig.Client.Message.Tag.start_fuzzing	tag		zig/Client.zig:60	compiles here	Ask the test runner to start fuzzing a set of test forever or each for a given amount of iterations.
+std.zig.Client.Message.Tag.new_fuzz_input	tag		zig/Client.zig:62	compiles here	The message body has the same format as in Server.
+std.zig.Client.Message.Tag.args	tag		zig/Client.zig:64	compiles here	Body is a sequence of Arg
+std.zig.Client.Message.Tag.bsp_build_steps	tag	0x80000000	zig/Client.zig:69	compiles here	Asks the server to run a list of steps.
+std.zig.Client.Message.Tag._	tag		zig/Client.zig:71	compiles here	
+std.zig.Client.Message.Arg	enum	zig.Client.Message.Arg	zig/Client.zig:74	verified	
+std.zig.Client.Message.Arg.string	tag		zig/Client.zig:77	compiles here	Trailing: * string: [:0]u8,
+std.zig.Client.Message.Arg.prefix	tag		zig/Client.zig:80	compiles here	Trailing: * string: [:0]u8,
+std.zig.Client.Message.Arg.suffix	tag		zig/Client.zig:83	compiles here	Trailing: * string: [:0]u8,
+std.zig.Client.Message.Arg.input_file	tag		zig/Client.zig:86	compiles here	Trailing: * handle: Handle,
+std.zig.Client.Message.Arg.input_dir	tag		zig/Client.zig:89	compiles here	Trailing: * handle: Handle,
+std.zig.Client.Message.Arg.input_file_content	tag		zig/Client.zig:92	compiles here	Trailing: * handle: Handle,
+std.zig.Client.Message.Arg.output_file	tag		zig/Client.zig:95	compiles here	Trailing: * handle: Handle,
+std.zig.Client.Message.Arg.output_dir	tag		zig/Client.zig:98	compiles here	Trailing: * handle: Handle,
+std.zig.Client.Message.BuildSteps	struct	zig.Client.Message.BuildSteps	zig/Client.zig:103	verified	Trailing: * step_indices: [step_count]std.Build.Configuration.Step.Index,
+std.zig.Client.Message.BuildSteps.step_count	field	u32	zig/Client.zig:104	verified	
+std.zig.Client.Message.BuildSteps.flags	field	Flags	zig/Client.zig:105	verified	
+std.zig.Client.Message.BuildSteps.Flags	struct	zig.Client.Message.BuildSteps.Flags	zig/Client.zig:107	verified	
+std.zig.Client.Message.BuildSteps.Flags.watch	field	bool	zig/Client.zig:110	verified	Can only be enabled when the server declared support for file watching.
+std.zig.Client.Message.BuildSteps.Flags.reserved	field	u31	zig/Client.zig:111	verified	
+std.zig.Client.receiveMessage	fn	fn receiveMessage(c: *const Client) Reader.Error!InMessage.Header	zig/Client.zig:120	verified	
+std.zig.Client.receiveMessageWithMultiReader	fn	fn receiveMessageWithMultiReader( c: *Client, multi_reader: *Io.File.MultiReader, timeout: Io.Timeout, ) (Io.File.MultiReader.Error || Io.Timeout.Error)!InMessage.Header	zig/Client.zig:126	verified	Assumes that `c.in` is a reader in `multi_reader`.
+std.zig.Client.serveMessageHeader	fn	fn serveMessageHeader(c: *const Client, header: OutMessage.Header) Writer.Error!void	zig/Client.zig:149	verified	Don't forget to flush!
+std.zig.Client.serveBodylessMessage	fn	fn serveBodylessMessage(c: *const Client, tag: OutMessage.Tag) Writer.Error!void	zig/Client.zig:153	verified	
+std.zig.Client.serveRunTest	fn	fn serveRunTest(c: *const Client, index: u32) !void	zig/Client.zig:158	verified	
+std.zig.Client.serveRunFuzzTestMessage	fn	fn serveRunFuzzTestMessage( c: *const Client, test_names: []const []const u8, kind: std.Build.abi.fuzz.LimitKind, amount_or_instance: u64, ) !void	zig/Client.zig:167	verified	
+std.zig.Client.serveBuildSteps	fn	fn serveBuildSteps( c: *const Client, steps: []const Configuration.Step.Index, flags: OutMessage.BuildSteps.Flags, ) !void	zig/Client.zig:193	verified	
+std.zig.Token	alias	= std.zig.tokenizer.Token	zig.zig:23	verified	
+std.zig.Tokenizer	alias	= std.zig.tokenizer.Tokenizer	zig.zig:24	verified	
+std.zig.TokenSmith	ns	zig.TokenSmith	zig.zig:25	verified	Generates a list of tokens and a valid corresponding source.
+std.zig.TokenSmith.source_buf	field	[4096]u8	zig/TokenSmith.zig:10	verified	
+std.zig.TokenSmith.source_len	field	u32	zig/TokenSmith.zig:11	verified	
+std.zig.TokenSmith.tag_buf	field	[512]Token.Tag	zig/TokenSmith.zig:12	verified	
+std.zig.TokenSmith.start_buf	field	[512]std.zig.Ast.ByteOffset	zig/TokenSmith.zig:13	verified	
+std.zig.TokenSmith.tags_len	field	u16	zig/TokenSmith.zig:14	verified	
+std.zig.TokenSmith.gen	fn	fn gen(smith: *Smith) TokenSmith	zig/TokenSmith.zig:26	verified	
+std.zig.TokenSmith.source	fn	fn source(t: *TokenSmith) [:0]u8	zig/TokenSmith.zig:239	verified	
+std.zig.TokenSmith.list	fn	fn list(t: *TokenSmith) TokenList.Slice	zig/TokenSmith.zig:244	verified	The Slice is not backed by a MultiArrayList, so calling deinit or toMultiArrayList is illegal.
+std.zig.string_literal	ns	zig.string_literal	zig.zig:26	verified	
+std.zig.string_literal.ParseError	const	error{InvalidLiteral,OutOfMemory}	zig/string_literal.zig:6	verified	
+std.zig.string_literal.ParsedCharLiteral	union	zig.string_literal.ParsedCharLiteral	zig/string_literal.zig:11	verified	
+std.zig.string_literal.ParsedCharLiteral.success	field	u21	zig/string_literal.zig:12	verified	
+std.zig.string_literal.ParsedCharLiteral.failure	field	Error	zig/string_literal.zig:13	verified	
+std.zig.string_literal.Result	union	zig.string_literal.Result	zig/string_literal.zig:16	verified	
+std.zig.string_literal.Result.success	field	void	zig/string_literal.zig:17	verified	
+std.zig.string_literal.Result.failure	field	Error	zig/string_literal.zig:18	verified	
+std.zig.string_literal.Error	union	zig.string_literal.Error	zig/string_literal.zig:21	verified	
+std.zig.string_literal.Error.invalid_escape_character	field	usize	zig/string_literal.zig:23	verified	The character after backslash is missing or not recognized.
+std.zig.string_literal.Error.expected_hex_digit	field	usize	zig/string_literal.zig:25	verified	Expected hex digit at this index.
+std.zig.string_literal.Error.empty_unicode_escape_sequence	field	usize	zig/string_literal.zig:27	verified	Unicode escape sequence had no digits with rbrace at this index.
+std.zig.string_literal.Error.expected_hex_digit_or_rbrace	field	usize	zig/string_literal.zig:29	verified	Expected hex digit or '}' at this index.
+std.zig.string_literal.Error.invalid_unicode_codepoint	field	usize	zig/string_literal.zig:31	verified	Invalid unicode codepoint at this index.
+std.zig.string_literal.Error.expected_lbrace	field	usize	zig/string_literal.zig:33	verified	Expected '{' at this index.
+std.zig.string_literal.Error.expected_rbrace	field	usize	zig/string_literal.zig:35	verified	Expected '}' at this index.
+std.zig.string_literal.Error.expected_single_quote	field	usize	zig/string_literal.zig:37	verified	Expected '\'' at this index.
+std.zig.string_literal.Error.invalid_character	field	usize	zig/string_literal.zig:39	verified	The character at this index cannot be represented without an escape sequence.
+std.zig.string_literal.Error.empty_char_literal	field	void	zig/string_literal.zig:41	verified	`''`.
+std.zig.string_literal.Error.fmt	fn	fn fmt(self: @This(), raw_string: []const u8) std.fmt.Alt(FormatMessage, formatMessage)	zig/string_literal.zig:90	verified	
+std.zig.string_literal.Error.offset	fn	fn offset(err: Error) usize	zig/string_literal.zig:97	verified	
+std.zig.string_literal.parseCharLiteral	fn	fn parseCharLiteral(slice: []const u8) ParsedCharLiteral	zig/string_literal.zig:116	verified	Asserts the slice starts and ends with single-quotes.
+std.zig.string_literal.parseEscapeSequence	fn	fn parseEscapeSequence(slice: []const u8, offset: *usize) ParsedCharLiteral	zig/string_literal.zig:151	verified	Parse an escape sequence from `slice[offset..]`.
+std.zig.string_literal.parseWrite	fn	fn parseWrite(writer: *Writer, bytes: []const u8) Writer.Error!Result	zig/string_literal.zig:322	verified	Parses `bytes` as a Zig string literal and writes the result to the `Writer` type.
+std.zig.string_literal.parseAlloc	fn	fn parseAlloc(allocator: std.mem.Allocator, bytes: []const u8) ParseError![]u8	zig/string_literal.zig:360	verified	Higher level API.
+std.zig.number_literal	ns	zig.number_literal	zig.zig:27	verified	
+std.zig.number_literal.ParseError	const	error{InvalidLiteral,OutOfMemory}	zig/number_literal.zig:4	verified	
+std.zig.number_literal.Base	enum	zig.number_literal.Base	zig/number_literal.zig:9	verified	
+std.zig.number_literal.Base.decimal	tag	10	zig/number_literal.zig:9	compiles here	
+std.zig.number_literal.Base.hex	tag	16	zig/number_literal.zig:9	compiles here	
+std.zig.number_literal.Base.binary	tag	2	zig/number_literal.zig:9	compiles here	
+std.zig.number_literal.Base.octal	tag	8	zig/number_literal.zig:9	compiles here	
+std.zig.number_literal.FloatBase	enum	zig.number_literal.FloatBase	zig/number_literal.zig:10	verified	
+std.zig.number_literal.FloatBase.decimal	tag	10	zig/number_literal.zig:10	compiles here	
+std.zig.number_literal.FloatBase.hex	tag	16	zig/number_literal.zig:10	compiles here	
+std.zig.number_literal.Result	union	zig.number_literal.Result	zig/number_literal.zig:12	verified	
+std.zig.number_literal.Result.int	field	u64	zig/number_literal.zig:14	verified	Result fits if it fits in u64
+std.zig.number_literal.Result.big_int	field	Base	zig/number_literal.zig:17	verified	Result is an int that doesn't fit in u64.
+std.zig.number_literal.Result.float	field	FloatBase	zig/number_literal.zig:20	verified	Result is a float.
+std.zig.number_literal.Result.failure	field	Error	zig/number_literal.zig:21	verified	
+std.zig.number_literal.Error	union	zig.number_literal.Error	zig/number_literal.zig:24	verified	
+std.zig.number_literal.Error.leading_zero	field	void	zig/number_literal.zig:26	verified	The number has leading zeroes.
+std.zig.number_literal.Error.digit_after_base	field	void	zig/number_literal.zig:28	verified	Expected a digit after base prefix.
+std.zig.number_literal.Error.upper_case_base	field	usize	zig/number_literal.zig:30	verified	The base prefix is in uppercase.
+std.zig.number_literal.Error.invalid_float_base	field	usize	zig/number_literal.zig:32	verified	Float literal has an invalid base prefix.
+std.zig.number_literal.Error.repeated_underscore	field	usize	zig/number_literal.zig:34	verified	Repeated '_' digit separator.
+std.zig.number_literal.Error.invalid_underscore_after_special	field	usize	zig/number_literal.zig:36	verified	'_' digit separator after special character (+-.)
+std.zig.number_literal.Error.invalid_digit	field	struct { i: usize, base: Base }	zig/number_literal.zig:38	verified	Invalid digit for the specified base.
+std.zig.number_literal.Error.invalid_digit.i	field	usize	zig/number_literal.zig:38	unchecked here	
+std.zig.number_literal.Error.invalid_digit.base	field	Base	zig/number_literal.zig:38	unchecked here	
+std.zig.number_literal.Error.invalid_digit_exponent	field	usize	zig/number_literal.zig:40	verified	Invalid digit for an exponent.
+std.zig.number_literal.Error.duplicate_period	field	void	zig/number_literal.zig:42	verified	Float literal has multiple periods.
+std.zig.number_literal.Error.duplicate_exponent	field	usize	zig/number_literal.zig:44	verified	Float literal has multiple exponents.
+std.zig.number_literal.Error.exponent_after_underscore	field	usize	zig/number_literal.zig:46	verified	Exponent comes directly after '_' digit separator.
+std.zig.number_literal.Error.special_after_underscore	field	usize	zig/number_literal.zig:48	verified	Special character (+-.) comes directly after underscore.
+std.zig.number_literal.Error.trailing_special	field	usize	zig/number_literal.zig:50	verified	Number ends in special character (+-.)
+std.zig.number_literal.Error.trailing_underscore	field	usize	zig/number_literal.zig:52	verified	Number ends in '_' digit separator.
+std.zig.number_literal.Error.invalid_character	field	usize	zig/number_literal.zig:54	verified	Character not in [0-9a-zA-Z.+-_]
+std.zig.number_literal.Error.invalid_exponent_sign	field	usize	zig/number_literal.zig:56	verified	[+-] not immediately after [pPeE]
+std.zig.number_literal.Error.period_after_exponent	field	usize	zig/number_literal.zig:58	verified	Period comes after exponent.
+std.zig.number_literal.parseNumberLiteral	fn	fn parseNumberLiteral(bytes: []const u8) Result	zig/number_literal.zig:63	verified	Parse Zig number literal accepted by fmt.parseInt, fmt.parseFloat and big_int.setString.
+std.zig.primitives	ns	zig.primitives	zig.zig:28	verified	
+std.zig.primitives.names	const	static_string_map.StaticStringMapWithEql(void,(function 'defaultEql'))	zig/primitives.zig:5	verified	Set of primitive type and value names.
+std.zig.primitives.isPrimitive	fn	fn isPrimitive(name: []const u8) bool	zig/primitives.zig:42	verified	Returns true if a name matches a primitive type or value, excluding `_`.
+std.zig.isPrimitive	alias	= std.zig.primitives.isPrimitive	zig.zig:29	verified	
+std.zig.Ast	ns	zig.Ast	zig.zig:30	verified	Abstract Syntax Tree for Zig source code.
+std.zig.AstGen	ns	zig.AstGen	zig.zig:31	verified	Ingests an AST and produces ZIR code.
+std.zig.AstGen.gpa	field	Allocator	zig/AstGen.zig:19	verified	
+std.zig.AstGen.tree	field	*const Ast	zig/AstGen.zig:20	verified	
+std.zig.AstGen.nodes_need_rl	field	*const AstRlAnnotate.RlNeededSet	zig/AstGen.zig:23	verified	The set of nodes which, given the choice, must expose a result pointer to sub-expressions.
+std.zig.AstGen.instructions	field	std.MultiArrayList(Zir.Inst)	zig/AstGen.zig:24	verified	
+std.zig.AstGen.extra	field	ArrayList(u32)	zig/AstGen.zig:25	verified	
+std.zig.AstGen.string_bytes	field	ArrayList(u8)	zig/AstGen.zig:26	verified	
+std.zig.AstGen.source_offset	field	u32	zig/AstGen.zig:32	verified	Tracks the current byte offset within the source file.
+std.zig.AstGen.source_line	field	u32	zig/AstGen.zig:35	verified	Tracks the corresponding line of `source_offset`.
+std.zig.AstGen.source_column	field	u32	zig/AstGen.zig:38	verified	Tracks the corresponding column of `source_offset`.
+std.zig.AstGen.arena	field	Allocator	zig/AstGen.zig:41	verified	Used for temporary allocations; freed after AstGen is complete.
+std.zig.AstGen.string_table	field	std.HashMapUnmanaged(u32, void, StringIndexContext, std.hash_map.default_max_load_percentage)	zig/AstGen.zig:42	verified	
+std.zig.AstGen.compile_errors	field	ArrayList(Zir.Inst.CompileErrors.Item)	zig/AstGen.zig:43	verified	
+std.zig.AstGen.fn_block	field	?*GenZir	zig/AstGen.zig:45	verified	The topmost block of the current function.
+std.zig.AstGen.fn_var_args	field	bool	zig/AstGen.zig:46	verified	
+std.zig.AstGen.within_fn	field	bool	zig/AstGen.zig:49	verified	Whether we are somewhere within a function.
+std.zig.AstGen.fn_ret_ty	field	Zir.Inst.Ref	zig/AstGen.zig:52	verified	The return type of the current function.
+std.zig.AstGen.imports	field	std.array_hash_map.Auto(Zir.NullTerminatedString, Ast.TokenIndex)	zig/AstGen.zig:55	verified	Maps string table indexes to the first `@import` ZIR instruction that uses this string as the operand.
+std.zig.AstGen.scratch	field	std.ArrayList(u32)	zig/AstGen.zig:57	verified	Used for temporary storage when building payloads.
+std.zig.AstGen.ref_table	field	std.AutoHashMapUnmanaged(Zir.Inst.Index, Zir.Inst.Index)	zig/AstGen.zig:68	verified	Whenever a `ref` instruction is needed, it is created and saved in this table instead of being immediately appended to the current block body.
+std.zig.AstGen.src_hasher	field	std.zig.SrcHasher	zig/AstGen.zig:72	verified	Any information which should trigger invalidation of incremental compilation data should be used to update this hasher.
+std.zig.AstGen.generate	fn	fn generate(gpa: Allocator, tree: Ast) Allocator.Error!Zir	zig/AstGen.zig:143	verified	
+std.zig.Zir	ns	zig.Zir	zig.zig:32	verified	Zig Intermediate Representation.
+std.zig.Zoir	ns	zig.Zoir	zig.zig:33	verified	Zig Object Intermediate Representation.
+std.zig.Zoir.nodes	field	std.MultiArrayList(Node.Repr).Slice	zig/Zoir.zig:12	verified	
+std.zig.Zoir.extra	field	[]u32	zig/Zoir.zig:13	verified	
+std.zig.Zoir.limbs	field	[]std.math.big.Limb	zig/Zoir.zig:14	verified	
+std.zig.Zoir.string_bytes	field	[]u8	zig/Zoir.zig:15	verified	
+std.zig.Zoir.compile_errors	field	[]Zoir.CompileError	zig/Zoir.zig:17	verified	
+std.zig.Zoir.error_notes	field	[]Zoir.CompileError.Note	zig/Zoir.zig:18	verified	
+std.zig.Zoir.Header	struct	zig.Zoir.Header	zig/Zoir.zig:21	verified	The data stored at byte offset 0 when ZOIR is stored in a file.
+std.zig.Zoir.Header.nodes_len	field	u32	zig/Zoir.zig:22	verified	
+std.zig.Zoir.Header.extra_len	field	u32	zig/Zoir.zig:23	verified	
+std.zig.Zoir.Header.limbs_len	field	u32	zig/Zoir.zig:24	verified	
+std.zig.Zoir.Header.string_bytes_len	field	u32	zig/Zoir.zig:25	verified	
+std.zig.Zoir.Header.compile_errors_len	field	u32	zig/Zoir.zig:26	verified	
+std.zig.Zoir.Header.error_notes_len	field	u32	zig/Zoir.zig:27	verified	
+std.zig.Zoir.Header.unused	field	u64	zig/Zoir.zig:33	verified	We could leave this as padding, however it triggers a Valgrind warning because we read and write undefined bytes to the file system.
+std.zig.Zoir.Header.stat_inode	field	Io.File.INode	zig/Zoir.zig:35	verified	
+std.zig.Zoir.Header.stat_size	field	u64	zig/Zoir.zig:36	verified	
+std.zig.Zoir.Header.stat_mtime	field	i128	zig/Zoir.zig:37	verified	
+std.zig.Zoir.hasCompileErrors	fn	fn hasCompileErrors(zoir: *const Zoir) bool	zig/Zoir.zig:45	verified	
+std.zig.Zoir.deinit	fn	fn deinit(zoir: *const Zoir, gpa: Allocator) void	zig/Zoir.zig:57	verified	
+std.zig.Zoir.Node	union	zig.Zoir.Node	zig/Zoir.zig:68	verified	
+std.zig.Zoir.Node.true	field		zig/Zoir.zig:70	compiles here	A literal `true` value.
+std.zig.Zoir.Node.false	field		zig/Zoir.zig:72	compiles here	A literal `false` value.
+std.zig.Zoir.Node.null	field		zig/Zoir.zig:74	compiles here	A literal `null` value.
+std.zig.Zoir.Node.pos_inf	field	void	zig/Zoir.zig:76	verified	A literal `inf` value.
+std.zig.Zoir.Node.neg_inf	field	void	zig/Zoir.zig:78	verified	A literal `-inf` value.
+std.zig.Zoir.Node.nan	field	void	zig/Zoir.zig:80	verified	A literal `nan` value.
+std.zig.Zoir.Node.int_literal	field	union(enum) { small: i32, big: std.math.big.int.Const, }	zig/Zoir.zig:82	verified	An integer literal.
+std.zig.Zoir.Node.int_literal.small	field	i32	zig/Zoir.zig:83	unchecked here	
+std.zig.Zoir.Node.int_literal.big	field	std.math.big.int.Const	zig/Zoir.zig:84	unchecked here	
+std.zig.Zoir.Node.float_literal	field	f128	zig/Zoir.zig:87	verified	A floating-point literal.
+std.zig.Zoir.Node.char_literal	field	u21	zig/Zoir.zig:89	verified	A Unicode codepoint literal.
+std.zig.Zoir.Node.enum_literal	field	NullTerminatedString	zig/Zoir.zig:91	verified	An enum literal.
+std.zig.Zoir.Node.string_literal	field	[]const u8	zig/Zoir.zig:93	verified	A string literal.
+std.zig.Zoir.Node.empty_literal	field	void	zig/Zoir.zig:95	verified	An empty struct/array literal, i.e.
+std.zig.Zoir.Node.array_literal	field	Node.Index.Range	zig/Zoir.zig:97	verified	An array literal.
+std.zig.Zoir.Node.struct_literal	field	struct { names: []const NullTerminatedString, vals: Node.Index.Range, }	zig/Zoir.zig:99	verified	A struct literal.
+std.zig.Zoir.Node.struct_literal.names	field	[]const NullTerminatedString	zig/Zoir.zig:100	unchecked here	
+std.zig.Zoir.Node.struct_literal.vals	field	Node.Index.Range	zig/Zoir.zig:101	unchecked here	
+std.zig.Zoir.Node.Index	enum	zig.Zoir.Node.Index	zig/Zoir.zig:104	verified	
+std.zig.Zoir.Node.Index.root	tag	0	zig/Zoir.zig:105	compiles here	
+std.zig.Zoir.Node.Index._	tag		zig/Zoir.zig:106	compiles here	
+std.zig.Zoir.Node.Index.get	fn	fn get(idx: Index, zoir: *const Zoir) Node	zig/Zoir.zig:108	verified	
+std.zig.Zoir.Node.Index.getAstNode	fn	fn getAstNode(idx: Index, zoir: *const Zoir) std.zig.Ast.Node.Index	zig/Zoir.zig:154	verified	
+std.zig.Zoir.Node.Index.Range	struct	zig.Zoir.Node.Index.Range	zig/Zoir.zig:158	verified	
+std.zig.Zoir.Node.Index.Range.start	field	Index	zig/Zoir.zig:159	verified	
+std.zig.Zoir.Node.Index.Range.len	field	u32	zig/Zoir.zig:160	verified	
+std.zig.Zoir.Node.Index.Range.at	fn	fn at(r: Range, i: u32) Index	zig/Zoir.zig:162	verified	
+std.zig.Zoir.Node.Repr	struct	zig.Zoir.Node.Repr	zig/Zoir.zig:169	verified	
+std.zig.Zoir.Node.Repr.tag	field	Tag	zig/Zoir.zig:170	verified	
+std.zig.Zoir.Node.Repr.data	field	u32	zig/Zoir.zig:171	verified	
+std.zig.Zoir.Node.Repr.ast_node	field	std.zig.Ast.Node.Index	zig/Zoir.zig:172	verified	
+std.zig.Zoir.Node.Repr.Tag	enum	zig.Zoir.Node.Repr.Tag	zig/Zoir.zig:174	verified	
+std.zig.Zoir.Node.Repr.Tag.true	tag		zig/Zoir.zig:176	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.false	tag		zig/Zoir.zig:178	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.null	tag		zig/Zoir.zig:180	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.pos_inf	tag		zig/Zoir.zig:182	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.neg_inf	tag		zig/Zoir.zig:184	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.nan	tag		zig/Zoir.zig:186	compiles here	`data` is ignored.
+std.zig.Zoir.Node.Repr.Tag.int_literal_small	tag		zig/Zoir.zig:188	compiles here	`data` is the `i32` value.
+std.zig.Zoir.Node.Repr.Tag.int_literal_pos	tag		zig/Zoir.zig:192	compiles here	`data` is index into `extra` of: * `limb_count: u32` * `limbs_idx: u32`
+std.zig.Zoir.Node.Repr.Tag.int_literal_neg	tag		zig/Zoir.zig:194	compiles here	Identical to `int_literal_pos`, except the value is negative.
+std.zig.Zoir.Node.Repr.Tag.float_literal_small	tag		zig/Zoir.zig:196	compiles here	`data` is the `f32` value.
+std.zig.Zoir.Node.Repr.Tag.float_literal	tag		zig/Zoir.zig:198	compiles here	`data` is index into `extra` of 4 elements which are a bitcast `f128`.
+std.zig.Zoir.Node.Repr.Tag.char_literal	tag		zig/Zoir.zig:200	compiles here	`data` is the `u32` value.
+std.zig.Zoir.Node.Repr.Tag.enum_literal	tag		zig/Zoir.zig:202	compiles here	`data` is a `NullTerminatedString`.
+std.zig.Zoir.Node.Repr.Tag.string_literal	tag		zig/Zoir.zig:206	compiles here	`data` is index into `extra` of: * `start: u32` * `len: u32`
+std.zig.Zoir.Node.Repr.Tag.string_literal_null	tag		zig/Zoir.zig:209	compiles here	Null-terminated string literal, `data` is a `NullTerminatedString`.
+std.zig.Zoir.Node.Repr.Tag.empty_literal	tag		zig/Zoir.zig:212	compiles here	An empty struct/array literal, `.{}`.
+std.zig.Zoir.Node.Repr.Tag.array_literal	tag		zig/Zoir.zig:217	compiles here	`data` is index into `extra` of: * `elem_count: u32` * `first_elem: Node.Index` The nodes `first_elem ..
+std.zig.Zoir.Node.Repr.Tag.struct_literal	tag		zig/Zoir.zig:223	compiles here	`data` is index into `extra` of: * `elem_count: u32` * `first_elem: Node.Index` * `field_name: NullTerminatedString` for each `elem_count` The nodes `first_elem ..
+std.zig.Zoir.NullTerminatedString	enum	zig.Zoir.NullTerminatedString	zig/Zoir.zig:228	verified	
+std.zig.Zoir.NullTerminatedString._	tag		zig/Zoir.zig:229	compiles here	
+std.zig.Zoir.NullTerminatedString.get	fn	fn get(nts: NullTerminatedString, zoir: *const Zoir) [:0]const u8	zig/Zoir.zig:230	verified	
+std.zig.Zoir.CompileError	struct	zig.Zoir.CompileError	zig/Zoir.zig:236	verified	
+std.zig.Zoir.CompileError.msg	field	NullTerminatedString	zig/Zoir.zig:237	verified	
+std.zig.Zoir.CompileError.token	field	Ast.OptionalTokenIndex	zig/Zoir.zig:238	verified	
+std.zig.Zoir.CompileError.node_or_offset	field	u32	zig/Zoir.zig:241	verified	If `token == .none`, this is an `Ast.Node.Index`.
+std.zig.Zoir.CompileError.first_note	field	u32	zig/Zoir.zig:244	verified	Ignored if `note_count == 0`.
+std.zig.Zoir.CompileError.note_count	field	u32	zig/Zoir.zig:245	verified	
+std.zig.Zoir.CompileError.getNotes	fn	fn getNotes(err: CompileError, zoir: *const Zoir) []const Note	zig/Zoir.zig:247	verified	
+std.zig.Zoir.CompileError.Note	struct	zig.Zoir.CompileError.Note	zig/Zoir.zig:251	verified	
+std.zig.Zoir.CompileError.Note.msg	field	NullTerminatedString	zig/Zoir.zig:252	verified	
+std.zig.Zoir.CompileError.Note.token	field	Ast.OptionalTokenIndex	zig/Zoir.zig:253	verified	
+std.zig.Zoir.CompileError.Note.node_or_offset	field	u32	zig/Zoir.zig:256	verified	If `token == .none`, this is an `Ast.Node.Index`.
+std.zig.ZonGen	ns	zig.ZonGen	zig.zig:34	verified	Ingests an `Ast` and produces a `Zoir`.
+std.zig.ZonGen.gpa	field	Allocator	zig/ZonGen.zig:14	verified	
+std.zig.ZonGen.tree	field	Ast	zig/ZonGen.zig:15	verified	
+std.zig.ZonGen.options	field	Options	zig/ZonGen.zig:17	verified	
+std.zig.ZonGen.nodes	field	std.MultiArrayList(Zoir.Node.Repr)	zig/ZonGen.zig:19	verified	
+std.zig.ZonGen.extra	field	std.ArrayList(u32)	zig/ZonGen.zig:20	verified	
+std.zig.ZonGen.limbs	field	std.ArrayList(std.math.big.Limb)	zig/ZonGen.zig:21	verified	
+std.zig.ZonGen.string_bytes	field	std.ArrayList(u8)	zig/ZonGen.zig:22	verified	
+std.zig.ZonGen.string_table	field	std.HashMapUnmanaged(u32, void, StringIndexContext, std.hash_map.default_max_load_percentage)	zig/ZonGen.zig:23	verified	
+std.zig.ZonGen.compile_errors	field	std.ArrayList(Zoir.CompileError)	zig/ZonGen.zig:25	verified	
+std.zig.ZonGen.error_notes	field	std.ArrayList(Zoir.CompileError.Note)	zig/ZonGen.zig:26	verified	
+std.zig.ZonGen.Options	struct	zig.ZonGen.Options	zig/ZonGen.zig:28	verified	
+std.zig.ZonGen.Options.parse_str_lits	field	bool	zig/ZonGen.zig:33	verified	When false, string literals are not parsed.
+std.zig.ZonGen.generate	fn	fn generate(gpa: Allocator, tree: Ast, options: Options) Allocator.Error!Zoir	zig/ZonGen.zig:36	verified	
+std.zig.ZonGen.strLitSizeHint	fn	fn strLitSizeHint(tree: *const Ast, node: Ast.Node.Index) usize	zig/ZonGen.zig:493	verified	Estimates the size of a string node without parsing it.
+std.zig.ZonGen.parseStrLit	fn	fn parseStrLit( tree: *const Ast, node: Ast.Node.Index, writer: *Writer, ) Writer.Error!std.zig.string_literal.Result	zig/ZonGen.zig:517	verified	Parses the given node as a string literal.
+std.zig.system	ns	zig.system	zig.zig:35	verified	
+std.zig.system.NativePaths	ns	zig.system.NativePaths	zig/system.zig:13	verified	
+std.zig.system.NativePaths.arena	field	Allocator	zig/system/NativePaths.zig:10	verified	
+std.zig.system.NativePaths.include_dirs	field	std.ArrayList([]const u8)	zig/system/NativePaths.zig:11	verified	
+std.zig.system.NativePaths.lib_dirs	field	std.ArrayList([]const u8)	zig/system/NativePaths.zig:12	verified	
+std.zig.system.NativePaths.framework_dirs	field	std.ArrayList([]const u8)	zig/system/NativePaths.zig:13	verified	
+std.zig.system.NativePaths.rpaths	field	std.ArrayList([]const u8)	zig/system/NativePaths.zig:14	verified	
+std.zig.system.NativePaths.warnings	field	std.ArrayList([]const u8)	zig/system/NativePaths.zig:15	verified	
+std.zig.system.NativePaths.detect	fn	fn detect( arena: Allocator, io: Io, native_target: *const std.Target, environ_map: *const process.Environ.Map, ) !NativePaths	zig/system/NativePaths.zig:17	verified	
+std.zig.system.NativePaths.addIncludeDir	fn	fn addIncludeDir(self: *NativePaths, s: []const u8) !void	zig/system/NativePaths.zig:206	verified	
+std.zig.system.NativePaths.addIncludeDirFmt	fn	fn addIncludeDirFmt(self: *NativePaths, comptime fmt: []const u8, args: anytype) !void	zig/system/NativePaths.zig:210	verified	
+std.zig.system.NativePaths.addLibDir	fn	fn addLibDir(self: *NativePaths, s: []const u8) !void	zig/system/NativePaths.zig:215	verified	
+std.zig.system.NativePaths.addLibDirFmt	fn	fn addLibDirFmt(self: *NativePaths, comptime fmt: []const u8, args: anytype) !void	zig/system/NativePaths.zig:219	verified	
+std.zig.system.NativePaths.addWarning	fn	fn addWarning(self: *NativePaths, s: []const u8) !void	zig/system/NativePaths.zig:224	verified	
+std.zig.system.NativePaths.addFrameworkDir	fn	fn addFrameworkDir(self: *NativePaths, s: []const u8) !void	zig/system/NativePaths.zig:228	verified	
+std.zig.system.NativePaths.addFrameworkDirFmt	fn	fn addFrameworkDirFmt(self: *NativePaths, comptime fmt: []const u8, args: anytype) !void	zig/system/NativePaths.zig:232	verified	
+std.zig.system.NativePaths.addWarningFmt	fn	fn addWarningFmt(self: *NativePaths, comptime fmt: []const u8, args: anytype) !void	zig/system/NativePaths.zig:237	verified	
+std.zig.system.NativePaths.addRPath	fn	fn addRPath(self: *NativePaths, s: []const u8) !void	zig/system/NativePaths.zig:242	verified	
+std.zig.system.darwin	ns	zig.system.darwin	zig/system.zig:15	verified	
+std.zig.system.darwin.macos	ns	zig.system.darwin.macos	zig/system/darwin.zig:8	verified	
+std.zig.system.darwin.macos.detect	fn	fn detect(io: Io, target_os: *Target.Os) !void	zig/system/darwin/macos.zig:13	verified	Detect macOS version.
+std.zig.system.darwin.macos.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures() ?Target.Cpu	zig/system/darwin/macos.zig:400	verified	
+std.zig.system.darwin.isSdkInstalled	fn	fn isSdkInstalled(gpa: Allocator, io: Io) bool	zig/system/darwin.zig:19	verified	Check if SDK is installed on Darwin without triggering CLT installation popup window.
+std.zig.system.darwin.getSdk	fn	fn getSdk(gpa: Allocator, io: Io, target: *const Target) ?[]const u8	zig/system/darwin.zig:38	verified	Detect SDK on Darwin.
+std.zig.system.freebsd	ns	zig.system.freebsd	zig/system.zig:16	verified	
+std.zig.system.freebsd.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures() ?std.Target.Cpu	zig/system/freebsd.zig:139	verified	
+std.zig.system.linux	ns	zig.system.linux	zig/system.zig:17	verified	
+std.zig.system.linux.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures(io: Io) ?Target.Cpu	zig/system/linux.zig:924	verified	
+std.zig.system.netbsd	ns	zig.system.netbsd	zig/system.zig:18	verified	
+std.zig.system.netbsd.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures() ?std.Target.Cpu	zig/system/netbsd.zig:72	verified	
+std.zig.system.openbsd	ns	zig.system.openbsd	zig/system.zig:19	verified	
+std.zig.system.openbsd.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures() ?std.Target.Cpu	zig/system/openbsd.zig:242	verified	
+std.zig.system.windows	ns	zig.system.windows	zig/system.zig:20	verified	
+std.zig.system.windows.detectRuntimeVersion	fn	fn detectRuntimeVersion() WindowsVersion	zig/system/windows.zig:13	verified	Returns the highest known WindowsVersion deduced from reported runtime information.
+std.zig.system.windows.detectNativeCpuAndFeatures	fn	fn detectNativeCpuAndFeatures() ?Target.Cpu	zig/system/windows.zig:261	verified	
+std.zig.system.Executor	union	zig.system.Executor	zig/system.zig:22	verified	
+std.zig.system.Executor.native	field	void	zig/system.zig:23	verified	
+std.zig.system.Executor.rosetta	field	void	zig/system.zig:24	verified	
+std.zig.system.Executor.qemu	field	[]const u8	zig/system.zig:25	verified	
+std.zig.system.Executor.wine	field	[]const u8	zig/system.zig:26	verified	
+std.zig.system.Executor.wasmtime	field	[]const u8	zig/system.zig:27	verified	
+std.zig.system.Executor.darling	field	[]const u8	zig/system.zig:28	verified	
+std.zig.system.Executor.bad_dl	field	[]const u8	zig/system.zig:29	verified	
+std.zig.system.Executor.bad_os_or_cpu	field	void	zig/system.zig:30	verified	
+std.zig.system.GetExternalExecutorOptions	struct	zig.system.GetExternalExecutorOptions	zig/system.zig:33	verified	
+std.zig.system.GetExternalExecutorOptions.host_cpu_arch	field	std.Target.Cpu.Arch	zig/system.zig:34	verified	
+std.zig.system.GetExternalExecutorOptions.host_os_tag	field	std.Target.Os.Tag	zig/system.zig:35	verified	
+std.zig.system.GetExternalExecutorOptions.qemu_fixes_dl	field	bool	zig/system.zig:36	verified	
+std.zig.system.GetExternalExecutorOptions.link_mode	field	std.lang.LinkMode	zig/system.zig:37	verified	
+std.zig.system.GetExternalExecutorOptions.link_libc	field	bool	zig/system.zig:38	verified	
+std.zig.system.getExternalExecutor	fn	fn getExternalExecutor(io: Io, candidate: *const std.Target, options: GetExternalExecutorOptions) Executor	zig/system.zig:43	verified	Return whether or not the given host is capable of running executables of the other target.
+std.zig.system.DetectError	const	error{ApiLevelQueryFailed,Canceled,DeviceBusy,FileSystem,OSVersionDetectionFail,ProcessFdQuotaExceeded,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Unexpected}	zig/system.zig:195	verified	
+std.zig.system.resolveTargetQuery	fn	fn resolveTargetQuery(io: Io, query: Target.Query) DetectError!Target	zig/system.zig:213	verified	Given a `Target.Query`, which specifies in detail which parts of the target should be detected natively, which should be standard or default, and which are provided explicitly, this function resolves …
+std.zig.system.AbiAndDynamicLinkerFromFileError	const	error{AccessDenied,BrokenPipe,Canceled,ConnectionResetByPeer,EndOfStream,FileSystem,InputOutput,InvalidElfFile,IsDir,LockViolation,NameTooLong,NotOpenForReading,ProcessFdQuotaExceeded,ReadFailed,SocketUnconnected,StaticElfFile,StreamTooLong,SymLinkLoop,SystemFdQuotaExceeded,SystemResources,Timeout,Unexpected,Unseekable,WouldBlock}	zig/system.zig:542	verified	
+std.zig.BuiltinFn	ns	zig.BuiltinFn	zig.zig:36	verified	
+std.zig.BuiltinFn.Tag	enum	zig.BuiltinFn.Tag	zig/BuiltinFn.zig:1	verified	
+std.zig.BuiltinFn.Tag.add_with_overflow	tag		zig/BuiltinFn.zig:2	compiles here	
+std.zig.BuiltinFn.Tag.addrspace_cast	tag		zig/BuiltinFn.zig:3	compiles here	
+std.zig.BuiltinFn.Tag.align_cast	tag		zig/BuiltinFn.zig:4	compiles here	
+std.zig.BuiltinFn.Tag.align_of	tag		zig/BuiltinFn.zig:5	compiles here	
+std.zig.BuiltinFn.Tag.as	tag		zig/BuiltinFn.zig:6	compiles here	
+std.zig.BuiltinFn.Tag.atomic_load	tag		zig/BuiltinFn.zig:7	compiles here	
+std.zig.BuiltinFn.Tag.atomic_rmw	tag		zig/BuiltinFn.zig:8	compiles here	
+std.zig.BuiltinFn.Tag.atomic_store	tag		zig/BuiltinFn.zig:9	compiles here	
+std.zig.BuiltinFn.Tag.bit_cast	tag		zig/BuiltinFn.zig:10	compiles here	
+std.zig.BuiltinFn.Tag.bit_offset_of	tag		zig/BuiltinFn.zig:11	compiles here	
+std.zig.BuiltinFn.Tag.int_from_bool	tag		zig/BuiltinFn.zig:12	compiles here	
+std.zig.BuiltinFn.Tag.bit_size_of	tag		zig/BuiltinFn.zig:13	compiles here	
+std.zig.BuiltinFn.Tag.branch_hint	tag		zig/BuiltinFn.zig:14	compiles here	
+std.zig.BuiltinFn.Tag.breakpoint	tag		zig/BuiltinFn.zig:15	compiles here	
+std.zig.BuiltinFn.Tag.disable_instrumentation	tag		zig/BuiltinFn.zig:16	compiles here	
+std.zig.BuiltinFn.Tag.disable_intrinsics	tag		zig/BuiltinFn.zig:17	compiles here	
+std.zig.BuiltinFn.Tag.mul_add	tag		zig/BuiltinFn.zig:18	compiles here	
+std.zig.BuiltinFn.Tag.byte_swap	tag		zig/BuiltinFn.zig:19	compiles here	
+std.zig.BuiltinFn.Tag.bit_reverse	tag		zig/BuiltinFn.zig:20	compiles here	
+std.zig.BuiltinFn.Tag.offset_of	tag		zig/BuiltinFn.zig:21	compiles here	
+std.zig.BuiltinFn.Tag.call	tag		zig/BuiltinFn.zig:22	compiles here	
+std.zig.BuiltinFn.Tag.clz	tag		zig/BuiltinFn.zig:23	compiles here	
+std.zig.BuiltinFn.Tag.cmpxchg_strong	tag		zig/BuiltinFn.zig:24	compiles here	
+std.zig.BuiltinFn.Tag.cmpxchg_weak	tag		zig/BuiltinFn.zig:25	compiles here	
+std.zig.BuiltinFn.Tag.compile_error	tag		zig/BuiltinFn.zig:26	compiles here	
+std.zig.BuiltinFn.Tag.compile_log	tag		zig/BuiltinFn.zig:27	compiles here	
+std.zig.BuiltinFn.Tag.const_cast	tag		zig/BuiltinFn.zig:28	compiles here	
+std.zig.BuiltinFn.Tag.ctz	tag		zig/BuiltinFn.zig:29	compiles here	
+std.zig.BuiltinFn.Tag.c_va_arg	tag		zig/BuiltinFn.zig:30	compiles here	
+std.zig.BuiltinFn.Tag.c_va_copy	tag		zig/BuiltinFn.zig:31	compiles here	
+std.zig.BuiltinFn.Tag.c_va_end	tag		zig/BuiltinFn.zig:32	compiles here	
+std.zig.BuiltinFn.Tag.c_va_start	tag		zig/BuiltinFn.zig:33	compiles here	
+std.zig.BuiltinFn.Tag.div_ceil	tag		zig/BuiltinFn.zig:34	compiles here	
+std.zig.BuiltinFn.Tag.div_exact	tag		zig/BuiltinFn.zig:35	compiles here	
+std.zig.BuiltinFn.Tag.div_floor	tag		zig/BuiltinFn.zig:36	compiles here	
+std.zig.BuiltinFn.Tag.div_trunc	tag		zig/BuiltinFn.zig:37	compiles here	
+std.zig.BuiltinFn.Tag.embed_file	tag		zig/BuiltinFn.zig:38	compiles here	
+std.zig.BuiltinFn.Tag.int_from_enum	tag		zig/BuiltinFn.zig:39	compiles here	
+std.zig.BuiltinFn.Tag.error_name	tag		zig/BuiltinFn.zig:40	compiles here	
+std.zig.BuiltinFn.Tag.error_return_trace	tag		zig/BuiltinFn.zig:41	compiles here	
+std.zig.BuiltinFn.Tag.int_from_error	tag		zig/BuiltinFn.zig:42	compiles here	
+std.zig.BuiltinFn.Tag.error_cast	tag		zig/BuiltinFn.zig:43	compiles here	
+std.zig.BuiltinFn.Tag.@"export"	tag		zig/BuiltinFn.zig:44	compiles here	
+std.zig.BuiltinFn.Tag.@"extern"	tag		zig/BuiltinFn.zig:45	compiles here	
+std.zig.BuiltinFn.Tag.field	tag		zig/BuiltinFn.zig:46	compiles here	
+std.zig.BuiltinFn.Tag.field_parent_ptr	tag		zig/BuiltinFn.zig:47	compiles here	
+std.zig.BuiltinFn.Tag.FieldType	tag		zig/BuiltinFn.zig:48	compiles here	
+std.zig.BuiltinFn.Tag.float_cast	tag		zig/BuiltinFn.zig:49	compiles here	
+std.zig.BuiltinFn.Tag.int_from_float	tag		zig/BuiltinFn.zig:50	compiles here	
+std.zig.BuiltinFn.Tag.frame	tag		zig/BuiltinFn.zig:51	compiles here	
+std.zig.BuiltinFn.Tag.Frame	tag		zig/BuiltinFn.zig:52	compiles here	
+std.zig.BuiltinFn.Tag.frame_address	tag		zig/BuiltinFn.zig:53	compiles here	
+std.zig.BuiltinFn.Tag.has_decl	tag		zig/BuiltinFn.zig:54	compiles here	
+std.zig.BuiltinFn.Tag.has_field	tag		zig/BuiltinFn.zig:55	compiles here	
+std.zig.BuiltinFn.Tag.import	tag		zig/BuiltinFn.zig:56	compiles here	
+std.zig.BuiltinFn.Tag.in_comptime	tag		zig/BuiltinFn.zig:57	compiles here	
+std.zig.BuiltinFn.Tag.int_cast	tag		zig/BuiltinFn.zig:58	compiles here	
+std.zig.BuiltinFn.Tag.backing_int	tag		zig/BuiltinFn.zig:59	compiles here	
+std.zig.BuiltinFn.Tag.from_backing_int	tag		zig/BuiltinFn.zig:60	compiles here	
+std.zig.BuiltinFn.Tag.enum_from_int	tag		zig/BuiltinFn.zig:61	compiles here	
+std.zig.BuiltinFn.Tag.error_from_int	tag		zig/BuiltinFn.zig:62	compiles here	
+std.zig.BuiltinFn.Tag.float_from_int	tag		zig/BuiltinFn.zig:63	compiles here	
+std.zig.BuiltinFn.Tag.ptr_from_int	tag		zig/BuiltinFn.zig:64	compiles here	
+std.zig.BuiltinFn.Tag.max	tag		zig/BuiltinFn.zig:65	compiles here	
+std.zig.BuiltinFn.Tag.memcpy	tag		zig/BuiltinFn.zig:66	compiles here	
+std.zig.BuiltinFn.Tag.memset	tag		zig/BuiltinFn.zig:67	compiles here	
+std.zig.BuiltinFn.Tag.memmove	tag		zig/BuiltinFn.zig:68	compiles here	
+std.zig.BuiltinFn.Tag.min	tag		zig/BuiltinFn.zig:69	compiles here	
+std.zig.BuiltinFn.Tag.wasm_memory_size	tag		zig/BuiltinFn.zig:70	compiles here	
+std.zig.BuiltinFn.Tag.wasm_memory_grow	tag		zig/BuiltinFn.zig:71	compiles here	
+std.zig.BuiltinFn.Tag.mod	tag		zig/BuiltinFn.zig:72	compiles here	
+std.zig.BuiltinFn.Tag.mul_with_overflow	tag		zig/BuiltinFn.zig:73	compiles here	
+std.zig.BuiltinFn.Tag.panic	tag		zig/BuiltinFn.zig:74	compiles here	
+std.zig.BuiltinFn.Tag.pop_count	tag		zig/BuiltinFn.zig:75	compiles here	
+std.zig.BuiltinFn.Tag.prefetch	tag		zig/BuiltinFn.zig:76	compiles here	
+std.zig.BuiltinFn.Tag.ptr_cast	tag		zig/BuiltinFn.zig:77	compiles here	
+std.zig.BuiltinFn.Tag.int_from_ptr	tag		zig/BuiltinFn.zig:78	compiles here	
+std.zig.BuiltinFn.Tag.rem	tag		zig/BuiltinFn.zig:79	compiles here	
+std.zig.BuiltinFn.Tag.return_address	tag		zig/BuiltinFn.zig:80	compiles here	
+std.zig.BuiltinFn.Tag.select	tag		zig/BuiltinFn.zig:81	compiles here	
+std.zig.BuiltinFn.Tag.set_eval_branch_quota	tag		zig/BuiltinFn.zig:82	compiles here	
+std.zig.BuiltinFn.Tag.set_float_mode	tag		zig/BuiltinFn.zig:83	compiles here	
+std.zig.BuiltinFn.Tag.set_runtime_safety	tag		zig/BuiltinFn.zig:84	compiles here	
+std.zig.BuiltinFn.Tag.shl_exact	tag		zig/BuiltinFn.zig:85	compiles here	
+std.zig.BuiltinFn.Tag.shl_with_overflow	tag		zig/BuiltinFn.zig:86	compiles here	
+std.zig.BuiltinFn.Tag.shr_exact	tag		zig/BuiltinFn.zig:87	compiles here	
+std.zig.BuiltinFn.Tag.shuffle	tag		zig/BuiltinFn.zig:88	compiles here	
+std.zig.BuiltinFn.Tag.size_of	tag		zig/BuiltinFn.zig:89	compiles here	
+std.zig.BuiltinFn.Tag.splat	tag		zig/BuiltinFn.zig:90	compiles here	
+std.zig.BuiltinFn.Tag.reduce	tag		zig/BuiltinFn.zig:91	compiles here	
+std.zig.BuiltinFn.Tag.src	tag		zig/BuiltinFn.zig:92	compiles here	
+std.zig.BuiltinFn.Tag.sqrt	tag		zig/BuiltinFn.zig:93	compiles here	
+std.zig.BuiltinFn.Tag.sin	tag		zig/BuiltinFn.zig:94	compiles here	
+std.zig.BuiltinFn.Tag.cos	tag		zig/BuiltinFn.zig:95	compiles here	
+std.zig.BuiltinFn.Tag.tan	tag		zig/BuiltinFn.zig:96	compiles here	
+std.zig.BuiltinFn.Tag.exp	tag		zig/BuiltinFn.zig:97	compiles here	
+std.zig.BuiltinFn.Tag.exp2	tag		zig/BuiltinFn.zig:98	compiles here	
+std.zig.BuiltinFn.Tag.log	tag		zig/BuiltinFn.zig:99	compiles here	
+std.zig.BuiltinFn.Tag.log2	tag		zig/BuiltinFn.zig:100	compiles here	
+std.zig.BuiltinFn.Tag.log10	tag		zig/BuiltinFn.zig:101	compiles here	
+std.zig.BuiltinFn.Tag.abs	tag		zig/BuiltinFn.zig:102	compiles here	
+std.zig.BuiltinFn.Tag.floor	tag		zig/BuiltinFn.zig:103	compiles here	
+std.zig.BuiltinFn.Tag.ceil	tag		zig/BuiltinFn.zig:104	compiles here	
+std.zig.BuiltinFn.Tag.trunc	tag		zig/BuiltinFn.zig:105	compiles here	
+std.zig.BuiltinFn.Tag.round	tag		zig/BuiltinFn.zig:106	compiles here	
+std.zig.BuiltinFn.Tag.sub_with_overflow	tag		zig/BuiltinFn.zig:107	compiles here	
+std.zig.BuiltinFn.Tag.tag_name	tag		zig/BuiltinFn.zig:108	compiles here	
+std.zig.BuiltinFn.Tag.This	tag		zig/BuiltinFn.zig:109	compiles here	
+std.zig.BuiltinFn.Tag.trap	tag		zig/BuiltinFn.zig:110	compiles here	
+std.zig.BuiltinFn.Tag.truncate	tag		zig/BuiltinFn.zig:111	compiles here	
+std.zig.BuiltinFn.Tag.EnumLiteral	tag		zig/BuiltinFn.zig:112	compiles here	
+std.zig.BuiltinFn.Tag.Int	tag		zig/BuiltinFn.zig:113	compiles here	
+std.zig.BuiltinFn.Tag.Tuple	tag		zig/BuiltinFn.zig:114	compiles here	
+std.zig.BuiltinFn.Tag.Pointer	tag		zig/BuiltinFn.zig:115	compiles here	
+std.zig.BuiltinFn.Tag.Fn	tag		zig/BuiltinFn.zig:116	compiles here	
+std.zig.BuiltinFn.Tag.Struct	tag		zig/BuiltinFn.zig:117	compiles here	
+std.zig.BuiltinFn.Tag.Union	tag		zig/BuiltinFn.zig:118	compiles here	
+std.zig.BuiltinFn.Tag.Enum	tag		zig/BuiltinFn.zig:119	compiles here	
+std.zig.BuiltinFn.Tag.SpirvType	tag		zig/BuiltinFn.zig:120	compiles here	
+std.zig.BuiltinFn.Tag.type_info	tag		zig/BuiltinFn.zig:121	compiles here	
+std.zig.BuiltinFn.Tag.type_name	tag		zig/BuiltinFn.zig:122	compiles here	
+std.zig.BuiltinFn.Tag.TypeOf	tag		zig/BuiltinFn.zig:123	compiles here	
+std.zig.BuiltinFn.Tag.union_init	tag		zig/BuiltinFn.zig:124	compiles here	
+std.zig.BuiltinFn.Tag.Vector	tag		zig/BuiltinFn.zig:125	compiles here	
+std.zig.BuiltinFn.Tag.volatile_cast	tag		zig/BuiltinFn.zig:126	compiles here	
+std.zig.BuiltinFn.Tag.work_item_id	tag		zig/BuiltinFn.zig:127	compiles here	
+std.zig.BuiltinFn.Tag.work_group_size	tag		zig/BuiltinFn.zig:128	compiles here	
+std.zig.BuiltinFn.Tag.work_group_id	tag		zig/BuiltinFn.zig:129	compiles here	
+std.zig.BuiltinFn.EvalToError	enum	zig.BuiltinFn.EvalToError	zig/BuiltinFn.zig:132	verified	
+std.zig.BuiltinFn.EvalToError.never	tag		zig/BuiltinFn.zig:134	compiles here	The builtin cannot possibly evaluate to an error.
+std.zig.BuiltinFn.EvalToError.always	tag		zig/BuiltinFn.zig:136	compiles here	The builtin will always evaluate to an error.
+std.zig.BuiltinFn.EvalToError.maybe	tag		zig/BuiltinFn.zig:138	compiles here	The builtin may or may not evaluate to an error depending on the parameters.
+std.zig.BuiltinFn.tag	field	Tag	zig/BuiltinFn.zig:141	verified	
+std.zig.BuiltinFn.eval_to_error	field	EvalToError	zig/BuiltinFn.zig:144	verified	Info about the builtin call's possibility of returning an error.
+std.zig.BuiltinFn.allows_lvalue	field	bool	zig/BuiltinFn.zig:146	verified	`true` if the builtin call can be the left-hand side of an expression (assigned to).
+std.zig.BuiltinFn.illegal_outside_function	field	bool	zig/BuiltinFn.zig:148	verified	`true` if builtin call is not available outside function scope
+std.zig.BuiltinFn.param_count	field	?u8	zig/BuiltinFn.zig:151	verified	The number of parameters to this builtin function.
+std.zig.BuiltinFn.list	const	static_string_map.StaticStringMapWithEql(zig.BuiltinFn,(function 'defaultEql'))	zig/BuiltinFn.zig:153	verified	
+std.zig.AstRlAnnotate	ns	zig.AstRlAnnotate	zig.zig:37	verified	AstRlAnnotate is a simple pass which runs over the AST before AstGen to determine which expressions require result locations.
+std.zig.AstRlAnnotate.gpa	field	Allocator	zig/AstRlAnnotate.zig:24	verified	
+std.zig.AstRlAnnotate.arena	field	Allocator	zig/AstRlAnnotate.zig:25	verified	
+std.zig.AstRlAnnotate.tree	field	*const Ast	zig/AstRlAnnotate.zig:26	verified	
+std.zig.AstRlAnnotate.nodes_need_rl	field	RlNeededSet	zig/AstRlAnnotate.zig:37	verified	Certain nodes are placed in this set under the following conditions: * if-else: either branch consumes the result location * labeled block: any break consumes the result location * switch: any prong c…
+std.zig.AstRlAnnotate.RlNeededSet	const	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)	zig/AstRlAnnotate.zig:39	verified	
+std.zig.AstRlAnnotate.annotate	fn	fn annotate(gpa: Allocator, arena: Allocator, tree: Ast) Allocator.Error!RlNeededSet	zig/AstRlAnnotate.zig:64	verified	
+std.zig.LibCInstallation	ns	zig.LibCInstallation	zig.zig:38	verified	See the render function implementation for documentation of the fields.
+std.zig.LibCInstallation.include_dir	field	?[]const u8	zig/LibCInstallation.zig:20	verified	
+std.zig.LibCInstallation.sys_include_dir	field	?[]const u8	zig/LibCInstallation.zig:21	verified	
+std.zig.LibCInstallation.crt_dir	field	?[]const u8	zig/LibCInstallation.zig:22	verified	
+std.zig.LibCInstallation.msvc_lib_dir	field	?[]const u8	zig/LibCInstallation.zig:23	verified	
+std.zig.LibCInstallation.kernel32_lib_dir	field	?[]const u8	zig/LibCInstallation.zig:24	verified	
+std.zig.LibCInstallation.cc_dir	field	?[]const u8	zig/LibCInstallation.zig:25	verified	
+std.zig.LibCInstallation.darwin_sdk_dir	field	?[]const u8	zig/LibCInstallation.zig:26	verified	
+std.zig.LibCInstallation.FindError	const	error{CCompilerCannotFindHeaders,CCompilerCrashed,CCompilerExitCode,DarwinSdkNotFound,FileSystem,LibCKernel32LibNotFound,LibCRuntimeNotFound,LibCStdLibHeaderNotFound,OutOfMemory,UnableToSpawnCCompiler,UnsupportedArchitecture,WindowsSdkNotFound,ZigIsTheCCompiler}	zig/LibCInstallation.zig:28	verified	
+std.zig.LibCInstallation.parse	fn	fn parse(allocator: Allocator, io: Io, libc_file: []const u8, target: *const std.Target) !LibCInstallation	zig/LibCInstallation.zig:44	verified	
+std.zig.LibCInstallation.render	fn	fn render(self: LibCInstallation, out: *std.Io.Writer) !void	zig/LibCInstallation.zig:133	verified	
+std.zig.LibCInstallation.FindNativeOptions	struct	zig.LibCInstallation.FindNativeOptions	zig/LibCInstallation.zig:177	verified	
+std.zig.LibCInstallation.FindNativeOptions.target	field	*const std.Target	zig/LibCInstallation.zig:178	verified	
+std.zig.LibCInstallation.FindNativeOptions.environ_map	field	*const Environ.Map	zig/LibCInstallation.zig:179	verified	
+std.zig.LibCInstallation.FindNativeOptions.verbose	field	bool	zig/LibCInstallation.zig:182	verified	If enabled, will print human-friendly errors to stderr.
+std.zig.LibCInstallation.findNative	fn	fn findNative(gpa: Allocator, io: Io, args: FindNativeOptions) FindError!LibCInstallation	zig/LibCInstallation.zig:186	verified	Finds the default, native libc.
+std.zig.LibCInstallation.deinit	fn	fn deinit(self: *LibCInstallation, allocator: Allocator) void	zig/LibCInstallation.zig:243	verified	Must be the same allocator passed to `parse` or `findNative`.
+std.zig.LibCInstallation.CCPrintFileNameOptions	struct	zig.LibCInstallation.CCPrintFileNameOptions	zig/LibCInstallation.zig:566	verified	
+std.zig.LibCInstallation.CCPrintFileNameOptions.environ_map	field	*const Environ.Map	zig/LibCInstallation.zig:567	verified	
+std.zig.LibCInstallation.CCPrintFileNameOptions.search_basename	field	[]const u8	zig/LibCInstallation.zig:568	verified	
+std.zig.LibCInstallation.CCPrintFileNameOptions.want_dirname	field	enum { full_path, only_dir }	zig/LibCInstallation.zig:569	verified	
+std.zig.LibCInstallation.CCPrintFileNameOptions.want_dirname.full_path	tag		zig/LibCInstallation.zig:569	unchecked here	
+std.zig.LibCInstallation.CCPrintFileNameOptions.want_dirname.only_dir	tag		zig/LibCInstallation.zig:569	unchecked here	
+std.zig.LibCInstallation.CCPrintFileNameOptions.verbose	field	bool	zig/LibCInstallation.zig:570	verified	
+std.zig.LibCInstallation.CrtBasenames	struct	zig.LibCInstallation.CrtBasenames	zig/LibCInstallation.zig:707	verified	These are basenames.
+std.zig.LibCInstallation.CrtBasenames.crt0	field	?[]const u8	zig/LibCInstallation.zig:708	verified	
+std.zig.LibCInstallation.CrtBasenames.crti	field	?[]const u8	zig/LibCInstallation.zig:709	verified	
+std.zig.LibCInstallation.CrtBasenames.crtbegin	field	?[]const u8	zig/LibCInstallation.zig:710	verified	
+std.zig.LibCInstallation.CrtBasenames.crtend	field	?[]const u8	zig/LibCInstallation.zig:711	verified	
+std.zig.LibCInstallation.CrtBasenames.crtn	field	?[]const u8	zig/LibCInstallation.zig:712	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs	struct	zig.LibCInstallation.CrtBasenames.GetArgs	zig/LibCInstallation.zig:714	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs.target	field	*const std.Target	zig/LibCInstallation.zig:715	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs.link_libc	field	bool	zig/LibCInstallation.zig:716	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs.output_mode	field	std.lang.OutputMode	zig/LibCInstallation.zig:717	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs.link_mode	field	std.lang.LinkMode	zig/LibCInstallation.zig:718	verified	
+std.zig.LibCInstallation.CrtBasenames.GetArgs.pie	field	bool	zig/LibCInstallation.zig:719	verified	
+std.zig.LibCInstallation.CrtBasenames.get	fn	fn get(args: GetArgs) CrtBasenames	zig/LibCInstallation.zig:724	verified	Determine file system path names of C runtime startup objects for supported link modes.
+std.zig.LibCInstallation.CrtPaths	struct	zig.LibCInstallation.CrtPaths	zig/LibCInstallation.zig:994	verified	
+std.zig.LibCInstallation.CrtPaths.crt0	field	?Path	zig/LibCInstallation.zig:995	verified	
+std.zig.LibCInstallation.CrtPaths.crti	field	?Path	zig/LibCInstallation.zig:996	verified	
+std.zig.LibCInstallation.CrtPaths.crtbegin	field	?Path	zig/LibCInstallation.zig:997	verified	
+std.zig.LibCInstallation.CrtPaths.crtend	field	?Path	zig/LibCInstallation.zig:998	verified	
+std.zig.LibCInstallation.CrtPaths.crtn	field	?Path	zig/LibCInstallation.zig:999	verified	
+std.zig.LibCInstallation.resolveCrtPaths	fn	fn resolveCrtPaths( lci: LibCInstallation, arena: Allocator, crt_basenames: CrtBasenames, target: *const std.Target, ) error{ OutOfMemory, LibCInstallationMissingCcDir, LibCInstallationMissingCrtDir }!CrtPaths	zig/LibCInstallation.zig:1002	verified	
+std.zig.LibCInstallation.addToHash	fn	fn addToHash(opt_lci: ?*const LibCInstallation, hh: *Cache.HashHelper, abi: std.Target.Abi) void	zig/LibCInstallation.zig:1059	verified	
+std.zig.WindowsSdk	ns	zig.WindowsSdk	zig.zig:39	verified	
+std.zig.WindowsSdk.windows10sdk	field	?Installation	zig/WindowsSdk.zig:13	verified	
+std.zig.WindowsSdk.windows81sdk	field	?Installation	zig/WindowsSdk.zig:14	verified	
+std.zig.WindowsSdk.msvc_lib_dir	field	?[]const u8	zig/WindowsSdk.zig:15	verified	
+std.zig.WindowsSdk.find	fn	fn find( gpa: Allocator, io: Io, arch: std.Target.Cpu.Arch, environ_map: *const Environ.Map, ) error{ OutOfMemory, NotFound, PathTooLong }!WindowsSdk	zig/WindowsSdk.zig:29	verified	Find path and version of Windows 10 SDK and Windows 8.1 SDK, and find path to MSVC's `lib/` directory.
+std.zig.WindowsSdk.free	fn	fn free(sdk: WindowsSdk, gpa: Allocator) void	zig/WindowsSdk.zig:75	verified	
+std.zig.WindowsSdk.Installation	struct	zig.WindowsSdk.Installation	zig/WindowsSdk.zig:458	verified	
+std.zig.WindowsSdk.Installation.path	field	[]const u8	zig/WindowsSdk.zig:459	verified	
+std.zig.WindowsSdk.Installation.version	field	[]const u8	zig/WindowsSdk.zig:460	verified	
+std.zig.LibCDirs	ns	zig.LibCDirs	zig.zig:40	verified	
+std.zig.LibCDirs.libc_include_dir_list	field	[]const []const u8	zig/LibCDirs.zig:10	verified	
+std.zig.LibCDirs.libc_installation	field	?*const LibCInstallation	zig/LibCDirs.zig:11	verified	
+std.zig.LibCDirs.libc_framework_dir_list	field	[]const []const u8	zig/LibCDirs.zig:12	verified	
+std.zig.LibCDirs.sysroot	field	?[]const u8	zig/LibCDirs.zig:13	verified	
+std.zig.LibCDirs.detect	fn	fn detect( arena: Allocator, io: Io, zig_lib_dir: Path, target: *const std.Target, is_native_abi: bool, link_libc: bool, libc_installation: ?*const LibCInstallation, environ_map: *const std.process.Environ.Map, ) LibCInstallation.FindError!LibCDirs	zig/LibCDirs.zig:15	verified	
+std.zig.LibCDirs.detectFromBuilding	fn	fn detectFromBuilding(arena: Allocator, zig_lib_dir: Path, target: *const std.Target) !LibCDirs	zig/LibCDirs.zig:152	verified	
+std.zig.PkgConfig	ns	zig.PkgConfig	zig.zig:41	verified	The more reusable pieces of the build system's pkg-config integration logic.
+std.zig.PkgConfig.all	field	[]const Pkg	zig/PkgConfig.zig:9	verified	
+std.zig.PkgConfig.Pkg	struct	zig.PkgConfig.Pkg	zig/PkgConfig.zig:11	verified	
+std.zig.PkgConfig.Pkg.name	field	[]const u8	zig/PkgConfig.zig:12	verified	
+std.zig.PkgConfig.Pkg.desc	field	[]const u8	zig/PkgConfig.zig:13	verified	
+std.zig.PkgConfig.InitError	const	error{InvalidPkgConfigOutput,OutOfMemory}	zig/PkgConfig.zig:16	verified	
+std.zig.PkgConfig.Diagnostic	struct	zig.PkgConfig.Diagnostic	zig/PkgConfig.zig:18	verified	
+std.zig.PkgConfig.Diagnostic.invalid_line_index	field	usize	zig/PkgConfig.zig:19	verified	
+std.zig.PkgConfig.Diagnostic.invalid_line	field	[]const u8	zig/PkgConfig.zig:20	verified	
+std.zig.PkgConfig.init	fn	fn init(arena: Allocator, stdout: []const u8, diagnostic: ?*Diagnostic) InitError!PkgConfig	zig/PkgConfig.zig:24	verified	Parses the output of `pkg-config --list-all`.
+std.zig.PkgConfig.find	fn	fn find(pc: *const PkgConfig, lib_name: []const u8) ?usize	zig/PkgConfig.zig:52	verified	
+std.zig.PkgConfig.exe	fn	fn exe(environ_map: *const std.process.Environ.Map) []const u8	zig/PkgConfig.zig:90	verified	
+std.zig.PkgConfig.Parsed	struct	zig.PkgConfig.Parsed	zig/PkgConfig.zig:94	verified	
+std.zig.PkgConfig.Parsed.cflags	field	[]const []const u8	zig/PkgConfig.zig:95	verified	
+std.zig.PkgConfig.Parsed.libs	field	[]const []const u8	zig/PkgConfig.zig:96	verified	
+std.zig.PkgConfig.Parsed.unknown_flags	field	[]const []const u8	zig/PkgConfig.zig:97	verified	
+std.zig.PkgConfig.Parsed.pthread	field	bool	zig/PkgConfig.zig:98	verified	
+std.zig.PkgConfig.ParseError	const	error{InvalidPkgConfigOutput,OutOfMemory}	zig/PkgConfig.zig:101	verified	
+std.zig.PkgConfig.parse	fn	fn parse(arena: Allocator, stdout: []const u8) ParseError!Parsed	zig/PkgConfig.zig:104	verified	Parses the output of `pkg-config [name] --cflags --libs`.
+std.zig.target	ns	zig.target	zig.zig:42	verified	
+std.zig.target.ArchOsAbi	struct	zig.target.ArchOsAbi	zig/target.zig:1	verified	
+std.zig.target.ArchOsAbi.arch	field	std.Target.Cpu.Arch	zig/target.zig:2	verified	
+std.zig.target.ArchOsAbi.os	field	std.Target.Os.Tag	zig/target.zig:3	verified	
+std.zig.target.ArchOsAbi.abi	field	std.Target.Abi	zig/target.zig:4	verified	
+std.zig.target.ArchOsAbi.os_ver	field	?std.SemanticVersion	zig/target.zig:5	verified	
+std.zig.target.ArchOsAbi.glibc_min	field	?std.SemanticVersion	zig/target.zig:9	verified	Minimum glibc version that provides support for the arch/OS when ABI is GNU.
+std.zig.target.ArchOsAbi.glibc_triple	field	?[]const u8	zig/target.zig:11	verified	Override for `glibcRuntimeTriple` when glibc has an unusual directory name for the target.
+std.zig.target.available_libcs	const	[108]zig.target.ArchOsAbi	zig/target.zig:14	verified	
+std.zig.target.canBuildLibC	fn	fn canBuildLibC(target: *const std.Target) bool	zig/target.zig:125	verified	
+std.zig.target.hurdTupleSimple	fn	fn hurdTupleSimple( allocator: Allocator, arch: std.Target.Cpu.Arch, abi: std.Target.Abi, ) ![]u8	zig/target.zig:146	verified	
+std.zig.target.hurdTuple	fn	fn hurdTuple(allocator: Allocator, target: *const std.Target) ![]u8	zig/target.zig:154	verified	
+std.zig.target.linuxTripleSimple	fn	fn linuxTripleSimple( allocator: Allocator, arch: std.Target.Cpu.Arch, os_tag: std.Target.Os.Tag, abi: std.Target.Abi, ) ![]u8	zig/target.zig:158	verified	
+std.zig.target.linuxTriple	fn	fn linuxTriple(allocator: Allocator, target: *const std.Target) ![]u8	zig/target.zig:167	verified	
+std.zig.target.glibcRuntimeTriple	fn	fn glibcRuntimeTriple( allocator: Allocator, arch: std.Target.Cpu.Arch, os: std.Target.Os.Tag, abi: std.Target.Abi, ) Allocator.Error![]const u8	zig/target.zig:175	verified	Returns the subdirectory triple to be used to find the correct glibc for the given `arch`, `os`, and `abi` in an installation directory created by glibc's `build-many-glibcs.py` script.
+std.zig.target.muslRuntimeTriple	fn	fn muslRuntimeTriple( allocator: Allocator, arch: std.Target.Cpu.Arch, abi: std.Target.Abi, ) Allocator.Error![]const u8	zig/target.zig:200	verified	Returns the subdirectory triple to be used to find the correct musl for the given `arch` and `abi` in an installation directory.
+std.zig.target.osArchName	fn	fn osArchName(target: *const std.Target) [:0]const u8	zig/target.zig:210	verified	
+std.zig.target.muslArchName	fn	fn muslArchName(arch: std.Target.Cpu.Arch, abi: std.Target.Abi) [:0]const u8	zig/target.zig:227	verified	
+std.zig.target.muslArchNameHeaders	fn	fn muslArchNameHeaders(arch: std.Target.Cpu.Arch) [:0]const u8	zig/target.zig:252	verified	
+std.zig.target.muslAbiNameHeaders	fn	fn muslAbiNameHeaders(abi: std.Target.Abi) [:0]const u8	zig/target.zig:259	verified	
+std.zig.target.glibcArchNameHeaders	fn	fn glibcArchNameHeaders(arch: std.Target.Cpu.Arch) [:0]const u8	zig/target.zig:267	verified	
+std.zig.target.glibcAbiNameHeaders	fn	fn glibcAbiNameHeaders(abi: std.Target.Abi) [:0]const u8	zig/target.zig:281	verified	
+std.zig.target.freebsdArchNameHeaders	fn	fn freebsdArchNameHeaders(arch: std.Target.Cpu.Arch) [:0]const u8	zig/target.zig:286	verified	
+std.zig.target.netbsdArchNameHeaders	fn	fn netbsdArchNameHeaders(arch: std.Target.Cpu.Arch) [:0]const u8	zig/target.zig:293	verified	
+std.zig.target.netbsdAbiNameHeaders	fn	fn netbsdAbiNameHeaders(abi: std.Target.Abi) [:0]const u8	zig/target.zig:303	verified	
+std.zig.target.openbsdArchNameHeaders	fn	fn openbsdArchNameHeaders(arch: std.Target.Cpu.Arch) [:0]const u8	zig/target.zig:310	verified	
+std.zig.target.isLibCLibName	fn	fn isLibCLibName(target: *const std.Target, name: []const u8) bool	zig/target.zig:316	verified	
+std.zig.target.isLibCxxLibName	fn	fn isLibCxxLibName(target: *const std.Target, name: []const u8) bool	zig/target.zig:506	verified	
+std.zig.target.intByteSize	fn	fn intByteSize(target: *const std.Target, bits: u16) u16	zig/target.zig:523	verified	
+std.zig.target.intAlignment	fn	fn intAlignment(target: *const std.Target, bits: u16) u16	zig/target.zig:528	verified	
+std.zig.target.compilerRtFloatAbi	fn	fn compilerRtFloatAbi(target: *const std.Target, bits: u16) std.Target.Abi.Float	zig/target.zig:538	verified	
+std.zig.llvm	ns	zig.llvm	zig.zig:43	verified	
+std.zig.parser_generated_oracle	ns	zig.parser_generated_oracle	zig.zig:45	verified	This file is generated, do not edit manually! To generate, run: zig build gen-parser-oracle
+std.zig.parser_generated_oracle.parse	fn	fn parse(source: []const u8) Error!bool	zig/parser_generated_oracle.zig:12	verified	Returns true if the input source is in the language defined by the grammar.
+std.zig.ParsedCharLiteral	alias	= std.zig.string_literal.ParsedCharLiteral	zig.zig:48	verified	
+std.zig.parseCharLiteral	alias	= std.zig.string_literal.parseCharLiteral	zig.zig:49	verified	
+std.zig.parseNumberLiteral	alias	= std.zig.number_literal.parseNumberLiteral	zig.zig:50	verified	
+std.zig.c_translation	struct	zig.c_translation	zig.zig:52	verified	
+std.zig.c_translation.builtins	ns	zig.c_translation.builtins	zig.zig:53	verified	
+std.zig.c_translation.builtins.abs	fn	fn abs(val: c_int) c_int	zig/c_translation/builtins.zig:4	verified	Standard C Library bug: The absolute value of the most negative integer remains negative.
+std.zig.c_translation.builtins.add_overflow	fn	fn add_overflow(a: anytype, b: anytype, result: *@TypeOf(a, b)) bool	zig/c_translation/builtins.zig:8	verified	
+std.zig.c_translation.builtins.assume	fn	fn assume(cond: bool) void	zig/c_translation/builtins.zig:14	verified	
+std.zig.c_translation.builtins.bswap16	fn	fn bswap16(val: u16) u16	zig/c_translation/builtins.zig:18	verified	
+std.zig.c_translation.builtins.bswap32	fn	fn bswap32(val: u32) u32	zig/c_translation/builtins.zig:22	verified	
+std.zig.c_translation.builtins.bswap64	fn	fn bswap64(val: u64) u64	zig/c_translation/builtins.zig:26	verified	
+std.zig.c_translation.builtins.ceilf	fn	fn ceilf(val: f32) f32	zig/c_translation/builtins.zig:30	verified	
+std.zig.c_translation.builtins.ceil	fn	fn ceil(val: f64) f64	zig/c_translation/builtins.zig:34	verified	
+std.zig.c_translation.builtins.clz	fn	fn clz(val: c_uint) c_int	zig/c_translation/builtins.zig:40	verified	Returns the number of leading 0-bits in x, starting at the most significant bit position.
+std.zig.c_translation.builtins.constant_p	fn	fn constant_p(expr: anytype) c_int	zig/c_translation/builtins.zig:45	verified	
+std.zig.c_translation.builtins.cosf	fn	fn cosf(val: f32) f32	zig/c_translation/builtins.zig:50	verified	
+std.zig.c_translation.builtins.cos	fn	fn cos(val: f64) f64	zig/c_translation/builtins.zig:54	verified	
+std.zig.c_translation.builtins.ctz	fn	fn ctz(val: c_uint) c_int	zig/c_translation/builtins.zig:60	verified	Returns the number of trailing 0-bits in val, starting at the least significant bit position.
+std.zig.c_translation.builtins.exp2f	fn	fn exp2f(val: f32) f32	zig/c_translation/builtins.zig:65	verified	
+std.zig.c_translation.builtins.exp2	fn	fn exp2(val: f64) f64	zig/c_translation/builtins.zig:69	verified	
+std.zig.c_translation.builtins.expf	fn	fn expf(val: f32) f32	zig/c_translation/builtins.zig:73	verified	
+std.zig.c_translation.builtins.exp	fn	fn exp(val: f64) f64	zig/c_translation/builtins.zig:77	verified	
+std.zig.c_translation.builtins.expect	fn	fn expect(expr: c_long, c: c_long) c_long	zig/c_translation/builtins.zig:83	verified	The return value of __builtin_expect is `expr`.
+std.zig.c_translation.builtins.fabsf	fn	fn fabsf(val: f32) f32	zig/c_translation/builtins.zig:88	verified	
+std.zig.c_translation.builtins.fabs	fn	fn fabs(val: f64) f64	zig/c_translation/builtins.zig:92	verified	
+std.zig.c_translation.builtins.floorf	fn	fn floorf(val: f32) f32	zig/c_translation/builtins.zig:96	verified	
+std.zig.c_translation.builtins.floor	fn	fn floor(val: f64) f64	zig/c_translation/builtins.zig:100	verified	
+std.zig.c_translation.builtins.elementwise_clzg	fn	fn elementwise_clzg(x: anytype, y: anytype) @TypeOf(x, y)	zig/c_translation/builtins.zig:105	verified	
+std.zig.c_translation.builtins.elementwise_ctzg	fn	fn elementwise_ctzg(x: anytype, y: anytype) @TypeOf(x, y)	zig/c_translation/builtins.zig:130	verified	
+std.zig.c_translation.builtins.elementwise_fshl	fn	fn elementwise_fshl(a: anytype, b: anytype, c: anytype) @TypeOf(a, b, c)	zig/c_translation/builtins.zig:154	verified	
+std.zig.c_translation.builtins.elementwise_fshr	fn	fn elementwise_fshr(a: anytype, b: anytype, c: anytype) @TypeOf(a, b, c)	zig/c_translation/builtins.zig:186	verified	
+std.zig.c_translation.builtins.has_builtin	fn	fn has_builtin(func: anytype) c_int	zig/c_translation/builtins.zig:218	verified	
+std.zig.c_translation.builtins.huge_valf	fn	fn huge_valf() f32	zig/c_translation/builtins.zig:223	verified	
+std.zig.c_translation.builtins.inff	fn	fn inff() f32	zig/c_translation/builtins.zig:227	verified	
+std.zig.c_translation.builtins.isinf_sign	fn	fn isinf_sign(x: anytype) c_int	zig/c_translation/builtins.zig:232	verified	Similar to isinf, except the return value is -1 for an argument of -Inf and 1 for an argument of +Inf.
+std.zig.c_translation.builtins.isinf	fn	fn isinf(x: anytype) c_int	zig/c_translation/builtins.zig:237	verified	
+std.zig.c_translation.builtins.isnan	fn	fn isnan(x: anytype) c_int	zig/c_translation/builtins.zig:241	verified	
+std.zig.c_translation.builtins.labs	fn	fn labs(val: c_long) c_long	zig/c_translation/builtins.zig:246	verified	Standard C Library bug: The absolute value of the most negative integer remains negative.
+std.zig.c_translation.builtins.llabs	fn	fn llabs(val: c_longlong) c_longlong	zig/c_translation/builtins.zig:251	verified	Standard C Library bug: The absolute value of the most negative integer remains negative.
+std.zig.c_translation.builtins.log10f	fn	fn log10f(val: f32) f32	zig/c_translation/builtins.zig:255	verified	
+std.zig.c_translation.builtins.log10	fn	fn log10(val: f64) f64	zig/c_translation/builtins.zig:259	verified	
+std.zig.c_translation.builtins.log2f	fn	fn log2f(val: f32) f32	zig/c_translation/builtins.zig:263	verified	
+std.zig.c_translation.builtins.log2	fn	fn log2(val: f64) f64	zig/c_translation/builtins.zig:267	verified	
+std.zig.c_translation.builtins.logf	fn	fn logf(val: f32) f32	zig/c_translation/builtins.zig:271	verified	
+std.zig.c_translation.builtins.log	fn	fn log(val: f64) f64	zig/c_translation/builtins.zig:275	verified	
+std.zig.c_translation.builtins.memcpy_chk	fn	fn memcpy_chk( noalias dst: ?*anyopaque, noalias src: ?*const anyopaque, len: usize, remaining: usize, ) ?*anyopaque	zig/c_translation/builtins.zig:279	verified	
+std.zig.c_translation.builtins.memcpy	fn	fn memcpy( noalias dst: ?*anyopaque, noalias src: ?*const anyopaque, len: usize, ) ?*anyopaque	zig/c_translation/builtins.zig:293	verified	
+std.zig.c_translation.builtins.memset_chk	fn	fn memset_chk( dst: ?*anyopaque, val: c_int, len: usize, remaining: usize, ) ?*anyopaque	zig/c_translation/builtins.zig:305	verified	
+std.zig.c_translation.builtins.memset	fn	fn memset(dst: ?*anyopaque, val: c_int, len: usize) ?*anyopaque	zig/c_translation/builtins.zig:317	verified	
+std.zig.c_translation.builtins.mul_overflow	fn	fn mul_overflow(a: anytype, b: anytype, result: *@TypeOf(a, b)) bool	zig/c_translation/builtins.zig:323	verified	
+std.zig.c_translation.builtins.nanf	fn	fn nanf(tagp: []const u8) f32	zig/c_translation/builtins.zig:344	verified	returns a quiet NaN.
+std.zig.c_translation.builtins.object_size	fn	fn object_size(ptr: ?*const anyopaque, ty: c_int) usize	zig/c_translation/builtins.zig:350	verified	
+std.zig.c_translation.builtins.popcount	fn	fn popcount(val: c_uint) c_int	zig/c_translation/builtins.zig:362	verified	popcount of a c_uint will never exceed the capacity of a c_int
+std.zig.c_translation.builtins.roundf	fn	fn roundf(val: f32) f32	zig/c_translation/builtins.zig:367	verified	
+std.zig.c_translation.builtins.round	fn	fn round(val: f64) f64	zig/c_translation/builtins.zig:371	verified	
+std.zig.c_translation.builtins.signbitf	fn	fn signbitf(val: f32) c_int	zig/c_translation/builtins.zig:375	verified	
+std.zig.c_translation.builtins.signbit	fn	fn signbit(val: f64) c_int	zig/c_translation/builtins.zig:379	verified	
+std.zig.c_translation.builtins.sinf	fn	fn sinf(val: f32) f32	zig/c_translation/builtins.zig:383	verified	
+std.zig.c_translation.builtins.sin	fn	fn sin(val: f64) f64	zig/c_translation/builtins.zig:387	verified	
+std.zig.c_translation.builtins.sqrtf	fn	fn sqrtf(val: f32) f32	zig/c_translation/builtins.zig:391	verified	
+std.zig.c_translation.builtins.sqrt	fn	fn sqrt(val: f64) f64	zig/c_translation/builtins.zig:395	verified	
+std.zig.c_translation.builtins.strcmp	fn	fn strcmp(s1: [*c]const u8, s2: [*c]const u8) c_int	zig/c_translation/builtins.zig:399	verified	
+std.zig.c_translation.builtins.strlen	fn	fn strlen(s: [*c]const u8) usize	zig/c_translation/builtins.zig:407	verified	
+std.zig.c_translation.builtins.sub_overflow	fn	fn sub_overflow(a: anytype, b: anytype, result: *@TypeOf(a, b)) bool	zig/c_translation/builtins.zig:411	verified	
+std.zig.c_translation.builtins.truncf	fn	fn truncf(val: f32) f32	zig/c_translation/builtins.zig:417	verified	
+std.zig.c_translation.builtins.trunc	fn	fn trunc(val: f64) f64	zig/c_translation/builtins.zig:421	verified	
+std.zig.c_translation.builtins.@"unreachable"	fn	fn @"unreachable"() noreturn	zig/c_translation/builtins.zig:425	verified	
+std.zig.c_translation.helpers	ns	zig.c_translation.helpers	zig.zig:54	verified	
+std.zig.c_translation.helpers.ArithmeticConversion	fn	fn ArithmeticConversion(comptime A: type, comptime B: type) type	zig/c_translation/helpers.zig:4	verified	"Usual arithmetic conversions" from C11 standard 6.3.1.8
+std.zig.c_translation.helpers.FlexibleArrayType	fn	fn FlexibleArrayType(comptime SelfType: type, comptime ElementType: type) type	zig/c_translation/helpers.zig:85	verified	Constructs a [*c] pointer with the const and volatile annotations from SelfType for pointing to a C flexible array of ElementType.
+std.zig.c_translation.helpers.promoteIntLiteral	fn	fn promoteIntLiteral( comptime SuffixType: type, comptime number: comptime_int, comptime base: CIntLiteralBase, ) PromoteIntLiteralReturnType(SuffixType, number, base)	zig/c_translation/helpers.zig:101	verified	Promote the type of an integer literal until it fits as C would.
+std.zig.c_translation.helpers.shuffleVectorIndex	fn	fn shuffleVectorIndex(comptime this_index: c_int, comptime source_vector_len: usize) i32	zig/c_translation/helpers.zig:139	verified	Convert from clang __builtin_shufflevector index to Zig @shuffle index clang requires __builtin_shufflevector index arguments to be integer constants.
+std.zig.c_translation.helpers.signedRemainder	fn	fn signedRemainder(numerator: anytype, denominator: anytype) @TypeOf(numerator, denominator)	zig/c_translation/helpers.zig:151	verified	C `%` operator for signed integers C standard states: "If the quotient a/b is representable, the expression (a/b)*b + a%b shall equal a" The quotient is not representable if denominator is zero, or if…
+std.zig.c_translation.helpers.cast	fn	fn cast(comptime DestType: type, target: anytype) DestType	zig/c_translation/helpers.zig:158	verified	Given a type and value, cast the value to the type as c would.
+std.zig.c_translation.helpers.sizeof	fn	fn sizeof(target: anytype) usize	zig/c_translation/helpers.zig:260	verified	Given a value returns its size as C's sizeof operator would.
+std.zig.c_translation.helpers.div	fn	fn div(a: anytype, b: anytype) ArithmeticConversion(@TypeOf(a), @TypeOf(b))	zig/c_translation/helpers.zig:327	verified	
+std.zig.c_translation.helpers.rem	fn	fn rem(a: anytype, b: anytype) ArithmeticConversion(@TypeOf(a), @TypeOf(b))	zig/c_translation/helpers.zig:338	verified	
+std.zig.c_translation.helpers.CAST_OR_CALL	fn	fn CAST_OR_CALL(a: anytype, b: anytype) switch (@typeInfo(@TypeOf(a))) { .type => a, .@"fn" => |fn_info| fn_info.return_type orelse void, else => |info| @compileError("Unexpected argument type: " ++ @tagName(info)), }	zig/c_translation/helpers.zig:356	verified	A 2-argument function-like macro defined as #define FOO(A, B) (A)(B) could be either: cast B to A, or call A with the value B.
+std.zig.c_translation.helpers.DISCARD	fn	fn DISCARD(x: anytype) void	zig/c_translation/helpers.zig:368	verified	
+std.zig.c_translation.helpers.F_SUFFIX	fn	fn F_SUFFIX(comptime f: comptime_float) f32	zig/c_translation/helpers.zig:372	verified	
+std.zig.c_translation.helpers.L_SUFFIX	fn	fn L_SUFFIX(comptime number: anytype) L_SUFFIX_ReturnType(number)	zig/c_translation/helpers.zig:384	verified	
+std.zig.c_translation.helpers.LL_SUFFIX	fn	fn LL_SUFFIX(comptime n: comptime_int) @TypeOf(promoteIntLiteral(c_longlong, n, .decimal))	zig/c_translation/helpers.zig:392	verified	
+std.zig.c_translation.helpers.U_SUFFIX	fn	fn U_SUFFIX(comptime n: comptime_int) @TypeOf(promoteIntLiteral(c_uint, n, .decimal))	zig/c_translation/helpers.zig:396	verified	
+std.zig.c_translation.helpers.UL_SUFFIX	fn	fn UL_SUFFIX(comptime n: comptime_int) @TypeOf(promoteIntLiteral(c_ulong, n, .decimal))	zig/c_translation/helpers.zig:400	verified	
+std.zig.c_translation.helpers.ULL_SUFFIX	fn	fn ULL_SUFFIX(comptime n: comptime_int) @TypeOf(promoteIntLiteral(c_ulonglong, n, .decimal))	zig/c_translation/helpers.zig:404	verified	
+std.zig.c_translation.helpers.WL_CONTAINER_OF	fn	fn WL_CONTAINER_OF(ptr: anytype, sample: anytype, comptime member: []const u8) @TypeOf(sample)	zig/c_translation/helpers.zig:408	verified	
+std.zig.default_local_zig_cache_basename	const	*const [10:0]u8	zig.zig:57	verified	
+std.zig.build_zig_basename	const	*const [9:0]u8	zig.zig:58	verified	
+std.zig.SrcHasher	alias	= std.crypto.hash.Blake3	zig.zig:60	verified	
+std.zig.SrcHash	const	[16]u8	zig.zig:61	verified	
+std.zig.Color	enum	zig.Color	zig.zig:63	verified	
+std.zig.Color.auto	tag		zig.zig:65	compiles here	Auto-detect whether stream supports terminal colors.
+std.zig.Color.off	tag		zig.zig:67	compiles here	Force-enable colors.
+std.zig.Color.on	tag		zig.zig:69	compiles here	Suppress colors.
+std.zig.Color.terminalMode	fn	fn terminalMode(color: Color) ?Io.Terminal.Mode	zig.zig:71	verified	
+std.zig.Color.settingFromEnvironment	fn	fn settingFromEnvironment(environ_map: *const std.process.Environ.Map) Color	zig.zig:82	verified	Determine the preference for color or no color based on the NO_COLOR and CLICOLOR_FORCE environment variables.
+std.zig.max_src_size	const	4294967295	zig.zig:94	verified	There are many assumptions in the entire codebase that Zig source files can be byte-indexed with a u32 integer.
+std.zig.hashSrc	fn	fn hashSrc(src: []const u8) SrcHash	zig.zig:96	verified	
+std.zig.srcHashEql	fn	fn srcHashEql(a: SrcHash, b: SrcHash) bool	zig.zig:102	verified	
+std.zig.hashName	fn	fn hashName(parent_hash: SrcHash, sep: []const u8, name: []const u8) SrcHash	zig.zig:106	verified	
+std.zig.Loc	struct	zig.Loc	zig.zig:116	verified	
+std.zig.Loc.line	field	usize	zig.zig:117	verified	
+std.zig.Loc.column	field	usize	zig.zig:118	verified	
+std.zig.Loc.source_line	field	[]const u8	zig.zig:120	verified	Does not include the trailing newline.
+std.zig.Loc.eql	fn	fn eql(a: Loc, b: Loc) bool	zig.zig:122	verified	
+std.zig.findLineColumn	fn	fn findLineColumn(source: []const u8, byte_offset: usize) Loc	zig.zig:127	verified	
+std.zig.lineDelta	fn	fn lineDelta(source: []const u8, start: usize, end: usize) isize	zig.zig:154	verified	
+std.zig.BinNameOptions	struct	zig.BinNameOptions	zig.zig:170	verified	
+std.zig.BinNameOptions.root_name	field	[]const u8	zig.zig:171	verified	
+std.zig.BinNameOptions.cpu_arch	field	std.Target.Cpu.Arch	zig.zig:172	verified	
+std.zig.BinNameOptions.os_tag	field	std.Target.Os.Tag	zig.zig:173	verified	
+std.zig.BinNameOptions.ofmt	field	std.Target.ObjectFormat	zig.zig:174	verified	
+std.zig.BinNameOptions.abi	field	std.Target.Abi	zig.zig:175	verified	
+std.zig.BinNameOptions.output_mode	field	std.lang.OutputMode	zig.zig:176	verified	
+std.zig.BinNameOptions.link_mode	field	?std.lang.LinkMode	zig.zig:177	verified	
+std.zig.BinNameOptions.version	field	?std.SemanticVersion	zig.zig:178	verified	
+std.zig.binNameAlloc	fn	fn binNameAlloc(allocator: Allocator, options: BinNameOptions) error{OutOfMemory}![]u8	zig.zig:182	verified	Returns the standard file system basename of a binary generated by the Zig compiler.
+std.zig.SanitizeC	enum	zig.SanitizeC	zig.zig:274	verified	
+std.zig.SanitizeC.off	tag		zig.zig:275	compiles here	
+std.zig.SanitizeC.trap	tag		zig.zig:276	compiles here	
+std.zig.SanitizeC.full	tag		zig.zig:277	compiles here	
+std.zig.BuildId	union	zig.BuildId	zig.zig:280	verified	
+std.zig.BuildId.none	field	void	zig.zig:281	verified	
+std.zig.BuildId.fast	field	void	zig.zig:282	verified	
+std.zig.BuildId.uuid	field	void	zig.zig:283	verified	
+std.zig.BuildId.sha1	field	void	zig.zig:284	verified	
+std.zig.BuildId.md5	field	void	zig.zig:285	verified	
+std.zig.BuildId.hexstring	field	HexString	zig.zig:286	verified	
+std.zig.BuildId.eql	fn	fn eql(a: BuildId, b: BuildId) bool	zig.zig:288	verified	
+std.zig.BuildId.HexString	struct	zig.BuildId.HexString	zig.zig:299	verified	
+std.zig.BuildId.HexString.bytes	field	[32]u8	zig.zig:300	verified	
+std.zig.BuildId.HexString.len	field	u8	zig.zig:301	verified	
+std.zig.BuildId.HexString.toSlice	fn	fn toSlice(hs: *const HexString) []const u8	zig.zig:304	verified	Result is byte values, *not* hex-encoded.
+std.zig.BuildId.initHexString	fn	fn initHexString(bytes: []const u8) BuildId	zig.zig:311	verified	Input is byte values, *not* hex-encoded.
+std.zig.BuildId.parse	fn	fn parse(text: []const u8) !BuildId	zig.zig:321	verified	Converts UTF-8 text to a `BuildId`.
+std.zig.BuildId.format	fn	fn format(id: BuildId, writer: *Writer) Writer.Error!void	zig.zig:356	verified	
+std.zig.LtoMode	enum	zig.LtoMode	zig.zig:378	verified	
+std.zig.LtoMode.none	tag		zig.zig:378	compiles here	
+std.zig.LtoMode.full	tag		zig.zig:378	compiles here	
+std.zig.LtoMode.thin	tag		zig.zig:378	compiles here	
+std.zig.Subsystem	enum	zig.Subsystem	zig.zig:380	verified	
+std.zig.Subsystem.console	tag		zig.zig:381	compiles here	
+std.zig.Subsystem.windows	tag		zig.zig:382	compiles here	
+std.zig.Subsystem.posix	tag		zig.zig:383	compiles here	
+std.zig.Subsystem.native	tag		zig.zig:384	compiles here	
+std.zig.Subsystem.efi_application	tag		zig.zig:385	compiles here	
+std.zig.Subsystem.efi_boot_service_driver	tag		zig.zig:386	compiles here	
+std.zig.Subsystem.efi_rom	tag		zig.zig:387	compiles here	
+std.zig.Subsystem.efi_runtime_driver	tag		zig.zig:388	compiles here	
+std.zig.CompressDebugSections	enum	zig.CompressDebugSections	zig.zig:391	verified	
+std.zig.CompressDebugSections.none	tag		zig.zig:391	compiles here	
+std.zig.CompressDebugSections.zlib	tag		zig.zig:391	compiles here	
+std.zig.CompressDebugSections.zstd	tag		zig.zig:391	compiles here	
+std.zig.RcIncludes	enum	zig.RcIncludes	zig.zig:393	verified	
+std.zig.RcIncludes.any	tag		zig.zig:395	compiles here	Use MSVC if available, fall back to MinGW.
+std.zig.RcIncludes.msvc	tag		zig.zig:397	compiles here	Use MSVC include paths (MSVC install + Windows SDK, must be present on the system).
+std.zig.RcIncludes.gnu	tag		zig.zig:399	compiles here	Use MinGW include paths (distributed with Zig).
+std.zig.RcIncludes.none	tag		zig.zig:401	compiles here	Do not use any autodetected include paths.
+std.zig.serializeCpu	fn	fn serializeCpu(buffer: *std.array_list.Managed(u8), cpu: std.Target.Cpu) Allocator.Error!void	zig.zig:407	verified	Renders a `std.Target.Cpu` value into a textual representation that can be parsed via the `-mcpu` flag passed to the Zig compiler.
+std.zig.serializeCpuAlloc	fn	fn serializeCpuAlloc(ally: Allocator, cpu: std.Target.Cpu) Allocator.Error![]u8	zig.zig:434	verified	
+std.zig.fmtId	fn	fn fmtId(bytes: []const u8) FormatId	zig.zig:443	verified	Return a Formatter for a Zig identifier, escaping it with `@""` syntax if needed.
+std.zig.fmtIdFlags	fn	fn fmtIdFlags(bytes: []const u8, flags: FormatId.Flags) FormatId	zig.zig:450	verified	Return a Formatter for a Zig identifier, escaping it with `@""` syntax if needed.
+std.zig.fmtIdPU	fn	fn fmtIdPU(bytes: []const u8) FormatId	zig.zig:454	verified	
+std.zig.fmtIdP	fn	fn fmtIdP(bytes: []const u8) FormatId	zig.zig:458	verified	
+std.zig.FormatId	struct	zig.FormatId	zig.zig:498	verified	
+std.zig.FormatId.bytes	field	[]const u8	zig.zig:499	verified	
+std.zig.FormatId.flags	field	Flags	zig.zig:500	verified	
+std.zig.FormatId.Flags	struct	zig.FormatId.Flags	zig.zig:501	verified	
+std.zig.FormatId.Flags.allow_primitive	field	bool	zig.zig:502	verified	
+std.zig.FormatId.Flags.allow_underscore	field	bool	zig.zig:503	verified	
+std.zig.FormatId.format	fn	fn format(ctx: FormatId, writer: *Writer) Writer.Error!void	zig.zig:507	verified	Print the string as a Zig identifier, escaping it with `@""` syntax if needed.
+std.zig.fmtString	fn	fn fmtString(bytes: []const u8) std.fmt.Alt([]const u8, stringEscape)	zig.zig:522	verified	Return a formatter for escaping a double quoted Zig string.
+std.zig.fmtChar	fn	fn fmtChar(c: u21) std.fmt.Alt(u21, charEscape)	zig.zig:527	verified	Return a formatter for escaping a single quoted Zig string.
+std.zig.stringEscape	fn	fn stringEscape(bytes: []const u8, w: *Writer) Writer.Error!void	zig.zig:553	verified	Print the string as escaped contents of a double quoted string.
+std.zig.StringEscapeWriter	struct	zig.StringEscapeWriter	zig.zig:631	verified	
+std.zig.StringEscapeWriter.out	field	*Writer	zig.zig:632	verified	
+std.zig.StringEscapeWriter.writer	field	Writer	zig.zig:633	verified	
+std.zig.StringEscapeWriter.min_buffer_len	const	4	zig.zig:635	verified	
+std.zig.StringEscapeWriter.init	fn	fn init(out: *Writer, buffer: []u8) @This()	zig.zig:637	verified	
+std.zig.charEscape	fn	fn charEscape(codepoint: u21, w: *Writer) Writer.Error!void	zig.zig:756	verified	Print as escaped contents of a single-quoted string.
+std.zig.isValidId	fn	fn isValidId(bytes: []const u8) bool	zig.zig:777	verified	
+std.zig.isUnderscore	fn	fn isUnderscore(bytes: []const u8) bool	zig.zig:798	verified	
+std.zig.readSourceFileToEndAlloc	fn	fn readSourceFileToEndAlloc(gpa: Allocator, file_reader: *Io.File.Reader) ![:0]u8	zig.zig:813	verified	If the source can be UTF-16LE encoded, this function asserts that `gpa` will align a byte-sized allocation to at least 2.
+std.zig.printAstErrorsToStderr	fn	fn printAstErrorsToStderr(gpa: Allocator, io: Io, tree: Ast, path: []const u8, color: Color) !void	zig.zig:851	verified	
+std.zig.putAstErrorsIntoBundle	fn	fn putAstErrorsIntoBundle( gpa: Allocator, tree: Ast, path: []const u8, wip_errors: *ErrorBundle.Wip, ) Allocator.Error!void	zig.zig:862	verified	
+std.zig.resolveTargetQueryOrFatal	fn	fn resolveTargetQueryOrFatal(io: Io, target_query: std.Target.Query) std.Target	zig.zig:884	verified	
+std.zig.parseTargetQueryOrReportFatalError	fn	fn parseTargetQueryOrReportFatalError( allocator: Allocator, opts: std.Target.Query.ParseOptions, ) std.Target.Query	zig.zig:889	verified	
+std.zig.EnvVar	enum	zig.EnvVar	zig.zig:955	verified	Collects all the environment variables that Zig could possibly inspect, so that we can do reflection on this and print them with `zig env`.
+std.zig.EnvVar.ZIG_GLOBAL_CACHE_DIR	tag		zig.zig:956	compiles here	
+std.zig.EnvVar.ZIG_LOCAL_CACHE_DIR	tag		zig.zig:957	compiles here	
+std.zig.EnvVar.ZIG_LOCAL_PKG_DIR	tag		zig.zig:958	compiles here	
+std.zig.EnvVar.ZIG_LIB_DIR	tag		zig.zig:959	compiles here	
+std.zig.EnvVar.ZIG_LIBC	tag		zig.zig:960	compiles here	
+std.zig.EnvVar.ZIG_BUILD_ERROR_STYLE	tag		zig.zig:961	compiles here	
+std.zig.EnvVar.ZIG_BUILD_MULTILINE_ERRORS	tag		zig.zig:962	compiles here	
+std.zig.EnvVar.ZIG_BUILD_SUMMARY	tag		zig.zig:963	compiles here	
+std.zig.EnvVar.ZIG_VERBOSE_LINK	tag		zig.zig:964	compiles here	
+std.zig.EnvVar.ZIG_VERBOSE_CC	tag		zig.zig:965	compiles here	
+std.zig.EnvVar.ZIG_VERBOSE_CMD	tag		zig.zig:966	compiles here	
+std.zig.EnvVar.ZIG_DEBUG_CMD	tag		zig.zig:967	compiles here	
+std.zig.EnvVar.ZIG_IS_DETECTING_LIBC_PATHS	tag		zig.zig:968	compiles here	
+std.zig.EnvVar.ZIG_IS_AVOIDING_CALLING_ITSELF	tag		zig.zig:969	compiles here	
+std.zig.EnvVar.NIX_CFLAGS_COMPILE	tag		zig.zig:972	compiles here	
+std.zig.EnvVar.NIX_CFLAGS_LINK	tag		zig.zig:973	compiles here	
+std.zig.EnvVar.NIX_LDFLAGS	tag		zig.zig:974	compiles here	
+std.zig.EnvVar.C_INCLUDE_PATH	tag		zig.zig:975	compiles here	
+std.zig.EnvVar.CPLUS_INCLUDE_PATH	tag		zig.zig:976	compiles here	
+std.zig.EnvVar.LIBRARY_PATH	tag		zig.zig:977	compiles here	
+std.zig.EnvVar.CC	tag		zig.zig:978	compiles here	
+std.zig.EnvVar.PKG_CONFIG	tag		zig.zig:979	compiles here	
+std.zig.EnvVar.NO_COLOR	tag		zig.zig:982	compiles here	
+std.zig.EnvVar.CLICOLOR_FORCE	tag		zig.zig:983	compiles here	
+std.zig.EnvVar.XDG_CACHE_HOME	tag		zig.zig:986	compiles here	
+std.zig.EnvVar.LOCALAPPDATA	tag		zig.zig:987	compiles here	
+std.zig.EnvVar.HOME	tag		zig.zig:988	compiles here	
+std.zig.EnvVar.PROGRAMDATA	tag		zig.zig:991	compiles here	
+std.zig.EnvVar.HOMEBREW_PREFIX	tag		zig.zig:994	compiles here	
+std.zig.EnvVar.isSet	fn	fn isSet(ev: EnvVar, map: *const std.process.Environ.Map) bool	zig.zig:996	verified	
+std.zig.EnvVar.get	fn	fn get(ev: EnvVar, map: *const std.process.Environ.Map) ?[]const u8	zig.zig:1000	verified	
+std.zig.SimpleComptimeReason	enum	zig.SimpleComptimeReason	zig.zig:1005	verified	
+std.zig.SimpleComptimeReason.operand_setEvalBranchQuota	tag		zig.zig:1008	compiles here	
+std.zig.SimpleComptimeReason.operand_setFloatMode	tag		zig.zig:1009	compiles here	
+std.zig.SimpleComptimeReason.operand_branchHint	tag		zig.zig:1010	compiles here	
+std.zig.SimpleComptimeReason.operand_setRuntimeSafety	tag		zig.zig:1011	compiles here	
+std.zig.SimpleComptimeReason.operand_embedFile	tag		zig.zig:1012	compiles here	
+std.zig.SimpleComptimeReason.operand_shuffle_mask	tag		zig.zig:1013	compiles here	
+std.zig.SimpleComptimeReason.operand_atomicRmw_operation	tag		zig.zig:1014	compiles here	
+std.zig.SimpleComptimeReason.operand_reduce_operation	tag		zig.zig:1015	compiles here	
+std.zig.SimpleComptimeReason.export_target	tag		zig.zig:1019	compiles here	
+std.zig.SimpleComptimeReason.export_options	tag		zig.zig:1020	compiles here	
+std.zig.SimpleComptimeReason.extern_options	tag		zig.zig:1021	compiles here	
+std.zig.SimpleComptimeReason.prefetch_options	tag		zig.zig:1022	compiles here	
+std.zig.SimpleComptimeReason.call_modifier	tag		zig.zig:1023	compiles here	
+std.zig.SimpleComptimeReason.compile_error_string	tag		zig.zig:1024	compiles here	
+std.zig.SimpleComptimeReason.inline_assembly_code	tag		zig.zig:1025	compiles here	
+std.zig.SimpleComptimeReason.atomic_order	tag		zig.zig:1026	compiles here	
+std.zig.SimpleComptimeReason.slice_cat_operand	tag		zig.zig:1027	compiles here	
+std.zig.SimpleComptimeReason.inline_call_target	tag		zig.zig:1028	compiles here	
+std.zig.SimpleComptimeReason.generic_call_target	tag		zig.zig:1029	compiles here	
+std.zig.SimpleComptimeReason.wasm_memory_index	tag		zig.zig:1030	compiles here	
+std.zig.SimpleComptimeReason.work_group_dim_index	tag		zig.zig:1031	compiles here	
+std.zig.SimpleComptimeReason.clobber	tag		zig.zig:1032	compiles here	
+std.zig.SimpleComptimeReason.type	tag		zig.zig:1036	compiles here	
+std.zig.SimpleComptimeReason.int_signedness	tag		zig.zig:1037	compiles here	
+std.zig.SimpleComptimeReason.int_bit_width	tag		zig.zig:1038	compiles here	
+std.zig.SimpleComptimeReason.array_sentinel	tag		zig.zig:1039	compiles here	
+std.zig.SimpleComptimeReason.array_length	tag		zig.zig:1040	compiles here	
+std.zig.SimpleComptimeReason.pointer_size	tag		zig.zig:1041	compiles here	
+std.zig.SimpleComptimeReason.pointer_attrs	tag		zig.zig:1042	compiles here	
+std.zig.SimpleComptimeReason.pointer_sentinel	tag		zig.zig:1043	compiles here	
+std.zig.SimpleComptimeReason.slice_sentinel	tag		zig.zig:1044	compiles here	
+std.zig.SimpleComptimeReason.vector_length	tag		zig.zig:1045	compiles here	
+std.zig.SimpleComptimeReason.fn_ret_ty	tag		zig.zig:1046	compiles here	
+std.zig.SimpleComptimeReason.fn_param_types	tag		zig.zig:1047	compiles here	
+std.zig.SimpleComptimeReason.fn_param_attrs	tag		zig.zig:1048	compiles here	
+std.zig.SimpleComptimeReason.fn_attrs	tag		zig.zig:1049	compiles here	
+std.zig.SimpleComptimeReason.struct_layout	tag		zig.zig:1050	compiles here	
+std.zig.SimpleComptimeReason.struct_field_names	tag		zig.zig:1051	compiles here	
+std.zig.SimpleComptimeReason.struct_field_types	tag		zig.zig:1052	compiles here	
+std.zig.SimpleComptimeReason.struct_field_attrs	tag		zig.zig:1053	compiles here	
+std.zig.SimpleComptimeReason.union_layout	tag		zig.zig:1054	compiles here	
+std.zig.SimpleComptimeReason.union_field_names	tag		zig.zig:1055	compiles here	
+std.zig.SimpleComptimeReason.union_field_types	tag		zig.zig:1056	compiles here	
+std.zig.SimpleComptimeReason.union_field_attrs	tag		zig.zig:1057	compiles here	
+std.zig.SimpleComptimeReason.tuple_field_types	tag		zig.zig:1058	compiles here	
+std.zig.SimpleComptimeReason.enum_field_names	tag		zig.zig:1059	compiles here	
+std.zig.SimpleComptimeReason.enum_field_values	tag		zig.zig:1060	compiles here	
+std.zig.SimpleComptimeReason.union_enum_tag_type	tag		zig.zig:1061	compiles here	
+std.zig.SimpleComptimeReason.enum_int_tag_type	tag		zig.zig:1062	compiles here	
+std.zig.SimpleComptimeReason.packed_struct_backing_int_type	tag		zig.zig:1063	compiles here	
+std.zig.SimpleComptimeReason.packed_union_backing_int_type	tag		zig.zig:1064	compiles here	
+std.zig.SimpleComptimeReason.decl_name	tag		zig.zig:1067	compiles here	
+std.zig.SimpleComptimeReason.field_name	tag		zig.zig:1068	compiles here	
+std.zig.SimpleComptimeReason.tuple_field_index	tag		zig.zig:1069	compiles here	
+std.zig.SimpleComptimeReason.container_var_init	tag		zig.zig:1072	compiles here	
+std.zig.SimpleComptimeReason.@"callconv"	tag		zig.zig:1073	compiles here	
+std.zig.SimpleComptimeReason.@"align"	tag		zig.zig:1074	compiles here	
+std.zig.SimpleComptimeReason.@"addrspace"	tag		zig.zig:1075	compiles here	
+std.zig.SimpleComptimeReason.@"linksection"	tag		zig.zig:1076	compiles here	
+std.zig.SimpleComptimeReason.comptime_keyword	tag		zig.zig:1079	compiles here	
+std.zig.SimpleComptimeReason.comptime_call_modifier	tag		zig.zig:1080	compiles here	
+std.zig.SimpleComptimeReason.inline_loop_operand	tag		zig.zig:1081	compiles here	
+std.zig.SimpleComptimeReason.switch_item	tag		zig.zig:1082	compiles here	
+std.zig.SimpleComptimeReason.tuple_field_default_value	tag		zig.zig:1083	compiles here	
+std.zig.SimpleComptimeReason.struct_field_default_value	tag		zig.zig:1084	compiles here	
+std.zig.SimpleComptimeReason.enum_field_tag_value	tag		zig.zig:1085	compiles here	
+std.zig.SimpleComptimeReason.slice_single_item_ptr_bounds	tag		zig.zig:1086	compiles here	
+std.zig.SimpleComptimeReason.stored_to_comptime_field	tag		zig.zig:1087	compiles here	
+std.zig.SimpleComptimeReason.stored_to_comptime_var	tag		zig.zig:1088	compiles here	
+std.zig.SimpleComptimeReason.casted_to_comptime_int	tag		zig.zig:1089	compiles here	
+std.zig.SimpleComptimeReason.casted_to_comptime_float	tag		zig.zig:1090	compiles here	
+std.zig.SimpleComptimeReason.std_lang_decl	tag		zig.zig:1091	compiles here	
+std.zig.SimpleComptimeReason.message	fn	fn message(r: SimpleComptimeReason) []const u8	zig.zig:1093	verified	
+std.zig.EmitArtifact	enum	zig.EmitArtifact	zig.zig:1180	verified	Every kind of artifact which the compiler can emit.
+std.zig.EmitArtifact.bin	tag		zig.zig:1181	compiles here	
+std.zig.EmitArtifact.@"asm"	tag		zig.zig:1182	compiles here	
+std.zig.EmitArtifact.implib	tag		zig.zig:1183	compiles here	
+std.zig.EmitArtifact.llvm_ir	tag		zig.zig:1184	compiles here	
+std.zig.EmitArtifact.llvm_bc	tag		zig.zig:1185	compiles here	
+std.zig.EmitArtifact.docs	tag		zig.zig:1186	compiles here	
+std.zig.EmitArtifact.pdb	tag		zig.zig:1187	compiles here	
+std.zig.EmitArtifact.h	tag		zig.zig:1188	compiles here	
+std.zig.EmitArtifact.cacheName	fn	fn cacheName(ea: EmitArtifact, gpa: Allocator, opts: BinNameOptions) Allocator.Error![]const u8	zig.zig:1193	verified	If using `Server` to communicate with the compiler, it will place requested artifacts in paths under the output directory, where those paths are named according to this function.
+std.zig.ClangCliParam	struct	zig.ClangCliParam	zig.zig:1209	verified	The defaults are chosen here to reduce the size of src/clang_options.zon
+std.zig.ClangCliParam.name	field	[]const u8	zig.zig:1210	verified	
+std.zig.ClangCliParam.ze	field	ZigEquivalent	zig.zig:1211	verified	
+std.zig.ClangCliParam.syntax	field	Syntax	zig.zig:1212	verified	
+std.zig.ClangCliParam.pd1	field	bool	zig.zig:1214	verified	Prefixed by "-"
+std.zig.ClangCliParam.pd2	field	bool	zig.zig:1216	verified	Prefixed by "--"
+std.zig.ClangCliParam.psl	field	bool	zig.zig:1218	verified	Prefixed by "/"
+std.zig.ClangCliParam.Syntax	union	zig.ClangCliParam.Syntax	zig.zig:1220	verified	
+std.zig.ClangCliParam.Syntax.flag	field	void	zig.zig:1222	verified	A flag with no values.
+std.zig.ClangCliParam.Syntax.joined	field	void	zig.zig:1224	verified	An option which prefixes its (single) value.
+std.zig.ClangCliParam.Syntax.separate	field	void	zig.zig:1226	verified	An option which is followed by its value.
+std.zig.ClangCliParam.Syntax.joined_or_separate	field	void	zig.zig:1228	verified	An option which is either joined to its (non-empty) value, or followed by its value.
+std.zig.ClangCliParam.Syntax.joined_and_separate	field	void	zig.zig:1230	verified	An option which is both joined to its (first) value, and followed by its (second) value.
+std.zig.ClangCliParam.Syntax.comma_joined	field	void	zig.zig:1232	verified	An option followed by its values, which are separated by commas.
+std.zig.ClangCliParam.Syntax.remaining_args_joined	field	void	zig.zig:1234	verified	An option which consumes an optional joined argument and any other remaining arguments.
+std.zig.ClangCliParam.Syntax.multi_arg	field	u8	zig.zig:1236	verified	An option which is which takes multiple (separate) arguments.
+std.zig.ClangCliParam.ZigEquivalent	enum	zig.ClangCliParam.ZigEquivalent	zig.zig:1239	verified	
+std.zig.ClangCliParam.ZigEquivalent.target	tag		zig.zig:1240	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.o	tag		zig.zig:1241	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.c	tag		zig.zig:1242	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.r	tag		zig.zig:1243	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.m	tag		zig.zig:1244	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.x	tag		zig.zig:1245	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.other	tag		zig.zig:1246	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.positional	tag		zig.zig:1247	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.l	tag		zig.zig:1248	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.ignore	tag		zig.zig:1249	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.driver_punt	tag		zig.zig:1250	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.pic	tag		zig.zig:1251	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_pic	tag		zig.zig:1252	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.pie	tag		zig.zig:1253	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_pie	tag		zig.zig:1254	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.lto	tag		zig.zig:1255	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_lto	tag		zig.zig:1256	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.unwind_tables	tag		zig.zig:1257	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_unwind_tables	tag		zig.zig:1258	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.asynchronous_unwind_tables	tag		zig.zig:1259	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_asynchronous_unwind_tables	tag		zig.zig:1260	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.nostdlib	tag		zig.zig:1261	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.nostdlib_cpp	tag		zig.zig:1262	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.shared	tag		zig.zig:1263	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.rdynamic	tag		zig.zig:1264	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.wl	tag		zig.zig:1265	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.wp	tag		zig.zig:1266	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.preprocess_only	tag		zig.zig:1267	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.asm_only	tag		zig.zig:1268	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.optimize	tag		zig.zig:1269	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.debug	tag		zig.zig:1270	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.gdwarf32	tag		zig.zig:1271	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.gdwarf64	tag		zig.zig:1272	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.sanitize	tag		zig.zig:1273	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_sanitize	tag		zig.zig:1274	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.sanitize_trap	tag		zig.zig:1275	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_sanitize_trap	tag		zig.zig:1276	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.linker_script	tag		zig.zig:1277	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.dry_run	tag		zig.zig:1278	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.verbose	tag		zig.zig:1279	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.for_linker	tag		zig.zig:1280	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.linker_input_z	tag		zig.zig:1281	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.lib_dir	tag		zig.zig:1282	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.mcpu	tag		zig.zig:1283	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.dep_file	tag		zig.zig:1284	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.dep_file_to_stdout	tag		zig.zig:1285	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.framework_dir	tag		zig.zig:1286	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.framework	tag		zig.zig:1287	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.nostdlibinc	tag		zig.zig:1288	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.red_zone	tag		zig.zig:1289	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_red_zone	tag		zig.zig:1290	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.omit_frame_pointer	tag		zig.zig:1291	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_omit_frame_pointer	tag		zig.zig:1292	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.function_sections	tag		zig.zig:1293	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_function_sections	tag		zig.zig:1294	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.data_sections	tag		zig.zig:1295	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_data_sections	tag		zig.zig:1296	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.builtin	tag		zig.zig:1297	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_builtin	tag		zig.zig:1298	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.color_diagnostics	tag		zig.zig:1299	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_color_diagnostics	tag		zig.zig:1300	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.stack_check	tag		zig.zig:1301	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_stack_check	tag		zig.zig:1302	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.stack_protector	tag		zig.zig:1303	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_stack_protector	tag		zig.zig:1304	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.strip	tag		zig.zig:1305	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.exec_model	tag		zig.zig:1306	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.emit_llvm	tag		zig.zig:1307	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.sysroot	tag		zig.zig:1308	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.entry	tag		zig.zig:1309	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.force_undefined_symbol	tag		zig.zig:1310	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.weak_library	tag		zig.zig:1311	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.weak_framework	tag		zig.zig:1312	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.headerpad_max_install_names	tag		zig.zig:1313	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.compress_debug_sections	tag		zig.zig:1314	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.install_name	tag		zig.zig:1315	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.undefined	tag		zig.zig:1316	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.force_load_objc	tag		zig.zig:1317	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.mingw_unicode_entry_point	tag		zig.zig:1318	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.san_cov_trace_pc_guard	tag		zig.zig:1319	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.san_cov	tag		zig.zig:1320	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.no_san_cov	tag		zig.zig:1321	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.rtlib	tag		zig.zig:1322	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.static	tag		zig.zig:1323	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.dynamic	tag		zig.zig:1324	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.version	tag		zig.zig:1325	compiles here	
+std.zig.ClangCliParam.ZigEquivalent.patchable_function_entry	tag		zig.zig:1326	compiles here	
+std.zig.ClangCliParam.matchEql	fn	fn matchEql(self: @This(), arg: []const u8) u2	zig.zig:1329	verified	
+std.zig.ClangCliParam.matchStartsWith	fn	fn matchStartsWith(self: @This(), arg: []const u8) usize	zig.zig:1348	verified	
+std.zig.AllocPrintCmdOptions	struct	zig.AllocPrintCmdOptions	zig.zig:1369	deprecated	Deprecated
+std.zig.AllocPrintCmdOptions.cwd	field	?[]const u8	zig.zig:1370	verified	
+std.zig.AllocPrintCmdOptions.parent_env	field	?*const std.process.Environ.Map	zig.zig:1371	verified	
+std.zig.AllocPrintCmdOptions.child_env	field	?*const std.process.Environ.Map	zig.zig:1372	verified	
+std.zig.allocPrintCmd	fn	fn allocPrintCmd(gpa: Allocator, argv: []const []const u8, options: AllocPrintCmdOptions) Allocator.Error![]u8	zig.zig:1376	deprecated	Deprecated
+std.zig.SubprocessCommand	struct	zig.SubprocessCommand	zig.zig:1421	verified	
+std.zig.SubprocessCommand.argv	field	[]const []const u8	zig.zig:1422	verified	
+std.zig.SubprocessCommand.cwd	field	?[]const u8	zig.zig:1423	verified	
+std.zig.SubprocessCommand.parent_env	field	?*const std.process.Environ.Map	zig.zig:1424	verified	
+std.zig.SubprocessCommand.child_env	field	?*const std.process.Environ.Map	zig.zig:1425	verified	
+std.zig.SubprocessCommand.format	fn	fn format(sc: SubprocessCommand, w: *Io.Writer) Io.Writer.Error!void	zig.zig:1427	verified	
+std.zig.getResolvedCwd	fn	fn getResolvedCwd(io: Io, gpa: Allocator) std.process.CurrentPathAllocError![]u8	zig.zig:1454	verified	Like `std.process.currentPathAlloc`, but also resolves the path with `Dir.path.resolve`.
+std.zig.Directories	struct	zig.Directories	zig.zig:1470	verified	
+std.zig.Directories.cwd	field	[]const u8	zig.zig:1473	verified	The string returned by `introspect.getResolvedCwd`.
+std.zig.Directories.zig_lib	field	Cache.Directory	zig.zig:1477	verified	The Zig 'lib' directory.
+std.zig.Directories.global_cache	field	Cache.Directory	zig.zig:1480	verified	The global Zig cache directory.
+std.zig.Directories.local_cache	field	Cache.Directory	zig.zig:1484	verified	The local Zig cache directory.
+std.zig.Directories.build_root	field	Cache.Directory	zig.zig:1488	verified	The directory that contains build.zig.
+std.zig.Directories.deinit	fn	fn deinit(dirs: *Directories, io: Io) void	zig.zig:1490	verified	
+std.zig.Directories.withoutLocalCache	fn	fn withoutLocalCache(dirs: Directories) Directories	zig.zig:1504	verified	Returns a `Directories` where `local_cache` is replaced with `global_cache`, intended for use by sub-compilations (e.g.
+std.zig.Directories.InitOptions	struct	zig.Directories.InitOptions	zig.zig:1520	verified	
+std.zig.Directories.InitOptions.override_zig_lib	field	?[]const u8	zig.zig:1521	verified	
+std.zig.Directories.InitOptions.override_global_cache	field	?[]const u8	zig.zig:1522	verified	
+std.zig.Directories.InitOptions.build_root	field	?[]const u8	zig.zig:1523	verified	
+std.zig.Directories.InitOptions.local_cache_strat	field	LocalCacheStrategy	zig.zig:1524	verified	
+std.zig.Directories.InitOptions.preopens	field	std.process.Preopens	zig.zig:1525	verified	
+std.zig.Directories.InitOptions.self_exe_path	field	switch (builtin.target.os.tag) { .wasi => void, else => []const u8, }	zig.zig:1526	verified	
+std.zig.Directories.InitOptions.environ_map	field	*const std.process.Environ.Map	zig.zig:1530	verified	
+std.zig.Directories.InitOptions.cwd	field	[]const u8	zig.zig:1531	verified	
+std.zig.Directories.init	fn	fn init(arena: Allocator, io: Io, options: InitOptions) Directories	zig.zig:1535	verified	Uses `std.process.fatal` on error conditions.
+std.zig.Directories.openUnresolved	fn	fn openUnresolved( arena: Allocator, io: Io, cwd: []const u8, unresolved_path: []const u8, thing: enum { @"zig lib", @"global cache", @"local cache", @"build root" }, ) Cache.Directory	zig.zig:1608	verified	
+std.zig.findZigLibDir	fn	fn findZigLibDir(gpa: Allocator, io: Io) !Cache.Directory	zig.zig:1642	verified	Both the directory handle and the path are newly allocated resources which the caller now owns.
+std.zig.findZigLibDirFromSelfExe	fn	fn findZigLibDirFromSelfExe( allocator: Allocator, io: Io, cwd_path: []const u8, self_exe_path: []const u8, ) error{ OutOfMemory, FileNotFound }!Cache.Directory	zig.zig:1652	verified	Both the directory handle and the path are newly allocated resources which the caller now owns.
+std.zig.resolveGlobalCacheDir	fn	fn resolveGlobalCacheDir(arena: Allocator, environ_map: *const std.process.Environ.Map) ![]const u8	zig.zig:1707	verified	
+std.zig.resolveSuitableLocalCacheDir	fn	fn resolveSuitableLocalCacheDir(arena: Allocator, io: Io, cwd: []const u8) Allocator.Error!?[]u8	zig.zig:1738	verified	Searches upwards from `cwd` for a directory containing a `build.zig` file.
+std.zig.resolvePath	fn	fn resolvePath( gpa: Allocator, cwd_resolved: []const u8, paths: []const []const u8, ) Allocator.Error![]u8	zig.zig:1757	verified	Similar to `Dir.path.resolve`, but converts to a cwd-relative path, or, if that would start with a relative up-dir (".."), an absolute path based on the cwd.
+std.zig.isUpDir	fn	fn isUpDir(p: []const u8) bool	zig.zig:1822	verified	
+std.zig.BuildExeSubprocessOptions	struct	zig.BuildExeSubprocessOptions	zig.zig:1826	verified	
+std.zig.BuildExeSubprocessOptions.argv	field	[]const []const u8	zig.zig:1827	verified	
+std.zig.BuildExeSubprocessOptions.cache_root	field	Cache.Directory	zig.zig:1828	verified	
+std.zig.BuildExeSubprocessOptions.root_name	field	[]const u8	zig.zig:1829	verified	
+std.zig.BuildExeSubprocessOptions.environ_map	field	?*std.process.Environ.Map	zig.zig:1831	verified	
+std.zig.BuildExeSubprocessOptions.cache_manifest	field	?*Cache.Manifest	zig.zig:1832	verified	
+std.zig.BuildExeSubprocessOptions.arch_os_abi	field	?[]const u8	zig.zig:1833	verified	
+std.zig.BuildExeSubprocessOptions.cpu_features	field	?[]const u8	zig.zig:1834	verified	
+std.zig.BuildExeSubprocessOptions.progress_node	field	std.Progress.Node	zig.zig:1835	verified	
+std.zig.BuildExeSubprocessOptions.skip_log_cmdline_on_compile_errors	field	bool	zig.zig:1836	verified	
+std.zig.BuildExeSubprocessOptions.error_bundle	field	?*ErrorBundle	zig.zig:1839	verified	If this is provided, compilation errors are sent here.
+std.zig.BuildExeSubprocessError	const	error{AlreadyReported,Canceled,FailedButCacheIntact,OutOfMemory}	zig.zig:1842	verified	
+std.zig.BuildExeSubprocessResult	struct	zig.BuildExeSubprocessResult	zig.zig:1849	verified	
+std.zig.BuildExeSubprocessResult.received_fs_inputs	field	bool	zig.zig:1850	verified	
+std.zig.BuildExeSubprocessResult.cache_hit	field	bool	zig.zig:1851	verified	
+std.zig.BuildExeSubprocessResult.path	field	Cache.Path	zig.zig:1852	verified	
+std.zig.buildExeSubprocess	fn	fn buildExeSubprocess( gpa: Allocator, io: Io, options: BuildExeSubprocessOptions, ) BuildExeSubprocessError!BuildExeSubprocessResult	zig.zig:1858	verified	Assumes `argv` has `--listen=-` in it and the child process is `zig build-exe`.
+std.zig.Token.tag	resolved	zig.tokenizer.Token.Tag		verified	
+std.zig.Token.loc	resolved	zig.tokenizer.Token.Loc		verified	
+std.zig.Token.Loc	resolved	zig.tokenizer.Token.Loc		verified	
+std.zig.Token.keywords	resolved	static_string_map.StaticStringMapWithEql(zig.tokenizer.Token.Tag,(function 'defaultEql'))		verified	
+std.zig.Token.getKeyword	resolved	fn ([]const u8) ?zig.tokenizer.Token.Tag		verified	
+std.zig.Token.Tag	resolved	zig.tokenizer.Token.Tag		verified	
+std.zig.Tokenizer.buffer	resolved	[:0]const u8		verified	
+std.zig.Tokenizer.index	resolved	usize		verified	
+std.zig.Tokenizer.dump	resolved	fn (*zig.tokenizer.Tokenizer, *const zig.tokenizer.Token) void		verified	
+std.zig.Tokenizer.init	resolved	fn ([:0]const u8) zig.tokenizer.Tokenizer		verified	
+std.zig.Tokenizer.next	resolved	fn (*zig.tokenizer.Tokenizer) zig.tokenizer.Token		verified	
+std.zig.ParsedCharLiteral.success	resolved	u21		verified	
+std.zig.ParsedCharLiteral.failure	resolved	zig.string_literal.Error		verified	
+std.zig.SrcHasher.key	resolved	[8]u32		verified	
+std.zig.SrcHasher.chunk	resolved	crypto.blake3.ChunkState		verified	
+std.zig.SrcHasher.cv_stack_len	resolved	u8		verified	
+std.zig.SrcHasher.cv_stack	resolved	[55][8]u32		verified	
+std.zig.SrcHasher.block_length	resolved	64		verified	
+std.zig.SrcHasher.digest_length	resolved	32		verified	
+std.zig.SrcHasher.key_length	resolved	32		verified	
+std.zig.SrcHasher.Options	resolved	crypto.blake3.Blake3.Options		verified	
+std.zig.SrcHasher.KdfOptions	resolved	crypto.blake3.Blake3.KdfOptions		verified	
+std.zig.SrcHasher.init	resolved	fn (crypto.blake3.Blake3.Options) crypto.blake3.Blake3		verified	
+std.zig.SrcHasher.initKdf	resolved	fn ([]const u8, crypto.blake3.Blake3.KdfOptions) crypto.blake3.Blake3		verified	
+std.zig.SrcHasher.hash	resolved	fn ([]const u8, []u8, crypto.blake3.Blake3.Options) void		verified	
+std.zig.SrcHasher.hashParallel	resolved	fn ([]const u8, []u8, crypto.blake3.Blake3.Options, mem.Allocator, Io) error{Canceled,OutOfMemory}!void		verified	
+std.zig.SrcHasher.update	resolved	fn (*crypto.blake3.Blake3, []const u8) void		verified	
+std.zig.SrcHasher.final	resolved	fn (*const crypto.blake3.Blake3, []u8) void		verified	
+std.zig.SrcHasher.finalizeSeek	resolved	fn (*const crypto.blake3.Blake3, u64, []u8) void		verified	
+std.zig.SrcHasher.reset	resolved	fn (*crypto.blake3.Blake3) void		verified	
+std.zig.Zoir.Node.@"true"	resolved	void		verified	
+std.zig.Zoir.Node.@"false"	resolved	void		verified	
+std.zig.Zoir.Node.@"null"	resolved	void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.metadata	resolved	?[*]hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Metadata		verified	
+std.zig.AstRlAnnotate.RlNeededSet.size	resolved	u32		verified	
+std.zig.AstRlAnnotate.RlNeededSet.available	resolved	u32		verified	
+std.zig.AstRlAnnotate.RlNeededSet.pointer_stability	resolved	debug.SafetyLock		verified	
+std.zig.AstRlAnnotate.RlNeededSet.empty	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.Size	resolved	u32		verified	
+std.zig.AstRlAnnotate.RlNeededSet.Hash	resolved	u64		verified	
+std.zig.AstRlAnnotate.RlNeededSet.Entry	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.KV	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.Iterator	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Iterator		verified	
+std.zig.AstRlAnnotate.RlNeededSet.KeyIterator	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).FieldIterator(zig.Ast.Node.Index)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.ValueIterator	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).FieldIterator(void)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.GetOrPutResult	resolved	hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.Managed	resolved	hash_map.HashMap(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.promote	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator) hash_map.HashMap(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.promoteContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, hash_map.AutoContext(zig.Ast.Node.Index)) hash_map.HashMap(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.lockPointers	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.unlockPointers	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.deinit	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.ensureTotalCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, u32) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.ensureTotalCapacityContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, u32, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.ensureUnusedCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, u32) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.ensureUnusedCapacityContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, u32, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.clearRetainingCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.clearAndFree	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.count	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) u32		verified	
+std.zig.AstRlAnnotate.RlNeededSet.capacity	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) u32		verified	
+std.zig.AstRlAnnotate.RlNeededSet.iterator	resolved	fn (*const hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Iterator		verified	
+std.zig.AstRlAnnotate.RlNeededSet.keyIterator	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).FieldIterator(zig.Ast.Node.Index)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.valueIterator	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).FieldIterator(void)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putNoClobber	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putNoClobberContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putAssumeCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putAssumeCapacityContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putAssumeCapacityNoClobber	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putAssumeCapacityNoClobberContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchPut	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void) error{OutOfMemory}!?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchPutContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchPutAssumeCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchPutAssumeCapacityContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchRemove	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchRemoveContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.fetchRemoveAdapted	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).KV		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getEntry	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getEntryContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getEntryAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.put	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.putContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKeyPtr	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?*zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKeyPtrContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?*zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKeyPtrAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?*zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKey	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKeyContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getKeyAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?zig.Ast.Node.Index		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getPtr	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?*void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getPtrContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?*void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getPtrAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?*void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.get	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) ?void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) ?void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) ?void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPut	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutAdapted	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, anytype, anytype) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutContextAdapted	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, anytype, anytype, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutAssumeCapacity	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutAssumeCapacityContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutAssumeCapacityAdapted	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).GetOrPutResult		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutValue	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.getOrPutValueContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, zig.Ast.Node.Index, void, hash_map.AutoContext(zig.Ast.Node.Index)) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80).Entry		verified	
+std.zig.AstRlAnnotate.RlNeededSet.contains	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.containsContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.containsAdapted	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.remove	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.removeContext	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), zig.Ast.Node.Index, hash_map.AutoContext(zig.Ast.Node.Index)) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.removeAdapted	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype, anytype) bool		verified	
+std.zig.AstRlAnnotate.RlNeededSet.removeByPtr	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), *const zig.Ast.Node.Index) void		verified	
+std.zig.AstRlAnnotate.RlNeededSet.clone	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator) error{OutOfMemory}!hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.cloneContext	resolved	fn (hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), mem.Allocator, anytype) anytype		verified	
+std.zig.AstRlAnnotate.RlNeededSet.move	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)) hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80)		verified	
+std.zig.AstRlAnnotate.RlNeededSet.rehash	resolved	fn (*hash_map.Custom(zig.Ast.Node.Index,void,hash_map.AutoContext(zig.Ast.Node.Index),80), anytype) void		verified	

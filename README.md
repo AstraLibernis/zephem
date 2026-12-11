@@ -216,7 +216,7 @@ lookup table once.
 
 `zephem std` scans the active toolchain's `std` and writes the three streams to
 `data/std/extracted/`. On zig 0.17.1 that is **88,479 nodes across 533 files**
-(79,399 public, 9,080 private), max nesting depth 9 — carrying 190,549
+(79,399 public, 9,080 private), max nesting depth 9 — carrying 190,631
 attributes and 74,917 typed edges.
 
 ```sh
@@ -245,8 +245,8 @@ disagree, `zephem std` exits non-zero and claims nothing.
 $ zig build std
 [forward]  scanning .../std.zig  (zig 0.17.1, depth 9)
            rows: 88479   files: 533   private: 9080
-[index]    containers: 6444   root span: 88479   max depth: 9
-[attrs]    190549 rows — doc 15911 · sig 12832 · value 44745 · example 1938
+[index]    containers: 6441   root span: 88479   max depth: 9
+[attrs]    190631 rows — doc 15911 · sig 12832 · value 44745 · example 1938
 [edges]    74917 rows — resolved 71193 / unresolved 1490
 [backward] re-reading the datasets — must reconcile...
 VERDICT: ✓ all integrity checks pass
@@ -269,12 +269,12 @@ regenerating for a new Zig.
 
 The whole tree is large — too big to read linearly to answer a narrow question. But because
 rows are emitted pre-order, **every subtree is a contiguous block**, so you never have to.
-`data/std/derived/index.tsv` is a tiny map (6,444 containers) of `path · line · span`:
+`data/std/derived/index.tsv` is a tiny map (6,441 containers) of `path · line · span`:
 look up a module, then read exactly its block.
 
 ```sh
 zephem map show std.crypto                          # just the crypto subtree, via the table of contents
-sed -n '30480,+3816p' data/std/extracted/nodes.tsv   # or read the raw block (line 30480, span 3816)
+sed -n '30480,+4661p' data/std/extracted/nodes.tsv   # or read the raw block (line 30480, span 4661)
 ```
 
 The index self-checks: the root's span equals the whole file, and the backward check in `zephem std` re-derives
@@ -298,7 +298,7 @@ ship today, all self-verifying and byte-identical on rerun:
   ones that fail to compile (on one kept-running compiler per lane), the rest reflected ~200 per
   binary with Zig's default code generator, so a poison decl never kills the
   sweep; inside a container that fails, the decls that fail on their own are found and the rest
-  reflected. On zig 0.17.1: 6,444 containers swept → **3,158 resolved + 18
+  reflected. On zig 0.17.1: 6,441 containers swept → **3,158 resolved + 18
   partial (32,989 rows) / 15 poison containers + 893 failing
   decls / 913 private** (each failure recorded in `data/std/extracted/poison.tsv` with the
   compiler's exact reason); `data/std/extracted/status.tsv` is the per-container ledger. Verified by the backward check in `zephem depth`.
@@ -356,7 +356,7 @@ The extractor is **three engines**, split by *what each reads*:
   [parse/README.md](parse/README.md)). `parse/walk.zig` follows `@import` from the root **once**
   and walks the whole organism in a single pass → the **shape model**: the Tree (`nodes.tsv`),
   the Attributes (`attrs.tsv` — 12,832 signatures, 15,911 `///` docs, 44,745 field/const
-  values, 88,478 locations, 1,938 test bodies, 1,386 modifiers, 490 error
+  values, 88,478 locations, 1,938 test bodies, 1,386 modifiers, 476 error
   members), and the Edges (`edges.tsv` — 74,917
   typed references, resolved to a scope). It **descends type factories** (a `fn(…) type` with one
   `return struct {…}` gets its members under `<fn>()`, e.g. `std.hash_map.HashMap().get`) and gives each

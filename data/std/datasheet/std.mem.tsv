@@ -1,0 +1,264 @@
+path	kind	signature	source	status	summary
+std.mem	ns	mem	std.zig:94	verified	
+std.mem.byte_size_in_bits	const	8	mem.zig:20	verified	The standard library currently thoroughly depends on byte size being 8 bits.
+std.mem.Allocator	ns	mem.Allocator	mem.zig:22	verified	The standard memory allocation interface.
+std.mem.Allocator.Error	const	error{OutOfMemory}	mem/Allocator.zig:14	verified	
+std.mem.Allocator.Log2Align	const	u6	mem/Allocator.zig:15	verified	
+std.mem.Allocator.ptr	field	*anyopaque	mem/Allocator.zig:22	verified	The type erased pointer to the allocator implementation.
+std.mem.Allocator.vtable	field	*const VTable	mem/Allocator.zig:23	verified	
+std.mem.Allocator.VTable	struct	mem.Allocator.VTable	mem/Allocator.zig:25	verified	
+std.mem.Allocator.VTable.alloc	field	*const fn (*anyopaque, len: usize, alignment: Alignment, ret_addr: usize) ?[*]u8	mem/Allocator.zig:34	verified	Return a pointer to `len` bytes with specified `alignment`, or return `null` indicating the allocation failed.
+std.mem.Allocator.VTable.resize	field	*const fn (*anyopaque, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize) bool	mem/Allocator.zig:53	verified	Attempt to expand or shrink memory in place.
+std.mem.Allocator.VTable.remap	field	*const fn (*anyopaque, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize) ?[*]u8	mem/Allocator.zig:74	verified	Attempt to expand or shrink memory, allowing relocation.
+std.mem.Allocator.VTable.free	field	*const fn (*anyopaque, memory: []u8, alignment: Alignment, ret_addr: usize) void	mem/Allocator.zig:86	verified	Free and invalidate a region of memory.
+std.mem.Allocator.noAlloc	fn	fn noAlloc( self: *anyopaque, len: usize, alignment: Alignment, ret_addr: usize, ) ?[*]u8	mem/Allocator.zig:89	verified	
+std.mem.Allocator.noResize	fn	fn noResize( self: *anyopaque, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize, ) bool	mem/Allocator.zig:102	verified	
+std.mem.Allocator.noRemap	fn	fn noRemap( self: *anyopaque, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize, ) ?[*]u8	mem/Allocator.zig:117	verified	
+std.mem.Allocator.noFree	fn	fn noFree( self: *anyopaque, memory: []u8, alignment: Alignment, ret_addr: usize, ) void	mem/Allocator.zig:132	verified	
+std.mem.Allocator.rawAlloc	fn	fn rawAlloc(a: Allocator, len: usize, alignment: Alignment, ret_addr: usize) ?[*]u8	mem/Allocator.zig:146	verified	This function is not intended to be called except from within the implementation of an `Allocator`.
+std.mem.Allocator.rawResize	fn	fn rawResize(a: Allocator, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize) bool	mem/Allocator.zig:152	verified	This function is not intended to be called except from within the implementation of an `Allocator`.
+std.mem.Allocator.rawRemap	fn	fn rawRemap(a: Allocator, memory: []u8, alignment: Alignment, new_len: usize, ret_addr: usize) ?[*]u8	mem/Allocator.zig:158	verified	This function is not intended to be called except from within the implementation of an `Allocator`.
+std.mem.Allocator.rawFree	fn	fn rawFree(a: Allocator, memory: []u8, alignment: Alignment, ret_addr: usize) void	mem/Allocator.zig:164	verified	This function is not intended to be called except from within the implementation of an `Allocator`.
+std.mem.Allocator.create	fn	fn create(a: Allocator, comptime T: type) Error!*T	mem/Allocator.zig:170	verified	Returns a pointer to undefined memory.
+std.mem.Allocator.alignedCreate	fn	fn alignedCreate( self: Allocator, comptime T: type, comptime alignment: ?Alignment, ) Error!*align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T	mem/Allocator.zig:174	verified	
+std.mem.Allocator.createAdvancedWithRetAddr	fn	fn createAdvancedWithRetAddr( self: Allocator, comptime T: type, comptime alignment: ?Alignment, return_address: usize, ) Error!*align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T	mem/Allocator.zig:183	verified	
+std.mem.Allocator.destroy	fn	fn destroy(self: Allocator, ptr: anytype) void	mem/Allocator.zig:201	verified	`ptr` should be the return value of `create`, or otherwise have the same address and alignment property.
+std.mem.Allocator.alloc	fn	fn alloc(self: Allocator, comptime T: type, n: usize) Error![]T	mem/Allocator.zig:222	verified	Allocates an array of `n` items of type `T` and sets all the items to `undefined`.
+std.mem.Allocator.allocWithOptions	fn	fn allocWithOptions( self: Allocator, comptime Elem: type, n: usize, comptime optional_alignment: ?Alignment, comptime optional_sentinel: ?Elem, ) Error!AllocWithOptionsPayload(Elem, optional_alignment, optional_sentinel)	mem/Allocator.zig:226	verified	
+std.mem.Allocator.allocWithOptionsRetAddr	fn	fn allocWithOptionsRetAddr( self: Allocator, comptime Elem: type, n: usize, comptime optional_alignment: ?Alignment, comptime optional_sentinel: ?Elem, return_address: usize, ) Error!AllocWithOptionsPayload(Elem, optional_alignment, optional_sentinel)	mem/Allocator.zig:237	verified	
+std.mem.Allocator.allocSentinel	fn	fn allocSentinel( self: Allocator, comptime Elem: type, n: usize, comptime sentinel: Elem, ) Error![:sentinel]Elem	mem/Allocator.zig:271	verified	Allocates an array of `n + 1` items of type `T` and sets the first `n` items to `undefined` and the last item to `sentinel`.
+std.mem.Allocator.alignedAlloc	fn	fn alignedAlloc( self: Allocator, comptime T: type, comptime alignment: ?Alignment, n: usize, ) Error![]align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T	mem/Allocator.zig:280	verified	
+std.mem.Allocator.allocAdvancedWithRetAddr	fn	fn allocAdvancedWithRetAddr( self: Allocator, comptime T: type, comptime alignment: ?Alignment, n: usize, return_address: usize, ) Error![]align(if (alignment) |a| a.toByteUnits() else @alignOf(T)) T	mem/Allocator.zig:290	verified	
+std.mem.Allocator.allocBytesAligned	fn	fn allocBytesAligned( self: Allocator, comptime alignment: Alignment, byte_count: usize, return_address: usize, ) Error![*]align(alignment.toByteUnits()) u8	mem/Allocator.zig:314	verified	
+std.mem.Allocator.resize	fn	fn resize(self: Allocator, allocation: anytype, new_len: usize) bool	mem/Allocator.zig:339	verified	Request to modify the size of an allocation.
+std.mem.Allocator.remap	fn	fn remap(self: Allocator, allocation: anytype, new_len: usize) ?Slice(AbsorbSentinel(@TypeOf(allocation)))	mem/Allocator.zig:378	verified	Request to modify the size of an allocation, allowing relocation.
+std.mem.Allocator.realloc	fn	fn realloc(self: Allocator, old_mem: anytype, new_n: usize) Error!Slice(AbsorbSentinel(@TypeOf(old_mem)))	mem/Allocator.zig:422	verified	This function requests a new size for an existing allocation, which can be larger, smaller, or the same size as the old memory allocation.
+std.mem.Allocator.reallocAdvanced	fn	fn reallocAdvanced( self: Allocator, old_mem: anytype, new_n: usize, return_address: usize, ) Error!Slice(AbsorbSentinel(@TypeOf(old_mem)))	mem/Allocator.zig:426	verified	
+std.mem.Allocator.free	fn	fn free(self: Allocator, memory: anytype) void	mem/Allocator.zig:468	verified	Free an array allocated with `alloc`.
+std.mem.Allocator.dupe	fn	fn dupe(allocator: Allocator, comptime T: type, m: []const T) Error![]T	mem/Allocator.zig:480	verified	Copies `m` to newly allocated memory.
+std.mem.Allocator.dupeSentinel	fn	fn dupeSentinel( allocator: Allocator, comptime T: type, m: []const T, comptime sentinel: T, ) Error![:sentinel]T	mem/Allocator.zig:487	verified	Copies `m` to newly allocated memory, with a sentinel-terminated element.
+std.mem.Allocator.print	fn	fn print(a: Allocator, comptime format: []const u8, args: anytype) Error![]u8	mem/Allocator.zig:506	verified	Allocates a formatted string which is returned on success.
+std.mem.Allocator.printSentinel	fn	fn printSentinel( a: Allocator, comptime format: []const u8, args: anytype, comptime sentinel: u8, ) Allocator.Error![:sentinel]u8	mem/Allocator.zig:530	verified	Like `print` but returned slice has the provided sentinel.
+std.mem.Allocator.failing	const	Allocator	mem/Allocator.zig:555	verified	An allocator that always fails to allocate.
+std.mem.Alignment	enum	mem.Alignment	mem.zig:25	verified	Stored as a power-of-two.
+std.mem.Alignment.@"1"	tag	0	mem.zig:26	compiles here	
+std.mem.Alignment.@"2"	tag	1	mem.zig:27	compiles here	
+std.mem.Alignment.@"4"	tag	2	mem.zig:28	compiles here	
+std.mem.Alignment.@"8"	tag	3	mem.zig:29	compiles here	
+std.mem.Alignment.@"16"	tag	4	mem.zig:30	compiles here	
+std.mem.Alignment.@"32"	tag	5	mem.zig:31	compiles here	
+std.mem.Alignment.@"64"	tag	6	mem.zig:32	compiles here	
+std.mem.Alignment._	tag		mem.zig:33	compiles here	
+std.mem.Alignment.toByteUnits	fn	fn toByteUnits(a: Alignment) usize	mem.zig:35	verified	
+std.mem.Alignment.fromByteUnits	fn	fn fromByteUnits(n: usize) Alignment	mem.zig:39	verified	
+std.mem.Alignment.fromByteUnitsOptional	fn	fn fromByteUnitsOptional(maybe_n: ?usize) ?Alignment	mem.zig:44	verified	
+std.mem.Alignment.of	fn	fn of(comptime T: type) Alignment	mem.zig:48	verified	
+std.mem.Alignment.order	fn	fn order(lhs: Alignment, rhs: Alignment) std.math.Order	mem.zig:52	verified	
+std.mem.Alignment.compare	fn	fn compare(lhs: Alignment, op: std.math.CompareOperator, rhs: Alignment) bool	mem.zig:56	verified	
+std.mem.Alignment.max	fn	fn max(lhs: Alignment, rhs: Alignment) Alignment	mem.zig:60	verified	
+std.mem.Alignment.min	fn	fn min(lhs: Alignment, rhs: Alignment) Alignment	mem.zig:64	verified	
+std.mem.Alignment.forward	fn	fn forward(a: Alignment, address: usize) usize	mem.zig:69	verified	Return next address with this alignment.
+std.mem.Alignment.backward	fn	fn backward(a: Alignment, address: usize) usize	mem.zig:75	verified	Return previous address with this alignment.
+std.mem.Alignment.check	fn	fn check(a: Alignment, address: usize) bool	mem.zig:81	verified	Return whether address is aligned to this amount.
+std.mem.ValidationAllocator	fn	fn ValidationAllocator(comptime T: type) type	mem.zig:88	verified	Detects and asserts if the std.mem.Allocator interface is violated by the caller or the allocator.
+std.mem.ValidationAllocator()	struct		mem.zig:89	unchecked here	
+std.mem.ValidationAllocator().underlying_allocator	field	T	mem.zig:92	unchecked here	
+std.mem.ValidationAllocator().init	fn	fn init(underlying_allocator: T) @This()	mem.zig:94	unchecked here	
+std.mem.ValidationAllocator().allocator	fn	fn allocator(self: *Self) Allocator	mem.zig:100	unchecked here	
+std.mem.ValidationAllocator().alloc	fn	fn alloc( ctx: *anyopaque, n: usize, alignment: mem.Alignment, ret_addr: usize, ) ?[*]u8	mem.zig:117	unchecked here	
+std.mem.ValidationAllocator().resize	fn	fn resize( ctx: *anyopaque, buf: []u8, alignment: Alignment, new_len: usize, ret_addr: usize, ) bool	mem.zig:132	unchecked here	
+std.mem.ValidationAllocator().remap	fn	fn remap( ctx: *anyopaque, buf: []u8, alignment: Alignment, new_len: usize, ret_addr: usize, ) ?[*]u8	mem.zig:145	unchecked here	
+std.mem.ValidationAllocator().free	fn	fn free( ctx: *anyopaque, buf: []u8, alignment: Alignment, ret_addr: usize, ) void	mem.zig:158	unchecked here	
+std.mem.ValidationAllocator().reset	fn	fn reset(self: *Self) void	mem.zig:170	unchecked here	
+std.mem.validationWrap	fn	fn validationWrap(allocator: anytype) ValidationAllocator(@TypeOf(allocator))	mem.zig:178	verified	Wraps an allocator with basic validation checks.
+std.mem.copyForwards	fn	fn copyForwards(comptime T: type, dest: []T, source: []const T) void	mem.zig:251	verified	Copy all of source into dest at position 0.
+std.mem.copyBackwards	fn	fn copyBackwards(comptime T: type, dest: []T, source: []const T) void	mem.zig:259	verified	Copy all of source into dest at position 0.
+std.mem.copySentinel	fn	fn copySentinel(comptime T: type, comptime s: T, dest: []T, source: [*:s]const T) usize	mem.zig:276	verified	Copy `source` into `dest`, excluding the sentinel.
+std.mem.copySentinelInclusive	fn	fn copySentinelInclusive(comptime T: type, comptime s: T, dest: []T, source: [*:s]const T) usize	mem.zig:293	verified	Copy `source` into `dest`, including the sentinel.
+std.mem.zeroes	fn	fn zeroes(comptime T: type) T	mem.zig:311	verified	Generally, Zig users are encouraged to explicitly initialize all fields of a struct explicitly rather than using this function.
+std.mem.zeroInit	fn	fn zeroInit(comptime T: type, init: anytype) T	mem.zig:507	verified	Initializes all fields of the struct with their default value, or zero values if no default value is present.
+std.mem.sort	fn	fn sort( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) void	mem.zig:665	verified	Sorts a slice in-place using a stable algorithm (maintains relative order of equal elements).
+std.mem.sortUnstable	fn	fn sortUnstable( comptime T: type, items: []T, context: anytype, comptime lessThanFn: fn (@TypeOf(context), lhs: T, rhs: T) bool, ) void	mem.zig:680	verified	Sorts a slice in-place using an unstable algorithm (does not preserve relative order of equal elements).
+std.mem.sortContext	fn	fn sortContext(a: usize, b: usize, context: anytype) void	mem.zig:691	verified	TODO: currently this just calls `insertionSortContext`.
+std.mem.sortUnstableContext	fn	fn sortUnstableContext(a: usize, b: usize, context: anytype) void	mem.zig:701	verified	Sorts a range [a, b) using an unstable algorithm with custom context.
+std.mem.order	fn	fn order(comptime T: type, lhs: []const T, rhs: []const T) math.Order	mem.zig:706	verified	Compares two slices of numbers lexicographically.
+std.mem.orderZ	fn	fn orderZ(comptime T: type, lhs: [*:0]const T, rhs: [*:0]const T) math.Order	mem.zig:721	verified	Compares two many-item pointers with NUL-termination lexicographically.
+std.mem.boundedOrderZ	fn	fn boundedOrderZ(comptime T: type, lhs: [*:0]const T, rhs: [*:0]const T, bound: usize) math.Order	mem.zig:726	verified	Compares two many-item pointers with NUL-termination lexicographically until some specified bound.
+std.mem.lessThan	fn	fn lessThan(comptime T: type, lhs: []const T, rhs: []const T) bool	mem.zig:757	verified	Returns true if lhs < rhs, false otherwise
+std.mem.lessThanZ	fn	fn lessThanZ(comptime T: type, lhs: [*:0]const T, rhs: [*:0]const T) bool	mem.zig:770	verified	Returns `true` if `lhs < rhs`; `false` otherwise, operating on null-terminated arrays.
+std.mem.eql	fn	fn eql(comptime T: type, a: []const T, b: []const T) bool	mem.zig:799	verified	Returns true if and only if the slices have the same length and all elements compare true using equality operator.
+std.mem.indexOfDiff	alias	= std.mem.findDiff	mem.zig:900	deprecated	Deprecated in favor of `findDiff`.
+std.mem.findDiff	fn	fn findDiff(comptime T: type, a: []const T, b: []const T) ?usize	mem.zig:904	verified	Compares two slices and returns the index of the first inequality.
+std.mem.span	fn	fn span(ptr: anytype) Span(@TypeOf(ptr))	mem.zig:963	verified	Takes a sentinel-terminated pointer and returns a slice, iterating over the memory to find the sentinel and determine the length.
+std.mem.sliceTo	fn	fn sliceTo(ptr: anytype, comptime end: std.meta.Elem(@TypeOf(ptr))) SliceTo(@TypeOf(ptr), end)	mem.zig:1020	verified	Takes a pointer to an array, a many-item pointer, or a slice, and returns a slice of the items up to the first occurrence of `end`.
+std.mem.len	fn	fn len(value: anytype) usize	mem.zig:1164	verified	Takes a sentinel-terminated pointer and iterates over the memory to find the sentinel and determine the length.
+std.mem.indexOfSentinel	alias	= std.mem.findSentinel	mem.zig:1191	deprecated	Deprecated in favor of `findSentinel`.
+std.mem.findSentinel	fn	fn findSentinel(comptime T: type, comptime sentinel: T, p: [*:sentinel]const T) usize	mem.zig:1195	verified	Returns the index of the sentinel value in a sentinel-terminated pointer.
+std.mem.allEqual	fn	fn allEqual(comptime T: type, slice: []const T, scalar: T) bool	mem.zig:1240	verified	Returns true if all elements in a slice are equal to the scalar value provided
+std.mem.trimStart	fn	fn trimStart(comptime T: type, slice: []const T, values_to_strip: []const T) []const T	mem.zig:1248	verified	Remove a set of values from the beginning of a slice.
+std.mem.trimEnd	fn	fn trimEnd(comptime T: type, slice: []const T, values_to_strip: []const T) []const T	mem.zig:1259	verified	Remove a set of values from the end of a slice.
+std.mem.trim	fn	fn trim(comptime T: type, slice: []const T, values_to_strip: []const T) []const T	mem.zig:1270	verified	Remove a set of values from the beginning and end of a slice.
+std.mem.indexOfScalar	alias	= std.mem.findScalar	mem.zig:1284	deprecated	Deprecated in favor of `findScalar`.
+std.mem.findScalar	fn	fn findScalar(comptime T: type, slice: []const T, value: T) ?usize	mem.zig:1287	verified	Linear search for the index of a scalar value inside a slice.
+std.mem.lastIndexOfScalar	alias	= std.mem.findScalarLast	mem.zig:1292	deprecated	Deprecated in favor of `findScalarLast`.
+std.mem.findScalarLast	fn	fn findScalarLast(comptime T: type, slice: []const T, value: T) ?usize	mem.zig:1295	verified	Linear search for the last index of a scalar value inside a slice.
+std.mem.indexOfScalarPos	alias	= std.mem.findScalarPos	mem.zig:1305	deprecated	Deprecated in favor of `findScalarPos`.
+std.mem.findScalarPos	fn	fn findScalarPos(comptime T: type, slice: []const T, start_index: usize, value: T) ?usize	mem.zig:1309	verified	Linear search for the index of a scalar value inside a slice, starting from a given position.
+std.mem.indexOfAny	alias	= std.mem.findAny	mem.zig:1386	deprecated	Deprecated in favor of `findAny`.
+std.mem.findAny	fn	fn findAny(comptime T: type, slice: []const T, values: []const T) ?usize	mem.zig:1390	verified	Linear search for the index of any value in the provided list inside a slice.
+std.mem.lastIndexOfAny	alias	= std.mem.findLastAny	mem.zig:1395	deprecated	Deprecated in favor of `findLastAny`.
+std.mem.findLastAny	fn	fn findLastAny(comptime T: type, slice: []const T, values: []const T) ?usize	mem.zig:1399	verified	Linear search for the last index of any value in the provided list inside a slice.
+std.mem.indexOfAnyPos	alias	= std.mem.findAnyPos	mem.zig:1411	deprecated	Deprecated in favor of `findAnyPos`.
+std.mem.findAnyPos	fn	fn findAnyPos(comptime T: type, slice: []const T, start_index: usize, values: []const T) ?usize	mem.zig:1415	verified	Linear search for the index of any value in the provided list inside a slice, starting from a given position.
+std.mem.indexOfNone	alias	= std.mem.findNone	mem.zig:1426	deprecated	Deprecated in favor of `findNone`.
+std.mem.findNone	fn	fn findNone(comptime T: type, slice: []const T, values: []const T) ?usize	mem.zig:1431	verified	Find the first item in `slice` which is not contained in `values`.
+std.mem.lastIndexOfNone	alias	= std.mem.findLastNone	mem.zig:1447	deprecated	Deprecated in favor of `findLastNone`.
+std.mem.findLastNone	fn	fn findLastNone(comptime T: type, slice: []const T, values: []const T) ?usize	mem.zig:1452	verified	Find the last item in `slice` which is not contained in `values`.
+std.mem.indexOfNonePos	alias	= std.mem.findNonePos	mem.zig:1464	verified	
+std.mem.findNonePos	fn	fn findNonePos(comptime T: type, slice: []const T, start_index: usize, values: []const T) ?usize	mem.zig:1470	verified	Find the first item in `slice[start_index..]` which is not contained in `values`.
+std.mem.indexOf	alias	= std.mem.find	mem.zig:1482	deprecated	Deprecated in favor of `find`.
+std.mem.find	fn	fn find(comptime T: type, haystack: []const T, needle: []const T) ?usize	mem.zig:1487	verified	Search for needle in haystack and return the index of the first occurrence.
+std.mem.lastIndexOfLinear	alias	= std.mem.findLastLinear	mem.zig:1492	deprecated	Deprecated in favor of `findLastLinear`.
+std.mem.findLastLinear	fn	fn findLastLinear(comptime T: type, haystack: []const T, needle: []const T) ?usize	mem.zig:1498	verified	Find the index in a slice of a sub-slice, searching from the end backwards.
+std.mem.indexOfPosLinear	alias	= std.mem.findPosLinear	mem.zig:1507	verified	
+std.mem.findPosLinear	fn	fn findPosLinear(comptime T: type, haystack: []const T, start_index: usize, needle: []const T) ?usize	mem.zig:1511	verified	Consider using `findPos` instead of this, which will automatically use a more sophisticated algorithm on larger inputs.
+std.mem.lastIndexOf	alias	= std.mem.findLast	mem.zig:1568	deprecated	Deprecated in favor of `find`.
+std.mem.findLast	fn	fn findLast(comptime T: type, haystack: []const T, needle: []const T) ?usize	mem.zig:1574	verified	Find the index in a slice of a sub-slice, searching from the end backwards.
+std.mem.indexOfPos	alias	= std.mem.findPos	mem.zig:1601	deprecated	Deprecated in favor of `findPos`.
+std.mem.findPos	fn	fn findPos(comptime T: type, haystack: []const T, start_index: usize, needle: []const T) ?usize	mem.zig:1604	verified	Uses Boyer-Moore-Horspool algorithm on large inputs; `findPosLinear` on small inputs.
+std.mem.count	fn	fn count(comptime T: type, haystack: []const T, needle: []const T) usize	mem.zig:1692	verified	Returns the number of needles inside the haystack needle.len must be > 0 does not count overlapping needles
+std.mem.countScalar	fn	fn countScalar(comptime T: type, list: []const T, element: T) usize	mem.zig:1721	verified	Returns the number of times `element` appears in a slice of memory.
+std.mem.containsAtLeast	fn	fn containsAtLeast(comptime T: type, haystack: []const T, expected_count: usize, needle: []const T) bool	mem.zig:1760	verified	Returns true if the haystack contains expected_count or more needles needle.len must be > 0 does not count overlapping needles See also: `containsAtLeastScalar`
+std.mem.containsAtLeastScalar	fn	fn containsAtLeastScalar(comptime T: type, list: []const T, element: T, minimum: usize) bool	mem.zig:1797	verified	Returns true if `element` appears at least `minimum` number of times in `list`.
+std.mem.readVarInt	fn	fn readVarInt(comptime ReturnType: type, bytes: []const u8, endian: Endian) ReturnType	mem.zig:1838	verified	Reads an integer from memory with size equal to bytes.len.
+std.mem.readVarPackedInt	fn	fn readVarPackedInt( comptime T: type, bytes: []const u8, bit_offset: usize, bit_count: usize, endian: std.builtin.Endian, signedness: std.builtin.Signedness, ) T	mem.zig:1885	verified	Loads an integer from packed memory with provided bit_count, bit_offset, and signedness.
+std.mem.readInt	fn	fn readInt(comptime T: type, buffer: *const [@divExact(@typeInfo(T).int.bits, 8)]u8, endian: Endian) T	mem.zig:1957	verified	Reads an integer from memory with bit count specified by T.
+std.mem.readPackedInt	fn	fn readPackedInt(comptime T: type, bytes: []const u8, bit_offset: usize, endian: Endian) T	mem.zig:2049	verified	Loads an integer from packed memory.
+std.mem.writeInt	fn	fn writeInt(comptime T: type, buffer: *[@divExact(@typeInfo(T).int.bits, 8)]u8, value: T, endian: Endian) void	mem.zig:2081	verified	Writes an integer to memory, storing it in twos-complement.
+std.mem.writePackedInt	fn	fn writePackedInt(comptime T: type, bytes: []u8, bit_offset: usize, value: T, endian: Endian) void	mem.zig:2197	verified	Stores an integer to packed memory.
+std.mem.writeVarPackedInt	fn	fn writeVarPackedInt(bytes: []u8, bit_offset: usize, bit_count: usize, value: anytype, endian: std.builtin.Endian) void	mem.zig:2213	verified	Stores an integer to packed memory with provided bit_offset, bit_count, and signedness.
+std.mem.byteSwapAllFields	alias	= std.mem.byteSwap	mem.zig:2276	deprecated	Deprecated: use `byteSwap` instead.
+std.mem.byteSwapAllFieldsAligned	alias	= std.mem.byteSwapAligned	mem.zig:2279	deprecated	Deprecated: use `byteSwapAligned` instead.
+std.mem.byteSwap	fn	fn byteSwap(comptime S: type, ptr: *S) void	mem.zig:2286	verified	Reverses the byte order.
+std.mem.byteSwapAligned	fn	fn byteSwapAligned( comptime S: type, comptime a: Alignment, ptr: *align(a.toByteUnits()) S, ) void	mem.zig:2295	verified	Reverses the byte order.
+std.mem.byteSwapAllElements	fn	fn byteSwapAllElements(comptime Elem: type, slice: []Elem) void	mem.zig:2457	verified	Reverses the byte order of all elements in a slice.
+std.mem.tokenizeAny	fn	fn tokenizeAny(comptime T: type, buffer: []const T, delimiters: []const T) TokenIterator(T, .any)	mem.zig:2474	verified	Returns an iterator that iterates over the slices of `buffer` that are not any of the items in `delimiters`.
+std.mem.tokenizeSequence	fn	fn tokenizeSequence(comptime T: type, buffer: []const T, delimiter: []const T) TokenIterator(T, .sequence)	mem.zig:2496	verified	Returns an iterator that iterates over the slices of `buffer` that are not the sequence in `delimiter`.
+std.mem.tokenizeScalar	fn	fn tokenizeScalar(comptime T: type, buffer: []const T, delimiter: T) TokenIterator(T, .scalar)	mem.zig:2518	verified	Returns an iterator that iterates over the slices of `buffer` that are not `delimiter`.
+std.mem.splitSequence	fn	fn splitSequence(comptime T: type, buffer: []const T, delimiter: []const T) SplitIterator(T, .sequence)	mem.zig:2672	verified	Returns an iterator that iterates over the slices of `buffer` that are separated by the byte sequence in `delimiter`.
+std.mem.splitAny	fn	fn splitAny(comptime T: type, buffer: []const T, delimiters: []const T) SplitIterator(T, .any)	mem.zig:2693	verified	Returns an iterator that iterates over the slices of `buffer` that are separated by any item in `delimiters`.
+std.mem.splitScalar	fn	fn splitScalar(comptime T: type, buffer: []const T, delimiter: T) SplitIterator(T, .scalar)	mem.zig:2713	verified	Returns an iterator that iterates over the slices of `buffer` that are separated by `delimiter`.
+std.mem.splitBackwardsSequence	fn	fn splitBackwardsSequence(comptime T: type, buffer: []const T, delimiter: []const T) SplitBackwardsIterator(T, .sequence)	mem.zig:2871	verified	Returns an iterator that iterates backwards over the slices of `buffer` that are separated by the sequence in `delimiter`.
+std.mem.splitBackwardsAny	fn	fn splitBackwardsAny(comptime T: type, buffer: []const T, delimiters: []const T) SplitBackwardsIterator(T, .any)	mem.zig:2892	verified	Returns an iterator that iterates backwards over the slices of `buffer` that are separated by any item in `delimiters`.
+std.mem.splitBackwardsScalar	fn	fn splitBackwardsScalar(comptime T: type, buffer: []const T, delimiter: T) SplitBackwardsIterator(T, .scalar)	mem.zig:2912	verified	Returns an iterator that iterates backwards over the slices of `buffer` that are separated by `delimiter`.
+std.mem.window	fn	fn window(comptime T: type, buffer: []const T, size: usize, advance: usize) WindowIterator(T)	mem.zig:3088	verified	Returns an iterator with a sliding window of slices for `buffer`.
+std.mem.WindowIterator	fn	fn WindowIterator(comptime T: type) type	mem.zig:3222	verified	Iterator type returned by the `window` function for sliding window operations.
+std.mem.WindowIterator()	struct		mem.zig:3223	unchecked here	
+std.mem.WindowIterator().buffer	field	[]const T	mem.zig:3224	unchecked here	
+std.mem.WindowIterator().index	field	?usize	mem.zig:3225	unchecked here	
+std.mem.WindowIterator().size	field	usize	mem.zig:3226	unchecked here	
+std.mem.WindowIterator().advance	field	usize	mem.zig:3227	unchecked here	
+std.mem.WindowIterator().next	fn	fn next(self: *Self) ?[]const T	mem.zig:3232	unchecked here	Returns a slice of the next window, or null if window is at end.
+std.mem.WindowIterator().reset	fn	fn reset(self: *Self) void	mem.zig:3246	unchecked here	Resets the iterator to the initial window.
+std.mem.startsWith	fn	fn startsWith(comptime T: type, haystack: []const T, needle: []const T) bool	mem.zig:3254	verified	Returns true if haystack starts with needle.
+std.mem.endsWith	fn	fn endsWith(comptime T: type, haystack: []const T, needle: []const T) bool	mem.zig:3265	verified	Returns true if haystack ends with needle.
+std.mem.cutPrefix	fn	fn cutPrefix(comptime T: type, slice: []const T, prefix: []const T) ?[]const T	mem.zig:3275	verified	If `slice` starts with `prefix`, returns the rest of `slice` starting at `prefix.len`.
+std.mem.cutSuffix	fn	fn cutSuffix(comptime T: type, slice: []const T, suffix: []const T) ?[]const T	mem.zig:3285	verified	If `slice` ends with `suffix`, returns `slice` from beginning to start of `suffix`.
+std.mem.cut	fn	fn cut(comptime T: type, haystack: []const T, needle: []const T) ?struct { []const T, []const T }	mem.zig:3301	verified	Returns slice of `haystack` before and after first occurrence of `needle`, or `null` if not found.
+std.mem.cutLast	fn	fn cutLast(comptime T: type, haystack: []const T, needle: []const T) ?struct { []const T, []const T }	mem.zig:3319	verified	Returns slice of `haystack` before and after last occurrence of `needle`, or `null` if not found.
+std.mem.cutScalar	fn	fn cutScalar(comptime T: type, haystack: []const T, needle: T) ?struct { []const T, []const T }	mem.zig:3338	verified	Returns slice of `haystack` before and after first occurrence `needle`, or `null` if not found.
+std.mem.cutScalarLast	fn	fn cutScalarLast(comptime T: type, haystack: []const T, needle: T) ?struct { []const T, []const T }	mem.zig:3357	verified	Returns slice of `haystack` before and after last occurrence of `needle`, or `null` if not found.
+std.mem.DelimiterType	enum	mem.DelimiterType	mem.zig:3370	verified	Delimiter type for tokenization and splitting operations.
+std.mem.DelimiterType.sequence	tag		mem.zig:3370	compiles here	
+std.mem.DelimiterType.any	tag		mem.zig:3370	compiles here	
+std.mem.DelimiterType.scalar	tag		mem.zig:3370	compiles here	
+std.mem.TokenIterator	fn	fn TokenIterator(comptime T: type, comptime delimiter_type: DelimiterType) type	mem.zig:3373	verified	Iterator type for tokenization operations, skipping empty sequences and delimiter sequences.
+std.mem.TokenIterator()	struct		mem.zig:3374	unchecked here	
+std.mem.TokenIterator().buffer	field	[]const T	mem.zig:3375	unchecked here	
+std.mem.TokenIterator().delimiter	field	switch (delimiter_type) { .sequence, .any => []const T, .scalar => T, }	mem.zig:3376	unchecked here	
+std.mem.TokenIterator().index	field	usize	mem.zig:3380	unchecked here	
+std.mem.TokenIterator().next	fn	fn next(self: *Self) ?[]const T	mem.zig:3386	unchecked here	Returns a slice of the current token, or null if tokenization is complete, and advances to the next token.
+std.mem.TokenIterator().peek	fn	fn peek(self: *Self) ?[]const T	mem.zig:3394	unchecked here	Returns a slice of the current token, or null if tokenization is complete.
+std.mem.TokenIterator().rest	fn	fn rest(self: Self) []const T	mem.zig:3413	unchecked here	Returns a slice of the remaining bytes.
+std.mem.TokenIterator().reset	fn	fn reset(self: *Self) void	mem.zig:3424	unchecked here	Resets the iterator to the initial token.
+std.mem.SplitIterator	fn	fn SplitIterator(comptime T: type, comptime delimiter_type: DelimiterType) type	mem.zig:3447	verified	Iterator type for splitting operations, including empty sequences between delimiters.
+std.mem.SplitIterator()	struct		mem.zig:3448	unchecked here	
+std.mem.SplitIterator().buffer	field	[]const T	mem.zig:3449	unchecked here	
+std.mem.SplitIterator().index	field	?usize	mem.zig:3450	unchecked here	
+std.mem.SplitIterator().delimiter	field	switch (delimiter_type) { .sequence, .any => []const T, .scalar => T, }	mem.zig:3451	unchecked here	
+std.mem.SplitIterator().first	fn	fn first(self: *Self) []const T	mem.zig:3461	unchecked here	Returns a slice of the first field.
+std.mem.SplitIterator().next	fn	fn next(self: *Self) ?[]const T	mem.zig:3467	unchecked here	Returns a slice of the next field, or null if splitting is complete.
+std.mem.SplitIterator().peek	fn	fn peek(self: *const Self) ?[]const T	mem.zig:3488	unchecked here	Returns a slice of the next field, or null if splitting is complete.
+std.mem.SplitIterator().rest	fn	fn rest(self: Self) []const T	mem.zig:3499	unchecked here	Returns a slice of the remaining bytes.
+std.mem.SplitIterator().reset	fn	fn reset(self: *Self) void	mem.zig:3506	unchecked here	Resets the iterator to the initial slice.
+std.mem.SplitBackwardsIterator	fn	fn SplitBackwardsIterator(comptime T: type, comptime delimiter_type: DelimiterType) type	mem.zig:3513	verified	Iterator type for splitting operations from the end backwards, including empty sequences.
+std.mem.SplitBackwardsIterator()	struct		mem.zig:3514	unchecked here	
+std.mem.SplitBackwardsIterator().buffer	field	[]const T	mem.zig:3515	unchecked here	
+std.mem.SplitBackwardsIterator().index	field	?usize	mem.zig:3516	unchecked here	
+std.mem.SplitBackwardsIterator().delimiter	field	switch (delimiter_type) { .sequence, .any => []const T, .scalar => T, }	mem.zig:3517	unchecked here	
+std.mem.SplitBackwardsIterator().first	fn	fn first(self: *Self) []const T	mem.zig:3527	unchecked here	Returns a slice of the first field.
+std.mem.SplitBackwardsIterator().next	fn	fn next(self: *Self) ?[]const T	mem.zig:3533	unchecked here	Returns a slice of the next field, or null if splitting is complete.
+std.mem.SplitBackwardsIterator().rest	fn	fn rest(self: Self) []const T	mem.zig:3553	unchecked here	Returns a slice of the remaining bytes.
+std.mem.SplitBackwardsIterator().reset	fn	fn reset(self: *Self) void	mem.zig:3559	unchecked here	Resets the iterator to the initial slice.
+std.mem.join	fn	fn join(allocator: Allocator, separator: []const u8, slices: []const []const u8) Allocator.Error![]u8	mem.zig:3567	verified	Naively combines a series of slices with a separator.
+std.mem.joinZ	fn	fn joinZ(allocator: Allocator, separator: []const u8, slices: []const []const u8) Allocator.Error![:0]u8	mem.zig:3573	verified	Naively combines a series of slices with a separator and null terminator.
+std.mem.concat	fn	fn concat(allocator: Allocator, comptime T: type, slices: []const []const T) Allocator.Error![]T	mem.zig:3657	verified	Copies each T from slices into a new slice that exactly holds all the elements.
+std.mem.concatWithSentinel	fn	fn concatWithSentinel(allocator: Allocator, comptime T: type, slices: []const []const T, comptime s: T) Allocator.Error![:s]T	mem.zig:3662	verified	Copies each T from slices into a new slice that exactly holds all the elements.
+std.mem.concatMaybeSentinel	fn	fn concatMaybeSentinel(allocator: Allocator, comptime T: type, slices: []const []const T, comptime s: ?T) Allocator.Error![]T	mem.zig:3668	verified	Copies each T from slices into a new slice that exactly holds all the elements as well as the sentinel.
+std.mem.min	fn	fn min(comptime T: type, slice: []const T) T	mem.zig:3788	verified	Returns the smallest number in a slice.
+std.mem.max	fn	fn max(comptime T: type, slice: []const T) T	mem.zig:3805	verified	Returns the largest number in a slice.
+std.mem.minMax	fn	fn minMax(comptime T: type, slice: []const T) struct { T, T }	mem.zig:3823	verified	Finds the smallest and largest number in a slice.
+std.mem.indexOfMin	alias	= std.mem.findMin	mem.zig:3853	deprecated	Deprecated in favor of `findMin`.
+std.mem.findMin	fn	fn findMin(comptime T: type, slice: []const T) usize	mem.zig:3857	verified	Returns the index of the smallest number in a slice.
+std.mem.indexOfMax	alias	= std.mem.findMax	mem.zig:3876	verified	
+std.mem.findMax	fn	fn findMax(comptime T: type, slice: []const T) usize	mem.zig:3880	verified	Returns the index of the largest number in a slice.
+std.mem.indexOfMinMax	alias	= std.mem.findMinMax	mem.zig:3900	deprecated	Deprecated in favor of `findMinMax`.
+std.mem.findMinMax	fn	fn findMinMax(comptime T: type, slice: []const T) struct { usize, usize }	mem.zig:3905	verified	Finds the indices of the smallest and largest number in a slice.
+std.mem.swap	fn	fn swap(comptime T: type, noalias a: *T, noalias b: *T) void	mem.zig:3931	verified	Exchanges contents of two memory locations.
+std.mem.reverse	fn	fn reverse(comptime T: type, items: []T) void	mem.zig:3970	verified	In-place order reversal of a slice
+std.mem.ReverseIterator	fn	fn ReverseIterator(comptime T: type) type	mem.zig:4038	verified	Returned by `reverseIterator`.
+std.mem.ReverseIterator()	struct		mem.zig:4051	unchecked here	
+std.mem.ReverseIterator().ptr	field	Pointer	mem.zig:4052	unchecked here	
+std.mem.ReverseIterator().index	field	usize	mem.zig:4053	unchecked here	
+std.mem.ReverseIterator().next	fn	fn next(self: *@This()) ?Element	mem.zig:4054	unchecked here	
+std.mem.ReverseIterator().nextPtr	fn	fn nextPtr(self: *@This()) ?ElementPointer	mem.zig:4059	unchecked here	
+std.mem.reverseIterator	fn	fn reverseIterator(slice: anytype) ReverseIterator(@TypeOf(slice))	mem.zig:4068	verified	Iterates over a slice in reverse.
+std.mem.rotate	fn	fn rotate(comptime T: type, items: []T, amount: usize) void	mem.zig:4124	verified	In-place rotation of the values in an array ([0 1 2 3] becomes [1 2 3 0] if we rotate by 1) Assumes 0 <= amount <= items.len
+std.mem.replace	fn	fn replace(comptime T: type, input: []const T, needle: []const T, replacement: []const T, output: []T) usize	mem.zig:4142	verified	Replace needle with replacement as many times as possible, writing to an output buffer which is assumed to be of appropriate size.
+std.mem.replaceScalar	fn	fn replaceScalar(comptime T: type, slice: []T, match: T, replacement: T) void	mem.zig:4197	verified	Replace all occurrences of `match` with `replacement`.
+std.mem.collapseRepeatsLen	fn	fn collapseRepeatsLen(comptime T: type, slice: []T, elem: T) usize	mem.zig:4205	verified	Collapse consecutive duplicate elements into one entry.
+std.mem.collapseRepeats	fn	fn collapseRepeats(comptime T: type, slice: []T, elem: T) []T	mem.zig:4219	verified	Collapse consecutive duplicate elements into one entry.
+std.mem.replacementSize	fn	fn replacementSize(comptime T: type, input: []const T, needle: []const T, replacement: []const T) usize	mem.zig:4244	verified	Calculate the size needed in an output buffer to perform a replacement.
+std.mem.replaceOwned	fn	fn replaceOwned(comptime T: type, allocator: Allocator, input: []const T, needle: []const T, replacement: []const T) Allocator.Error![]T	mem.zig:4276	verified	Perform a replacement on an allocated buffer of pre-determined size.
+std.mem.littleToNative	fn	fn littleToNative(comptime T: type, x: T) T	mem.zig:4295	verified	Converts a little-endian integer to host endianness.
+std.mem.bigToNative	fn	fn bigToNative(comptime T: type, x: T) T	mem.zig:4303	verified	Converts a big-endian integer to host endianness.
+std.mem.toNative	fn	fn toNative(comptime T: type, x: T, endianness_of_x: Endian) T	mem.zig:4311	verified	Converts an integer from specified endianness to host endianness.
+std.mem.nativeTo	fn	fn nativeTo(comptime T: type, x: T, desired_endianness: Endian) T	mem.zig:4319	verified	Converts an integer which has host endianness to the desired endianness.
+std.mem.nativeToLittle	fn	fn nativeToLittle(comptime T: type, x: T) T	mem.zig:4327	verified	Converts an integer which has host endianness to little endian.
+std.mem.nativeToBig	fn	fn nativeToBig(comptime T: type, x: T) T	mem.zig:4335	verified	Converts an integer which has host endianness to big endian.
+std.mem.alignPointerOffset	fn	fn alignPointerOffset(ptr: anytype, align_to: usize) ?usize	mem.zig:4348	verified	Returns the number of elements that, if added to the given pointer, align it to a multiple of the given quantity, or `null` if one of the following conditions is met: - The aligned pointer would not f…
+std.mem.alignPointer	fn	fn alignPointer(ptr: anytype, align_to: usize) ?@TypeOf(ptr)	mem.zig:4380	verified	Aligns a given pointer value to a specified alignment factor.
+std.mem.asBytes	fn	fn asBytes(ptr: anytype) AsBytesReturnType(@TypeOf(ptr))	mem.zig:4429	verified	Given a pointer to a single item, returns a slice of the underlying bytes, preserving pointer attributes.
+std.mem.toBytes	fn	fn toBytes(value: anytype) [@sizeOf(@TypeOf(value))]u8	mem.zig:4492	verified	Given any value, returns a copy of its bytes in an array.
+std.mem.bytesAsValue	fn	fn bytesAsValue(comptime T: type, bytes: anytype) BytesAsValueReturnType(T, @TypeOf(bytes))	mem.zig:4516	verified	Given a pointer to an array of bytes, returns a pointer to a value of the specified type backed by those bytes, preserving pointer attributes.
+std.mem.bytesToValue	fn	fn bytesToValue(comptime T: type, bytes: anytype) T	mem.zig:4576	verified	Given a pointer to an array of bytes, returns a value of the specified type backed by a copy of those bytes.
+std.mem.bytesAsSlice	fn	fn bytesAsSlice(comptime T: type, bytes: anytype) BytesAsSliceReturnType(T, @TypeOf(bytes))	mem.zig:4596	verified	Given a slice of bytes, returns a slice of the specified type backed by those bytes, preserving pointer attributes.
+std.mem.sliceAsBytes	fn	fn sliceAsBytes(slice: anytype) SliceAsBytesReturnType(@TypeOf(slice))	mem.zig:4695	verified	Given a slice, returns a slice of the underlying bytes, preserving pointer attributes.
+std.mem.absorbSentinel	fn	fn absorbSentinel(slice: anytype) AbsorbSentinel(@TypeOf(slice))	mem.zig:4792	verified	If the provided slice is not sentinel terminated, do nothing and return that slice.
+std.mem.alignForwardAnyAlign	fn	fn alignForwardAnyAlign(comptime T: type, addr: T, alignment: T) T	mem.zig:4846	verified	Round an address down to the next (or current) aligned address.
+std.mem.alignForward	fn	fn alignForward(comptime T: type, addr: T, alignment: T) T	mem.zig:4856	verified	Round an address up to the next (or current) aligned address.
+std.mem.alignForwardLog2	fn	fn alignForwardLog2(addr: usize, log2_alignment: u8) usize	mem.zig:4864	verified	Rounds an address up to the next alignment boundary using log2 representation.
+std.mem.doNotOptimizeAway	fn	fn doNotOptimizeAway(val: anytype) void	mem.zig:4873	verified	Force an evaluation of the expression; this tries to prevent the compiler from optimizing the computation away even if the result eventually gets discarded.
+std.mem.alignBackwardAnyAlign	fn	fn alignBackwardAnyAlign(comptime T: type, addr: T, alignment: T) T	mem.zig:4970	verified	Round an address down to the previous (or current) aligned address.
+std.mem.alignBackward	fn	fn alignBackward(comptime T: type, addr: T, alignment: T) T	mem.zig:4979	verified	Round an address down to the previous (or current) aligned address.
+std.mem.isValidAlign	fn	fn isValidAlign(alignment: usize) bool	mem.zig:4989	verified	Returns whether `alignment` is a valid alignment, meaning it is a positive power of 2.
+std.mem.isValidAlignGeneric	fn	fn isValidAlignGeneric(comptime T: type, alignment: T) bool	mem.zig:4995	verified	Returns whether `alignment` is a valid alignment, meaning it is a positive power of 2.
+std.mem.isAlignedAnyAlign	fn	fn isAlignedAnyAlign(i: usize, alignment: usize) bool	mem.zig:5002	verified	Returns true if i is aligned to the given alignment.
+std.mem.isAlignedLog2	fn	fn isAlignedLog2(addr: usize, log2_alignment: u8) bool	mem.zig:5012	verified	Returns true if addr is aligned to 2^log2_alignment.
+std.mem.isAligned	fn	fn isAligned(addr: usize, alignment: usize) bool	mem.zig:5018	verified	Given an address and an alignment, return true if the address is a multiple of the alignment The alignment must be a power of 2 and greater than 0.
+std.mem.isAlignedGeneric	fn	fn isAlignedGeneric(comptime T: type, addr: T, alignment: T) bool	mem.zig:5025	verified	Generic version of `isAligned` that works with any integer type.
+std.mem.alignInBytes	fn	fn alignInBytes(bytes: []u8, comptime new_alignment: usize) ?[]align(new_alignment) u8	mem.zig:5061	verified	Returns the largest slice in the given bytes that conforms to the new alignment, or `null` if the given bytes contain no conforming address.
+std.mem.alignInSlice	fn	fn alignInSlice(slice: anytype, comptime new_alignment: usize) ?AlignedSlice(@TypeOf(slice), new_alignment)	mem.zig:5075	verified	Returns the largest sub-slice within the given slice that conforms to the new alignment, or `null` if the given slice contains no conforming address.
+std.mem.PrintError	const	error{NoSpaceLeft}	mem.zig:5244	verified	
+std.mem.print	fn	fn print(buffer: []u8, comptime format: []const u8, args: anytype) PrintError![]u8	mem.zig:5255	verified	Render a formatted string into `buffer`.
+std.mem.printSentinel	fn	fn printSentinel( buffer: []u8, comptime format: []const u8, args: anytype, comptime sentinel: u8, ) PrintError![:sentinel]u8	mem.zig:5272	verified	Like `print` but returned slice has the provided sentinel.

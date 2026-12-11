@@ -1,0 +1,410 @@
+path	kind	signature	source	status	summary
+std.math	ns	math	std.zig:93	verified	
+std.math.e	const	comptime_float	math.zig:10	verified	Euler's number (e)
+std.math.pi	const	comptime_float	math.zig:13	verified	Archimedes' constant (π)
+std.math.phi	const	comptime_float	math.zig:16	verified	Phi or Golden ratio constant (Φ) = (1 + sqrt(5))/2
+std.math.tau	const	comptime_float	math.zig:19	verified	Circle constant (τ)
+std.math.log2e	const	comptime_float	math.zig:22	verified	log2(e)
+std.math.log10e	const	comptime_float	math.zig:25	verified	log10(e)
+std.math.ln2	const	comptime_float	math.zig:28	verified	ln(2)
+std.math.ln10	const	comptime_float	math.zig:31	verified	ln(10)
+std.math.two_sqrtpi	const	comptime_float	math.zig:34	verified	2/sqrt(π)
+std.math.sqrt2	const	comptime_float	math.zig:37	verified	sqrt(2)
+std.math.sqrt1_2	const	comptime_float	math.zig:40	verified	1/sqrt(2)
+std.math.rad_per_deg	const	comptime_float	math.zig:43	verified	pi/180.0
+std.math.deg_per_rad	const	comptime_float	math.zig:46	verified	180.0/pi
+std.math.Sign	enum	math.Sign	math.zig:48	verified	
+std.math.Sign.positive	tag		math.zig:48	compiles here	
+std.math.Sign.negative	tag		math.zig:48	compiles here	
+std.math.FloatRepr	alias	= std.math.float.FloatRepr	math.zig:49	verified	
+std.math.floatExponentBits	alias	= std.math.float.floatExponentBits	math.zig:50	verified	
+std.math.floatMantissaBits	alias	= std.math.float.floatMantissaBits	math.zig:51	verified	
+std.math.floatFractionalBits	alias	= std.math.float.floatFractionalBits	math.zig:52	verified	
+std.math.floatExponentMin	alias	= std.math.float.floatExponentMin	math.zig:53	verified	
+std.math.floatExponentMax	alias	= std.math.float.floatExponentMax	math.zig:54	verified	
+std.math.floatTrueMin	alias	= std.math.float.floatTrueMin	math.zig:55	verified	
+std.math.floatMin	alias	= std.math.float.floatMin	math.zig:56	verified	
+std.math.floatMax	alias	= std.math.float.floatMax	math.zig:57	verified	
+std.math.floatEps	alias	= std.math.float.floatEps	math.zig:58	verified	
+std.math.floatEpsAt	alias	= std.math.float.floatEpsAt	math.zig:59	verified	
+std.math.inf	alias	= std.math.float.inf	math.zig:60	verified	
+std.math.long_double	alias	= std.math.float.long_double	math.zig:61	verified	
+std.math.nan	alias	= std.math.float.nan	math.zig:62	verified	
+std.math.snan	alias	= std.math.float.snan	math.zig:63	verified	
+std.math.approxEqAbs	fn	fn approxEqAbs(comptime T: type, x: T, y: T, tolerance: T) bool	math.zig:77	verified	Performs an approximate comparison of two floating point values `x` and `y`.
+std.math.approxEqRel	fn	fn approxEqRel(comptime T: type, x: T, y: T, tolerance: T) bool	math.zig:105	verified	Performs an approximate comparison of two floating point values `x` and `y`.
+std.math.raiseInvalid	fn	fn raiseInvalid() void	math.zig:180	verified	
+std.math.raiseUnderflow	fn	fn raiseUnderflow() void	math.zig:184	verified	
+std.math.raiseOverflow	fn	fn raiseOverflow() void	math.zig:188	verified	
+std.math.raiseInexact	fn	fn raiseInexact() void	math.zig:192	verified	
+std.math.raiseDivByZero	fn	fn raiseDivByZero() void	math.zig:196	verified	
+std.math.isNan	fn	fn isNan(x: anytype) bool	math/isnan.zig:6	verified	
+std.math.isSignalNan	fn	fn isSignalNan(x: anytype) bool	math/isnan.zig:12	verified	TODO: LLVM is known to miscompile on some architectures to quiet NaN - this is tracked by https://github.com/ziglang/zig/issues/14366
+std.math.frexp	fn	fn frexp(x: anytype) Frexp(@TypeOf(x))	math/frexp.zig:21	verified	Breaks x into a normalized fraction and an integral power of two.
+std.math.Frexp	fn	fn Frexp(comptime T: type) type	math/frexp.zig:7	verified	
+std.math.Frexp()	struct		math/frexp.zig:8	unchecked here	
+std.math.Frexp().significand	field	T	math/frexp.zig:9	unchecked here	
+std.math.Frexp().exponent	field	i32	math/frexp.zig:10	unchecked here	
+std.math.modf	fn	fn modf(x: anytype) Modf(@TypeOf(x))	math/modf.zig:21	verified	Returns the integer and fractional floating-point numbers that sum to x.
+std.math.Modf	fn	fn Modf(comptime T: type) type	math/modf.zig:7	verified	
+std.math.Modf()	struct		math/modf.zig:8	unchecked here	
+std.math.Modf().fpart	field	T	math/modf.zig:9	unchecked here	
+std.math.Modf().ipart	field	T	math/modf.zig:10	unchecked here	
+std.math.copysign	fn	fn copysign(magnitude: anytype, sign: @TypeOf(magnitude)) @TypeOf(magnitude)	math/copysign.zig:6	verified	Returns a value with the magnitude of `magnitude` and the sign of `sign`.
+std.math.isFinite	fn	fn isFinite(x: anytype) bool	math/isfinite.zig:6	verified	Returns whether x is a finite value.
+std.math.isInf	fn	fn isInf(x: anytype) bool	math/isinf.zig:6	verified	Returns whether x is an infinity, ignoring sign.
+std.math.isPositiveInf	fn	fn isPositiveInf(x: anytype) bool	math/isinf.zig:14	verified	Returns whether x is an infinity with a positive sign.
+std.math.isNegativeInf	fn	fn isNegativeInf(x: anytype) bool	math/isinf.zig:19	verified	Returns whether x is an infinity with a negative sign.
+std.math.isPositiveZero	fn	fn isPositiveZero(x: anytype) bool	math/iszero.zig:6	verified	Returns whether x is positive zero.
+std.math.isNegativeZero	fn	fn isNegativeZero(x: anytype) bool	math/iszero.zig:14	verified	Returns whether x is negative zero.
+std.math.isNormal	fn	fn isNormal(x: anytype) bool	math/isnormal.zig:6	verified	Returns whether x is neither zero, subnormal, infinity, or NaN.
+std.math.nextAfter	fn	fn nextAfter(comptime T: type, x: T, y: T) T	math/nextafter.zig:16	verified	Returns the next representable value after `x` in the direction of `y`.
+std.math.signbit	fn	fn signbit(x: anytype) bool	math/signbit.zig:7	verified	Returns whether x is negative or negative 0.
+std.math.scalbn	alias	= std.math.ldexp	math/scalbn.zig:7	verified	Returns a * FLT_RADIX ^ exp.
+std.math.ldexp	fn	fn ldexp(x: anytype, n: i32) @TypeOf(x)	math/ldexp.zig:9	verified	Returns x * 2^n.
+std.math.pow	fn	fn pow(comptime T: type, x: T, y: T) T	math/pow.zig:33	verified	Returns x raised to the power of y (x^y).
+std.math.powi	fn	fn powi(comptime T: type, x: T, y: T) (error{ Overflow, Underflow, }!T)	math/powi.zig:27	verified	Returns the power of x raised by the integer y (x^y).
+std.math.sqrt	fn	fn sqrt(x: anytype) Sqrt(@TypeOf(x))	math/sqrt.zig:15	verified	Returns the square root of x.
+std.math.cbrt	fn	fn cbrt(x: anytype) @TypeOf(x)	math/cbrt.zig:17	verified	Returns the cube root of x.
+std.math.acos	fn	fn acos(x: anytype) @TypeOf(x)	math/acos.zig:24	verified	Returns the arc-cosine of x.
+std.math.asin	fn	fn asin(x: anytype) @TypeOf(x)	math/asin.zig:26	verified	Returns the arc-sin of x.
+std.math.atan	fn	fn atan(x: anytype) @TypeOf(x)	math/atan.zig:25	verified	Returns the arc-tangent of x.
+std.math.atan2	fn	fn atan2(y: anytype, x: anytype) @TypeOf(x, y)	math/atan2.zig:33	verified	Returns the arc-tangent of y/x.
+std.math.hypot	fn	fn hypot(x: anytype, y: anytype) @TypeOf(x, y)	math/hypot.zig:23	verified	Returns sqrt(x * x + y * y), avoiding unnecessary overflow and underflow.
+std.math.expm1	fn	fn expm1(x: anytype) @TypeOf(x)	math/expm1.zig:22	verified	Returns e raised to the power of x, minus 1 (e^x - 1).
+std.math.ilogb	fn	fn ilogb(x: anytype) i32	math/ilogb.zig:20	verified	Returns the binary exponent of x as an integer.
+std.math.log	fn	fn log(comptime T: type, base: T, x: T) T	math/log.zig:12	verified	Returns the logarithm of x for the provided base.
+std.math.log2	fn	fn log2(x: anytype) @TypeOf(x)	math/log2.zig:13	verified	Returns the base-2 logarithm of x.
+std.math.log10	fn	fn log10(x: anytype) @TypeOf(x)	math/log10.zig:11	verified	Returns the base-10 logarithm of x.
+std.math.log10_int	fn	fn log10_int(x: anytype) std.math.Log2Int(@TypeOf(x))	math/log10.zig:41	verified	Return the log base 10 of integer value x, rounding down to the nearest integer.
+std.math.log_int	fn	fn log_int(comptime T: type, base: T, x: T) Log2Int(T)	math/log_int.zig:9	verified	Returns the logarithm of `x` for the provided `base`, rounding down to the nearest integer.
+std.math.log1p	fn	fn log1p(x: anytype) @TypeOf(x)	math/log1p.zig:21	verified	Returns the natural logarithm of 1 + x with greater accuracy when x is near zero.
+std.math.asinh	fn	fn asinh(x: anytype) @TypeOf(x)	math/asinh.zig:19	verified	Returns the hyperbolic arc-sin of x.
+std.math.acosh	fn	fn acosh(x: anytype) @TypeOf(x)	math/acosh.zig:16	verified	Returns the hyperbolic arc-cosine of x.
+std.math.atanh	fn	fn atanh(x: anytype) @TypeOf(x)	math/atanh.zig:19	verified	Returns the hyperbolic arc-tangent of x.
+std.math.sinh	fn	fn sinh(x: anytype) @TypeOf(x)	math/sinh.zig:19	verified	Returns the hyperbolic sine of x.
+std.math.cosh	fn	fn cosh(x: anytype) @TypeOf(x)	math/cosh.zig:19	verified	Returns the hyperbolic cosine of x.
+std.math.tanh	fn	fn tanh(x: anytype) @TypeOf(x)	math/tanh.zig:20	verified	Returns the hyperbolic tangent of x.
+std.math.gcd	fn	fn gcd(a: anytype, b: anytype) @TypeOf(a, b)	math/gcd.zig:6	verified	Returns the greatest common divisor (GCD) of two unsigned integers (`a` and `b`) which are not both zero.
+std.math.lcm	fn	fn lcm(a: anytype, b: anytype) @TypeOf(a, b)	math/lcm.zig:7	verified	Returns the least common multiple (LCM) of two integers (`a` and `b`).
+std.math.gamma	fn	fn gamma(comptime T: type, x: T) T	math/gamma.zig:19	verified	Returns the gamma function of x, gamma(x) = factorial(x - 1) for integer x.
+std.math.lgamma	fn	fn lgamma(comptime T: type, x: T) T	math/gamma.zig:95	verified	Returns the natural logarithm of the absolute value of the gamma function.
+std.math.sin	fn	fn sin(value: anytype) @TypeOf(value)	math.zig:249	verified	Sine trigonometric function on a floating point number.
+std.math.cos	fn	fn cos(value: anytype) @TypeOf(value)	math.zig:256	verified	Cosine trigonometric function on a floating point number.
+std.math.tan	fn	fn tan(value: anytype) @TypeOf(value)	math.zig:263	verified	Tangent trigonometric function on a floating point number.
+std.math.radiansToDegrees	fn	fn radiansToDegrees(ang: anytype) if (@TypeOf(ang) == comptime_int) comptime_float else @TypeOf(ang)	math.zig:268	verified	Converts an angle in radians to degrees.
+std.math.degreesToRadians	fn	fn degreesToRadians(ang: anytype) if (@TypeOf(ang) == comptime_int) comptime_float else @TypeOf(ang)	math.zig:303	verified	Converts an angle in degrees to radians.
+std.math.exp	fn	fn exp(value: anytype) @TypeOf(value)	math.zig:334	verified	Base-e exponential function on a floating point number.
+std.math.exp2	fn	fn exp2(value: anytype) @TypeOf(value)	math.zig:341	verified	Base-2 exponential function on a floating point number.
+std.math.complex	ns	math.complex	math.zig:345	verified	
+std.math.complex.abs	fn	fn abs(z: anytype) @TypeOf(z.re, z.im)	math/complex/abs.zig:8	verified	Returns the absolute value (modulus) of z.
+std.math.complex.acosh	fn	fn acosh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/acosh.zig:8	verified	Returns the hyperbolic arc-cosine of z.
+std.math.complex.acos	fn	fn acos(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/acos.zig:8	verified	Returns the arc-cosine of z.
+std.math.complex.arg	fn	fn arg(z: anytype) @TypeOf(z.re, z.im)	math/complex/arg.zig:8	verified	Returns the angular component (in radians) of z.
+std.math.complex.asinh	fn	fn asinh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/asinh.zig:8	verified	Returns the hyperbolic arc-sine of z.
+std.math.complex.asin	fn	fn asin(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/asin.zig:8	verified	
+std.math.complex.atanh	fn	fn atanh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/atanh.zig:8	verified	Returns the hyperbolic arc-tangent of z.
+std.math.complex.atan	fn	fn atan(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/atan.zig:14	verified	Returns the arc-tangent of z.
+std.math.complex.conj	fn	fn conj(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/conj.zig:8	verified	Returns the complex conjugate of z.
+std.math.complex.cosh	fn	fn cosh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/cosh.zig:16	verified	Returns the hyperbolic arc-cosine of z.
+std.math.complex.cos	fn	fn cos(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/cos.zig:8	verified	Returns the cosine of z.
+std.math.complex.exp	fn	fn exp(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/exp.zig:16	verified	Returns e raised to the power of z (e^z).
+std.math.complex.log	fn	fn log(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/log.zig:8	verified	Returns the natural logarithm of z.
+std.math.complex.pow	fn	fn pow(z: anytype, s: anytype) Complex(@TypeOf(z.re, z.im, s.re, s.im))	math/complex/pow.zig:8	verified	Returns z raised to the complex power of c.
+std.math.complex.proj	fn	fn proj(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/proj.zig:8	verified	Returns the projection of z onto the riemann sphere.
+std.math.complex.sinh	fn	fn sinh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/sinh.zig:16	verified	Returns the hyperbolic sine of z.
+std.math.complex.sin	fn	fn sin(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/sin.zig:8	verified	Returns the sine of z.
+std.math.complex.sqrt	fn	fn sqrt(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/sqrt.zig:15	verified	Returns the square root of z.
+std.math.complex.tanh	fn	fn tanh(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/tanh.zig:14	verified	Returns the hyperbolic tangent of z.
+std.math.complex.tan	fn	fn tan(z: anytype) Complex(@TypeOf(z.re, z.im))	math/complex/tan.zig:8	verified	Returns the tangent of z.
+std.math.complex.Complex	fn	fn Complex(comptime T: type) type	math/complex.zig:27	verified	A complex number consisting of a real an imaginary part.
+std.math.complex.Complex()	struct		math/complex.zig:28	unchecked here	
+std.math.complex.Complex().re	field	T	math/complex.zig:32	unchecked here	Real part.
+std.math.complex.Complex().im	field	T	math/complex.zig:35	unchecked here	Imaginary part.
+std.math.complex.Complex().init	fn	fn init(re: T, im: T) Self	math/complex.zig:38	unchecked here	Create a new Complex number from the given real and imaginary parts.
+std.math.complex.Complex().add	fn	fn add(self: Self, other: Self) Self	math/complex.zig:46	unchecked here	Returns the sum of two complex numbers.
+std.math.complex.Complex().sub	fn	fn sub(self: Self, other: Self) Self	math/complex.zig:54	unchecked here	Returns the subtraction of two complex numbers.
+std.math.complex.Complex().mul	fn	fn mul(self: Self, other: Self) Self	math/complex.zig:62	unchecked here	Returns the product of two complex numbers.
+std.math.complex.Complex().div	fn	fn div(self: Self, other: Self) Self	math/complex.zig:70	unchecked here	Returns the quotient of two complex numbers.
+std.math.complex.Complex().conjugate	fn	fn conjugate(self: Self) Self	math/complex.zig:82	unchecked here	Returns the complex conjugate of a number.
+std.math.complex.Complex().neg	fn	fn neg(self: Self) Self	math/complex.zig:90	unchecked here	Returns the negation of a complex number.
+std.math.complex.Complex().mulbyi	fn	fn mulbyi(self: Self) Self	math/complex.zig:98	unchecked here	Returns the product of complex number and i=sqrt(-1)
+std.math.complex.Complex().reciprocal	fn	fn reciprocal(self: Self) Self	math/complex.zig:106	unchecked here	Returns the reciprocal of a complex number.
+std.math.complex.Complex().magnitude	fn	fn magnitude(self: Self) T	math/complex.zig:115	unchecked here	Returns the magnitude of a complex number.
+std.math.complex.Complex().squaredMagnitude	fn	fn squaredMagnitude(self: Self) T	math/complex.zig:119	unchecked here	
+std.math.Complex	alias	= std.math.complex.Complex	math.zig:346	verified	
+std.math.big	ns	math.big	math.zig:348	verified	
+std.math.big.int	ns	math.big.int	math/big.zig:4	verified	
+std.math.big.int.calcLimbLen	fn	fn calcLimbLen(scalar: anytype) usize	math/big/int.zig:46	verified	Returns the number of limbs needed to store `scalar`, which must be a primitive integer or float value.
+std.math.big.int.calcLog10LimbsBufferLen	fn	fn calcLog10LimbsBufferLen(a_len: usize) usize	math/big/int.zig:67	verified	Same as `calcToStringLimbsBufferLen`, without the useless base check.
+std.math.big.int.calcToStringLimbsBufferLen	fn	fn calcToStringLimbsBufferLen(a_len: usize, base: u8) usize	math/big/int.zig:71	verified	
+std.math.big.int.calcDivLimbsBufferLen	fn	fn calcDivLimbsBufferLen(a_len: usize, b_len: usize) usize	math/big/int.zig:77	verified	
+std.math.big.int.calcMulLimbsBufferLen	fn	fn calcMulLimbsBufferLen(a_len: usize, b_len: usize, aliases: usize) usize	math/big/int.zig:81	verified	
+std.math.big.int.calcMulWrapLimbsBufferLen	fn	fn calcMulWrapLimbsBufferLen(bit_count: usize, a_len: usize, b_len: usize, aliases: usize) usize	math/big/int.zig:85	verified	
+std.math.big.int.calcSetStringLimbsBufferLen	fn	fn calcSetStringLimbsBufferLen(base: u8, string_len: usize) usize	math/big/int.zig:90	verified	
+std.math.big.int.calcSetStringLimbCount	fn	fn calcSetStringLimbCount(base: u8, string_len: usize) usize	math/big/int.zig:96	verified	Assumes `string_len` doesn't account for minus signs if the number is negative.
+std.math.big.int.calcPowLimbsBufferLen	fn	fn calcPowLimbsBufferLen(a_bit_count: usize, y: usize) usize	math/big/int.zig:102	verified	
+std.math.big.int.calcSqrtLimbsBufferLen	fn	fn calcSqrtLimbsBufferLen(a_bit_count: usize) usize	math/big/int.zig:107	verified	
+std.math.big.int.calcNonZeroTwosCompLimbCount	fn	fn calcNonZeroTwosCompLimbCount(bit_count: usize) usize	math/big/int.zig:115	verified	Compute the number of limbs required to store a 2s-complement number of `bit_count` bits.
+std.math.big.int.calcTwosCompLimbCount	fn	fn calcTwosCompLimbCount(bit_count: usize) usize	math/big/int.zig:124	verified	Compute the number of limbs required to store a 2s-complement number of `bit_count` bits.
+std.math.big.int.addMulLimbWithCarry	fn	fn addMulLimbWithCarry(a: Limb, b: Limb, c: Limb, carry: *Limb) Limb	math/big/int.zig:129	verified	a + b * c + *carry, sets carry to the overflow bits
+std.math.big.int.TwosCompIntLimit	enum	math.big.int.TwosCompIntLimit	math/big/int.zig:166	verified	Used to indicate either limit of a 2s-complement integer.
+std.math.big.int.TwosCompIntLimit.min	tag		math/big/int.zig:168	compiles here	
+std.math.big.int.TwosCompIntLimit.max	tag		math/big/int.zig:171	compiles here	
+std.math.big.int.Round	enum	math.big.int.Round	math/big/int.zig:174	verified	
+std.math.big.int.Round.nearest_even	tag		math/big/int.zig:177	compiles here	Round to the nearest representable value, with ties broken by the representation that ends with a 0 bit.
+std.math.big.int.Round.away	tag		math/big/int.zig:179	compiles here	Round away from zero.
+std.math.big.int.Round.trunc	tag		math/big/int.zig:181	compiles here	Round towards zero.
+std.math.big.int.Round.floor	tag		math/big/int.zig:183	compiles here	Round towards negative infinity.
+std.math.big.int.Round.ceil	tag		math/big/int.zig:185	compiles here	Round towards positive infinity.
+std.math.big.int.Exactness	enum	math.big.int.Exactness	math/big/int.zig:188	verified	
+std.math.big.int.Exactness.inexact	tag		math/big/int.zig:188	compiles here	
+std.math.big.int.Exactness.exact	tag		math/big/int.zig:188	compiles here	
+std.math.big.int.Mutable	struct	math.big.int.Mutable	math/big/int.zig:191	verified	A arbitrary-precision big integer, with a fixed set of mutable limbs.
+std.math.big.int.Mutable.limbs	field	[]Limb	math/big/int.zig:200	verified	Raw digits.
+std.math.big.int.Mutable.len	field	usize	math/big/int.zig:201	verified	
+std.math.big.int.Mutable.positive	field	bool	math/big/int.zig:202	verified	
+std.math.big.int.Mutable.toConst	fn	fn toConst(self: Mutable) Const	math/big/int.zig:204	verified	
+std.math.big.int.Mutable.ConvertError	alias	= std.math.big.int.Const.ConvertError	math/big/int.zig:211	verified	
+std.math.big.int.Mutable.toInt	fn	fn toInt(self: Mutable, comptime Int: type) ConvertError!Int	math/big/int.zig:216	verified	Convert `self` to `Int`.
+std.math.big.int.Mutable.toFloat	fn	fn toFloat(self: Mutable, comptime Float: type, round: Round) struct { Float, Exactness }	math/big/int.zig:221	verified	Convert `self` to `Float`.
+std.math.big.int.Mutable.eqlZero	fn	fn eqlZero(self: Mutable) bool	math/big/int.zig:226	verified	Returns true if `a == 0`.
+std.math.big.int.Mutable.toManaged	fn	fn toManaged(self: Mutable, allocator: Allocator) Managed	math/big/int.zig:232	verified	Asserts that the allocator owns the limbs memory.
+std.math.big.int.Mutable.init	fn	fn init(limbs_buffer: []Limb, value: anytype) Mutable	math/big/int.zig:246	verified	`value` is a primitive integer type.
+std.math.big.int.Mutable.copy	fn	fn copy(self: *Mutable, other: Const) void	math/big/int.zig:259	verified	Copies the value of a Const to an existing Mutable so that they both have the same value.
+std.math.big.int.Mutable.swap	fn	fn swap(self: *Mutable, other: *Mutable) void	math/big/int.zig:271	verified	Efficiently swap an Mutable with another.
+std.math.big.int.Mutable.dump	fn	fn dump(self: Mutable) void	math/big/int.zig:275	verified	
+std.math.big.int.Mutable.clone	fn	fn clone(other: Mutable, limbs: []Limb) Mutable	math/big/int.zig:285	verified	Clones an Mutable and returns a new Mutable with the same value.
+std.math.big.int.Mutable.negate	fn	fn negate(self: *Mutable) void	math/big/int.zig:294	verified	
+std.math.big.int.Mutable.abs	fn	fn abs(self: *Mutable) void	math/big/int.zig:299	verified	Modify to become the absolute value
+std.math.big.int.Mutable.set	fn	fn set(self: *Mutable, value: anytype) void	math/big/int.zig:307	verified	Sets the Mutable to value.
+std.math.big.int.Mutable.setString	fn	fn setString( self: *Mutable, base: u8, value: []const u8, ) error{InvalidCharacter}!void	math/big/int.zig:363	verified	Set self from the string representation `value`.
+std.math.big.int.Mutable.setTwosCompIntLimit	fn	fn setTwosCompIntLimit( r: *Mutable, limit: TwosCompIntLimit, signedness: Signedness, bit_count: usize, ) void	math/big/int.zig:423	verified	Set self to either bound of a 2s-complement integer.
+std.math.big.int.Mutable.setFloat	fn	fn setFloat(self: *Mutable, value: anytype, round: Round) Exactness	math/big/int.zig:488	verified	Sets the Mutable to a float value rounded according to `round`.
+std.math.big.int.Mutable.addScalar	fn	fn addScalar(r: *Mutable, a: Const, scalar: anytype) void	math/big/int.zig:552	verified	r = a + scalar r and a may be aliases.
+std.math.big.int.Mutable.add	fn	fn add(r: *Mutable, a: Const, b: Const) void	math/big/int.zig:609	verified	r = a + b r, a and b may be aliases.
+std.math.big.int.Mutable.addWrap	fn	fn addWrap(r: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize) bool	math/big/int.zig:626	verified	r = a + b with 2s-complement wrapping semantics.
+std.math.big.int.Mutable.addSat	fn	fn addSat(r: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:670	verified	r = a + b with 2s-complement saturating semantics.
+std.math.big.int.Mutable.sub	fn	fn sub(r: *Mutable, a: Const, b: Const) void	math/big/int.zig:763	verified	r = a - b r, a and b may be aliases.
+std.math.big.int.Mutable.subWrap	fn	fn subWrap(r: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize) bool	math/big/int.zig:772	verified	r = a - b with 2s-complement wrapping semantics.
+std.math.big.int.Mutable.subSat	fn	fn subSat(r: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:781	verified	r = a - b with 2s-complement saturating semantics.
+std.math.big.int.Mutable.mul	fn	fn mul(rma: *Mutable, a: Const, b: Const, limbs_buffer: []Limb, allocator: ?Allocator) void	math/big/int.zig:794	verified	rma = a * b `rma` may alias with `a` or `b`.
+std.math.big.int.Mutable.mulNoAlias	fn	fn mulNoAlias(rma: *Mutable, a: Const, b: Const, allocator: ?Allocator) void	math/big/int.zig:824	verified	rma = a * b `rma` may not alias with `a` or `b`.
+std.math.big.int.Mutable.mulWrap	fn	fn mulWrap( rma: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize, limbs_buffer: []Limb, allocator: ?Allocator, ) void	math/big/int.zig:854	verified	rma = a * b with 2s-complement wrapping semantics.
+std.math.big.int.Mutable.mulWrapNoAlias	fn	fn mulWrapNoAlias( rma: *Mutable, a: Const, b: Const, signedness: Signedness, bit_count: usize, allocator: ?Allocator, ) void	math/big/int.zig:895	verified	rma = a * b with 2s-complement wrapping semantics.
+std.math.big.int.Mutable.bitReverse	fn	fn bitReverse(r: *Mutable, a: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:925	verified	r = @bitReverse(a) with 2s-complement semantics.
+std.math.big.int.Mutable.byteSwap	fn	fn byteSwap(r: *Mutable, a: Const, signedness: Signedness, byte_count: usize) void	math/big/int.zig:992	verified	r = @byteSwap(a) with 2s-complement semantics.
+std.math.big.int.Mutable.popCount	fn	fn popCount(r: *Mutable, a: Const, bit_count: usize) void	math/big/int.zig:1060	verified	r = @popCount(a) with 2s-complement semantics.
+std.math.big.int.Mutable.sqrNoAlias	fn	fn sqrNoAlias(rma: *Mutable, a: Const, opt_allocator: ?Allocator) void	math/big/int.zig:1085	verified	rma = a * a `rma` may not alias with `a`.
+std.math.big.int.Mutable.divFloor	fn	fn divFloor( q: *Mutable, r: *Mutable, a: Const, b: Const, limbs_buffer: []Limb, ) void	math/big/int.zig:1107	verified	q = a / b (rem r) a / b are floored (rounded towards 0).
+std.math.big.int.Mutable.divCeil	fn	fn divCeil( q: *Mutable, r: *Mutable, a: Const, b: Const, limbs_buffer: []Limb, ) void	math/big/int.zig:1234	verified	q = a / b (rem r) a / b are ceiled (rounded towards +inf).
+std.math.big.int.Mutable.divTrunc	fn	fn divTrunc( q: *Mutable, r: *Mutable, a: Const, b: Const, limbs_buffer: []Limb, ) void	math/big/int.zig:1290	verified	q = a / b (rem r) a / b are truncated (rounded towards -inf).
+std.math.big.int.Mutable.shiftLeft	fn	fn shiftLeft(r: *Mutable, a: Const, shift: usize) void	math/big/int.zig:1310	verified	r = a << shift, in other words, r = a * 2^shift r and a may alias.
+std.math.big.int.Mutable.shiftLeftSat	fn	fn shiftLeftSat(r: *Mutable, a: Const, shift: usize, signedness: Signedness, bit_count: usize) void	math/big/int.zig:1322	verified	r = a <<| shift with 2s-complement saturating semantics.
+std.math.big.int.Mutable.shiftRight	fn	fn shiftRight(r: *Mutable, a: Const, shift: usize) void	math/big/int.zig:1390	verified	r = a >> shift r and a may alias.
+std.math.big.int.Mutable.bitNotWrap	fn	fn bitNotWrap(r: *Mutable, a: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:1430	verified	r = ~a under 2s complement wrapping semantics.
+std.math.big.int.Mutable.bitOr	fn	fn bitOr(r: *Mutable, a: Const, b: Const) void	math/big/int.zig:1442	verified	r = a | b under 2s complement semantics.
+std.math.big.int.Mutable.bitAnd	fn	fn bitAnd(r: *Mutable, a: Const, b: Const) void	math/big/int.zig:1469	verified	r = a & b under 2s complement semantics.
+std.math.big.int.Mutable.bitXor	fn	fn bitXor(r: *Mutable, a: Const, b: Const) void	math/big/int.zig:1494	verified	r = a ^ b under 2s complement semantics.
+std.math.big.int.Mutable.gcd	fn	fn gcd(rma: *Mutable, x: Const, y: Const, limbs_buffer: *std.array_list.Managed(Limb)) !void	math/big/int.zig:1520	verified	rma may alias x or y.
+std.math.big.int.Mutable.pow	fn	fn pow(r: *Mutable, a: Const, b: u32, limbs_buffer: []Limb) void	math/big/int.zig:1546	verified	q = a ^ b r may not alias a.
+std.math.big.int.Mutable.sqrt	fn	fn sqrt( r: *Mutable, a: Const, limbs_buffer: []Limb, ) void	math/big/int.zig:1592	verified	r = ⌊√a⌋ r may alias a.
+std.math.big.int.Mutable.gcdNoAlias	fn	fn gcdNoAlias(rma: *Mutable, x: Const, y: Const, limbs_buffer: *std.array_list.Managed(Limb)) !void	math/big/int.zig:1646	verified	rma may not alias x or y.
+std.math.big.int.Mutable.truncate	fn	fn truncate(r: *Mutable, a: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:1969	verified	Truncate an integer to a number of bits, following 2s-complement semantics.
+std.math.big.int.Mutable.saturate	fn	fn saturate(r: *Mutable, a: Const, signedness: Signedness, bit_count: usize) void	math/big/int.zig:2026	verified	Saturate an integer to a number of bits, following 2s-complement semantics.
+std.math.big.int.Mutable.readTwosComplement	fn	fn readTwosComplement( x: *Mutable, buffer: []const u8, bit_count: usize, endian: Endian, signedness: Signedness, ) void	math/big/int.zig:2038	verified	Read the value of `x` from `buffer`.
+std.math.big.int.Mutable.readPackedTwosComplement	fn	fn readPackedTwosComplement( x: *Mutable, buffer: []const u8, bit_offset: usize, bit_count: usize, endian: Endian, signedness: Signedness, ) void	math/big/int.zig:2054	verified	Read the value of `x` from a packed memory `buffer`.
+std.math.big.int.Mutable.normalize	fn	fn normalize(r: *Mutable, length: usize) void	math/big/int.zig:2133	verified	Normalize a possible sequence of leading zeros.
+std.math.big.int.Mutable.format	fn	fn format(self: Mutable, w: *std.Io.Writer) std.Io.Writer.Error!void	math/big/int.zig:2137	verified	
+std.math.big.int.Mutable.formatNumber	fn	fn formatNumber(self: Mutable, w: *std.Io.Writer, n: std.fmt.Number) std.Io.Writer.Error!void	math/big/int.zig:2145	verified	If the absolute value of integer is greater than or equal to `pow(2, 64 * @sizeOf(usize) * 8)`, this function will fail to print the string, printing "(BigInt)" instead of a number.
+std.math.big.int.Const	struct	math.big.int.Const	math/big/int.zig:2151	verified	A arbitrary-precision big integer, with a fixed set of immutable limbs.
+std.math.big.int.Const.limbs	field	[]const Limb	math/big/int.zig:2159	verified	Raw digits.
+std.math.big.int.Const.positive	field	bool	math/big/int.zig:2160	verified	
+std.math.big.int.Const.toManaged	fn	fn toManaged(self: Const, allocator: Allocator) Allocator.Error!Managed	math/big/int.zig:2163	verified	The result is an independent resource which is managed by the caller.
+std.math.big.int.Const.toMutable	fn	fn toMutable(self: Const, limbs: []Limb) Mutable	math/big/int.zig:2177	verified	Asserts `limbs` is big enough to store the value.
+std.math.big.int.Const.dump	fn	fn dump(self: Const) void	math/big/int.zig:2186	verified	
+std.math.big.int.Const.abs	fn	fn abs(self: Const) Const	math/big/int.zig:2193	verified	
+std.math.big.int.Const.negate	fn	fn negate(self: Const) Const	math/big/int.zig:2200	verified	
+std.math.big.int.Const.isOdd	fn	fn isOdd(self: Const) bool	math/big/int.zig:2207	verified	
+std.math.big.int.Const.isEven	fn	fn isEven(self: Const) bool	math/big/int.zig:2211	verified	
+std.math.big.int.Const.bitCountAbs	fn	fn bitCountAbs(self: Const) usize	math/big/int.zig:2216	verified	Returns the number of bits required to represent the absolute value of an integer.
+std.math.big.int.Const.bitCountTwosComp	fn	fn bitCountTwosComp(self: Const) usize	math/big/int.zig:2228	verified	Returns the number of bits required to represent the integer in twos-complement form.
+std.math.big.int.Const.bitCountTwosCompForSignedness	fn	fn bitCountTwosCompForSignedness(self: Const, signedness: std.builtin.Signedness) usize	math/big/int.zig:2252	verified	Returns the number of bits required to represent the integer in twos-complement form with the given signedness.
+std.math.big.int.Const.popCount	fn	fn popCount(self: Const, bit_count: usize) usize	math/big/int.zig:2266	verified	@popCount with two's complement semantics.
+std.math.big.int.Const.fitsInTwosComp	fn	fn fitsInTwosComp(self: Const, signedness: Signedness, bit_count: usize) bool	math/big/int.zig:2304	verified	
+std.math.big.int.Const.fits	fn	fn fits(self: Const, comptime T: type) bool	math/big/int.zig:2315	verified	Returns whether self can fit into an integer of the requested type.
+std.math.big.int.Const.sizeInBaseUpperBound	fn	fn sizeInBaseUpperBound(self: Const, base: usize) usize	math/big/int.zig:2324	verified	Returns the approximate size of the integer in the given base.
+std.math.big.int.Const.ConvertError	const	error{NegativeIntoUnsigned,TargetTooSmall}	math/big/int.zig:2329	verified	
+std.math.big.int.Const.toInt	fn	fn toInt(self: Const, comptime Int: type) ConvertError!Int	math/big/int.zig:2337	verified	Convert `self` to `Int`.
+std.math.big.int.Const.toFloat	fn	fn toFloat(self: Const, comptime Float: type, round: Round) struct { Float, Exactness }	math/big/int.zig:2380	verified	Convert self to `Float`.
+std.math.big.int.Const.format	fn	fn format(self: Const, w: *std.Io.Writer) std.Io.Writer.Error!void	math/big/int.zig:2434	verified	
+std.math.big.int.Const.formatNumber	fn	fn formatNumber(self: Const, w: *std.Io.Writer, number: std.fmt.Number) std.Io.Writer.Error!void	math/big/int.zig:2442	verified	If the absolute value of integer is greater than or equal to `pow(2, 64 * @sizeOf(usize) * 8)`, this function will fail to print the string, printing "(BigInt)" instead of a number.
+std.math.big.int.Const.toStringAlloc	fn	fn toStringAlloc(self: Const, allocator: Allocator, base: u8, case: std.fmt.Case) Allocator.Error![]u8	math/big/int.zig:2463	verified	Converts self to a string in the requested base.
+std.math.big.int.Const.toString	fn	fn toString(self: Const, string: []u8, base: u8, case: std.fmt.Case, limbs_buffer: []Limb) usize	math/big/int.zig:2488	verified	Converts self to a string in the requested base.
+std.math.big.int.Const.writeTwosComplement	fn	fn writeTwosComplement(x: Const, buffer: []u8, endian: Endian) void	math/big/int.zig:2590	verified	Write the value of `x` into `buffer` Asserts that `buffer` is large enough to store the value.
+std.math.big.int.Const.writePackedTwosComplement	fn	fn writePackedTwosComplement(x: Const, buffer: []u8, bit_offset: usize, bit_count: usize, endian: Endian) void	math/big/int.zig:2600	verified	Write the value of `x` to a packed memory `buffer`.
+std.math.big.int.Const.orderAbs	fn	fn orderAbs(a: Const, b: Const) math.Order	math/big/int.zig:2636	verified	Returns `math.Order.lt`, `math.Order.eq`, `math.Order.gt` if `|a| < |b|`, `|a| == |b|`, or `|a| > |b|` respectively.
+std.math.big.int.Const.order	fn	fn order(a: Const, b: Const) math.Order	math/big/int.zig:2661	verified	Returns `math.Order.lt`, `math.Order.eq`, `math.Order.gt` if `a < b`, `a == b` or `a > b` respectively.
+std.math.big.int.Const.orderAgainstScalar	fn	fn orderAgainstScalar(lhs: Const, scalar: anytype) math.Order	math/big/int.zig:2679	verified	Same as `order` but the right-hand operand is a primitive integer.
+std.math.big.int.Const.eqlZero	fn	fn eqlZero(a: Const) bool	math/big/int.zig:2697	verified	Returns true if `a == 0`.
+std.math.big.int.Const.eqlAbs	fn	fn eqlAbs(a: Const, b: Const) bool	math/big/int.zig:2704	verified	Returns true if `|a| == |b|`.
+std.math.big.int.Const.eql	fn	fn eql(a: Const, b: Const) bool	math/big/int.zig:2709	verified	Returns true if `a == b`.
+std.math.big.int.Const.clz	fn	fn clz(a: Const, bits: Limb) Limb	math/big/int.zig:2714	verified	Returns the number of leading zeros in twos-complement form.
+std.math.big.int.Const.ctz	fn	fn ctz(a: Const, bits: Limb) Limb	math/big/int.zig:2731	verified	Returns the number of trailing zeros in twos-complement form.
+std.math.big.int.Const.log2	fn	fn log2(a: Const) Limb	math/big/int.zig:2745	verified	Calculate the base 2 logarithm, rounded down.
+std.math.big.int.Const.log10Alloc	fn	fn log10Alloc(a: Const, allocator: Allocator) Allocator.Error!Limb	math/big/int.zig:2754	verified	Calculate the base 10 logarithm, rounded down.
+std.math.big.int.Const.log10	fn	fn log10(a: Const, limbs_buffer: []Limb) Limb	math/big/int.zig:2764	verified	Calculate the base 10 logarithm, rounded down.
+std.math.big.int.Managed	struct	math.big.int.Managed	math/big/int.zig:2803	verified	An arbitrary-precision big integer along with an allocator which manages the memory.
+std.math.big.int.Managed.sign_bit	const	usize	math/big/int.zig:2804	verified	
+std.math.big.int.Managed.default_capacity	const	4	math/big/int.zig:2807	verified	Default number of limbs to allocate on creation of a `Managed`.
+std.math.big.int.Managed.allocator	field	Allocator	math/big/int.zig:2810	verified	Allocator used by the Managed when requesting memory.
+std.math.big.int.Managed.limbs	field	[]Limb	math/big/int.zig:2819	verified	Raw digits.
+std.math.big.int.Managed.metadata	field	usize	math/big/int.zig:2823	verified	High bit is the sign bit.
+std.math.big.int.Managed.init	fn	fn init(allocator: Allocator) !Managed	math/big/int.zig:2827	verified	Creates a new `Managed`.
+std.math.big.int.Managed.toMutable	fn	fn toMutable(self: Managed) Mutable	math/big/int.zig:2831	verified	
+std.math.big.int.Managed.toConst	fn	fn toConst(self: Managed) Const	math/big/int.zig:2839	verified	
+std.math.big.int.Managed.initSet	fn	fn initSet(allocator: Allocator, value: anytype) !Managed	math/big/int.zig:2849	verified	Creates a new `Managed` with value `value`.
+std.math.big.int.Managed.initCapacity	fn	fn initCapacity(allocator: Allocator, capacity: usize) !Managed	math/big/int.zig:2859	verified	Creates a new Managed with a specific capacity.
+std.math.big.int.Managed.len	fn	fn len(self: Managed) usize	math/big/int.zig:2872	verified	Returns the number of limbs currently in use.
+std.math.big.int.Managed.isPositive	fn	fn isPositive(self: Managed) bool	math/big/int.zig:2877	verified	Returns whether an Managed is positive.
+std.math.big.int.Managed.setSign	fn	fn setSign(self: *Managed, positive: bool) void	math/big/int.zig:2882	verified	Sets the sign of an Managed.
+std.math.big.int.Managed.setLen	fn	fn setLen(self: *Managed, new_len: usize) void	math/big/int.zig:2893	verified	Sets the length of an Managed.
+std.math.big.int.Managed.setMetadata	fn	fn setMetadata(self: *Managed, positive: bool, length: usize) void	math/big/int.zig:2898	verified	
+std.math.big.int.Managed.ensureCapacity	fn	fn ensureCapacity(self: *Managed, capacity: usize) !void	math/big/int.zig:2905	verified	Ensures an Managed has enough space allocated for capacity limbs.
+std.math.big.int.Managed.deinit	fn	fn deinit(self: *Managed) void	math/big/int.zig:2913	verified	Frees all associated memory.
+std.math.big.int.Managed.clone	fn	fn clone(other: Managed) !Managed	math/big/int.zig:2921	verified	Returns a `Managed` with the same value.
+std.math.big.int.Managed.cloneWithDifferentAllocator	fn	fn cloneWithDifferentAllocator(other: Managed, allocator: Allocator) !Managed	math/big/int.zig:2925	verified	
+std.math.big.int.Managed.copy	fn	fn copy(self: *Managed, other: Const) !void	math/big/int.zig:2939	verified	Copies the value of the integer to an existing `Managed` so that they both have the same value.
+std.math.big.int.Managed.swap	fn	fn swap(self: *Managed, other: *Managed) void	math/big/int.zig:2949	verified	Efficiently swap a `Managed` with another.
+std.math.big.int.Managed.dump	fn	fn dump(self: Managed) void	math/big/int.zig:2954	verified	Debugging tool: prints the state to stderr.
+std.math.big.int.Managed.negate	fn	fn negate(self: *Managed) void	math/big/int.zig:2962	verified	Negate the sign.
+std.math.big.int.Managed.abs	fn	fn abs(self: *Managed) void	math/big/int.zig:2967	verified	Make positive.
+std.math.big.int.Managed.isOdd	fn	fn isOdd(self: Managed) bool	math/big/int.zig:2971	verified	
+std.math.big.int.Managed.isEven	fn	fn isEven(self: Managed) bool	math/big/int.zig:2975	verified	
+std.math.big.int.Managed.bitCountAbs	fn	fn bitCountAbs(self: Managed) usize	math/big/int.zig:2980	verified	Returns the number of bits required to represent the absolute value of an integer.
+std.math.big.int.Managed.bitCountTwosComp	fn	fn bitCountTwosComp(self: Managed) usize	math/big/int.zig:2992	verified	Returns the number of bits required to represent the integer in twos-complement form.
+std.math.big.int.Managed.fitsInTwosComp	fn	fn fitsInTwosComp(self: Managed, signedness: Signedness, bit_count: usize) bool	math/big/int.zig:2996	verified	
+std.math.big.int.Managed.fits	fn	fn fits(self: Managed, comptime T: type) bool	math/big/int.zig:3001	verified	Returns whether self can fit into an integer of the requested type.
+std.math.big.int.Managed.sizeInBaseUpperBound	fn	fn sizeInBaseUpperBound(self: Managed, base: usize) usize	math/big/int.zig:3008	verified	Returns the approximate size of the integer in the given base.
+std.math.big.int.Managed.set	fn	fn set(self: *Managed, value: anytype) Allocator.Error!void	math/big/int.zig:3013	verified	Sets an Managed to value.
+std.math.big.int.Managed.ConvertError	alias	= std.math.big.int.Const.ConvertError	math/big/int.zig:3020	verified	
+std.math.big.int.Managed.toInt	fn	fn toInt(self: Managed, comptime Int: type) ConvertError!Int	math/big/int.zig:3025	verified	Convert `self` to `Int`.
+std.math.big.int.Managed.toFloat	fn	fn toFloat(self: Managed, comptime Float: type, round: Round) struct { Float, Exactness }	math/big/int.zig:3030	verified	Convert `self` to `Float`.
+std.math.big.int.Managed.setString	fn	fn setString(self: *Managed, base: u8, value: []const u8) !void	math/big/int.zig:3044	verified	Set self from the string representation `value`.
+std.math.big.int.Managed.setTwosCompIntLimit	fn	fn setTwosCompIntLimit( r: *Managed, limit: TwosCompIntLimit, signedness: Signedness, bit_count: usize, ) !void	math/big/int.zig:3055	verified	Set self to either bound of a 2s-complement integer.
+std.math.big.int.Managed.toString	fn	fn toString(self: Managed, allocator: Allocator, base: u8, case: std.fmt.Case) ![]u8	math/big/int.zig:3069	verified	Converts self to a string in the requested base.
+std.math.big.int.Managed.format	fn	fn format(self: Managed, w: *std.Io.Writer) std.Io.Writer.Error!void	math/big/int.zig:3075	verified	To allow `std.fmt.format` to work with `Managed`.
+std.math.big.int.Managed.formatNumber	fn	fn formatNumber(self: Managed, w: *std.Io.Writer, n: std.fmt.Number) std.Io.Writer.Error!void	math/big/int.zig:3083	verified	If the absolute value of integer is greater than or equal to `pow(2, 64 * @sizeOf(usize) * 8)`, this function will fail to print the string, printing "(BigInt)" instead of a number.
+std.math.big.int.Managed.orderAbs	fn	fn orderAbs(a: Managed, b: Managed) math.Order	math/big/int.zig:3089	verified	Returns math.Order.lt, math.Order.eq, math.Order.gt if |a| < |b|, |a| == |b| or |a| > |b| respectively.
+std.math.big.int.Managed.order	fn	fn order(a: Managed, b: Managed) math.Order	math/big/int.zig:3095	verified	Returns math.Order.lt, math.Order.eq, math.Order.gt if a < b, a == b or a > b respectively.
+std.math.big.int.Managed.eqlZero	fn	fn eqlZero(a: Managed) bool	math/big/int.zig:3100	verified	Returns true if a == 0.
+std.math.big.int.Managed.eqlAbs	fn	fn eqlAbs(a: Managed, b: Managed) bool	math/big/int.zig:3105	verified	Returns true if |a| == |b|.
+std.math.big.int.Managed.eql	fn	fn eql(a: Managed, b: Managed) bool	math/big/int.zig:3110	verified	Returns true if a == b.
+std.math.big.int.Managed.normalize	fn	fn normalize(r: *Managed, length: usize) void	math/big/int.zig:3119	verified	Normalize a possible sequence of leading zeros.
+std.math.big.int.Managed.addScalar	fn	fn addScalar(r: *Managed, a: *const Managed, scalar: anytype) Allocator.Error!void	math/big/int.zig:3139	verified	r = a + scalar r and a may be aliases.
+std.math.big.int.Managed.add	fn	fn add(r: *Managed, a: *const Managed, b: *const Managed) Allocator.Error!void	math/big/int.zig:3153	verified	r = a + b r, a and b may be aliases.
+std.math.big.int.Managed.addWrap	fn	fn addWrap( r: *Managed, a: *const Managed, b: *const Managed, signedness: Signedness, bit_count: usize, ) Allocator.Error!bool	math/big/int.zig:3167	verified	r = a + b with 2s-complement wrapping semantics.
+std.math.big.int.Managed.addSat	fn	fn addSat(r: *Managed, a: *const Managed, b: *const Managed, signedness: Signedness, bit_count: usize) Allocator.Error!void	math/big/int.zig:3188	verified	r = a + b with 2s-complement saturating semantics.
+std.math.big.int.Managed.sub	fn	fn sub(r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3202	verified	r = a - b r, a and b may be aliases.
+std.math.big.int.Managed.subWrap	fn	fn subWrap( r: *Managed, a: *const Managed, b: *const Managed, signedness: Signedness, bit_count: usize, ) Allocator.Error!bool	math/big/int.zig:3216	verified	r = a - b with 2s-complement wrapping semantics.
+std.math.big.int.Managed.subSat	fn	fn subSat( r: *Managed, a: *const Managed, b: *const Managed, signedness: Signedness, bit_count: usize, ) Allocator.Error!void	math/big/int.zig:3237	verified	r = a - b with 2s-complement saturating semantics.
+std.math.big.int.Managed.mul	fn	fn mul(rma: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3259	verified	rma = a * b rma, a and b may be aliases.
+std.math.big.int.Managed.mulWrap	fn	fn mulWrap( rma: *Managed, a: *const Managed, b: *const Managed, signedness: Signedness, bit_count: usize, ) !void	math/big/int.zig:3287	verified	rma = a * b with 2s-complement wrapping semantics.
+std.math.big.int.Managed.ensureTwosCompCapacity	fn	fn ensureTwosCompCapacity(r: *Managed, bit_count: usize) !void	math/big/int.zig:3314	verified	
+std.math.big.int.Managed.ensureAddScalarCapacity	fn	fn ensureAddScalarCapacity(r: *Managed, a: *const Managed, scalar: anytype) !void	math/big/int.zig:3340	verified	Use this function before doing `addScalar` if some of your parameters alias each other
+std.math.big.int.Managed.ensureAddCapacity	fn	fn ensureAddCapacity(r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3345	verified	Use this function before doing `add` if some of your parameters alias each other
+std.math.big.int.Managed.ensureMulCapacity	fn	fn ensureMulCapacity(rma: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3350	verified	Use this function before doing `mul` if some of your parameters alias each other
+std.math.big.int.Managed.divFloor	fn	fn divFloor(q: *Managed, r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3359	verified	q = a / b (rem r) a / b are floored (rounded towards 0).
+std.math.big.int.Managed.divCeil	fn	fn divCeil(q: *Managed, r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3378	verified	q = a / b (rem r) a / b are ceiled (rounded towards positive infinity).
+std.math.big.int.Managed.divTrunc	fn	fn divTrunc(q: *Managed, r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3397	verified	q = a / b (rem r) a / b are truncated (rounded towards -inf).
+std.math.big.int.Managed.shiftLeft	fn	fn shiftLeft(r: *Managed, a: *const Managed, shift: usize) !void	math/big/int.zig:3413	verified	r = a << shift, in other words, r = a * 2^shift r and a may alias.
+std.math.big.int.Managed.shiftLeftSat	fn	fn shiftLeftSat(r: *Managed, a: *const Managed, shift: usize, signedness: Signedness, bit_count: usize) !void	math/big/int.zig:3424	verified	r = a <<| shift with 2s-complement saturating semantics.
+std.math.big.int.Managed.shiftRight	fn	fn shiftRight(r: *Managed, a: *const Managed, shift: usize) !void	math/big/int.zig:3435	verified	r = a >> shift r and a may alias.
+std.math.big.int.Managed.bitNotWrap	fn	fn bitNotWrap(r: *Managed, a: *const Managed, signedness: Signedness, bit_count: usize) !void	math/big/int.zig:3459	verified	r = ~a under 2s-complement wrapping semantics.
+std.math.big.int.Managed.bitOr	fn	fn bitOr(r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3471	verified	r = a | b a and b are zero-extended to the longer of a or b.
+std.math.big.int.Managed.bitAnd	fn	fn bitAnd(r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3481	verified	r = a & b
+std.math.big.int.Managed.bitXor	fn	fn bitXor(r: *Managed, a: *const Managed, b: *const Managed) !void	math/big/int.zig:3494	verified	r = a ^ b
+std.math.big.int.Managed.gcd	fn	fn gcd(rma: *Managed, x: *const Managed, y: *const Managed) !void	math/big/int.zig:3508	verified	rma may alias x or y.
+std.math.big.int.Managed.sqr	fn	fn sqr(rma: *Managed, a: *const Managed) !void	math/big/int.zig:3520	verified	r = a * a
+std.math.big.int.Managed.pow	fn	fn pow(rma: *Managed, a: *const Managed, b: u32) !void	math/big/int.zig:3542	verified	
+std.math.big.int.Managed.sqrt	fn	fn sqrt(rma: *Managed, a: *const Managed) !void	math/big/int.zig:3568	verified	r = ⌊√a⌋
+std.math.big.int.Managed.truncate	fn	fn truncate(r: *Managed, a: *const Managed, signedness: Signedness, bit_count: usize) !void	math/big/int.zig:3594	verified	r = truncate(Int(signedness, bit_count), a)
+std.math.big.int.Managed.saturate	fn	fn saturate(r: *Managed, a: *const Managed, signedness: Signedness, bit_count: usize) !void	math/big/int.zig:3604	verified	r = saturate(Int(signedness, bit_count), a)
+std.math.big.int.Managed.popCount	fn	fn popCount(r: *Managed, a: *const Managed, bit_count: usize) !void	math/big/int.zig:3615	verified	r = @popCount(a) with 2s-complement semantics.
+std.math.big.int.llcmp	fn	fn llcmp(a: []const Limb, b: []const Limb) i8	math/big/int.zig:3875	verified	Returns -1, 0, 1 if |a| < |b|, |a| == |b| or |a| > |b| respectively for limbs.
+std.math.big.Limb	alias	= usize	math/big.zig:5	verified	
+std.math.big.SignedLimb	const	i64	math/big.zig:7	verified	
+std.math.big.DoubleLimb	const	u128	math/big.zig:8	verified	
+std.math.big.HalfLimb	const	u32	math/big.zig:9	verified	
+std.math.big.SignedDoubleLimb	const	i128	math/big.zig:10	verified	
+std.math.big.Log2Limb	const	u6	math/big.zig:11	verified	
+std.math.Min	fn	fn Min(comptime A: type, comptime B: type) type	math.zig:415	verified	Given two types, returns the smallest one which is capable of holding the full range of the minimum value.
+std.math.wrap	fn	fn wrap(x: anytype, r: anytype) @TypeOf(x)	math.zig:443	verified	Odd sawtooth function ``` | / | / / / |/ / --/----/----/-- / /| / / / | / | ``` Limit x to the half-open interval [-r, r).
+std.math.clamp	fn	fn clamp(val: anytype, lower: anytype, upper: anytype) @TypeOf(val, lower, upper)	math.zig:526	verified	Odd ramp function ``` | _____ | / |/ -------/------- /| _____/ | | ``` Limit val to the inclusive range [lower, upper].
+std.math.mul	fn	fn mul(comptime T: type, a: T, b: T) (error{Overflow}!T)	math.zig:560	verified	Returns the product of a and b.
+std.math.add	fn	fn add(comptime T: type, a: T, b: T) (error{Overflow}!T)	math.zig:568	verified	Returns the sum of a and b.
+std.math.sub	fn	fn sub(comptime T: type, a: T, b: T) (error{Overflow}!T)	math.zig:576	verified	Returns a - b, or an error on overflow.
+std.math.negate	fn	fn negate(x: anytype) !@TypeOf(x)	math.zig:583	verified	
+std.math.shlExact	fn	fn shlExact(comptime T: type, a: T, shift_amt: Log2Int(T)) !T	math.zig:589	verified	Shifts a left by shift_amt.
+std.math.shl	fn	fn shl(comptime T: type, a: T, shift_amt: anytype) T	math.zig:598	verified	Shifts left.
+std.math.shr	fn	fn shr(comptime T: type, a: T, shift_amt: anytype) T	math.zig:647	verified	Shifts right.
+std.math.rotr	fn	fn rotr(comptime T: type, x: T, r: anytype) T	math.zig:696	verified	Rotates right.
+std.math.rotl	fn	fn rotl(comptime T: type, x: T, r: anytype) T	math.zig:739	verified	Rotates left.
+std.math.Log2Int	fn	fn Log2Int(comptime T: type) type	math.zig:782	verified	Returns an unsigned int type that can hold the number of bits in T - 1.
+std.math.Log2IntCeil	fn	fn Log2IntCeil(comptime T: type) type	math.zig:791	verified	Returns an unsigned int type that can hold the number of bits in T.
+std.math.IntFittingRange	fn	fn IntFittingRange(comptime from: comptime_int, comptime to: comptime_int) type	math.zig:800	verified	Returns the smallest integer type that can hold both from and to.
+std.math.divTrunc	fn	fn divTrunc(comptime T: type, numerator: T, denominator: T) !T	math.zig:874	verified	Divide numerator by denominator, rounding toward zero.
+std.math.divFloor	fn	fn divFloor(comptime T: type, numerator: T, denominator: T) !T	math.zig:898	verified	Divide numerator by denominator, rounding toward negative infinity.
+std.math.divCeil	fn	fn divCeil(comptime T: type, numerator: T, denominator: T) !T	math.zig:922	verified	Divide numerator by denominator, rounding toward positive infinity.
+std.math.divExact	fn	fn divExact(comptime T: type, numerator: T, denominator: T) !T	math.zig:966	verified	Divide numerator by denominator.
+std.math.mod	fn	fn mod(comptime T: type, numerator: T, denominator: T) !T	math.zig:994	verified	Returns numerator modulo denominator, or an error if denominator is zero or negative.
+std.math.rem	fn	fn rem(comptime T: type, numerator: T, denominator: T) !T	math.zig:1020	verified	Returns the remainder when numerator is divided by denominator, or an error if denominator is zero or negative.
+std.math.negateCast	fn	fn negateCast(x: anytype) !@Int(.signed, @bitSizeOf(@TypeOf(x)))	math.zig:1045	verified	Returns the negation of the integer parameter.
+std.math.cast	fn	fn cast(comptime T: type, x: anytype) ?T	math.zig:1068	verified	Cast an integer to a different integer type.
+std.math.AlignCastError	const	error{UnalignedMemory}	math.zig:1097	verified	
+std.math.alignCast	fn	fn alignCast(comptime alignment: Alignment, ptr: anytype) AlignCastError!AlignCastResult(alignment, @TypeOf(ptr))	math.zig:1111	verified	Align cast a pointer but return an error if it's the wrong alignment
+std.math.isPowerOfTwo	fn	fn isPowerOfTwo(int: anytype) bool	math.zig:1117	verified	Asserts `int > 0`.
+std.math.ByteAlignedInt	fn	fn ByteAlignedInt(comptime T: type) type	math.zig:1135	verified	Aligns the given integer type bit width to a width divisible by 8.
+std.math.round	fn	fn round(value: anytype) @TypeOf(value)	math.zig:1153	verified	Rounds the given floating point number to the nearest integer.
+std.math.trunc	fn	fn trunc(value: anytype) @TypeOf(value)	math.zig:1160	verified	Rounds the given floating point number to an integer, towards zero.
+std.math.floor	fn	fn floor(value: anytype) @TypeOf(value)	math.zig:1167	verified	Returns the largest integral value not greater than the given floating point number.
+std.math.floorPowerOfTwo	fn	fn floorPowerOfTwo(comptime T: type, value: T) T	math.zig:1173	verified	Returns the nearest power of two less than or equal to value, or zero if value is less than or equal to zero.
+std.math.ceil	fn	fn ceil(value: anytype) @TypeOf(value)	math.zig:1202	verified	Returns the smallest integral value not less than the given floating point number.
+std.math.ceilPowerOfTwoPromote	fn	fn ceilPowerOfTwoPromote(comptime T: type, value: T) @Int(@typeInfo(T).int.signedness, @typeInfo(T).int.bits + 1)	math.zig:1209	verified	Returns the next power of two (if the value is not already a power of two).
+std.math.ceilPowerOfTwo	fn	fn ceilPowerOfTwo(comptime T: type, value: T) (error{Overflow}!T)	math.zig:1221	verified	Returns the next power of two (if the value is not already a power of two).
+std.math.ceilPowerOfTwoAssert	fn	fn ceilPowerOfTwoAssert(comptime T: type, value: T) T	math.zig:1237	verified	Returns the next power of two (if the value is not already a power of two).
+std.math.log2_int	fn	fn log2_int(comptime T: type, x: T) Log2Int(T)	math.zig:1277	verified	Return the log base 2 of integer value x, rounding down to the nearest integer.
+std.math.log2_int_ceil	fn	fn log2_int_ceil(comptime T: type, x: T) Log2IntCeil(T)	math.zig:1299	verified	Return the log base 2 of integer value x, rounding up to the nearest integer.
+std.math.lossyCast	fn	fn lossyCast(comptime T: type, value: anytype) T	math.zig:1324	verified	Cast a value to a different type.
+std.math.lerp	fn	fn lerp(a: anytype, b: anytype, t: anytype) @TypeOf(a, b, t)	math.zig:1382	verified	Performs linear interpolation between *a* and *b* based on *t*.
+std.math.maxInt	fn	fn maxInt(comptime T: type) comptime_int	math.zig:1437	verified	Returns the maximum value of integer type T.
+std.math.minInt	fn	fn minInt(comptime T: type) comptime_int	math.zig:1443	verified	Returns the minimum value of integer type T.
+std.math.mulWide	fn	fn mulWide(comptime T: type, a: T, b: T) @Int( @typeInfo(T).int.signedness, @typeInfo(T).int.bits * 2, )	math.zig:1495	verified	Multiply a and b.
+std.math.Order	enum	math.Order	math.zig:1513	verified	See also `CompareOperator`.
+std.math.Order.gt	tag		math.zig:1515	compiles here	Greater than (`>`)
+std.math.Order.lt	tag		math.zig:1518	compiles here	Less than (`<`)
+std.math.Order.eq	tag		math.zig:1521	compiles here	Equal (`==`)
+std.math.Order.invert	fn	fn invert(self: Order) Order	math.zig:1523	verified	
+std.math.Order.differ	fn	fn differ(self: Order) ?Order	math.zig:1537	verified	
+std.math.Order.compare	fn	fn compare(self: Order, op: CompareOperator) bool	math.zig:1562	verified	
+std.math.order	fn	fn order(a: anytype, b: anytype) Order	math.zig:1605	verified	Given two numbers, this function returns the order they are with respect to each other.
+std.math.CompareOperator	enum	math.CompareOperator	math.zig:1618	verified	See also `Order`.
+std.math.CompareOperator.lt	tag		math.zig:1620	compiles here	Less than (`<`)
+std.math.CompareOperator.lte	tag		math.zig:1622	compiles here	Less than or equal (`<=`)
+std.math.CompareOperator.eq	tag		math.zig:1624	compiles here	Equal (`==`)
+std.math.CompareOperator.gte	tag		math.zig:1626	compiles here	Greater than or equal (`>=`)
+std.math.CompareOperator.gt	tag		math.zig:1628	compiles here	Greater than (`>`)
+std.math.CompareOperator.neq	tag		math.zig:1630	compiles here	Not equal (`!=`)
+std.math.CompareOperator.reverse	fn	fn reverse(op: CompareOperator) CompareOperator	math.zig:1634	verified	Reverse the direction of the comparison.
+std.math.compare	fn	fn compare(a: anytype, op: CompareOperator, b: anytype) bool	math.zig:1658	verified	This function does the same thing as comparison operators, however the operator is a runtime-known enum value.
+std.math.boolMask	fn	fn boolMask(comptime MaskInt: type, value: bool) MaskInt	math.zig:1698	verified	Returns a mask of all ones if value is true, and a mask of all zeroes if value is false.
+std.math.comptimeMod	fn	fn comptimeMod(num: anytype, comptime denom: comptime_int) IntFittingRange(0, denom - 1)	math.zig:1743	verified	Return the mod of `num` with the smallest integer type
+std.math.F80	struct	math.F80	math.zig:1747	verified	
+std.math.F80.fraction	field	u64	math.zig:1748	verified	
+std.math.F80.exp	field	u16	math.zig:1749	verified	
+std.math.F80.toFloat	fn	fn toFloat(self: F80) f80	math.zig:1751	verified	
+std.math.F80.fromFloat	fn	fn fromFloat(x: f80) F80	math.zig:1756	verified	
+std.math.sign	fn	fn sign(n: anytype) SignOf(@TypeOf(n))	math.zig:1780	verified	Returns -1, 0, or 1.
+std.math.signExtend	fn	fn signExtend(To: type, n: anytype) To	math.zig:1872	verified	Increases the bit width of an integer by copying the most significant bit.
+std.math.long_double.signExponent	resolved	fn (anytype) u16		verified	
+std.math.long_double.mantissaTop	resolved	fn (anytype) u16		verified	

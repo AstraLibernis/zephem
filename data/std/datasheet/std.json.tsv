@@ -1,0 +1,417 @@
+path	kind	signature	source	status	summary
+std.json	ns	json	std.zig:89	verified	JSON parsing and stringification conforming to RFC 8259.
+std.json.ObjectMap	const	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)	json/dynamic.zig:13	verified	
+std.json.Array	const	array_list.AlignedManaged(json.dynamic.Value,null)	json/dynamic.zig:14	verified	
+std.json.Value	union	json.dynamic.Value	json/dynamic.zig:20	verified	Represents any JSON value, potentially containing other JSON values.
+std.json.Value.null	field		json/dynamic.zig:21	compiles here	
+std.json.Value.bool	field	bool	json/dynamic.zig:22	compiles here	
+std.json.Value.integer	field	i64	json/dynamic.zig:23	verified	
+std.json.Value.float	field	f64	json/dynamic.zig:24	verified	
+std.json.Value.number_string	field	[]const u8	json/dynamic.zig:25	verified	
+std.json.Value.string	field	[]const u8	json/dynamic.zig:26	verified	
+std.json.Value.array	field	Array	json/dynamic.zig:27	verified	
+std.json.Value.object	field	ObjectMap	json/dynamic.zig:28	verified	
+std.json.Value.parseFromNumberSlice	fn	fn parseFromNumberSlice(s: []const u8) Value	json/dynamic.zig:30	verified	
+std.json.Value.dump	fn	fn dump(v: Value) void	json/dynamic.zig:49	verified	
+std.json.Value.jsonStringify	fn	fn jsonStringify(value: @This(), jws: anytype) !void	json/dynamic.zig:55	verified	
+std.json.Value.jsonParse	fn	fn jsonParse(allocator: Allocator, source: anytype, options: ParseOptions) ParseError(@TypeOf(source.*))!@This()	json/dynamic.zig:76	verified	
+std.json.Value.jsonParseFromValue	fn	fn jsonParseFromValue(allocator: Allocator, source: Value, options: ParseOptions) !@This()	json/dynamic.zig:126	verified	
+std.json.ArrayHashMap	fn	fn ArrayHashMap(comptime T: type) type	json/hashmap.zig:13	verified	A thin wrapper around `std.array_hash_map.String` that implements `jsonParse`, `jsonParseFromValue`, and `jsonStringify`.
+std.json.ArrayHashMap()	struct		json/hashmap.zig:14	unchecked here	
+std.json.ArrayHashMap().map	field	std.array_hash_map.String(T)	json/hashmap.zig:15	unchecked here	
+std.json.ArrayHashMap().deinit	fn	fn deinit(self: *@This(), allocator: Allocator) void	json/hashmap.zig:17	unchecked here	
+std.json.ArrayHashMap().jsonParse	fn	fn jsonParse(allocator: Allocator, source: anytype, options: ParseOptions) !@This()	json/hashmap.zig:21	unchecked here	
+std.json.ArrayHashMap().jsonParseFromValue	fn	fn jsonParseFromValue(allocator: Allocator, source: Value, options: ParseOptions) !@This()	json/hashmap.zig:52	unchecked here	
+std.json.ArrayHashMap().jsonStringify	fn	fn jsonStringify(self: @This(), jws: anytype) !void	json/hashmap.zig:65	unchecked here	
+std.json.Scanner	ns	json.Scanner	json.zig:69	verified	The lowest level parsing API in this package; supports streaming input with a low memory footprint.
+std.json.Scanner.state	field	State	json/Scanner.zig:52	verified	
+std.json.Scanner.string_is_object_key	field	bool	json/Scanner.zig:53	verified	
+std.json.Scanner.stack	field	BitStack	json/Scanner.zig:54	verified	
+std.json.Scanner.value_start	field	usize	json/Scanner.zig:55	verified	
+std.json.Scanner.utf16_code_units	field	[2]u16	json/Scanner.zig:56	verified	
+std.json.Scanner.input	field	[]const u8	json/Scanner.zig:58	verified	
+std.json.Scanner.cursor	field	usize	json/Scanner.zig:59	verified	
+std.json.Scanner.is_end_of_input	field	bool	json/Scanner.zig:60	verified	
+std.json.Scanner.diagnostics	field	?*Diagnostics	json/Scanner.zig:61	verified	
+std.json.Scanner.initStreaming	fn	fn initStreaming(allocator: Allocator) @This()	json/Scanner.zig:64	verified	The allocator is only used to track `[]` and `{}` nesting levels.
+std.json.Scanner.initCompleteInput	fn	fn initCompleteInput(allocator: Allocator, complete_input: []const u8) @This()	json/Scanner.zig:76	verified	Use this if your input is a single slice.
+std.json.Scanner.deinit	fn	fn deinit(self: *@This()) void	json/Scanner.zig:83	verified	
+std.json.Scanner.enableDiagnostics	fn	fn enableDiagnostics(self: *@This(), diagnostics: *Diagnostics) void	json/Scanner.zig:88	verified	
+std.json.Scanner.feedInput	fn	fn feedInput(self: *@This(), input: []const u8) void	json/Scanner.zig:95	verified	Call this whenever you get `error.BufferUnderrun` from `next()`.
+std.json.Scanner.endInput	fn	fn endInput(self: *@This()) void	json/Scanner.zig:111	verified	Call this when you will no longer call `feedInput()` anymore.
+std.json.Scanner.NextError	const	error{BufferUnderrun,OutOfMemory,SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:115	verified	
+std.json.Scanner.AllocError	const	error{OutOfMemory,SyntaxError,UnexpectedEndOfInput,ValueTooLong}	json/Scanner.zig:116	verified	
+std.json.Scanner.PeekError	const	error{BufferUnderrun,SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:117	verified	
+std.json.Scanner.SkipError	const	error{OutOfMemory,SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:118	verified	
+std.json.Scanner.AllocIntoArrayListError	const	error{BufferUnderrun,OutOfMemory,SyntaxError,UnexpectedEndOfInput,ValueTooLong}	json/Scanner.zig:119	verified	
+std.json.Scanner.nextAlloc	fn	fn nextAlloc(self: *@This(), allocator: Allocator, when: AllocWhen) AllocError!Token	json/Scanner.zig:124	verified	Equivalent to `nextAllocMax(allocator, when, default_max_value_len);` This function is only available after `endInput()` (or `initCompleteInput()`) has been called.
+std.json.Scanner.nextAllocMax	fn	fn nextAllocMax(self: *@This(), allocator: Allocator, when: AllocWhen, max_value_len: usize) AllocError!Token	json/Scanner.zig:130	verified	This function is only available after `endInput()` (or `initCompleteInput()`) has been called.
+std.json.Scanner.allocNextIntoArrayList	fn	fn allocNextIntoArrayList(self: *@This(), value_list: *std.array_list.Managed(u8), when: AllocWhen) AllocIntoArrayListError!?[]const u8	json/Scanner.zig:175	verified	Equivalent to `allocNextIntoArrayListMax(value_list, when, default_max_value_len);`
+std.json.Scanner.allocNextIntoArrayListMax	fn	fn allocNextIntoArrayListMax(self: *@This(), value_list: *std.array_list.Managed(u8), when: AllocWhen, max_value_len: usize) AllocIntoArrayListError!?[]const u8	json/Scanner.zig:188	verified	The next token type must be either `.number` or `.string`.
+std.json.Scanner.skipValue	fn	fn skipValue(self: *@This()) SkipError!void	json/Scanner.zig:252	verified	This function is only available after `endInput()` (or `initCompleteInput()`) has been called.
+std.json.Scanner.skipUntilStackHeight	fn	fn skipUntilStackHeight(self: *@This(), terminal_stack_height: usize) NextError!void	json/Scanner.zig:297	verified	Skip tokens until an `.object_end` or `.array_end` token results in a `stackHeight()` equal the given stack height.
+std.json.Scanner.stackHeight	fn	fn stackHeight(self: *const @This()) usize	json/Scanner.zig:310	verified	The depth of `{}` or `[]` nesting levels at the current position.
+std.json.Scanner.ensureTotalStackCapacity	fn	fn ensureTotalStackCapacity(self: *@This(), height: usize) Allocator.Error!void	json/Scanner.zig:316	verified	Pre allocate memory to hold the given number of nesting levels.
+std.json.Scanner.next	fn	fn next(self: *@This()) NextError!Token	json/Scanner.zig:321	verified	See `std.json.Token` for documentation of this function.
+std.json.Scanner.peekNextTokenType	fn	fn peekNextTokenType(self: *@This()) PeekError!TokenType	json/Scanner.zig:1092	verified	Seeks ahead in the input until the first byte of the next token (or the end of the input) determines which type of token will be returned from the next `next*()` call.
+std.json.Scanner.validate	fn	fn validate(allocator: Allocator, s: []const u8) Allocator.Error!bool	json/Scanner.zig:1397	verified	Scan the input and check for malformed JSON.
+std.json.Scanner.Error	const	error{SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:1419	verified	The parsing errors are divided into two categories: * `SyntaxError` is for clearly malformed JSON documents, such as giving an input document that isn't JSON at all.
+std.json.Scanner.default_buffer_size	const	4096	json/Scanner.zig:1422	verified	Used by `json.reader`.
+std.json.Scanner.Token	union	json.Scanner.Token	json/Scanner.zig:1503	verified	The tokens emitted by `std.json.Scanner` and `std.json.Reader` `.next*()` functions follow this grammar: ``` <document> = <value> .end_of_document <value> = | <object> | <array> | <number> | <string> …
+std.json.Scanner.Token.object_begin	field	void	json/Scanner.zig:1504	verified	
+std.json.Scanner.Token.object_end	field	void	json/Scanner.zig:1505	verified	
+std.json.Scanner.Token.array_begin	field	void	json/Scanner.zig:1506	verified	
+std.json.Scanner.Token.array_end	field	void	json/Scanner.zig:1507	verified	
+std.json.Scanner.Token.true	field		json/Scanner.zig:1509	compiles here	
+std.json.Scanner.Token.false	field		json/Scanner.zig:1510	compiles here	
+std.json.Scanner.Token.null	field		json/Scanner.zig:1511	compiles here	
+std.json.Scanner.Token.number	field	[]const u8	json/Scanner.zig:1513	verified	
+std.json.Scanner.Token.partial_number	field	[]const u8	json/Scanner.zig:1514	verified	
+std.json.Scanner.Token.allocated_number	field	[]u8	json/Scanner.zig:1515	verified	
+std.json.Scanner.Token.string	field	[]const u8	json/Scanner.zig:1517	verified	
+std.json.Scanner.Token.partial_string	field	[]const u8	json/Scanner.zig:1518	verified	
+std.json.Scanner.Token.partial_string_escaped_1	field	[1]u8	json/Scanner.zig:1519	verified	
+std.json.Scanner.Token.partial_string_escaped_2	field	[2]u8	json/Scanner.zig:1520	verified	
+std.json.Scanner.Token.partial_string_escaped_3	field	[3]u8	json/Scanner.zig:1521	verified	
+std.json.Scanner.Token.partial_string_escaped_4	field	[4]u8	json/Scanner.zig:1522	verified	
+std.json.Scanner.Token.allocated_string	field	[]u8	json/Scanner.zig:1523	verified	
+std.json.Scanner.Token.end_of_document	field	void	json/Scanner.zig:1525	verified	
+std.json.Scanner.TokenType	enum	json.Scanner.TokenType	json/Scanner.zig:1529	verified	This is only used in `peekNextTokenType()` and gives a categorization based on the first byte of the next token that will be emitted from a `next*()` call.
+std.json.Scanner.TokenType.object_begin	tag		json/Scanner.zig:1530	compiles here	
+std.json.Scanner.TokenType.object_end	tag		json/Scanner.zig:1531	compiles here	
+std.json.Scanner.TokenType.array_begin	tag		json/Scanner.zig:1532	compiles here	
+std.json.Scanner.TokenType.array_end	tag		json/Scanner.zig:1533	compiles here	
+std.json.Scanner.TokenType.true	tag		json/Scanner.zig:1534	compiles here	
+std.json.Scanner.TokenType.false	tag		json/Scanner.zig:1535	compiles here	
+std.json.Scanner.TokenType.null	tag		json/Scanner.zig:1536	compiles here	
+std.json.Scanner.TokenType.number	tag		json/Scanner.zig:1537	compiles here	
+std.json.Scanner.TokenType.string	tag		json/Scanner.zig:1538	compiles here	
+std.json.Scanner.TokenType.end_of_document	tag		json/Scanner.zig:1539	compiles here	
+std.json.Scanner.Diagnostics	struct	json.Scanner.Diagnostics	json/Scanner.zig:1546	verified	To enable diagnostics, declare `var diagnostics = Diagnostics{};` then call `source.enableDiagnostics(&diagnostics);` where `source` is either a `std.json.Reader` or a `std.json.Scanner` that has just…
+std.json.Scanner.Diagnostics.line_number	field	u64	json/Scanner.zig:1547	verified	
+std.json.Scanner.Diagnostics.line_start_cursor	field	usize	json/Scanner.zig:1548	verified	
+std.json.Scanner.Diagnostics.total_bytes_before_current_input	field	u64	json/Scanner.zig:1549	verified	
+std.json.Scanner.Diagnostics.cursor_pointer	field	*const usize	json/Scanner.zig:1550	verified	
+std.json.Scanner.Diagnostics.getLine	fn	fn getLine(self: *const @This()) u64	json/Scanner.zig:1553	verified	Starts at 1.
+std.json.Scanner.Diagnostics.getColumn	fn	fn getColumn(self: *const @This()) u64	json/Scanner.zig:1557	verified	Starts at 1.
+std.json.Scanner.Diagnostics.getByteOffset	fn	fn getByteOffset(self: *const @This()) u64	json/Scanner.zig:1561	verified	Starts at 0.
+std.json.Scanner.AllocWhen	enum	json.Scanner.AllocWhen	json/Scanner.zig:1567	verified	See the documentation for `std.json.Token`.
+std.json.Scanner.AllocWhen.alloc_if_needed	tag		json/Scanner.zig:1567	compiles here	
+std.json.Scanner.AllocWhen.alloc_always	tag		json/Scanner.zig:1567	compiles here	
+std.json.Scanner.default_max_value_len	const	4194304	json/Scanner.zig:1571	verified	For security, the maximum size allocated to store a single string or number value is limited to 4MiB by default.
+std.json.Scanner.Reader	struct	json.Scanner.Reader	json/Scanner.zig:1574	verified	All `next*()` methods here handle `error.BufferUnderrun` from `std.json.Scanner`, and then read from the reader.
+std.json.Scanner.Reader.scanner	field	Scanner	json/Scanner.zig:1575	verified	
+std.json.Scanner.Reader.reader	field	*std.Io.Reader	json/Scanner.zig:1576	verified	
+std.json.Scanner.Reader.init	fn	fn init(allocator: Allocator, io_reader: *std.Io.Reader) @This()	json/Scanner.zig:1579	verified	The allocator is only used to track `[]` and `{}` nesting levels.
+std.json.Scanner.Reader.deinit	fn	fn deinit(self: *@This()) void	json/Scanner.zig:1585	verified	
+std.json.Scanner.Reader.enableDiagnostics	fn	fn enableDiagnostics(self: *@This(), diagnostics: *Diagnostics) void	json/Scanner.zig:1591	verified	Calls `std.json.Scanner.enableDiagnostics`.
+std.json.Scanner.Reader.NextError	const	error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:1595	verified	
+std.json.Scanner.Reader.SkipError	alias	= std.json.Scanner.Reader.NextError	json/Scanner.zig:1596	verified	
+std.json.Scanner.Reader.AllocError	const	error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}	json/Scanner.zig:1597	verified	
+std.json.Scanner.Reader.PeekError	const	error{EndOfStream,ReadFailed,SyntaxError,UnexpectedEndOfInput}	json/Scanner.zig:1598	verified	
+std.json.Scanner.Reader.nextAlloc	fn	fn nextAlloc(self: *@This(), allocator: Allocator, when: AllocWhen) Reader.AllocError!Token	json/Scanner.zig:1602	verified	Equivalent to `nextAllocMax(allocator, when, default_max_value_len);` See also `std.json.Token` for documentation of `nextAlloc*()` function behavior.
+std.json.Scanner.Reader.nextAllocMax	fn	fn nextAllocMax(self: *@This(), allocator: Allocator, when: AllocWhen, max_value_len: usize) Reader.AllocError!Token	json/Scanner.zig:1606	verified	See also `std.json.Token` for documentation of `nextAlloc*()` function behavior.
+std.json.Scanner.Reader.allocNextIntoArrayList	fn	fn allocNextIntoArrayList(self: *@This(), value_list: *std.array_list.Managed(u8), when: AllocWhen) Reader.AllocError!?[]const u8	json/Scanner.zig:1641	verified	Equivalent to `allocNextIntoArrayListMax(value_list, when, default_max_value_len);`
+std.json.Scanner.Reader.allocNextIntoArrayListMax	fn	fn allocNextIntoArrayListMax(self: *@This(), value_list: *std.array_list.Managed(u8), when: AllocWhen, max_value_len: usize) Reader.AllocError!?[]const u8	json/Scanner.zig:1645	verified	Calls `std.json.Scanner.allocNextIntoArrayListMax` and handles `error.BufferUnderrun`.
+std.json.Scanner.Reader.skipValue	fn	fn skipValue(self: *@This()) Reader.SkipError!void	json/Scanner.zig:1658	verified	Like `std.json.Scanner.skipValue`, but handles `error.BufferUnderrun`.
+std.json.Scanner.Reader.skipUntilStackHeight	fn	fn skipUntilStackHeight(self: *@This(), terminal_stack_height: usize) Reader.NextError!void	json/Scanner.zig:1688	verified	Like `std.json.Scanner.skipUntilStackHeight()` but handles `error.BufferUnderrun`.
+std.json.Scanner.Reader.stackHeight	fn	fn stackHeight(self: *const @This()) usize	json/Scanner.zig:1701	verified	Calls `std.json.Scanner.stackHeight`.
+std.json.Scanner.Reader.ensureTotalStackCapacity	fn	fn ensureTotalStackCapacity(self: *@This(), height: usize) Allocator.Error!void	json/Scanner.zig:1705	verified	Calls `std.json.Scanner.ensureTotalStackCapacity`.
+std.json.Scanner.Reader.next	fn	fn next(self: *@This()) Reader.NextError!Token	json/Scanner.zig:1710	verified	See `std.json.Token` for documentation of this function.
+std.json.Scanner.Reader.peekNextTokenType	fn	fn peekNextTokenType(self: *@This()) Reader.PeekError!TokenType	json/Scanner.zig:1723	verified	See `std.json.Scanner.peekNextTokenType()`.
+std.json.Scanner.isNumberFormattedLikeAnInteger	fn	fn isNumberFormattedLikeAnInteger(value: []const u8) bool	json/Scanner.zig:1759	verified	For the slice you get from a `Token.number` or `Token.allocated_number`, this function returns true if the number doesn't contain any fraction or exponent components, and is not `-0`.
+std.json.validate	alias	= std.json.Scanner.validate	json.zig:70	verified	
+std.json.Error	alias	= std.json.Scanner.Error	json.zig:71	verified	
+std.json.default_buffer_size	alias	= std.json.Scanner.default_buffer_size	json.zig:72	verified	
+std.json.Token	alias	= std.json.Scanner.Token	json.zig:73	verified	
+std.json.TokenType	alias	= std.json.Scanner.TokenType	json.zig:74	verified	
+std.json.Diagnostics	alias	= std.json.Scanner.Diagnostics	json.zig:75	verified	
+std.json.AllocWhen	alias	= std.json.Scanner.AllocWhen	json.zig:76	verified	
+std.json.default_max_value_len	alias	= std.json.Scanner.default_max_value_len	json.zig:77	verified	
+std.json.Reader	alias	= std.json.Scanner.Reader	json.zig:78	verified	
+std.json.isNumberFormattedLikeAnInteger	alias	= std.json.Scanner.isNumberFormattedLikeAnInteger	json.zig:79	verified	
+std.json.ParseOptions	struct	json.static.ParseOptions	json/static.zig:19	verified	Controls how to deal with various inconsistencies between the JSON document and the Zig struct type passed in.
+std.json.ParseOptions.duplicate_field_behavior	field	enum { use_first, @"error", use_last, }	json/static.zig:22	verified	Behaviour when a duplicate field is encountered.
+std.json.ParseOptions.duplicate_field_behavior.use_first	tag		json/static.zig:23	unchecked here	
+std.json.ParseOptions.duplicate_field_behavior.@"error"	tag		json/static.zig:24	unchecked here	
+std.json.ParseOptions.duplicate_field_behavior.use_last	tag		json/static.zig:25	unchecked here	
+std.json.ParseOptions.ignore_unknown_fields	field	bool	json/static.zig:29	verified	If false, finding an unknown field returns `error.UnknownField`.
+std.json.ParseOptions.max_value_len	field	?usize	json/static.zig:37	verified	Passed to `std.json.Scanner.nextAllocMax` or `std.json.Reader.nextAllocMax`.
+std.json.ParseOptions.allocate	field	?AllocWhen	json/static.zig:45	verified	This determines whether strings should always be copied, or if a reference to the given buffer should be preferred if possible.
+std.json.ParseOptions.parse_numbers	field	bool	json/static.zig:54	verified	When parsing to a `std.json.Value`, set this option to false to always emit JSON numbers as unparsed `std.json.Value.number_string`.
+std.json.Parsed	fn	fn Parsed(comptime T: type) type	json/static.zig:57	verified	
+std.json.Parsed()	struct		json/static.zig:58	unchecked here	
+std.json.Parsed().arena	field	*ArenaAllocator	json/static.zig:59	unchecked here	
+std.json.Parsed().value	field	T	json/static.zig:60	unchecked here	
+std.json.Parsed().deinit	fn	fn deinit(self: @This()) void	json/static.zig:62	unchecked here	
+std.json.parseFromSlice	fn	fn parseFromSlice( comptime T: type, allocator: Allocator, s: []const u8, options: ParseOptions, ) ParseError(Scanner)!Parsed(T)	json/static.zig:74	verified	Parses the json document from `s` and returns the result packaged in a `std.json.Parsed`.
+std.json.parseFromSliceLeaky	fn	fn parseFromSliceLeaky( comptime T: type, allocator: Allocator, s: []const u8, options: ParseOptions, ) ParseError(Scanner)!T	json/static.zig:89	verified	Parses the json document from `s` and returns the result.
+std.json.parseFromTokenSource	fn	fn parseFromTokenSource( comptime T: type, allocator: Allocator, scanner_or_reader: anytype, options: ParseOptions, ) ParseError(@TypeOf(scanner_or_reader.*))!Parsed(T)	json/static.zig:103	verified	`scanner_or_reader` must be either a `*std.json.Scanner` with complete input or a `*std.json.Reader`.
+std.json.parseFromTokenSourceLeaky	fn	fn parseFromTokenSourceLeaky( comptime T: type, allocator: Allocator, scanner_or_reader: anytype, options: ParseOptions, ) ParseError(@TypeOf(scanner_or_reader.*))!T	json/static.zig:125	verified	`scanner_or_reader` must be either a `*std.json.Scanner` with complete input or a `*std.json.Reader`.
+std.json.innerParse	fn	fn innerParse( comptime T: type, allocator: Allocator, source: anytype, options: ParseOptions, ) ParseError(@TypeOf(source.*))!T	json/static.zig:216	verified	This is an internal function called recursively during the implementation of `parseFromTokenSourceLeaky` and similar.
+std.json.parseFromValue	fn	fn parseFromValue( comptime T: type, allocator: Allocator, source: Value, options: ParseOptions, ) ParseFromValueError!Parsed(T)	json/static.zig:159	verified	Like `parseFromSlice`, but the input is an already-parsed `std.json.Value` object.
+std.json.parseFromValueLeaky	fn	fn parseFromValueLeaky( comptime T: type, allocator: Allocator, source: Value, options: ParseOptions, ) ParseFromValueError!T	json/static.zig:178	verified	
+std.json.innerParseFromValue	fn	fn innerParseFromValue( comptime T: type, allocator: Allocator, source: Value, options: ParseOptions, ) ParseFromValueError!T	json/static.zig:550	verified	This is an internal function called recursively during the implementation of `parseFromValueLeaky`.
+std.json.ParseError	fn	fn ParseError(comptime Source: type) type	json/static.zig:192	verified	The error set that will be returned when parsing from `*Source`.
+std.json.ParseFromValueError	const	error{DuplicateField,InvalidCharacter,InvalidEnumTag,InvalidNumber,LengthMismatch,MissingField,OutOfMemory,Overflow,UnexpectedToken,UnknownField}	json/static.zig:198	verified	
+std.json.Stringify	ns	json.Stringify	json.zig:94	verified	Writes JSON ([RFC8259](https://tools.ietf.org/html/rfc8259)) formatted data to a stream.
+std.json.Stringify.writer	field	*Writer	json/Stringify.zig:33	verified	
+std.json.Stringify.options	field	Options	json/Stringify.zig:34	verified	
+std.json.Stringify.indent_level	field	usize	json/Stringify.zig:35	verified	
+std.json.Stringify.next_punctuation	field	enum { the_beginning, none, comma, colon, }	json/Stringify.zig:36	verified	
+std.json.Stringify.next_punctuation.the_beginning	tag		json/Stringify.zig:37	unchecked here	
+std.json.Stringify.next_punctuation.none	tag		json/Stringify.zig:38	unchecked here	
+std.json.Stringify.next_punctuation.comma	tag		json/Stringify.zig:39	unchecked here	
+std.json.Stringify.next_punctuation.colon	tag		json/Stringify.zig:40	unchecked here	
+std.json.Stringify.nesting_stack	field	switch (safety_checks) { .checked_to_fixed_depth => |fixed_buffer_size| [(fixed_buffer_size + 7) >> 3]u8, .assumed_correct => void, }	json/Stringify.zig:43	verified	
+std.json.Stringify.raw_streaming_mode	field	if (build_mode_has_safety) enum { none, value, objectField } else void	json/Stringify.zig:51	verified	
+std.json.Stringify.Error	alias	= std.Io.Writer.Error	json/Stringify.zig:81	verified	
+std.json.Stringify.beginArray	fn	fn beginArray(self: *Stringify) Error!void	json/Stringify.zig:83	verified	
+std.json.Stringify.beginObject	fn	fn beginObject(self: *Stringify) Error!void	json/Stringify.zig:91	verified	
+std.json.Stringify.endArray	fn	fn endArray(self: *Stringify) Error!void	json/Stringify.zig:99	verified	
+std.json.Stringify.endObject	fn	fn endObject(self: *Stringify) Error!void	json/Stringify.zig:113	verified	
+std.json.Stringify.print	fn	fn print(self: *Stringify, comptime fmt: []const u8, args: anytype) Error!void	json/Stringify.zig:219	verified	An alternative to calling `write` that formats a value with `std.fmt`.
+std.json.Stringify.beginWriteRaw	fn	fn beginWriteRaw(self: *Stringify) !void	json/Stringify.zig:258	verified	An alternative to calling `write` that allows you to write directly to the `.writer` field, e.g.
+std.json.Stringify.endWriteRaw	fn	fn endWriteRaw(self: *Stringify) void	json/Stringify.zig:267	verified	See `beginWriteRaw`.
+std.json.Stringify.objectField	fn	fn objectField(self: *Stringify, key: []const u8) Error!void	json/Stringify.zig:279	verified	See `Stringify` for when to call this method.
+std.json.Stringify.objectFieldRaw	fn	fn objectFieldRaw(self: *Stringify, quoted_key: []const u8) Error!void	json/Stringify.zig:289	verified	See `Stringify` for when to call this method.
+std.json.Stringify.beginObjectFieldRaw	fn	fn beginObjectFieldRaw(self: *Stringify) !void	json/Stringify.zig:301	verified	In the rare case that you need to write very long object field names, this is an alternative to `objectField` and `objectFieldRaw` that allows you to write directly to the `.writer` field similar to `…
+std.json.Stringify.endObjectFieldRaw	fn	fn endObjectFieldRaw(self: *Stringify) void	json/Stringify.zig:310	verified	See `beginObjectFieldRaw`.
+std.json.Stringify.write	fn	fn write(self: *Stringify, v: anytype) Error!void	json/Stringify.zig:348	verified	Renders the given Zig value as JSON.
+std.json.Stringify.Options	struct	json.Stringify.Options	json/Stringify.zig:539	verified	
+std.json.Stringify.Options.whitespace	field	enum { minified, indent_1, indent_2, indent_3, indent_4, indent_8, indent_tab, }	json/Stringify.zig:545	verified	Controls the whitespace emitted.
+std.json.Stringify.Options.whitespace.minified	tag		json/Stringify.zig:546	unchecked here	
+std.json.Stringify.Options.whitespace.indent_1	tag		json/Stringify.zig:547	unchecked here	
+std.json.Stringify.Options.whitespace.indent_2	tag		json/Stringify.zig:548	unchecked here	
+std.json.Stringify.Options.whitespace.indent_3	tag		json/Stringify.zig:549	unchecked here	
+std.json.Stringify.Options.whitespace.indent_4	tag		json/Stringify.zig:550	unchecked here	
+std.json.Stringify.Options.whitespace.indent_8	tag		json/Stringify.zig:551	unchecked here	
+std.json.Stringify.Options.whitespace.indent_tab	tag		json/Stringify.zig:552	unchecked here	
+std.json.Stringify.Options.emit_null_optional_fields	field	bool	json/Stringify.zig:556	verified	Should optional fields with null value be written?
+std.json.Stringify.Options.emit_strings_as_arrays	field	bool	json/Stringify.zig:561	verified	Arrays/slices of u8 are typically encoded as JSON strings.
+std.json.Stringify.Options.escape_unicode	field	bool	json/Stringify.zig:564	verified	Should unicode characters be escaped in strings?
+std.json.Stringify.Options.emit_nonportable_numbers_as_strings	field	bool	json/Stringify.zig:567	verified	When true, renders numbers outside the range `+-1<<53` (the precise integer range of f64) as JSON strings in base 10.
+std.json.Stringify.value	fn	fn value(v: anytype, options: Options, writer: *Writer) Error!void	json/Stringify.zig:573	verified	Writes the given value to the `Writer` writer.
+std.json.Stringify.valueAlloc	fn	fn valueAlloc(gpa: Allocator, v: anytype, options: Options) error{OutOfMemory}![]u8	json/Stringify.zig:618	verified	Calls `value` and stores the result in dynamically allocated memory instead of taking a writer.
+std.json.Stringify.encodeJsonString	fn	fn encodeJsonString(string: []const u8, options: Options, writer: *Writer) Error!void	json/Stringify.zig:670	verified	Write `string` to `writer` as a JSON encoded string.
+std.json.Stringify.encodeJsonStringChars	fn	fn encodeJsonStringChars(chars: []const u8, options: Options, writer: *Writer) Error!void	json/Stringify.zig:677	verified	Write `chars` to `writer` as JSON encoded string characters.
+std.json.fmt	fn	fn fmt(value: anytype, options: Stringify.Options) Formatter(@TypeOf(value))	json.zig:97	verified	Returns a formatter that formats the given value using stringify.
+std.json.Formatter	fn	fn Formatter(comptime T: type) type	json.zig:120	verified	Formats the given value using stringify.
+std.json.Formatter()	struct		json.zig:121	unchecked here	
+std.json.Formatter().value	field	T	json.zig:122	unchecked here	
+std.json.Formatter().options	field	Stringify.Options	json.zig:123	unchecked here	
+std.json.Formatter().format	fn	fn format(self: @This(), writer: *std.Io.Writer) std.Io.Writer.Error!void	json.zig:125	unchecked here	
+std.json.ObjectMap.entries	resolved	multi_array_list.MultiArrayList(array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Data)		verified	
+std.json.ObjectMap.index_header	resolved	?*array_hash_map.IndexHeader		verified	
+std.json.ObjectMap.pointer_stability	resolved	debug.SafetyLock		verified	
+std.json.ObjectMap.empty	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)		verified	
+std.json.ObjectMap.Entry	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Entry		verified	
+std.json.ObjectMap.KV	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.Data	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Data		verified	
+std.json.ObjectMap.DataList	resolved	multi_array_list.MultiArrayList(array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Data)		verified	
+std.json.ObjectMap.Hash	resolved	u32		verified	
+std.json.ObjectMap.GetOrPutResult	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.init	resolved	fn (mem.Allocator, []const []const u8, []const json.dynamic.Value) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)		verified	
+std.json.ObjectMap.reinit	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const []const u8, []const json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.deinit	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator) void		verified	
+std.json.ObjectMap.lockPointers	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) void		verified	
+std.json.ObjectMap.unlockPointers	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) void		verified	
+std.json.ObjectMap.clearRetainingCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) void		verified	
+std.json.ObjectMap.clearAndFree	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator) void		verified	
+std.json.ObjectMap.count	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) usize		verified	
+std.json.ObjectMap.keys	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) [][]const u8		verified	
+std.json.ObjectMap.values	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) []json.dynamic.Value		verified	
+std.json.ObjectMap.iterator	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Iterator		verified	
+std.json.ObjectMap.Iterator	resolved	array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Iterator		verified	
+std.json.ObjectMap.getOrPut	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, array_hash_map.StringContext) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, anytype, anytype) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutContextAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, anytype, anytype, array_hash_map.StringContext) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutAssumeCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutAssumeCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutAssumeCapacityAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutValue	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.getOrPutValueContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value, array_hash_map.StringContext) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).GetOrPutResult		verified	
+std.json.ObjectMap.ensureTotalCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.ensureTotalCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.ensureUnusedCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.ensureUnusedCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.capacity	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) usize		verified	
+std.json.ObjectMap.put	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.putContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.putNoClobber	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.putNoClobberContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.putAssumeCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value) void		verified	
+std.json.ObjectMap.putAssumeCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.putAssumeCapacityNoClobber	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value) void		verified	
+std.json.ObjectMap.putAssumeCapacityNoClobberContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.fetchPut	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value) error{OutOfMemory}!?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchPutContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const u8, json.dynamic.Value, array_hash_map.StringContext) error{OutOfMemory}!?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchPutAssumeCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchPutAssumeCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, json.dynamic.Value, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.getEntry	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Entry		verified	
+std.json.ObjectMap.getEntryContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Entry		verified	
+std.json.ObjectMap.getEntryAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).Entry		verified	
+std.json.ObjectMap.getIndex	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?usize		verified	
+std.json.ObjectMap.getIndexContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?usize		verified	
+std.json.ObjectMap.getIndexAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?usize		verified	
+std.json.ObjectMap.get	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?json.dynamic.Value		verified	
+std.json.ObjectMap.getContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?json.dynamic.Value		verified	
+std.json.ObjectMap.getAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?json.dynamic.Value		verified	
+std.json.ObjectMap.getPtr	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?*json.dynamic.Value		verified	
+std.json.ObjectMap.getPtrContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?*json.dynamic.Value		verified	
+std.json.ObjectMap.getPtrAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?*json.dynamic.Value		verified	
+std.json.ObjectMap.getKey	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?[]const u8		verified	
+std.json.ObjectMap.getKeyContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?[]const u8		verified	
+std.json.ObjectMap.getKeyAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?[]const u8		verified	
+std.json.ObjectMap.getKeyPtr	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?*[]const u8		verified	
+std.json.ObjectMap.getKeyPtrContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?*[]const u8		verified	
+std.json.ObjectMap.getKeyPtrAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?*[]const u8		verified	
+std.json.ObjectMap.contains	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) bool		verified	
+std.json.ObjectMap.containsContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) bool		verified	
+std.json.ObjectMap.containsAdapted	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) bool		verified	
+std.json.ObjectMap.fetchSwapRemove	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchSwapRemoveContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchSwapRemoveAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchSwapRemoveContextAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchOrderedRemove	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchOrderedRemoveContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchOrderedRemoveAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.fetchOrderedRemoveContextAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype, array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.swapRemove	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) bool		verified	
+std.json.ObjectMap.swapRemoveContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) bool		verified	
+std.json.ObjectMap.swapRemoveAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) bool		verified	
+std.json.ObjectMap.swapRemoveContextAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype, array_hash_map.StringContext) bool		verified	
+std.json.ObjectMap.orderedRemove	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8) bool		verified	
+std.json.ObjectMap.orderedRemoveContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), []const u8, array_hash_map.StringContext) bool		verified	
+std.json.ObjectMap.orderedRemoveAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype) bool		verified	
+std.json.ObjectMap.orderedRemoveContextAdapted	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, anytype, array_hash_map.StringContext) bool		verified	
+std.json.ObjectMap.swapRemoveAt	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize) void		verified	
+std.json.ObjectMap.swapRemoveAtContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.orderedRemoveAt	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize) void		verified	
+std.json.ObjectMap.orderedRemoveAtContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.orderedRemoveAtMany	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const usize) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.orderedRemoveAtManyContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, []const usize, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.clone	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)		verified	
+std.json.ObjectMap.cloneContext	resolved	fn (array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, array_hash_map.StringContext) error{OutOfMemory}!array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)		verified	
+std.json.ObjectMap.move	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)		verified	
+std.json.ObjectMap.reIndex	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.reIndexContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, array_hash_map.StringContext) error{OutOfMemory}!void		verified	
+std.json.ObjectMap.setKey	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize, []const u8) void		verified	
+std.json.ObjectMap.setKeyContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize, []const u8, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.sort	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype) callconv(.@"inline") void		verified	
+std.json.ObjectMap.sortUnstable	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype) callconv(.@"inline") void		verified	
+std.json.ObjectMap.sortContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, array_hash_map.StringContext) callconv(.@"inline") void		verified	
+std.json.ObjectMap.sortUnstableContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), anytype, array_hash_map.StringContext) callconv(.@"inline") void		verified	
+std.json.ObjectMap.shrinkRetainingCapacity	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize) void		verified	
+std.json.ObjectMap.shrinkRetainingCapacityContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), usize, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.shrinkAndFree	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize) void		verified	
+std.json.ObjectMap.shrinkAndFreeContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), mem.Allocator, usize, array_hash_map.StringContext) void		verified	
+std.json.ObjectMap.pop	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true)) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.ObjectMap.popContext	resolved	fn (*array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true), array_hash_map.StringContext) ?array_hash_map.Custom([]const u8,json.dynamic.Value,array_hash_map.StringContext,true).KV		verified	
+std.json.Array.items	resolved	[]json.dynamic.Value		verified	
+std.json.Array.capacity	resolved	usize		verified	
+std.json.Array.allocator	resolved	mem.Allocator		verified	
+std.json.Array.pointer_stability	resolved	debug.SafetyLock		verified	
+std.json.Array.Slice	resolved	[]json.dynamic.Value		verified	
+std.json.Array.SentinelSlice	resolved	fn (comptime json.dynamic.Value) type		verified	
+std.json.Array.init	resolved	fn (mem.Allocator) array_list.AlignedManaged(json.dynamic.Value,null)		verified	
+std.json.Array.initCapacity	resolved	fn (mem.Allocator, usize) error{OutOfMemory}!array_list.AlignedManaged(json.dynamic.Value,null)		verified	
+std.json.Array.deinit	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.lockPointers	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.unlockPointers	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.fromOwnedSlice	resolved	fn (mem.Allocator, []json.dynamic.Value) array_list.AlignedManaged(json.dynamic.Value,null)		verified	
+std.json.Array.fromOwnedSliceSentinel	resolved	fn (mem.Allocator, comptime json.dynamic.Value, anytype) array_list.AlignedManaged(json.dynamic.Value,null)		verified	
+std.json.Array.moveToUnmanaged	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) array_list.Aligned(json.dynamic.Value,null)		verified	
+std.json.Array.toOwnedSlice	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) error{OutOfMemory}![]json.dynamic.Value		verified	
+std.json.Array.toOwnedSliceSentinel	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), comptime json.dynamic.Value) anytype		verified	
+std.json.Array.clone	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) error{OutOfMemory}!array_list.AlignedManaged(json.dynamic.Value,null)		verified	
+std.json.Array.insert	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.insertAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, json.dynamic.Value) void		verified	
+std.json.Array.addManyAt	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, usize) error{OutOfMemory}![]json.dynamic.Value		verified	
+std.json.Array.addManyAtAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, usize) []json.dynamic.Value		verified	
+std.json.Array.insertSlice	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, []const json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.replaceRange	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, usize, []const json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.replaceRangeAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize, usize, []const json.dynamic.Value) void		verified	
+std.json.Array.append	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.appendAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), json.dynamic.Value) void		verified	
+std.json.Array.orderedRemove	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) json.dynamic.Value		verified	
+std.json.Array.swapRemove	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) json.dynamic.Value		verified	
+std.json.Array.appendSlice	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), []const json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.appendSliceAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), []const json.dynamic.Value) void		verified	
+std.json.Array.appendUnalignedSlice	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), []align(1) const json.dynamic.Value) error{OutOfMemory}!void		verified	
+std.json.Array.appendUnalignedSliceAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), []align(1) const json.dynamic.Value) void		verified	
+std.json.Array.print	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), comptime []const u8, anytype) error{OutOfMemory}!void		verified	
+std.json.Array.appendNTimes	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), json.dynamic.Value, usize) callconv(.@"inline") error{OutOfMemory}!void		verified	
+std.json.Array.appendNTimesAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), json.dynamic.Value, usize) callconv(.@"inline") void		verified	
+std.json.Array.resize	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) error{OutOfMemory}!void		verified	
+std.json.Array.shrinkAndFree	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) void		verified	
+std.json.Array.shrinkRetainingCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) void		verified	
+std.json.Array.clearRetainingCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.clearAndFree	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.ensureTotalCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) error{OutOfMemory}!void		verified	
+std.json.Array.ensureTotalCapacityPrecise	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) error{OutOfMemory}!void		verified	
+std.json.Array.ensureUnusedCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) error{OutOfMemory}!void		verified	
+std.json.Array.expandToCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) void		verified	
+std.json.Array.addOne	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) error{OutOfMemory}!*json.dynamic.Value		verified	
+std.json.Array.addOneAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) *json.dynamic.Value		verified	
+std.json.Array.addManyAsArray	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), comptime usize) anytype		verified	
+std.json.Array.addManyAsArrayAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), comptime usize) anytype		verified	
+std.json.Array.addManyAsSlice	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) error{OutOfMemory}![]json.dynamic.Value		verified	
+std.json.Array.addManyAsSliceAssumeCapacity	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null), usize) []json.dynamic.Value		verified	
+std.json.Array.pop	resolved	fn (*array_list.AlignedManaged(json.dynamic.Value,null)) ?json.dynamic.Value		verified	
+std.json.Array.allocatedSlice	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) []json.dynamic.Value		verified	
+std.json.Array.unusedCapacitySlice	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) []json.dynamic.Value		verified	
+std.json.Array.getLast	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) json.dynamic.Value		verified	
+std.json.Array.getLastOrNull	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) ?json.dynamic.Value		verified	
+std.json.Array.last	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) ?json.dynamic.Value		verified	
+std.json.Array.lastPtr	resolved	fn (array_list.AlignedManaged(json.dynamic.Value,null)) ?*json.dynamic.Value		verified	
+std.json.Token.object_begin	resolved	void		verified	
+std.json.Token.object_end	resolved	void		verified	
+std.json.Token.array_begin	resolved	void		verified	
+std.json.Token.array_end	resolved	void		verified	
+std.json.Token.@"true"	resolved	void		verified	
+std.json.Token.@"false"	resolved	void		verified	
+std.json.Token.@"null"	resolved	void		verified	
+std.json.Token.number	resolved	[]const u8		verified	
+std.json.Token.partial_number	resolved	[]const u8		verified	
+std.json.Token.allocated_number	resolved	[]u8		verified	
+std.json.Token.string	resolved	[]const u8		verified	
+std.json.Token.partial_string	resolved	[]const u8		verified	
+std.json.Token.partial_string_escaped_1	resolved	[1]u8		verified	
+std.json.Token.partial_string_escaped_2	resolved	[2]u8		verified	
+std.json.Token.partial_string_escaped_3	resolved	[3]u8		verified	
+std.json.Token.partial_string_escaped_4	resolved	[4]u8		verified	
+std.json.Token.allocated_string	resolved	[]u8		verified	
+std.json.Token.end_of_document	resolved	void		verified	
+std.json.Diagnostics.line_number	resolved	u64		verified	
+std.json.Diagnostics.line_start_cursor	resolved	usize		verified	
+std.json.Diagnostics.total_bytes_before_current_input	resolved	u64		verified	
+std.json.Diagnostics.cursor_pointer	resolved	*const usize		verified	
+std.json.Diagnostics.getLine	resolved	fn (*const json.Scanner.Diagnostics) u64		verified	
+std.json.Diagnostics.getColumn	resolved	fn (*const json.Scanner.Diagnostics) u64		verified	
+std.json.Diagnostics.getByteOffset	resolved	fn (*const json.Scanner.Diagnostics) u64		verified	
+std.json.Reader.scanner	resolved	json.Scanner		verified	
+std.json.Reader.reader	resolved	*Io.Reader		verified	
+std.json.Reader.init	resolved	fn (mem.Allocator, *Io.Reader) json.Scanner.Reader		verified	
+std.json.Reader.deinit	resolved	fn (*json.Scanner.Reader) void		verified	
+std.json.Reader.enableDiagnostics	resolved	fn (*json.Scanner.Reader, *json.Scanner.Diagnostics) void		verified	
+std.json.Reader.NextError	resolved	error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}		verified	
+std.json.Reader.SkipError	resolved	error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}		verified	
+std.json.Reader.AllocError	resolved	error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}		verified	
+std.json.Reader.PeekError	resolved	error{EndOfStream,ReadFailed,SyntaxError,UnexpectedEndOfInput}		verified	
+std.json.Reader.nextAlloc	resolved	fn (*json.Scanner.Reader, mem.Allocator, json.Scanner.AllocWhen) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}!json.Scanner.Token		verified	
+std.json.Reader.nextAllocMax	resolved	fn (*json.Scanner.Reader, mem.Allocator, json.Scanner.AllocWhen, usize) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}!json.Scanner.Token		verified	
+std.json.Reader.allocNextIntoArrayList	resolved	fn (*json.Scanner.Reader, *array_list.AlignedManaged(u8,null), json.Scanner.AllocWhen) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}!?[]const u8		verified	
+std.json.Reader.allocNextIntoArrayListMax	resolved	fn (*json.Scanner.Reader, *array_list.AlignedManaged(u8,null), json.Scanner.AllocWhen, usize) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput,ValueTooLong}!?[]const u8		verified	
+std.json.Reader.skipValue	resolved	fn (*json.Scanner.Reader) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}!void		verified	
+std.json.Reader.skipUntilStackHeight	resolved	fn (*json.Scanner.Reader, usize) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}!void		verified	
+std.json.Reader.stackHeight	resolved	fn (*const json.Scanner.Reader) usize		verified	
+std.json.Reader.ensureTotalStackCapacity	resolved	fn (*json.Scanner.Reader, usize) error{OutOfMemory}!void		verified	
+std.json.Reader.next	resolved	fn (*json.Scanner.Reader) error{EndOfStream,OutOfMemory,ReadFailed,SyntaxError,UnexpectedEndOfInput}!json.Scanner.Token		verified	
+std.json.Reader.peekNextTokenType	resolved	fn (*json.Scanner.Reader) error{EndOfStream,ReadFailed,SyntaxError,UnexpectedEndOfInput}!json.Scanner.TokenType		verified	
+std.json.Value.@"null"	resolved	void		verified	
+std.json.Value.@"bool"	resolved	bool		verified	
+std.json.Scanner.Token.@"true"	resolved	void		verified	
+std.json.Scanner.Token.@"false"	resolved	void		verified	
+std.json.Scanner.Token.@"null"	resolved	void		verified	

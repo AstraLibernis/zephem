@@ -1,0 +1,146 @@
+path	kind	signature	source	status	summary
+std.array_list	ns	array_list	std.zig:55	verified	
+std.array_list.Managed	fn	fn Managed(comptime T: type) type	array_list.zig:11	deprecated	Deprecated.
+std.array_list.AlignedManaged	fn	fn AlignedManaged(comptime T: type, comptime alignment: ?mem.Alignment) type	array_list.zig:16	deprecated	Deprecated.
+std.array_list.AlignedManaged()	struct		array_list.zig:22	unchecked here	
+std.array_list.AlignedManaged().items	field	Slice	array_list.zig:31	unchecked here	Contents of the list.
+std.array_list.AlignedManaged().capacity	field	usize	array_list.zig:34	unchecked here	How many T values this list can hold without allocating additional memory.
+std.array_list.AlignedManaged().allocator	field	Allocator	array_list.zig:35	unchecked here	
+std.array_list.AlignedManaged().pointer_stability	field	debug.SafetyLock	array_list.zig:38	unchecked here	Used to detect memory safety violations.
+std.array_list.AlignedManaged().Slice	const	if (alignment) |a| ([]align(a.toByteUnits()) T) else []T	array_list.zig:40	unchecked here	
+std.array_list.AlignedManaged().Slice.[then]	const	([]align(a.toByteUnits()) T)	array_list.zig:40	unchecked here	
+std.array_list.AlignedManaged().Slice.[else]	const	[]T	array_list.zig:40	unchecked here	
+std.array_list.AlignedManaged().SentinelSlice	fn	fn SentinelSlice(comptime s: T) type	array_list.zig:42	unchecked here	
+std.array_list.AlignedManaged().init	fn	fn init(gpa: Allocator) Self	array_list.zig:47	unchecked here	Deinitialize with `deinit` or use `toOwnedSlice`.
+std.array_list.AlignedManaged().initCapacity	fn	fn initCapacity(gpa: Allocator, num: usize) Allocator.Error!Self	array_list.zig:59	unchecked here	Initialize with capacity to hold `num` elements.
+std.array_list.AlignedManaged().deinit	fn	fn deinit(self: Self) void	array_list.zig:66	unchecked here	Release all allocated memory.
+std.array_list.AlignedManaged().lockPointers	fn	fn lockPointers(self: *Self) void	array_list.zig:82	unchecked here	Puts the array list into a state where any method call that would cause an existing value pointer to become invalidated will instead trigger an assertion.
+std.array_list.AlignedManaged().unlockPointers	fn	fn unlockPointers(self: *Self) void	array_list.zig:87	unchecked here	Undoes one call to `lockPointers`.
+std.array_list.AlignedManaged().fromOwnedSlice	fn	fn fromOwnedSlice(gpa: Allocator, slice: Slice) Self	array_list.zig:94	unchecked here	ArrayList takes ownership of the passed in slice.
+std.array_list.AlignedManaged().fromOwnedSliceSentinel	fn	fn fromOwnedSliceSentinel(gpa: Allocator, comptime sentinel: T, slice: [:sentinel]T) Self	array_list.zig:106	unchecked here	ArrayList takes ownership of the passed in slice.
+std.array_list.AlignedManaged().moveToUnmanaged	fn	fn moveToUnmanaged(self: *Self) Aligned(T, alignment)	array_list.zig:117	unchecked here	Initializes an ArrayList with the `items` and `capacity` fields of this ArrayList.
+std.array_list.AlignedManaged().toOwnedSlice	fn	fn toOwnedSlice(self: *Self) Allocator.Error!Slice	array_list.zig:131	unchecked here	The caller owns the returned memory.
+std.array_list.AlignedManaged().toOwnedSliceSentinel	fn	fn toOwnedSliceSentinel(self: *Self, comptime sentinel: T) Allocator.Error!SentinelSlice(sentinel)	array_list.zig:149	unchecked here	The caller owns the returned memory.
+std.array_list.AlignedManaged().clone	fn	fn clone(self: Self) Allocator.Error!Self	array_list.zig:158	unchecked here	Creates a copy of this ArrayList, using the same allocator.
+std.array_list.AlignedManaged().insert	fn	fn insert(self: *Self, index: usize, item: T) Allocator.Error!void	array_list.zig:170	unchecked here	Insert `item` at index `index`.
+std.array_list.AlignedManaged().insertAssumeCapacity	fn	fn insertAssumeCapacity(self: *Self, index: usize, item: T) void	array_list.zig:183	unchecked here	Insert `item` at index `index`.
+std.array_list.AlignedManaged().addManyAt	fn	fn addManyAt(self: *Self, index: usize, count: usize) Allocator.Error![]T	array_list.zig:199	unchecked here	Add `count` new elements at position `index`, which have `undefined` values.
+std.array_list.AlignedManaged().addManyAtAssumeCapacity	fn	fn addManyAtAssumeCapacity(self: *Self, index: usize, count: usize) []T	array_list.zig:240	unchecked here	Add `count` new elements at position `index`, which have `undefined` values.
+std.array_list.AlignedManaged().insertSlice	fn	fn insertSlice( self: *Self, index: usize, items: []const T, ) Allocator.Error!void	array_list.zig:258	unchecked here	Insert slice `items` at index `index` by moving `list[index ..
+std.array_list.AlignedManaged().replaceRange	fn	fn replaceRange(self: *Self, start: usize, len: usize, new_items: []const T) Allocator.Error!void	array_list.zig:272	unchecked here	Grows or shrinks the list as necessary.
+std.array_list.AlignedManaged().replaceRangeAssumeCapacity	fn	fn replaceRangeAssumeCapacity(self: *Self, start: usize, len: usize, new_items: []const T) void	array_list.zig:282	unchecked here	Grows or shrinks the list as necessary.
+std.array_list.AlignedManaged().append	fn	fn append(self: *Self, item: T) Allocator.Error!void	array_list.zig:290	unchecked here	Extends the list by 1 element.
+std.array_list.AlignedManaged().appendAssumeCapacity	fn	fn appendAssumeCapacity(self: *Self, item: T) void	array_list.zig:298	unchecked here	Extends the list by 1 element.
+std.array_list.AlignedManaged().orderedRemove	fn	fn orderedRemove(self: *Self, i: usize) T	array_list.zig:309	unchecked here	Remove the element at index `i`, shift elements after index `i` forward, and return the removed element.
+std.array_list.AlignedManaged().swapRemove	fn	fn swapRemove(self: *Self, i: usize) T	array_list.zig:321	unchecked here	Removes the element at the specified index and returns it.
+std.array_list.AlignedManaged().appendSlice	fn	fn appendSlice(self: *Self, items: []const T) Allocator.Error!void	array_list.zig:333	unchecked here	Append the slice of items to the list.
+std.array_list.AlignedManaged().appendSliceAssumeCapacity	fn	fn appendSliceAssumeCapacity(self: *Self, items: []const T) void	array_list.zig:341	unchecked here	Append the slice of items to the list.
+std.array_list.AlignedManaged().appendUnalignedSlice	fn	fn appendUnalignedSlice(self: *Self, items: []align(1) const T) Allocator.Error!void	array_list.zig:353	unchecked here	Append an unaligned slice of items to the list.
+std.array_list.AlignedManaged().appendUnalignedSliceAssumeCapacity	fn	fn appendUnalignedSliceAssumeCapacity(self: *Self, items: []align(1) const T) void	array_list.zig:364	unchecked here	Append the slice of items to the list.
+std.array_list.AlignedManaged().print	fn	fn print(self: *Self, comptime fmt: []const u8, args: anytype) error{OutOfMemory}!void	array_list.zig:374	unchecked here	Prints a formatted string into this list.
+std.array_list.AlignedManaged().appendNTimes	fn	fn appendNTimes(self: *Self, value: T, n: usize) Allocator.Error!void	array_list.zig:386	unchecked here	Append a value to the list `n` times.
+std.array_list.AlignedManaged().appendNTimesAssumeCapacity	fn	fn appendNTimesAssumeCapacity(self: *Self, value: T, n: usize) void	array_list.zig:397	unchecked here	Append a value to the list `n` times.
+std.array_list.AlignedManaged().resize	fn	fn resize(self: *Self, new_len: usize) Allocator.Error!void	array_list.zig:407	unchecked here	Adjust the list length to `new_len`.
+std.array_list.AlignedManaged().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, new_len: usize) void	array_list.zig:415	unchecked here	Reduce allocated capacity to `new_len`.
+std.array_list.AlignedManaged().shrinkRetainingCapacity	fn	fn shrinkRetainingCapacity(self: *Self, new_len: usize) void	array_list.zig:424	unchecked here	Reduce length to `new_len`.
+std.array_list.AlignedManaged().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	array_list.zig:433	unchecked here	Reduce length to 0.
+std.array_list.AlignedManaged().clearAndFree	fn	fn clearAndFree(self: *Self) void	array_list.zig:440	unchecked here	Invalidates all element pointers.
+std.array_list.AlignedManaged().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, new_capacity: usize) Allocator.Error!void	array_list.zig:450	unchecked here	If the current capacity is less than `new_capacity`, this function will modify the array so that it can hold at least `new_capacity` items.
+std.array_list.AlignedManaged().ensureTotalCapacityPrecise	fn	fn ensureTotalCapacityPrecise(self: *Self, new_capacity: usize) Allocator.Error!void	array_list.zig:466	unchecked here	If the current capacity is less than `new_capacity`, this function will modify the array so that it can hold exactly `new_capacity` items.
+std.array_list.AlignedManaged().ensureUnusedCapacity	fn	fn ensureUnusedCapacity(self: *Self, additional_count: usize) Allocator.Error!void	array_list.zig:494	unchecked here	Modify the array so that it can hold at least `additional_count` **more** items.
+std.array_list.AlignedManaged().expandToCapacity	fn	fn expandToCapacity(self: *Self) void	array_list.zig:501	unchecked here	Increases the array's length to match the full capacity that is already allocated.
+std.array_list.AlignedManaged().addOne	fn	fn addOne(self: *Self) Allocator.Error!*T	array_list.zig:508	unchecked here	Increase length by 1, returning pointer to the new item.
+std.array_list.AlignedManaged().addOneAssumeCapacity	fn	fn addOneAssumeCapacity(self: *Self) *T	array_list.zig:519	unchecked here	Increase length by 1, returning pointer to the new item.
+std.array_list.AlignedManaged().addManyAsArray	fn	fn addManyAsArray(self: *Self, comptime n: usize) Allocator.Error!*[n]T	array_list.zig:530	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.AlignedManaged().addManyAsArrayAssumeCapacity	fn	fn addManyAsArrayAssumeCapacity(self: *Self, comptime n: usize) *[n]T	array_list.zig:541	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.AlignedManaged().addManyAsSlice	fn	fn addManyAsSlice(self: *Self, n: usize) Allocator.Error![]T	array_list.zig:553	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.AlignedManaged().addManyAsSliceAssumeCapacity	fn	fn addManyAsSliceAssumeCapacity(self: *Self, n: usize) []T	array_list.zig:564	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.AlignedManaged().pop	fn	fn pop(self: *Self) ?T	array_list.zig:573	unchecked here	Remove and return the last element from the list, or return `null` if list is empty.
+std.array_list.AlignedManaged().allocatedSlice	fn	fn allocatedSlice(self: Self) Slice	array_list.zig:585	unchecked here	Returns a slice of all the items plus the extra capacity, whose memory contents are `undefined`.
+std.array_list.AlignedManaged().unusedCapacitySlice	fn	fn unusedCapacitySlice(self: Self) []T	array_list.zig:595	unchecked here	Returns a slice of only the extra capacity after items.
+std.array_list.AlignedManaged().getLast	fn	fn getLast(self: Self) T	array_list.zig:600	deprecated	Deprecated
+std.array_list.AlignedManaged().getLastOrNull	alias	= std.array_list.AlignedManaged().last	array_list.zig:605	deprecated	Deprecated in favor of `last`
+std.array_list.AlignedManaged().last	fn	fn last(self: Self) ?T	array_list.zig:610	unchecked here	Returns the last element from the list, or `null` if the list is empty.
+std.array_list.AlignedManaged().lastPtr	fn	fn lastPtr(self: Self) ?*T	array_list.zig:618	unchecked here	Returns a pointer to the last element from the list, or `null` if the list is empty.
+std.array_list.Aligned	fn	fn Aligned(comptime T: type, comptime alignment: ?mem.Alignment) type	array_list.zig:632	verified	A contiguous, growable list of arbitrarily aligned items in memory.
+std.array_list.Aligned()	struct		array_list.zig:638	unchecked here	
+std.array_list.Aligned().items	field	Slice	array_list.zig:647	unchecked here	Contents of the list.
+std.array_list.Aligned().capacity	field	usize	array_list.zig:650	unchecked here	How many T values this list can hold without allocating additional memory.
+std.array_list.Aligned().pointer_stability	field	debug.SafetyLock	array_list.zig:653	unchecked here	Used to detect memory safety violations.
+std.array_list.Aligned().empty	const	Self	array_list.zig:656	unchecked here	An ArrayList containing no elements.
+std.array_list.Aligned().Slice	const	if (alignment) |a| ([]align(a.toByteUnits()) T) else []T	array_list.zig:662	unchecked here	
+std.array_list.Aligned().Slice.[then]	const	([]align(a.toByteUnits()) T)	array_list.zig:662	unchecked here	
+std.array_list.Aligned().Slice.[else]	const	[]T	array_list.zig:662	unchecked here	
+std.array_list.Aligned().SentinelSlice	fn	fn SentinelSlice(comptime s: T) type	array_list.zig:664	unchecked here	
+std.array_list.Aligned().initCapacity	fn	fn initCapacity(gpa: Allocator, num: usize) Allocator.Error!Self	array_list.zig:670	unchecked here	Initialize with capacity to hold exactly `num` elements.
+std.array_list.Aligned().initBuffer	fn	fn initBuffer(buffer: Slice) Self	array_list.zig:681	unchecked here	Initialize with externally-managed memory.
+std.array_list.Aligned().deinit	fn	fn deinit(self: *Self, gpa: Allocator) void	array_list.zig:690	unchecked here	Release all allocated memory.
+std.array_list.Aligned().lockPointers	fn	fn lockPointers(self: *Self) void	array_list.zig:705	unchecked here	Puts the unmanaged array list into a state where any method call that would cause an existing value pointer to become invalidated will instead trigger an assertion.
+std.array_list.Aligned().unlockPointers	fn	fn unlockPointers(self: *Self) void	array_list.zig:710	unchecked here	Undoes one call to `lockPointers`.
+std.array_list.Aligned().toManaged	fn	fn toManaged(self: *Self, gpa: Allocator) AlignedManaged(T, alignment)	array_list.zig:716	unchecked here	Convert this list into an analogous memory-managed one.
+std.array_list.Aligned().fromOwnedSlice	fn	fn fromOwnedSlice(slice: Slice) Self	array_list.zig:727	unchecked here	ArrayList takes ownership of the passed in slice.
+std.array_list.Aligned().fromOwnedSliceSentinel	fn	fn fromOwnedSliceSentinel(comptime sentinel: T, slice: [:sentinel]T) Self	array_list.zig:737	unchecked here	ArrayList takes ownership of the passed in slice.
+std.array_list.Aligned().toOwnedSlice	fn	fn toOwnedSlice(self: *Self, gpa: Allocator) Allocator.Error!Slice	array_list.zig:748	unchecked here	The caller owns the returned memory.
+std.array_list.Aligned().toOwnedSliceSentinel	fn	fn toOwnedSliceSentinel(self: *Self, gpa: Allocator, comptime sentinel: T) Allocator.Error!SentinelSlice(sentinel)	array_list.zig:764	unchecked here	The caller owns the returned memory.
+std.array_list.Aligned().toOwnedSliceAssert	fn	fn toOwnedSliceAssert(self: *Self) Slice	array_list.zig:782	unchecked here	The caller owns the returned memory.
+std.array_list.Aligned().toOwnedSliceSentinelAssert	fn	fn toOwnedSliceSentinelAssert(self: *Self, comptime sentinel: T) SentinelSlice(sentinel)	array_list.zig:792	unchecked here	The caller owns the returned memory.
+std.array_list.Aligned().clone	fn	fn clone(self: Self, gpa: Allocator) Allocator.Error!Self	array_list.zig:800	unchecked here	Creates a copy of this ArrayList.
+std.array_list.Aligned().insert	fn	fn insert(self: *Self, gpa: Allocator, index: usize, item: T) Allocator.Error!void	array_list.zig:812	unchecked here	Insert `item` at index `index`.
+std.array_list.Aligned().insertAssumeCapacity	fn	fn insertAssumeCapacity(self: *Self, index: usize, item: T) void	array_list.zig:825	unchecked here	Insert `item` at index `index`.
+std.array_list.Aligned().insertBounded	fn	fn insertBounded(self: *Self, i: usize, item: T) error{OutOfMemory}!void	array_list.zig:841	unchecked here	Insert `item` at index `index`.
+std.array_list.Aligned().addManyAt	fn	fn addManyAt( self: *Self, gpa: Allocator, index: usize, count: usize, ) Allocator.Error![]T	array_list.zig:854	unchecked here	Add `count` new elements at position `index`, which have `undefined` values.
+std.array_list.Aligned().addManyAtAssumeCapacity	fn	fn addManyAtAssumeCapacity(self: *Self, index: usize, count: usize) []T	array_list.zig:900	unchecked here	Add `count` new elements at position `index`, which have `undefined` values.
+std.array_list.Aligned().addManyAtBounded	fn	fn addManyAtBounded(self: *Self, index: usize, count: usize) error{OutOfMemory}![]T	array_list.zig:920	unchecked here	Add `count` new elements at position `index`, which have `undefined` values, returning a slice pointing to the newly allocated elements, which becomes invalid after various `ArrayList` operations.
+std.array_list.Aligned().insertSlice	fn	fn insertSlice( self: *Self, gpa: Allocator, index: usize, items: []const T, ) Allocator.Error!void	array_list.zig:931	unchecked here	Insert slice `items` at index `index` by moving `list[index ..
+std.array_list.Aligned().insertSliceAssumeCapacity	fn	fn insertSliceAssumeCapacity( self: *Self, index: usize, items: []const T, ) void	array_list.zig:950	unchecked here	Insert slice `items` at index `index` by moving `list[index ..
+std.array_list.Aligned().insertSliceBounded	fn	fn insertSliceBounded( self: *Self, index: usize, items: []const T, ) error{OutOfMemory}!void	array_list.zig:965	unchecked here	Insert slice `items` at index `index` by moving `list[index ..
+std.array_list.Aligned().replaceRange	fn	fn replaceRange( self: *Self, gpa: Allocator, start: usize, len: usize, new_items: []const T, ) Allocator.Error!void	array_list.zig:979	unchecked here	Grows or shrinks the list as necessary.
+std.array_list.Aligned().replaceRangeAssumeCapacity	fn	fn replaceRangeAssumeCapacity( self: *Self, start: usize, len: usize, new_items: []const T, ) void	array_list.zig:994	unchecked here	Grows or shrinks the list as necessary.
+std.array_list.Aligned().replaceRangeBounded	fn	fn replaceRangeBounded( self: *Self, start: usize, len: usize, new_items: []const T, ) error{OutOfMemory}!void	array_list.zig:1014	unchecked here	Invalidates pointers to elements at and above index `start + len` when `len` and `new_items.len` are unequal.
+std.array_list.Aligned().append	fn	fn append(self: *Self, gpa: Allocator, item: T) Allocator.Error!void	array_list.zig:1026	unchecked here	Extend the list by 1 element.
+std.array_list.Aligned().appendAssumeCapacity	fn	fn appendAssumeCapacity(self: *Self, item: T) void	array_list.zig:1036	unchecked here	Extend the list by 1 element.
+std.array_list.Aligned().appendBounded	fn	fn appendBounded(self: *Self, item: T) error{OutOfMemory}!void	array_list.zig:1046	unchecked here	Extend the list by 1 element.
+std.array_list.Aligned().orderedRemove	fn	fn orderedRemove(self: *Self, i: usize) T	array_list.zig:1055	unchecked here	Remove the element at index `i` from the list and return its value.
+std.array_list.Aligned().orderedRemoveMany	fn	fn orderedRemoveMany(self: *Self, sorted_indexes: []const usize) void	array_list.zig:1073	unchecked here	Remove the elements indexed by `sorted_indexes`.
+std.array_list.Aligned().swapRemove	fn	fn swapRemove(self: *Self, i: usize) T	array_list.zig:1096	unchecked here	Removes the element at the specified index and returns it.
+std.array_list.Aligned().appendSlice	fn	fn appendSlice(self: *Self, gpa: Allocator, items: []const T) Allocator.Error!void	array_list.zig:1108	unchecked here	Append the slice of items to the list.
+std.array_list.Aligned().appendSliceAssumeCapacity	fn	fn appendSliceAssumeCapacity(self: *Self, items: []const T) void	array_list.zig:1116	unchecked here	Append the slice of items to the list.
+std.array_list.Aligned().appendSliceBounded	fn	fn appendSliceBounded(self: *Self, items: []const T) error{OutOfMemory}!void	array_list.zig:1127	unchecked here	Append the slice of items to the list.
+std.array_list.Aligned().appendUnalignedSlice	fn	fn appendUnalignedSlice(self: *Self, gpa: Allocator, items: []align(1) const T) Allocator.Error!void	array_list.zig:1136	unchecked here	Append the slice of items to the list.
+std.array_list.Aligned().appendUnalignedSliceAssumeCapacity	fn	fn appendUnalignedSliceAssumeCapacity(self: *Self, items: []align(1) const T) void	array_list.zig:1147	unchecked here	Append an unaligned slice of items to the list.
+std.array_list.Aligned().appendUnalignedSliceBounded	fn	fn appendUnalignedSliceBounded(self: *Self, items: []align(1) const T) error{OutOfMemory}!void	array_list.zig:1162	unchecked here	Append an unaligned slice of items to the list.
+std.array_list.Aligned().print	fn	fn print(self: *Self, gpa: Allocator, comptime fmt: []const u8, args: anytype) error{OutOfMemory}!void	array_list.zig:1169	unchecked here	Prints a formatted string into this list.
+std.array_list.Aligned().printAssumeCapacity	fn	fn printAssumeCapacity(self: *Self, comptime fmt: []const u8, args: anytype) void	array_list.zig:1182	unchecked here	Prints a formatted string into this list.
+std.array_list.Aligned().printBounded	fn	fn printBounded(self: *Self, comptime fmt: []const u8, args: anytype) error{OutOfMemory}!void	array_list.zig:1192	unchecked here	Prints a formatted string into this list.
+std.array_list.Aligned().appendNTimes	fn	fn appendNTimes(self: *Self, gpa: Allocator, value: T, n: usize) Allocator.Error!void	array_list.zig:1204	unchecked here	Append a value to the list `n` times.
+std.array_list.Aligned().appendNTimesAssumeCapacity	fn	fn appendNTimesAssumeCapacity(self: *Self, value: T, n: usize) void	array_list.zig:1218	unchecked here	Append a value to the list `n` times.
+std.array_list.Aligned().appendNTimesBounded	fn	fn appendNTimesBounded(self: *Self, value: T, n: usize) error{OutOfMemory}!void	array_list.zig:1234	unchecked here	Append a value to the list `n` times.
+std.array_list.Aligned().resize	fn	fn resize(self: *Self, gpa: Allocator, new_len: usize) Allocator.Error!void	array_list.zig:1244	unchecked here	Adjust the list length to `new_len`.
+std.array_list.Aligned().shrinkAndFree	fn	fn shrinkAndFree(self: *Self, gpa: Allocator, new_len: usize) void	array_list.zig:1252	unchecked here	Reduce allocated capacity to `new_len`.
+std.array_list.Aligned().shrinkAndFreePrecise	fn	fn shrinkAndFreePrecise(self: *Self, gpa: Allocator, new_len: usize) Allocator.Error!void	array_list.zig:1266	unchecked here	Reduce allocated capacity to `new_len`.
+std.array_list.Aligned().shrinkToLen	fn	fn shrinkToLen(self: *Self, gpa: Allocator) Allocator.Error!void	array_list.zig:1293	unchecked here	Shrinks capacity to match length.
+std.array_list.Aligned().shrinkToLenSentinel	fn	fn shrinkToLenSentinel(self: *Self, gpa: Allocator) Allocator.Error!void	array_list.zig:1300	unchecked here	Shrinks or expands capacity to match length + 1.
+std.array_list.Aligned().shrinkRetainingCapacity	fn	fn shrinkRetainingCapacity(self: *Self, new_len: usize) void	array_list.zig:1320	unchecked here	Reduce length to `new_len`.
+std.array_list.Aligned().clearRetainingCapacity	fn	fn clearRetainingCapacity(self: *Self) void	array_list.zig:1330	unchecked here	Reduce length to 0.
+std.array_list.Aligned().clearAndFree	fn	fn clearAndFree(self: *Self, gpa: Allocator) void	array_list.zig:1337	unchecked here	Invalidates all element pointers.
+std.array_list.Aligned().ensureTotalCapacity	fn	fn ensureTotalCapacity(self: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	array_list.zig:1347	unchecked here	Modify the array so that it can hold at least `new_capacity` items.
+std.array_list.Aligned().ensureTotalCapacityPrecise	fn	fn ensureTotalCapacityPrecise(self: *Self, gpa: Allocator, new_capacity: usize) Allocator.Error!void	array_list.zig:1355	unchecked here	If the current capacity is less than `new_capacity`, this function will modify the array so that it can hold exactly `new_capacity` items.
+std.array_list.Aligned().ensureUnusedCapacity	fn	fn ensureUnusedCapacity( self: *Self, gpa: Allocator, additional_count: usize, ) Allocator.Error!void	array_list.zig:1385	unchecked here	Modify the array so that it can hold at least `additional_count` **more** items.
+std.array_list.Aligned().expandToCapacity	fn	fn expandToCapacity(self: *Self) void	array_list.zig:1396	unchecked here	Increases the array's length to match the full capacity that is already allocated.
+std.array_list.Aligned().addOne	fn	fn addOne(self: *Self, gpa: Allocator) Allocator.Error!*T	array_list.zig:1403	unchecked here	Increase length by 1, returning pointer to the new item.
+std.array_list.Aligned().addOneAssumeCapacity	fn	fn addOneAssumeCapacity(self: *Self) *T	array_list.zig:1414	unchecked here	Increase length by 1, returning pointer to the new item.
+std.array_list.Aligned().addOneBounded	fn	fn addOneBounded(self: *Self) error{OutOfMemory}!*T	array_list.zig:1425	unchecked here	Increase length by 1, returning pointer to the new item.
+std.array_list.Aligned().addManyAsArray	fn	fn addManyAsArray(self: *Self, gpa: Allocator, comptime n: usize) Allocator.Error!*[n]T	array_list.zig:1434	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.Aligned().addManyAsArrayAssumeCapacity	fn	fn addManyAsArrayAssumeCapacity(self: *Self, comptime n: usize) *[n]T	array_list.zig:1445	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.Aligned().addManyAsArrayBounded	fn	fn addManyAsArrayBounded(self: *Self, comptime n: usize) error{OutOfMemory}!*[n]T	array_list.zig:1458	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.Aligned().addManyAsSlice	fn	fn addManyAsSlice(self: *Self, gpa: Allocator, n: usize) Allocator.Error![]T	array_list.zig:1467	unchecked here	Resize the array, adding `n` new elements, which have `undefined` values.
+std.array_list.Aligned().addManyAsSliceAssumeCapacity	fn	fn addManyAsSliceAssumeCapacity(self: *Self, n: usize) []T	array_list.zig:1478	unchecked here	Resizes the array, adding `n` new elements, which have `undefined` values, returning a slice pointing to the newly allocated elements.
+std.array_list.Aligned().addManyAsSliceBounded	fn	fn addManyAsSliceBounded(self: *Self, n: usize) error{OutOfMemory}![]T	array_list.zig:1491	unchecked here	Resizes the array, adding `n` new elements, which have `undefined` values, returning a slice pointing to the newly allocated elements.
+std.array_list.Aligned().pop	fn	fn pop(self: *Self) ?T	array_list.zig:1499	unchecked here	Remove and return the last element from the list.
+std.array_list.Aligned().allocatedSlice	fn	fn allocatedSlice(self: Self) Slice	array_list.zig:1512	unchecked here	Returns a slice of all the items plus the extra capacity, whose memory contents are `undefined`.
+std.array_list.Aligned().unusedCapacitySlice	fn	fn unusedCapacitySlice(self: Self) []T	array_list.zig:1521	unchecked here	Returns a slice of only the extra capacity after items.
+std.array_list.Aligned().getLast	fn	fn getLast(self: Self) T	array_list.zig:1526	deprecated	Deprecated
+std.array_list.Aligned().getLastOrNull	alias	= std.array_list.Aligned().last	array_list.zig:1531	deprecated	Deprecated in favor of `last`
+std.array_list.Aligned().last	fn	fn last(self: Self) ?T	array_list.zig:1535	unchecked here	Returns the last element from the list, or `null` if the list is empty.
+std.array_list.Aligned().lastPtr	fn	fn lastPtr(self: Self) ?*T	array_list.zig:1543	unchecked here	Returns a pointer to the last element from the list, or `null` if the list is empty.
+std.array_list.Aligned().growCapacity	fn	fn growCapacity(minimum: usize) usize	array_list.zig:1550	unchecked here	Called when memory growth is necessary.

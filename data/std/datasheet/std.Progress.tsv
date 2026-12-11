@@ -1,0 +1,87 @@
+path	kind	signature	source	status	summary
+std.Progress	ns	Progress	std.zig:25	verified	This API is non-allocating, non-fallible, thread-safe, and lock-free.
+std.Progress.terminal	field	Io.File	Progress.zig:18	verified	Currently this API only supports this value being set to stderr, which happens automatically inside `start`.
+std.Progress.io	field	Io	Progress.zig:20	verified	
+std.Progress.terminal_mode	field	TerminalMode	Progress.zig:22	verified	
+std.Progress.update_worker	field	?Io.Future(WorkerError!void)	Progress.zig:24	verified	
+std.Progress.redraw_event	field	Io.Event	Progress.zig:27	verified	Atomically set by SIGWINCH as well as the root done() function.
+std.Progress.need_clear	field	bool	Progress.zig:28	verified	
+std.Progress.status	field	Status	Progress.zig:29	verified	
+std.Progress.refresh_rate_ns	field	u64	Progress.zig:31	verified	
+std.Progress.initial_delay_ns	field	u64	Progress.zig:32	verified	
+std.Progress.rows	field	u16	Progress.zig:34	verified	
+std.Progress.cols	field	u16	Progress.zig:35	verified	
+std.Progress.draw_buffer	field	[]u8	Progress.zig:38	verified	Accessed only by the update thread.
+std.Progress.node_parents	field	[node_storage_buffer_len]Node.Parent	Progress.zig:43	verified	This is in a separate array from `node_storage` but with the same length so that it can be iterated over efficiently without trashing too much of the CPU cache.
+std.Progress.node_storage	field	[node_storage_buffer_len]Node.Storage	Progress.zig:44	verified	
+std.Progress.node_freelist_next	field	[node_storage_buffer_len]Node.OptionalIndex	Progress.zig:45	verified	
+std.Progress.node_freelist	field	Freelist	Progress.zig:46	verified	
+std.Progress.node_end_index	field	u32	Progress.zig:50	verified	This is the number of elements in node arrays which have been used so far.
+std.Progress.ipc_next	field	Ipc.SlotAtomic	Progress.zig:52	verified	
+std.Progress.ipc	field	[ipc_storage_buffer_len]Ipc	Progress.zig:53	verified	
+std.Progress.ipc_files	field	[ipc_storage_buffer_len]Io.File	Progress.zig:54	verified	
+std.Progress.start_failure	field	StartFailure	Progress.zig:56	verified	
+std.Progress.Status	enum	Progress.Status	Progress.zig:58	verified	
+std.Progress.Status.working	tag		Progress.zig:62	compiles here	Indicates the application is progressing towards completion of a task.
+std.Progress.Status.success	tag		Progress.zig:65	compiles here	The application has completed an operation, and is now waiting for user input rather than calling exit(0).
+std.Progress.Status.failure	tag		Progress.zig:68	compiles here	The application encountered an error, and is now waiting for user input rather than calling exit(1).
+std.Progress.Status.failure_working	tag		Progress.zig:71	compiles here	The application encountered at least one error, but is still working on more tasks.
+std.Progress.Ipc	struct	Progress.Ipc	Progress.zig:81	verified	
+std.Progress.Ipc.locked	field	bool	Progress.zig:83	verified	mutex protecting `file` use, only locked by `serializeIpc`
+std.Progress.Ipc.valid	field	bool	Progress.zig:86	verified	when unlocked: whether `file` is defined when locked: whether `file` does not need to be closed
+std.Progress.Ipc.unused	field	@Int(.unsigned, 32 - 2 - @bitSizeOf(Generation))	Progress.zig:87	verified	
+std.Progress.Ipc.generation	field	Generation	Progress.zig:88	verified	
+std.Progress.Ipc.Slot	const	u7	Progress.zig:90	verified	
+std.Progress.Ipc.Generation	const	u25	Progress.zig:91	verified	
+std.Progress.Ipc.Index	struct	Progress.Ipc.Index	Progress.zig:95	verified	
+std.Progress.Ipc.Index.slot	field	Slot	Progress.zig:96	verified	
+std.Progress.Ipc.Index.generation	field	Generation	Progress.zig:97	verified	
+std.Progress.TerminalMode	union	Progress.TerminalMode	Progress.zig:155	verified	
+std.Progress.TerminalMode.off	field	void	Progress.zig:156	verified	
+std.Progress.TerminalMode.ansi_escape_codes	field	void	Progress.zig:157	verified	
+std.Progress.TerminalMode.windows_api	field	if (is_windows) WindowsApi else noreturn	Progress.zig:160	verified	This is not the same as being run on windows because other terminals exist like MSYS/git-bash.
+std.Progress.TerminalMode.WindowsApi	struct	Progress.TerminalMode.WindowsApi	Progress.zig:162	verified	
+std.Progress.TerminalMode.WindowsApi.code_page	field	windows.UINT	Progress.zig:164	verified	The output code page of the console.
+std.Progress.Node	struct	Progress.Node	Progress.zig:170	verified	Represents one unit of progress.
+std.Progress.Node.index	field	OptionalIndex	Progress.zig:171	verified	
+std.Progress.Node.none	const	Node	Progress.zig:173	verified	
+std.Progress.Node.max_name_len	const	120	Progress.zig:175	verified	
+std.Progress.Node.OptionalIndex	enum	Progress.Node.OptionalIndex	Progress.zig:234	verified	
+std.Progress.Node.OptionalIndex.none	tag	std.math.maxInt(u8)	Progress.zig:235	compiles here	
+std.Progress.Node.OptionalIndex._	tag		Progress.zig:237	compiles here	Index into `node_storage`.
+std.Progress.Node.OptionalIndex.unwrap	fn	fn unwrap(i: @This()) ?Index	Progress.zig:239	verified	
+std.Progress.Node.Index	enum	Progress.Node.Index	Progress.zig:251	verified	Index into `node_storage`.
+std.Progress.Node.Index._	tag		Progress.zig:252	compiles here	
+std.Progress.Node.Index.toOptional	fn	fn toOptional(i: @This()) OptionalIndex	Progress.zig:260	verified	
+std.Progress.Node.start	fn	fn start(node: Node, name: []const u8, estimated_total_items: usize) Node	Progress.zig:268	verified	Create a new child progress node.
+std.Progress.Node.startFmt	fn	fn startFmt(node: Node, estimated_total_items: usize, comptime format: []const u8, args: anytype) Node	Progress.zig:309	verified	
+std.Progress.Node.completeOne	fn	fn completeOne(n: Node) void	Progress.zig:316	verified	This is the same as calling `start` and then `end` on the returned `Node`.
+std.Progress.Node.setName	fn	fn setName(n: Node, new_name: []const u8) void	Progress.zig:323	verified	Thread-safe.
+std.Progress.Node.getName	fn	fn getName(n: Node) [max_name_len]u8	Progress.zig:336	verified	Gets the name of this `Node`.
+std.Progress.Node.setCompletedItems	fn	fn setCompletedItems(n: Node, completed_items: usize) void	Progress.zig:345	verified	Thread-safe.
+std.Progress.Node.setEstimatedTotalItems	fn	fn setEstimatedTotalItems(n: Node, count: usize) void	Progress.zig:352	verified	Thread-safe.
+std.Progress.Node.increaseEstimatedTotalItems	fn	fn increaseEstimatedTotalItems(n: Node, count: usize) void	Progress.zig:361	verified	Thread-safe.
+std.Progress.Node.end	fn	fn end(n: Node) void	Progress.zig:370	verified	Finish a started `Node`.
+std.Progress.Node.setIpcFile	fn	fn setIpcFile(node: Node, expected_io_userdata: ?*anyopaque, file: Io.File) void	Progress.zig:421	verified	Used by `std.process.Child`.
+std.Progress.Node.setIpcIndex	fn	fn setIpcIndex(node: Node, ipc_index: Ipc.Index) void	Progress.zig:456	verified	
+std.Progress.Node.takeIpcIndex	fn	fn takeIpcIndex(node: Node) ?Ipc.Index	Progress.zig:461	verified	Not thread-safe.
+std.Progress.StartFailure	union	Progress.StartFailure	Progress.zig:534	verified	
+std.Progress.StartFailure.unstarted	field	void	Progress.zig:535	verified	
+std.Progress.StartFailure.spawn_ipc_worker	field	error{ConcurrencyUnavailable}	Progress.zig:536	verified	
+std.Progress.StartFailure.spawn_update_worker	field	error{ConcurrencyUnavailable}	Progress.zig:537	verified	
+std.Progress.StartFailure.parent_ipc	field	error{ UnsupportedOperation, UnrecognizedFormat }	Progress.zig:538	verified	
+std.Progress.max_packet_len	const	16384	Progress.zig:547	verified	
+std.Progress.have_ipc	const	true	Progress.zig:556	verified	
+std.Progress.have_ipc.[wasi,freestanding]	const	false	Progress.zig:557	unchecked here	
+std.Progress.have_ipc.[else]	const	true	Progress.zig:558	unchecked here	
+std.Progress.ParentFileError	const	error{EnvironmentVariableMissing,UnrecognizedFormat,UnsupportedOperation}	Progress.zig:568	verified	
+std.Progress.Options	struct	Progress.Options	Progress.zig:574	verified	
+std.Progress.Options.draw_buffer	field	[]u8	Progress.zig:581	verified	User-provided buffer with static lifetime.
+std.Progress.Options.refresh_rate_ns	field	Io.Duration	Progress.zig:583	verified	How many nanoseconds between writing updates to the terminal.
+std.Progress.Options.initial_delay_ns	field	Io.Duration	Progress.zig:585	verified	How many nanoseconds to keep the output hidden
+std.Progress.Options.estimated_total_items	field	usize	Progress.zig:588	verified	If provided, causes the progress item to have a denominator.
+std.Progress.Options.root_name	field	[]const u8	Progress.zig:589	verified	
+std.Progress.Options.disable_printing	field	bool	Progress.zig:590	verified	
+std.Progress.start	fn	fn start(io: Io, options: Options) Node	Progress.zig:600	verified	Initializes a global Progress instance.
+std.Progress.setStatus	fn	fn setStatus(new_status: Status) void	Progress.zig:684	verified	
+std.Progress.clearWrittenWithEscapeCodes	fn	fn clearWrittenWithEscapeCodes(file_writer: *Io.File.Writer) Io.Writer.Error!void	Progress.zig:913	verified	

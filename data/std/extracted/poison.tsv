@@ -1,5 +1,5 @@
 path	reason
-std.Build.package_map	std/Build.zig:1996:33: error: root source file struct 'x-2-6-7' has no member named 'dependencies'
+std.Build.package_map	std/Build.zig:1996:33: error: root source file struct '<gen>' has no member named 'dependencies'
 std.Build.abi.fuzz	error: undefined symbol: fuzzer_init
 std.Io.Dispatch	std/debug.zig:442:14: error: reached unreachable code
 std.Io.Dispatch.InitOptions	std/debug.zig:442:14: error: reached unreachable code

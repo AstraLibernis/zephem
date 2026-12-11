@@ -42,7 +42,7 @@ never folded into the base.
 5. **the shape model** (2026-07) — the parser was rebuilt around the insight that every node has
    exactly three kinds of fact: the **Tree** (where it sits), its **Attributes** (facts it carries),
    and its **Edges** (typed references it makes). The old side-files (`sigs`/`docs`/`fields`/
-   `delegates`/`examples`) collapsed into two streams — `attrs.tsv` (190,549 facts) and
+   `delegates`/`examples`) collapsed into two streams — `attrs.tsv` (190,631 facts) and
    `edges.tsv` (74,917 resolved references) — keyed to `nodes.tsv` by `path`. The parser now
    **follows `@import`** (one organism), **includes private decls** (`vis`), and **resolves each
    edge's reach** in a second pass. The `n_children` conservation law is retired; integrity is now
@@ -126,11 +126,11 @@ Everything below is self-verifying and byte-identical on rerun.
 | piece | built by | status |
 |---|---|---|
 | **the Tree** — `nodes.tsv` | `parse/walk.zig` | ✅ the spine: full std, 88,479 nodes (79,399 pub / 9,080 priv) / 533 files, depth 9; connectivity-checked |
-| **Attributes** — `attrs.tsv` | `parse/walk.zig` | ✅ 190,549 facts keyed by `path`: 12,832 sigs · 15,911 `///` docs · 44,745 field/const values · 88,478 locations · 1,938 test bodies · 1,386 modifiers · 490 error members; each keys onto a real node |
+| **Attributes** — `attrs.tsv` | `parse/walk.zig` | ✅ 190,631 facts keyed by `path`: 12,832 sigs · 15,911 `///` docs · 44,745 field/const values · 88,478 locations · 1,938 test bodies · 1,386 modifiers · 476 error members; each keys onto a real node |
 | **Edges** — `edges.tsv` | `parse/walk.zig` | ✅ 74,917 typed refs (63,284 has_type · 5,642 alias · 4,061 error_set · 1,149 imports · 31 delegates), resolved to a scope; 98% of resolvable ones land on a node/primitive; local/cross verified to resolve |
 | **factory descent** — `nodes.tsv` | `parse/walk.zig` | ✅ `fn(…) type` factories descended (members under `<fn>()`, e.g. `std.hash_map.HashMap().get`; earlier conditional returns as `<fn>().[return<k>]`; body consts the product's public members name, private under `<fn>()`); delegators record their target as a `delegates` edge |
 | **examples** — `attrs.tsv` (`example`) | `parse/walk.zig` | ✅ 1,938 `test {}` bodies, escaped to one row, anchored to the enclosing node |
-| **table of contents** — `index.tsv` | `derive/index.zig` | ✅ contiguous-block index, 6,444 containers, self-checked both ways |
+| **table of contents** — `index.tsv` | `derive/index.zig` | ✅ contiguous-block index, 6,441 containers, self-checked both ways |
 | **L5 resolved depth** — `resolved.tsv` | `reflect/resolve.zig` | ✅ 3,158 resolved + 18 partial / 15 poison containers + 893 failing decls / 913 private, zero dups |
 | **canon dedup/dealias** — `canon.tsv` | `zephem overlays` | ✅ 674 paths in 265 alias/dup families (shared resolved `@typeName`); self-checked |
 | **doc regeneration** | `zephem docs` | ✅ every markdown doc regenerated from `templates/` with live numbers from `data/std/`; byte-identical on `--check` |
@@ -428,7 +428,7 @@ are descended under `<fn>()`; `@import` is followed into one organism.
 
 ## Performance — what makes the L5 sweep faster, and what doesn't
 
-The sweep reflects **6444 containers**. Measured on the Linux desktop (lab book E71):
+The sweep reflects **6441 containers**. Measured on the Linux desktop (lab book E71):
 most of a `zig run` of one container is **analysing std's startup code** (`start.zig`,
 `std.process.Init`, `Io`) before it reaches the container, and a container that fails to compile
 costs nearly as much; the per-container reflection itself is a small fraction of that when 50

@@ -44,7 +44,7 @@ reproduces it, not the bytes.
 | stream | shape | what it is |
 |---|---|---|
 | `nodes.tsv` | Tree | 88,479 nodes (79,399 pub / 9,080 priv), incl. fields, tags, and factory members (`<fn>()`) |
-| `attrs.tsv` | Attributes | 190,549 facts — 15,911 docs · 12,832 sigs · 44,745 values · 88,478 locations · 1,938 test bodies · 1,386 modifiers · 490 error members |
+| `attrs.tsv` | Attributes | 190,631 facts — 15,911 docs · 12,832 sigs · 44,745 values · 88,478 locations · 1,938 test bodies · 1,386 modifiers · 476 error members |
 | `edges.tsv` | Edges | 74,917 typed references, 98% of the resolvable ones landing on a node/primitive |
 | `builtins.tsv` | — | 128 builtins (`@intCast`, …) from `parse/langref.zig`: the compiler's builtin table + the language reference, cross-checked |
 

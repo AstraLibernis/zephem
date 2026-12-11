@@ -1,0 +1,26 @@
+path	kind	signature	source	status	summary
+std.simd	ns	simd	std.zig:102	verified	SIMD (Single Instruction; Multiple Data) convenience functions.
+std.simd.suggestVectorLengthForCpu	fn	fn suggestVectorLengthForCpu(comptime T: type, comptime cpu: std.Target.Cpu) ?comptime_int	simd.zig:11	verified	
+std.simd.suggestVectorLength	fn	fn suggestVectorLength(comptime T: type) ?comptime_int	simd.zig:87	verified	Suggests a target-dependant vector length for a given type, or null if scalars are recommended.
+std.simd.VectorIndex	fn	fn VectorIndex(comptime VectorType: type) type	simd.zig:114	verified	Returns the smallest type of unsigned ints capable of indexing any element within the given vector type.
+std.simd.VectorCount	fn	fn VectorCount(comptime VectorType: type) type	simd.zig:119	verified	Returns the smallest type of unsigned ints capable of holding the length of the given vector type.
+std.simd.iota	fn	fn iota(comptime T: type, comptime len: usize) @Vector(len, T)	simd.zig:125	verified	Returns a vector containing the first `len` integers in order from 0 to `len`-1.
+std.simd.repeat	fn	fn repeat(comptime len: usize, vec: anytype) @Vector(len, std.meta.Child(@TypeOf(vec)))	simd.zig:141	verified	Returns a vector containing the same elements as the input, but repeated until the desired length is reached.
+std.simd.join	fn	fn join(a: anytype, b: anytype) @Vector(vectorLength(@TypeOf(a)) + vectorLength(@TypeOf(b)), std.meta.Child(@TypeOf(a)))	simd.zig:149	verified	Returns a vector containing all elements of the first vector at the lower indices followed by all elements of the second vector at the higher indices.
+std.simd.interlace	fn	fn interlace(vecs: anytype) @Vector(vectorLength(@TypeOf(vecs[0])) * vecs.len, std.meta.Child(@TypeOf(vecs[0])))	simd.zig:159	verified	Returns a vector whose elements alternates between those of each input vector.
+std.simd.deinterlace	fn	fn deinterlace( comptime vec_count: usize, interlaced: anytype, ) [vec_count]@Vector( vectorLength(@TypeOf(interlaced)) / vec_count, std.meta.Child(@TypeOf(interlaced)), )	simd.zig:191	verified	The contents of `interlaced` is evenly split between vec_count vectors that are returned as an array.
+std.simd.extract	fn	fn extract( vec: anytype, comptime first: VectorIndex(@TypeOf(vec)), comptime count: VectorCount(@TypeOf(vec)), ) @Vector(count, std.meta.Child(@TypeOf(vec)))	simd.zig:212	verified	
+std.simd.mergeShift	fn	fn mergeShift(a: anytype, b: anytype, comptime shift: VectorCount(@TypeOf(a, b))) @TypeOf(a, b)	simd.zig:251	verified	Joins two vectors, shifts them leftwards (towards lower indices) and extracts the leftmost elements into a vector the length of a and b.
+std.simd.shiftElementsRight	fn	fn shiftElementsRight(vec: anytype, comptime amount: VectorCount(@TypeOf(vec)), shift_in: std.meta.Child(@TypeOf(vec))) @TypeOf(vec)	simd.zig:259	verified	Elements are shifted rightwards (towards higher indices).
+std.simd.shiftElementsLeft	fn	fn shiftElementsLeft(vec: anytype, comptime amount: VectorCount(@TypeOf(vec)), shift_in: std.meta.Child(@TypeOf(vec))) @TypeOf(vec)	simd.zig:271	verified	Elements are shifted leftwards (towards lower indices).
+std.simd.rotateElementsLeft	fn	fn rotateElementsLeft(vec: anytype, comptime amount: VectorCount(@TypeOf(vec))) @TypeOf(vec)	simd.zig:278	verified	Elements are shifted leftwards (towards lower indices).
+std.simd.rotateElementsRight	fn	fn rotateElementsRight(vec: anytype, comptime amount: VectorCount(@TypeOf(vec))) @TypeOf(vec)	simd.zig:283	verified	Elements are shifted rightwards (towards higher indices).
+std.simd.reverseOrder	fn	fn reverseOrder(vec: anytype) @TypeOf(vec)	simd.zig:287	verified	
+std.simd.firstTrue	fn	fn firstTrue(vec: anytype) ?VectorIndex(@TypeOf(vec))	simd.zig:304	verified	
+std.simd.lastTrue	fn	fn lastTrue(vec: anytype) ?VectorIndex(@TypeOf(vec))	simd.zig:316	verified	
+std.simd.countTrues	fn	fn countTrues(vec: anytype) VectorCount(@TypeOf(vec))	simd.zig:329	verified	
+std.simd.firstIndexOfValue	fn	fn firstIndexOfValue(vec: anytype, value: std.meta.Child(@TypeOf(vec))) ?VectorIndex(@TypeOf(vec))	simd.zig:340	verified	
+std.simd.lastIndexOfValue	fn	fn lastIndexOfValue(vec: anytype, value: std.meta.Child(@TypeOf(vec))) ?VectorIndex(@TypeOf(vec))	simd.zig:346	verified	
+std.simd.countElementsWithValue	fn	fn countElementsWithValue(vec: anytype, value: std.meta.Child(@TypeOf(vec))) VectorCount(@TypeOf(vec))	simd.zig:352	verified	
+std.simd.prefixScanWithFunc	fn	fn prefixScanWithFunc( comptime hop: isize, vec: anytype, comptime ErrorType: type, comptime func: fn (@TypeOf(vec), @TypeOf(vec)) if (ErrorType == void) @TypeOf(vec) else ErrorType!@TypeOf(vec), comptime identity: std.meta.Child(@TypeOf(vec)), ) if (ErrorType == void) @TypeOf(vec) else ErrorType!@TypeOf(vec)	simd.zig:368	verified	Same as prefixScan, but with a user-provided, mathematically associative function.
+std.simd.prefixScan	fn	fn prefixScan(comptime op: std.builtin.ReduceOp, comptime hop: isize, vec: anytype) @TypeOf(vec)	simd.zig:398	verified	Returns a vector whose elements are the result of performing the specified operation on the corresponding element of the input vector and every hop'th element that came before it (or after, if hop is …

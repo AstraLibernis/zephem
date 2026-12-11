@@ -48,7 +48,7 @@ off its `path`, and the verifier reconciles the tree by that — every non-root 
 itself a node.
 
 ### `attrs.tsv` — Attributes (a node's own facts)
-`path · attr · value`. Sparse: a row exists only where the fact is present. **190,549 rows**
+`path · attr · value`. Sparse: a row exists only where the fact is present. **190,631 rows**
 across nine attributes:
 
 | attr | value | count |
@@ -61,7 +61,7 @@ across nine attributes:
 | `sig` | a `fn`'s as-written signature (`fn` keyword through return type, body excluded) | 12,832 |
 | `example` | a `test {}` body verbatim (tabs/newlines escaped so it stays one row) | 1,938 |
 | `mod` | a decl's qualifiers — `extern` (with its library: `extern "c"`)/`export`/`inline`/`noinline`/`threadlocal`/`comptime`/`var` (sparse; `var` distinguishes a mutable global from a `const`) | 1,386 |
-| `errmember` | a member of a named `error{…}` set (one row per member) | 490 |
+| `errmember` | a member of a named `error{…}` set (one row per member) | 476 |
 
 ### `edges.tsv` — Edges (typed references, resolved)
 `src · type · target · scope`. Every reference a declaration makes, **with its reach resolved**
@@ -82,8 +82,8 @@ in a second pass against the walked node set. **74,917 edges**, six types:
 | scope | count | meaning |
 |---|---|---|
 | `primitive` | 31,297 | a language builtin (`i32`, `usize`, `type`, …) |
-| `local` | 19,768 | a node inside `src`'s own container (incl. `@This()`) |
-| `cross` | 18,747 | a node elsewhere in the tree |
+| `local` | 19,783 | a node inside `src`'s own container (incl. `@This()`) |
+| `cross` | 18,732 | a node elsewhere in the tree |
 | `module` | 1,228 | outside the tree: an `@import` itself, or a path into a module that is not walked, kept whole (`builtin.os.tag`) |
 | `unresolved` | 1,490 | couldn't place it (comptime-built, exotic) |
 | `inline` | 1,006 | an inline `struct{…}`/`enum{…}` literal target |
@@ -137,7 +137,7 @@ honest "the compiler couldn't build this here", not a miss.
 statuses: `resolved` (3,158), `partial` (18 — some decls failed on their
 own), `poison` (15), `private` (913 — reachable only through a private
 decl, so not reflectable from outside its file: a fact about the path, not a failure) and
-`skipped` (2,340 — no Zig expression reaches it: an uninstantiated `()` factory, a `[…]` variant, a private `@"f.zig"` file node; or a switch-built `const` that is a container only through its variants, reflected as a decl of its parent). The verifier re-derives the buckets
+`skipped` (2,337 — no Zig expression reaches it: an uninstantiated `()` factory, a `[…]` variant, a private `@"f.zig"` file node; or a switch-built `const` that is a container only through its variants, reflected as a decl of its parent). The verifier re-derives the buckets
 from this and reconciles them against `resolved`/`poison`.
 
 Verified by the backward check in `zephem depth` (conservation, registration vs the map, no duplicates).

@@ -1,0 +1,565 @@
+path	kind	signature	source	status	summary
+std.os	ns	os	std.zig:96	verified	
+std.os.linux	ns	os.linux	os.zig:5	verified	This file provides the system interface functions for Linux matching those that are provided by libc, whether or not libc is linked.
+std.os.plan9	ns	os.plan9	os.zig:6	verified	
+std.os.plan9.fd_t	alias	= i32	os/plan9.zig:4	verified	
+std.os.plan9.STDIN_FILENO	const	0	os/plan9.zig:6	verified	
+std.os.plan9.STDOUT_FILENO	const	1	os/plan9.zig:7	verified	
+std.os.plan9.STDERR_FILENO	const	2	os/plan9.zig:8	verified	
+std.os.plan9.PATH_MAX	const	1023	os/plan9.zig:9	verified	
+std.os.plan9.syscall_bits	const	os.plan9.x86_64	os/plan9.zig:10	verified	
+std.os.plan9.syscall_bits.[x86_64]	ns		os/plan9.zig:11	unchecked here	
+std.os.plan9.syscall_bits.[x86_64].syscall1	fn	fn syscall1(sys: plan9.SYS, arg0: usize) usize	os/plan9/x86_64.zig:4	unchecked here	
+std.os.plan9.syscall_bits.[x86_64].syscall2	fn	fn syscall2(sys: plan9.SYS, arg0: usize, arg1: usize) usize	os/plan9/x86_64.zig:16	unchecked here	
+std.os.plan9.syscall_bits.[x86_64].syscall3	fn	fn syscall3(sys: plan9.SYS, arg0: usize, arg1: usize, arg2: usize) usize	os/plan9/x86_64.zig:31	unchecked here	
+std.os.plan9.syscall_bits.[x86_64].syscall4	fn	fn syscall4(sys: plan9.SYS, arg0: usize, arg1: usize, arg2: usize, arg3: usize) usize	os/plan9/x86_64.zig:49	unchecked here	
+std.os.plan9.syscall_bits.[else]	const	@compileError("more plan9 syscall implementations (needs more inline asm in stage2")	os/plan9.zig:12	unchecked here	
+std.os.plan9.E	enum	os.plan9.E	os/plan9.zig:15	verified	Ported from /sys/include/ape/errno.h
+std.os.plan9.E.SUCCESS	tag	0	os/plan9.zig:16	compiles here	
+std.os.plan9.E.DOM	tag	1000	os/plan9.zig:17	compiles here	
+std.os.plan9.E.RANGE	tag	1001	os/plan9.zig:18	compiles here	
+std.os.plan9.E.PLAN9	tag	1002	os/plan9.zig:19	compiles here	
+std.os.plan9.E.@"2BIG"	tag	1	os/plan9.zig:21	compiles here	
+std.os.plan9.E.ACCES	tag	2	os/plan9.zig:22	compiles here	
+std.os.plan9.E.AGAIN	tag	3	os/plan9.zig:23	compiles here	
+std.os.plan9.E.BADF	tag	4	os/plan9.zig:25	compiles here	
+std.os.plan9.E.BUSY	tag	5	os/plan9.zig:26	compiles here	
+std.os.plan9.E.CHILD	tag	6	os/plan9.zig:27	compiles here	
+std.os.plan9.E.DEADLK	tag	7	os/plan9.zig:28	compiles here	
+std.os.plan9.E.EXIST	tag	8	os/plan9.zig:29	compiles here	
+std.os.plan9.E.FAULT	tag	9	os/plan9.zig:30	compiles here	
+std.os.plan9.E.FBIG	tag	10	os/plan9.zig:31	compiles here	
+std.os.plan9.E.INTR	tag	11	os/plan9.zig:32	compiles here	
+std.os.plan9.E.INVAL	tag	12	os/plan9.zig:33	compiles here	
+std.os.plan9.E.IO	tag	13	os/plan9.zig:34	compiles here	
+std.os.plan9.E.ISDIR	tag	14	os/plan9.zig:35	compiles here	
+std.os.plan9.E.MFILE	tag	15	os/plan9.zig:36	compiles here	
+std.os.plan9.E.MLINK	tag	16	os/plan9.zig:37	compiles here	
+std.os.plan9.E.NAMETOOLONG	tag	17	os/plan9.zig:38	compiles here	
+std.os.plan9.E.NFILE	tag	18	os/plan9.zig:39	compiles here	
+std.os.plan9.E.NODEV	tag	19	os/plan9.zig:40	compiles here	
+std.os.plan9.E.NOENT	tag	20	os/plan9.zig:41	compiles here	
+std.os.plan9.E.NOEXEC	tag	21	os/plan9.zig:42	compiles here	
+std.os.plan9.E.NOLCK	tag	22	os/plan9.zig:43	compiles here	
+std.os.plan9.E.NOMEM	tag	23	os/plan9.zig:44	compiles here	
+std.os.plan9.E.NOSPC	tag	24	os/plan9.zig:45	compiles here	
+std.os.plan9.E.NOSYS	tag	25	os/plan9.zig:46	compiles here	
+std.os.plan9.E.NOTDIR	tag	26	os/plan9.zig:47	compiles here	
+std.os.plan9.E.NOTEMPTY	tag	27	os/plan9.zig:48	compiles here	
+std.os.plan9.E.NOTTY	tag	28	os/plan9.zig:49	compiles here	
+std.os.plan9.E.NXIO	tag	29	os/plan9.zig:50	compiles here	
+std.os.plan9.E.PERM	tag	30	os/plan9.zig:51	compiles here	
+std.os.plan9.E.PIPE	tag	31	os/plan9.zig:52	compiles here	
+std.os.plan9.E.ROFS	tag	32	os/plan9.zig:53	compiles here	
+std.os.plan9.E.SPIPE	tag	33	os/plan9.zig:54	compiles here	
+std.os.plan9.E.SRCH	tag	34	os/plan9.zig:55	compiles here	
+std.os.plan9.E.XDEV	tag	35	os/plan9.zig:56	compiles here	
+std.os.plan9.E.NOTSOCK	tag	36	os/plan9.zig:59	compiles here	
+std.os.plan9.E.PROTONOSUPPORT	tag	37	os/plan9.zig:60	compiles here	
+std.os.plan9.E.CONNREFUSED	tag	38	os/plan9.zig:62	compiles here	
+std.os.plan9.E.AFNOSUPPORT	tag	39	os/plan9.zig:63	compiles here	
+std.os.plan9.E.NOBUFS	tag	40	os/plan9.zig:64	compiles here	
+std.os.plan9.E.OPNOTSUPP	tag	41	os/plan9.zig:65	compiles here	
+std.os.plan9.E.ADDRINUSE	tag	42	os/plan9.zig:66	compiles here	
+std.os.plan9.E.DESTADDRREQ	tag	43	os/plan9.zig:67	compiles here	
+std.os.plan9.E.MSGSIZE	tag	44	os/plan9.zig:68	compiles here	
+std.os.plan9.E.NOPROTOOPT	tag	45	os/plan9.zig:69	compiles here	
+std.os.plan9.E.SOCKTNOSUPPORT	tag	46	os/plan9.zig:70	compiles here	
+std.os.plan9.E.PFNOSUPPORT	tag	47	os/plan9.zig:71	compiles here	
+std.os.plan9.E.ADDRNOTAVAIL	tag	48	os/plan9.zig:72	compiles here	
+std.os.plan9.E.NETDOWN	tag	49	os/plan9.zig:73	compiles here	
+std.os.plan9.E.NETUNREACH	tag	50	os/plan9.zig:74	compiles here	
+std.os.plan9.E.NETRESET	tag	51	os/plan9.zig:75	compiles here	
+std.os.plan9.E.CONNABORTED	tag	52	os/plan9.zig:76	compiles here	
+std.os.plan9.E.ISCONN	tag	53	os/plan9.zig:77	compiles here	
+std.os.plan9.E.NOTCONN	tag	54	os/plan9.zig:78	compiles here	
+std.os.plan9.E.SHUTDOWN	tag	55	os/plan9.zig:79	compiles here	
+std.os.plan9.E.TOOMANYREFS	tag	56	os/plan9.zig:80	compiles here	
+std.os.plan9.E.TIMEDOUT	tag	57	os/plan9.zig:81	compiles here	
+std.os.plan9.E.HOSTDOWN	tag	58	os/plan9.zig:82	compiles here	
+std.os.plan9.E.HOSTUNREACH	tag	59	os/plan9.zig:83	compiles here	
+std.os.plan9.E.GREG	tag	60	os/plan9.zig:84	compiles here	
+std.os.plan9.E.CANCELED	tag	61	os/plan9.zig:87	compiles here	
+std.os.plan9.E.INPROGRESS	tag	62	os/plan9.zig:88	compiles here	
+std.os.plan9.E.DQUOT	tag		os/plan9.zig:92	compiles here	
+std.os.plan9.E.CONNRESET	tag		os/plan9.zig:93	compiles here	
+std.os.plan9.E.OVERFLOW	tag		os/plan9.zig:94	compiles here	
+std.os.plan9.E.LOOP	tag		os/plan9.zig:95	compiles here	
+std.os.plan9.E.TXTBSY	tag		os/plan9.zig:96	compiles here	
+std.os.plan9.errno	fn	fn errno(r: usize) E	os/plan9.zig:100	verified	Get the errno from a syscall return value.
+std.os.plan9.ERRMAX	const	128	os/plan9.zig:107	verified	
+std.os.plan9.errstr	fn	fn errstr() []const u8	os/plan9.zig:110	verified	Gets whatever the last errstr was
+std.os.plan9.Plink	alias	= anyopaque	os/plan9.zig:114	verified	
+std.os.plan9.Tos	struct	os.plan9.Tos	os/plan9.zig:115	verified	
+std.os.plan9.Tos.prof	field	extern struct { /// known to be 0(ptr) pp: *Plink, /// known to be 4(ptr) next: *Plink, last: *Plink, first: *Plink, pid: u32, what: u32, }	os/plan9.zig:117	verified	Per process profiling
+std.os.plan9.Tos.prof.pp	field	*Plink	os/plan9.zig:119	unchecked here	known to be 0(ptr)
+std.os.plan9.Tos.prof.next	field	*Plink	os/plan9.zig:121	unchecked here	known to be 4(ptr)
+std.os.plan9.Tos.prof.last	field	*Plink	os/plan9.zig:122	unchecked here	
+std.os.plan9.Tos.prof.first	field	*Plink	os/plan9.zig:123	unchecked here	
+std.os.plan9.Tos.prof.pid	field	u32	os/plan9.zig:124	unchecked here	
+std.os.plan9.Tos.prof.what	field	u32	os/plan9.zig:125	unchecked here	
+std.os.plan9.Tos.cyclefreq	field	u64	os/plan9.zig:128	verified	cycle clock frequency if there is one, 0 otherwise
+std.os.plan9.Tos.kcycles	field	i64	os/plan9.zig:130	verified	cycles spent in kernel
+std.os.plan9.Tos.pcycles	field	i64	os/plan9.zig:132	verified	cycles spent in process (kernel + user)
+std.os.plan9.Tos.pid	field	u32	os/plan9.zig:134	verified	might as well put the pid here
+std.os.plan9.Tos.clock	field	u32	os/plan9.zig:135	verified	
+std.os.plan9.tos	const	*Tos	os/plan9.zig:139	verified	
+std.os.plan9.getpid	fn	fn getpid() u32	os/plan9.zig:140	verified	
+std.os.plan9.SIG	struct	os.plan9.SIG	os/plan9.zig:143	verified	
+std.os.plan9.SIG.HUP	const	1	os/plan9.zig:145	verified	hangup
+std.os.plan9.SIG.INT	const	2	os/plan9.zig:147	verified	interrupt
+std.os.plan9.SIG.QUIT	const	3	os/plan9.zig:149	verified	quit
+std.os.plan9.SIG.ILL	const	4	os/plan9.zig:151	verified	illegal instruction (not reset when caught)
+std.os.plan9.SIG.ABRT	const	5	os/plan9.zig:153	verified	used by abort
+std.os.plan9.SIG.FPE	const	6	os/plan9.zig:155	verified	floating point exception
+std.os.plan9.SIG.KILL	const	7	os/plan9.zig:157	verified	kill (cannot be caught or ignored)
+std.os.plan9.SIG.SEGV	const	8	os/plan9.zig:159	verified	segmentation violation
+std.os.plan9.SIG.PIPE	const	9	os/plan9.zig:161	verified	write on a pipe with no one to read it
+std.os.plan9.SIG.ALRM	const	10	os/plan9.zig:163	verified	alarm clock
+std.os.plan9.SIG.TERM	const	11	os/plan9.zig:165	verified	software termination signal from kill
+std.os.plan9.SIG.USR1	const	12	os/plan9.zig:167	verified	user defined signal 1
+std.os.plan9.SIG.USR2	const	13	os/plan9.zig:169	verified	user defined signal 2
+std.os.plan9.SIG.BUS	const	14	os/plan9.zig:171	verified	bus error
+std.os.plan9.SIG.CHLD	const	15	os/plan9.zig:174	verified	child process terminated or stopped
+std.os.plan9.SIG.CONT	const	16	os/plan9.zig:176	verified	continue if stopped
+std.os.plan9.SIG.STOP	const	17	os/plan9.zig:178	verified	stop
+std.os.plan9.SIG.TSTP	const	18	os/plan9.zig:180	verified	interactive stop
+std.os.plan9.SIG.TTIN	const	19	os/plan9.zig:182	verified	read from ctl tty by member of background
+std.os.plan9.SIG.TTOU	const	20	os/plan9.zig:184	verified	write to ctl tty by member of background
+std.os.plan9.sigset_t	alias	= c_long	os/plan9.zig:186	verified	
+std.os.plan9.siginfo_t	alias	= c_long	os/plan9.zig:187	verified	
+std.os.plan9.Sigaction	struct	os.plan9.Sigaction	os/plan9.zig:189	verified	
+std.os.plan9.Sigaction.handler_fn	const	*const fn (i32) callconv(.c) void	os/plan9.zig:190	verified	
+std.os.plan9.Sigaction.sigaction_fn	const	*const fn (i32, *const c_long, ?*anyopaque) callconv(.c) void	os/plan9.zig:191	verified	
+std.os.plan9.Sigaction.handler	field	extern union { handler: ?handler_fn, sigaction: ?sigaction_fn, }	os/plan9.zig:193	verified	
+std.os.plan9.Sigaction.handler.handler	field	?handler_fn	os/plan9.zig:194	unchecked here	
+std.os.plan9.Sigaction.handler.sigaction	field	?sigaction_fn	os/plan9.zig:195	unchecked here	
+std.os.plan9.Sigaction.mask	field	sigset_t	os/plan9.zig:197	verified	
+std.os.plan9.Sigaction.flags	field	c_int	os/plan9.zig:198	verified	
+std.os.plan9.AT	struct	os.plan9.AT	os/plan9.zig:200	verified	
+std.os.plan9.AT.FDCWD	const	-100	os/plan9.zig:201	verified	
+std.os.plan9.sigemptyset	fn	fn sigemptyset() sigset_t	os/plan9.zig:204	verified	
+std.os.plan9.sigaction	fn	fn sigaction(sig: u6, noalias act: ?*const Sigaction, noalias oact: ?*Sigaction) usize	os/plan9.zig:209	verified	
+std.os.plan9.SYS	enum	os.plan9.SYS	os/plan9.zig:215	verified	
+std.os.plan9.SYS.SYSR1	tag	0	os/plan9.zig:216	compiles here	
+std.os.plan9.SYS._ERRSTR	tag	1	os/plan9.zig:217	compiles here	
+std.os.plan9.SYS.BIND	tag	2	os/plan9.zig:218	compiles here	
+std.os.plan9.SYS.CHDIR	tag	3	os/plan9.zig:219	compiles here	
+std.os.plan9.SYS.CLOSE	tag	4	os/plan9.zig:220	compiles here	
+std.os.plan9.SYS.DUP	tag	5	os/plan9.zig:221	compiles here	
+std.os.plan9.SYS.ALARM	tag	6	os/plan9.zig:222	compiles here	
+std.os.plan9.SYS.EXEC	tag	7	os/plan9.zig:223	compiles here	
+std.os.plan9.SYS.EXITS	tag	8	os/plan9.zig:224	compiles here	
+std.os.plan9.SYS._FSESSION	tag	9	os/plan9.zig:225	compiles here	
+std.os.plan9.SYS.FAUTH	tag	10	os/plan9.zig:226	compiles here	
+std.os.plan9.SYS._FSTAT	tag	11	os/plan9.zig:227	compiles here	
+std.os.plan9.SYS.SEGBRK	tag	12	os/plan9.zig:228	compiles here	
+std.os.plan9.SYS._MOUNT	tag	13	os/plan9.zig:229	compiles here	
+std.os.plan9.SYS.OPEN	tag	14	os/plan9.zig:230	compiles here	
+std.os.plan9.SYS._READ	tag	15	os/plan9.zig:231	compiles here	
+std.os.plan9.SYS.OSEEK	tag	16	os/plan9.zig:232	compiles here	
+std.os.plan9.SYS.SLEEP	tag	17	os/plan9.zig:233	compiles here	
+std.os.plan9.SYS._STAT	tag	18	os/plan9.zig:234	compiles here	
+std.os.plan9.SYS.RFORK	tag	19	os/plan9.zig:235	compiles here	
+std.os.plan9.SYS._WRITE	tag	20	os/plan9.zig:236	compiles here	
+std.os.plan9.SYS.PIPE	tag	21	os/plan9.zig:237	compiles here	
+std.os.plan9.SYS.CREATE	tag	22	os/plan9.zig:238	compiles here	
+std.os.plan9.SYS.FD2PATH	tag	23	os/plan9.zig:239	compiles here	
+std.os.plan9.SYS.BRK_	tag	24	os/plan9.zig:240	compiles here	
+std.os.plan9.SYS.REMOVE	tag	25	os/plan9.zig:241	compiles here	
+std.os.plan9.SYS._WSTAT	tag	26	os/plan9.zig:242	compiles here	
+std.os.plan9.SYS._FWSTAT	tag	27	os/plan9.zig:243	compiles here	
+std.os.plan9.SYS.NOTIFY	tag	28	os/plan9.zig:244	compiles here	
+std.os.plan9.SYS.NOTED	tag	29	os/plan9.zig:245	compiles here	
+std.os.plan9.SYS.SEGATTACH	tag	30	os/plan9.zig:246	compiles here	
+std.os.plan9.SYS.SEGDETACH	tag	31	os/plan9.zig:247	compiles here	
+std.os.plan9.SYS.SEGFREE	tag	32	os/plan9.zig:248	compiles here	
+std.os.plan9.SYS.SEGFLUSH	tag	33	os/plan9.zig:249	compiles here	
+std.os.plan9.SYS.RENDEZVOUS	tag	34	os/plan9.zig:250	compiles here	
+std.os.plan9.SYS.UNMOUNT	tag	35	os/plan9.zig:251	compiles here	
+std.os.plan9.SYS._WAIT	tag	36	os/plan9.zig:252	compiles here	
+std.os.plan9.SYS.SEMACQUIRE	tag	37	os/plan9.zig:253	compiles here	
+std.os.plan9.SYS.SEMRELEASE	tag	38	os/plan9.zig:254	compiles here	
+std.os.plan9.SYS.SEEK	tag	39	os/plan9.zig:255	compiles here	
+std.os.plan9.SYS.FVERSION	tag	40	os/plan9.zig:256	compiles here	
+std.os.plan9.SYS.ERRSTR	tag	41	os/plan9.zig:257	compiles here	
+std.os.plan9.SYS.STAT	tag	42	os/plan9.zig:258	compiles here	
+std.os.plan9.SYS.FSTAT	tag	43	os/plan9.zig:259	compiles here	
+std.os.plan9.SYS.WSTAT	tag	44	os/plan9.zig:260	compiles here	
+std.os.plan9.SYS.FWSTAT	tag	45	os/plan9.zig:261	compiles here	
+std.os.plan9.SYS.MOUNT	tag	46	os/plan9.zig:262	compiles here	
+std.os.plan9.SYS.AWAIT	tag	47	os/plan9.zig:263	compiles here	
+std.os.plan9.SYS.PREAD	tag	50	os/plan9.zig:264	compiles here	
+std.os.plan9.SYS.PWRITE	tag	51	os/plan9.zig:265	compiles here	
+std.os.plan9.SYS.TSEMACQUIRE	tag	52	os/plan9.zig:266	compiles here	
+std.os.plan9.SYS._NSEC	tag	53	os/plan9.zig:267	compiles here	
+std.os.plan9.write	fn	fn write(fd: i32, buf: [*]const u8, count: usize) usize	os/plan9.zig:270	verified	
+std.os.plan9.pwrite	fn	fn pwrite(fd: i32, buf: [*]const u8, count: usize, offset: isize) usize	os/plan9.zig:273	verified	
+std.os.plan9.read	fn	fn read(fd: i32, buf: [*]const u8, count: usize) usize	os/plan9.zig:277	verified	
+std.os.plan9.pread	fn	fn pread(fd: i32, buf: [*]const u8, count: usize, offset: isize) usize	os/plan9.zig:280	verified	
+std.os.plan9.open	fn	fn open(path: [*:0]const u8, flags: u32) usize	os/plan9.zig:284	verified	
+std.os.plan9.openat	fn	fn openat(dirfd: i32, path: [*:0]const u8, flags: u32, _: mode_t) usize	os/plan9.zig:288	verified	
+std.os.plan9.fd2path	fn	fn fd2path(fd: i32, buf: [*]u8, nbuf: usize) usize	os/plan9.zig:306	verified	
+std.os.plan9.create	fn	fn create(path: [*:0]const u8, omode: mode_t, perms: usize) usize	os/plan9.zig:310	verified	
+std.os.plan9.exit	fn	fn exit(status: u8) noreturn	os/plan9.zig:314	verified	
+std.os.plan9.exits	fn	fn exits(status: ?[*:0]const u8) noreturn	os/plan9.zig:324	verified	
+std.os.plan9.close	fn	fn close(fd: i32) usize	os/plan9.zig:329	verified	
+std.os.plan9.mode_t	alias	= i32	os/plan9.zig:332	verified	
+std.os.plan9.AccessMode	enum	os.plan9.AccessMode	os/plan9.zig:334	verified	
+std.os.plan9.AccessMode.RDONLY	tag		os/plan9.zig:335	compiles here	
+std.os.plan9.AccessMode.WRONLY	tag		os/plan9.zig:336	compiles here	
+std.os.plan9.AccessMode.RDWR	tag		os/plan9.zig:337	compiles here	
+std.os.plan9.AccessMode.EXEC	tag		os/plan9.zig:338	compiles here	
+std.os.plan9.O	struct	os.plan9.O	os/plan9.zig:341	verified	
+std.os.plan9.O.access	field	AccessMode	os/plan9.zig:342	verified	
+std.os.plan9.O._2	field	u2	os/plan9.zig:343	verified	
+std.os.plan9.O.TRUNC	field	bool	os/plan9.zig:344	verified	
+std.os.plan9.O.CEXEC	field	bool	os/plan9.zig:345	verified	
+std.os.plan9.O.RCLOSE	field	bool	os/plan9.zig:346	verified	
+std.os.plan9.O._7	field	u5	os/plan9.zig:347	verified	
+std.os.plan9.O.EXCL	field	bool	os/plan9.zig:348	verified	
+std.os.plan9.O._	field	u19	os/plan9.zig:349	verified	
+std.os.plan9.ExecData	struct	os.plan9.ExecData	os/plan9.zig:352	verified	
+std.os.plan9.ExecData.etext	const	anyopaque	os/plan9.zig:353	fails here	
+std.os.plan9.ExecData.edata	const	anyopaque	os/plan9.zig:354	fails here	
+std.os.plan9.ExecData.end	const	anyopaque	os/plan9.zig:355	fails here	
+std.os.plan9.brk_	fn	fn brk_(addr: usize) i32	os/plan9.zig:363	verified	Brk sets the system's idea of the lowest bss location not used by the program (called the break) to addr rounded up to the next multiple of 8 bytes.
+std.os.plan9.sbrk	fn	fn sbrk(n: usize) usize	os/plan9.zig:369	verified	
+std.os.uefi	ns	os.uefi	os.zig:7	verified	
+std.os.wasi	ns	os.wasi	os.zig:8	verified	wasi_snapshot_preview1 spec available (in witx format) here: * typenames -- https://github.com/WebAssembly/WASI/blob/main/legacy/preview1/witx/typenames.witx * module -- https://github.com/WebAssembly…
+std.os.wasi.iovec_t	alias	= std.posix.iovec	os/wasi.zig:22	verified	
+std.os.wasi.ciovec_t	alias	= std.posix.iovec_const	os/wasi.zig:23	verified	
+std.os.wasi.args_get	fn	fn args_get(argv: [*][*:0]u8, argv_buf: [*]u8) errno_t	os/wasi.zig:25	unchecked here	
+std.os.wasi.args_sizes_get	fn	fn args_sizes_get(argc: *usize, argv_buf_size: *usize) errno_t	os/wasi.zig:26	unchecked here	
+std.os.wasi.clock_res_get	fn	fn clock_res_get(clock_id: clockid_t, resolution: *timestamp_t) errno_t	os/wasi.zig:28	unchecked here	
+std.os.wasi.clock_time_get	fn	fn clock_time_get(clock_id: clockid_t, precision: timestamp_t, timestamp: *timestamp_t) errno_t	os/wasi.zig:29	unchecked here	
+std.os.wasi.environ_get	fn	fn environ_get(environ: [*][*:0]u8, environ_buf: [*]u8) errno_t	os/wasi.zig:31	unchecked here	
+std.os.wasi.environ_sizes_get	fn	fn environ_sizes_get(environ_count: *usize, environ_buf_size: *usize) errno_t	os/wasi.zig:32	unchecked here	
+std.os.wasi.fd_advise	fn	fn fd_advise(fd: fd_t, offset: filesize_t, len: filesize_t, advice: advice_t) errno_t	os/wasi.zig:34	unchecked here	
+std.os.wasi.fd_allocate	fn	fn fd_allocate(fd: fd_t, offset: filesize_t, len: filesize_t) errno_t	os/wasi.zig:35	unchecked here	
+std.os.wasi.fd_close	fn	fn fd_close(fd: fd_t) errno_t	os/wasi.zig:36	unchecked here	
+std.os.wasi.fd_datasync	fn	fn fd_datasync(fd: fd_t) errno_t	os/wasi.zig:37	unchecked here	
+std.os.wasi.fd_pread	fn	fn fd_pread(fd: fd_t, iovs: [*]const iovec_t, iovs_len: usize, offset: filesize_t, nread: *usize) errno_t	os/wasi.zig:38	unchecked here	
+std.os.wasi.fd_pwrite	fn	fn fd_pwrite(fd: fd_t, iovs: [*]const ciovec_t, iovs_len: usize, offset: filesize_t, nwritten: *usize) errno_t	os/wasi.zig:39	unchecked here	
+std.os.wasi.fd_read	fn	fn fd_read(fd: fd_t, iovs: [*]const iovec_t, iovs_len: usize, nread: *usize) errno_t	os/wasi.zig:40	unchecked here	
+std.os.wasi.fd_readdir	fn	fn fd_readdir(fd: fd_t, buf: [*]u8, buf_len: usize, cookie: dircookie_t, bufused: *usize) errno_t	os/wasi.zig:41	unchecked here	
+std.os.wasi.fd_renumber	fn	fn fd_renumber(from: fd_t, to: fd_t) errno_t	os/wasi.zig:42	unchecked here	
+std.os.wasi.fd_seek	fn	fn fd_seek(fd: fd_t, offset: filedelta_t, whence: whence_t, newoffset: *filesize_t) errno_t	os/wasi.zig:43	unchecked here	
+std.os.wasi.fd_sync	fn	fn fd_sync(fd: fd_t) errno_t	os/wasi.zig:44	unchecked here	
+std.os.wasi.fd_tell	fn	fn fd_tell(fd: fd_t, newoffset: *filesize_t) errno_t	os/wasi.zig:45	unchecked here	
+std.os.wasi.fd_write	fn	fn fd_write(fd: fd_t, iovs: [*]const ciovec_t, iovs_len: usize, nwritten: *usize) errno_t	os/wasi.zig:46	unchecked here	
+std.os.wasi.fd_fdstat_get	fn	fn fd_fdstat_get(fd: fd_t, buf: *fdstat_t) errno_t	os/wasi.zig:48	unchecked here	
+std.os.wasi.fd_fdstat_set_flags	fn	fn fd_fdstat_set_flags(fd: fd_t, flags: fdflags_t) errno_t	os/wasi.zig:49	unchecked here	
+std.os.wasi.fd_fdstat_set_rights	fn	fn fd_fdstat_set_rights(fd: fd_t, fs_rights_base: rights_t, fs_rights_inheriting: rights_t) errno_t	os/wasi.zig:50	unchecked here	
+std.os.wasi.fd_filestat_get	fn	fn fd_filestat_get(fd: fd_t, buf: *filestat_t) errno_t	os/wasi.zig:52	unchecked here	
+std.os.wasi.fd_filestat_set_size	fn	fn fd_filestat_set_size(fd: fd_t, st_size: filesize_t) errno_t	os/wasi.zig:53	unchecked here	
+std.os.wasi.fd_filestat_set_times	fn	fn fd_filestat_set_times(fd: fd_t, st_atim: timestamp_t, st_mtim: timestamp_t, fstflags: fstflags_t) errno_t	os/wasi.zig:54	unchecked here	
+std.os.wasi.fd_prestat_get	fn	fn fd_prestat_get(fd: fd_t, buf: *prestat_t) errno_t	os/wasi.zig:56	unchecked here	
+std.os.wasi.fd_prestat_dir_name	fn	fn fd_prestat_dir_name(fd: fd_t, path: [*]u8, path_len: usize) errno_t	os/wasi.zig:57	unchecked here	
+std.os.wasi.path_create_directory	fn	fn path_create_directory(fd: fd_t, path: [*]const u8, path_len: usize) errno_t	os/wasi.zig:59	unchecked here	
+std.os.wasi.path_filestat_get	fn	fn path_filestat_get(fd: fd_t, flags: lookupflags_t, path: [*]const u8, path_len: usize, buf: *filestat_t) errno_t	os/wasi.zig:60	unchecked here	
+std.os.wasi.path_filestat_set_times	fn	fn path_filestat_set_times(fd: fd_t, flags: lookupflags_t, path: [*]const u8, path_len: usize, st_atim: timestamp_t, st_mtim: timestamp_t, fstflags: fstflags_t) errno_t	os/wasi.zig:61	unchecked here	
+std.os.wasi.path_link	fn	fn path_link(old_fd: fd_t, old_flags: lookupflags_t, old_path: [*]const u8, old_path_len: usize, new_fd: fd_t, new_path: [*]const u8, new_path_len: usize) errno_t	os/wasi.zig:62	unchecked here	
+std.os.wasi.path_open	fn	fn path_open(dirfd: fd_t, dirflags: lookupflags_t, path: [*]const u8, path_len: usize, oflags: oflags_t, fs_rights_base: rights_t, fs_rights_inheriting: rights_t, fs_flags: fdflags_t, fd: *fd_t) errno_t	os/wasi.zig:63	unchecked here	
+std.os.wasi.path_readlink	fn	fn path_readlink(fd: fd_t, path: [*]const u8, path_len: usize, buf: [*]u8, buf_len: usize, bufused: *usize) errno_t	os/wasi.zig:64	unchecked here	
+std.os.wasi.path_remove_directory	fn	fn path_remove_directory(fd: fd_t, path: [*]const u8, path_len: usize) errno_t	os/wasi.zig:65	unchecked here	
+std.os.wasi.path_rename	fn	fn path_rename(old_fd: fd_t, old_path: [*]const u8, old_path_len: usize, new_fd: fd_t, new_path: [*]const u8, new_path_len: usize) errno_t	os/wasi.zig:66	unchecked here	
+std.os.wasi.path_symlink	fn	fn path_symlink(old_path: [*]const u8, old_path_len: usize, fd: fd_t, new_path: [*]const u8, new_path_len: usize) errno_t	os/wasi.zig:67	unchecked here	
+std.os.wasi.path_unlink_file	fn	fn path_unlink_file(fd: fd_t, path: [*]const u8, path_len: usize) errno_t	os/wasi.zig:68	unchecked here	
+std.os.wasi.poll_oneoff	fn	fn poll_oneoff(in: *const subscription_t, out: *event_t, nsubscriptions: usize, nevents: *usize) errno_t	os/wasi.zig:70	unchecked here	
+std.os.wasi.proc_exit	fn	fn proc_exit(rval: exitcode_t) noreturn	os/wasi.zig:72	unchecked here	
+std.os.wasi.random_get	fn	fn random_get(buf: [*]u8, buf_len: usize) errno_t	os/wasi.zig:74	unchecked here	
+std.os.wasi.sched_yield	fn	fn sched_yield() errno_t	os/wasi.zig:76	unchecked here	
+std.os.wasi.sock_accept	fn	fn sock_accept(sock: fd_t, flags: fdflags_t, result_fd: *fd_t) errno_t	os/wasi.zig:78	unchecked here	
+std.os.wasi.sock_recv	fn	fn sock_recv(sock: fd_t, ri_data: [*]iovec_t, ri_data_len: usize, ri_flags: riflags_t, ro_datalen: *usize, ro_flags: *roflags_t) errno_t	os/wasi.zig:79	unchecked here	
+std.os.wasi.sock_send	fn	fn sock_send(sock: fd_t, si_data: [*]const ciovec_t, si_data_len: usize, si_flags: siflags_t, so_datalen: *usize) errno_t	os/wasi.zig:80	unchecked here	
+std.os.wasi.sock_shutdown	fn	fn sock_shutdown(sock: fd_t, how: sdflags_t) errno_t	os/wasi.zig:81	unchecked here	
+std.os.wasi.advice_t	enum	os.wasi.advice_t	os/wasi.zig:85	verified	
+std.os.wasi.advice_t.NORMAL	tag	0	os/wasi.zig:86	compiles here	
+std.os.wasi.advice_t.SEQUENTIAL	tag	1	os/wasi.zig:87	compiles here	
+std.os.wasi.advice_t.RANDOM	tag	2	os/wasi.zig:88	compiles here	
+std.os.wasi.advice_t.WILLNEED	tag	3	os/wasi.zig:89	compiles here	
+std.os.wasi.advice_t.DONTNEED	tag	4	os/wasi.zig:90	compiles here	
+std.os.wasi.advice_t.NOREUSE	tag	5	os/wasi.zig:91	compiles here	
+std.os.wasi.clockid_t	enum	os.wasi.clockid_t	os/wasi.zig:94	verified	
+std.os.wasi.clockid_t.REALTIME	tag	0	os/wasi.zig:95	compiles here	
+std.os.wasi.clockid_t.MONOTONIC	tag	1	os/wasi.zig:96	compiles here	
+std.os.wasi.clockid_t.PROCESS_CPUTIME_ID	tag	2	os/wasi.zig:97	compiles here	
+std.os.wasi.clockid_t.THREAD_CPUTIME_ID	tag	3	os/wasi.zig:98	compiles here	
+std.os.wasi.device_t	alias	= u64	os/wasi.zig:101	verified	
+std.os.wasi.dircookie_t	alias	= u64	os/wasi.zig:103	verified	
+std.os.wasi.DIRCOOKIE_START	const	dircookie_t	os/wasi.zig:104	verified	
+std.os.wasi.dirnamlen_t	alias	= u32	os/wasi.zig:106	verified	
+std.os.wasi.dirent_t	struct	os.wasi.dirent_t	os/wasi.zig:108	verified	
+std.os.wasi.dirent_t.next	field	dircookie_t	os/wasi.zig:109	verified	
+std.os.wasi.dirent_t.ino	field	inode_t	os/wasi.zig:110	verified	
+std.os.wasi.dirent_t.namlen	field	dirnamlen_t	os/wasi.zig:111	verified	
+std.os.wasi.dirent_t.type	field	filetype_t	os/wasi.zig:112	compiles here	
+std.os.wasi.errno_t	enum	os.wasi.errno_t	os/wasi.zig:115	verified	
+std.os.wasi.errno_t.SUCCESS	tag	0	os/wasi.zig:116	compiles here	
+std.os.wasi.errno_t.@"2BIG"	tag	1	os/wasi.zig:117	compiles here	
+std.os.wasi.errno_t.ACCES	tag	2	os/wasi.zig:118	compiles here	
+std.os.wasi.errno_t.ADDRINUSE	tag	3	os/wasi.zig:119	compiles here	
+std.os.wasi.errno_t.ADDRNOTAVAIL	tag	4	os/wasi.zig:120	compiles here	
+std.os.wasi.errno_t.AFNOSUPPORT	tag	5	os/wasi.zig:121	compiles here	
+std.os.wasi.errno_t.AGAIN	tag	6	os/wasi.zig:123	compiles here	This is also the error code used for `WOULDBLOCK`.
+std.os.wasi.errno_t.ALREADY	tag	7	os/wasi.zig:124	compiles here	
+std.os.wasi.errno_t.BADF	tag	8	os/wasi.zig:125	compiles here	
+std.os.wasi.errno_t.BADMSG	tag	9	os/wasi.zig:126	compiles here	
+std.os.wasi.errno_t.BUSY	tag	10	os/wasi.zig:127	compiles here	
+std.os.wasi.errno_t.CANCELED	tag	11	os/wasi.zig:128	compiles here	
+std.os.wasi.errno_t.CHILD	tag	12	os/wasi.zig:129	compiles here	
+std.os.wasi.errno_t.CONNABORTED	tag	13	os/wasi.zig:130	compiles here	
+std.os.wasi.errno_t.CONNREFUSED	tag	14	os/wasi.zig:131	compiles here	
+std.os.wasi.errno_t.CONNRESET	tag	15	os/wasi.zig:132	compiles here	
+std.os.wasi.errno_t.DEADLK	tag	16	os/wasi.zig:133	compiles here	
+std.os.wasi.errno_t.DESTADDRREQ	tag	17	os/wasi.zig:134	compiles here	
+std.os.wasi.errno_t.DOM	tag	18	os/wasi.zig:135	compiles here	
+std.os.wasi.errno_t.DQUOT	tag	19	os/wasi.zig:136	compiles here	
+std.os.wasi.errno_t.EXIST	tag	20	os/wasi.zig:137	compiles here	
+std.os.wasi.errno_t.FAULT	tag	21	os/wasi.zig:138	compiles here	
+std.os.wasi.errno_t.FBIG	tag	22	os/wasi.zig:139	compiles here	
+std.os.wasi.errno_t.HOSTUNREACH	tag	23	os/wasi.zig:140	compiles here	
+std.os.wasi.errno_t.IDRM	tag	24	os/wasi.zig:141	compiles here	
+std.os.wasi.errno_t.ILSEQ	tag	25	os/wasi.zig:142	compiles here	
+std.os.wasi.errno_t.INPROGRESS	tag	26	os/wasi.zig:143	compiles here	
+std.os.wasi.errno_t.INTR	tag	27	os/wasi.zig:144	compiles here	
+std.os.wasi.errno_t.INVAL	tag	28	os/wasi.zig:145	compiles here	
+std.os.wasi.errno_t.IO	tag	29	os/wasi.zig:146	compiles here	
+std.os.wasi.errno_t.ISCONN	tag	30	os/wasi.zig:147	compiles here	
+std.os.wasi.errno_t.ISDIR	tag	31	os/wasi.zig:148	compiles here	
+std.os.wasi.errno_t.LOOP	tag	32	os/wasi.zig:149	compiles here	
+std.os.wasi.errno_t.MFILE	tag	33	os/wasi.zig:150	compiles here	
+std.os.wasi.errno_t.MLINK	tag	34	os/wasi.zig:151	compiles here	
+std.os.wasi.errno_t.MSGSIZE	tag	35	os/wasi.zig:152	compiles here	
+std.os.wasi.errno_t.MULTIHOP	tag	36	os/wasi.zig:153	compiles here	
+std.os.wasi.errno_t.NAMETOOLONG	tag	37	os/wasi.zig:154	compiles here	
+std.os.wasi.errno_t.NETDOWN	tag	38	os/wasi.zig:155	compiles here	
+std.os.wasi.errno_t.NETRESET	tag	39	os/wasi.zig:156	compiles here	
+std.os.wasi.errno_t.NETUNREACH	tag	40	os/wasi.zig:157	compiles here	
+std.os.wasi.errno_t.NFILE	tag	41	os/wasi.zig:158	compiles here	
+std.os.wasi.errno_t.NOBUFS	tag	42	os/wasi.zig:159	compiles here	
+std.os.wasi.errno_t.NODEV	tag	43	os/wasi.zig:160	compiles here	
+std.os.wasi.errno_t.NOENT	tag	44	os/wasi.zig:161	compiles here	
+std.os.wasi.errno_t.NOEXEC	tag	45	os/wasi.zig:162	compiles here	
+std.os.wasi.errno_t.NOLCK	tag	46	os/wasi.zig:163	compiles here	
+std.os.wasi.errno_t.NOLINK	tag	47	os/wasi.zig:164	compiles here	
+std.os.wasi.errno_t.NOMEM	tag	48	os/wasi.zig:165	compiles here	
+std.os.wasi.errno_t.NOMSG	tag	49	os/wasi.zig:166	compiles here	
+std.os.wasi.errno_t.NOPROTOOPT	tag	50	os/wasi.zig:167	compiles here	
+std.os.wasi.errno_t.NOSPC	tag	51	os/wasi.zig:168	compiles here	
+std.os.wasi.errno_t.NOSYS	tag	52	os/wasi.zig:169	compiles here	
+std.os.wasi.errno_t.NOTCONN	tag	53	os/wasi.zig:170	compiles here	
+std.os.wasi.errno_t.NOTDIR	tag	54	os/wasi.zig:171	compiles here	
+std.os.wasi.errno_t.NOTEMPTY	tag	55	os/wasi.zig:172	compiles here	
+std.os.wasi.errno_t.NOTRECOVERABLE	tag	56	os/wasi.zig:173	compiles here	
+std.os.wasi.errno_t.NOTSOCK	tag	57	os/wasi.zig:174	compiles here	
+std.os.wasi.errno_t.OPNOTSUPP	tag	58	os/wasi.zig:176	compiles here	This is also the code used for `NOTSUP`.
+std.os.wasi.errno_t.NOTTY	tag	59	os/wasi.zig:177	compiles here	
+std.os.wasi.errno_t.NXIO	tag	60	os/wasi.zig:178	compiles here	
+std.os.wasi.errno_t.OVERFLOW	tag	61	os/wasi.zig:179	compiles here	
+std.os.wasi.errno_t.OWNERDEAD	tag	62	os/wasi.zig:180	compiles here	
+std.os.wasi.errno_t.PERM	tag	63	os/wasi.zig:181	compiles here	
+std.os.wasi.errno_t.PIPE	tag	64	os/wasi.zig:182	compiles here	
+std.os.wasi.errno_t.PROTO	tag	65	os/wasi.zig:183	compiles here	
+std.os.wasi.errno_t.PROTONOSUPPORT	tag	66	os/wasi.zig:184	compiles here	
+std.os.wasi.errno_t.PROTOTYPE	tag	67	os/wasi.zig:185	compiles here	
+std.os.wasi.errno_t.RANGE	tag	68	os/wasi.zig:186	compiles here	
+std.os.wasi.errno_t.ROFS	tag	69	os/wasi.zig:187	compiles here	
+std.os.wasi.errno_t.SPIPE	tag	70	os/wasi.zig:188	compiles here	
+std.os.wasi.errno_t.SRCH	tag	71	os/wasi.zig:189	compiles here	
+std.os.wasi.errno_t.STALE	tag	72	os/wasi.zig:190	compiles here	
+std.os.wasi.errno_t.TIMEDOUT	tag	73	os/wasi.zig:191	compiles here	
+std.os.wasi.errno_t.TXTBSY	tag	74	os/wasi.zig:192	compiles here	
+std.os.wasi.errno_t.XDEV	tag	75	os/wasi.zig:193	compiles here	
+std.os.wasi.errno_t.NOTCAPABLE	tag	76	os/wasi.zig:194	compiles here	
+std.os.wasi.errno_t._	tag		os/wasi.zig:195	compiles here	
+std.os.wasi.event_t	struct	os.wasi.event_t	os/wasi.zig:198	verified	
+std.os.wasi.event_t.userdata	field	userdata_t	os/wasi.zig:199	verified	
+std.os.wasi.event_t.@"error"	field	errno_t	os/wasi.zig:200	verified	
+std.os.wasi.event_t.type	field	eventtype_t	os/wasi.zig:201	compiles here	
+std.os.wasi.event_t.fd_readwrite	field	eventfdreadwrite_t	os/wasi.zig:202	verified	
+std.os.wasi.eventfdreadwrite_t	struct	os.wasi.eventfdreadwrite_t	os/wasi.zig:205	verified	
+std.os.wasi.eventfdreadwrite_t.nbytes	field	filesize_t	os/wasi.zig:206	verified	
+std.os.wasi.eventfdreadwrite_t.flags	field	eventrwflags_t	os/wasi.zig:207	verified	
+std.os.wasi.eventrwflags_t	alias	= u16	os/wasi.zig:210	verified	
+std.os.wasi.EVENT_FD_READWRITE_HANGUP	const	eventrwflags_t	os/wasi.zig:211	verified	
+std.os.wasi.eventtype_t	enum	os.wasi.eventtype_t	os/wasi.zig:213	verified	
+std.os.wasi.eventtype_t.CLOCK	tag	0	os/wasi.zig:214	compiles here	
+std.os.wasi.eventtype_t.FD_READ	tag	1	os/wasi.zig:215	compiles here	
+std.os.wasi.eventtype_t.FD_WRITE	tag	2	os/wasi.zig:216	compiles here	
+std.os.wasi.exitcode_t	alias	= u32	os/wasi.zig:219	verified	
+std.os.wasi.fd_t	alias	= i32	os/wasi.zig:221	verified	
+std.os.wasi.fdflags_t	struct	os.wasi.fdflags_t	os/wasi.zig:223	verified	
+std.os.wasi.fdflags_t.APPEND	field	bool	os/wasi.zig:224	verified	
+std.os.wasi.fdflags_t.DSYNC	field	bool	os/wasi.zig:225	verified	
+std.os.wasi.fdflags_t.NONBLOCK	field	bool	os/wasi.zig:226	verified	
+std.os.wasi.fdflags_t.RSYNC	field	bool	os/wasi.zig:227	verified	
+std.os.wasi.fdflags_t.SYNC	field	bool	os/wasi.zig:228	verified	
+std.os.wasi.fdflags_t._	field	u11	os/wasi.zig:229	verified	
+std.os.wasi.fdstat_t	struct	os.wasi.fdstat_t	os/wasi.zig:232	verified	
+std.os.wasi.fdstat_t.fs_filetype	field	filetype_t	os/wasi.zig:233	verified	
+std.os.wasi.fdstat_t.fs_flags	field	fdflags_t	os/wasi.zig:234	verified	
+std.os.wasi.fdstat_t.fs_rights_base	field	rights_t	os/wasi.zig:235	verified	
+std.os.wasi.fdstat_t.fs_rights_inheriting	field	rights_t	os/wasi.zig:236	verified	
+std.os.wasi.filedelta_t	alias	= i64	os/wasi.zig:239	verified	
+std.os.wasi.filesize_t	alias	= u64	os/wasi.zig:241	verified	
+std.os.wasi.filestat_t	struct	os.wasi.filestat_t	os/wasi.zig:243	verified	
+std.os.wasi.filestat_t.dev	field	device_t	os/wasi.zig:244	verified	
+std.os.wasi.filestat_t.ino	field	inode_t	os/wasi.zig:245	verified	
+std.os.wasi.filestat_t.filetype	field	filetype_t	os/wasi.zig:246	verified	
+std.os.wasi.filestat_t.nlink	field	linkcount_t	os/wasi.zig:247	verified	
+std.os.wasi.filestat_t.size	field	filesize_t	os/wasi.zig:248	verified	
+std.os.wasi.filestat_t.atim	field	timestamp_t	os/wasi.zig:249	verified	
+std.os.wasi.filestat_t.mtim	field	timestamp_t	os/wasi.zig:250	verified	
+std.os.wasi.filestat_t.ctim	field	timestamp_t	os/wasi.zig:251	verified	
+std.os.wasi.filetype_t	enum	os.wasi.filetype_t	os/wasi.zig:254	verified	
+std.os.wasi.filetype_t.UNKNOWN	tag		os/wasi.zig:255	compiles here	
+std.os.wasi.filetype_t.BLOCK_DEVICE	tag		os/wasi.zig:256	compiles here	
+std.os.wasi.filetype_t.CHARACTER_DEVICE	tag		os/wasi.zig:257	compiles here	
+std.os.wasi.filetype_t.DIRECTORY	tag		os/wasi.zig:258	compiles here	
+std.os.wasi.filetype_t.REGULAR_FILE	tag		os/wasi.zig:259	compiles here	
+std.os.wasi.filetype_t.SOCKET_DGRAM	tag		os/wasi.zig:260	compiles here	
+std.os.wasi.filetype_t.SOCKET_STREAM	tag		os/wasi.zig:261	compiles here	
+std.os.wasi.filetype_t.SYMBOLIC_LINK	tag		os/wasi.zig:262	compiles here	
+std.os.wasi.filetype_t._	tag		os/wasi.zig:263	compiles here	
+std.os.wasi.fstflags_t	struct	os.wasi.fstflags_t	os/wasi.zig:266	verified	
+std.os.wasi.fstflags_t.ATIM	field	bool	os/wasi.zig:267	verified	
+std.os.wasi.fstflags_t.ATIM_NOW	field	bool	os/wasi.zig:268	verified	
+std.os.wasi.fstflags_t.MTIM	field	bool	os/wasi.zig:269	verified	
+std.os.wasi.fstflags_t.MTIM_NOW	field	bool	os/wasi.zig:270	verified	
+std.os.wasi.fstflags_t._	field	u12	os/wasi.zig:271	verified	
+std.os.wasi.inode_t	alias	= u64	os/wasi.zig:274	verified	
+std.os.wasi.linkcount_t	alias	= u64	os/wasi.zig:276	verified	
+std.os.wasi.lookupflags_t	struct	os.wasi.lookupflags_t	os/wasi.zig:278	verified	
+std.os.wasi.lookupflags_t.SYMLINK_FOLLOW	field	bool	os/wasi.zig:279	verified	
+std.os.wasi.lookupflags_t._	field	u31	os/wasi.zig:280	verified	
+std.os.wasi.oflags_t	struct	os.wasi.oflags_t	os/wasi.zig:283	verified	
+std.os.wasi.oflags_t.CREAT	field	bool	os/wasi.zig:284	verified	
+std.os.wasi.oflags_t.DIRECTORY	field	bool	os/wasi.zig:285	verified	
+std.os.wasi.oflags_t.EXCL	field	bool	os/wasi.zig:286	verified	
+std.os.wasi.oflags_t.TRUNC	field	bool	os/wasi.zig:287	verified	
+std.os.wasi.oflags_t._	field	u12	os/wasi.zig:288	verified	
+std.os.wasi.preopentype_t	enum	os.wasi.preopentype_t	os/wasi.zig:291	verified	
+std.os.wasi.preopentype_t.DIR	tag	0	os/wasi.zig:292	compiles here	
+std.os.wasi.prestat_t	struct	os.wasi.prestat_t	os/wasi.zig:295	verified	
+std.os.wasi.prestat_t.pr_type	field	preopentype_t	os/wasi.zig:296	verified	
+std.os.wasi.prestat_t.u	field	prestat_u_t	os/wasi.zig:297	verified	
+std.os.wasi.prestat_dir_t	struct	os.wasi.prestat_dir_t	os/wasi.zig:300	verified	
+std.os.wasi.prestat_dir_t.pr_name_len	field	usize	os/wasi.zig:301	verified	
+std.os.wasi.prestat_u_t	union	os.wasi.prestat_u_t	os/wasi.zig:304	verified	
+std.os.wasi.prestat_u_t.dir	field	prestat_dir_t	os/wasi.zig:305	verified	
+std.os.wasi.riflags_t	alias	= u16	os/wasi.zig:308	verified	
+std.os.wasi.roflags_t	alias	= u16	os/wasi.zig:309	verified	
+std.os.wasi.SOCK	struct	os.wasi.SOCK	os/wasi.zig:311	verified	
+std.os.wasi.SOCK.RECV_PEEK	const	riflags_t	os/wasi.zig:312	verified	
+std.os.wasi.SOCK.RECV_WAITALL	const	riflags_t	os/wasi.zig:313	verified	
+std.os.wasi.SOCK.RECV_DATA_TRUNCATED	const	roflags_t	os/wasi.zig:315	verified	
+std.os.wasi.rights_t	struct	os.wasi.rights_t	os/wasi.zig:318	verified	
+std.os.wasi.rights_t.FD_DATASYNC	field	bool	os/wasi.zig:321	verified	The right to invoke fd_datasync.
+std.os.wasi.rights_t.FD_READ	field	bool	os/wasi.zig:324	verified	The right to invoke fd_read and sock_recv.
+std.os.wasi.rights_t.FD_SEEK	field	bool	os/wasi.zig:326	verified	The right to invoke fd_seek.
+std.os.wasi.rights_t.FD_FDSTAT_SET_FLAGS	field	bool	os/wasi.zig:328	verified	The right to invoke fd_fdstat_set_flags.
+std.os.wasi.rights_t.FD_SYNC	field	bool	os/wasi.zig:331	verified	The right to invoke fd_sync.
+std.os.wasi.rights_t.FD_TELL	field	bool	os/wasi.zig:334	verified	The right to invoke fd_seek in such a way that the file offset remains unaltered (i.e.
+std.os.wasi.rights_t.FD_WRITE	field	bool	os/wasi.zig:337	verified	The right to invoke fd_write and sock_send.
+std.os.wasi.rights_t.FD_ADVISE	field	bool	os/wasi.zig:339	verified	The right to invoke fd_advise.
+std.os.wasi.rights_t.FD_ALLOCATE	field	bool	os/wasi.zig:341	verified	The right to invoke fd_allocate.
+std.os.wasi.rights_t.PATH_CREATE_DIRECTORY	field	bool	os/wasi.zig:343	verified	The right to invoke path_create_directory.
+std.os.wasi.rights_t.PATH_CREATE_FILE	field	bool	os/wasi.zig:345	verified	If PATH_OPEN is set, the right to invoke path_open with oflags_t.CREAT.
+std.os.wasi.rights_t.PATH_LINK_SOURCE	field	bool	os/wasi.zig:347	verified	The right to invoke path_link with the file descriptor as the source directory.
+std.os.wasi.rights_t.PATH_LINK_TARGET	field	bool	os/wasi.zig:349	verified	The right to invoke path_link with the file descriptor as the target directory.
+std.os.wasi.rights_t.PATH_OPEN	field	bool	os/wasi.zig:351	verified	The right to invoke path_open.
+std.os.wasi.rights_t.FD_READDIR	field	bool	os/wasi.zig:353	verified	The right to invoke fd_readdir.
+std.os.wasi.rights_t.PATH_READLINK	field	bool	os/wasi.zig:355	verified	The right to invoke path_readlink.
+std.os.wasi.rights_t.PATH_RENAME_SOURCE	field	bool	os/wasi.zig:357	verified	The right to invoke path_rename with the file descriptor as the source directory.
+std.os.wasi.rights_t.PATH_RENAME_TARGET	field	bool	os/wasi.zig:359	verified	The right to invoke path_rename with the file descriptor as the target directory.
+std.os.wasi.rights_t.PATH_FILESTAT_GET	field	bool	os/wasi.zig:361	verified	The right to invoke path_filestat_get.
+std.os.wasi.rights_t.PATH_FILESTAT_SET_SIZE	field	bool	os/wasi.zig:368	verified	The right to change a file's size.
+std.os.wasi.rights_t.PATH_FILESTAT_SET_TIMES	field	bool	os/wasi.zig:370	verified	The right to invoke path_filestat_set_times.
+std.os.wasi.rights_t.FD_FILESTAT_GET	field	bool	os/wasi.zig:372	verified	The right to invoke fd_filestat_get.
+std.os.wasi.rights_t.FD_FILESTAT_SET_SIZE	field	bool	os/wasi.zig:374	verified	The right to invoke fd_filestat_set_size.
+std.os.wasi.rights_t.FD_FILESTAT_SET_TIMES	field	bool	os/wasi.zig:376	verified	The right to invoke fd_filestat_set_times.
+std.os.wasi.rights_t.PATH_SYMLINK	field	bool	os/wasi.zig:378	verified	The right to invoke path_symlink.
+std.os.wasi.rights_t.PATH_REMOVE_DIRECTORY	field	bool	os/wasi.zig:380	verified	The right to invoke path_remove_directory.
+std.os.wasi.rights_t.PATH_UNLINK_FILE	field	bool	os/wasi.zig:382	verified	The right to invoke path_unlink_file.
+std.os.wasi.rights_t.POLL_FD_READWRITE	field	bool	os/wasi.zig:386	verified	If FD_READ is set, includes the right to invoke poll_oneoff to subscribe to eventtype_t.FD_READ.
+std.os.wasi.rights_t.SOCK_SHUTDOWN	field	bool	os/wasi.zig:388	verified	The right to invoke sock_shutdown.
+std.os.wasi.rights_t.SOCK_ACCEPT	field	bool	os/wasi.zig:390	verified	The right to invoke sock_accept.
+std.os.wasi.rights_t._	field	u34	os/wasi.zig:391	verified	
+std.os.wasi.sdflags_t	struct	os.wasi.sdflags_t	os/wasi.zig:394	verified	
+std.os.wasi.sdflags_t.RD	field	bool	os/wasi.zig:395	verified	
+std.os.wasi.sdflags_t.WR	field	bool	os/wasi.zig:396	verified	
+std.os.wasi.sdflags_t._	field	u6	os/wasi.zig:397	verified	
+std.os.wasi.siflags_t	alias	= u16	os/wasi.zig:400	verified	
+std.os.wasi.signal_t	enum	os.wasi.signal_t	os/wasi.zig:402	verified	
+std.os.wasi.signal_t.NONE	tag	0	os/wasi.zig:403	compiles here	
+std.os.wasi.signal_t.HUP	tag	1	os/wasi.zig:404	compiles here	
+std.os.wasi.signal_t.INT	tag	2	os/wasi.zig:405	compiles here	
+std.os.wasi.signal_t.QUIT	tag	3	os/wasi.zig:406	compiles here	
+std.os.wasi.signal_t.ILL	tag	4	os/wasi.zig:407	compiles here	
+std.os.wasi.signal_t.TRAP	tag	5	os/wasi.zig:408	compiles here	
+std.os.wasi.signal_t.ABRT	tag	6	os/wasi.zig:409	compiles here	
+std.os.wasi.signal_t.BUS	tag	7	os/wasi.zig:410	compiles here	
+std.os.wasi.signal_t.FPE	tag	8	os/wasi.zig:411	compiles here	
+std.os.wasi.signal_t.KILL	tag	9	os/wasi.zig:412	compiles here	
+std.os.wasi.signal_t.USR1	tag	10	os/wasi.zig:413	compiles here	
+std.os.wasi.signal_t.SEGV	tag	11	os/wasi.zig:414	compiles here	
+std.os.wasi.signal_t.USR2	tag	12	os/wasi.zig:415	compiles here	
+std.os.wasi.signal_t.PIPE	tag	13	os/wasi.zig:416	compiles here	
+std.os.wasi.signal_t.ALRM	tag	14	os/wasi.zig:417	compiles here	
+std.os.wasi.signal_t.TERM	tag	15	os/wasi.zig:418	compiles here	
+std.os.wasi.signal_t.CHLD	tag	16	os/wasi.zig:419	compiles here	
+std.os.wasi.signal_t.CONT	tag	17	os/wasi.zig:420	compiles here	
+std.os.wasi.signal_t.STOP	tag	18	os/wasi.zig:421	compiles here	
+std.os.wasi.signal_t.TSTP	tag	19	os/wasi.zig:422	compiles here	
+std.os.wasi.signal_t.TTIN	tag	20	os/wasi.zig:423	compiles here	
+std.os.wasi.signal_t.TTOU	tag	21	os/wasi.zig:424	compiles here	
+std.os.wasi.signal_t.URG	tag	22	os/wasi.zig:425	compiles here	
+std.os.wasi.signal_t.XCPU	tag	23	os/wasi.zig:426	compiles here	
+std.os.wasi.signal_t.XFSZ	tag	24	os/wasi.zig:427	compiles here	
+std.os.wasi.signal_t.VTALRM	tag	25	os/wasi.zig:428	compiles here	
+std.os.wasi.signal_t.PROF	tag	26	os/wasi.zig:429	compiles here	
+std.os.wasi.signal_t.WINCH	tag	27	os/wasi.zig:430	compiles here	
+std.os.wasi.signal_t.POLL	tag	28	os/wasi.zig:431	compiles here	
+std.os.wasi.signal_t.PWR	tag	29	os/wasi.zig:432	compiles here	
+std.os.wasi.signal_t.SYS	tag	30	os/wasi.zig:433	compiles here	
+std.os.wasi.subclockflags_t	alias	= u16	os/wasi.zig:436	verified	
+std.os.wasi.SUBSCRIPTION_CLOCK_ABSTIME	const	subclockflags_t	os/wasi.zig:437	verified	
+std.os.wasi.subscription_t	struct	os.wasi.subscription_t	os/wasi.zig:439	verified	
+std.os.wasi.subscription_t.userdata	field	userdata_t	os/wasi.zig:440	verified	
+std.os.wasi.subscription_t.u	field	subscription_u_t	os/wasi.zig:441	verified	
+std.os.wasi.subscription_clock_t	struct	os.wasi.subscription_clock_t	os/wasi.zig:444	verified	
+std.os.wasi.subscription_clock_t.id	field	clockid_t	os/wasi.zig:445	verified	
+std.os.wasi.subscription_clock_t.timeout	field	timestamp_t	os/wasi.zig:446	verified	
+std.os.wasi.subscription_clock_t.precision	field	timestamp_t	os/wasi.zig:447	verified	
+std.os.wasi.subscription_clock_t.flags	field	subclockflags_t	os/wasi.zig:448	verified	
+std.os.wasi.subscription_fd_readwrite_t	struct	os.wasi.subscription_fd_readwrite_t	os/wasi.zig:451	verified	
+std.os.wasi.subscription_fd_readwrite_t.fd	field	fd_t	os/wasi.zig:452	verified	
+std.os.wasi.subscription_u_t	struct	os.wasi.subscription_u_t	os/wasi.zig:455	verified	
+std.os.wasi.subscription_u_t.tag	field	eventtype_t	os/wasi.zig:456	verified	
+std.os.wasi.subscription_u_t.u	field	subscription_u_u_t	os/wasi.zig:457	verified	
+std.os.wasi.subscription_u_u_t	union	os.wasi.subscription_u_u_t	os/wasi.zig:460	verified	
+std.os.wasi.subscription_u_u_t.clock	field	subscription_clock_t	os/wasi.zig:461	verified	
+std.os.wasi.subscription_u_u_t.fd_read	field	subscription_fd_readwrite_t	os/wasi.zig:462	verified	
+std.os.wasi.subscription_u_u_t.fd_write	field	subscription_fd_readwrite_t	os/wasi.zig:463	verified	
+std.os.wasi.timestamp_t	alias	= u64	os/wasi.zig:467	verified	Nanoseconds.
+std.os.wasi.userdata_t	alias	= u64	os/wasi.zig:469	verified	
+std.os.wasi.whence_t	enum	os.wasi.whence_t	os/wasi.zig:471	verified	
+std.os.wasi.whence_t.SET	tag		os/wasi.zig:471	compiles here	
+std.os.wasi.whence_t.CUR	tag		os/wasi.zig:471	compiles here	
+std.os.wasi.whence_t.END	tag		os/wasi.zig:471	compiles here	
+std.os.emscripten	ns	os.emscripten	os.zig:9	verified	
+std.os.windows	ns	os.windows	os.zig:10	verified	This file contains thin wrappers around Windows-specific APIs, with these specific goals in mind: * Convert "errno"-style error codes into Zig errors.
+std.os.targetRequiresLibC	fn	fn targetRequiresLibC(target: *const std.Target) bool	os.zig:14	verified	Returns whether the Zig standard library requires libc in order to interface with the operating system on the given target.
+std.os.requiresLibC	fn	fn requiresLibC() bool	os.zig:33	verified	Returns whether the Zig standard library requires libc in order to interface with the operating system on the current target.
+std.os.plan9.syscall_bits.syscall1	resolved	fn (os.plan9.SYS, usize) usize		verified	
+std.os.plan9.syscall_bits.syscall2	resolved	fn (os.plan9.SYS, usize, usize) usize		verified	
+std.os.plan9.syscall_bits.syscall3	resolved	fn (os.plan9.SYS, usize, usize, usize) usize		verified	
+std.os.plan9.syscall_bits.syscall4	resolved	fn (os.plan9.SYS, usize, usize, usize, usize) usize		verified	
+std.os.wasi.iovec_t.base	resolved	[*]u8		verified	
+std.os.wasi.iovec_t.len	resolved	usize		verified	
+std.os.wasi.ciovec_t.base	resolved	[*]const u8		verified	
+std.os.wasi.ciovec_t.len	resolved	usize		verified	
+std.os.wasi.dirent_t.@"type"	resolved	os.wasi.filetype_t		verified	
+std.os.wasi.event_t.@"type"	resolved	os.wasi.eventtype_t		verified	

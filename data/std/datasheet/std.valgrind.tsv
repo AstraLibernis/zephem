@@ -1,0 +1,121 @@
+path	kind	signature	source	status	summary
+std.valgrind	ns	valgrind	std.zig:109	verified	
+std.valgrind.doClientRequest	fn	fn doClientRequest(default: usize, request: usize, a1: usize, a2: usize, a3: usize, a4: usize, a5: usize) usize	valgrind.zig:5	verified	
+std.valgrind.ClientRequest	enum	valgrind.ClientRequest	valgrind.zig:106	verified	
+std.valgrind.ClientRequest.RunningOnValgrind	tag	4097	valgrind.zig:107	compiles here	
+std.valgrind.ClientRequest.DiscardTranslations	tag	4098	valgrind.zig:108	compiles here	
+std.valgrind.ClientRequest.ClientCall0	tag	4353	valgrind.zig:109	compiles here	
+std.valgrind.ClientRequest.ClientCall1	tag	4354	valgrind.zig:110	compiles here	
+std.valgrind.ClientRequest.ClientCall2	tag	4355	valgrind.zig:111	compiles here	
+std.valgrind.ClientRequest.ClientCall3	tag	4356	valgrind.zig:112	compiles here	
+std.valgrind.ClientRequest.CountErrors	tag	4609	valgrind.zig:113	compiles here	
+std.valgrind.ClientRequest.GdbMonitorCommand	tag	4610	valgrind.zig:114	compiles here	
+std.valgrind.ClientRequest.MalloclikeBlock	tag	4865	valgrind.zig:115	compiles here	
+std.valgrind.ClientRequest.ResizeinplaceBlock	tag	4875	valgrind.zig:116	compiles here	
+std.valgrind.ClientRequest.FreelikeBlock	tag	4866	valgrind.zig:117	compiles here	
+std.valgrind.ClientRequest.CreateMempool	tag	4867	valgrind.zig:118	compiles here	
+std.valgrind.ClientRequest.DestroyMempool	tag	4868	valgrind.zig:119	compiles here	
+std.valgrind.ClientRequest.MempoolAlloc	tag	4869	valgrind.zig:120	compiles here	
+std.valgrind.ClientRequest.MempoolFree	tag	4870	valgrind.zig:121	compiles here	
+std.valgrind.ClientRequest.MempoolTrim	tag	4871	valgrind.zig:122	compiles here	
+std.valgrind.ClientRequest.MoveMempool	tag	4872	valgrind.zig:123	compiles here	
+std.valgrind.ClientRequest.MempoolChange	tag	4873	valgrind.zig:124	compiles here	
+std.valgrind.ClientRequest.MempoolExists	tag	4874	valgrind.zig:125	compiles here	
+std.valgrind.ClientRequest.Printf	tag	5121	valgrind.zig:126	compiles here	
+std.valgrind.ClientRequest.PrintfBacktrace	tag	5122	valgrind.zig:127	compiles here	
+std.valgrind.ClientRequest.PrintfValistByRef	tag	5123	valgrind.zig:128	compiles here	
+std.valgrind.ClientRequest.PrintfBacktraceValistByRef	tag	5124	valgrind.zig:129	compiles here	
+std.valgrind.ClientRequest.StackRegister	tag	5377	valgrind.zig:130	compiles here	
+std.valgrind.ClientRequest.StackDeregister	tag	5378	valgrind.zig:131	compiles here	
+std.valgrind.ClientRequest.StackChange	tag	5379	valgrind.zig:132	compiles here	
+std.valgrind.ClientRequest.LoadPdbDebuginfo	tag	5633	valgrind.zig:133	compiles here	
+std.valgrind.ClientRequest.MapIpToSrcloc	tag	5889	valgrind.zig:134	compiles here	
+std.valgrind.ClientRequest.ChangeErrDisablement	tag	6145	valgrind.zig:135	compiles here	
+std.valgrind.ClientRequest.VexInitForIri	tag	6401	valgrind.zig:136	compiles here	
+std.valgrind.ClientRequest.InnerThreads	tag	6402	valgrind.zig:137	compiles here	
+std.valgrind.ToolBase	fn	fn ToolBase(base: [2]u8) u32	valgrind.zig:139	verified	
+std.valgrind.IsTool	fn	fn IsTool(base: [2]u8, code: usize) bool	valgrind.zig:142	verified	
+std.valgrind.runningOnValgrind	fn	fn runningOnValgrind() usize	valgrind.zig:158	verified	Returns the number of Valgrinds this code is running under.
+std.valgrind.discardTranslations	fn	fn discardTranslations(qzz: []const u8) void	valgrind.zig:169	verified	Discard translation of code in the slice qzz.
+std.valgrind.innerThreads	fn	fn innerThreads(qzz: [*]u8) void	valgrind.zig:173	verified	
+std.valgrind.nonSimdCall0	fn	fn nonSimdCall0(func: fn (usize) usize) usize	valgrind.zig:177	verified	
+std.valgrind.nonSimdCall1	fn	fn nonSimdCall1(func: fn (usize, usize) usize, a1: usize) usize	valgrind.zig:181	verified	
+std.valgrind.nonSimdCall2	fn	fn nonSimdCall2(func: fn (usize, usize, usize) usize, a1: usize, a2: usize) usize	valgrind.zig:185	verified	
+std.valgrind.nonSimdCall3	fn	fn nonSimdCall3(func: fn (usize, usize, usize, usize) usize, a1: usize, a2: usize, a3: usize) usize	valgrind.zig:189	verified	
+std.valgrind.countErrors	fn	fn countErrors() usize	valgrind.zig:196	verified	Counts the number of errors that have been recorded by a tool.
+std.valgrind.mallocLikeBlock	fn	fn mallocLikeBlock(mem: []u8, rzB: usize, is_zeroed: bool) void	valgrind.zig:201	verified	
+std.valgrind.resizeInPlaceBlock	fn	fn resizeInPlaceBlock(oldmem: []u8, newsize: usize, rzB: usize) void	valgrind.zig:205	verified	
+std.valgrind.freeLikeBlock	fn	fn freeLikeBlock(addr: [*]u8, rzB: usize) void	valgrind.zig:209	verified	
+std.valgrind.MempoolFlags	struct	valgrind.MempoolFlags	valgrind.zig:214	verified	Create a memory pool.
+std.valgrind.MempoolFlags.AutoFree	const	1	valgrind.zig:215	verified	
+std.valgrind.MempoolFlags.MetaPool	const	2	valgrind.zig:216	verified	
+std.valgrind.createMempool	fn	fn createMempool(pool: [*]u8, rzB: usize, is_zeroed: bool, flags: usize) void	valgrind.zig:218	verified	
+std.valgrind.destroyMempool	fn	fn destroyMempool(pool: [*]u8) void	valgrind.zig:223	verified	Destroy a memory pool.
+std.valgrind.mempoolAlloc	fn	fn mempoolAlloc(pool: [*]u8, mem: []u8) void	valgrind.zig:228	verified	Associate a piece of memory with a memory pool.
+std.valgrind.mempoolFree	fn	fn mempoolFree(pool: [*]u8, addr: [*]u8) void	valgrind.zig:233	verified	Disassociate a piece of memory from a memory pool.
+std.valgrind.mempoolTrim	fn	fn mempoolTrim(pool: [*]u8, mem: []u8) void	valgrind.zig:238	verified	Disassociate any pieces outside a particular range.
+std.valgrind.moveMempool	fn	fn moveMempool(poolA: [*]u8, poolB: [*]u8) void	valgrind.zig:243	verified	Resize and/or move a piece associated with a memory pool.
+std.valgrind.mempoolChange	fn	fn mempoolChange(pool: [*]u8, addrA: [*]u8, mem: []u8) void	valgrind.zig:248	verified	Resize and/or move a piece associated with a memory pool.
+std.valgrind.mempoolExists	fn	fn mempoolExists(pool: [*]u8) bool	valgrind.zig:253	verified	Return if a mempool exists.
+std.valgrind.stackRegister	fn	fn stackRegister(stack: []u8) usize	valgrind.zig:260	verified	Mark a piece of memory as being a stack.
+std.valgrind.stackDeregister	fn	fn stackDeregister(id: usize) void	valgrind.zig:265	verified	Unmark the piece of memory associated with a stack id as being a stack.
+std.valgrind.stackChange	fn	fn stackChange(id: usize, newstack: []u8) void	valgrind.zig:272	verified	Change the start and end address of the stack id.
+std.valgrind.mapIpToSrcloc	fn	fn mapIpToSrcloc(addr: *const u8, buf64: [64]u8) usize	valgrind.zig:287	verified	Map a code address to a source file name and line number.
+std.valgrind.disableErrorReporting	fn	fn disableErrorReporting() void	valgrind.zig:299	verified	Disable error reporting for this thread.
+std.valgrind.enableErrorReporting	fn	fn enableErrorReporting() void	valgrind.zig:304	verified	Re-enable error reporting.
+std.valgrind.monitorCommand	fn	fn monitorCommand(command: [*]u8) bool	valgrind.zig:313	verified	Execute a monitor command from the client program.
+std.valgrind.memcheck	ns	valgrind.memcheck	valgrind.zig:317	verified	
+std.valgrind.memcheck.ClientRequest	enum	valgrind.memcheck.ClientRequest	valgrind/memcheck.zig:5	verified	
+std.valgrind.memcheck.ClientRequest.MakeMemNoAccess	tag	valgrind.ToolBase("MC".*)	valgrind/memcheck.zig:6	compiles here	
+std.valgrind.memcheck.ClientRequest.MakeMemUndefined	tag		valgrind/memcheck.zig:7	compiles here	
+std.valgrind.memcheck.ClientRequest.MakeMemDefined	tag		valgrind/memcheck.zig:8	compiles here	
+std.valgrind.memcheck.ClientRequest.Discard	tag		valgrind/memcheck.zig:9	compiles here	
+std.valgrind.memcheck.ClientRequest.CheckMemIsAddressable	tag		valgrind/memcheck.zig:10	compiles here	
+std.valgrind.memcheck.ClientRequest.CheckMemIsDefined	tag		valgrind/memcheck.zig:11	compiles here	
+std.valgrind.memcheck.ClientRequest.DoLeakCheck	tag		valgrind/memcheck.zig:12	compiles here	
+std.valgrind.memcheck.ClientRequest.CountLeaks	tag		valgrind/memcheck.zig:13	compiles here	
+std.valgrind.memcheck.ClientRequest.GetVbits	tag		valgrind/memcheck.zig:14	compiles here	
+std.valgrind.memcheck.ClientRequest.SetVbits	tag		valgrind/memcheck.zig:15	compiles here	
+std.valgrind.memcheck.ClientRequest.CreateBlock	tag		valgrind/memcheck.zig:16	compiles here	
+std.valgrind.memcheck.ClientRequest.MakeMemDefinedIfAddressable	tag		valgrind/memcheck.zig:17	compiles here	
+std.valgrind.memcheck.ClientRequest.CountLeakBlocks	tag		valgrind/memcheck.zig:18	compiles here	
+std.valgrind.memcheck.ClientRequest.EnableAddrErrorReportingInRange	tag		valgrind/memcheck.zig:19	compiles here	
+std.valgrind.memcheck.ClientRequest.DisableAddrErrorReportingInRange	tag		valgrind/memcheck.zig:20	compiles here	
+std.valgrind.memcheck.makeMemNoAccess	fn	fn makeMemNoAccess(qzz: []const u8) void	valgrind/memcheck.zig:32	verified	Mark memory at qzz.ptr as unaddressable for qzz.len bytes.
+std.valgrind.memcheck.makeMemUndefined	fn	fn makeMemUndefined(qzz: []const u8) void	valgrind/memcheck.zig:38	verified	Mark memory at qzz.ptr as addressable but undefined for qzz.len bytes.
+std.valgrind.memcheck.makeMemDefined	fn	fn makeMemDefined(qzz: []const u8) void	valgrind/memcheck.zig:44	verified	Mark memory at qzz.ptr as addressable and defined or qzz.len bytes.
+std.valgrind.memcheck.makeMemDefinedIfAddressable	fn	fn makeMemDefinedIfAddressable(qzz: []const u8) void	valgrind/memcheck.zig:52	verified	Similar to makeMemDefined except that addressability is not altered: bytes which are addressable are marked as defined, but those which are not addressable are left unchanged.
+std.valgrind.memcheck.createBlock	fn	fn createBlock(qzz: []const u8, desc: [*:0]const u8) usize	valgrind/memcheck.zig:61	verified	Create a block-description handle.
+std.valgrind.memcheck.discard	fn	fn discard(blkindex: usize) bool	valgrind/memcheck.zig:68	verified	Discard a block-description-handle.
+std.valgrind.memcheck.checkMemIsAddressable	fn	fn checkMemIsAddressable(qzz: []const u8) usize	valgrind/memcheck.zig:77	verified	Check that memory at qzz.ptr is addressable for qzz.len bytes.
+std.valgrind.memcheck.checkMemIsDefined	fn	fn checkMemIsDefined(qzz: []const u8) usize	valgrind/memcheck.zig:85	verified	Check that memory at qzz.ptr is addressable and defined for qzz.len bytes.
+std.valgrind.memcheck.doLeakCheck	fn	fn doLeakCheck() void	valgrind/memcheck.zig:90	verified	Do a full memory leak check (like --leak-check=full) mid-execution.
+std.valgrind.memcheck.doAddedLeakCheck	fn	fn doAddedLeakCheck() void	valgrind/memcheck.zig:97	verified	Same as doLeakCheck() but only showing the entries for which there was an increase in leaked bytes or leaked nr of blocks since the previous leak search.
+std.valgrind.memcheck.doChangedLeakCheck	fn	fn doChangedLeakCheck() void	valgrind/memcheck.zig:104	verified	Same as doAddedLeakCheck() but showing entries with increased or decreased leaked bytes/blocks since previous leak search.
+std.valgrind.memcheck.doQuickLeakCheck	fn	fn doQuickLeakCheck() void	valgrind/memcheck.zig:109	verified	Do a summary memory leak check (like --leak-check=summary) mid-execution.
+std.valgrind.memcheck.countLeaks	fn	fn countLeaks() CountResult	valgrind/memcheck.zig:122	verified	
+std.valgrind.memcheck.countLeakBlocks	fn	fn countLeakBlocks() CountResult	valgrind/memcheck.zig:152	verified	
+std.valgrind.memcheck.getVbits	fn	fn getVbits(zza: []u8, zzvbits: []u8) u2	valgrind/memcheck.zig:190	verified	Get the validity data for addresses zza and copy it into the provided zzvbits array.
+std.valgrind.memcheck.setVbits	fn	fn setVbits(zzvbits: []u8, zza: []u8) u2	valgrind/memcheck.zig:203	verified	Set the validity data for addresses zza, copying it from the provided zzvbits array.
+std.valgrind.memcheck.disableAddrErrorReportingInRange	fn	fn disableAddrErrorReportingInRange(qzz: []u8) usize	valgrind/memcheck.zig:210	verified	Disable and re-enable reporting of addressing errors in the specified address range.
+std.valgrind.memcheck.enableAddrErrorReportingInRange	fn	fn enableAddrErrorReportingInRange(qzz: []u8) usize	valgrind/memcheck.zig:215	verified	
+std.valgrind.callgrind	ns	valgrind.callgrind	valgrind.zig:318	verified	
+std.valgrind.callgrind.ClientRequest	enum	valgrind.callgrind.ClientRequest	valgrind/callgrind.zig:4	verified	
+std.valgrind.callgrind.ClientRequest.DumpStats	tag	valgrind.ToolBase("CT".*)	valgrind/callgrind.zig:5	compiles here	
+std.valgrind.callgrind.ClientRequest.ZeroStats	tag		valgrind/callgrind.zig:6	compiles here	
+std.valgrind.callgrind.ClientRequest.ToggleCollect	tag		valgrind/callgrind.zig:7	compiles here	
+std.valgrind.callgrind.ClientRequest.DumpStatsAt	tag		valgrind/callgrind.zig:8	compiles here	
+std.valgrind.callgrind.ClientRequest.StartInstrumentation	tag		valgrind/callgrind.zig:9	compiles here	
+std.valgrind.callgrind.ClientRequest.StopInstrumentation	tag		valgrind/callgrind.zig:10	compiles here	
+std.valgrind.callgrind.dumpStats	fn	fn dumpStats() void	valgrind/callgrind.zig:22	verified	Dump current state of cost centers, and zero them afterwards
+std.valgrind.callgrind.dumpStatsAt	fn	fn dumpStatsAt(pos_str: [*:0]const u8) void	valgrind/callgrind.zig:30	verified	Dump current state of cost centers, and zero them afterwards.
+std.valgrind.callgrind.zeroStats	fn	fn zeroStats() void	valgrind/callgrind.zig:35	verified	Zero cost centers
+std.valgrind.callgrind.toggleCollect	fn	fn toggleCollect() void	valgrind/callgrind.zig:43	verified	Toggles collection state.
+std.valgrind.callgrind.startInstrumentation	fn	fn startInstrumentation() void	valgrind/callgrind.zig:51	verified	Start full callgrind instrumentation if not already switched on.
+std.valgrind.callgrind.stopInstrumentation	fn	fn stopInstrumentation() void	valgrind/callgrind.zig:62	verified	Stop full callgrind instrumentation if not already switched off.
+std.valgrind.cachegrind	ns	valgrind.cachegrind	valgrind.zig:319	verified	
+std.valgrind.cachegrind.ClientRequest	enum	valgrind.cachegrind.ClientRequest	valgrind/cachegrind.zig:4	verified	
+std.valgrind.cachegrind.ClientRequest.StartInstrumentation	tag	valgrind.ToolBase("CG".*)	valgrind/cachegrind.zig:5	compiles here	
+std.valgrind.cachegrind.ClientRequest.StopInstrumentation	tag		valgrind/cachegrind.zig:6	compiles here	
+std.valgrind.cachegrind.startInstrumentation	fn	fn startInstrumentation() void	valgrind/cachegrind.zig:20	verified	Start Cachegrind instrumentation if not already enabled.
+std.valgrind.cachegrind.stopInstrumentation	fn	fn stopInstrumentation() void	valgrind/cachegrind.zig:27	verified	Stop Cachegrind instrumentation if not already disabled.

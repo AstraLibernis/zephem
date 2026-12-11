@@ -1,0 +1,77 @@
+path	kind	signature	source	status	summary
+std.ascii	ns	ascii	std.zig:103	verified	The 7-bit [ASCII](https://en.wikipedia.org/wiki/ASCII) character encoding standard.
+std.ascii.lowercase	const	*const [26:0]u8	ascii.zig:13	verified	
+std.ascii.uppercase	const	*const [26:0]u8	ascii.zig:14	verified	
+std.ascii.letters	const	*const [52:0]u8	ascii.zig:15	verified	
+std.ascii.control_code	struct	ascii.control_code	ascii.zig:20	verified	The C0 control codes of the ASCII encoding.
+std.ascii.control_code.nul	const	0	ascii.zig:22	verified	Null.
+std.ascii.control_code.soh	const	1	ascii.zig:24	verified	Start of Heading.
+std.ascii.control_code.stx	const	2	ascii.zig:26	verified	Start of Text.
+std.ascii.control_code.etx	const	3	ascii.zig:28	verified	End of Text.
+std.ascii.control_code.eot	const	4	ascii.zig:30	verified	End of Transmission.
+std.ascii.control_code.enq	const	5	ascii.zig:32	verified	Enquiry.
+std.ascii.control_code.ack	const	6	ascii.zig:34	verified	Acknowledge.
+std.ascii.control_code.bel	const	7	ascii.zig:36	verified	Bell, Alert.
+std.ascii.control_code.bs	const	8	ascii.zig:38	verified	Backspace.
+std.ascii.control_code.ht	const	9	ascii.zig:40	verified	Horizontal Tab, Tab ('\t').
+std.ascii.control_code.lf	const	10	ascii.zig:42	verified	Line Feed, Newline ('\n').
+std.ascii.control_code.vt	const	11	ascii.zig:44	verified	Vertical Tab.
+std.ascii.control_code.ff	const	12	ascii.zig:46	verified	Form Feed.
+std.ascii.control_code.cr	const	13	ascii.zig:48	verified	Carriage Return ('\r').
+std.ascii.control_code.so	const	14	ascii.zig:50	verified	Shift Out.
+std.ascii.control_code.si	const	15	ascii.zig:52	verified	Shift In.
+std.ascii.control_code.dle	const	16	ascii.zig:54	verified	Data Link Escape.
+std.ascii.control_code.dc1	const	17	ascii.zig:56	verified	Device Control One (XON).
+std.ascii.control_code.dc2	const	18	ascii.zig:58	verified	Device Control Two.
+std.ascii.control_code.dc3	const	19	ascii.zig:60	verified	Device Control Three (XOFF).
+std.ascii.control_code.dc4	const	20	ascii.zig:62	verified	Device Control Four.
+std.ascii.control_code.nak	const	21	ascii.zig:64	verified	Negative Acknowledge.
+std.ascii.control_code.syn	const	22	ascii.zig:66	verified	Synchronous Idle.
+std.ascii.control_code.etb	const	23	ascii.zig:68	verified	End of Transmission Block
+std.ascii.control_code.can	const	24	ascii.zig:70	verified	Cancel.
+std.ascii.control_code.em	const	25	ascii.zig:72	verified	End of Medium.
+std.ascii.control_code.sub	const	26	ascii.zig:74	verified	Substitute.
+std.ascii.control_code.esc	const	27	ascii.zig:76	verified	Escape.
+std.ascii.control_code.fs	const	28	ascii.zig:78	verified	File Separator.
+std.ascii.control_code.gs	const	29	ascii.zig:80	verified	Group Separator.
+std.ascii.control_code.rs	const	30	ascii.zig:82	verified	Record Separator.
+std.ascii.control_code.us	const	31	ascii.zig:84	verified	Unit Separator.
+std.ascii.control_code.del	const	127	ascii.zig:87	verified	Delete.
+std.ascii.control_code.xon	alias	= std.ascii.control_code.dc1	ascii.zig:90	verified	An alias to `dc1`.
+std.ascii.control_code.xoff	alias	= std.ascii.control_code.dc3	ascii.zig:92	verified	An alias to `dc3`.
+std.ascii.isAlphanumeric	fn	fn isAlphanumeric(c: u8) bool	ascii.zig:96	verified	Returns whether the character is alphanumeric: A-Z, a-z, or 0-9.
+std.ascii.isAlphabetic	fn	fn isAlphabetic(c: u8) bool	ascii.zig:104	verified	Returns whether the character is alphabetic: A-Z or a-z.
+std.ascii.isControl	fn	fn isControl(c: u8) bool	ascii.zig:114	verified	Returns whether the character is a control character.
+std.ascii.isDigit	fn	fn isDigit(c: u8) bool	ascii.zig:119	verified	Returns whether the character is a digit.
+std.ascii.isLower	fn	fn isLower(c: u8) bool	ascii.zig:127	verified	Returns whether the character is a lowercase letter.
+std.ascii.isPrint	fn	fn isPrint(c: u8) bool	ascii.zig:136	verified	Returns whether the character is printable and has some graphical representation, including the space character.
+std.ascii.isGraphical	fn	fn isGraphical(c: u8) bool	ascii.zig:141	verified	Returns whether the character has some graphical representation,
+std.ascii.isPunctuation	fn	fn isPunctuation(c: u8) bool	ascii.zig:146	verified	Returns whether the character is a punctuation character.
+std.ascii.isWhitespace	fn	fn isWhitespace(c: u8) bool	ascii.zig:151	verified	Returns whether this character is included in `whitespace`.
+std.ascii.whitespace	const	[6]u8	ascii.zig:162	verified	Whitespace for general use.
+std.ascii.isUpper	fn	fn isUpper(c: u8) bool	ascii.zig:174	verified	Returns whether the character is an uppercase letter.
+std.ascii.isHex	fn	fn isHex(c: u8) bool	ascii.zig:182	verified	Returns whether the character is a hexadecimal digit: A-F, a-f, or 0-9.
+std.ascii.isAscii	fn	fn isAscii(c: u8) bool	ascii.zig:190	verified	Returns whether the character is a 7-bit ASCII character.
+std.ascii.toUpper	fn	fn toUpper(c: u8) u8	ascii.zig:195	verified	Uppercases the character and returns it as-is if already uppercase or not a letter.
+std.ascii.toLower	fn	fn toLower(c: u8) u8	ascii.zig:201	verified	Lowercases the character and returns it as-is if already lowercase or not a letter.
+std.ascii.lowerString	fn	fn lowerString(output: []u8, ascii_string: []const u8) []u8	ascii.zig:292	verified	Writes a lower case copy of `ascii_string` to `output`.
+std.ascii.allocLowerString	fn	fn allocLowerString(allocator: std.mem.Allocator, ascii_string: []const u8) ![]u8	ascii.zig:308	verified	Allocates a lower case copy of `ascii_string`.
+std.ascii.upperString	fn	fn upperString(output: []u8, ascii_string: []const u8) []u8	ascii.zig:321	verified	Writes an upper case copy of `ascii_string` to `output`.
+std.ascii.allocUpperString	fn	fn allocUpperString(allocator: std.mem.Allocator, ascii_string: []const u8) ![]u8	ascii.zig:337	verified	Allocates an upper case copy of `ascii_string`.
+std.ascii.eqlIgnoreCase	fn	fn eqlIgnoreCase(a: []const u8, b: []const u8) bool	ascii.zig:349	verified	Compares strings `a` and `b` case-insensitively and returns whether they are equal.
+std.ascii.startsWithIgnoreCase	fn	fn startsWithIgnoreCase(haystack: []const u8, needle: []const u8) bool	ascii.zig:363	verified	
+std.ascii.endsWithIgnoreCase	fn	fn endsWithIgnoreCase(haystack: []const u8, needle: []const u8) bool	ascii.zig:372	verified	
+std.ascii.findIgnoreCase	fn	fn findIgnoreCase(haystack: []const u8, needle: []const u8) ?usize	ascii.zig:382	verified	Finds `needle` in `haystack`, ignoring case, starting at index 0.
+std.ascii.findIgnoreCasePos	fn	fn findIgnoreCasePos(haystack: []const u8, start_index: usize, needle: []const u8) ?usize	ascii.zig:388	verified	Finds `needle` in `haystack`, ignoring case, starting at `start_index`.
+std.ascii.findIgnoreCasePosLinear	fn	fn findIgnoreCasePosLinear(haystack: []const u8, start_index: usize, needle: []const u8) ?usize	ascii.zig:409	verified	Consider using `findIgnoreCasePos` instead of this, which will automatically use a more sophisticated algorithm on larger inputs.
+std.ascii.orderIgnoreCase	fn	fn orderIgnoreCase(lhs: []const u8, rhs: []const u8) std.math.Order	ascii.zig:443	verified	Returns the lexicographical order of two slices.
+std.ascii.orderIgnoreCaseZ	fn	fn orderIgnoreCaseZ(lhs: [*:0]const u8, rhs: [*:0]const u8) std.math.Order	ascii.zig:459	verified	Returns the lexicographical order of two many-item pointers with NUL-termination.
+std.ascii.boundedOrderIgnoreCaseZ	fn	fn boundedOrderIgnoreCaseZ(lhs: [*:0]const u8, rhs: [*:0]const u8, bound: usize) std.math.Order	ascii.zig:475	verified	Returns the lexicographical order of two many-item pointers with NUL-termination until some specified bound.
+std.ascii.lessThanIgnoreCase	fn	fn lessThanIgnoreCase(lhs: []const u8, rhs: []const u8) bool	ascii.zig:483	verified	Returns whether the lexicographical order of `lhs` is lower than `rhs`.
+std.ascii.HexEscape	struct	ascii.HexEscape	ascii.zig:487	verified	
+std.ascii.HexEscape.bytes	field	[]const u8	ascii.zig:488	verified	
+std.ascii.HexEscape.charset	field	*const [16]u8	ascii.zig:489	verified	
+std.ascii.HexEscape.upper_charset	const	*const [16:0]u8	ascii.zig:491	verified	
+std.ascii.HexEscape.lower_charset	const	*const [16:0]u8	ascii.zig:492	verified	
+std.ascii.HexEscape.format	fn	fn format(se: HexEscape, w: *std.Io.Writer) std.Io.Writer.Error!void	ascii.zig:494	verified	
+std.ascii.hexEscape	fn	fn hexEscape(bytes: []const u8, case: std.fmt.Case) HexEscape	ascii.zig:514	verified	Replaces non-ASCII bytes with hex escapes.

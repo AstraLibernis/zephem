@@ -1,0 +1,24 @@
+path	kind	signature	source	status	summary
+std.tz	ns	tz	std.zig:107	verified	The Time Zone Information Format (TZif) https://datatracker.ietf.org/doc/html/rfc8536
+std.tz.Transition	struct	tz.Transition	tz.zig:10	verified	
+std.tz.Transition.ts	field	i64	tz.zig:11	verified	
+std.tz.Transition.timetype	field	*Timetype	tz.zig:12	verified	
+std.tz.Timetype	struct	tz.Timetype	tz.zig:15	verified	
+std.tz.Timetype.offset	field	i32	tz.zig:16	verified	
+std.tz.Timetype.flags	field	u8	tz.zig:17	verified	
+std.tz.Timetype.name_data	field	[6:0]u8	tz.zig:18	verified	
+std.tz.Timetype.name	fn	fn name(self: *const Timetype) [:0]const u8	tz.zig:20	verified	
+std.tz.Timetype.isDst	fn	fn isDst(self: Timetype) bool	tz.zig:24	verified	
+std.tz.Timetype.standardTimeIndicator	fn	fn standardTimeIndicator(self: Timetype) bool	tz.zig:28	verified	
+std.tz.Timetype.utIndicator	fn	fn utIndicator(self: Timetype) bool	tz.zig:32	verified	
+std.tz.Leapsecond	struct	tz.Leapsecond	tz.zig:37	verified	
+std.tz.Leapsecond.occurrence	field	i48	tz.zig:38	verified	
+std.tz.Leapsecond.correction	field	i16	tz.zig:39	verified	
+std.tz.Tz	struct	tz.Tz	tz.zig:42	verified	
+std.tz.Tz.allocator	field	Allocator	tz.zig:43	verified	
+std.tz.Tz.transitions	field	[]const Transition	tz.zig:44	verified	
+std.tz.Tz.timetypes	field	[]const Timetype	tz.zig:45	verified	
+std.tz.Tz.leapseconds	field	[]const Leapsecond	tz.zig:46	verified	
+std.tz.Tz.footer	field	?[]const u8	tz.zig:47	verified	
+std.tz.Tz.parse	fn	fn parse(allocator: Allocator, reader: *Reader) !Tz	tz.zig:63	verified	
+std.tz.Tz.deinit	fn	fn deinit(self: *Tz) void	tz.zig:207	verified	

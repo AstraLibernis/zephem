@@ -1,0 +1,148 @@
+path	kind	signature	source	status	summary
+std.enums	ns	enums	std.zig:81	verified	This module contains utilities and data structures for working with enums.
+std.enums.fromInt	fn	fn fromInt(comptime E: type, integer: anytype) ?E	enums.zig:10	verified	
+std.enums.EnumFieldStruct	fn	fn EnumFieldStruct(comptime E: type, comptime Data: type, comptime field_default: ?Data) type	enums.zig:33	verified	Returns a struct with a field matching each unique named enum element.
+std.enums.valuesFromFields	fn	fn valuesFromFields(comptime E: type, comptime field_values: []const comptime_int) []const E	enums.zig:42	verified	Looks up the supplied field values in the given enum type.
+std.enums.values	fn	fn values(comptime E: type) []const E	enums.zig:56	verified	Returns the set of all named values in the given enum, in declaration order.
+std.enums.tagName	fn	fn tagName(comptime E: type, e: E) ?[:0]const u8	enums.zig:63	verified	A safe alternative to @tagName() for non-exhaustive enums that doesn't panic when `e` has no tagged value.
+std.enums.directEnumArrayLen	fn	fn directEnumArrayLen(comptime E: type, comptime max_unused_slots: comptime_int) comptime_int	enums.zig:88	verified	Determines the length of a direct-mapped enum array, indexed by @intCast(usize, @intFromEnum(enum_value)).
+std.enums.directEnumArray	fn	fn directEnumArray( comptime E: type, comptime Data: type, comptime max_unused_slots: comptime_int, init_values: EnumFieldStruct(E, Data, null), ) [directEnumArrayLen(E, max_unused_slots)]Data	enums.zig:126	verified	Initializes an array of Data which can be indexed by @intCast(usize, @intFromEnum(enum_value)).
+std.enums.directEnumArrayDefault	fn	fn directEnumArrayDefault( comptime E: type, comptime Data: type, comptime default: ?Data, comptime max_unused_slots: comptime_int, init_values: EnumFieldStruct(E, Data, default), ) [directEnumArrayLen(E, max_unused_slots)]Data	enums.zig:161	verified	Initializes an array of Data which can be indexed by @intCast(usize, @intFromEnum(enum_value)).
+std.enums.EnumSet	fn	fn EnumSet(comptime E: type) type	enums.zig:241	verified	A set of enum elements, backed by a bitfield.
+std.enums.EnumSet()	struct		enums.zig:242	unchecked here	
+std.enums.EnumSet().Indexer	const	EnumIndexer(E)	enums.zig:246	unchecked here	The indexing rules for converting between keys and indices.
+std.enums.EnumSet().Key	alias	= std.enums.EnumIndexer().Key	enums.zig:248	unchecked here	The element type for this set.
+std.enums.EnumSet().len	alias	= std.enums.EnumIndexer().count	enums.zig:253	unchecked here	The maximum number of items in this set.
+std.enums.EnumSet().bits	field	BitSet	enums.zig:255	unchecked here	
+std.enums.EnumSet().init	fn	fn init(init_values: EnumFieldStruct(E, bool, false)) Self	enums.zig:258	unchecked here	Initializes the set using a struct of bools
+std.enums.EnumSet().empty	const	Self	enums.zig:282	unchecked here	A set containing no keys.
+std.enums.EnumSet().full	const	Self	enums.zig:285	unchecked here	A set containing all possible keys.
+std.enums.EnumSet().initMany	fn	fn initMany(keys: []const Key) Self	enums.zig:288	unchecked here	Returns a set containing multiple keys.
+std.enums.EnumSet().initOne	fn	fn initOne(key: Key) Self	enums.zig:295	unchecked here	Returns a set containing a single key.
+std.enums.EnumSet().count	fn	fn count(self: Self) usize	enums.zig:300	unchecked here	Returns the number of keys in the set.
+std.enums.EnumSet().contains	fn	fn contains(self: Self, key: Key) bool	enums.zig:305	unchecked here	Checks if a key is in the set.
+std.enums.EnumSet().insert	fn	fn insert(self: *Self, key: Key) void	enums.zig:310	unchecked here	Puts a key in the set.
+std.enums.EnumSet().remove	fn	fn remove(self: *Self, key: Key) void	enums.zig:315	unchecked here	Removes a key from the set.
+std.enums.EnumSet().setPresent	fn	fn setPresent(self: *Self, key: Key, present: bool) void	enums.zig:320	unchecked here	Changes the presence of a key in the set to match the passed bool.
+std.enums.EnumSet().toggle	fn	fn toggle(self: *Self, key: Key) void	enums.zig:326	unchecked here	Toggles the presence of a key in the set.
+std.enums.EnumSet().toggleSet	fn	fn toggleSet(self: *Self, other: Self) void	enums.zig:331	unchecked here	Toggles the presence of all keys in the passed set.
+std.enums.EnumSet().toggleAll	fn	fn toggleAll(self: *Self) void	enums.zig:336	unchecked here	Toggles all possible keys in the set.
+std.enums.EnumSet().setUnion	fn	fn setUnion(self: *Self, other: Self) void	enums.zig:341	unchecked here	Adds all keys in the passed set to this set.
+std.enums.EnumSet().setIntersection	fn	fn setIntersection(self: *Self, other: Self) void	enums.zig:346	unchecked here	Removes all keys which are not in the passed set.
+std.enums.EnumSet().eql	fn	fn eql(self: Self, other: Self) bool	enums.zig:351	unchecked here	Returns true iff both sets have the same keys.
+std.enums.EnumSet().subsetOf	fn	fn subsetOf(self: Self, other: Self) bool	enums.zig:358	unchecked here	Returns true iff all the keys in this set are in the other set.
+std.enums.EnumSet().supersetOf	fn	fn supersetOf(self: Self, other: Self) bool	enums.zig:365	unchecked here	Returns true iff this set contains all the keys in the other set.
+std.enums.EnumSet().complement	fn	fn complement(self: Self) Self	enums.zig:370	unchecked here	Returns a set with all the keys not in this set.
+std.enums.EnumSet().unionWith	fn	fn unionWith(self: Self, other: Self) Self	enums.zig:376	unchecked here	Returns a set with keys that are in either this set or the other set.
+std.enums.EnumSet().intersectWith	fn	fn intersectWith(self: Self, other: Self) Self	enums.zig:382	unchecked here	Returns a set with keys that are in both this set and the other set.
+std.enums.EnumSet().xorWith	fn	fn xorWith(self: Self, other: Self) Self	enums.zig:388	unchecked here	Returns a set with keys that are in either this set or the other set, but not both.
+std.enums.EnumSet().differenceWith	fn	fn differenceWith(self: Self, other: Self) Self	enums.zig:394	unchecked here	Returns a set with keys that are in this set except for keys in the other set.
+std.enums.EnumSet().iterator	fn	fn iterator(self: *const Self) Iterator	enums.zig:402	unchecked here	Returns an iterator over this set, which iterates in index order.
+std.enums.EnumSet().Iterator	struct		enums.zig:406	unchecked here	
+std.enums.EnumSet().Iterator.inner	field	BitSet.Iterator(.{})	enums.zig:407	unchecked here	
+std.enums.EnumSet().Iterator.next	fn	fn next(self: *Iterator) ?Key	enums.zig:409	unchecked here	
+std.enums.EnumMap	fn	fn EnumMap(comptime E: type, comptime V: type) type	enums.zig:425	verified	A map keyed by an enum, backed by a bitfield and a dense array.
+std.enums.EnumMap()	struct		enums.zig:426	unchecked here	
+std.enums.EnumMap().Indexer	const	EnumIndexer(E)	enums.zig:430	unchecked here	The index mapping for this map
+std.enums.EnumMap().Key	alias	= std.enums.EnumIndexer().Key	enums.zig:432	unchecked here	The key type used to index this map
+std.enums.EnumMap().Value	alias	= V	enums.zig:434	unchecked here	The value type stored in this map
+std.enums.EnumMap().len	alias	= std.enums.EnumIndexer().count	enums.zig:436	unchecked here	The number of possible keys in the map
+std.enums.EnumMap().bits	field	BitSet	enums.zig:441	unchecked here	Bits determining whether items are in the map
+std.enums.EnumMap().values	field	[Indexer.count]Value	enums.zig:444	unchecked here	Values of items in the map.
+std.enums.EnumMap().empty	const	Self	enums.zig:446	unchecked here	
+std.enums.EnumMap().init	fn	fn init(init_values: EnumFieldStruct(E, ?Value, @as(?Value, null))) Self	enums.zig:452	unchecked here	Initializes the map using a sparse struct of optionals
+std.enums.EnumMap().initFull	fn	fn initFull(value: Value) Self	enums.zig:479	unchecked here	Initializes a full mapping with all keys set to value.
+std.enums.EnumMap().initFullWith	fn	fn initFullWith(init_values: EnumFieldStruct(E, Value, null)) Self	enums.zig:488	unchecked here	Initializes a full mapping with supplied values.
+std.enums.EnumMap().initFullWithDefault	fn	fn initFullWithDefault(comptime default: ?Value, init_values: EnumFieldStruct(E, Value, default)) Self	enums.zig:494	unchecked here	Initializes a full mapping with a provided default.
+std.enums.EnumMap().count	fn	fn count(self: *const Self) usize	enums.zig:509	unchecked here	The number of items in the map.
+std.enums.EnumMap().contains	fn	fn contains(self: *const Self, key: Key) bool	enums.zig:514	unchecked here	Checks if the map contains an item.
+std.enums.EnumMap().get	fn	fn get(self: *const Self, key: Key) ?Value	enums.zig:520	unchecked here	Gets the value associated with a key.
+std.enums.EnumMap().getAssertContains	fn	fn getAssertContains(self: *const Self, key: Key) Value	enums.zig:527	unchecked here	Gets the value associated with a key, which must exist in the map.
+std.enums.EnumMap().getPtr	fn	fn getPtr(self: *Self, key: Key) ?*Value	enums.zig:535	unchecked here	Gets the address of the value associated with a key.
+std.enums.EnumMap().getPtrConst	fn	fn getPtrConst(self: *const Self, key: Key) ?*const Value	enums.zig:542	unchecked here	Gets the address of the const value associated with a key.
+std.enums.EnumMap().getPtrAssertContains	fn	fn getPtrAssertContains(self: *Self, key: Key) *Value	enums.zig:549	unchecked here	Gets the address of the value associated with a key.
+std.enums.EnumMap().getPtrConstAssertContains	fn	fn getPtrConstAssertContains(self: *const Self, key: Key) *const Value	enums.zig:557	unchecked here	Gets the address of the const value associated with a key.
+std.enums.EnumMap().put	fn	fn put(self: *Self, key: Key, value: Value) void	enums.zig:565	unchecked here	Adds the key to the map with the supplied value.
+std.enums.EnumMap().putUninitialized	fn	fn putUninitialized(self: *Self, key: Key) *Value	enums.zig:575	unchecked here	Adds the key to the map with an undefined value.
+std.enums.EnumMap().fetchPut	fn	fn fetchPut(self: *Self, key: Key, value: Value) ?Value	enums.zig:585	unchecked here	Sets the value associated with the key in the map, and returns the old value.
+std.enums.EnumMap().remove	fn	fn remove(self: *Self, key: Key) void	enums.zig:595	unchecked here	Removes a key from the map.
+std.enums.EnumMap().fetchRemove	fn	fn fetchRemove(self: *Self, key: Key) ?Value	enums.zig:603	unchecked here	Removes a key from the map, and returns the old value.
+std.enums.EnumMap().iterator	fn	fn iterator(self: *Self) Iterator	enums.zig:614	unchecked here	Returns an iterator over the map, which visits items in index order.
+std.enums.EnumMap().Entry	struct		enums.zig:622	unchecked here	An entry in the map.
+std.enums.EnumMap().Entry.key	field	Key	enums.zig:625	unchecked here	The key associated with this entry.
+std.enums.EnumMap().Entry.value	field	*Value	enums.zig:630	unchecked here	A pointer to the value in the map associated with this key.
+std.enums.EnumMap().Iterator	struct		enums.zig:633	unchecked here	
+std.enums.EnumMap().Iterator.inner	field	BitSet.Iterator(.{})	enums.zig:634	unchecked here	
+std.enums.EnumMap().Iterator.values	field	*[Indexer.count]Value	enums.zig:635	unchecked here	
+std.enums.EnumMap().Iterator.next	fn	fn next(self: *Iterator) ?Entry	enums.zig:637	unchecked here	
+std.enums.EnumMultiset	fn	fn EnumMultiset(comptime E: type) type	enums.zig:672	verified	A multiset of enum elements up to a count of usize.
+std.enums.BoundedEnumMultiset	fn	fn BoundedEnumMultiset(comptime E: type, comptime CountSize: type) type	enums.zig:679	verified	A multiset of enum elements up to CountSize.
+std.enums.BoundedEnumMultiset()	struct		enums.zig:680	unchecked here	
+std.enums.BoundedEnumMultiset().counts	field	EnumArray(E, CountSize)	enums.zig:683	unchecked here	
+std.enums.BoundedEnumMultiset().init	fn	fn init(init_counts: EnumFieldStruct(E, CountSize, 0)) Self	enums.zig:686	unchecked here	Initializes the multiset using a struct of counts.
+std.enums.BoundedEnumMultiset().empty	const	Self	enums.zig:699	unchecked here	A multiset with a count of zero.
+std.enums.BoundedEnumMultiset().initWithCount	fn	fn initWithCount(comptime c: CountSize) Self	enums.zig:703	unchecked here	Initializes the multiset with all keys at the same count.
+std.enums.BoundedEnumMultiset().count	fn	fn count(self: Self) usize	enums.zig:710	unchecked here	Returns the total number of key counts in the multiset.
+std.enums.BoundedEnumMultiset().contains	fn	fn contains(self: Self, key: E) bool	enums.zig:719	unchecked here	Checks if at least one key in multiset.
+std.enums.BoundedEnumMultiset().removeAll	fn	fn removeAll(self: *Self, key: E) void	enums.zig:725	unchecked here	Removes all instance of a key from multiset.
+std.enums.BoundedEnumMultiset().addAssertSafe	fn	fn addAssertSafe(self: *Self, key: E, c: CountSize) void	enums.zig:731	unchecked here	Increases the key count by given amount.
+std.enums.BoundedEnumMultiset().add	fn	fn add(self: *Self, key: E, c: CountSize) error{Overflow}!void	enums.zig:736	unchecked here	Increases the key count by given amount.
+std.enums.BoundedEnumMultiset().remove	fn	fn remove(self: *Self, key: E, c: CountSize) void	enums.zig:743	unchecked here	Decreases the key count by given amount.
+std.enums.BoundedEnumMultiset().getCount	fn	fn getCount(self: Self, key: E) CountSize	enums.zig:748	unchecked here	Returns the count for a key.
+std.enums.BoundedEnumMultiset().setCount	fn	fn setCount(self: *Self, key: E, c: CountSize) void	enums.zig:753	unchecked here	Set the count for a key.
+std.enums.BoundedEnumMultiset().addSetAssertSafe	fn	fn addSetAssertSafe(self: *Self, other: Self) void	enums.zig:759	unchecked here	Increases the all key counts by given multiset.
+std.enums.BoundedEnumMultiset().addSet	fn	fn addSet(self: *Self, other: Self) error{Overflow}!void	enums.zig:767	unchecked here	Increases the all key counts by given multiset.
+std.enums.BoundedEnumMultiset().removeSet	fn	fn removeSet(self: *Self, other: Self) void	enums.zig:777	unchecked here	Decreases the all key counts by given multiset.
+std.enums.BoundedEnumMultiset().eql	fn	fn eql(self: Self, other: Self) bool	enums.zig:786	unchecked here	Returns true iff all key counts are the same as given multiset.
+std.enums.BoundedEnumMultiset().subsetOf	fn	fn subsetOf(self: Self, other: Self) bool	enums.zig:798	unchecked here	Returns true iff all key counts less than or equal to the given multiset.
+std.enums.BoundedEnumMultiset().supersetOf	fn	fn supersetOf(self: Self, other: Self) bool	enums.zig:810	unchecked here	Returns true iff all key counts greater than or equal to the given multiset.
+std.enums.BoundedEnumMultiset().plusAssertSafe	fn	fn plusAssertSafe(self: Self, other: Self) Self	enums.zig:823	unchecked here	Returns a multiset with the total key count of this multiset and the other multiset.
+std.enums.BoundedEnumMultiset().plus	fn	fn plus(self: Self, other: Self) error{Overflow}!Self	enums.zig:831	unchecked here	Returns a multiset with the total key count of this multiset and the other multiset.
+std.enums.BoundedEnumMultiset().minus	fn	fn minus(self: Self, other: Self) Self	enums.zig:842	unchecked here	Returns a multiset with the key count of this multiset minus the corresponding key count in the other multiset.
+std.enums.BoundedEnumMultiset().Entry	const	EnumArray(E, CountSize).Entry	enums.zig:848	unchecked here	
+std.enums.BoundedEnumMultiset().Iterator	const	EnumArray(E, CountSize).Iterator	enums.zig:849	unchecked here	
+std.enums.BoundedEnumMultiset().iterator	fn	fn iterator(self: *Self) Iterator	enums.zig:855	unchecked here	Returns an iterator over this multiset.
+std.enums.EnumArray	fn	fn EnumArray(comptime E: type, comptime V: type) type	enums.zig:1069	verified	An array keyed by an enum, backed by a dense array.
+std.enums.EnumArray()	struct		enums.zig:1070	unchecked here	
+std.enums.EnumArray().Indexer	const	EnumIndexer(E)	enums.zig:1074	unchecked here	The index mapping for this map
+std.enums.EnumArray().Key	alias	= std.enums.EnumIndexer().Key	enums.zig:1076	unchecked here	The key type used to index this map
+std.enums.EnumArray().Value	alias	= V	enums.zig:1078	unchecked here	The value type stored in this map
+std.enums.EnumArray().len	alias	= std.enums.EnumIndexer().count	enums.zig:1080	unchecked here	The number of possible keys in the map
+std.enums.EnumArray().values	field	[Indexer.count]Value	enums.zig:1082	unchecked here	
+std.enums.EnumArray().init	fn	fn init(init_values: EnumFieldStruct(E, Value, null)) Self	enums.zig:1084	unchecked here	
+std.enums.EnumArray().initDefault	fn	fn initDefault(comptime default: ?Value, init_values: EnumFieldStruct(E, Value, default)) Self	enums.zig:1089	unchecked here	Initializes values in the enum array, with the specified default.
+std.enums.EnumArray().initUndefined	fn	fn initUndefined() Self	enums.zig:1100	unchecked here	
+std.enums.EnumArray().initFill	fn	fn initFill(v: Value) Self	enums.zig:1104	unchecked here	
+std.enums.EnumArray().get	fn	fn get(self: Self, key: Key) Value	enums.zig:1111	unchecked here	Returns the value in the array associated with a key.
+std.enums.EnumArray().getPtr	fn	fn getPtr(self: *Self, key: Key) *Value	enums.zig:1116	unchecked here	Returns a pointer to the slot in the array associated with a key.
+std.enums.EnumArray().getPtrConst	fn	fn getPtrConst(self: *const Self, key: Key) *const Value	enums.zig:1121	unchecked here	Returns a const pointer to the slot in the array associated with a key.
+std.enums.EnumArray().set	fn	fn set(self: *Self, key: Key, value: Value) void	enums.zig:1126	unchecked here	Sets the value in the slot associated with a key.
+std.enums.EnumArray().iterator	fn	fn iterator(self: *Self) Iterator	enums.zig:1131	unchecked here	Iterates over the items in the array, in index order.
+std.enums.EnumArray().Entry	struct		enums.zig:1138	unchecked here	An entry in the array.
+std.enums.EnumArray().Entry.key	field	Key	enums.zig:1141	unchecked here	The key associated with this entry.
+std.enums.EnumArray().Entry.value	field	*Value	enums.zig:1146	unchecked here	A pointer to the value in the array associated with this key.
+std.enums.EnumArray().Iterator	struct		enums.zig:1149	unchecked here	
+std.enums.EnumArray().Iterator.index	field	usize	enums.zig:1150	unchecked here	
+std.enums.EnumArray().Iterator.values	field	*[Indexer.count]Value	enums.zig:1151	unchecked here	
+std.enums.EnumArray().Iterator.next	fn	fn next(self: *Iterator) ?Entry	enums.zig:1153	unchecked here	
+std.enums.EnumIndexer	fn	fn EnumIndexer(comptime E: type) type	enums.zig:1277	verified	
+std.enums.EnumIndexer()	struct		enums.zig:1359	unchecked here	
+std.enums.EnumIndexer().Key	alias	= E	enums.zig:1360	unchecked here	
+std.enums.EnumIndexer().count	alias	= std.enums.EnumIndexer().fields_len	enums.zig:1361	unchecked here	
+std.enums.EnumIndexer().indexOf	fn	fn indexOf(e: E) usize	enums.zig:1362	unchecked here	
+std.enums.EnumIndexer().keyForIndex	fn	fn keyForIndex(i: usize) E	enums.zig:1368	unchecked here	
+std.enums.EnumIndexer().[return1]	struct		enums.zig:1287	unchecked here	
+std.enums.EnumIndexer().[return1].Key	alias	= E	enums.zig:1288	unchecked here	
+std.enums.EnumIndexer().[return1].count	const	comptime_int	enums.zig:1295	unchecked here	
+std.enums.EnumIndexer().[return1].indexOf	fn	fn indexOf(e: E) usize	enums.zig:1297	unchecked here	
+std.enums.EnumIndexer().[return1].keyForIndex	fn	fn keyForIndex(i: usize) E	enums.zig:1306	unchecked here	
+std.enums.EnumIndexer().[return2]	struct		enums.zig:1316	unchecked here	
+std.enums.EnumIndexer().[return2].Key	alias	= E	enums.zig:1317	unchecked here	
+std.enums.EnumIndexer().[return2].count	const	comptime_int	enums.zig:1318	unchecked here	
+std.enums.EnumIndexer().[return2].indexOf	fn	fn indexOf(e: E) usize	enums.zig:1319	unchecked here	
+std.enums.EnumIndexer().[return2].keyForIndex	fn	fn keyForIndex(i: usize) E	enums.zig:1323	unchecked here	
+std.enums.EnumIndexer().[return3]	struct		enums.zig:1341	unchecked here	
+std.enums.EnumIndexer().[return3].Key	alias	= E	enums.zig:1342	unchecked here	
+std.enums.EnumIndexer().[return3].count	alias	= std.enums.EnumIndexer().fields_len	enums.zig:1343	unchecked here	
+std.enums.EnumIndexer().[return3].indexOf	fn	fn indexOf(e: E) usize	enums.zig:1344	unchecked here	
+std.enums.EnumIndexer().[return3].keyForIndex	fn	fn keyForIndex(i: usize) E	enums.zig:1347	unchecked here	

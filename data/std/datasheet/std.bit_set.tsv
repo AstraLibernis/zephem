@@ -1,0 +1,213 @@
+path	kind	signature	source	status	summary
+std.bit_set	ns	bit_set	std.zig:67	verified	This file defines several variants of bit sets.
+std.bit_set.StaticBitSet	alias	= std.bit_set.Static	bit_set.zig:38	deprecated	Deprecated: use `Static`.
+std.bit_set.Static	fn	fn Static(comptime size: usize) type	bit_set.zig:45	verified	Returns the optimal static bit set type for the specified number of elements: either `IntegerBitSet` or `ArrayBitSet`, both of which fulfill the same interface.
+std.bit_set.IntegerBitSet	alias	= std.bit_set.Integer	bit_set.zig:54	deprecated	Deprecated: use `Integer`.
+std.bit_set.Integer	fn	fn Integer(comptime size: u16) type	bit_set.zig:59	verified	A bit set with static size, which is backed by a single integer.
+std.bit_set.Integer()	struct		bit_set.zig:60	unchecked here	
+std.bit_set.Integer().bit_length	alias	= size	bit_set.zig:65	unchecked here	The number of items in this bit set
+std.bit_set.Integer().MaskInt	const	@Int(.unsigned, size)	bit_set.zig:68	unchecked here	The integer type used to represent a mask in this bit set
+std.bit_set.Integer().ShiftInt	const	std.math.Log2Int(MaskInt)	bit_set.zig:71	unchecked here	The integer type used to shift a mask in this bit set
+std.bit_set.Integer().mask	field	MaskInt	bit_set.zig:74	unchecked here	The bit mask, as a single integer
+std.bit_set.Integer().empty	const	Self	bit_set.zig:77	unchecked here	A bit set with no elements present.
+std.bit_set.Integer().full	const	Self	bit_set.zig:80	unchecked here	A bit set with all elements present.
+std.bit_set.Integer().capacity	fn	fn capacity(self: Self) usize	bit_set.zig:83	unchecked here	Returns the number of bits in this bit set
+std.bit_set.Integer().isSet	fn	fn isSet(self: Self, index: usize) bool	bit_set.zig:90	unchecked here	Returns true if the bit at the specified index is present in the set, false otherwise.
+std.bit_set.Integer().count	fn	fn count(self: Self) usize	bit_set.zig:96	unchecked here	Returns the total number of set bits in this bit set.
+std.bit_set.Integer().setValue	fn	fn setValue(self: *Self, index: usize, value: bool) void	bit_set.zig:102	unchecked here	Changes the value of the specified bit of the bit set to match the passed boolean.
+std.bit_set.Integer().set	fn	fn set(self: *Self, index: usize) void	bit_set.zig:111	unchecked here	Adds a specific bit to the bit set
+std.bit_set.Integer().setRangeValue	fn	fn setRangeValue(self: *Self, range: Range, value: bool) void	bit_set.zig:118	unchecked here	Changes the value of all bits in the specified range to match the passed boolean.
+std.bit_set.Integer().unset	fn	fn unset(self: *Self, index: usize) void	bit_set.zig:142	unchecked here	Removes a specific bit from the bit set
+std.bit_set.Integer().toggle	fn	fn toggle(self: *Self, index: usize) void	bit_set.zig:150	unchecked here	Flips a specific bit in the bit set
+std.bit_set.Integer().toggleSet	fn	fn toggleSet(self: *Self, toggles: Self) void	bit_set.zig:157	unchecked here	Flips all bits in this bit set which are present in the toggles bit set.
+std.bit_set.Integer().toggleAll	fn	fn toggleAll(self: *Self) void	bit_set.zig:162	unchecked here	Flips every bit in the bit set.
+std.bit_set.Integer().unsetAll	fn	fn unsetAll(self: *Self) void	bit_set.zig:167	unchecked here	Set all bits to 0.
+std.bit_set.Integer().setAll	fn	fn setAll(self: *Self) void	bit_set.zig:172	unchecked here	Set all bits to 1.
+std.bit_set.Integer().setUnion	fn	fn setUnion(self: *Self, other: Self) void	bit_set.zig:179	unchecked here	Performs a union of two bit sets, and stores the result in the first one.
+std.bit_set.Integer().setIntersection	fn	fn setIntersection(self: *Self, other: Self) void	bit_set.zig:186	unchecked here	Performs an intersection of two bit sets, and stores the result in the first one.
+std.bit_set.Integer().findFirstSet	fn	fn findFirstSet(self: Self) ?usize	bit_set.zig:192	unchecked here	Finds the index of the first set bit.
+std.bit_set.Integer().findLastSet	fn	fn findLastSet(self: Self) ?usize	bit_set.zig:200	unchecked here	Finds the index of the last set bit.
+std.bit_set.Integer().toggleFirstSet	fn	fn toggleFirstSet(self: *Self) ?usize	bit_set.zig:208	unchecked here	Finds the index of the first set bit, and unsets it.
+std.bit_set.Integer().eql	fn	fn eql(self: Self, other: Self) bool	bit_set.zig:218	unchecked here	Returns true iff every corresponding bit in both bit sets are the same.
+std.bit_set.Integer().subsetOf	fn	fn subsetOf(self: Self, other: Self) bool	bit_set.zig:224	unchecked here	Returns true iff the first bit set is the subset of the second one.
+std.bit_set.Integer().supersetOf	fn	fn supersetOf(self: Self, other: Self) bool	bit_set.zig:230	unchecked here	Returns true iff the first bit set is the superset of the second one.
+std.bit_set.Integer().complement	fn	fn complement(self: Self) Self	bit_set.zig:236	unchecked here	Returns the complement bit sets.
+std.bit_set.Integer().unionWith	fn	fn unionWith(self: Self, other: Self) Self	bit_set.zig:245	unchecked here	Returns the union of two bit sets.
+std.bit_set.Integer().intersectWith	fn	fn intersectWith(self: Self, other: Self) Self	bit_set.zig:254	unchecked here	Returns the intersection of two bit sets.
+std.bit_set.Integer().xorWith	fn	fn xorWith(self: Self, other: Self) Self	bit_set.zig:263	unchecked here	Returns the xor of two bit sets.
+std.bit_set.Integer().differenceWith	fn	fn differenceWith(self: Self, other: Self) Self	bit_set.zig:272	unchecked here	Returns the difference of two bit sets.
+std.bit_set.Integer().iterator	fn	fn iterator(self: *const Self, comptime options: IteratorOptions) Iterator(options)	bit_set.zig:282	unchecked here	Iterates through the items in the set, according to the options.
+std.bit_set.Integer().Iterator	fn	fn Iterator(comptime options: IteratorOptions) type	bit_set.zig:291	unchecked here	
+std.bit_set.ArrayBitSet	alias	= std.bit_set.Array	bit_set.zig:335	deprecated	Deprecated: use `Array`.
+std.bit_set.Array	fn	fn Array(comptime MaskIntType: type, comptime size: usize) type	bit_set.zig:340	verified	A bit set with static size, which is backed by an array of usize.
+std.bit_set.Array()	struct		bit_set.zig:376	unchecked here	
+std.bit_set.Array().bit_length	alias	= size	bit_set.zig:381	unchecked here	The number of items in this bit set
+std.bit_set.Array().MaskInt	alias	= MaskIntType	bit_set.zig:384	unchecked here	The integer type used to represent a mask in this bit set
+std.bit_set.Array().ShiftInt	const	std.math.Log2Int(MaskInt)	bit_set.zig:387	unchecked here	The integer type used to shift a mask in this bit set
+std.bit_set.Array().last_item_mask	const	~@as(MaskInt, 0) >> last_pad_bits	bit_set.zig:398	unchecked here	
+std.bit_set.Array().masks	field	[num_masks]MaskInt	bit_set.zig:402	unchecked here	The bit masks, ordered with lower indices first.
+std.bit_set.Array().empty	const	Self	bit_set.zig:405	unchecked here	A bit set with no elements present.
+std.bit_set.Array().full	const	Self	bit_set.zig:408	unchecked here	A bit set with all elements present.
+std.bit_set.Array().capacity	fn	fn capacity(self: Self) usize	bit_set.zig:415	unchecked here	Returns the number of bits in this bit set
+std.bit_set.Array().isSet	fn	fn isSet(self: Self, index: usize) bool	bit_set.zig:422	unchecked here	Returns true if the bit at the specified index is present in the set, false otherwise.
+std.bit_set.Array().count	fn	fn count(self: Self) usize	bit_set.zig:429	unchecked here	Returns the total number of set bits in this bit set.
+std.bit_set.Array().setValue	fn	fn setValue(self: *Self, index: usize, value: bool) void	bit_set.zig:439	unchecked here	Changes the value of the specified bit of the bit set to match the passed boolean.
+std.bit_set.Array().set	fn	fn set(self: *Self, index: usize) void	bit_set.zig:449	unchecked here	Adds a specific bit to the bit set
+std.bit_set.Array().setRangeValue	fn	fn setRangeValue(self: *Self, range: Range, value: bool) void	bit_set.zig:457	unchecked here	Changes the value of all bits in the specified range to match the passed boolean.
+std.bit_set.Array().unset	fn	fn unset(self: *Self, index: usize) void	bit_set.zig:501	unchecked here	Removes a specific bit from the bit set
+std.bit_set.Array().toggle	fn	fn toggle(self: *Self, index: usize) void	bit_set.zig:508	unchecked here	Flips a specific bit in the bit set
+std.bit_set.Array().toggleSet	fn	fn toggleSet(self: *Self, toggles: Self) void	bit_set.zig:516	unchecked here	Flips all bits in this bit set which are present in the toggles bit set.
+std.bit_set.Array().toggleAll	fn	fn toggleAll(self: *Self) void	bit_set.zig:523	unchecked here	Flips every bit in the bit set.
+std.bit_set.Array().unsetAll	fn	fn unsetAll(self: *Self) void	bit_set.zig:535	unchecked here	Set all bits to 0.
+std.bit_set.Array().setAll	fn	fn setAll(self: *Self) void	bit_set.zig:542	unchecked here	Set all bits to 1.
+std.bit_set.Array().setUnion	fn	fn setUnion(self: *Self, other: Self) void	bit_set.zig:554	unchecked here	Performs a union of two bit sets, and stores the result in the first one.
+std.bit_set.Array().setIntersection	fn	fn setIntersection(self: *Self, other: Self) void	bit_set.zig:563	unchecked here	Performs an intersection of two bit sets, and stores the result in the first one.
+std.bit_set.Array().findFirstSet	fn	fn findFirstSet(self: Self) ?usize	bit_set.zig:571	unchecked here	Finds the index of the first set bit.
+std.bit_set.Array().findLastSet	fn	fn findLastSet(self: Self) ?usize	bit_set.zig:582	unchecked here	Finds the index of the last set bit.
+std.bit_set.Array().toggleFirstSet	fn	fn toggleFirstSet(self: *Self) ?usize	bit_set.zig:600	unchecked here	Finds the index of the first set bit, and unsets it.
+std.bit_set.Array().eql	fn	fn eql(self: Self, other: Self) bool	bit_set.zig:613	unchecked here	Returns true iff every corresponding bit in both bit sets are the same.
+std.bit_set.Array().subsetOf	fn	fn subsetOf(self: Self, other: Self) bool	bit_set.zig:624	unchecked here	Returns true iff the first bit set is the subset of the second one.
+std.bit_set.Array().supersetOf	fn	fn supersetOf(self: Self, other: Self) bool	bit_set.zig:630	unchecked here	Returns true iff the first bit set is the superset of the second one.
+std.bit_set.Array().complement	fn	fn complement(self: Self) Self	bit_set.zig:636	unchecked here	Returns the complement bit sets.
+std.bit_set.Array().unionWith	fn	fn unionWith(self: Self, other: Self) Self	bit_set.zig:645	unchecked here	Returns the union of two bit sets.
+std.bit_set.Array().intersectWith	fn	fn intersectWith(self: Self, other: Self) Self	bit_set.zig:654	unchecked here	Returns the intersection of two bit sets.
+std.bit_set.Array().xorWith	fn	fn xorWith(self: Self, other: Self) Self	bit_set.zig:663	unchecked here	Returns the xor of two bit sets.
+std.bit_set.Array().differenceWith	fn	fn differenceWith(self: Self, other: Self) Self	bit_set.zig:672	unchecked here	Returns the difference of two bit sets.
+std.bit_set.Array().iterator	fn	fn iterator(self: *const Self, comptime options: IteratorOptions) Iterator(options)	bit_set.zig:682	unchecked here	Iterates through the items in the set, according to the options.
+std.bit_set.Array().Iterator	fn	fn Iterator(comptime options: IteratorOptions) type	bit_set.zig:686	unchecked here	
+std.bit_set.DynamicBitSetUnmanaged	alias	= std.bit_set.Dynamic	bit_set.zig:703	deprecated	Deprecated: use `Dynamic`.
+std.bit_set.Dynamic	struct	bit_set.Dynamic	bit_set.zig:707	verified	A bit set with runtime-known size, backed by an allocated slice of usize.
+std.bit_set.Dynamic.MaskInt	alias	= usize	bit_set.zig:711	verified	The integer type used to represent a mask in this bit set
+std.bit_set.Dynamic.ShiftInt	const	u6	bit_set.zig:714	verified	The integer type used to shift a mask in this bit set
+std.bit_set.Dynamic.bit_length	field	usize	bit_set.zig:717	verified	The number of valid items in this bit set
+std.bit_set.Dynamic.masks	field	[*]MaskInt	bit_set.zig:721	verified	The bit masks, ordered with lower indices first.
+std.bit_set.Dynamic.initEmpty	fn	fn initEmpty(allocator: Allocator, bit_length: usize) !Self	bit_set.zig:731	verified	Creates a bit set with no elements present.
+std.bit_set.Dynamic.initFull	fn	fn initFull(allocator: Allocator, bit_length: usize) !Self	bit_set.zig:739	verified	Creates a bit set with all elements present.
+std.bit_set.Dynamic.resize	fn	fn resize(self: *@This(), allocator: Allocator, new_len: usize, fill: bool) !void	bit_set.zig:748	verified	Resizes to a new bit_length.
+std.bit_set.Dynamic.deinit	fn	fn deinit(self: *Self, allocator: Allocator) void	bit_set.zig:811	verified	Deinitializes the array and releases its memory.
+std.bit_set.Dynamic.clone	fn	fn clone(self: *const Self, new_allocator: Allocator) !Self	bit_set.zig:816	verified	Creates a duplicate of this bit set, using the new allocator.
+std.bit_set.Dynamic.capacity	fn	fn capacity(self: Self) usize	bit_set.zig:825	verified	Returns the number of bits in this bit set
+std.bit_set.Dynamic.isSet	fn	fn isSet(self: Self, index: usize) bool	bit_set.zig:831	verified	Returns true if the bit at the specified index is present in the set, false otherwise.
+std.bit_set.Dynamic.count	fn	fn count(self: Self) usize	bit_set.zig:837	verified	Returns the total number of set bits in this bit set.
+std.bit_set.Dynamic.setValue	fn	fn setValue(self: *Self, index: usize, value: bool) void	bit_set.zig:849	verified	Changes the value of the specified bit of the bit set to match the passed boolean.
+std.bit_set.Dynamic.set	fn	fn set(self: *Self, index: usize) void	bit_set.zig:858	verified	Adds a specific bit to the bit set
+std.bit_set.Dynamic.setRangeValue	fn	fn setRangeValue(self: *Self, range: Range, value: bool) void	bit_set.zig:865	verified	Changes the value of all bits in the specified range to match the passed boolean.
+std.bit_set.Dynamic.unset	fn	fn unset(self: *Self, index: usize) void	bit_set.zig:908	verified	Removes a specific bit from the bit set
+std.bit_set.Dynamic.unsetAll	fn	fn unsetAll(self: *Self) void	bit_set.zig:914	verified	Set all bits to 0.
+std.bit_set.Dynamic.setAll	fn	fn setAll(self: *Self) void	bit_set.zig:920	verified	Set all bits to 1.
+std.bit_set.Dynamic.toggle	fn	fn toggle(self: *Self, index: usize) void	bit_set.zig:931	verified	Flips a specific bit in the bit set
+std.bit_set.Dynamic.toggleSet	fn	fn toggleSet(self: *Self, toggles: Self) void	bit_set.zig:939	verified	Flips all bits in this bit set which are present in the toggles bit set.
+std.bit_set.Dynamic.toggleAll	fn	fn toggleAll(self: *Self) void	bit_set.zig:948	verified	Flips every bit in the bit set.
+std.bit_set.Dynamic.setUnion	fn	fn setUnion(self: *Self, other: Self) void	bit_set.zig:967	verified	Performs a union of two bit sets, and stores the result in the first one.
+std.bit_set.Dynamic.setIntersection	fn	fn setIntersection(self: *Self, other: Self) void	bit_set.zig:979	verified	Performs an intersection of two bit sets, and stores the result in the first one.
+std.bit_set.Dynamic.findFirstSet	fn	fn findFirstSet(self: Self) ?usize	bit_set.zig:989	verified	Finds the index of the first set bit.
+std.bit_set.Dynamic.findLastSet	fn	fn findLastSet(self: Self) ?usize	bit_set.zig:1002	verified	Finds the index of the last set bit.
+std.bit_set.Dynamic.toggleFirstSet	fn	fn toggleFirstSet(self: *Self) ?usize	bit_set.zig:1020	verified	Finds the index of the first set bit, and unsets it.
+std.bit_set.Dynamic.eql	fn	fn eql(self: Self, other: Self) bool	bit_set.zig:1035	verified	Returns true iff every corresponding bit in both bit sets are the same.
+std.bit_set.Dynamic.subsetOf	fn	fn subsetOf(self: Self, other: Self) bool	bit_set.zig:1050	verified	Returns true iff the first bit set is the subset of the second one.
+std.bit_set.Dynamic.supersetOf	fn	fn supersetOf(self: Self, other: Self) bool	bit_set.zig:1065	verified	Returns true iff the first bit set is the superset of the second one.
+std.bit_set.Dynamic.iterator	fn	fn iterator(self: *const Self, comptime options: IteratorOptions) Iterator(options)	bit_set.zig:1083	verified	Iterates through the items in the set, according to the options.
+std.bit_set.Dynamic.Iterator	fn	fn Iterator(comptime options: IteratorOptions) type	bit_set.zig:1090	verified	
+std.bit_set.DynamicBitSet	alias	= std.bit_set.DynamicManaged	bit_set.zig:1109	deprecated	Deprecated: use `DynamicManaged` or `Dynamic` (will need to update callsites).
+std.bit_set.DynamicManaged	struct	bit_set.DynamicManaged	bit_set.zig:1117	verified	A bit set with runtime-known size, backed by an allocated slice of usize.
+std.bit_set.DynamicManaged.MaskInt	alias	= usize	bit_set.zig:1121	verified	The integer type used to represent a mask in this bit set
+std.bit_set.DynamicManaged.ShiftInt	const	u6	bit_set.zig:1124	verified	The integer type used to shift a mask in this bit set
+std.bit_set.DynamicManaged.allocator	field	Allocator	bit_set.zig:1126	verified	
+std.bit_set.DynamicManaged.unmanaged	field	Dynamic	bit_set.zig:1127	verified	
+std.bit_set.DynamicManaged.initEmpty	fn	fn initEmpty(allocator: Allocator, bit_length: usize) !Self	bit_set.zig:1130	verified	Creates a bit set with no elements present.
+std.bit_set.DynamicManaged.initFull	fn	fn initFull(allocator: Allocator, bit_length: usize) !Self	bit_set.zig:1138	verified	Creates a bit set with all elements present.
+std.bit_set.DynamicManaged.resize	fn	fn resize(self: *@This(), new_len: usize, fill: bool) !void	bit_set.zig:1147	verified	Resizes to a new length.
+std.bit_set.DynamicManaged.deinit	fn	fn deinit(self: *Self) void	bit_set.zig:1154	verified	Deinitializes the array and releases its memory.
+std.bit_set.DynamicManaged.clone	fn	fn clone(self: *const Self, new_allocator: Allocator) !Self	bit_set.zig:1159	verified	Creates a duplicate of this bit set, using the new allocator.
+std.bit_set.DynamicManaged.capacity	fn	fn capacity(self: Self) usize	bit_set.zig:1167	verified	Returns the number of bits in this bit set
+std.bit_set.DynamicManaged.isSet	fn	fn isSet(self: Self, index: usize) bool	bit_set.zig:1173	verified	Returns true if the bit at the specified index is present in the set, false otherwise.
+std.bit_set.DynamicManaged.count	fn	fn count(self: Self) usize	bit_set.zig:1178	verified	Returns the total number of set bits in this bit set.
+std.bit_set.DynamicManaged.setValue	fn	fn setValue(self: *Self, index: usize, value: bool) void	bit_set.zig:1184	verified	Changes the value of the specified bit of the bit set to match the passed boolean.
+std.bit_set.DynamicManaged.set	fn	fn set(self: *Self, index: usize) void	bit_set.zig:1189	verified	Adds a specific bit to the bit set
+std.bit_set.DynamicManaged.setRangeValue	fn	fn setRangeValue(self: *Self, range: Range, value: bool) void	bit_set.zig:1195	verified	Changes the value of all bits in the specified range to match the passed boolean.
+std.bit_set.DynamicManaged.unset	fn	fn unset(self: *Self, index: usize) void	bit_set.zig:1200	verified	Removes a specific bit from the bit set
+std.bit_set.DynamicManaged.toggle	fn	fn toggle(self: *Self, index: usize) void	bit_set.zig:1205	verified	Flips a specific bit in the bit set
+std.bit_set.DynamicManaged.toggleSet	fn	fn toggleSet(self: *Self, toggles: Self) void	bit_set.zig:1212	verified	Flips all bits in this bit set which are present in the toggles bit set.
+std.bit_set.DynamicManaged.toggleAll	fn	fn toggleAll(self: *Self) void	bit_set.zig:1217	verified	Flips every bit in the bit set.
+std.bit_set.DynamicManaged.setUnion	fn	fn setUnion(self: *Self, other: Self) void	bit_set.zig:1225	verified	Performs a union of two bit sets, and stores the result in the first one.
+std.bit_set.DynamicManaged.setIntersection	fn	fn setIntersection(self: *Self, other: Self) void	bit_set.zig:1233	verified	Performs an intersection of two bit sets, and stores the result in the first one.
+std.bit_set.DynamicManaged.unsetAll	fn	fn unsetAll(self: *Self) void	bit_set.zig:1238	verified	Set all bits to 0.
+std.bit_set.DynamicManaged.setAll	fn	fn setAll(self: *Self) void	bit_set.zig:1243	verified	Set all bits to 1.
+std.bit_set.DynamicManaged.findFirstSet	fn	fn findFirstSet(self: Self) ?usize	bit_set.zig:1249	verified	Finds the index of the first set bit.
+std.bit_set.DynamicManaged.findLastSet	fn	fn findLastSet(self: Self) ?usize	bit_set.zig:1255	verified	Finds the index of the last set bit.
+std.bit_set.DynamicManaged.toggleFirstSet	fn	fn toggleFirstSet(self: *Self) ?usize	bit_set.zig:1261	verified	Finds the index of the first set bit, and unsets it.
+std.bit_set.DynamicManaged.eql	fn	fn eql(self: Self, other: Self) bool	bit_set.zig:1267	verified	Returns true iff every corresponding bit in both bit sets are the same.
+std.bit_set.DynamicManaged.iterator	fn	fn iterator(self: *const Self, comptime options: IteratorOptions) Iterator(options)	bit_set.zig:1276	verified	Iterates through the items in the set, according to the options.
+std.bit_set.DynamicManaged.Iterator	alias	= std.bit_set.Dynamic.Iterator	bit_set.zig:1280	verified	
+std.bit_set.IteratorOptions	struct	bit_set.IteratorOptions	bit_set.zig:1284	verified	Options for configuring an iterator over a bit set
+std.bit_set.IteratorOptions.kind	field	Type	bit_set.zig:1286	verified	determines which bits should be visited
+std.bit_set.IteratorOptions.direction	field	Direction	bit_set.zig:1288	verified	determines the order in which bit indices should be visited
+std.bit_set.IteratorOptions.Type	enum	bit_set.IteratorOptions.Type	bit_set.zig:1290	verified	
+std.bit_set.IteratorOptions.Type.set	tag		bit_set.zig:1292	compiles here	visit indexes of set bits
+std.bit_set.IteratorOptions.Type.unset	tag		bit_set.zig:1294	compiles here	visit indexes of unset bits
+std.bit_set.IteratorOptions.Direction	enum	bit_set.IteratorOptions.Direction	bit_set.zig:1297	verified	
+std.bit_set.IteratorOptions.Direction.forward	tag		bit_set.zig:1299	compiles here	visit indices in ascending order
+std.bit_set.IteratorOptions.Direction.reverse	tag		bit_set.zig:1302	compiles here	visit indices in descending order.
+std.bit_set.Range	struct	bit_set.Range	bit_set.zig:1401	verified	A range of indices within a bitset.
+std.bit_set.Range.start	field	usize	bit_set.zig:1403	verified	The index of the first bit of interest.
+std.bit_set.Range.end	field	usize	bit_set.zig:1405	verified	The index immediately after the last bit of interest.
+std.bit_set.DynamicBitSetUnmanaged.bit_length	resolved	usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.masks	resolved	[*]usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.MaskInt	resolved	usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.ShiftInt	resolved	u6		verified	
+std.bit_set.DynamicBitSetUnmanaged.initEmpty	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.initEmpty)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.bit_set.DynamicBitSetUnmanaged.initFull	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.initFull)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.bit_set.DynamicBitSetUnmanaged.resize	resolved	fn (*bit_set.Dynamic, mem.Allocator, usize, bool) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.resize)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.bit_set.DynamicBitSetUnmanaged.deinit	resolved	fn (*bit_set.Dynamic, mem.Allocator) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.clone	resolved	fn (*const bit_set.Dynamic, mem.Allocator) @typeInfo(@typeInfo(@TypeOf(bit_set.Dynamic.clone)).@"fn".return_type.?).error_union.error_set!bit_set.Dynamic		verified	
+std.bit_set.DynamicBitSetUnmanaged.capacity	resolved	fn (bit_set.Dynamic) callconv(.@"inline") usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.isSet	resolved	fn (bit_set.Dynamic, usize) bool		verified	
+std.bit_set.DynamicBitSetUnmanaged.count	resolved	fn (bit_set.Dynamic) usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.setValue	resolved	fn (*bit_set.Dynamic, usize, bool) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.set	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.setRangeValue	resolved	fn (*bit_set.Dynamic, bit_set.Range, bool) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.unset	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.unsetAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.setAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.toggle	resolved	fn (*bit_set.Dynamic, usize) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.toggleSet	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.toggleAll	resolved	fn (*bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.setUnion	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.setIntersection	resolved	fn (*bit_set.Dynamic, bit_set.Dynamic) void		verified	
+std.bit_set.DynamicBitSetUnmanaged.findFirstSet	resolved	fn (bit_set.Dynamic) ?usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.findLastSet	resolved	fn (bit_set.Dynamic) ?usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.toggleFirstSet	resolved	fn (*bit_set.Dynamic) ?usize		verified	
+std.bit_set.DynamicBitSetUnmanaged.eql	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.bit_set.DynamicBitSetUnmanaged.subsetOf	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.bit_set.DynamicBitSetUnmanaged.supersetOf	resolved	fn (bit_set.Dynamic, bit_set.Dynamic) bool		verified	
+std.bit_set.DynamicBitSetUnmanaged.iterator	resolved	fn (*const bit_set.Dynamic, comptime bit_set.IteratorOptions) anytype		verified	
+std.bit_set.DynamicBitSetUnmanaged.Iterator	resolved	fn (comptime bit_set.IteratorOptions) type		verified	
+std.bit_set.DynamicBitSet.allocator	resolved	mem.Allocator		verified	
+std.bit_set.DynamicBitSet.unmanaged	resolved	bit_set.Dynamic		verified	
+std.bit_set.DynamicBitSet.MaskInt	resolved	usize		verified	
+std.bit_set.DynamicBitSet.ShiftInt	resolved	u6		verified	
+std.bit_set.DynamicBitSet.initEmpty	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.initEmpty)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.bit_set.DynamicBitSet.initFull	resolved	fn (mem.Allocator, usize) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.initFull)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.bit_set.DynamicBitSet.resize	resolved	fn (*bit_set.DynamicManaged, usize, bool) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.resize)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.bit_set.DynamicBitSet.deinit	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.clone	resolved	fn (*const bit_set.DynamicManaged, mem.Allocator) @typeInfo(@typeInfo(@TypeOf(bit_set.DynamicManaged.clone)).@"fn".return_type.?).error_union.error_set!bit_set.DynamicManaged		verified	
+std.bit_set.DynamicBitSet.capacity	resolved	fn (bit_set.DynamicManaged) callconv(.@"inline") usize		verified	
+std.bit_set.DynamicBitSet.isSet	resolved	fn (bit_set.DynamicManaged, usize) bool		verified	
+std.bit_set.DynamicBitSet.count	resolved	fn (bit_set.DynamicManaged) usize		verified	
+std.bit_set.DynamicBitSet.setValue	resolved	fn (*bit_set.DynamicManaged, usize, bool) void		verified	
+std.bit_set.DynamicBitSet.set	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.bit_set.DynamicBitSet.setRangeValue	resolved	fn (*bit_set.DynamicManaged, bit_set.Range, bool) void		verified	
+std.bit_set.DynamicBitSet.unset	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.bit_set.DynamicBitSet.toggle	resolved	fn (*bit_set.DynamicManaged, usize) void		verified	
+std.bit_set.DynamicBitSet.toggleSet	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.toggleAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.setUnion	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.setIntersection	resolved	fn (*bit_set.DynamicManaged, bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.unsetAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.setAll	resolved	fn (*bit_set.DynamicManaged) void		verified	
+std.bit_set.DynamicBitSet.findFirstSet	resolved	fn (bit_set.DynamicManaged) ?usize		verified	
+std.bit_set.DynamicBitSet.findLastSet	resolved	fn (bit_set.DynamicManaged) ?usize		verified	
+std.bit_set.DynamicBitSet.toggleFirstSet	resolved	fn (*bit_set.DynamicManaged) ?usize		verified	
+std.bit_set.DynamicBitSet.eql	resolved	fn (bit_set.DynamicManaged, bit_set.DynamicManaged) bool		verified	
+std.bit_set.DynamicBitSet.iterator	resolved	fn (*const bit_set.DynamicManaged, comptime bit_set.IteratorOptions) anytype		verified	
+std.bit_set.DynamicBitSet.Iterator	resolved	fn (comptime bit_set.IteratorOptions) type		verified	

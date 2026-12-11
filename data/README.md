@@ -20,8 +20,8 @@ derived/ is what zephem computes from it, and can be deleted and rebuilt from ex
 alone.**
 
 At a glance — the parser's shape model is **88,479 nodes across 533 files**
-(the tree), **190,549 attributes** (15,911 docs, 12,832 sigs, 44,745 values,
-88,478 locations, 1,938 test bodies, 1,386 modifiers, 490 error members),
+(the tree), **190,631 attributes** (15,911 docs, 12,832 sigs, 44,745 values,
+88,478 locations, 1,938 test bodies, 1,386 modifiers, 476 error members),
 and **74,917 typed edges**; reflect adds
 3,158 containers resolved, and two derived files key back to the tree at the same `path`.
 

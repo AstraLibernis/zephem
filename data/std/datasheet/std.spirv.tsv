@@ -1,0 +1,52 @@
+path	kind	signature	source	status	summary
+std.spirv	ns	spirv	std.zig:84	verified	
+std.spirv.position_in	const	@extern(*addrspace(.input) @Vector(4, f32), .{ .name = "position" })	spirv.zig:4	unchecked here	
+std.spirv.position_out	const	@extern(*addrspace(.output) @Vector(4, f32), .{ .name = "position" })	spirv.zig:5	unchecked here	
+std.spirv.point_size_in	const	@extern(*addrspace(.input) f32, .{ .name = "point_size" })	spirv.zig:6	unchecked here	
+std.spirv.point_size_out	const	@extern(*addrspace(.output) f32, .{ .name = "point_size" })	spirv.zig:7	unchecked here	
+std.spirv.invocation_id	const	u32	spirv.zig:8	unchecked here	
+std.spirv.frag_coord	const	@Vector(4, f32)	spirv.zig:9	unchecked here	
+std.spirv.point_coord	const	@Vector(2, f32)	spirv.zig:10	unchecked here	
+std.spirv.frag_depth	const	f32	spirv.zig:15	unchecked here	
+std.spirv.num_workgroups	const	@Vector(3, u32)	spirv.zig:16	unchecked here	
+std.spirv.workgroup_size	const	@Vector(3, u32)	spirv.zig:17	unchecked here	
+std.spirv.workgroup_id	const	@Vector(3, u32)	spirv.zig:18	unchecked here	
+std.spirv.local_invocation_id	const	@Vector(3, u32)	spirv.zig:19	unchecked here	
+std.spirv.global_invocation_id	const	@Vector(3, u32)	spirv.zig:20	unchecked here	
+std.spirv.vertex_index	const	u32	spirv.zig:21	unchecked here	
+std.spirv.instance_index	const	u32	spirv.zig:22	unchecked here	
+std.spirv.Scope	enum	spirv.Scope	spirv.zig:24	verified	
+std.spirv.Scope.cross_device	tag	0	spirv.zig:25	compiles here	
+std.spirv.Scope.device	tag	1	spirv.zig:26	compiles here	
+std.spirv.Scope.workgroup	tag	2	spirv.zig:27	compiles here	
+std.spirv.Scope.subgroup	tag	3	spirv.zig:28	compiles here	
+std.spirv.Scope.invocation	tag	4	spirv.zig:29	compiles here	
+std.spirv.Scope.queue_family	tag	5	spirv.zig:30	compiles here	
+std.spirv.Scope.shader_call_khr	tag	6	spirv.zig:31	compiles here	
+std.spirv.MemorySemantics	struct	spirv.MemorySemantics	spirv.zig:34	verified	
+std.spirv.MemorySemantics._reserved_bit_0	field	bool	spirv.zig:35	verified	
+std.spirv.MemorySemantics.acquire	field	bool	spirv.zig:36	verified	
+std.spirv.MemorySemantics.release	field	bool	spirv.zig:37	verified	
+std.spirv.MemorySemantics.acquire_release	field	bool	spirv.zig:38	verified	
+std.spirv.MemorySemantics.sequentially_consistent	field	bool	spirv.zig:39	verified	
+std.spirv.MemorySemantics._reserved_bit_5	field	bool	spirv.zig:40	verified	
+std.spirv.MemorySemantics.uniform_memory	field	bool	spirv.zig:41	verified	
+std.spirv.MemorySemantics.subgroup_memory	field	bool	spirv.zig:42	verified	
+std.spirv.MemorySemantics.workgroup_memory	field	bool	spirv.zig:43	verified	
+std.spirv.MemorySemantics.cross_workgroup_memory	field	bool	spirv.zig:44	verified	
+std.spirv.MemorySemantics.atomic_counter_memory	field	bool	spirv.zig:45	verified	
+std.spirv.MemorySemantics.image_memory	field	bool	spirv.zig:46	verified	
+std.spirv.MemorySemantics.output_memory	field	bool	spirv.zig:47	verified	
+std.spirv.MemorySemantics.make_available	field	bool	spirv.zig:48	verified	
+std.spirv.MemorySemantics.make_visible	field	bool	spirv.zig:49	verified	
+std.spirv.MemorySemantics.@"volatile"	field	bool	spirv.zig:50	verified	
+std.spirv.MemorySemantics._reserved	field	u16	spirv.zig:51	verified	
+std.spirv.MemorySemantics.none	const	MemorySemantics	spirv.zig:53	verified	
+std.spirv.controlBarrier	fn	fn controlBarrier( comptime execution: Scope, comptime memory: Scope, comptime semantics: MemorySemantics, ) void	spirv.zig:56	verified	
+std.spirv.memoryBarrier	fn	fn memoryBarrier(comptime memory: Scope, comptime semantics: MemorySemantics) void	spirv.zig:70	verified	
+std.spirv.workgroupBarrier	fn	fn workgroupBarrier() void	spirv.zig:79	verified	
+std.spirv.specConst	fn	fn specConst(T: type, comptime default_value: T, comptime spec_id: u32) T	spirv.zig:87	verified	
+std.spirv.imageSampleImplicitLod	fn	fn imageSampleImplicitLod( sampled_image: anytype, coordinate: ImageCoordinate(std.meta.Child(@TypeOf(sampled_image)), f32), ) @Vector(4, ImageSampledType(std.meta.Child(@TypeOf(sampled_image))))	spirv.zig:151	verified	The type of `sampled_image` must be a pointer to a SPIR-V sampled image.
+std.spirv.imageQuerySize	fn	fn imageQuerySize( image: anytype, ) ImageCoordinate(std.meta.Child(@TypeOf(image)), u32)	spirv.zig:186	verified	Query the dimensions of `image`, with no level of detail.
+std.spirv.imageWrite	fn	fn imageWrite( image: anytype, T: type, coordinate: ImageCoordinate(std.meta.Child(@TypeOf(image)), T), texel: @Vector(4, ImageSampledType(std.meta.Child(@TypeOf(image)))), ) void	spirv.zig:220	verified	Write a texel to an image without a sampler.
+std.spirv.setMeshOutputs	fn	fn setMeshOutputs(vertex_count: u32, primitive_count: u32) void	spirv.zig:265	verified	

@@ -17,7 +17,7 @@ where its block lives in the map. Columns: `path · line · span · depth · kin
 Because `nodes.tsv` is pre-order DFS, every subtree is a *contiguous* run of rows — so
 `line` (1-based, header-aware) + `span` (subtree size) pin the exact block, letting a
 consumer read one module in a single ranged read instead of scanning 88479 rows.
-**6,444 containers.**
+**6,441 containers.**
 
 ```sh
 zephem map show std.crypto.aead   # exactly that subtree, via the table of contents

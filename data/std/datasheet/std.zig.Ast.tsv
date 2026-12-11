@@ -1,0 +1,796 @@
+path	kind	signature	source	status	summary
+std.zig.Ast.source	field	[:0]const u8	zig/Ast.zig:18	verified	Reference to externally-owned data.
+std.zig.Ast.tokens	field	TokenList.Slice	zig/Ast.zig:20	verified	
+std.zig.Ast.nodes	field	NodeList.Slice	zig/Ast.zig:21	verified	
+std.zig.Ast.extra_data	field	[]u32	zig/Ast.zig:22	verified	
+std.zig.Ast.mode	field	Mode	zig/Ast.zig:23	verified	
+std.zig.Ast.errors	field	[]const Error	zig/Ast.zig:25	verified	
+std.zig.Ast.ByteOffset	alias	= u32	zig/Ast.zig:27	verified	
+std.zig.Ast.TokenList	const	multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)	zig/Ast.zig:29	verified	
+std.zig.Ast.NodeList	const	multi_array_list.MultiArrayList(zig.Ast.Node)	zig/Ast.zig:33	verified	
+std.zig.Ast.TokenIndex	alias	= u32	zig/Ast.zig:36	verified	Index into `tokens`.
+std.zig.Ast.OptionalTokenIndex	enum	zig.Ast.OptionalTokenIndex	zig/Ast.zig:39	verified	Index into `tokens`, or null.
+std.zig.Ast.OptionalTokenIndex.none	tag	std.math.maxInt(u32)	zig/Ast.zig:40	compiles here	
+std.zig.Ast.OptionalTokenIndex._	tag		zig/Ast.zig:41	compiles here	
+std.zig.Ast.OptionalTokenIndex.unwrap	fn	fn unwrap(oti: OptionalTokenIndex) ?TokenIndex	zig/Ast.zig:43	verified	
+std.zig.Ast.OptionalTokenIndex.fromToken	fn	fn fromToken(ti: TokenIndex) OptionalTokenIndex	zig/Ast.zig:47	verified	
+std.zig.Ast.OptionalTokenIndex.fromOptional	fn	fn fromOptional(oti: ?TokenIndex) OptionalTokenIndex	zig/Ast.zig:51	verified	
+std.zig.Ast.TokenOffset	enum	zig.Ast.TokenOffset	zig/Ast.zig:57	verified	A relative token index.
+std.zig.Ast.TokenOffset.zero	tag	0	zig/Ast.zig:58	compiles here	
+std.zig.Ast.TokenOffset._	tag		zig/Ast.zig:59	compiles here	
+std.zig.Ast.TokenOffset.init	fn	fn init(base: TokenIndex, destination: TokenIndex) TokenOffset	zig/Ast.zig:61	verified	
+std.zig.Ast.TokenOffset.toOptional	fn	fn toOptional(to: TokenOffset) OptionalTokenOffset	zig/Ast.zig:67	verified	
+std.zig.Ast.TokenOffset.toAbsolute	fn	fn toAbsolute(offset: TokenOffset, base: TokenIndex) TokenIndex	zig/Ast.zig:73	verified	
+std.zig.Ast.OptionalTokenOffset	enum	zig.Ast.OptionalTokenOffset	zig/Ast.zig:79	verified	A relative token index, or null.
+std.zig.Ast.OptionalTokenOffset.none	tag	std.math.maxInt(i32)	zig/Ast.zig:80	compiles here	
+std.zig.Ast.OptionalTokenOffset._	tag		zig/Ast.zig:81	compiles here	
+std.zig.Ast.OptionalTokenOffset.unwrap	fn	fn unwrap(oto: OptionalTokenOffset) ?TokenOffset	zig/Ast.zig:83	verified	
+std.zig.Ast.tokenTag	fn	fn tokenTag(tree: *const Ast, token_index: TokenIndex) Token.Tag	zig/Ast.zig:88	verified	
+std.zig.Ast.tokenStart	fn	fn tokenStart(tree: *const Ast, token_index: TokenIndex) ByteOffset	zig/Ast.zig:92	verified	
+std.zig.Ast.nodeTag	fn	fn nodeTag(tree: *const Ast, node: Node.Index) Node.Tag	zig/Ast.zig:96	verified	
+std.zig.Ast.nodeMainToken	fn	fn nodeMainToken(tree: *const Ast, node: Node.Index) TokenIndex	zig/Ast.zig:100	verified	
+std.zig.Ast.nodeData	fn	fn nodeData(tree: *const Ast, node: Node.Index) Node.Data	zig/Ast.zig:104	verified	
+std.zig.Ast.isTokenPrecededByTags	fn	fn isTokenPrecededByTags( tree: *const Ast, ti: TokenIndex, expected_token_tags: []const Token.Tag, ) bool	zig/Ast.zig:108	verified	
+std.zig.Ast.Location	struct	zig.Ast.Location	zig/Ast.zig:120	verified	
+std.zig.Ast.Location.line	field	usize	zig/Ast.zig:121	verified	
+std.zig.Ast.Location.column	field	usize	zig/Ast.zig:122	verified	
+std.zig.Ast.Location.line_start	field	usize	zig/Ast.zig:123	verified	
+std.zig.Ast.Location.line_end	field	usize	zig/Ast.zig:124	verified	
+std.zig.Ast.Span	struct	zig.Ast.Span	zig/Ast.zig:127	verified	
+std.zig.Ast.Span.start	field	u32	zig/Ast.zig:128	verified	
+std.zig.Ast.Span.end	field	u32	zig/Ast.zig:129	verified	
+std.zig.Ast.Span.main	field	u32	zig/Ast.zig:130	verified	
+std.zig.Ast.deinit	fn	fn deinit(tree: *Ast, gpa: Allocator) void	zig/Ast.zig:133	verified	
+std.zig.Ast.Mode	enum	zig.Ast.Mode	zig/Ast.zig:141	verified	
+std.zig.Ast.Mode.zig	tag		zig/Ast.zig:141	compiles here	
+std.zig.Ast.Mode.zon	tag		zig/Ast.zig:141	compiles here	
+std.zig.Ast.ParseOptions	struct	zig.Ast.ParseOptions	zig/Ast.zig:142	verified	
+std.zig.Ast.ParseOptions.recover	field	bool	zig/Ast.zig:143	verified	
+std.zig.Ast.ParseOptions.mode	field	Mode	zig/Ast.zig:144	verified	
+std.zig.Ast.parse	fn	fn parse(gpa: Allocator, source: [:0]const u8, options: ParseOptions) Allocator.Error!Ast	zig/Ast.zig:149	verified	Result should be freed with tree.deinit() when there are no more references to any of the tokens or nodes.
+std.zig.Ast.parseTokens	fn	fn parseTokens( gpa: Allocator, source: [:0]const u8, tokens: Ast.TokenList.Slice, options: ParseOptions, ) Allocator.Error!Ast	zig/Ast.zig:172	verified	
+std.zig.Ast.renderAlloc	fn	fn renderAlloc(tree: Ast, gpa: Allocator) error{OutOfMemory}![]u8	zig/Ast.zig:220	verified	`gpa` is used for allocating the resulting formatted source code.
+std.zig.Ast.Render	ns	zig.Ast.Render	zig/Ast.zig:229	verified	
+std.zig.Ast.Render.gpa	field	Allocator	zig/Ast/Render.zig:13	verified	
+std.zig.Ast.Render.ais	field	*AutoIndentingStream	zig/Ast/Render.zig:14	verified	
+std.zig.Ast.Render.tree	field	Ast	zig/Ast/Render.zig:15	verified	
+std.zig.Ast.Render.fixups	field	Fixups	zig/Ast/Render.zig:16	verified	
+std.zig.Ast.Render.checking_newlines	field	bool	zig/Ast/Render.zig:17	verified	
+std.zig.Ast.Render.scratch_array_init	field	std.ArrayList(usize)	zig/Ast/Render.zig:18	verified	
+std.zig.Ast.Render.Error	const	error{OutOfMemory,WriteFailed}	zig/Ast/Render.zig:23	verified	
+std.zig.Ast.Render.Fixups	struct	zig.Ast.Render.Fixups	zig/Ast/Render.zig:30	verified	
+std.zig.Ast.Render.Fixups.unused_var_decls	field	std.AutoHashMapUnmanaged(Ast.TokenIndex, void)	zig/Ast/Render.zig:33	verified	The key is the mut token (`var`/`const`) of the variable declaration that should have a `_ = foo;` inserted afterwards.
+std.zig.Ast.Render.Fixups.gut_functions	field	std.AutoHashMapUnmanaged(Ast.Node.Index, void)	zig/Ast/Render.zig:37	verified	The functions in this unordered set of AST fn decl nodes will render with a function body of `@trap()` instead, with all parameters discarded.
+std.zig.Ast.Render.Fixups.omit_nodes	field	std.AutoHashMapUnmanaged(Ast.Node.Index, void)	zig/Ast/Render.zig:39	verified	These global declarations will be omitted.
+std.zig.Ast.Render.Fixups.replace_nodes_with_string	field	std.AutoHashMapUnmanaged(Ast.Node.Index, []const u8)	zig/Ast/Render.zig:41	verified	These expressions will be replaced with the string value.
+std.zig.Ast.Render.Fixups.append_string_after_node	field	std.AutoHashMapUnmanaged(Ast.Node.Index, []const u8)	zig/Ast/Render.zig:43	verified	The string value will be inserted directly after the node.
+std.zig.Ast.Render.Fixups.replace_nodes_with_node	field	std.AutoHashMapUnmanaged(Ast.Node.Index, Ast.Node.Index)	zig/Ast/Render.zig:45	verified	These nodes will be replaced with a different node.
+std.zig.Ast.Render.Fixups.rename_identifiers	field	std.array_hash_map.String([]const u8)	zig/Ast/Render.zig:47	verified	Change all identifier names matching the key to be value instead.
+std.zig.Ast.Render.Fixups.rebase_imported_paths	field	?[]const u8	zig/Ast/Render.zig:51	verified	All `@import` builtin calls which refer to a file path will be prefixed with this path.
+std.zig.Ast.Render.Fixups.count	fn	fn count(f: Fixups) usize	zig/Ast/Render.zig:53	verified	
+std.zig.Ast.Render.Fixups.clearRetainingCapacity	fn	fn clearRetainingCapacity(f: *Fixups) void	zig/Ast/Render.zig:64	verified	
+std.zig.Ast.Render.Fixups.deinit	fn	fn deinit(f: *Fixups, gpa: Allocator) void	zig/Ast/Render.zig:76	verified	
+std.zig.Ast.Render.renderTree	fn	fn renderTree(gpa: Allocator, w: *Writer, tree: Ast, fixups: Fixups) Error!void	zig/Ast/Render.zig:88	verified	
+std.zig.Ast.render	fn	fn render(tree: Ast, gpa: Allocator, w: *Writer, fixups: Render.Fixups) Render.Error!void	zig/Ast.zig:231	verified	
+std.zig.Ast.errorOffset	fn	fn errorOffset(tree: Ast, parse_error: Error) u32	zig/Ast.zig:237	verified	Returns an extra offset for column and byte offset of errors that should point after the token in the error message.
+std.zig.Ast.tokenLocation	fn	fn tokenLocation(self: Ast, start_offset: ByteOffset, token_index: TokenIndex) Location	zig/Ast.zig:241	verified	
+std.zig.Ast.tokenSlice	fn	fn tokenSlice(tree: Ast, token_index: TokenIndex) []const u8	zig/Ast.zig:279	verified	
+std.zig.Ast.extraDataSlice	fn	fn extraDataSlice(tree: Ast, range: Node.SubRange, comptime T: type) []const T	zig/Ast.zig:297	verified	
+std.zig.Ast.extraDataSliceWithLen	fn	fn extraDataSliceWithLen(tree: Ast, start: ExtraIndex, len: u32, comptime T: type) []const T	zig/Ast.zig:301	verified	
+std.zig.Ast.extraData	fn	fn extraData(tree: Ast, index: ExtraIndex, comptime T: type) T	zig/Ast.zig:305	verified	
+std.zig.Ast.rootDecls	fn	fn rootDecls(tree: Ast) []const Node.Index	zig/Ast.zig:329	verified	
+std.zig.Ast.renderError	fn	fn renderError(tree: Ast, parse_error: Error, w: *Writer) Writer.Error!void	zig/Ast.zig:337	verified	
+std.zig.Ast.firstToken	fn	fn firstToken(tree: Ast, node: Node.Index) TokenIndex	zig/Ast.zig:587	verified	
+std.zig.Ast.lastToken	fn	fn lastToken(tree: Ast, node: Node.Index) TokenIndex	zig/Ast.zig:863	verified	
+std.zig.Ast.tokensOnSameLine	fn	fn tokensOnSameLine(tree: Ast, token1: TokenIndex, token2: TokenIndex) bool	zig/Ast.zig:1299	verified	
+std.zig.Ast.getNodeSource	fn	fn getNodeSource(tree: Ast, node: Node.Index) []const u8	zig/Ast.zig:1304	verified	
+std.zig.Ast.globalVarDecl	fn	fn globalVarDecl(tree: Ast, node: Node.Index) full.VarDecl	zig/Ast.zig:1312	verified	
+std.zig.Ast.localVarDecl	fn	fn localVarDecl(tree: Ast, node: Node.Index) full.VarDecl	zig/Ast.zig:1326	verified	
+std.zig.Ast.simpleVarDecl	fn	fn simpleVarDecl(tree: Ast, node: Node.Index) full.VarDecl	zig/Ast.zig:1340	verified	
+std.zig.Ast.alignedVarDecl	fn	fn alignedVarDecl(tree: Ast, node: Node.Index) full.VarDecl	zig/Ast.zig:1353	verified	
+std.zig.Ast.assignDestructure	fn	fn assignDestructure(tree: Ast, node: Node.Index) full.AssignDestructure	zig/Ast.zig:1366	verified	
+std.zig.Ast.ifSimple	fn	fn ifSimple(tree: Ast, node: Node.Index) full.If	zig/Ast.zig:1376	verified	
+std.zig.Ast.ifFull	fn	fn ifFull(tree: Ast, node: Node.Index) full.If	zig/Ast.zig:1387	verified	
+std.zig.Ast.containerField	fn	fn containerField(tree: Ast, node: Node.Index) full.ContainerField	zig/Ast.zig:1399	verified	
+std.zig.Ast.containerFieldInit	fn	fn containerFieldInit(tree: Ast, node: Node.Index) full.ContainerField	zig/Ast.zig:1414	verified	
+std.zig.Ast.containerFieldAlign	fn	fn containerFieldAlign(tree: Ast, node: Node.Index) full.ContainerField	zig/Ast.zig:1428	verified	
+std.zig.Ast.fnProtoSimple	fn	fn fnProtoSimple(tree: Ast, buffer: *[1]Node.Index, node: Node.Index) full.FnProto	zig/Ast.zig:1442	verified	
+std.zig.Ast.fnProtoMulti	fn	fn fnProtoMulti(tree: Ast, node: Node.Index) full.FnProto	zig/Ast.zig:1458	verified	
+std.zig.Ast.fnProtoOne	fn	fn fnProtoOne(tree: Ast, buffer: *[1]Node.Index, node: Node.Index) full.FnProto	zig/Ast.zig:1474	verified	
+std.zig.Ast.fnProto	fn	fn fnProto(tree: Ast, node: Node.Index) full.FnProto	zig/Ast.zig:1491	verified	
+std.zig.Ast.structInitOne	fn	fn structInitOne(tree: Ast, buffer: *[1]Node.Index, node: Node.Index) full.StructInit	zig/Ast.zig:1508	verified	
+std.zig.Ast.structInitDotTwo	fn	fn structInitDotTwo(tree: Ast, buffer: *[2]Node.Index, node: Node.Index) full.StructInit	zig/Ast.zig:1522	verified	
+std.zig.Ast.structInitDot	fn	fn structInitDot(tree: Ast, node: Node.Index) full.StructInit	zig/Ast.zig:1535	verified	
+std.zig.Ast.structInit	fn	fn structInit(tree: Ast, node: Node.Index) full.StructInit	zig/Ast.zig:1548	verified	
+std.zig.Ast.arrayInitOne	fn	fn arrayInitOne(tree: Ast, buffer: *[1]Node.Index, node: Node.Index) full.ArrayInit	zig/Ast.zig:1562	verified	
+std.zig.Ast.arrayInitDotTwo	fn	fn arrayInitDotTwo(tree: Ast, buffer: *[2]Node.Index, node: Node.Index) full.ArrayInit	zig/Ast.zig:1575	verified	
+std.zig.Ast.arrayInitDot	fn	fn arrayInitDot(tree: Ast, node: Node.Index) full.ArrayInit	zig/Ast.zig:1588	verified	
+std.zig.Ast.arrayInit	fn	fn arrayInit(tree: Ast, node: Node.Index) full.ArrayInit	zig/Ast.zig:1601	verified	
+std.zig.Ast.arrayType	fn	fn arrayType(tree: Ast, node: Node.Index) full.ArrayType	zig/Ast.zig:1615	verified	
+std.zig.Ast.arrayTypeSentinel	fn	fn arrayTypeSentinel(tree: Ast, node: Node.Index) full.ArrayType	zig/Ast.zig:1628	verified	
+std.zig.Ast.ptrTypeAligned	fn	fn ptrTypeAligned(tree: Ast, node: Node.Index) full.PtrType	zig/Ast.zig:1642	verified	
+std.zig.Ast.ptrTypeSentinel	fn	fn ptrTypeSentinel(tree: Ast, node: Node.Index) full.PtrType	zig/Ast.zig:1656	verified	
+std.zig.Ast.ptrType	fn	fn ptrType(tree: Ast, node: Node.Index) full.PtrType	zig/Ast.zig:1670	verified	
+std.zig.Ast.ptrTypeBitRange	fn	fn ptrTypeBitRange(tree: Ast, node: Node.Index) full.PtrType	zig/Ast.zig:1685	verified	
+std.zig.Ast.sliceOpen	fn	fn sliceOpen(tree: Ast, node: Node.Index) full.Slice	zig/Ast.zig:1700	verified	
+std.zig.Ast.slice	fn	fn slice(tree: Ast, node: Node.Index) full.Slice	zig/Ast.zig:1714	verified	
+std.zig.Ast.sliceSentinel	fn	fn sliceSentinel(tree: Ast, node: Node.Index) full.Slice	zig/Ast.zig:1729	verified	
+std.zig.Ast.containerDeclTwo	fn	fn containerDeclTwo(tree: Ast, buffer: *[2]Node.Index, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1744	verified	
+std.zig.Ast.containerDecl	fn	fn containerDecl(tree: Ast, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1756	verified	
+std.zig.Ast.containerDeclArg	fn	fn containerDeclArg(tree: Ast, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1768	verified	
+std.zig.Ast.containerDeclRoot	fn	fn containerDeclRoot(tree: Ast) full.ContainerDecl	zig/Ast.zig:1781	verified	
+std.zig.Ast.taggedUnionTwo	fn	fn taggedUnionTwo(tree: Ast, buffer: *[2]Node.Index, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1793	verified	
+std.zig.Ast.taggedUnion	fn	fn taggedUnion(tree: Ast, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1806	verified	
+std.zig.Ast.taggedUnionEnumTag	fn	fn taggedUnionEnumTag(tree: Ast, node: Node.Index) full.ContainerDecl	zig/Ast.zig:1819	verified	
+std.zig.Ast.switchFull	fn	fn switchFull(tree: Ast, node: Node.Index) full.Switch	zig/Ast.zig:1833	verified	
+std.zig.Ast.switchCaseOne	fn	fn switchCaseOne(tree: Ast, node: Node.Index) full.SwitchCase	zig/Ast.zig:1852	verified	
+std.zig.Ast.switchCase	fn	fn switchCase(tree: Ast, node: Node.Index) full.SwitchCase	zig/Ast.zig:1865	verified	
+std.zig.Ast.asmSimple	fn	fn asmSimple(tree: Ast, node: Node.Index) full.Asm	zig/Ast.zig:1875	verified	
+std.zig.Ast.asmFull	fn	fn asmFull(tree: Ast, node: Node.Index) full.Asm	zig/Ast.zig:1886	verified	
+std.zig.Ast.whileSimple	fn	fn whileSimple(tree: Ast, node: Node.Index) full.While	zig/Ast.zig:1899	verified	
+std.zig.Ast.whileCont	fn	fn whileCont(tree: Ast, node: Node.Index) full.While	zig/Ast.zig:1910	verified	
+std.zig.Ast.whileFull	fn	fn whileFull(tree: Ast, node: Node.Index) full.While	zig/Ast.zig:1922	verified	
+std.zig.Ast.forSimple	fn	fn forSimple(tree: Ast, node: Node.Index) full.For	zig/Ast.zig:1934	verified	
+std.zig.Ast.forFull	fn	fn forFull(tree: Ast, node: Node.Index) full.For	zig/Ast.zig:1944	verified	
+std.zig.Ast.callOne	fn	fn callOne(tree: Ast, buffer: *[1]Node.Index, node: Node.Index) full.Call	zig/Ast.zig:1957	verified	
+std.zig.Ast.callFull	fn	fn callFull(tree: Ast, node: Node.Index) full.Call	zig/Ast.zig:1967	verified	
+std.zig.Ast.fullVarDecl	fn	fn fullVarDecl(tree: Ast, node: Node.Index) ?full.VarDecl	zig/Ast.zig:2286	verified	
+std.zig.Ast.fullIf	fn	fn fullIf(tree: Ast, node: Node.Index) ?full.If	zig/Ast.zig:2296	verified	
+std.zig.Ast.fullWhile	fn	fn fullWhile(tree: Ast, node: Node.Index) ?full.While	zig/Ast.zig:2304	verified	
+std.zig.Ast.fullFor	fn	fn fullFor(tree: Ast, node: Node.Index) ?full.For	zig/Ast.zig:2313	verified	
+std.zig.Ast.fullContainerField	fn	fn fullContainerField(tree: Ast, node: Node.Index) ?full.ContainerField	zig/Ast.zig:2321	verified	
+std.zig.Ast.fullFnProto	fn	fn fullFnProto(tree: Ast, buffer: *[1]Ast.Node.Index, node: Node.Index) ?full.FnProto	zig/Ast.zig:2330	verified	
+std.zig.Ast.fullStructInit	fn	fn fullStructInit(tree: Ast, buffer: *[2]Ast.Node.Index, node: Node.Index) ?full.StructInit	zig/Ast.zig:2341	verified	
+std.zig.Ast.fullArrayInit	fn	fn fullArrayInit(tree: Ast, buffer: *[2]Node.Index, node: Node.Index) ?full.ArrayInit	zig/Ast.zig:2351	verified	
+std.zig.Ast.fullArrayType	fn	fn fullArrayType(tree: Ast, node: Node.Index) ?full.ArrayType	zig/Ast.zig:2361	verified	
+std.zig.Ast.fullPtrType	fn	fn fullPtrType(tree: Ast, node: Node.Index) ?full.PtrType	zig/Ast.zig:2369	verified	
+std.zig.Ast.fullSlice	fn	fn fullSlice(tree: Ast, node: Node.Index) ?full.Slice	zig/Ast.zig:2379	verified	
+std.zig.Ast.fullContainerDecl	fn	fn fullContainerDecl(tree: Ast, buffer: *[2]Ast.Node.Index, node: Node.Index) ?full.ContainerDecl	zig/Ast.zig:2388	verified	
+std.zig.Ast.fullSwitch	fn	fn fullSwitch(tree: Ast, node: Node.Index) ?full.Switch	zig/Ast.zig:2401	verified	
+std.zig.Ast.fullSwitchCase	fn	fn fullSwitchCase(tree: Ast, node: Node.Index) ?full.SwitchCase	zig/Ast.zig:2408	verified	
+std.zig.Ast.fullAsm	fn	fn fullAsm(tree: Ast, node: Node.Index) ?full.Asm	zig/Ast.zig:2416	verified	
+std.zig.Ast.fullCall	fn	fn fullCall(tree: Ast, buffer: *[1]Ast.Node.Index, node: Node.Index) ?full.Call	zig/Ast.zig:2424	verified	
+std.zig.Ast.builtinCallParams	fn	fn builtinCallParams(tree: Ast, buffer: *[2]Ast.Node.Index, node: Ast.Node.Index) ?[]const Node.Index	zig/Ast.zig:2432	verified	
+std.zig.Ast.blockStatements	fn	fn blockStatements(tree: Ast, buffer: *[2]Ast.Node.Index, node: Ast.Node.Index) ?[]const Node.Index	zig/Ast.zig:2440	verified	
+std.zig.Ast.full	struct	zig.Ast.full	zig/Ast.zig:2449	verified	Fully assembled AST node information.
+std.zig.Ast.full.VarDecl	struct	zig.Ast.full.VarDecl	zig/Ast.zig:2450	verified	
+std.zig.Ast.full.VarDecl.visib_token	field	?TokenIndex	zig/Ast.zig:2451	verified	
+std.zig.Ast.full.VarDecl.extern_export_token	field	?TokenIndex	zig/Ast.zig:2452	verified	
+std.zig.Ast.full.VarDecl.lib_name	field	?TokenIndex	zig/Ast.zig:2453	verified	
+std.zig.Ast.full.VarDecl.threadlocal_token	field	?TokenIndex	zig/Ast.zig:2454	verified	
+std.zig.Ast.full.VarDecl.comptime_token	field	?TokenIndex	zig/Ast.zig:2455	verified	
+std.zig.Ast.full.VarDecl.ast	field	Components	zig/Ast.zig:2456	verified	
+std.zig.Ast.full.VarDecl.Components	struct	zig.Ast.full.VarDecl.Components	zig/Ast.zig:2458	verified	
+std.zig.Ast.full.VarDecl.Components.mut_token	field	TokenIndex	zig/Ast.zig:2459	verified	
+std.zig.Ast.full.VarDecl.Components.type_node	field	Node.OptionalIndex	zig/Ast.zig:2460	verified	
+std.zig.Ast.full.VarDecl.Components.align_node	field	Node.OptionalIndex	zig/Ast.zig:2461	verified	
+std.zig.Ast.full.VarDecl.Components.addrspace_node	field	Node.OptionalIndex	zig/Ast.zig:2462	verified	
+std.zig.Ast.full.VarDecl.Components.section_node	field	Node.OptionalIndex	zig/Ast.zig:2463	verified	
+std.zig.Ast.full.VarDecl.Components.init_node	field	Node.OptionalIndex	zig/Ast.zig:2464	verified	
+std.zig.Ast.full.VarDecl.firstToken	fn	fn firstToken(var_decl: VarDecl) TokenIndex	zig/Ast.zig:2467	verified	
+std.zig.Ast.full.AssignDestructure	struct	zig.Ast.full.AssignDestructure	zig/Ast.zig:2476	verified	
+std.zig.Ast.full.AssignDestructure.comptime_token	field	?TokenIndex	zig/Ast.zig:2477	verified	
+std.zig.Ast.full.AssignDestructure.ast	field	Components	zig/Ast.zig:2478	verified	
+std.zig.Ast.full.AssignDestructure.Components	struct	zig.Ast.full.AssignDestructure.Components	zig/Ast.zig:2480	verified	
+std.zig.Ast.full.AssignDestructure.Components.variables	field	[]const Node.Index	zig/Ast.zig:2481	verified	
+std.zig.Ast.full.AssignDestructure.Components.equal_token	field	TokenIndex	zig/Ast.zig:2482	verified	
+std.zig.Ast.full.AssignDestructure.Components.value_expr	field	Node.Index	zig/Ast.zig:2483	verified	
+std.zig.Ast.full.If	struct	zig.Ast.full.If	zig/Ast.zig:2487	verified	
+std.zig.Ast.full.If.payload_token	field	?TokenIndex	zig/Ast.zig:2490	verified	Points to the first token after the `|`.
+std.zig.Ast.full.If.error_token	field	?TokenIndex	zig/Ast.zig:2492	verified	Points to the identifier after the `|`.
+std.zig.Ast.full.If.else_token	field	TokenIndex	zig/Ast.zig:2494	verified	Populated only if else_expr != .none.
+std.zig.Ast.full.If.ast	field	Components	zig/Ast.zig:2495	verified	
+std.zig.Ast.full.If.Components	struct	zig.Ast.full.If.Components	zig/Ast.zig:2497	verified	
+std.zig.Ast.full.If.Components.if_token	field	TokenIndex	zig/Ast.zig:2498	verified	
+std.zig.Ast.full.If.Components.cond_expr	field	Node.Index	zig/Ast.zig:2499	verified	
+std.zig.Ast.full.If.Components.then_expr	field	Node.Index	zig/Ast.zig:2500	verified	
+std.zig.Ast.full.If.Components.else_expr	field	Node.OptionalIndex	zig/Ast.zig:2501	verified	
+std.zig.Ast.full.While	struct	zig.Ast.full.While	zig/Ast.zig:2505	verified	
+std.zig.Ast.full.While.ast	field	Components	zig/Ast.zig:2506	verified	
+std.zig.Ast.full.While.inline_token	field	?TokenIndex	zig/Ast.zig:2507	verified	
+std.zig.Ast.full.While.label_token	field	?TokenIndex	zig/Ast.zig:2508	verified	
+std.zig.Ast.full.While.payload_token	field	?TokenIndex	zig/Ast.zig:2509	verified	
+std.zig.Ast.full.While.error_token	field	?TokenIndex	zig/Ast.zig:2510	verified	
+std.zig.Ast.full.While.else_token	field	TokenIndex	zig/Ast.zig:2512	verified	Populated only if else_expr != none.
+std.zig.Ast.full.While.Components	struct	zig.Ast.full.While.Components	zig/Ast.zig:2514	verified	
+std.zig.Ast.full.While.Components.while_token	field	TokenIndex	zig/Ast.zig:2515	verified	
+std.zig.Ast.full.While.Components.cond_expr	field	Node.Index	zig/Ast.zig:2516	verified	
+std.zig.Ast.full.While.Components.cont_expr	field	Node.OptionalIndex	zig/Ast.zig:2517	verified	
+std.zig.Ast.full.While.Components.then_expr	field	Node.Index	zig/Ast.zig:2518	verified	
+std.zig.Ast.full.While.Components.else_expr	field	Node.OptionalIndex	zig/Ast.zig:2519	verified	
+std.zig.Ast.full.For	struct	zig.Ast.full.For	zig/Ast.zig:2523	verified	
+std.zig.Ast.full.For.ast	field	Components	zig/Ast.zig:2524	verified	
+std.zig.Ast.full.For.inline_token	field	?TokenIndex	zig/Ast.zig:2525	verified	
+std.zig.Ast.full.For.label_token	field	?TokenIndex	zig/Ast.zig:2526	verified	
+std.zig.Ast.full.For.payload_token	field	TokenIndex	zig/Ast.zig:2527	verified	
+std.zig.Ast.full.For.else_token	field	?TokenIndex	zig/Ast.zig:2529	verified	Populated only if else_expr != .none.
+std.zig.Ast.full.For.Components	struct	zig.Ast.full.For.Components	zig/Ast.zig:2531	verified	
+std.zig.Ast.full.For.Components.for_token	field	TokenIndex	zig/Ast.zig:2532	verified	
+std.zig.Ast.full.For.Components.inputs	field	[]const Node.Index	zig/Ast.zig:2533	verified	
+std.zig.Ast.full.For.Components.then_expr	field	Node.Index	zig/Ast.zig:2534	verified	
+std.zig.Ast.full.For.Components.else_expr	field	Node.OptionalIndex	zig/Ast.zig:2535	verified	
+std.zig.Ast.full.ContainerField	struct	zig.Ast.full.ContainerField	zig/Ast.zig:2539	verified	
+std.zig.Ast.full.ContainerField.comptime_token	field	?TokenIndex	zig/Ast.zig:2540	verified	
+std.zig.Ast.full.ContainerField.ast	field	Components	zig/Ast.zig:2541	verified	
+std.zig.Ast.full.ContainerField.Components	struct	zig.Ast.full.ContainerField.Components	zig/Ast.zig:2543	verified	
+std.zig.Ast.full.ContainerField.Components.main_token	field	TokenIndex	zig/Ast.zig:2544	verified	
+std.zig.Ast.full.ContainerField.Components.type_expr	field	Node.OptionalIndex	zig/Ast.zig:2546	verified	Can only be `.none` after calling `convertToNonTupleLike`.
+std.zig.Ast.full.ContainerField.Components.align_expr	field	Node.OptionalIndex	zig/Ast.zig:2547	verified	
+std.zig.Ast.full.ContainerField.Components.value_expr	field	Node.OptionalIndex	zig/Ast.zig:2548	verified	
+std.zig.Ast.full.ContainerField.Components.tuple_like	field	bool	zig/Ast.zig:2549	verified	
+std.zig.Ast.full.ContainerField.firstToken	fn	fn firstToken(cf: ContainerField) TokenIndex	zig/Ast.zig:2552	verified	
+std.zig.Ast.full.ContainerField.convertToNonTupleLike	fn	fn convertToNonTupleLike(cf: *ContainerField, tree: *const Ast) void	zig/Ast.zig:2556	verified	
+std.zig.Ast.full.FnProto	struct	zig.Ast.full.FnProto	zig/Ast.zig:2565	verified	
+std.zig.Ast.full.FnProto.visib_token	field	?TokenIndex	zig/Ast.zig:2566	verified	
+std.zig.Ast.full.FnProto.extern_export_inline_token	field	?TokenIndex	zig/Ast.zig:2567	verified	
+std.zig.Ast.full.FnProto.lib_name	field	?TokenIndex	zig/Ast.zig:2568	verified	
+std.zig.Ast.full.FnProto.name_token	field	?TokenIndex	zig/Ast.zig:2569	verified	
+std.zig.Ast.full.FnProto.lparen	field	TokenIndex	zig/Ast.zig:2570	verified	
+std.zig.Ast.full.FnProto.ast	field	Components	zig/Ast.zig:2571	verified	
+std.zig.Ast.full.FnProto.Components	struct	zig.Ast.full.FnProto.Components	zig/Ast.zig:2573	verified	
+std.zig.Ast.full.FnProto.Components.proto_node	field	Node.Index	zig/Ast.zig:2574	verified	
+std.zig.Ast.full.FnProto.Components.fn_token	field	TokenIndex	zig/Ast.zig:2575	verified	
+std.zig.Ast.full.FnProto.Components.return_type	field	Node.OptionalIndex	zig/Ast.zig:2576	verified	
+std.zig.Ast.full.FnProto.Components.params	field	[]const Node.Index	zig/Ast.zig:2577	verified	
+std.zig.Ast.full.FnProto.Components.align_expr	field	Node.OptionalIndex	zig/Ast.zig:2578	verified	
+std.zig.Ast.full.FnProto.Components.addrspace_expr	field	Node.OptionalIndex	zig/Ast.zig:2579	verified	
+std.zig.Ast.full.FnProto.Components.section_expr	field	Node.OptionalIndex	zig/Ast.zig:2580	verified	
+std.zig.Ast.full.FnProto.Components.callconv_expr	field	Node.OptionalIndex	zig/Ast.zig:2581	verified	
+std.zig.Ast.full.FnProto.Param	struct	zig.Ast.full.FnProto.Param	zig/Ast.zig:2584	verified	
+std.zig.Ast.full.FnProto.Param.first_doc_comment	field	?TokenIndex	zig/Ast.zig:2585	verified	
+std.zig.Ast.full.FnProto.Param.name_token	field	?TokenIndex	zig/Ast.zig:2586	verified	
+std.zig.Ast.full.FnProto.Param.comptime_noalias	field	?TokenIndex	zig/Ast.zig:2587	verified	
+std.zig.Ast.full.FnProto.Param.anytype_ellipsis3	field	?TokenIndex	zig/Ast.zig:2588	verified	
+std.zig.Ast.full.FnProto.Param.type_expr	field	?Node.Index	zig/Ast.zig:2589	verified	
+std.zig.Ast.full.FnProto.firstToken	fn	fn firstToken(fn_proto: FnProto) TokenIndex	zig/Ast.zig:2592	verified	
+std.zig.Ast.full.FnProto.Iterator	struct	zig.Ast.full.FnProto.Iterator	zig/Ast.zig:2601	verified	Abstracts over the fact that anytype and ...
+std.zig.Ast.full.FnProto.Iterator.tree	field	*const Ast	zig/Ast.zig:2602	verified	
+std.zig.Ast.full.FnProto.Iterator.fn_proto	field	*const FnProto	zig/Ast.zig:2603	verified	
+std.zig.Ast.full.FnProto.Iterator.param_i	field	usize	zig/Ast.zig:2604	verified	
+std.zig.Ast.full.FnProto.Iterator.tok_i	field	TokenIndex	zig/Ast.zig:2605	verified	
+std.zig.Ast.full.FnProto.Iterator.tok_flag	field	bool	zig/Ast.zig:2606	verified	
+std.zig.Ast.full.FnProto.Iterator.next	fn	fn next(it: *Iterator) ?Param	zig/Ast.zig:2608	verified	
+std.zig.Ast.full.FnProto.iterate	fn	fn iterate(fn_proto: *const FnProto, tree: *const Ast) Iterator	zig/Ast.zig:2692	verified	
+std.zig.Ast.full.StructInit	struct	zig.Ast.full.StructInit	zig/Ast.zig:2703	verified	
+std.zig.Ast.full.StructInit.ast	field	Components	zig/Ast.zig:2704	verified	
+std.zig.Ast.full.StructInit.Components	struct	zig.Ast.full.StructInit.Components	zig/Ast.zig:2706	verified	
+std.zig.Ast.full.StructInit.Components.lbrace	field	TokenIndex	zig/Ast.zig:2707	verified	
+std.zig.Ast.full.StructInit.Components.fields	field	[]const Node.Index	zig/Ast.zig:2708	verified	
+std.zig.Ast.full.StructInit.Components.type_expr	field	Node.OptionalIndex	zig/Ast.zig:2709	verified	
+std.zig.Ast.full.ArrayInit	struct	zig.Ast.full.ArrayInit	zig/Ast.zig:2713	verified	
+std.zig.Ast.full.ArrayInit.ast	field	Components	zig/Ast.zig:2714	verified	
+std.zig.Ast.full.ArrayInit.Components	struct	zig.Ast.full.ArrayInit.Components	zig/Ast.zig:2716	verified	
+std.zig.Ast.full.ArrayInit.Components.lbrace	field	TokenIndex	zig/Ast.zig:2717	verified	
+std.zig.Ast.full.ArrayInit.Components.elements	field	[]const Node.Index	zig/Ast.zig:2718	verified	
+std.zig.Ast.full.ArrayInit.Components.type_expr	field	Node.OptionalIndex	zig/Ast.zig:2719	verified	
+std.zig.Ast.full.ArrayType	struct	zig.Ast.full.ArrayType	zig/Ast.zig:2723	verified	
+std.zig.Ast.full.ArrayType.ast	field	Components	zig/Ast.zig:2724	verified	
+std.zig.Ast.full.ArrayType.Components	struct	zig.Ast.full.ArrayType.Components	zig/Ast.zig:2726	verified	
+std.zig.Ast.full.ArrayType.Components.lbracket	field	TokenIndex	zig/Ast.zig:2727	verified	
+std.zig.Ast.full.ArrayType.Components.elem_count	field	Node.Index	zig/Ast.zig:2728	verified	
+std.zig.Ast.full.ArrayType.Components.sentinel	field	Node.OptionalIndex	zig/Ast.zig:2729	verified	
+std.zig.Ast.full.ArrayType.Components.elem_type	field	Node.Index	zig/Ast.zig:2730	verified	
+std.zig.Ast.full.PtrType	struct	zig.Ast.full.PtrType	zig/Ast.zig:2734	verified	
+std.zig.Ast.full.PtrType.size	field	std.lang.Type.Pointer.Size	zig/Ast.zig:2735	verified	
+std.zig.Ast.full.PtrType.allowzero_token	field	?TokenIndex	zig/Ast.zig:2736	verified	
+std.zig.Ast.full.PtrType.const_token	field	?TokenIndex	zig/Ast.zig:2737	verified	
+std.zig.Ast.full.PtrType.volatile_token	field	?TokenIndex	zig/Ast.zig:2738	verified	
+std.zig.Ast.full.PtrType.duplicate_token	field	?TokenIndex	zig/Ast.zig:2739	verified	
+std.zig.Ast.full.PtrType.ast	field	Components	zig/Ast.zig:2740	verified	
+std.zig.Ast.full.PtrType.Components	struct	zig.Ast.full.PtrType.Components	zig/Ast.zig:2742	verified	
+std.zig.Ast.full.PtrType.Components.main_token	field	TokenIndex	zig/Ast.zig:2743	verified	
+std.zig.Ast.full.PtrType.Components.align_node	field	Node.OptionalIndex	zig/Ast.zig:2744	verified	
+std.zig.Ast.full.PtrType.Components.addrspace_node	field	Node.OptionalIndex	zig/Ast.zig:2745	verified	
+std.zig.Ast.full.PtrType.Components.sentinel	field	Node.OptionalIndex	zig/Ast.zig:2746	verified	
+std.zig.Ast.full.PtrType.Components.bit_range_start	field	Node.OptionalIndex	zig/Ast.zig:2747	verified	
+std.zig.Ast.full.PtrType.Components.bit_range_end	field	Node.OptionalIndex	zig/Ast.zig:2748	verified	
+std.zig.Ast.full.PtrType.Components.child_type	field	Node.Index	zig/Ast.zig:2749	verified	
+std.zig.Ast.full.Slice	struct	zig.Ast.full.Slice	zig/Ast.zig:2753	verified	
+std.zig.Ast.full.Slice.ast	field	Components	zig/Ast.zig:2754	verified	
+std.zig.Ast.full.Slice.Components	struct	zig.Ast.full.Slice.Components	zig/Ast.zig:2756	verified	
+std.zig.Ast.full.Slice.Components.sliced	field	Node.Index	zig/Ast.zig:2757	verified	
+std.zig.Ast.full.Slice.Components.lbracket	field	TokenIndex	zig/Ast.zig:2758	verified	
+std.zig.Ast.full.Slice.Components.start	field	Node.Index	zig/Ast.zig:2759	verified	
+std.zig.Ast.full.Slice.Components.end	field	Node.OptionalIndex	zig/Ast.zig:2760	verified	
+std.zig.Ast.full.Slice.Components.sentinel	field	Node.OptionalIndex	zig/Ast.zig:2761	verified	
+std.zig.Ast.full.ContainerDecl	struct	zig.Ast.full.ContainerDecl	zig/Ast.zig:2765	verified	
+std.zig.Ast.full.ContainerDecl.layout_token	field	?TokenIndex	zig/Ast.zig:2766	verified	
+std.zig.Ast.full.ContainerDecl.ast	field	Components	zig/Ast.zig:2767	verified	
+std.zig.Ast.full.ContainerDecl.Components	struct	zig.Ast.full.ContainerDecl.Components	zig/Ast.zig:2769	verified	
+std.zig.Ast.full.ContainerDecl.Components.main_token	field	TokenIndex	zig/Ast.zig:2770	verified	
+std.zig.Ast.full.ContainerDecl.Components.enum_token	field	?TokenIndex	zig/Ast.zig:2772	verified	Populated when main_token is Keyword_union.
+std.zig.Ast.full.ContainerDecl.Components.members	field	[]const Node.Index	zig/Ast.zig:2773	verified	
+std.zig.Ast.full.ContainerDecl.Components.arg	field	Node.OptionalIndex	zig/Ast.zig:2774	verified	
+std.zig.Ast.full.Switch	struct	zig.Ast.full.Switch	zig/Ast.zig:2778	verified	
+std.zig.Ast.full.Switch.ast	field	Components	zig/Ast.zig:2779	verified	
+std.zig.Ast.full.Switch.label_token	field	?TokenIndex	zig/Ast.zig:2780	verified	
+std.zig.Ast.full.Switch.Components	struct	zig.Ast.full.Switch.Components	zig/Ast.zig:2782	verified	
+std.zig.Ast.full.Switch.Components.switch_token	field	TokenIndex	zig/Ast.zig:2783	verified	
+std.zig.Ast.full.Switch.Components.condition	field	Node.Index	zig/Ast.zig:2784	verified	
+std.zig.Ast.full.Switch.Components.cases	field	[]const Node.Index	zig/Ast.zig:2785	verified	
+std.zig.Ast.full.SwitchCase	struct	zig.Ast.full.SwitchCase	zig/Ast.zig:2789	verified	
+std.zig.Ast.full.SwitchCase.inline_token	field	?TokenIndex	zig/Ast.zig:2790	verified	
+std.zig.Ast.full.SwitchCase.payload_token	field	?TokenIndex	zig/Ast.zig:2793	verified	Points to the first token after the `|`.
+std.zig.Ast.full.SwitchCase.ast	field	Components	zig/Ast.zig:2794	verified	
+std.zig.Ast.full.SwitchCase.Components	struct	zig.Ast.full.SwitchCase.Components	zig/Ast.zig:2796	verified	
+std.zig.Ast.full.SwitchCase.Components.values	field	[]const Node.Index	zig/Ast.zig:2798	verified	If empty, this is an else case
+std.zig.Ast.full.SwitchCase.Components.arrow_token	field	TokenIndex	zig/Ast.zig:2799	verified	
+std.zig.Ast.full.SwitchCase.Components.target_expr	field	Node.Index	zig/Ast.zig:2800	verified	
+std.zig.Ast.full.Asm	struct	zig.Ast.full.Asm	zig/Ast.zig:2804	verified	
+std.zig.Ast.full.Asm.ast	field	Components	zig/Ast.zig:2805	verified	
+std.zig.Ast.full.Asm.volatile_token	field	?TokenIndex	zig/Ast.zig:2806	verified	
+std.zig.Ast.full.Asm.outputs	field	[]const Node.Index	zig/Ast.zig:2807	verified	
+std.zig.Ast.full.Asm.inputs	field	[]const Node.Index	zig/Ast.zig:2808	verified	
+std.zig.Ast.full.Asm.Components	struct	zig.Ast.full.Asm.Components	zig/Ast.zig:2810	verified	
+std.zig.Ast.full.Asm.Components.asm_token	field	TokenIndex	zig/Ast.zig:2811	verified	
+std.zig.Ast.full.Asm.Components.template	field	Node.Index	zig/Ast.zig:2812	verified	
+std.zig.Ast.full.Asm.Components.items	field	[]const Node.Index	zig/Ast.zig:2813	verified	
+std.zig.Ast.full.Asm.Components.clobbers	field	Node.OptionalIndex	zig/Ast.zig:2814	verified	
+std.zig.Ast.full.Asm.Components.rparen	field	TokenIndex	zig/Ast.zig:2815	verified	
+std.zig.Ast.full.Call	struct	zig.Ast.full.Call	zig/Ast.zig:2819	verified	
+std.zig.Ast.full.Call.ast	field	Components	zig/Ast.zig:2820	verified	
+std.zig.Ast.full.Call.Components	struct	zig.Ast.full.Call.Components	zig/Ast.zig:2822	verified	
+std.zig.Ast.full.Call.Components.lparen	field	TokenIndex	zig/Ast.zig:2823	verified	
+std.zig.Ast.full.Call.Components.fn_expr	field	Node.Index	zig/Ast.zig:2824	verified	
+std.zig.Ast.full.Call.Components.params	field	[]const Node.Index	zig/Ast.zig:2825	verified	
+std.zig.Ast.Error	struct	zig.Ast.Error	zig/Ast.zig:2830	verified	
+std.zig.Ast.Error.tag	field	Tag	zig/Ast.zig:2831	verified	
+std.zig.Ast.Error.is_note	field	bool	zig/Ast.zig:2832	verified	
+std.zig.Ast.Error.token_is_prev	field	bool	zig/Ast.zig:2834	verified	True if `token` points to the token before the token causing an issue.
+std.zig.Ast.Error.token	field	TokenIndex	zig/Ast.zig:2835	verified	
+std.zig.Ast.Error.extra	field	union { none: void, expected_tag: Token.Tag, offset: usize, }	zig/Ast.zig:2836	verified	
+std.zig.Ast.Error.extra.none	field	void	zig/Ast.zig:2837	unchecked here	
+std.zig.Ast.Error.extra.expected_tag	field	Token.Tag	zig/Ast.zig:2838	unchecked here	
+std.zig.Ast.Error.extra.offset	field	usize	zig/Ast.zig:2839	unchecked here	
+std.zig.Ast.Error.Tag	enum	zig.Ast.Error.Tag	zig/Ast.zig:2842	verified	
+std.zig.Ast.Error.Tag.chained_comparison_operators	tag		zig/Ast.zig:2843	compiles here	
+std.zig.Ast.Error.Tag.decl_between_fields	tag		zig/Ast.zig:2844	compiles here	
+std.zig.Ast.Error.Tag.expected_block	tag		zig/Ast.zig:2845	compiles here	
+std.zig.Ast.Error.Tag.expected_block_or_assignment	tag		zig/Ast.zig:2846	compiles here	
+std.zig.Ast.Error.Tag.expected_block_or_expr	tag		zig/Ast.zig:2847	compiles here	
+std.zig.Ast.Error.Tag.expected_block_or_field	tag		zig/Ast.zig:2848	compiles here	
+std.zig.Ast.Error.Tag.expected_container_members	tag		zig/Ast.zig:2849	compiles here	
+std.zig.Ast.Error.Tag.expected_expr	tag		zig/Ast.zig:2850	compiles here	
+std.zig.Ast.Error.Tag.expected_expr_or_assignment	tag		zig/Ast.zig:2851	compiles here	
+std.zig.Ast.Error.Tag.expected_expr_or_var_decl	tag		zig/Ast.zig:2852	compiles here	
+std.zig.Ast.Error.Tag.expected_fn	tag		zig/Ast.zig:2853	compiles here	
+std.zig.Ast.Error.Tag.expected_inlinable	tag		zig/Ast.zig:2854	compiles here	
+std.zig.Ast.Error.Tag.expected_labelable	tag		zig/Ast.zig:2855	compiles here	
+std.zig.Ast.Error.Tag.expected_param_list	tag		zig/Ast.zig:2856	compiles here	
+std.zig.Ast.Error.Tag.expected_prefix_expr	tag		zig/Ast.zig:2857	compiles here	
+std.zig.Ast.Error.Tag.expected_primary_type_expr	tag		zig/Ast.zig:2858	compiles here	
+std.zig.Ast.Error.Tag.expected_pub_item	tag		zig/Ast.zig:2859	compiles here	
+std.zig.Ast.Error.Tag.expected_return_type	tag		zig/Ast.zig:2860	compiles here	
+std.zig.Ast.Error.Tag.expected_semi_or_else	tag		zig/Ast.zig:2861	compiles here	
+std.zig.Ast.Error.Tag.expected_semi_or_lbrace	tag		zig/Ast.zig:2862	compiles here	
+std.zig.Ast.Error.Tag.expected_statement	tag		zig/Ast.zig:2863	compiles here	
+std.zig.Ast.Error.Tag.expected_suffix_op	tag		zig/Ast.zig:2864	compiles here	
+std.zig.Ast.Error.Tag.expected_type_expr	tag		zig/Ast.zig:2865	compiles here	
+std.zig.Ast.Error.Tag.expected_var_decl	tag		zig/Ast.zig:2866	compiles here	
+std.zig.Ast.Error.Tag.expected_var_decl_or_fn	tag		zig/Ast.zig:2867	compiles here	
+std.zig.Ast.Error.Tag.expected_loop_payload	tag		zig/Ast.zig:2868	compiles here	
+std.zig.Ast.Error.Tag.expected_container	tag		zig/Ast.zig:2869	compiles here	
+std.zig.Ast.Error.Tag.extern_fn_body	tag		zig/Ast.zig:2870	compiles here	
+std.zig.Ast.Error.Tag.extra_addrspace_qualifier	tag		zig/Ast.zig:2871	compiles here	
+std.zig.Ast.Error.Tag.extra_align_qualifier	tag		zig/Ast.zig:2872	compiles here	
+std.zig.Ast.Error.Tag.ptr_mod_on_array_child_type	tag		zig/Ast.zig:2873	compiles here	
+std.zig.Ast.Error.Tag.invalid_bit_range	tag		zig/Ast.zig:2874	compiles here	
+std.zig.Ast.Error.Tag.same_line_doc_comment	tag		zig/Ast.zig:2875	compiles here	
+std.zig.Ast.Error.Tag.unattached_doc_comment	tag		zig/Ast.zig:2876	compiles here	
+std.zig.Ast.Error.Tag.test_doc_comment	tag		zig/Ast.zig:2877	compiles here	
+std.zig.Ast.Error.Tag.comptime_doc_comment	tag		zig/Ast.zig:2878	compiles here	
+std.zig.Ast.Error.Tag.varargs_nonfinal	tag		zig/Ast.zig:2879	compiles here	
+std.zig.Ast.Error.Tag.expected_semi_after_decl	tag		zig/Ast.zig:2880	compiles here	
+std.zig.Ast.Error.Tag.expected_semi_after_stmt	tag		zig/Ast.zig:2881	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_field	tag		zig/Ast.zig:2882	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_arg	tag		zig/Ast.zig:2883	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_param	tag		zig/Ast.zig:2884	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_initializer	tag		zig/Ast.zig:2885	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_switch_prong	tag		zig/Ast.zig:2886	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_for_operand	tag		zig/Ast.zig:2887	compiles here	
+std.zig.Ast.Error.Tag.expected_comma_after_capture	tag		zig/Ast.zig:2888	compiles here	
+std.zig.Ast.Error.Tag.expected_initializer	tag		zig/Ast.zig:2889	compiles here	
+std.zig.Ast.Error.Tag.mismatched_binary_op_whitespace	tag		zig/Ast.zig:2890	compiles here	
+std.zig.Ast.Error.Tag.invalid_ampersand_ampersand	tag		zig/Ast.zig:2891	compiles here	
+std.zig.Ast.Error.Tag.c_style_container	tag		zig/Ast.zig:2892	compiles here	
+std.zig.Ast.Error.Tag.expected_var_const	tag		zig/Ast.zig:2893	compiles here	
+std.zig.Ast.Error.Tag.wrong_equal_var_decl	tag		zig/Ast.zig:2894	compiles here	
+std.zig.Ast.Error.Tag.var_const_decl	tag		zig/Ast.zig:2895	compiles here	
+std.zig.Ast.Error.Tag.zig_style_container	tag		zig/Ast.zig:2897	compiles here	
+std.zig.Ast.Error.Tag.previous_field	tag		zig/Ast.zig:2898	compiles here	
+std.zig.Ast.Error.Tag.next_field	tag		zig/Ast.zig:2899	compiles here	
+std.zig.Ast.Error.Tag.expected_token	tag		zig/Ast.zig:2902	compiles here	`expected_tag` is populated.
+std.zig.Ast.Error.Tag.invalid_byte	tag		zig/Ast.zig:2905	compiles here	`offset` is populated
+std.zig.Ast.ExtraIndex	enum	zig.Ast.ExtraIndex	zig/Ast.zig:2910	verified	Index into `extra_data`.
+std.zig.Ast.ExtraIndex._	tag		zig/Ast.zig:2911	compiles here	
+std.zig.Ast.Node	struct	zig.Ast.Node	zig/Ast.zig:2914	verified	
+std.zig.Ast.Node.tag	field	Tag	zig/Ast.zig:2915	verified	
+std.zig.Ast.Node.main_token	field	TokenIndex	zig/Ast.zig:2916	verified	
+std.zig.Ast.Node.data	field	Data	zig/Ast.zig:2917	verified	
+std.zig.Ast.Node.Index	enum	zig.Ast.Node.Index	zig/Ast.zig:2920	verified	Index into `nodes`.
+std.zig.Ast.Node.Index.root	tag	0	zig/Ast.zig:2921	compiles here	
+std.zig.Ast.Node.Index._	tag		zig/Ast.zig:2922	compiles here	
+std.zig.Ast.Node.Index.toOptional	fn	fn toOptional(i: Index) OptionalIndex	zig/Ast.zig:2924	verified	
+std.zig.Ast.Node.Index.toOffset	fn	fn toOffset(base: Index, destination: Index) Offset	zig/Ast.zig:2930	verified	
+std.zig.Ast.Node.OptionalIndex	enum	zig.Ast.Node.OptionalIndex	zig/Ast.zig:2938	verified	Index into `nodes`, or null.
+std.zig.Ast.Node.OptionalIndex.root	tag	0	zig/Ast.zig:2939	compiles here	
+std.zig.Ast.Node.OptionalIndex.none	tag	std.math.maxInt(u32)	zig/Ast.zig:2940	compiles here	
+std.zig.Ast.Node.OptionalIndex._	tag		zig/Ast.zig:2941	compiles here	
+std.zig.Ast.Node.OptionalIndex.unwrap	fn	fn unwrap(oi: OptionalIndex) ?Index	zig/Ast.zig:2943	verified	
+std.zig.Ast.Node.OptionalIndex.fromOptional	fn	fn fromOptional(oi: ?Index) OptionalIndex	zig/Ast.zig:2947	verified	
+std.zig.Ast.Node.Offset	enum	zig.Ast.Node.Offset	zig/Ast.zig:2953	verified	A relative node index.
+std.zig.Ast.Node.Offset.zero	tag	0	zig/Ast.zig:2954	compiles here	
+std.zig.Ast.Node.Offset._	tag		zig/Ast.zig:2955	compiles here	
+std.zig.Ast.Node.Offset.toOptional	fn	fn toOptional(o: Offset) OptionalOffset	zig/Ast.zig:2957	verified	
+std.zig.Ast.Node.Offset.toAbsolute	fn	fn toAbsolute(offset: Offset, base: Index) Index	zig/Ast.zig:2963	verified	
+std.zig.Ast.Node.OptionalOffset	enum	zig.Ast.Node.OptionalOffset	zig/Ast.zig:2969	verified	A relative node index, or null.
+std.zig.Ast.Node.OptionalOffset.none	tag	std.math.maxInt(i32)	zig/Ast.zig:2970	compiles here	
+std.zig.Ast.Node.OptionalOffset._	tag		zig/Ast.zig:2971	compiles here	
+std.zig.Ast.Node.OptionalOffset.unwrap	fn	fn unwrap(oo: OptionalOffset) ?Offset	zig/Ast.zig:2973	verified	
+std.zig.Ast.Node.Tag	enum	zig.Ast.Node.Tag	zig/Ast.zig:2989	verified	The FooComma/FooSemicolon variants exist to ease the implementation of `Ast.lastToken()`
+std.zig.Ast.Node.Tag.root	tag		zig/Ast.zig:2995	compiles here	The root node which is guaranteed to be at `Node.Index.root`.
+std.zig.Ast.Node.Tag.test_decl	tag		zig/Ast.zig:3005	compiles here	`test {}`, `test "name" {}`, `test identifier {}`.
+std.zig.Ast.Node.Tag.global_var_decl	tag		zig/Ast.zig:3014	compiles here	The `data` field is a `.extra_and_opt_node`: 1.
+std.zig.Ast.Node.Tag.local_var_decl	tag		zig/Ast.zig:3026	compiles here	`var a: b align(c) = d`.
+std.zig.Ast.Node.Tag.simple_var_decl	tag		zig/Ast.zig:3039	compiles here	`var a: b = c`.
+std.zig.Ast.Node.Tag.aligned_var_decl	tag		zig/Ast.zig:3052	compiles here	`var a align(b) = c`.
+std.zig.Ast.Node.Tag.@"errdefer"	tag		zig/Ast.zig:3058	compiles here	`errdefer expr`, The `data` field is a `.node` to the deferred expression.
+std.zig.Ast.Node.Tag.@"defer"	tag		zig/Ast.zig:3064	compiles here	`defer expr`.
+std.zig.Ast.Node.Tag.@"catch"	tag		zig/Ast.zig:3072	compiles here	`lhs catch rhs`, `lhs catch |err| rhs`.
+std.zig.Ast.Node.Tag.field_access	tag		zig/Ast.zig:3080	compiles here	`lhs.a`.
+std.zig.Ast.Node.Tag.unwrap_optional	tag		zig/Ast.zig:3088	compiles here	`lhs.?`.
+std.zig.Ast.Node.Tag.equal_equal	tag		zig/Ast.zig:3090	compiles here	`lhs == rhs`.
+std.zig.Ast.Node.Tag.bang_equal	tag		zig/Ast.zig:3092	compiles here	`lhs != rhs`.
+std.zig.Ast.Node.Tag.less_than	tag		zig/Ast.zig:3094	compiles here	`lhs < rhs`.
+std.zig.Ast.Node.Tag.greater_than	tag		zig/Ast.zig:3096	compiles here	`lhs > rhs`.
+std.zig.Ast.Node.Tag.less_or_equal	tag		zig/Ast.zig:3098	compiles here	`lhs <= rhs`.
+std.zig.Ast.Node.Tag.greater_or_equal	tag		zig/Ast.zig:3100	compiles here	`lhs >= rhs`.
+std.zig.Ast.Node.Tag.assign_mul	tag		zig/Ast.zig:3102	compiles here	`lhs *= rhs`.
+std.zig.Ast.Node.Tag.assign_div	tag		zig/Ast.zig:3104	compiles here	`lhs /= rhs`.
+std.zig.Ast.Node.Tag.assign_mod	tag		zig/Ast.zig:3106	compiles here	`lhs %= rhs`.
+std.zig.Ast.Node.Tag.assign_add	tag		zig/Ast.zig:3108	compiles here	`lhs += rhs`.
+std.zig.Ast.Node.Tag.assign_sub	tag		zig/Ast.zig:3110	compiles here	`lhs -= rhs`.
+std.zig.Ast.Node.Tag.assign_shl	tag		zig/Ast.zig:3112	compiles here	`lhs <<= rhs`.
+std.zig.Ast.Node.Tag.assign_shl_sat	tag		zig/Ast.zig:3114	compiles here	`lhs <<|= rhs`.
+std.zig.Ast.Node.Tag.assign_shr	tag		zig/Ast.zig:3116	compiles here	`lhs >>= rhs`.
+std.zig.Ast.Node.Tag.assign_bit_and	tag		zig/Ast.zig:3118	compiles here	`lhs &= rhs`.
+std.zig.Ast.Node.Tag.assign_bit_xor	tag		zig/Ast.zig:3120	compiles here	`lhs ^= rhs`.
+std.zig.Ast.Node.Tag.assign_bit_or	tag		zig/Ast.zig:3122	compiles here	`lhs |= rhs`.
+std.zig.Ast.Node.Tag.assign_mul_wrap	tag		zig/Ast.zig:3124	compiles here	`lhs *%= rhs`.
+std.zig.Ast.Node.Tag.assign_add_wrap	tag		zig/Ast.zig:3126	compiles here	`lhs +%= rhs`.
+std.zig.Ast.Node.Tag.assign_sub_wrap	tag		zig/Ast.zig:3128	compiles here	`lhs -%= rhs`.
+std.zig.Ast.Node.Tag.assign_mul_sat	tag		zig/Ast.zig:3130	compiles here	`lhs *|= rhs`.
+std.zig.Ast.Node.Tag.assign_add_sat	tag		zig/Ast.zig:3132	compiles here	`lhs +|= rhs`.
+std.zig.Ast.Node.Tag.assign_sub_sat	tag		zig/Ast.zig:3134	compiles here	`lhs -|= rhs`.
+std.zig.Ast.Node.Tag.assign	tag		zig/Ast.zig:3136	compiles here	`lhs = rhs`.
+std.zig.Ast.Node.Tag.assign_destructure	tag		zig/Ast.zig:3164	compiles here	`a, b, ...
+std.zig.Ast.Node.Tag.merge_error_sets	tag		zig/Ast.zig:3166	compiles here	`lhs || rhs`.
+std.zig.Ast.Node.Tag.mul	tag		zig/Ast.zig:3168	compiles here	`lhs * rhs`.
+std.zig.Ast.Node.Tag.div	tag		zig/Ast.zig:3170	compiles here	`lhs / rhs`.
+std.zig.Ast.Node.Tag.mod	tag		zig/Ast.zig:3172	compiles here	`lhs % rhs`.
+std.zig.Ast.Node.Tag.mul_wrap	tag		zig/Ast.zig:3174	compiles here	`lhs *% rhs`.
+std.zig.Ast.Node.Tag.mul_sat	tag		zig/Ast.zig:3176	compiles here	`lhs *| rhs`.
+std.zig.Ast.Node.Tag.add	tag		zig/Ast.zig:3178	compiles here	`lhs + rhs`.
+std.zig.Ast.Node.Tag.sub	tag		zig/Ast.zig:3180	compiles here	`lhs - rhs`.
+std.zig.Ast.Node.Tag.array_cat	tag		zig/Ast.zig:3182	compiles here	`lhs ++ rhs`.
+std.zig.Ast.Node.Tag.add_wrap	tag		zig/Ast.zig:3184	compiles here	`lhs +% rhs`.
+std.zig.Ast.Node.Tag.sub_wrap	tag		zig/Ast.zig:3186	compiles here	`lhs -% rhs`.
+std.zig.Ast.Node.Tag.add_sat	tag		zig/Ast.zig:3188	compiles here	`lhs +| rhs`.
+std.zig.Ast.Node.Tag.sub_sat	tag		zig/Ast.zig:3190	compiles here	`lhs -| rhs`.
+std.zig.Ast.Node.Tag.shl	tag		zig/Ast.zig:3192	compiles here	`lhs << rhs`.
+std.zig.Ast.Node.Tag.shl_sat	tag		zig/Ast.zig:3194	compiles here	`lhs <<| rhs`.
+std.zig.Ast.Node.Tag.shr	tag		zig/Ast.zig:3196	compiles here	`lhs >> rhs`.
+std.zig.Ast.Node.Tag.bit_and	tag		zig/Ast.zig:3198	compiles here	`lhs & rhs`.
+std.zig.Ast.Node.Tag.bit_xor	tag		zig/Ast.zig:3200	compiles here	`lhs ^ rhs`.
+std.zig.Ast.Node.Tag.bit_or	tag		zig/Ast.zig:3202	compiles here	`lhs | rhs`.
+std.zig.Ast.Node.Tag.@"orelse"	tag		zig/Ast.zig:3204	compiles here	`lhs orelse rhs`.
+std.zig.Ast.Node.Tag.bool_and	tag		zig/Ast.zig:3206	compiles here	`lhs and rhs`.
+std.zig.Ast.Node.Tag.bool_or	tag		zig/Ast.zig:3208	compiles here	`lhs or rhs`.
+std.zig.Ast.Node.Tag.bool_not	tag		zig/Ast.zig:3210	compiles here	`!expr`.
+std.zig.Ast.Node.Tag.negation	tag		zig/Ast.zig:3212	compiles here	`-expr`.
+std.zig.Ast.Node.Tag.bit_not	tag		zig/Ast.zig:3214	compiles here	`~expr`.
+std.zig.Ast.Node.Tag.negation_wrap	tag		zig/Ast.zig:3216	compiles here	`-%expr`.
+std.zig.Ast.Node.Tag.address_of	tag		zig/Ast.zig:3218	compiles here	`&expr`.
+std.zig.Ast.Node.Tag.@"try"	tag		zig/Ast.zig:3220	compiles here	`try expr`.
+std.zig.Ast.Node.Tag.optional_type	tag		zig/Ast.zig:3222	compiles here	`?expr`.
+std.zig.Ast.Node.Tag.array_type	tag		zig/Ast.zig:3224	compiles here	`[lhs]rhs`.
+std.zig.Ast.Node.Tag.array_type_sentinel	tag		zig/Ast.zig:3232	compiles here	`[lhs:a]b`.
+std.zig.Ast.Node.Tag.ptr_type_aligned	tag		zig/Ast.zig:3243	compiles here	`[*]align(lhs) rhs`, `*align(lhs) rhs`, `[]rhs`.
+std.zig.Ast.Node.Tag.ptr_type_sentinel	tag		zig/Ast.zig:3254	compiles here	`[*:lhs]rhs`, `*rhs`, `[:lhs]rhs`.
+std.zig.Ast.Node.Tag.ptr_type	tag		zig/Ast.zig:3261	compiles here	The `data` field is a `.extra_and_node`: 1.
+std.zig.Ast.Node.Tag.ptr_type_bit_range	tag		zig/Ast.zig:3268	compiles here	The `data` field is a `.extra_and_node`: 1.
+std.zig.Ast.Node.Tag.slice_open	tag		zig/Ast.zig:3272	compiles here	`lhs[rhs..]` The `main_token` field is the `[` token.
+std.zig.Ast.Node.Tag.slice	tag		zig/Ast.zig:3280	compiles here	`sliced[start..end]`.
+std.zig.Ast.Node.Tag.slice_sentinel	tag		zig/Ast.zig:3289	compiles here	`sliced[start..end :sentinel]`, `sliced[start..
+std.zig.Ast.Node.Tag.deref	tag		zig/Ast.zig:3295	compiles here	`expr.*`.
+std.zig.Ast.Node.Tag.array_access	tag		zig/Ast.zig:3299	compiles here	`lhs[rhs]`.
+std.zig.Ast.Node.Tag.array_init_one	tag		zig/Ast.zig:3303	compiles here	`lhs{rhs}`.
+std.zig.Ast.Node.Tag.array_init_one_comma	tag		zig/Ast.zig:3306	compiles here	Same as `array_init_one` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.array_init_dot_two	tag		zig/Ast.zig:3315	compiles here	`.{a}`, `.{a, b}`.
+std.zig.Ast.Node.Tag.array_init_dot_two_comma	tag		zig/Ast.zig:3318	compiles here	Same as `array_init_dot_two` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.array_init_dot	tag		zig/Ast.zig:3325	compiles here	`.{a, b, c}`.
+std.zig.Ast.Node.Tag.array_init_dot_comma	tag		zig/Ast.zig:3328	compiles here	Same as `array_init_dot` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.array_init	tag		zig/Ast.zig:3337	compiles here	`a{b, c}`.
+std.zig.Ast.Node.Tag.array_init_comma	tag		zig/Ast.zig:3340	compiles here	Same as `array_init` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.struct_init_one	tag		zig/Ast.zig:3351	compiles here	`a{.x = b}`, `a{}`.
+std.zig.Ast.Node.Tag.struct_init_one_comma	tag		zig/Ast.zig:3354	compiles here	Same as `struct_init_one` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.struct_init_dot_two	tag		zig/Ast.zig:3365	compiles here	`.{.x = a, .y = b}`.
+std.zig.Ast.Node.Tag.struct_init_dot_two_comma	tag		zig/Ast.zig:3368	compiles here	Same as `struct_init_dot_two` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.struct_init_dot	tag		zig/Ast.zig:3378	compiles here	`.{.x = a, .y = b, .z = c}`.
+std.zig.Ast.Node.Tag.struct_init_dot_comma	tag		zig/Ast.zig:3381	compiles here	Same as `struct_init_dot` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.struct_init	tag		zig/Ast.zig:3393	compiles here	`a{.x = b, .y = c}`.
+std.zig.Ast.Node.Tag.struct_init_comma	tag		zig/Ast.zig:3396	compiles here	Same as `struct_init` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.call_one	tag		zig/Ast.zig:3404	compiles here	`a(b)`, `a()`.
+std.zig.Ast.Node.Tag.call_one_comma	tag		zig/Ast.zig:3407	compiles here	Same as `call_one` except there is known to be a trailing comma before the final rparen.
+std.zig.Ast.Node.Tag.call	tag		zig/Ast.zig:3416	compiles here	`a(b, c, d)`.
+std.zig.Ast.Node.Tag.call_comma	tag		zig/Ast.zig:3419	compiles here	Same as `call` except there is known to be a trailing comma before the final rparen.
+std.zig.Ast.Node.Tag.@"switch"	tag		zig/Ast.zig:3428	compiles here	`switch(a) {}`.
+std.zig.Ast.Node.Tag.switch_comma	tag		zig/Ast.zig:3431	compiles here	Same as `switch` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.switch_case_one	tag		zig/Ast.zig:3440	compiles here	`a => b`, `else => b`.
+std.zig.Ast.Node.Tag.switch_case_inline_one	tag		zig/Ast.zig:3442	compiles here	Same as `switch_case_one` but the case is inline.
+std.zig.Ast.Node.Tag.switch_case	tag		zig/Ast.zig:3451	compiles here	`a, b, c => d`.
+std.zig.Ast.Node.Tag.switch_case_inline	tag		zig/Ast.zig:3453	compiles here	Same as `switch_case` but the case is inline.
+std.zig.Ast.Node.Tag.switch_range	tag		zig/Ast.zig:3457	compiles here	`lhs...rhs`.
+std.zig.Ast.Node.Tag.while_simple	tag		zig/Ast.zig:3460	compiles here	`while (a) b`, `while (a) |x| b`.
+std.zig.Ast.Node.Tag.while_cont	tag		zig/Ast.zig:3463	compiles here	`while (a) : (b) c`, `while (a) |x| : (b) c`.
+std.zig.Ast.Node.Tag.@"while"	tag		zig/Ast.zig:3468	compiles here	`while (a) : (b) c else d`, `while (a) |x| : (b) c else d`, `while (a) |x| : (b) c else |y| d`.
+std.zig.Ast.Node.Tag.for_simple	tag		zig/Ast.zig:3470	compiles here	`for (a) b`.
+std.zig.Ast.Node.Tag.@"for"	tag		zig/Ast.zig:3472	compiles here	`for (lhs[0..inputs]) lhs[inputs + 1] else lhs[inputs + 2]`.
+std.zig.Ast.Node.Tag.for_range	tag		zig/Ast.zig:3474	compiles here	`lhs..rhs`, `lhs..`.
+std.zig.Ast.Node.Tag.if_simple	tag		zig/Ast.zig:3477	compiles here	`if (a) b`.
+std.zig.Ast.Node.Tag.@"if"	tag		zig/Ast.zig:3481	compiles here	`if (a) b else c`.
+std.zig.Ast.Node.Tag.@"suspend"	tag		zig/Ast.zig:3487	compiles here	`suspend expr`.
+std.zig.Ast.Node.Tag.@"resume"	tag		zig/Ast.zig:3493	compiles here	`resume expr`.
+std.zig.Ast.Node.Tag.@"continue"	tag		zig/Ast.zig:3504	compiles here	`continue :label expr`, `continue expr`, `continue :label`, `continue`.
+std.zig.Ast.Node.Tag.@"break"	tag		zig/Ast.zig:3515	compiles here	`break :label expr`, `break expr`, `break :label`, `break`.
+std.zig.Ast.Node.Tag.@"return"	tag		zig/Ast.zig:3521	compiles here	`return expr`, `return`.
+std.zig.Ast.Node.Tag.fn_proto_simple	tag		zig/Ast.zig:3533	compiles here	`fn (a: type_expr) return_type`.
+std.zig.Ast.Node.Tag.fn_proto_multi	tag		zig/Ast.zig:3546	compiles here	`fn (a: b, c: d) return_type`.
+std.zig.Ast.Node.Tag.fn_proto_one	tag		zig/Ast.zig:3559	compiles here	`fn (a: b) addrspace(e) linksection(f) callconv(g) return_type`.
+std.zig.Ast.Node.Tag.fn_proto	tag		zig/Ast.zig:3571	compiles here	`fn (a: b, c: d) addrspace(e) linksection(f) callconv(g) return_type`.
+std.zig.Ast.Node.Tag.fn_decl	tag		zig/Ast.zig:3579	compiles here	Extern function declarations use the fn_proto tags rather than this one.
+std.zig.Ast.Node.Tag.anyframe_type	tag		zig/Ast.zig:3587	compiles here	`anyframe->return_type`.
+std.zig.Ast.Node.Tag.anyframe_literal	tag		zig/Ast.zig:3589	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.char_literal	tag		zig/Ast.zig:3591	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.number_literal	tag		zig/Ast.zig:3593	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.unreachable_literal	tag		zig/Ast.zig:3595	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.identifier	tag		zig/Ast.zig:3601	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.enum_literal	tag		zig/Ast.zig:3607	compiles here	`.foo`.
+std.zig.Ast.Node.Tag.string_literal	tag		zig/Ast.zig:3611	compiles here	The `data` field is unused.
+std.zig.Ast.Node.Tag.multiline_string_literal	tag		zig/Ast.zig:3617	compiles here	The `data` field is a `.token_and_token`: 1.
+std.zig.Ast.Node.Tag.grouped_expression	tag		zig/Ast.zig:3625	compiles here	`(expr)`.
+std.zig.Ast.Node.Tag.builtin_call_two	tag		zig/Ast.zig:3633	compiles here	`@a(b, c)`.
+std.zig.Ast.Node.Tag.builtin_call_two_comma	tag		zig/Ast.zig:3636	compiles here	Same as `builtin_call_two` except there is known to be a trailing comma before the final rparen.
+std.zig.Ast.Node.Tag.builtin_call	tag		zig/Ast.zig:3643	compiles here	`@a(b, c, d)`.
+std.zig.Ast.Node.Tag.builtin_call_comma	tag		zig/Ast.zig:3646	compiles here	Same as `builtin_call` except there is known to be a trailing comma before the final rparen.
+std.zig.Ast.Node.Tag.error_set_decl	tag		zig/Ast.zig:3654	compiles here	`error{a, b}`.
+std.zig.Ast.Node.Tag.container_decl	tag		zig/Ast.zig:3661	compiles here	`struct {}`, `union {}`, `opaque {}`, `enum {}`.
+std.zig.Ast.Node.Tag.container_decl_trailing	tag		zig/Ast.zig:3664	compiles here	Same as `container_decl` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.container_decl_two	tag		zig/Ast.zig:3672	compiles here	`struct {lhs, rhs}`, `union {lhs, rhs}`, `opaque {lhs, rhs}`, `enum {lhs, rhs}`.
+std.zig.Ast.Node.Tag.container_decl_two_trailing	tag		zig/Ast.zig:3675	compiles here	Same as `container_decl_two` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.container_decl_arg	tag		zig/Ast.zig:3684	compiles here	`struct(arg)`, `union(arg)`, `enum(arg)`.
+std.zig.Ast.Node.Tag.container_decl_arg_trailing	tag		zig/Ast.zig:3687	compiles here	Same as `container_decl_arg` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.tagged_union	tag		zig/Ast.zig:3697	compiles here	`union(enum) {}`.
+std.zig.Ast.Node.Tag.tagged_union_trailing	tag		zig/Ast.zig:3700	compiles here	Same as `tagged_union` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.tagged_union_two	tag		zig/Ast.zig:3711	compiles here	`union(enum) {lhs, rhs}`.
+std.zig.Ast.Node.Tag.tagged_union_two_trailing	tag		zig/Ast.zig:3714	compiles here	Same as `tagged_union_two` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.tagged_union_enum_tag	tag		zig/Ast.zig:3723	compiles here	`union(enum(arg)) {}`.
+std.zig.Ast.Node.Tag.tagged_union_enum_tag_trailing	tag		zig/Ast.zig:3726	compiles here	Same as `tagged_union_enum_tag` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.container_field_init	tag		zig/Ast.zig:3737	compiles here	`a: lhs = rhs,`, `a: lhs,`.
+std.zig.Ast.Node.Tag.container_field_align	tag		zig/Ast.zig:3747	compiles here	`a: lhs align(rhs),`.
+std.zig.Ast.Node.Tag.container_field	tag		zig/Ast.zig:3757	compiles here	`a: lhs align(c) = d,`.
+std.zig.Ast.Node.Tag.@"comptime"	tag		zig/Ast.zig:3763	compiles here	`comptime expr`.
+std.zig.Ast.Node.Tag.@"nosuspend"	tag		zig/Ast.zig:3769	compiles here	`nosuspend expr`.
+std.zig.Ast.Node.Tag.block_two	tag		zig/Ast.zig:3777	compiles here	`{lhs rhs}`.
+std.zig.Ast.Node.Tag.block_two_semicolon	tag		zig/Ast.zig:3780	compiles here	Same as `block_two` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.block	tag		zig/Ast.zig:3787	compiles here	`{a b}`.
+std.zig.Ast.Node.Tag.block_semicolon	tag		zig/Ast.zig:3790	compiles here	Same as `block` except there is known to be a trailing comma before the final rbrace.
+std.zig.Ast.Node.Tag.asm_simple	tag		zig/Ast.zig:3794	compiles here	`asm(a)`.
+std.zig.Ast.Node.Tag.@"asm"	tag		zig/Ast.zig:3802	compiles here	`asm(a, b)`.
+std.zig.Ast.Node.Tag.asm_output	tag		zig/Ast.zig:3811	compiles here	`[a] "b" (c)`.
+std.zig.Ast.Node.Tag.asm_input	tag		zig/Ast.zig:3819	compiles here	`[a] "b" (lhs)`.
+std.zig.Ast.Node.Tag.error_value	tag		zig/Ast.zig:3825	compiles here	`error.a`.
+std.zig.Ast.Node.Tag.error_union	tag		zig/Ast.zig:3829	compiles here	`lhs!rhs`.
+std.zig.Ast.Node.Tag.isContainerField	fn	fn isContainerField(tag: Tag) bool	zig/Ast.zig:3831	verified	
+std.zig.Ast.Node.Data	union	zig.Ast.Node.Data	zig/Ast.zig:3843	verified	
+std.zig.Ast.Node.Data.node	field	Index	zig/Ast.zig:3844	verified	
+std.zig.Ast.Node.Data.opt_node	field	OptionalIndex	zig/Ast.zig:3845	verified	
+std.zig.Ast.Node.Data.token	field	TokenIndex	zig/Ast.zig:3846	verified	
+std.zig.Ast.Node.Data.node_and_node	field	struct { Index, Index }	zig/Ast.zig:3847	verified	
+std.zig.Ast.Node.Data.node_and_node.[0]	field	Index	zig/Ast.zig:3847	unchecked here	
+std.zig.Ast.Node.Data.node_and_node.[1]	field	Index	zig/Ast.zig:3847	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_opt_node	field	struct { OptionalIndex, OptionalIndex }	zig/Ast.zig:3848	verified	
+std.zig.Ast.Node.Data.opt_node_and_opt_node.[0]	field	OptionalIndex	zig/Ast.zig:3848	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_opt_node.[1]	field	OptionalIndex	zig/Ast.zig:3848	unchecked here	
+std.zig.Ast.Node.Data.node_and_opt_node	field	struct { Index, OptionalIndex }	zig/Ast.zig:3849	verified	
+std.zig.Ast.Node.Data.node_and_opt_node.[0]	field	Index	zig/Ast.zig:3849	unchecked here	
+std.zig.Ast.Node.Data.node_and_opt_node.[1]	field	OptionalIndex	zig/Ast.zig:3849	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_node	field	struct { OptionalIndex, Index }	zig/Ast.zig:3850	verified	
+std.zig.Ast.Node.Data.opt_node_and_node.[0]	field	OptionalIndex	zig/Ast.zig:3850	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_node.[1]	field	Index	zig/Ast.zig:3850	unchecked here	
+std.zig.Ast.Node.Data.node_and_extra	field	struct { Index, ExtraIndex }	zig/Ast.zig:3851	verified	
+std.zig.Ast.Node.Data.node_and_extra.[0]	field	Index	zig/Ast.zig:3851	unchecked here	
+std.zig.Ast.Node.Data.node_and_extra.[1]	field	ExtraIndex	zig/Ast.zig:3851	unchecked here	
+std.zig.Ast.Node.Data.extra_and_node	field	struct { ExtraIndex, Index }	zig/Ast.zig:3852	verified	
+std.zig.Ast.Node.Data.extra_and_node.[0]	field	ExtraIndex	zig/Ast.zig:3852	unchecked here	
+std.zig.Ast.Node.Data.extra_and_node.[1]	field	Index	zig/Ast.zig:3852	unchecked here	
+std.zig.Ast.Node.Data.extra_and_opt_node	field	struct { ExtraIndex, OptionalIndex }	zig/Ast.zig:3853	verified	
+std.zig.Ast.Node.Data.extra_and_opt_node.[0]	field	ExtraIndex	zig/Ast.zig:3853	unchecked here	
+std.zig.Ast.Node.Data.extra_and_opt_node.[1]	field	OptionalIndex	zig/Ast.zig:3853	unchecked here	
+std.zig.Ast.Node.Data.node_and_token	field	struct { Index, TokenIndex }	zig/Ast.zig:3854	verified	
+std.zig.Ast.Node.Data.node_and_token.[0]	field	Index	zig/Ast.zig:3854	unchecked here	
+std.zig.Ast.Node.Data.node_and_token.[1]	field	TokenIndex	zig/Ast.zig:3854	unchecked here	
+std.zig.Ast.Node.Data.token_and_node	field	struct { TokenIndex, Index }	zig/Ast.zig:3855	verified	
+std.zig.Ast.Node.Data.token_and_node.[0]	field	TokenIndex	zig/Ast.zig:3855	unchecked here	
+std.zig.Ast.Node.Data.token_and_node.[1]	field	Index	zig/Ast.zig:3855	unchecked here	
+std.zig.Ast.Node.Data.token_and_token	field	struct { TokenIndex, TokenIndex }	zig/Ast.zig:3856	verified	
+std.zig.Ast.Node.Data.token_and_token.[0]	field	TokenIndex	zig/Ast.zig:3856	unchecked here	
+std.zig.Ast.Node.Data.token_and_token.[1]	field	TokenIndex	zig/Ast.zig:3856	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_token	field	struct { OptionalIndex, TokenIndex }	zig/Ast.zig:3857	verified	
+std.zig.Ast.Node.Data.opt_node_and_token.[0]	field	OptionalIndex	zig/Ast.zig:3857	unchecked here	
+std.zig.Ast.Node.Data.opt_node_and_token.[1]	field	TokenIndex	zig/Ast.zig:3857	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_node	field	struct { OptionalTokenIndex, Index }	zig/Ast.zig:3858	verified	
+std.zig.Ast.Node.Data.opt_token_and_node.[0]	field	OptionalTokenIndex	zig/Ast.zig:3858	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_node.[1]	field	Index	zig/Ast.zig:3858	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_opt_node	field	struct { OptionalTokenIndex, OptionalIndex }	zig/Ast.zig:3859	verified	
+std.zig.Ast.Node.Data.opt_token_and_opt_node.[0]	field	OptionalTokenIndex	zig/Ast.zig:3859	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_opt_node.[1]	field	OptionalIndex	zig/Ast.zig:3859	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_opt_token	field	struct { OptionalTokenIndex, OptionalTokenIndex }	zig/Ast.zig:3860	verified	
+std.zig.Ast.Node.Data.opt_token_and_opt_token.[0]	field	OptionalTokenIndex	zig/Ast.zig:3860	unchecked here	
+std.zig.Ast.Node.Data.opt_token_and_opt_token.[1]	field	OptionalTokenIndex	zig/Ast.zig:3860	unchecked here	
+std.zig.Ast.Node.Data.@"for"	field	struct { ExtraIndex, For }	zig/Ast.zig:3861	verified	
+std.zig.Ast.Node.Data.@"for".[0]	field	ExtraIndex	zig/Ast.zig:3861	unchecked here	
+std.zig.Ast.Node.Data.@"for".[1]	field	For	zig/Ast.zig:3861	unchecked here	
+std.zig.Ast.Node.Data.extra_range	field	SubRange	zig/Ast.zig:3862	verified	
+std.zig.Ast.Node.LocalVarDecl	struct	zig.Ast.Node.LocalVarDecl	zig/Ast.zig:3865	verified	
+std.zig.Ast.Node.LocalVarDecl.type_node	field	Index	zig/Ast.zig:3866	verified	
+std.zig.Ast.Node.LocalVarDecl.align_node	field	Index	zig/Ast.zig:3867	verified	
+std.zig.Ast.Node.ArrayTypeSentinel	struct	zig.Ast.Node.ArrayTypeSentinel	zig/Ast.zig:3870	verified	
+std.zig.Ast.Node.ArrayTypeSentinel.sentinel	field	Index	zig/Ast.zig:3871	verified	
+std.zig.Ast.Node.ArrayTypeSentinel.elem_type	field	Index	zig/Ast.zig:3872	verified	
+std.zig.Ast.Node.PtrType	struct	zig.Ast.Node.PtrType	zig/Ast.zig:3875	verified	
+std.zig.Ast.Node.PtrType.sentinel	field	OptionalIndex	zig/Ast.zig:3876	verified	
+std.zig.Ast.Node.PtrType.align_node	field	OptionalIndex	zig/Ast.zig:3877	verified	
+std.zig.Ast.Node.PtrType.addrspace_node	field	OptionalIndex	zig/Ast.zig:3878	verified	
+std.zig.Ast.Node.PtrTypeBitRange	struct	zig.Ast.Node.PtrTypeBitRange	zig/Ast.zig:3881	verified	
+std.zig.Ast.Node.PtrTypeBitRange.sentinel	field	OptionalIndex	zig/Ast.zig:3882	verified	
+std.zig.Ast.Node.PtrTypeBitRange.align_node	field	Index	zig/Ast.zig:3883	verified	
+std.zig.Ast.Node.PtrTypeBitRange.addrspace_node	field	OptionalIndex	zig/Ast.zig:3884	verified	
+std.zig.Ast.Node.PtrTypeBitRange.bit_range_start	field	Index	zig/Ast.zig:3885	verified	
+std.zig.Ast.Node.PtrTypeBitRange.bit_range_end	field	Index	zig/Ast.zig:3886	verified	
+std.zig.Ast.Node.SubRange	struct	zig.Ast.Node.SubRange	zig/Ast.zig:3889	verified	
+std.zig.Ast.Node.SubRange.start	field	ExtraIndex	zig/Ast.zig:3891	verified	Index into extra_data.
+std.zig.Ast.Node.SubRange.end	field	ExtraIndex	zig/Ast.zig:3893	verified	Index into extra_data.
+std.zig.Ast.Node.If	struct	zig.Ast.Node.If	zig/Ast.zig:3896	verified	
+std.zig.Ast.Node.If.then_expr	field	Index	zig/Ast.zig:3897	verified	
+std.zig.Ast.Node.If.else_expr	field	Index	zig/Ast.zig:3898	verified	
+std.zig.Ast.Node.ContainerField	struct	zig.Ast.Node.ContainerField	zig/Ast.zig:3901	verified	
+std.zig.Ast.Node.ContainerField.align_expr	field	Index	zig/Ast.zig:3902	verified	
+std.zig.Ast.Node.ContainerField.value_expr	field	Index	zig/Ast.zig:3903	verified	
+std.zig.Ast.Node.GlobalVarDecl	struct	zig.Ast.Node.GlobalVarDecl	zig/Ast.zig:3906	verified	
+std.zig.Ast.Node.GlobalVarDecl.type_node	field	OptionalIndex	zig/Ast.zig:3908	verified	Populated if there is an explicit type ascription.
+std.zig.Ast.Node.GlobalVarDecl.align_node	field	OptionalIndex	zig/Ast.zig:3910	verified	Populated if align(A) is present.
+std.zig.Ast.Node.GlobalVarDecl.addrspace_node	field	OptionalIndex	zig/Ast.zig:3912	verified	Populated if addrspace(A) is present.
+std.zig.Ast.Node.GlobalVarDecl.section_node	field	OptionalIndex	zig/Ast.zig:3914	verified	Populated if linksection(A) is present.
+std.zig.Ast.Node.Slice	struct	zig.Ast.Node.Slice	zig/Ast.zig:3917	verified	
+std.zig.Ast.Node.Slice.start	field	Index	zig/Ast.zig:3918	verified	
+std.zig.Ast.Node.Slice.end	field	Index	zig/Ast.zig:3919	verified	
+std.zig.Ast.Node.SliceSentinel	struct	zig.Ast.Node.SliceSentinel	zig/Ast.zig:3922	verified	
+std.zig.Ast.Node.SliceSentinel.start	field	Index	zig/Ast.zig:3923	verified	
+std.zig.Ast.Node.SliceSentinel.end	field	OptionalIndex	zig/Ast.zig:3925	verified	May be .none if the slice is "open"
+std.zig.Ast.Node.SliceSentinel.sentinel	field	Index	zig/Ast.zig:3926	verified	
+std.zig.Ast.Node.While	struct	zig.Ast.Node.While	zig/Ast.zig:3929	verified	
+std.zig.Ast.Node.While.cont_expr	field	OptionalIndex	zig/Ast.zig:3930	verified	
+std.zig.Ast.Node.While.then_expr	field	Index	zig/Ast.zig:3931	verified	
+std.zig.Ast.Node.While.else_expr	field	Index	zig/Ast.zig:3932	verified	
+std.zig.Ast.Node.WhileCont	struct	zig.Ast.Node.WhileCont	zig/Ast.zig:3935	verified	
+std.zig.Ast.Node.WhileCont.cont_expr	field	Index	zig/Ast.zig:3936	verified	
+std.zig.Ast.Node.WhileCont.then_expr	field	Index	zig/Ast.zig:3937	verified	
+std.zig.Ast.Node.For	struct	zig.Ast.Node.For	zig/Ast.zig:3940	verified	
+std.zig.Ast.Node.For.inputs	field	u31	zig/Ast.zig:3941	verified	
+std.zig.Ast.Node.For.has_else	field	bool	zig/Ast.zig:3942	verified	
+std.zig.Ast.Node.FnProtoOne	struct	zig.Ast.Node.FnProtoOne	zig/Ast.zig:3945	verified	
+std.zig.Ast.Node.FnProtoOne.param	field	OptionalIndex	zig/Ast.zig:3947	verified	Populated if there is exactly 1 parameter.
+std.zig.Ast.Node.FnProtoOne.align_expr	field	OptionalIndex	zig/Ast.zig:3949	verified	Populated if align(A) is present.
+std.zig.Ast.Node.FnProtoOne.addrspace_expr	field	OptionalIndex	zig/Ast.zig:3951	verified	Populated if addrspace(A) is present.
+std.zig.Ast.Node.FnProtoOne.section_expr	field	OptionalIndex	zig/Ast.zig:3953	verified	Populated if linksection(A) is present.
+std.zig.Ast.Node.FnProtoOne.callconv_expr	field	OptionalIndex	zig/Ast.zig:3955	verified	Populated if callconv(A) is present.
+std.zig.Ast.Node.FnProto	struct	zig.Ast.Node.FnProto	zig/Ast.zig:3958	verified	
+std.zig.Ast.Node.FnProto.params_start	field	ExtraIndex	zig/Ast.zig:3959	verified	
+std.zig.Ast.Node.FnProto.params_end	field	ExtraIndex	zig/Ast.zig:3960	verified	
+std.zig.Ast.Node.FnProto.align_expr	field	OptionalIndex	zig/Ast.zig:3962	verified	Populated if align(A) is present.
+std.zig.Ast.Node.FnProto.addrspace_expr	field	OptionalIndex	zig/Ast.zig:3964	verified	Populated if addrspace(A) is present.
+std.zig.Ast.Node.FnProto.section_expr	field	OptionalIndex	zig/Ast.zig:3966	verified	Populated if linksection(A) is present.
+std.zig.Ast.Node.FnProto.callconv_expr	field	OptionalIndex	zig/Ast.zig:3968	verified	Populated if callconv(A) is present.
+std.zig.Ast.Node.Asm	struct	zig.Ast.Node.Asm	zig/Ast.zig:3971	verified	
+std.zig.Ast.Node.Asm.items_start	field	ExtraIndex	zig/Ast.zig:3972	verified	
+std.zig.Ast.Node.Asm.items_end	field	ExtraIndex	zig/Ast.zig:3973	verified	
+std.zig.Ast.Node.Asm.clobbers	field	OptionalIndex	zig/Ast.zig:3974	verified	
+std.zig.Ast.Node.Asm.rparen	field	TokenIndex	zig/Ast.zig:3976	verified	Needed to make lastToken() work.
+std.zig.Ast.nodeToSpan	fn	fn nodeToSpan(tree: *const Ast, node: Ast.Node.Index) Span	zig/Ast.zig:3980	verified	
+std.zig.Ast.tokenToSpan	fn	fn tokenToSpan(tree: *const Ast, token: Ast.TokenIndex) Span	zig/Ast.zig:3989	verified	
+std.zig.Ast.tokensToSpan	fn	fn tokensToSpan(tree: *const Ast, start: Ast.TokenIndex, end: Ast.TokenIndex, main: Ast.TokenIndex) Span	zig/Ast.zig:3993	verified	
+std.zig.Ast.TokenList.bytes	resolved	[*]u8		verified	
+std.zig.Ast.TokenList.len	resolved	usize		verified	
+std.zig.Ast.TokenList.capacity	resolved	usize		verified	
+std.zig.Ast.TokenList.empty	resolved	multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)		verified	
+std.zig.Ast.TokenList.initCapacity	resolved	fn (mem.Allocator, usize) error{OutOfMemory}!multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)		verified	
+std.zig.Ast.TokenList.Field	resolved	meta.FieldEnum(zig.Ast.TokenList__struct)		verified	
+std.zig.Ast.TokenList.Slice	resolved	multi_array_list.MultiArrayList(zig.Ast.TokenList__struct).Slice		verified	
+std.zig.Ast.TokenList.deinit	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator) void		verified	
+std.zig.Ast.TokenList.toOwnedSlice	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) multi_array_list.MultiArrayList(zig.Ast.TokenList__struct).Slice		verified	
+std.zig.Ast.TokenList.slice	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) multi_array_list.MultiArrayList(zig.Ast.TokenList__struct).Slice		verified	
+std.zig.Ast.TokenList.items	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), comptime meta.FieldEnum(zig.Ast.TokenList__struct)) anytype		verified	
+std.zig.Ast.TokenList.set	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, zig.Ast.TokenList__struct) void		verified	
+std.zig.Ast.TokenList.get	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize) zig.Ast.TokenList__struct		verified	
+std.zig.Ast.TokenList.swap	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, usize) void		verified	
+std.zig.Ast.TokenList.append	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, zig.Ast.TokenList__struct) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.appendAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), zig.Ast.TokenList__struct) void		verified	
+std.zig.Ast.TokenList.appendBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), zig.Ast.TokenList__struct) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.addOne	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator) error{OutOfMemory}!usize		verified	
+std.zig.Ast.TokenList.addOneAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) usize		verified	
+std.zig.Ast.TokenList.addOneBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) error{OutOfMemory}!usize		verified	
+std.zig.Ast.TokenList.pop	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) ?zig.Ast.TokenList__struct		verified	
+std.zig.Ast.TokenList.insert	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize, zig.Ast.TokenList__struct) @typeInfo(@typeInfo(@TypeOf(multi_array_list.MultiArrayList(zig.Ast.TokenList__struct).insert)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.zig.Ast.TokenList.insertAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, zig.Ast.TokenList__struct) void		verified	
+std.zig.Ast.TokenList.insertBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, zig.Ast.TokenList__struct) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.swapRemove	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize) void		verified	
+std.zig.Ast.TokenList.orderedRemove	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize) void		verified	
+std.zig.Ast.TokenList.orderedRemoveMany	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), []const usize) void		verified	
+std.zig.Ast.TokenList.resize	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.shrinkAndFree	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize) void		verified	
+std.zig.Ast.TokenList.clearAndFree	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator) void		verified	
+std.zig.Ast.TokenList.shrinkRetainingCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize) void		verified	
+std.zig.Ast.TokenList.clearRetainingCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)) void		verified	
+std.zig.Ast.TokenList.ensureTotalCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.growCapacity	resolved	fn (usize) usize		verified	
+std.zig.Ast.TokenList.ensureUnusedCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.setCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.TokenList.clone	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), mem.Allocator) error{OutOfMemory}!multi_array_list.MultiArrayList(zig.Ast.TokenList__struct)		verified	
+std.zig.Ast.TokenList.sort	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), anytype) void		verified	
+std.zig.Ast.TokenList.sortSpan	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, usize, anytype) void		verified	
+std.zig.Ast.TokenList.sortUnstable	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), anytype) void		verified	
+std.zig.Ast.TokenList.sortSpanUnstable	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.TokenList__struct), usize, usize, anytype) void		verified	
+std.zig.Ast.TokenList.capacityInBytes	resolved	fn (usize) usize		verified	
+std.zig.Ast.NodeList.bytes	resolved	[*]u8		verified	
+std.zig.Ast.NodeList.len	resolved	usize		verified	
+std.zig.Ast.NodeList.capacity	resolved	usize		verified	
+std.zig.Ast.NodeList.empty	resolved	multi_array_list.MultiArrayList(zig.Ast.Node)		verified	
+std.zig.Ast.NodeList.initCapacity	resolved	fn (mem.Allocator, usize) error{OutOfMemory}!multi_array_list.MultiArrayList(zig.Ast.Node)		verified	
+std.zig.Ast.NodeList.Field	resolved	meta.FieldEnum(zig.Ast.Node)		verified	
+std.zig.Ast.NodeList.Slice	resolved	multi_array_list.MultiArrayList(zig.Ast.Node).Slice		verified	
+std.zig.Ast.NodeList.deinit	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator) void		verified	
+std.zig.Ast.NodeList.toOwnedSlice	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node)) multi_array_list.MultiArrayList(zig.Ast.Node).Slice		verified	
+std.zig.Ast.NodeList.slice	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node)) multi_array_list.MultiArrayList(zig.Ast.Node).Slice		verified	
+std.zig.Ast.NodeList.items	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), comptime meta.FieldEnum(zig.Ast.Node)) anytype		verified	
+std.zig.Ast.NodeList.set	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize, zig.Ast.Node) void		verified	
+std.zig.Ast.NodeList.get	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), usize) zig.Ast.Node		verified	
+std.zig.Ast.NodeList.swap	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), usize, usize) void		verified	
+std.zig.Ast.NodeList.append	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, zig.Ast.Node) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.appendAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), zig.Ast.Node) void		verified	
+std.zig.Ast.NodeList.appendBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), zig.Ast.Node) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.addOne	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator) error{OutOfMemory}!usize		verified	
+std.zig.Ast.NodeList.addOneAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node)) usize		verified	
+std.zig.Ast.NodeList.addOneBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node)) error{OutOfMemory}!usize		verified	
+std.zig.Ast.NodeList.pop	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node)) ?zig.Ast.Node		verified	
+std.zig.Ast.NodeList.insert	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize, zig.Ast.Node) @typeInfo(@typeInfo(@TypeOf(multi_array_list.MultiArrayList(zig.Ast.Node).insert)).@"fn".return_type.?).error_union.error_set!void		verified	
+std.zig.Ast.NodeList.insertAssumeCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize, zig.Ast.Node) void		verified	
+std.zig.Ast.NodeList.insertBounded	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize, zig.Ast.Node) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.swapRemove	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize) void		verified	
+std.zig.Ast.NodeList.orderedRemove	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize) void		verified	
+std.zig.Ast.NodeList.orderedRemoveMany	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), []const usize) void		verified	
+std.zig.Ast.NodeList.resize	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.shrinkAndFree	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize) void		verified	
+std.zig.Ast.NodeList.clearAndFree	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator) void		verified	
+std.zig.Ast.NodeList.shrinkRetainingCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), usize) void		verified	
+std.zig.Ast.NodeList.clearRetainingCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node)) void		verified	
+std.zig.Ast.NodeList.ensureTotalCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.growCapacity	resolved	fn (usize) usize		verified	
+std.zig.Ast.NodeList.ensureUnusedCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.setCapacity	resolved	fn (*multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator, usize) error{OutOfMemory}!void		verified	
+std.zig.Ast.NodeList.clone	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), mem.Allocator) error{OutOfMemory}!multi_array_list.MultiArrayList(zig.Ast.Node)		verified	
+std.zig.Ast.NodeList.sort	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), anytype) void		verified	
+std.zig.Ast.NodeList.sortSpan	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), usize, usize, anytype) void		verified	
+std.zig.Ast.NodeList.sortUnstable	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), anytype) void		verified	
+std.zig.Ast.NodeList.sortSpanUnstable	resolved	fn (multi_array_list.MultiArrayList(zig.Ast.Node), usize, usize, anytype) void		verified	
+std.zig.Ast.NodeList.capacityInBytes	resolved	fn (usize) usize		verified	

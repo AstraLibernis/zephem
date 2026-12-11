@@ -1,0 +1,129 @@
+path	kind	signature	source	status	summary
+std.fs	ns	fs	std.zig:83	verified	File System.
+std.fs.path	ns	fs.path	fs.zig:6	deprecated	Deprecated, use `std.Io.Dir.path`.
+std.fs.path.sep_windows	const	u8	fs/path.zig:26	verified	
+std.fs.path.sep_posix	const	u8	fs/path.zig:27	verified	
+std.fs.path.sep	const	47	fs/path.zig:28	verified	
+std.fs.path.sep.[windows,uefi]	alias	= std.fs.path.sep_windows	fs/path.zig:29	unchecked here	
+std.fs.path.sep.[else]	alias	= std.fs.path.sep_posix	fs/path.zig:30	unchecked here	
+std.fs.path.sep_str_windows	const	*const [1:0]u8	fs/path.zig:33	verified	
+std.fs.path.sep_str_posix	const	*const [1:0]u8	fs/path.zig:34	verified	
+std.fs.path.sep_str	const	*const [1:0]u8	fs/path.zig:35	verified	
+std.fs.path.sep_str.[windows,uefi]	alias	= std.fs.path.sep_str_windows	fs/path.zig:36	unchecked here	
+std.fs.path.sep_str.[else]	alias	= std.fs.path.sep_str_posix	fs/path.zig:37	unchecked here	
+std.fs.path.delimiter_windows	const	u8	fs/path.zig:40	verified	
+std.fs.path.delimiter_posix	const	u8	fs/path.zig:41	verified	
+std.fs.path.delimiter	const	58	fs/path.zig:42	verified	
+std.fs.path.delimiter.[then]	alias	= std.fs.path.delimiter_windows	fs/path.zig:42	unchecked here	
+std.fs.path.delimiter.[else]	alias	= std.fs.path.delimiter_posix	fs/path.zig:42	unchecked here	
+std.fs.path.isSep	fn	fn isSep(byte: u8) bool	fs/path.zig:45	verified	Returns if the given byte is a valid path separator
+std.fs.path.PathType	enum	fs.path.PathType	fs/path.zig:53	verified	
+std.fs.path.PathType.windows	tag		fs/path.zig:54	compiles here	
+std.fs.path.PathType.uefi	tag		fs/path.zig:55	compiles here	
+std.fs.path.PathType.posix	tag		fs/path.zig:56	compiles here	
+std.fs.path.PathType.isSep	fn	fn isSep(comptime path_type: PathType, comptime T: type, c: T) bool	fs/path.zig:60	verified	Returns true if `c` is a valid path separator for the `path_type`.
+std.fs.path.join	fn	fn join(allocator: Allocator, paths: []const []const u8) ![]u8	fs/path.zig:135	verified	Naively combines a series of paths with the native path separator.
+std.fs.path.joinZ	fn	fn joinZ(allocator: Allocator, paths: []const []const u8) ![:0]u8	fs/path.zig:141	verified	Naively combines a series of paths with the native path separator and null terminator.
+std.fs.path.fmtJoin	fn	fn fmtJoin(paths: []const []const u8) std.fmt.Alt([]const []const u8, formatJoin)	fs/path.zig:146	verified	
+std.fs.path.isAbsoluteZ	fn	fn isAbsoluteZ(path_c: [*:0]const u8) bool	fs/path.zig:266	verified	
+std.fs.path.isAbsolute	fn	fn isAbsolute(path: []const u8) bool	fs/path.zig:274	verified	
+std.fs.path.isAbsoluteWindows	fn	fn isAbsoluteWindows(path: []const u8) bool	fs/path.zig:295	verified	
+std.fs.path.isAbsoluteWindowsW	fn	fn isAbsoluteWindowsW(path_w: [*:0]const u16) bool	fs/path.zig:299	verified	
+std.fs.path.isAbsoluteWindowsWtf16	fn	fn isAbsoluteWindowsWtf16(path: []const u16) bool	fs/path.zig:303	verified	
+std.fs.path.isAbsoluteWindowsZ	fn	fn isAbsoluteWindowsZ(path_c: [*:0]const u8) bool	fs/path.zig:307	verified	
+std.fs.path.isAbsolutePosix	fn	fn isAbsolutePosix(path: []const u8) bool	fs/path.zig:311	verified	
+std.fs.path.isAbsolutePosixZ	fn	fn isAbsolutePosixZ(path_c: [*:0]const u8) bool	fs/path.zig:315	verified	
+std.fs.path.WindowsPath	struct	fs.path.WindowsPath	fs/path.zig:366	deprecated	Deprecated; see `WindowsPath2`
+std.fs.path.WindowsPath.is_abs	field	bool	fs/path.zig:367	verified	
+std.fs.path.WindowsPath.kind	field	Kind	fs/path.zig:368	verified	
+std.fs.path.WindowsPath.disk_designator	field	[]const u8	fs/path.zig:369	verified	
+std.fs.path.WindowsPath.Kind	enum	fs.path.WindowsPath.Kind	fs/path.zig:371	verified	
+std.fs.path.WindowsPath.Kind.None	tag		fs/path.zig:372	compiles here	
+std.fs.path.WindowsPath.Kind.Drive	tag		fs/path.zig:373	compiles here	
+std.fs.path.WindowsPath.Kind.NetworkShare	tag		fs/path.zig:374	compiles here	
+std.fs.path.windowsParsePath	fn	fn windowsParsePath(path: []const u8) WindowsPath	fs/path.zig:379	deprecated	Deprecated; see `parsePathWindows`
+std.fs.path.parsePath	fn	fn parsePath(path: []const u8) switch (native_os) { .windows => WindowsPath2(u8), else => PosixPath, }	fs/path.zig:474	verified	On Windows, this calls `parsePathWindows` and on POSIX it calls `parsePathPosix`.
+std.fs.path.parsePathPosix	fn	fn parsePathPosix(path: []const u8) PosixPath	fs/path.zig:489	verified	
+std.fs.path.WindowsPath2	fn	fn WindowsPath2(comptime T: type) type	fs/path.zig:515	verified	
+std.fs.path.WindowsPath2()	struct		fs/path.zig:516	unchecked here	
+std.fs.path.WindowsPath2().kind	field	Win32PathType	fs/path.zig:517	unchecked here	
+std.fs.path.WindowsPath2().root	field	[]const T	fs/path.zig:518	unchecked here	
+std.fs.path.parsePathWindows	fn	fn parsePathWindows(comptime T: type, path: []const T) WindowsPath2(T)	fs/path.zig:522	verified	
+std.fs.path.diskDesignator	fn	fn diskDesignator(path: []const u8) []const u8	fs/path.zig:691	deprecated	Deprecated; use `parsePath`
+std.fs.path.diskDesignatorWindows	fn	fn diskDesignatorWindows(path: []const u8) []const u8	fs/path.zig:700	deprecated	Deprecated; use `parsePathWindows`
+std.fs.path.resolve	alias	= std.fs.path.resolveAlloc	fs/path.zig:864	deprecated	Deprecated in favor of `resolveAlloc`.
+std.fs.path.resolveWindows	alias	= std.fs.path.resolveAllocWindows	fs/path.zig:866	deprecated	Deprecated in favor of `resolveAllocWindows`.
+std.fs.path.resolvePosix	alias	= std.fs.path.resolveAllocPosix	fs/path.zig:868	deprecated	Deprecated in favor of `resolveAllocPosix`.
+std.fs.path.relative	alias	= std.fs.path.relativeAlloc	fs/path.zig:871	deprecated	Deprecated in favor of `relativeAlloc`.
+std.fs.path.relativePosix	alias	= std.fs.path.relativeAllocPosix	fs/path.zig:873	deprecated	Deprecated in favor of `relativeAllocPosix`.
+std.fs.path.relativeWindows	alias	= std.fs.path.relativeAllocWindows	fs/path.zig:875	deprecated	Deprecated in favor of `relativeAllocWindows`.
+std.fs.path.resolveAlloc	fn	fn resolveAlloc(gpa: Allocator, paths: []const []const u8) Allocator.Error![]u8	fs/path.zig:881	verified	On Windows, calls `resolveAllocWindows`; otherwise calls `resolveAllocPosix`.
+std.fs.path.resolveAppend	fn	fn resolveAppend(gpa: Allocator, al: *std.ArrayList(u8), paths: []const []const u8) Allocator.Error!void	fs/path.zig:892	verified	On Windows, calls `resolveAppendWindows`; otherwise calls `resolveAppendPosix`.
+std.fs.path.resolveAllocWindows	fn	fn resolveAllocWindows(gpa: Allocator, paths: []const []const u8) Allocator.Error![]u8	fs/path.zig:925	verified	Simulates a series of relative directory changes on a virtual filesystem that has no symlinks, returning the result as an allocated slice.
+std.fs.path.resolveAppendWindows	fn	fn resolveAppendWindows(gpa: Allocator, al: *std.ArrayList(u8), paths: []const []const u8) Allocator.Error!void	fs/path.zig:959	verified	Simulates a series of relative directory changes on a virtual filesystem that has no symlinks, appending the result to the provided array list.
+std.fs.path.resolveAllocPosix	fn	fn resolveAllocPosix(gpa: Allocator, paths: []const []const u8) Allocator.Error![]u8	fs/path.zig:1172	verified	Simulates a series of relative directory changes on a virtual filesystem that has no symlinks, returning the result as an allocated slice.
+std.fs.path.resolveAppendPosix	fn	fn resolveAppendPosix(gpa: Allocator, al: *std.ArrayList(u8), paths: []const []const u8) Allocator.Error!void	fs/path.zig:1194	verified	Simulates a series of relative directory changes on a virtual filesystem that has no symlinks, appending the result to the provided array list.
+std.fs.path.dirname	fn	fn dirname(path: []const u8) ?[]const u8	fs/path.zig:1424	verified	Strip the last component from a file path.
+std.fs.path.dirnameWindows	fn	fn dirnameWindows(path: []const u8) ?[]const u8	fs/path.zig:1432	verified	
+std.fs.path.dirnamePosix	fn	fn dirnamePosix(path: []const u8) ?[]const u8	fs/path.zig:1436	verified	
+std.fs.path.basename	fn	fn basename(path: []const u8) []const u8	fs/path.zig:1525	verified	
+std.fs.path.basenamePosix	fn	fn basenamePosix(path: []const u8) []const u8	fs/path.zig:1533	verified	
+std.fs.path.basenameWindows	fn	fn basenameWindows(path: []const u8) []const u8	fs/path.zig:1537	verified	
+std.fs.path.relativeAlloc	fn	fn relativeAlloc( gpa: Allocator, cwd: []const u8, environ_map: ?*const std.process.Environ.Map, from: []const u8, to: []const u8, ) Allocator.Error![]u8	fs/path.zig:1617	verified	Returns the non-absolute path from `from` to `to` as an allocated slice.
+std.fs.path.relativeAppend	fn	fn relativeAppend( gpa: Allocator, al: *std.ArrayList(u8), cwd: []const u8, environ_map: ?*const std.process.Environ.Map, from: []const u8, to: []const u8, ) Allocator.Error!void	fs/path.zig:1644	verified	Appends the non-absolute path from `from` to `to` to the provided array list.
+std.fs.path.relativeAllocWindows	fn	fn relativeAllocWindows( gpa: Allocator, cwd: []const u8, environ_map: ?*const std.process.Environ.Map, from: []const u8, to: []const u8, ) Allocator.Error![]u8	fs/path.zig:1677	verified	Returns the non-absolute path from `from` to `to` according to Windows rules as an allocated slice.
+std.fs.path.relativeAppendWindows	fn	fn relativeAppendWindows( gpa: Allocator, al: *std.ArrayList(u8), cwd: []const u8, environ_map: ?*const std.process.Environ.Map, from: []const u8, to: []const u8, ) Allocator.Error!void	fs/path.zig:1791	verified	Appends the non-absolute path from `from` to `to` according to Windows rules to the provided array list.
+std.fs.path.relativeAllocPosix	fn	fn relativeAllocPosix(gpa: Allocator, cwd: []const u8, from: []const u8, to: []const u8) Allocator.Error![]u8	fs/path.zig:1879	verified	Returns the non-absolute path from `from` to `to` according to POSIX rules as an allocated slice.
+std.fs.path.relativeAppendPosix	fn	fn relativeAppendPosix( gpa: Allocator, al: *std.ArrayList(u8), cwd: []const u8, from: []const u8, to: []const u8, ) Allocator.Error!void	fs/path.zig:1898	verified	Appends the non-absolute path from `from` to `to` according to POSIX rules to the provided array list.
+std.fs.path.extension	fn	fn extension(path: []const u8) []const u8	fs/path.zig:2062	verified	Searches for a file extension separated by a `.` and returns the string after that `.`.
+std.fs.path.stem	fn	fn stem(path: []const u8) []const u8	fs/path.zig:2119	verified	Returns the last component of this path without its extension (if any): - "hello/world/lib.tar.gz" ⇒ "lib.tar" - "hello/world/lib.tar" ⇒ "lib" - "hello/world/lib" ⇒ "lib"
+std.fs.path.ComponentIterator	fn	fn ComponentIterator(comptime path_type: PathType, comptime T: type) type	fs/path.zig:2166	verified	A path component iterator that can move forwards and backwards.
+std.fs.path.ComponentIterator()	struct		fs/path.zig:2167	unchecked here	
+std.fs.path.ComponentIterator().path	field	[]const T	fs/path.zig:2168	unchecked here	
+std.fs.path.ComponentIterator().root_len	field	usize	fs/path.zig:2170	unchecked here	Length of the root with at most one trailing path separator included (e.g.
+std.fs.path.ComponentIterator().root_end_index	field	usize	fs/path.zig:2172	unchecked here	Length of the root with all trailing path separators included (e.g.
+std.fs.path.ComponentIterator().start_index	field	usize	fs/path.zig:2173	unchecked here	
+std.fs.path.ComponentIterator().end_index	field	usize	fs/path.zig:2174	unchecked here	
+std.fs.path.ComponentIterator().Component	struct		fs/path.zig:2178	unchecked here	
+std.fs.path.ComponentIterator().Component.name	field	[]const T	fs/path.zig:2181	unchecked here	The current component's path name, e.g.
+std.fs.path.ComponentIterator().Component.path	field	[]const T	fs/path.zig:2184	unchecked here	The full path up to and including the current component, e.g.
+std.fs.path.ComponentIterator().init	fn	fn init(path: []const T) Self	fs/path.zig:2192	unchecked here	After `init`, `next` will return the first component after the root (there is no need to call `first` after `init`).
+std.fs.path.ComponentIterator().root	fn	fn root(self: Self) ?[]const T	fs/path.zig:2223	unchecked here	Returns the root of the path if it is not a relative path, or null otherwise.
+std.fs.path.ComponentIterator().first	fn	fn first(self: *Self) ?Component	fs/path.zig:2232	unchecked here	Returns the first component (from the beginning of the path).
+std.fs.path.ComponentIterator().last	fn	fn last(self: *Self) ?Component	fs/path.zig:2249	unchecked here	Returns the last component (from the end of the path).
+std.fs.path.ComponentIterator().next	fn	fn next(self: *Self) ?Component	fs/path.zig:2276	unchecked here	Returns the next component (the component to the right of the most recently returned component), or null if no such component exists.
+std.fs.path.ComponentIterator().peekNext	fn	fn peekNext(self: Self) ?Component	fs/path.zig:2284	unchecked here	Like `next`, but does not modify the iterator state.
+std.fs.path.ComponentIterator().previous	fn	fn previous(self: *Self) ?Component	fs/path.zig:2304	unchecked here	Returns the previous component (the component to the left of the most recently returned component), or null if no such component exists.
+std.fs.path.ComponentIterator().peekPrevious	fn	fn peekPrevious(self: Self) ?Component	fs/path.zig:2312	unchecked here	Like `previous`, but does not modify the iterator state.
+std.fs.path.NativeComponentIterator	const	fs.path.ComponentIterator(.posix,u8)	fs/path.zig:2334	verified	
+std.fs.path.componentIterator	fn	fn componentIterator(path: []const u8) NativeComponentIterator	fs/path.zig:2340	verified	
+std.fs.path.fmtAsUtf8Lossy	alias	= std.unicode.fmtUtf8	fs/path.zig:2797	verified	Format a path encoded as bytes for display as UTF-8.
+std.fs.path.fmtWtf16LeAsUtf8Lossy	alias	= std.unicode.fmtUtf16Le	fs/path.zig:2804	verified	Format a path encoded as WTF-16 LE for display as UTF-8.
+std.fs.path.Win32PathType	enum	fs.path.Win32PathType	fs/path.zig:2807	verified	Similar to `RTL_PATH_TYPE`, but without the `UNKNOWN` path type.
+std.fs.path.Win32PathType.unc_absolute	tag		fs/path.zig:2809	compiles here	`\\server\share\foo`
+std.fs.path.Win32PathType.drive_absolute	tag		fs/path.zig:2811	compiles here	`C:\foo`
+std.fs.path.Win32PathType.drive_relative	tag		fs/path.zig:2813	compiles here	`C:foo`
+std.fs.path.Win32PathType.rooted	tag		fs/path.zig:2815	compiles here	`\foo`
+std.fs.path.Win32PathType.relative	tag		fs/path.zig:2817	compiles here	`foo`
+std.fs.path.Win32PathType.local_device	tag		fs/path.zig:2819	compiles here	`\\.\foo`, `\\?\foo`
+std.fs.path.Win32PathType.root_local_device	tag		fs/path.zig:2821	compiles here	`\\.`, `\\?`
+std.fs.path.getWin32PathType	fn	fn getWin32PathType(comptime T: type, path: []const T) Win32PathType	fs/path.zig:2827	verified	Get the path type of a Win32 namespace path.
+std.fs.base64_alphabet	alias	= std.base64.url_safe_alphabet_chars	fs.zig:8	deprecated	Deprecated, use `std.base64.url_safe_alphabet_chars`.
+std.fs.base64_encoder	alias	= std.base64.url_safe.Encoder	fs.zig:10	deprecated	Deprecated, use `std.base64.url_safe.Encoder`.
+std.fs.base64_decoder	alias	= std.base64.url_safe.Decoder	fs.zig:12	deprecated	Deprecated, use `std.base64.url_safe.Decoder`.
+std.fs.max_path_bytes	alias	= std.Io.Dir.max_path_bytes	fs.zig:14	deprecated	Deprecated, use `std.Io.Dir.max_path_bytes`.
+std.fs.max_name_bytes	alias	= std.Io.Dir.max_name_bytes	fs.zig:16	deprecated	Deprecated, use `std.Io.Dir.max_name_bytes`.
+std.fs.path.NativeComponentIterator.path	resolved	[]const u8		verified	
+std.fs.path.NativeComponentIterator.root_len	resolved	usize		verified	
+std.fs.path.NativeComponentIterator.root_end_index	resolved	usize		verified	
+std.fs.path.NativeComponentIterator.start_index	resolved	usize		verified	
+std.fs.path.NativeComponentIterator.end_index	resolved	usize		verified	
+std.fs.path.NativeComponentIterator.Component	resolved	fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.init	resolved	fn ([]const u8) fs.path.ComponentIterator(.posix,u8)		verified	
+std.fs.path.NativeComponentIterator.root	resolved	fn (fs.path.ComponentIterator(.posix,u8)) ?[]const u8		verified	
+std.fs.path.NativeComponentIterator.first	resolved	fn (*fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.last	resolved	fn (*fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.next	resolved	fn (*fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.peekNext	resolved	fn (fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.previous	resolved	fn (*fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
+std.fs.path.NativeComponentIterator.peekPrevious	resolved	fn (fs.path.ComponentIterator(.posix,u8)) ?fs.path.ComponentIterator(.posix,u8).Component		verified	
