@@ -380,7 +380,7 @@ pub fn scanWithOpts(
     defer if (owned) |o| gpa.free(o);
     const t = opts.tokens orelse owned.?;
 
-    try scanTokens(st, t);
+    try scanTokens(st, t, map);
     try scanStreamZero(st, t);
     if (map) |m| try scanStdPaths(gpa, st, t, m, opts.check_existence);
 
@@ -421,7 +421,7 @@ fn isStaleAsyncSyntax(t: []const Tk, i: usize) bool {
 }
 
 /// Single-token and short-lookback rules: R001, R002, R003, R004, R005, R007, R009, R010.
-fn scanTokens(st: Scanner, t: []const Tk) !void {
+fn scanTokens(st: Scanner, t: []const Tk, map: ?*const zephem.Map) !void {
     for (t, 0..) |tok, i| {
         const prev: ?Tk = if (i > 0) t[i - 1] else null;
         const prev2: ?Tk = if (i > 1) t[i - 2] else null;
@@ -462,7 +462,10 @@ fn scanTokens(st: Scanner, t: []const Tk) !void {
                     // `x[@intCast(..)]` is already bounds-checked by the element access, so
                     // the warning would be redundant there. (Index casts dominate in ported C.)
                     const is_index = prev != null and prev.?.tag == .l_bracket;
-                    if (!is_index) try st.emit(tok.start, .r007_cast);
+                    // A builtin the map marks deprecated gets R011 on this same token, which
+                    // says to replace it; a second finding about its range would be noise (Z7).
+                    const deprecated = if (map) |m| (if (m.get(w)) |e| zephem.isDeprecated(e.doc) else false) else false;
+                    if (!is_index and !deprecated) try st.emit(tok.start, .r007_cast);
                 }
             },
             else => {},

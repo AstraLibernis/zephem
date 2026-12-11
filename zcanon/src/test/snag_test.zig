@@ -307,6 +307,38 @@ test "R011 reads deprecations of builtins and of a parent namespace from the map
     for (want, got.items) |w, g| try testing.expectEqualStrings(w, g);
 }
 
+test "Z7: a cast builtin the map marks deprecated gets R011 alone, not R007 as well" {
+    var a: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer a.deinit();
+    const gpa = a.allocator();
+    var m = try zephem.parse(gpa, try gpa.dupe(u8, deprecation_tsv), null);
+    defer m.deinit();
+
+    const src =
+        \\const E = enum(u8) { a };
+        \\pub fn f(x: u8) void {
+        \\    const e: E = @enumFromInt(x);
+        \\    const g: E = @fromBackingInt(x);
+        \\    _ = e;
+        \\    _ = g;
+        \\}
+    ;
+    // With the map: line 3 is the deprecated builtin (R011 only), line 4 its replacement (R007).
+    var with: std.ArrayList(snag.Finding) = .empty;
+    try snag.scanWithOpts(gpa, "t.zig", src, &with, .{ .map = &m });
+    try testing.expectEqual(@as(usize, 2), with.items.len);
+    for (with.items) |f| switch (f.id) {
+        .r011_deprecated => try testing.expectEqual(@as(u32, 3), f.line),
+        .r007_cast => try testing.expectEqual(@as(u32, 4), f.line),
+        else => return error.UnexpectedFinding,
+    };
+    // Without the map nothing says it is deprecated, so the cast warning stays on both.
+    var without: std.ArrayList(snag.Finding) = .empty;
+    try snag.scanWithOpts(gpa, "t.zig", src, &without, .{});
+    try testing.expectEqual(@as(usize, 2), without.items.len);
+    for (without.items) |f| try testing.expect(f.id == .r007_cast);
+}
+
 test "structural rules report whether they ran" {
     var a: std.heap.ArenaAllocator = .init(testing.allocator);
     defer a.deinit();
