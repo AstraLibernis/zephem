@@ -30,13 +30,12 @@ log of what really goes wrong so the frequent mistakes can be surfaced proactive
 
 ## The pieces
 
-Everything is written **in Zig** (the project dogfoods itself) and built by Zig. Two binaries,
+Everything is written **in Zig** (the project dogfoods itself) and built by Zig. One program,
 no runtime dependencies: no `nu`, no `sqlite3`, no database server. The log is one TSV.
 
 | Tool | Job | Needs |
 |------|-----|-------|
-| `zig-out/bin/zsnag` | Flag the **15 mistakes an LLM makes** — 12 footgun/stale-knowledge rules, plus 3 checked against the real std via the companion zephem map | nothing (zephem optional) |
-| `zig-out/bin/zcanon` | The PostToolUse hook (`zsnag` + `zig ast-check` on every `.zig` edit, including ones a Bash command made, findings fed back to the model and logged to the book), plus install/uninstall and the book reader | Claude Code |
+| `zig-out/bin/zcanon` | The PostToolUse hook, in two parts: the **quick check** on every saved `.zig` file (the syntax check plus the **15 rules for mistakes an LLM makes**: 12 footgun and stale-knowledge rules, 3 checked against the real std via the companion zephem map), and the **build check**, a background Zig compiler on the whole project (types, calls, fields; it compiles, never runs). Edits a Bash command made are found too. Findings go back to the model and into the book. Plus `zcanon quick` (the rules by hand), install/uninstall and the book reader | Claude Code (zephem for the 3 map rules) |
 | `skill/SKILL.md` | The instruction that makes the model actually *reach for* the check every session | Claude Code |
 
 The **book** (`~/.config/zcanon/book.tsv`, override `$ZCANON_BOOK`) is the history of what
@@ -46,7 +45,7 @@ generation. It holds one line per mistake: count, first and last date, and the l
 removes the line. Beside it, `open.tsv` tracks the findings currently in the code, so the same
 unfixed finding is not counted again on every save. A mistake made 5 times is copied into the
 **bug report** (`bugs.tsv`, readable as `bugs.md`), which is only ever added to: those are the
-candidates for a new zsnag rule or a line in the skill.
+candidates for a new quick-check rule or a line in the skill.
 
 ## Install
 
@@ -67,14 +66,14 @@ printing the exact command that fixes it:
 1. **zephem** — finds your zephem checkout (beside zcanon, or `$ZEPHEM_HOME`) and records where
    it is, so nothing needs an environment variable afterwards; builds zephem if needed; checks
    its std map is pinned to the Zig on your PATH; bakes and loads the lookup table.
-2. **Claude Code** — checks zsnag (the standalone linter) was built, and that Claude Code's `settings.json` (in
+2. **Claude Code** — checks that Claude Code's `settings.json` (in
    `~/.claude`, or `$CLAUDE_CONFIG_DIR`) is valid JSON in a writable directory. zcanon never
    rewrites a settings file it cannot parse.
 3. **The hook** — installs it (backing up `settings.json` first, touching nothing but its own
    entry), switches it on, then **proves it works**: it reads the command back from
    `settings.json`, runs it through a shell exactly as Claude Code will, on a probe file with
    one known problem per check. It only reports success if the core rules, the zephem map
-   rules and `zig ast-check` all fire. Finally it installs the skill with this machine's real
+   rules and the syntax check all fire. Finally it installs the skill with this machine's real
    paths filled in.
 
 Run it again at any time; it only changes what is wrong. `zcanon doctor` runs the same checks
@@ -96,9 +95,9 @@ book. Both default to the **short view**: a tally line, one row per blocking or 
 finding, and advisory findings collapsed to rule + line numbers. `zcanon view full` switches
 the hook to the full layout; `zcanon view short` switches back. Wiring it into another tool automatically is up to you for now.
 
-### Semantic errors: the background compiler
+### The build check: the background compiler
 
-`zig ast-check` sees syntax only: a wrong argument type or a call to a missing method passes
+The quick check sees one file's syntax only: a wrong argument type or a call to a missing method passes
 it. So on the first `.zig` edit in a project, the hook also starts a background process for
 that project. It does two things:
 
@@ -138,7 +137,7 @@ zig-out/bin/zcanon book recent 20    # most recently made
 zig-out/bin/zcanon book open         # findings in the code right now
 zig-out/bin/zcanon book R004         # one rule, with the offending source lines
 zig-out/bin/zcanon bugs              # mistakes made 5+ times — the bug report, never pruned
-zig-out/bin/zsnag yourfile.zig       # the linter alone
+zig-out/bin/zcanon quick yourfile.zig  # the quick check's rules alone
 zig build test                       # unit tests + the end-to-end CLI tests (their own binaries in
                                      # zig-out/test-bin; the live zig-out/bin is left alone)
 ```
@@ -218,8 +217,8 @@ roadmap are in `PLAN.md`, which also carries the open **bug ledger**.
 ## Layout
 
 ```
-build.zig       the build (targets: zsnag, zcanon, test)
-src/            the Zig sources — zsnag.zig (linter), zcanon.zig (hook + CLI),
+build.zig       the build (targets: zcanon, test)
+src/            the Zig sources — zcanon.zig (hook + CLI), quick.zig (`zcanon quick`),
                 and the modules: hook, book, tier, settings, report, vars
 src/test/       unit tests, out-of-line, one <mod>_test.zig per module
 src/test/cli/   end-to-end tests that spawn the REAL binaries in a sandbox

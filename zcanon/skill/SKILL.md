@@ -3,8 +3,9 @@ name: zcanon
 description: >-
   Use whenever writing, editing, or reviewing Zig (.zig) code. zcanon catches the
   mistakes an LLM tends to make in Zig — removed builtins, footguns, unbalanced
-  acquire/release — via the zsnag linter and a PostToolUse hook that runs zsnag +
-  `zig ast-check` on every edit (including edits made from the shell). Also covers looking UP
+  acquire/release — with a PostToolUse hook in two parts: a quick check of every saved file
+  (syntax and the known-mistake rules) and a build check (a background compiler on the whole
+  project), including edits made from the shell. Also covers looking UP
   real std APIs (names, signatures, resolved types) in the zephem map so you don't write
   them from memory.
 ---
@@ -34,8 +35,14 @@ zcanon keeps you from the mistakes an LLM makes in Zig, in two halves:
 - **While and after** you write, the hook catches the known traps (below).
 
 This copy of the skill was installed by `zcanon setup`, which filled in the real paths above
-and below. Two binaries: **`zsnag`** (the linter) and **`zcanon`** (the hook, its setup and
-the book reader). No `nu`, no `sqlite3`, no environment variables to set.
+and below. One program, **`zcanon`**: the hook, `zcanon quick` (the quick check's rules by
+hand), its setup and the book reader. No `nu`, no `sqlite3`, no environment variables to set.
+
+zcanon has two parts:
+- the **quick check**, on the file just saved, answered at once: the syntax check and the
+  known-mistake rules (R001-R015, below);
+- the **build check**, a Zig compiler kept running in the background for the whole project:
+  wrong types, wrong arguments, missing functions. It compiles, it never runs anything.
 
 ## After you edit a .zig file
 
@@ -45,18 +52,18 @@ file modified since the previous tool call in the working directory, in the fold
 last 15 `.zig` files checked (within 10 days), and in the folder of any `.zig` path the command
 names; newest first, up to 20 per call. A new file a command creates elsewhere without naming it
 is checked at its first Edit/Write:
-- `zig ast-check` — real syntax/compile errors
-- `zsnag` — known LLM footguns (the list below)
+- the syntax check (`[syntax]`) — real syntax errors, the same as `zig ast-check`
+- the R0NN rules — known LLM footguns (the list below)
 
 It reports in a **short view**: a tally line, one row per blocking (`▲`) or caution (`⚠`)
 finding, and the advisory tiers collapsed to rule + line numbers. For every message, run
 `{{ZCANON}} check --full <file.zig>`; `{{ZCANON}} view full` switches the hook itself to the full
 layout (`view short` switches back).
 
-**Semantic errors (types, calls, fields) come from a background compiler.** The hook starts a
+**The build check: types, calls and fields.** The hook starts a
 per-project background process on the first `.zig` edit. It keeps Zig's incremental compiler
 running (`zig build check --watch -fincremental`), and every hook reports the latest result as
-`▲ [compile] path:line:col  message`. The hook never waits for the compiler, so an edit's own
+`▲ [build check] path:line:col  message`. The hook never waits for the compiler, so an edit's own
 errors usually arrive with the *next* edit, and a result that predates the edit says so. The
 process exits after 2 idle minutes. `{{ZCANON}} build-check status` / `build-check stop` inspect or stop it.
 - Any project with a build.zig is covered, with nothing to set up. zcanon uses the project's own
@@ -71,7 +78,7 @@ process exits after 2 idle minutes. `{{ZCANON}} build-check status` / `build-che
 
 It is installed and verified by one command, `{{ZCANON}} setup`, which checks zephem, checks
 that it can hook into Claude Code, installs the hook, then runs it on a probe file to prove the
-core rules, the zephem map rules and `zig ast-check` all fire. If findings stop appearing, run
+core rules, the zephem map rules and the syntax check all fire. If findings stop appearing, run
 `{{ZCANON}} doctor`: the same checks, changing nothing, each failure with its fix.
 **Do not read "no findings" as "no problems"** unless `doctor` passes.
 
@@ -95,7 +102,7 @@ Full removal: `{{ZCANON}} uninstall`.
 
 1. `map find` every std symbol you intend to use
 2. Write the file
-3. Read the hook's findings (or run `check`) and fix them; `zig ast-check` must be clean
+3. Read the hook's findings (or run `check`) and fix them; the syntax check must be clean
 4. Compile and run the tests before claiming the code works
 
 ## Your most repeated mistakes
@@ -119,7 +126,7 @@ None recorded yet. This list fills in from the book as mistakes are made.
 
 Confirm any other shape with `map find` before writing it.
 
-## Mistakes to avoid (zsnag checks these)
+## Mistakes to avoid (the quick check catches these)
 
 - `async` / `await` / `usingnamespace` — removed from the language. (Method calls named
   `.async()`/`.await()` are fine — those are ordinary identifiers now.)
@@ -161,16 +168,16 @@ go stale the way a hardcoded "use X instead" does:
   names the path. A path that continues through a *value* is not followed, so not reported.
 
 They run whenever zephem's lookup table is present. If it is missing, the hook and `check` say
-so in their output (zsnag on stderr) and the other eleven rules still run — they never silently
-drop them. zsnag's `--no-map` disables all three; `--no-check-existence` disables R013 alone.
+so in their output (`zcanon quick` on stderr) and the other eleven rules still run — they never silently
+drop them. `zcanon quick --no-map` disables all three; `--no-check-existence` disables R013 alone.
 
 One limit worth knowing, so you read the output correctly: the resolver stops at the first
 call, so `std.Io.Dir.cwd().readFileAlloc(…)` is checked as `std.Io.Dir.cwd` only (a method on
 a *value* has an implicit first parameter that cannot be compared), and at the first value, so
 `std.Io.Clock.real.now` is checked as far as `std.Io.Clock.real`.
 
-Two suppressions, when a rule is genuinely wrong about your code: `zsnag:ok` anywhere on the
-finding's own line (not the line above), or `zsnag:allow R0NN` anywhere in the file to silence
+Two suppressions, when a rule is genuinely wrong about your code: `zcanon:ok` anywhere on the
+finding's own line (not the line above), or `zcanon:allow R0NN` anywhere in the file to silence
 that rule file-wide. Say *why* in the same comment.
 
 ## What this tool does NOT do
@@ -188,5 +195,6 @@ The compiler and tests are the real safety net — compile and run tests (use
 - **R008 is an AST rule: it does not fire on a file that fails to parse.** When writing
   fixtures, keep removed-keyword cases (R001/R002/R003, which make a file unparseable) in a
   separate file from R008 cases.
-- `zig ast-check` is syntax-level: it accepts calls to APIs that no longer exist. For code in a
-  `test` block the real bar is `zig test --test-no-exec`.
+- The syntax check is syntax only: it accepts calls to APIs that no longer exist. The build
+  check catches those, for code something in the project reaches; for code in a `test` block
+  the real bar is `zig test --test-no-exec`.
