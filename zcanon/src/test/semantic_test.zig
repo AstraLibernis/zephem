@@ -146,3 +146,27 @@ test "the generated build file is valid Zig and names the targets" {
     const zon = try std.Io.Dir.cwd().readFileAlloc(io, try std.Io.Dir.path.join(gpa, &.{ dir, "build.zig.zon" }), gpa, .unlimited);
     try testing.expect(std.mem.find(u8, zon, ".path = \"") != null);
 }
+
+test "Z1: the wrapper's path to the project is counted from the real folder, not from a symlink to it" {
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
+    var threaded: std.Io.Threaded = .init(testing.allocator, .{});
+    defer threaded.deinit();
+    const io = threaded.io();
+    var a: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer a.deinit();
+    const gpa = a.allocator();
+    var tmp = testing.tmpDir(.{});
+    defer tmp.cleanup();
+    // tmp/deep/real is the folder; tmp/link points at it, one level higher up.
+    try tmp.dir.createDirPath(io, "deep/real");
+    try tmp.dir.createDirPath(io, "proj");
+    try tmp.dir.symLink(io, "deep/real", "link", .{ .is_directory = true });
+    const base = try tmp.dir.realPathFileAlloc(io, ".", gpa);
+    const through_link = try std.Io.Dir.path.join(gpa, &.{ base, "link", "wrap" });
+    const root = try std.Io.Dir.path.join(gpa, &.{ base, "proj" });
+
+    try semantic.writeWrapper(gpa, io, through_link, root, &.{});
+    const zon = try tmp.dir.readFileAlloc(io, "deep/real/wrap/build.zig.zon", gpa, .unlimited);
+    // Zig runs the build from tmp/deep/real/wrap, three levels below tmp.
+    try testing.expect(std.mem.find(u8, zon, ".path = \"../../../proj\"") != null);
+}

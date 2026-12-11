@@ -150,7 +150,11 @@ const twins_body =
 /// rewritten only when they differ, so an identical write does not restart the watcher.
 pub fn writeWrapper(gpa: std.mem.Allocator, io: std.Io, dir: []const u8, root: []const u8, targets: []const []const u8) !void {
     try std.Io.Dir.cwd().createDirPath(io, dir);
-    const rel = try std.Io.Dir.path.relativeAlloc(gpa, "/", null, dir, root);
+    // Zig runs the build from the folder's real path, so `..` must be counted from there: a
+    // config folder reached through a symlink sits at another depth than its spelling (Z1).
+    // Windows keeps the spelling: the wrapper is inside the project there, and this is untested.
+    const from = if (builtin.os.tag == .windows) dir else try std.Io.Dir.cwd().realPathFileAlloc(io, dir, gpa);
+    const rel = try std.Io.Dir.path.relativeAlloc(gpa, "/", null, from, root);
     // A zon string reads `\` as an escape; Zig takes `/` on every OS.
     if (builtin.os.tag == .windows) std.mem.replaceScalar(u8, rel, '\\', '/');
 
