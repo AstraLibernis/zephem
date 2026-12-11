@@ -22,3 +22,4 @@ pub const stdio = @import("stdio.zig");
 pub const zigver = @import("zigver.zig");
 pub const mapindex = @import("mapindex.zig");
 pub const recent = @import("recent.zig");
+pub const engines = @import("engines.zig");

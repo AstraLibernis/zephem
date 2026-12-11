@@ -23,6 +23,7 @@ const bugs = @import("bugs.zig");
 const zigver = @import("zigver.zig");
 const recent = @import("recent.zig");
 const quick = @import("quick.zig");
+const engines = @import("engines.zig");
 
 const usage =
     \\zcanon <command> [args]
@@ -928,6 +929,9 @@ fn runBuildCheck(c: vars.Ctx, args: []const []const u8, called: enum { user, old
     if (reply.detail.len > 0) try w.interface.print(" ({s})", .{reply.detail});
     if (reply.sem == .errors or reply.sem == .ok) try w.interface.print(", {d} diagnostics", .{reply.diags.len});
     try w.interface.writeAll("\n");
+    // Which compiler checks which program (engine merge, M3); Linux only, read from /proc.
+    const list = engines.running(c, root);
+    if (list.len > 0) try engines.render(&w.interface, list);
     try w.interface.flush();
 }
 

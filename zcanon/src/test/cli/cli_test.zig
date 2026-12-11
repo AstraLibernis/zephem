@@ -799,6 +799,14 @@ test "cli: M1: the build check reports a planted error in every corner of a proj
     };
     if (missed > 0) std.debug.print("build check output:\n{s}\n", .{ctx}); // zcanon:ok — shows what was reported instead
     try testing.expectEqual(@as(usize, 0), missed);
+
+    // M3: the status lists the engines, and every program is inside one of them.
+    if (@import("builtin").os.tag == .linux) {
+        const st = (try s.zcanonEnv(&.{ "build-check", "status", proj }, &on)).stdout;
+        try testing.expect(std.mem.find(u8, st, "engines (one Zig compiler each)") != null);
+        for ([_][]const u8{ "src/app.zig", "src/tool.zig", "src/shape.zig", "src/rooty.zig", "src/tests/all.zig", "src/tests2/all.zig" }) |f|
+            try testing.expect(std.mem.find(u8, st, f) != null);
+    }
 }
 
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and

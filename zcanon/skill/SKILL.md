@@ -66,7 +66,8 @@ running (`zig build check --watch -fincremental`), and every hook reports the la
 `▲ [build check] path:line:col  message`. After the quick check the hook waits for the build check's result for this edit (usually
 about 60 ms, at most 500 ms), so an edit's own errors arrive with that edit; a result from
 an older build says so. The
-process exits after 2 idle minutes. `{{ZCANON}} build-check status` / `build-check stop` inspect or stop it.
+process exits after 2 idle minutes. `{{ZCANON}} build-check status` / `build-check stop` inspect or stop it; status also lists
+its engines (one Zig compiler per test root, with the project's programs folded in).
 - Any project with a build.zig is covered, with nothing to set up. zcanon uses the project's own
   `check` step when it has one, rerun after every edit, so a `check` step must only type-check
   (never name a slow gate or a test run `check`). Otherwise it writes its own build file under

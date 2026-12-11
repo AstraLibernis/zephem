@@ -118,7 +118,11 @@ After the quick check the hook waits for the compiler's result for that edit, us
 that edit; a slower build is reported from the build before, marked as such. The process exits after 2 idle minutes, answers only to the zcanon binary
 that started it (a rebuilt zcanon replaces it), and on any problem the hook simply does all the
 work itself. `zcanon build-check status [dir]` and `zcanon build-check stop [dir]` inspect or stop it (`daemon` is
-the old name and still works).
+the old name and still works). The build check runs one Zig compiler per test root and folds the project's
+programs into it (a generated test runner reaches each one: its `main`, the settings std reads from
+its root file, `main`'s shape); a program whose modules would clash with the test's, a library, or a
+test with its own runner keeps a compiler of its own. On Linux, `status` lists the engines and what
+each one checks.
 
 It checks for the host OS only, so code that a project builds only for another OS is not
 analysed. `zcanon targets <dir> x86_64-windows` adds a target; `none` clears. On zmural, a

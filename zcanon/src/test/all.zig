@@ -19,4 +19,5 @@ test {
     _ = @import("advice_test.zig");
     _ = @import("stdio_test.zig");
     _ = @import("recent_test.zig");
+    _ = @import("engines_test.zig");
 }
