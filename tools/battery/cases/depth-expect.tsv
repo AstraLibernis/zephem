@@ -1,0 +1,12 @@
+path	linux	linux_rows	windows	windows_rows
+std.Build.Cache.Manifest.InputPath.contents	skipped	0	skipped	0
+std.Build.Cache.Lock	resolved	2	resolved	2
+std.Io.Dispatch	poison	0	poison	0
+std.Build.abi.fuzz	poison	0	resolved	32
+std.Io.Kqueue	partial	8	resolved	13
+std.Io.net.cmsg	resolved	4	partial	3
+std.Io.Uring	resolved	27	poison	0
+std.os.wasi	partial	53	poison	0
+std.os.windows.crypt32	partial	14	resolved	23
+std.os.windows.kernel32	poison	0	resolved	1
+std.os.windows.ntdll	poison	0	partial	113

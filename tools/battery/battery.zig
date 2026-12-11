@@ -19,14 +19,18 @@
 //! byte-identical), maps the fixture packages in tools/battery/fixture into data/deps and
 //! deletes data/deps afterwards; it refuses to start when data/deps already exists.
 //!
-//! The `depth` suite sweeps four containers (one skipped, one resolved, one partial that needs
-//! the rescue, one poison) at 2 lanes: a couple of minutes, so it is not in the default set.
+//! The `depth` suite sweeps the same eleven containers on every OS at 2 lanes (slow, so not in
+//! the default set): three that end the same everywhere and the eight whose outcome depends on
+//! the OS. cases/depth-expect.tsv holds what each must be per OS; a container that is poison or
+//! partial on this OS is a known failure here, and the suite fails if it stops failing.
 //!
 //! A case file holds one step per line (`#` starts a comment line):
 //!
 //!     [cd:DIR] [NAME=VALUE]... run ARGS...   run zephem with ARGS (none is allowed)
 //!     rm PATH          delete a file or a tree     cp SRC DST   copy a file or a tree
 //!     mkdir PATH       create a directory path     ls DIR       list a directory, sorted
+//!     expect-status EXPECT STATUS   each container of EXPECT (path, then a status and a row
+//!                      count per OS) must have this OS's status and rows in the sweep's STATUS
 //!     hash PATH...     sha256 of each file; a directory is hashed file by file, sorted
 //!     git-status PATHSPEC...   `git status --porcelain` limited to those paths
 //!     note TEXT        a heading line in the transcript
@@ -85,6 +89,8 @@ const Ctx = struct {
     env: *const std.process.Environ.Map,
     masks: []const Mask,
     out: std.ArrayList(u8) = .empty,
+    /// `expect-status` lines of this suite that the sweep contradicted.
+    unexpected: usize = 0,
 
     fn put(c: *Ctx, s: []const u8) !void {
         try c.out.appendSlice(c.a, s);
@@ -170,6 +176,7 @@ pub fn main(init: std.process.Init) !void {
         }
         try freshWork(&c);
         c.out = .empty;
+        c.unexpected = 0;
         const case_path = try a.print("{s}/cases/{s}.txt", .{ here, suite });
         const cases = cwd.readFileAlloc(io, case_path, a, .limited(1 << 20)) catch |e| fail(io, "{s}: {t}", .{ case_path, e });
         try runSuite(&c, cases);
@@ -177,6 +184,11 @@ pub fn main(init: std.process.Init) !void {
         const actual_path = try a.print(".zig-cache/battery/{s}.txt", .{suite});
         const golden_path = try a.print("{s}/{s}.txt", .{ golden_dir, suite });
         cwd.writeFile(io, .{ .sub_path = actual_path, .data = c.out.items }) catch |e| fail(io, "{s}: {t}", .{ actual_path, e });
+        if (c.unexpected > 0) {
+            differ += 1;
+            say(io, "{s}: ✗ {d} container(s) did not end as expected on {s}; see {s} (no golden is compared or written)\n", .{ suite, c.unexpected, os_name, actual_path });
+            continue;
+        }
         if (update) {
             cwd.createDirPath(io, golden_dir) catch |e| fail(io, "{s}: {t}", .{ golden_dir, e });
             cwd.writeFile(io, .{ .sub_path = golden_path, .data = c.out.items }) catch |e| fail(io, "{s}: {t}", .{ golden_path, e });
@@ -327,6 +339,55 @@ fn filesUnder(c: *Ctx, path: []const u8) ![]const []const u8 {
     return list.items;
 }
 
+/// One line per container of `expect_path`: the status and row count the sweep gave it in
+/// `status_path`, checked against the columns `<os>` and `<os>_rows`. A container expected to be
+/// poison or partial here is a known failure on this OS: it must keep failing, and the same
+/// container resolving on another OS is what shows the sweep tells the two apart.
+fn expectStatus(c: *Ctx, expect_path: []const u8, status_path: []const u8) !void {
+    const cwd = Io.Dir.cwd();
+    const expect = try cwd.readFileAlloc(c.io, expect_path, c.a, .limited(1 << 20));
+    const status = try cwd.readFileAlloc(c.io, status_path, c.a, .limited(1 << 30));
+    var rows = std.mem.tokenizeAny(u8, expect, "\r\n");
+    const header = rows.next() orelse return error.ExpectFileIsEmpty;
+    var col: ?usize = null;
+    var hi: usize = 0;
+    var hs = std.mem.splitScalar(u8, header, '\t');
+    while (hs.next()) |name| : (hi += 1) {
+        if (std.mem.eql(u8, name, os_name)) col = hi;
+    }
+    const os_col = col orelse return error.ExpectFileHasNoColumnForThisOs;
+    while (rows.next()) |row| {
+        var cells: [16][]const u8 = undefined;
+        var n: usize = 0;
+        var cs = std.mem.splitScalar(u8, row, '\t');
+        while (cs.next()) |cell| : (n += 1) {
+            if (n == cells.len) return error.ExpectRowHasTooManyColumns;
+            cells[n] = cell;
+        }
+        if (n < os_col + 2) return error.ExpectRowIsShort;
+        const path = cells[0];
+        const want_status = cells[os_col];
+        const want_rows = cells[os_col + 1];
+        var got_status: []const u8 = "not in the sweep";
+        var got_rows: []const u8 = "";
+        var sl = std.mem.tokenizeAny(u8, status, "\r\n");
+        while (sl.next()) |line| {
+            var f = std.mem.splitScalar(u8, line, '\t');
+            if (!std.mem.eql(u8, f.next().?, path)) continue;
+            got_status = f.next() orelse "";
+            got_rows = f.next() orelse "";
+            break;
+        }
+        if (std.mem.eql(u8, got_status, want_status) and std.mem.eql(u8, got_rows, want_rows)) {
+            const known = std.mem.eql(u8, want_status, "poison") or std.mem.eql(u8, want_status, "partial");
+            try c.print("  ✓ {s}: {s} {s}{s}\n", .{ path, got_status, got_rows, if (known) " (known failure on " ++ os_name ++ ")" else "" });
+        } else {
+            c.unexpected += 1;
+            try c.print("  ✗ {s}: expected {s} {s} on " ++ os_name ++ ", the sweep says {s} {s}\n", .{ path, want_status, want_rows, got_status, got_rows });
+        }
+    }
+}
+
 fn runSuite(c: *Ctx, cases: []const u8) !void {
     var lines = std.mem.splitScalar(u8, cases, '\n');
     var line_no: usize = 0;
@@ -369,6 +430,10 @@ fn step(c: *Ctx, line: []const u8, words: []const []const u8) !void {
                 try c.print("{x}  {s}\n", .{ &digest, shown });
             }
         }
+    } else if (std.mem.eql(u8, cmd, "expect-status")) {
+        if (rest.len != 2) return error.ExpectStatusTakesTwoPaths;
+        try c.print("=== expect-status {s}\n", .{std.mem.trimStart(u8, line["expect-status".len..], " ")});
+        try expectStatus(c, try c.expand(rest[0]), try c.expand(rest[1]));
     } else if (std.mem.eql(u8, cmd, "git-status")) {
         try c.print("=== git-status {s}\n", .{std.mem.trimStart(u8, line["git-status".len..], " ")});
         var argv: std.ArrayList([]const u8) = .empty;

@@ -1,0 +1,11 @@
+std.Build.Cache.Manifest.InputPath.contents
+std.Build.Cache.Lock
+std.Io.Dispatch
+std.Build.abi.fuzz
+std.Io.Kqueue
+std.Io.net.cmsg
+std.Io.Uring
+std.os.wasi
+std.os.windows.crypt32
+std.os.windows.kernel32
+std.os.windows.ntdll

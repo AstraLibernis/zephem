@@ -198,9 +198,15 @@ the map says. Every problem it found was written down, not fixed: they are all b
 Phase 0 is done: `zig build battery` (the proof batteries) and `zig build bench` (the timings,
 lab book E50 and E51) are the instruments for every change below. The battery keeps one set of goldens per OS
 (`tools/battery/golden/<os>/`, since 2026-12-11): each OS has its own map, path separators and
-compiler facts. The Linux set was recorded on 2026-12-11; in the Windows set two case-header
-lines were edited by hand for the `$OS`/`$MAP` case variables and are to be confirmed by a
-battery run on Windows.
+compiler facts. The cases are the same on every OS. The depth suite sweeps one list of eleven containers:
+three that end the same everywhere and all eight whose status differs between the committed
+Linux and Windows maps. `tools/battery/cases/depth-expect.tsv` holds each one's status and row
+count per OS; a container that is poison or partial on an OS is a known failure there, and the
+suite fails when the sweep says otherwise (a known failure that stops failing included). The
+Linux goldens were recorded on 2026-12-11. Owed on Windows: `zig build battery -- --update depth`
+(the list grew, so its golden was removed; the expectations check that run), and one
+`zig build battery -- all` to confirm the `maps` golden, whose `hash` header line was edited by
+hand for the `$MAP` case variable.
 
 ### Phase 1 — audit (findings are added here as they are found)
 
