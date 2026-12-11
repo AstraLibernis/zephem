@@ -495,10 +495,5 @@ pub fn dedup(arena: std.mem.Allocator, lines: Lines, items: []const Finding) ![]
 }
 
 pub fn sortFindings(items: []Finding) void {
-    std.mem.sort(Finding, items, {}, struct {
-        fn lt(_: void, a: Finding, b: Finding) bool {
-            if (a.line != b.line) return a.line < b.line;
-            return a.col < b.col;
-        }
-    }.lt);
+    vars.sortByPosition(Finding, items);
 }

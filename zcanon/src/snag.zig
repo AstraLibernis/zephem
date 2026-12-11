@@ -11,6 +11,7 @@
 //! callers can scan in-process instead of shelling out and re-parsing JSON.
 const std = @import("std");
 const zephem = @import("zephem.zig");
+const vars = @import("vars.zig");
 const Token = std.zig.Token;
 const Tokenizer = std.zig.Tokenizer;
 
@@ -398,12 +399,7 @@ pub fn scanWithOpts(
     // Sort ONLY what this call appended. Sorting the caller's whole accumulator interleaved
     // findings from different files by line number, so `zsnag b.zig a.zig` printed a.zig's
     // line 2 before b.zig's line 3 — output order stopped matching argument order.
-    std.mem.sort(Finding, out.items[start..], {}, struct {
-        fn lt(_: void, a: Finding, b: Finding) bool {
-            if (a.line != b.line) return a.line < b.line;
-            return a.col < b.col;
-        }
-    }.lt);
+    vars.sortByPosition(Finding, out.items[start..]);
 }
 
 /// True only for the STALE KEYWORD SYNTAX — `async foo()` / `await frame` — which is the sole
