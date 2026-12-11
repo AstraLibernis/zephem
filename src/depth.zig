@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! depth.zig — the L5 reflection sweep engine (port of `scripts/build_depth.nu`). Reflection
+//! depth.zig — the L5 reflection sweep engine (it replaced the Nushell script `build_depth.nu`). Reflection
 //! evaluates decls, so one platform-gated / @compileError container makes a reflecting program
 //! fail to compile. The defense is isolation, established cheaply: containers are probed in
 //! batches (analysis only) to find the ones that fail, and only the clean ones are reflected

@@ -20,7 +20,7 @@
 //!
 //! Reflecting evaluates decls, so a platform-gated / @compileError ("poison") decl makes
 //! THIS process fail to compile. That is the design: one container per process, so a
-//! poison kills only this subprocess. The orchestrator (scripts/build_depth.nu) records
+//! poison kills only this subprocess. The orchestrator (`zephem depth`, src/depth.zig) records
 //! the failure as `path · reason` and moves on — depth on demand, poison contained.
 //!
 //! The TARGET lines below are rewritten per-container by the orchestrator. Left at their
@@ -33,7 +33,7 @@
 
 const std = @import("std");
 
-// ── rewritten per-container by scripts/build_depth.nu (matched by line prefix) ──
+// ── rewritten per-container by `zephem depth` (src/depth/gen.zig; matched by line prefix) ──
 const TARGET_PATH = "std.crypto.hash.sha2";
 const TARGET = @import("std").crypto.hash.sha2;
 // SKIP = this container's DIRECT child decls that are themselves map containers. We don't
