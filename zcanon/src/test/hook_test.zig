@@ -348,13 +348,30 @@ test "short view: tally, one row per blocking/caution finding, advisory collapse
     };
     const ctx = (try hook.renderContext(a.allocator(), "main.zig", "src/main.zig", &findings, .short)).?;
     try testing.expectEqualStrings(
-        "zcanon: main.zig — 1 blocking, 1 caution, 3 advisory\n" ++
+        "zcanon quick check: main.zig — 1 blocking, 1 caution, 3 advisory\n" ++
             "▲ [R002] 2:1  blocking thing\n" ++
             "⚠ [R004] 20:4  caution thing\n" ++
             "ℹ advisory: [R007]×2 9,30 · [R010] 40\n" ++
             "full messages: zcanon check --full src/main.zig",
         ctx,
     );
+}
+
+test "naming: the syntax check's findings are labelled syntax, in both views" {
+    var a = arena();
+    defer a.deinit();
+    const findings = [_]hook.Finding{
+        .{ .rule = "ast-check", .severity = "error", .line = 3, .col = 9, .message = "expected ';' after statement" },
+        .{ .rule = "ast-check", .severity = "info", .line = 1, .col = 1, .message = "declared here" },
+    };
+    const short = (try hook.renderContext(a.allocator(), "main.zig", "src/main.zig", &findings, .short)).?;
+    try testing.expect(std.mem.find(u8, short, "▲ [syntax] 3:9  expected ';' after statement") != null);
+    try testing.expect(std.mem.find(u8, short, "ℹ advisory: [syntax] 1") != null);
+    try testing.expect(std.mem.find(u8, short, "ast-check") == null);
+    const full = (try hook.renderContext(a.allocator(), "main.zig", "src/main.zig", &findings, .full)).?;
+    try testing.expect(std.mem.startsWith(u8, full, "zcanon quick check — findings in main.zig"));
+    try testing.expect(std.mem.find(u8, full, "[syntax] main.zig:3:9") != null);
+    try testing.expect(std.mem.find(u8, full, "ast-check") == null);
 }
 
 test "short view: scratch-file advisories collapse under expected" {

@@ -70,7 +70,7 @@ pub fn select(gpa: std.mem.Allocator, entries: []const book.Entry) ![]Item {
     var items: std.ArrayList(Item) = .empty;
     for (entries) |e| {
         if (std.mem.eql(u8, e.severity, "info")) continue;
-        var title: []const u8 = e.rule;
+        var title: []const u8 = book.label(e.rule);
         var text: []const u8 = e.pattern;
         // A compiler message with no advice written for it yet keeps its pattern as the text:
         // still a reminder.

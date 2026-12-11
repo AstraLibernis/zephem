@@ -78,7 +78,7 @@ pub fn render(
 
 /// `   12×  2026-09-28 15:42  [R011] /path/file.zig:106  `std.fs.max_path_bytes` is deprecated…`
 fn line(w: *std.Io.Writer, e: book.Entry) !void {
-    try w.print("{d:>5}×  {s}  [{s}] {s}:{d}  {s}\n", .{ e.count, e.last_ts[0..@min(16, e.last_ts.len)], e.rule, e.file, e.line, e.pattern });
+    try w.print("{d:>5}×  {s}  [{s}] {s}:{d}  {s}\n", .{ e.count, e.last_ts[0..@min(16, e.last_ts.len)], book.label(e.rule), e.file, e.line, e.pattern });
 }
 
 fn byCount(_: void, a: book.Entry, b: book.Entry) bool {

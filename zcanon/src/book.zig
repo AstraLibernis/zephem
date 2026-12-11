@@ -54,6 +54,18 @@ pub const AST_RULE = "ast-check";
 /// The background compiler's errors (`zig build check`).
 pub const COMPILE_RULE = "compile";
 
+/// How a rule is named to a reader. zcanon has two parts: the quick check (the syntax check and
+/// the R0NN rules, on the saved file) and the build check (the background compiler, on the whole
+/// project). The book keeps the old keys, so the history does not split; only the label changes.
+pub const SYNTAX_LABEL = "syntax";
+pub const BUILD_LABEL = "build check";
+
+pub fn label(rule: []const u8) []const u8 {
+    if (std.mem.eql(u8, rule, AST_RULE)) return SYNTAX_LABEL;
+    if (std.mem.eql(u8, rule, COMPILE_RULE)) return BUILD_LABEL;
+    return rule;
+}
+
 /// Rule-group names, matching `snag.Group` plus the compiler's own check. Kept as strings
 /// because the book is a text file read by both the hook and a human.
 pub const GROUP_AST = "ast";

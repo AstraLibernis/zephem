@@ -97,7 +97,7 @@ test "semantic block: errors only in the short view, notes in the full one, stal
         .{ .path = "src/b.zig", .line = 9, .col = 1, .severity = "note", .message = "declared here" },
     };
     const short = (try hook.renderSemantic(a.allocator(), "/p", &diags, false, .short)).?;
-    try testing.expectEqualStrings("zcanon: zig build check in /p — 1 error\n▲ [compile] src/a.zig:3:5  bad", short);
+    try testing.expectEqualStrings("zcanon build check: /p — 1 error\n▲ [build check] src/a.zig:3:5  bad", short);
     const full = (try hook.renderSemantic(a.allocator(), "/p", &diags, true, .full)).?;
     try testing.expect(std.mem.find(u8, full, "note: src/b.zig:9:1  declared here") != null);
     try testing.expect(std.mem.find(u8, full, "before this edit") != null);

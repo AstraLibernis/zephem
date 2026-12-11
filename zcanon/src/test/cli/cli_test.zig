@@ -449,7 +449,7 @@ test "cli: setup installs the hook, records zephem, and proves the hook fires" {
     const r = try s.zcanonEnv(&.{"setup"}, &env);
     if (r.code != 0) std.debug.print("setup output:\n{s}\n{s}\n", .{ r.stdout, r.stderr });
     try testing.expectEqual(@as(u8, 0), r.code);
-    try testing.expect(r.outContains("core rules, zephem map rules and zig ast-check all reported"));
+    try testing.expect(r.outContains("core rules, zephem map rules and the syntax check all reported"));
     try testing.expect(!r.outContains("[FAIL]"));
 
     // The command is quoted, the user's key survives, zephem is recorded, the skill is in place.
@@ -517,7 +517,7 @@ test "cli: check exits 1 on blocking findings, 0 when clean, 3 when unreadable" 
 
     const d = try s.zcanon(&.{ "check", dirty });
     try testing.expectEqual(@as(u8, 1), d.code);
-    try testing.expect(d.outContains("[ast-check]"));
+    try testing.expect(d.outContains("[syntax]"));
 
     const c = try s.zcanon(&.{ "check", clean });
     try testing.expectEqual(@as(u8, 0), c.code);
@@ -668,7 +668,7 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
         const r = try s.hookEnv(main, &on);
         try testing.expectEqual(@as(u8, 0), r.code);
         ctx = try h.additionalContext(s.gpa(), r.stdout);
-        if (ctx != null and std.mem.find(u8, ctx.?, "[compile]") != null) break;
+        if (ctx != null and std.mem.find(u8, ctx.?, "[build check]") != null) break;
     }
     try testing.expect(ctx != null);
     try testing.expect(std.mem.find(u8, ctx.?, "main.zig:2:20  expected type 'u32'") != null);

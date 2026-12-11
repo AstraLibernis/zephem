@@ -259,7 +259,7 @@ fn renderShort(arena: std.mem.Allocator, base: []const u8, file: []const u8, fin
     for (findings) |f| counts[@backingInt(tier.classify(f.severity, file))] += 1;
 
     var w: std.Io.Writer.Allocating = .init(arena);
-    try w.writer.print("zcanon: {s} —", .{base});
+    try w.writer.print("zcanon quick check: {s} —", .{base});
     var sep: []const u8 = " ";
     for (counts, 0..) |n, t| {
         if (n == 0) continue;
@@ -272,7 +272,7 @@ fn renderShort(arena: std.mem.Allocator, base: []const u8, file: []const u8, fin
             if (tier.classify(f.severity, file) != t) continue;
             const msg = truncateUtf8(f.message, SHORT_MSG);
             try w.writer.print("\n{s} [{s}] {d}:{d}  {s}{s}", .{
-                t.mark(), f.rule, f.line, f.col, msg,
+                t.mark(), book.label(f.rule), f.line, f.col, msg,
                 if (msg.len < f.message.len) "…" else "",
             });
         }
@@ -293,7 +293,7 @@ fn renderShort(arena: std.mem.Allocator, base: []const u8, file: []const u8, fin
             for (findings[i..]) |g| {
                 if (tier.classify(g.severity, file) == t and std.mem.eql(u8, g.rule, f.rule)) n += 1;
             }
-            try w.writer.print("{s}[{s}]", .{ entry_sep, f.rule });
+            try w.writer.print("{s}[{s}]", .{ entry_sep, book.label(f.rule) });
             entry_sep = " · ";
             if (n > 1) try w.writer.print("×{d}", .{n});
             var listed: usize = 0;
@@ -333,7 +333,7 @@ pub fn renderSemantic(
     if (errors == 0) return null;
 
     var w: std.Io.Writer.Allocating = .init(arena);
-    try w.writer.print("zcanon: zig build check in {s} — {d} error{s}{s}", .{
+    try w.writer.print("zcanon build check: {s} — {d} error{s}{s}", .{
         root,                                                                                  errors, if (errors == 1) "" else "s",
         if (before_edit) " (from the build before this edit; it is being re-checked)" else "",
     });
@@ -347,13 +347,13 @@ pub fn renderSemantic(
                 break;
             }
             const msg = truncateUtf8(d.message, SHORT_MSG);
-            try w.writer.print("\n▲ [compile] {s}:{d}:{d}  {s}{s}", .{
+            try w.writer.print("\n▲ [" ++ book.BUILD_LABEL ++ "] {s}:{d}:{d}  {s}{s}", .{
                 d.path, d.line, d.col, msg,
                 if (msg.len < d.message.len) "…" else "",
             });
             shown += 1;
         } else if (is_error) {
-            try w.writer.print("\n  [compile] {s}:{d}:{d}  {s}", .{ d.path, d.line, d.col, d.message });
+            try w.writer.print("\n  [" ++ book.BUILD_LABEL ++ "] {s}:{d}:{d}  {s}", .{ d.path, d.line, d.col, d.message });
         } else {
             try w.writer.print("\n      note: {s}:{d}:{d}  {s}", .{ d.path, d.line, d.col, d.message });
         }
@@ -387,7 +387,7 @@ pub fn renderContext(
     // one, so the block does not end with a newline before the separator.
     var w: std.Io.Writer.Allocating = .init(arena);
     try w.writer.print(
-        "zsnag + ast-check — findings in {s}, grouped by priority (nothing hidden; lower tiers are informational):\n\n",
+        "zcanon quick check — findings in {s}, grouped by priority (nothing hidden; lower tiers are informational):\n\n",
         .{base},
     );
 
@@ -403,7 +403,7 @@ pub fn renderContext(
                 first_block = false;
                 first_row = false;
             }
-            try w.writer.print("\n  [{s}] {s}:{d}:{d}  {s}", .{ f.rule, base, f.line, f.col, f.message });
+            try w.writer.print("\n  [{s}] {s}:{d}:{d}  {s}", .{ book.label(f.rule), base, f.line, f.col, f.message });
         }
     }
     return w.written();

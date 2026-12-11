@@ -371,9 +371,9 @@ fn liveTest(c: vars.Ctx, r: *Report, sp: []const u8, mode: Mode) !void {
 
     const core = std.mem.find(u8, ctx, "[R003]") != null;
     const map = std.mem.find(u8, ctx, "[R012]") != null;
-    const ast = std.mem.find(u8, ctx, "[ast-check]") != null;
+    const ast = std.mem.find(u8, ctx, "[" ++ book.SYNTAX_LABEL ++ "]") != null;
     if (core and map and ast) {
-        try r.line(.ok, "live test: ran the installed command on a probe file; core rules, zephem map rules and zig ast-check all reported", .{});
+        try r.line(.ok, "live test: ran the installed command on a probe file; core rules, zephem map rules and the syntax check all reported", .{});
         return;
     }
     try r.line(if (core) .ok else .fail, "live test: core rules (R001-R010) {s}", .{if (core) "fired" else "did NOT fire"});
@@ -382,7 +382,7 @@ fn liveTest(c: vars.Ctx, r: *Report, sp: []const u8, mode: Mode) !void {
         "the hook cannot load the lookup table; check phase 1 above"
     else
         "the map rules run with the core rules, and those did not run either; fix that first"});
-    try r.line(if (ast) .ok else .fail, "live test: zig ast-check {s}", .{if (ast) "ran" else "did NOT run"});
+    try r.line(if (ast) .ok else .fail, "live test: the syntax check {s}", .{if (ast) "ran" else "did NOT run"});
     if (!ast) try r.todo("the syntax check runs inside zcanon; rebuild it with `zig build` and rerun setup", .{});
 }
 
