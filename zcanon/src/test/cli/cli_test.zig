@@ -658,7 +658,7 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
     const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
     const proj = try s.path("proj");
     // Stop it even when an assertion below fails. zsnag:ok — nothing to do if already gone
-    defer _ = s.zcanonEnv(&.{ "daemon", "stop", proj }, &on) catch {}; // zsnag:ok — see above
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zsnag:ok — see above
 
     // The first run starts the daemon; wait (bounded) for its first build to finish.
     _ = try s.hookEnv(main, &on);
@@ -674,10 +674,13 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
     try testing.expect(std.mem.find(u8, ctx.?, "main.zig:2:20  expected type 'u32'") != null);
     try testing.expectEqualStrings(demo_build, try s.read("proj/build.zig"));
 
-    const st = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+    const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
     try testing.expect(std.mem.find(u8, st.stdout, "compiler errors") != null);
-    const stop = try s.zcanonEnv(&.{ "daemon", "stop", proj }, &on);
-    try testing.expect(std.mem.find(u8, stop.stdout, "daemon stopped") != null);
+    const stop = try s.zcanonEnv(&.{ "build-check", "stop", proj }, &on);
+    try testing.expect(std.mem.find(u8, stop.stdout, "build check stopped") != null);
+    // The old command name still works (scripts and notes written before the rename).
+    const old = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+    try testing.expect(std.mem.find(u8, old.stdout, "build check not running") != null);
 }
 
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
@@ -781,7 +784,7 @@ test "cli: the daemon picks up a changed build.zig without being restarted" {
     _ = try s.write("proj/build.zig", demo_build);
     const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
     const proj = try s.path("proj");
-    defer _ = s.zcanonEnv(&.{ "daemon", "stop", proj }, &on) catch {}; // zsnag:ok — nothing to do if already gone
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zsnag:ok — nothing to do if already gone
 
     // The module `opts` does not exist yet: wait (bounded) for that error.
     _ = try s.hookEnv(main, &on);
@@ -789,7 +792,7 @@ test "cli: the daemon picks up a changed build.zig without being restarted" {
     for (0..300) |_| {
         try s.io.sleep(.fromMilliseconds(100), .awake);
         _ = try s.hookEnv(main, &on);
-        const st = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
         if (std.mem.find(u8, st.stdout, "compiler errors") != null) {
             saw_error = true;
             break;
@@ -805,7 +808,7 @@ test "cli: the daemon picks up a changed build.zig without being restarted" {
     for (0..600) |_| {
         try s.io.sleep(.fromMilliseconds(100), .awake);
         _ = try s.hookEnv(main, &on);
-        const st = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
         if (std.mem.find(u8, st.stdout, "compiler ok") != null) {
             clean = true;
             break;
@@ -824,14 +827,14 @@ test "cli: the daemon recovers when only build.zig.zon is fixed" {
     _ = try s.write("proj/build.zig.zon", "this is not zon\n");
     const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
     const proj = try s.path("proj");
-    defer _ = s.zcanonEnv(&.{ "daemon", "stop", proj }, &on) catch {}; // zsnag:ok — nothing to do if already gone
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zsnag:ok — nothing to do if already gone
 
     _ = try s.hookEnv(main, &on);
     var down = false;
     for (0..300) |_| {
         try s.io.sleep(.fromMilliseconds(100), .awake);
         _ = try s.hookEnv(main, &on);
-        const st = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
         if (std.mem.find(u8, st.stdout, "does not build") != null) {
             down = true;
             break;
@@ -844,7 +847,7 @@ test "cli: the daemon recovers when only build.zig.zon is fixed" {
     for (0..600) |_| {
         try s.io.sleep(.fromMilliseconds(100), .awake);
         _ = try s.hookEnv(main, &on);
-        const st = try s.zcanonEnv(&.{ "daemon", "status", proj }, &on);
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
         if (std.mem.find(u8, st.stdout, "compiler ok") != null) {
             ok = true;
             break;

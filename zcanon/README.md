@@ -117,7 +117,8 @@ that project. It does two things:
 The hook reports the compiler's latest result and never waits for it, so an edit's errors show
 up on the next edit. The process exits after 2 idle minutes, answers only to the zcanon binary
 that started it (a rebuilt zcanon replaces it), and on any problem the hook simply does all the
-work itself. `zcanon daemon status [dir]` and `zcanon daemon stop [dir]` inspect or stop it.
+work itself. `zcanon build-check status [dir]` and `zcanon build-check stop [dir]` inspect or stop it (`daemon` is
+the old name and still works).
 
 It checks for the host OS only, so code that a project builds only for another OS is not
 analysed. `zcanon targets <dir> x86_64-windows` adds a target; `none` clears. On zmural, a

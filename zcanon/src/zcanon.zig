@@ -43,8 +43,9 @@ const usage =
     \\  targets [dir] [triple...]
     \\                     also check dir's project for these targets (e.g. x86_64-windows),
     \\                     so code built only for another OS is checked too; `none` clears
-    \\  daemon status|stop [dir]
-    \\                     the project's background process (started by the hook; exits when idle)
+    \\  build-check status|stop [dir]
+    \\                     the build check: the background compiler for dir's project, started
+    \\                     by the hook, gone after 2 idle minutes (`daemon` is the old name)
     \\  book [report]      the book: every mistake, how often, when, and where it last was:
     \\                     (default: most frequent) | rules | recent [N] | open | R0NN
     \\  book publish [on [repo] | off | status]
@@ -77,7 +78,9 @@ pub fn main(init: std.process.Init) !void {
     if (std.mem.eql(u8, cmd, "enable")) return setDisabled(c, false);
     if (std.mem.eql(u8, cmd, "view")) return runView(c, rest);
     if (std.mem.eql(u8, cmd, "add-check")) return runAddCheck(c, rest);
-    if (std.mem.eql(u8, cmd, "daemon")) return runDaemon(c, rest);
+    if (std.mem.eql(u8, cmd, "build-check")) return runBuildCheck(c, rest, .user);
+    // The old name, and how the hook starts the process (`daemon <root>`).
+    if (std.mem.eql(u8, cmd, "daemon")) return runBuildCheck(c, rest, .old_name);
     if (std.mem.eql(u8, cmd, "targets")) return runTargets(c, rest);
     if (std.mem.eql(u8, cmd, "book")) return runBook(c, rest);
     if (std.mem.eql(u8, cmd, "prune")) return runPrune(c);
@@ -380,7 +383,7 @@ const Run = struct {
                 }
             }
             for (roots.items, newest.items) |root, edit| {
-                if (daemon.unusable(c, root) != null) continue; // `zcanon daemon status` says why
+                if (daemon.unusable(c, root) != null) continue; // `zcanon build-check status` says why
                 const reply = daemon.request(c, root, .query, if (from_daemon == null) &keys else null) orelse {
                     daemon.start(c, root);
                     continue;
@@ -867,11 +870,14 @@ fn runTargets(c: vars.Ctx, args: []const []const u8) !void {
 }
 
 /// `zcanon daemon <root>` runs one (the hook starts it); `status` / `stop` talk to one.
-fn runDaemon(c: vars.Ctx, args: []const []const u8) !void {
-    if (args.len == 0) return fail(c, "usage: zcanon daemon status|stop [dir]\n");
+fn runBuildCheck(c: vars.Ctx, args: []const []const u8, called: enum { user, old_name }) !void {
+    if (args.len == 0) return fail(c, "usage: zcanon build-check status|stop [dir]\n");
     const is_status = std.mem.eql(u8, args[0], "status");
     const is_stop = std.mem.eql(u8, args[0], "stop");
-    if (!is_status and !is_stop) return daemon.serve(c, try vars.absolute(c, args[0]));
+    if (!is_status and !is_stop) {
+        if (called == .user) return fail(c, "usage: zcanon build-check status|stop [dir]\n");
+        return daemon.serve(c, try vars.absolute(c, args[0]));
+    }
 
     const dir = try vars.absolute(c, if (args.len > 1) args[1] else ".");
     const probe = try std.Io.Dir.path.join(c.gpa, &.{ dir, "x.zig" });
@@ -880,18 +886,18 @@ fn runDaemon(c: vars.Ctx, args: []const []const u8) !void {
     var buf: [4096]u8 = undefined;
     var w = stdout(c, &buf);
     if (daemon.unusable(c, root)) |why| {
-        try w.interface.print("{s}: no daemon can run: {s}\n", .{ root, why });
+        try w.interface.print("{s}: no build check can run: {s}\n", .{ root, why });
         return w.interface.flush();
     }
     const reply = daemon.request(c, root, if (is_stop) .stop else .status, null) orelse {
-        try w.interface.print("{s}: no daemon running\n", .{root});
+        try w.interface.print("{s}: build check not running\n", .{root});
         return w.interface.flush();
     };
     if (is_stop) {
-        try w.interface.print("{s}: daemon stopped\n", .{root});
+        try w.interface.print("{s}: build check stopped\n", .{root});
         return w.interface.flush();
     }
-    try w.interface.print("{s}: daemon running; zig {s}; map {s}; compiler {t}", .{
+    try w.interface.print("{s}: build check running; zig {s}; map {s}; compiler {t}", .{
         root, reply.zig_version, if (reply.rows != null) "loaded" else reply.map_missing, reply.sem,
     });
     if (reply.detail.len > 0) try w.interface.print(" ({s})", .{reply.detail});
