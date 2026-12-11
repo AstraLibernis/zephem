@@ -359,13 +359,47 @@ pub fn deprecationOf(doc: []const u8) ?[]const u8 {
     return if (name.len == 0) null else name;
 }
 
+/// What a row's kind means for a path that continues past it with a further `.name`.
+/// What a row's kind means for a path that continues past it with a further `.name`.
+pub const KindClass = enum {
+    /// Its members are rows under its own path: a missing one does not exist.
+    container,
+    /// A value: the rest of the path is member access through its type, which needs type
+    /// inference the map cannot give us.
+    value,
+    /// Another name for a namespace or module (`std.zon.Serializer`): its members are rows
+    /// under the path it points to, not under its own, so nothing can be said from here.
+    reference,
+    /// Nothing follows it with a `.name`: a builtin, or a compiler-resolved leaf.
+    leaf,
+};
+
+/// Every kind zephem's table uses, each with a decision. Null for a kind zcanon has not
+/// decided on: `zcanon doctor` reads the real table and fails on one, so a kind zephem adds
+/// is noticed instead of silently counting as a value (Z10).
+pub fn kindClass(kind: []const u8) ?KindClass {
+    const table = [_]struct { []const u8, KindClass }{
+        .{ "ns", .container },    .{ "struct", .container }, .{ "enum", .container },
+        .{ "union", .container }, .{ "opaque", .container }, .{ "const", .value },
+        .{ "alias", .value },     .{ "tag", .value },        .{ "field", .value },
+        .{ "fn", .value },        .{ "nsref", .reference },  .{ "modref", .reference },
+        .{ "resolved", .leaf },   .{ "builtin", .leaf },
+    };
+    for (table) |row| if (std.mem.eql(u8, kind, row[0])) return row[1];
+    return null;
+}
+
+/// The first kind in `m` that `kindClass` has no decision for, or null when all are decided.
+/// `zcanon doctor` reports it.
+pub fn undecidedKind(m: Map) ?[]const u8 {
+    var it = m.index.valueIterator();
+    while (it.next()) |e| if (kindClass(e.kind) == null) return e.kind;
+    return null;
+}
+
 /// Kinds that can legitimately have members addressed by a further `.name`.
-/// Everything else (`const`, `alias`, `tag`, `field`, `fn`) denotes a VALUE, and following a
-/// dotted path through a value needs type inference the map cannot give us.
 pub fn isContainerKind(kind: []const u8) bool {
-    const containers = [_][]const u8{ "ns", "struct", "enum", "union", "opaque" };
-    for (containers) |c| if (std.mem.eql(u8, kind, c)) return true;
-    return false;
+    return kindClass(kind) == .container;
 }
 
 /// Walk back to the longest proper prefix of `path` that IS in the map, and return its kind.

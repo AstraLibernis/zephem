@@ -154,3 +154,31 @@ test "an absent path resolves to null — the basis for R013" {
     try testing.expect(m.get("std.mem.copy") == null);
     try testing.expect(m.get("std.mem.copyForwards2") == null);
 }
+
+// ---- kinds (Z10) -----------------------------------------------------------
+
+test "Z10: every kind in zephem's table has a decision, and an unknown one is named" {
+    // The 14 kinds of the table baked from std 0.17.1 on 2026-12-11.
+    const kinds = [_][]const u8{
+        "tag",  "field", "const",  "fn",    "alias", "struct",  "resolved",
+        "enum", "ns",    "modref", "nsref", "union", "builtin", "opaque",
+    };
+    for (kinds) |k| try testing.expect(zephem.kindClass(k) != null);
+    try testing.expectEqual(@as(?zephem.KindClass, null), zephem.kindClass("a_kind_zephem_adds_later"));
+
+    // Only these have their members as rows under their own path.
+    for ([_][]const u8{ "ns", "struct", "enum", "union", "opaque" }) |k| try testing.expect(zephem.isContainerKind(k));
+    for ([_][]const u8{ "resolved", "modref", "nsref", "builtin", "fn", "alias" }) |k| try testing.expect(!zephem.isContainerKind(k));
+}
+
+test "Z10: undecidedKind names the first kind of a table zcanon has no decision for" {
+    const gpa = testing.allocator;
+    const header = "path\tdepth\tkind\tname\tn_children\tdetail\tsig\tdoc\trkind\trdetail\tcanon\tftype\tfval\tdelegate\tvis\tmod\n";
+    var known = try zephem.parse(gpa, try gpa.dupe(u8, header ++ "std.mem\t1\tns\tmem\t0\t\t\t\t\t\t\t\t\t\t\tpub\t\n"), null);
+    defer known.deinit();
+    try testing.expectEqual(@as(?[]const u8, null), zephem.undecidedKind(known));
+
+    var odd = try zephem.parse(gpa, try gpa.dupe(u8, header ++ "std.x\t1\tnewkind\tx\t0\t\t\t\t\t\t\t\t\t\t\tpub\t\n"), null);
+    defer odd.deinit();
+    try testing.expectEqualStrings("newkind", zephem.undecidedKind(odd).?);
+}

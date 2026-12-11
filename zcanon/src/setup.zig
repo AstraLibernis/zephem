@@ -192,6 +192,12 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
     };
     defer map.deinit();
     try r.line(.ok, "lookup table loads: {d} std declarations", .{map.count()});
+    if (zephem.undecidedKind(map)) |kind| {
+        try r.line(.fail, "the map has a kind of row zcanon does not know: `{s}`", .{kind});
+        try r.todo("zcanon needs an update (zephem.kindClass); until then a path through such a row is not checked", .{});
+        return true; // reported and counted as a failure, but no reason to leave the hook uninstalled
+    }
+    try r.line(.ok, "every kind of row in the map is one zcanon knows", .{});
     return true;
 }
 
