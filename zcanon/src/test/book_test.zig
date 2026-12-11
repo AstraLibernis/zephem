@@ -467,3 +467,69 @@ test "Z17: fields takes the first N tab-separated fields, or nothing when there 
     try testing.expectEqual(@as(?[3][]const u8, null), book.fields(3, "a\tb"));
     try testing.expectEqual(@as(?[3][]const u8, null), book.fields(3, ""));
 }
+
+// ---- Z11: the open log knows whether writing it would change the file -----------------
+
+const z11_row_a = "2026-12-01 10:00:00\t2026-12-02 10:00:00\t3\t0.17.1\t/p/a.zig\tR004\twarn\t5\t22\tcatch unreachable\treturn g() catch unreachable;";
+const z11_row_b = "2026-12-01 10:00:00\t2026-12-01 10:00:00\t1\t0.17.1\t/p/b.zig\tR007\tinfo\t9\t3\tcast\tconst x: u8 = @intCast(y);";
+const z11_text = book.header ++ "\n" ++ z11_row_a ++ "\n" ++ z11_row_b ++ "\n";
+
+fn z11Write(b: *const book.Book) ![]u8 {
+    var w: std.Io.Writer.Allocating = .init(testing.allocator);
+    defer w.deinit();
+    try b.write(&w.writer);
+    return testing.allocator.dupe(u8, w.written());
+}
+
+test "Z11: a log read and left alone is as read, and writing it gives the same bytes" {
+    var b: book.Book = .init(testing.allocator);
+    defer b.deinit();
+    try b.parseLazy(z11_text);
+    try testing.expect(b.as_read);
+    // Scanning a file whose findings are all elsewhere unpacks nothing and removes nothing.
+    try b.expand(.{ .file = "/p/clean.zig" });
+    b.prune(.{ .file = "/p/clean.zig" }, &.{}, &.{ book.GROUP_CORE, book.GROUP_MAP });
+    try b.upsert(&.{}, null);
+    try testing.expect(b.as_read);
+    const out = try z11Write(&b);
+    defer testing.allocator.free(out);
+    try testing.expectEqualStrings(z11_text, out);
+}
+
+test "Z11: a finding seen again, a new one, or one that is gone means the log must be written" {
+    const seen_again: book.Record = .{ .first_ts = "2026-12-03 10:00:00", .last_ts = "2026-12-03 10:00:00", .hits = 1, .zig_version = "0.17.1", .file = "/p/a.zig", .rule = "R004", .severity = "warn", .line = 5, .col = 22, .message = "catch unreachable", .snippet = "return g() catch unreachable;" };
+    {
+        var b: book.Book = .init(testing.allocator);
+        defer b.deinit();
+        try b.parseLazy(z11_text);
+        try b.expand(.{ .file = "/p/a.zig" });
+        try b.upsert(&.{seen_again}, null); // its count and last-seen time move
+        try testing.expect(!b.as_read);
+    }
+    {
+        var b: book.Book = .init(testing.allocator);
+        defer b.deinit();
+        try b.parseLazy(z11_text);
+        try b.expand(.{ .file = "/p/a.zig" });
+        b.prune(.{ .file = "/p/a.zig" }, &.{}, &.{ book.GROUP_CORE, book.GROUP_MAP }); // fixed: the row goes
+        try testing.expect(!b.as_read);
+        try testing.expectEqual(@as(usize, 1), b.recs.items.len);
+    }
+}
+
+test "Z11: a file that writing would tidy up is not as read" {
+    const cases = [_][]const u8{
+        "", // absent or empty: the header must be written
+        z11_row_a ++ "\n", // no header
+        book.header ++ "\n" ++ z11_row_a, // no final newline
+        book.header ++ "\n" ++ z11_row_a ++ "\n\n" ++ z11_row_b ++ "\n", // a blank line
+        book.header ++ "\n" ++ "not a row\n" ++ z11_row_b ++ "\n", // a malformed row is dropped
+        book.header ++ "\n" ++ z11_row_a ++ "\t2026-12-04 10:00:00\n", // an interim 12-column row
+    };
+    for (cases) |text| {
+        var b: book.Book = .init(testing.allocator);
+        defer b.deinit();
+        try b.parseLazy(text);
+        try testing.expect(!b.as_read);
+    }
+}

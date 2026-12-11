@@ -354,6 +354,8 @@ const Run = struct {
     /// Held from `load` to `finish` (see `lockLedger`); null before, after, and where the
     /// filesystem has no locks.
     ledger_lock: ?std.Io.File = null,
+    /// The history as read, so `save` can tell whether this run changed it.
+    loaded: Loaded = .{},
     /// This run's timestamp, "" if the clock is unusable.
     now: []const u8 = "",
     /// Syntax findings by file, so a compiler error that repeats one is not shown twice.
@@ -593,16 +595,23 @@ const Run = struct {
         }
     }
 
-    /// Write the open set, the history, and the bug report.
+    /// Write the open set, the history, and the bug report: each only when this run changed
+    /// it. An edit to a file with no findings changes neither log, and the bug report and the
+    /// skill's mistake list are derived from the history alone (Z11). The open set says so
+    /// itself (`as_read`), because comparing its text costs more than the write it would save;
+    /// the history is small and is compared.
     fn save(r: *Run, open: *const book.Book, history: *const book.History) !void {
-        try writeBook(r.c, open, try openPath(r.c));
+        if (!open.as_read) try writeBook(r.c, open, try openPath(r.c));
         if (r.seen_added.items.len > 0) {
             var w: std.Io.Writer.Allocating = .init(r.c.gpa);
             var it = r.seen.keyIterator();
             while (it.next()) |k| try w.writer.print("{s}\n", .{k.*});
             try vars.writeFileAtomic(r.c, try vars.sidePath(r.c, "seen.txt"), w.written());
         }
-        try writeHistory(r.c, history);
+        var hw: std.Io.Writer.Allocating = .init(r.c.gpa);
+        try history.write(&hw.writer);
+        if (std.mem.eql(u8, hw.written(), r.loaded.history)) return;
+        try vars.writeFileAtomic(r.c, try vars.bookPath(r.c), hw.written());
         try updateBugs(r.c, history.entries.items, r.now);
         setup.refreshSkillList(r.c, history.entries.items);
     }
@@ -612,7 +621,7 @@ const Run = struct {
         r.ledger_lock = try lockLedger(r.c);
         r.ledger = .init(r.c.gpa);
         r.history = .init(r.c.gpa);
-        try loadLedger(r.c, &r.ledger.?, &r.history.?, .lazy);
+        r.loaded = try loadLedger(r.c, &r.ledger.?, &r.history.?, .lazy);
         const text = std.Io.Dir.cwd().readFileAlloc(r.c.io, try vars.sidePath(r.c, "seen.txt"), r.c.gpa, .unlimited) catch "";
         var lines = std.mem.splitScalar(u8, text, '\n');
         while (lines.next()) |l| if (l.len > 0) try r.seen.put(r.c.gpa, l, {});
@@ -940,10 +949,14 @@ fn runView(c: vars.Ctx, args: []const []const u8) !void {
 
 // ---- the book -------------------------------------------------------------
 
+/// The history as `loadLedger` read it, so the hook can tell whether its run changed it. Empty
+/// for an absent file and after a migration, so that whatever is written next differs from it.
+const Loaded = struct { history: []const u8 = "" };
+
 /// Load the open set and the history. A book in the old per-finding format (before the
 /// history existed) is migrated: it becomes the open set, and each of its rows counts as one
 /// occurrence in the history. Rows an interim build had marked fixed go to the history only.
-fn loadLedger(c: vars.Ctx, open: *book.Book, history: *book.History, how: enum { full, lazy }) !void {
+fn loadLedger(c: vars.Ctx, open: *book.Book, history: *book.History, how: enum { full, lazy }) !Loaded {
     const text = std.Io.Dir.cwd().readFileAlloc(c.io, try vars.bookPath(c), c.gpa, .unlimited) catch "";
     if (book.isOpenFormat(text)) {
         var old: book.Book = .init(c.gpa);
@@ -952,19 +965,19 @@ fn loadLedger(c: vars.Ctx, open: *book.Book, history: *book.History, how: enum {
             try history.bump(rec, rec.first_ts);
             if (rec.fixed_ts.len == 0) try open.recs.append(c.gpa, rec);
         }
-        return;
+        return .{};
     }
     try history.parse(text);
-    if (std.Io.Dir.cwd().readFileAlloc(c.io, try openPath(c), c.gpa, .unlimited)) |open_text| {
-        try if (how == .lazy) open.parseLazy(open_text) else open.parse(open_text);
-    } else |_| {}
+    const open_text = std.Io.Dir.cwd().readFileAlloc(c.io, try openPath(c), c.gpa, .unlimited) catch "";
+    try if (how == .lazy) open.parseLazy(open_text) else open.parse(open_text);
+    return .{ .history = text };
 }
 
 fn runBook(c: vars.Ctx, args: []const []const u8) !void {
     if (args.len > 0 and std.mem.eql(u8, args[0], "publish")) return runPublish(c, args[1..]);
     var open: book.Book = .init(c.gpa);
     var history: book.History = .init(c.gpa);
-    try loadLedger(c, &open, &history, .full);
+    _ = try loadLedger(c, &open, &history, .full);
     const mode = report.Mode.parse(args) catch return fail(c, "unknown report; try: book | book rules | book recent [N] | book open | book R0NN\n");
 
     var buf: [1 << 16]u8 = undefined;
@@ -1003,7 +1016,7 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
             return fail(c, "no repo to publish into: zcanon book publish on <repo>\n");
         var open: book.Book = .init(c.gpa);
         var history: book.History = .init(c.gpa);
-        try loadLedger(c, &open, &history, .full);
+        _ = try loadLedger(c, &open, &history, .full);
         const outcome = publish.run(c, repo, history.entries.items);
         var sbuf: [20]u8 = undefined;
         const when = book.stamp(&sbuf, book.nowSeconds(c.io)) catch "?";
@@ -1027,7 +1040,7 @@ fn runPrune(c: vars.Ctx) !void {
     defer if (lock) |f| f.close(c.io);
     var open: book.Book = .init(c.gpa);
     var history: book.History = .init(c.gpa);
-    try loadLedger(c, &open, &history, .full);
+    _ = try loadLedger(c, &open, &history, .full);
     const before = open.recs.items.len;
 
     // Only the open set: a file that is gone has no findings in it any more. The history is

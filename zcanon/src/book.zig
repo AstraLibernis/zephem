@@ -216,6 +216,11 @@ pub const Book = struct {
     gpa: std.mem.Allocator,
     arena: std.heap.ArenaAllocator,
     recs: std.ArrayList(Record),
+    /// True while `write` would give back, byte for byte, the text this book was parsed from:
+    /// the text was in the form `write` produces and nothing has been added, changed or
+    /// removed since. The hook skips the write then (Z11). Code that edits `recs` directly
+    /// must clear it.
+    as_read: bool = false,
 
     pub fn init(gpa: std.mem.Allocator) Book {
         return .{ .gpa = gpa, .arena = .init(gpa), .recs = .empty };
@@ -241,15 +246,27 @@ pub const Book = struct {
 
     fn parseMode(b: *Book, text: []const u8, lazy: bool) !void {
         const a = b.arena.allocator();
+        // As read only if this is the first text parsed and it is in `write`'s own form: the
+        // header, then one well-formed 11-column row per line, each line ended by a newline.
+        var canonical = b.recs.items.len == 0 and std.mem.startsWith(u8, text, header ++ "\n") and text[text.len - 1] == '\n';
+        defer b.as_read = canonical;
         var lines = std.mem.splitScalar(u8, text, '\n');
         var first = true;
         while (lines.next()) |line| {
-            if (line.len == 0) continue;
+            if (line.len == 0) {
+                // The text after the final newline is the one empty piece a canonical file has.
+                if (lines.peek() != null) canonical = false;
+                continue;
+            }
             if (first) {
                 first = false;
                 if (std.mem.startsWith(u8, line, "first_ts\t")) continue;
             }
-            const row = splitRow(line) orelse continue;
+            const row = splitRow(line) orelse {
+                canonical = false;
+                continue;
+            };
+            if (row.n != n_cols) canonical = false;
             // An interim 12-column row is always unpacked: it is rewritten, dropping `fixed_ts`.
             try b.recs.append(b.gpa, if (lazy and row.n == n_cols) .{
                 .first_ts = "",
@@ -313,6 +330,7 @@ pub const Book = struct {
     pub fn upsert(b: *Book, fresh: []const Record, new: ?*std.ArrayList(Record)) !void {
         const a = b.arena.allocator();
         for (fresh) |nr| {
+            b.as_read = false; // a finding seen again moves its count and time; a new one adds a row
             const existing = for (b.recs.items) |*old| {
                 if (old.lazy) {
                     if (!std.mem.eql(u8, old.file, nr.file)) continue;
@@ -386,6 +404,7 @@ pub const Book = struct {
             if (still_present) {
                 i += 1;
             } else {
+                b.as_read = false;
                 _ = b.recs.orderedRemove(i);
             }
         }
