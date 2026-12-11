@@ -148,7 +148,7 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
     if (!already) {
         const rec = try vars.zephemRecordPath(c);
         if (mode == .setup) {
-            try writeFileMkdir(c, rec, home.path);
+            try vars.writeFileAtomic(c, rec, home.path);
             try r.line(.fixed, "recorded that location in {s}; ZEPHEM_HOME is no longer needed", .{rec});
         } else {
             try r.line(.info, "location not recorded yet; `zcanon setup` will record it", .{});
@@ -325,13 +325,13 @@ fn liveTest(c: vars.Ctx, r: *Report, sp: []const u8, mode: Mode) !void {
     const dir = try std.Io.Dir.path.join(c.gpa, &.{ cfg, "probe" });
     defer std.Io.Dir.cwd().deleteTree(c.io, dir) catch {}; // zsnag:ok — best-effort probe cleanup
     const probe = try std.Io.Dir.path.join(c.gpa, &.{ dir, "probe.zig" });
-    try writeFileMkdir(c, probe, PROBE_SRC);
+    try vars.writeFileAtomic(c, probe, PROBE_SRC);
 
     const payload = try c.gpa.print("{{\"hook_event_name\":\"PostToolUse\",\"tool_name\":\"Write\",\"tool_input\":{{\"file_path\":{f}}}}}", .{std.json.fmt(probe, .{})});
     const in_path = try std.Io.Dir.path.join(c.gpa, &.{ dir, "payload.json" });
     const out_path = try std.Io.Dir.path.join(c.gpa, &.{ dir, "out.json" });
     const err_path = try std.Io.Dir.path.join(c.gpa, &.{ dir, "err.txt" });
-    try writeFileMkdir(c, in_path, payload);
+    try vars.writeFileAtomic(c, in_path, payload);
 
     var env = try c.env.clone(c.gpa);
     try env.put("ZCANON_BOOK", try std.Io.Dir.path.join(c.gpa, &.{ dir, "book.tsv" }));
@@ -425,7 +425,7 @@ fn skill(c: vars.Ctx, r: *Report, mode: Mode) !void {
         try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = bak, .data = old });
         try r.line(.fixed, "skill updated ({s}); the previous one is saved as SKILL.md.bak", .{dst});
     } else {
-        try writeFileMkdir(c, dst, src);
+        try vars.writeFileAtomic(c, dst, src);
         try r.line(.fixed, "skill installed ({s})", .{dst});
         return;
     }
@@ -487,11 +487,6 @@ fn shellWord(gpa: std.mem.Allocator, path: []const u8) ![]const u8 {
 }
 
 // ---- helpers --------------------------------------------------------------
-
-fn writeFileMkdir(c: vars.Ctx, path: []const u8, data: []const u8) !void {
-    if (std.Io.Dir.path.dirname(path)) |d| try std.Io.Dir.cwd().createDirPath(c.io, d);
-    try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = path, .data = data });
-}
 
 /// Run a build step in `cwd`, reporting failure with the tail of its output.
 fn runIn(c: vars.Ctx, r: *Report, cwd: []const u8, argv: []const []const u8) !bool {

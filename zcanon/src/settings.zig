@@ -210,23 +210,16 @@ pub fn render(gpa: std.mem.Allocator, root: Value) ![]u8 {
     return std.json.Stringify.valueAlloc(gpa, root, .{ .whitespace = .indent_2 });
 }
 
-/// Write via a sibling temp file + rename, so an interrupted write cannot leave the user
-/// with a truncated settings.json. The `.bak` copy is taken first, as the Nushell version did.
+/// Write through `vars.writeFileAtomic` (a sibling temp file, then a rename), so an
+/// interrupted write cannot leave the user with a truncated settings.json, and a directory
+/// that cannot be made is an error, not an "installed" with nothing on disk. The `.bak` copy
+/// is taken first, as the Nushell version did.
 pub fn save(c: vars.Ctx, path: []const u8, text: []const u8) !void {
-    const dir = std.Io.Dir.path.dirname(path) orelse ".";
-    // Fail loudly: if the directory can't be made, the write below cannot succeed either,
-    // and a swallowed error here is how you end up "installed" with nothing on disk.
-    try std.Io.Dir.cwd().createDirPath(c.io, dir);
-
     if (std.Io.Dir.cwd().readFileAlloc(c.io, path, c.gpa, .unlimited)) |old| {
         defer c.gpa.free(old);
         const bak = try c.gpa.print("{s}.bak", .{path});
         defer c.gpa.free(bak);
         try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = bak, .data = old });
     } else |_| {}
-
-    const tmp = try c.gpa.print("{s}.zcanon-tmp", .{path});
-    defer c.gpa.free(tmp);
-    try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = tmp, .data = text });
-    try std.Io.Dir.cwd().rename(tmp, std.Io.Dir.cwd(), path, c.io);
+    try vars.writeFileAtomic(c, path, text);
 }
