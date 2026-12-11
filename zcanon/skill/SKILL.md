@@ -152,19 +152,19 @@ go stale the way a hardcoded "use X instead" does:
   namespace). A method called on a value (`list.getLast()`) is not resolved, so not checked.
 - **R012** — the argument count disagrees with the map's signature, which is printed with the
   finding so you can see the real parameter list.
-- **R013** — a fully-qualified `std.*` path with no map entry: it may not exist (a removed
-  API like `std.fs.cwd` or `std.io.getStdOut`, or an invented one). On by default, at
-  advisory severity because the resolver is deliberately conservative. Treat it as "look this
-  up in the map before trusting it".
+- **R013** — a fully-qualified `std.*` path with no map entry, under a namespace or type
+  that is in the map: it does not exist in this Zig (a removed API like `std.fs.cwd` or
+  `std.io.getStdOut`, or an invented one). On by default, as a warning, so the short view
+  names the path. A path that continues through a *value* is not followed, so not reported.
 
 They run whenever zephem's lookup table is present. If it is missing, the hook and `check` say
 so in their output (zsnag on stderr) and the other eleven rules still run — they never silently
 drop them. zsnag's `--no-map` disables all three; `--no-check-existence` disables R013 alone.
 
-Two limits worth knowing, so you read the output correctly: the resolver stops at the first
+One limit worth knowing, so you read the output correctly: the resolver stops at the first
 call, so `std.Io.Dir.cwd().readFileAlloc(…)` is checked as `std.Io.Dir.cwd` only (a method on
-a *value* has an implicit first parameter that cannot be compared); and R013 can misfire on
-enum-tag-then-method paths like `std.Io.Clock.real.now`. Both are in `PLAN.md`'s ledger.
+a *value* has an implicit first parameter that cannot be compared), and at the first value, so
+`std.Io.Clock.real.now` is checked as far as `std.Io.Clock.real`.
 
 Two suppressions, when a rule is genuinely wrong about your code: `zsnag:ok` anywhere on the
 finding's own line (not the line above), or `zsnag:allow R0NN` anywhere in the file to silence

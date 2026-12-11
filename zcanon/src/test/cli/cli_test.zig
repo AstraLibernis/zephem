@@ -690,17 +690,32 @@ const unknown_std_src =
     \\
 ;
 
-test "cli: R013 fires by default in zcanon check, as an advisory" {
+test "cli: R013 fires by default in zcanon check with its full message under --full" {
     var s = try box("r013-check");
     defer s.deinit();
     const env = try setupEnv(&s);
     const f = try s.write("unknown.zig", unknown_std_src);
 
     const r = try s.zcanonEnv(&.{ "check", "--full", f }, &env);
-    try testing.expectEqual(@as(u8, 0), r.code); // advisory, never blocking
+    try testing.expectEqual(@as(u8, 0), r.code); // never blocking
     try testing.expect(r.outContains("[R013] "));
     try testing.expect(r.outContains("`std.fs.cwd` is not in the zephem map"));
     try testing.expect(r.outContains("`std.totally.fake.thing` is not in the zephem map"));
+}
+
+test "cli: Z3: an absent std path is a warning, named in the short view" {
+    var s = try box("r013-short");
+    defer s.deinit();
+    const env = try setupEnv(&s);
+    const f = try s.write("unknown.zig", unknown_std_src);
+
+    const r = try s.zcanonEnv(&.{ "check", f }, &env);
+    try testing.expectEqual(@as(u8, 0), r.code); // a warning, never blocking
+    try testing.expect(r.outContains("`std.fs.cwd` is not in the zephem map"));
+    try testing.expect(r.outContains("`std.totally.fake.thing` is not in the zephem map"));
+
+    const z = try s.zsnagEnv(&.{f}, &env);
+    try testing.expect(z.outContains("[R013 warn]"));
 }
 
 test "cli: zsnag runs R013 by default; --no-check-existence skips only R013" {

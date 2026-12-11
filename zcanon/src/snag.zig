@@ -156,7 +156,7 @@ pub const rules = std.enums.directEnumArray(Id, Rule, 0, .{
     .r013_unknown_std = .{
         .group = .map,
         .code = "R013",
-        .sev = .info,
+        .sev = .warn,
         .msg = "this std path is not in the zephem map — cannot verify it exists.",
         .premise = "a fully-qualified std.* path with no entry in the map",
     },
