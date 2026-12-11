@@ -23,6 +23,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 const vars = @import("vars.zig");
+const zigver = @import("zigver.zig");
 const stdio = @import("stdio.zig");
 const settings = @import("settings.zig");
 const zephem = @import("zephem.zig");
@@ -118,7 +119,7 @@ pub fn run(c: vars.Ctx, mode: Mode, args: []const []const u8) !void {
 fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
     try r.phase("1. zephem, the std map zcanon checks against");
 
-    const zv = zigVersion(c) orelse {
+    const zv = zigver.get(c) orelse {
         try r.line(.fail, "`zig` is not on PATH", .{});
         try r.todo("install Zig {s} and put it on PATH", .{builtin.zig_version_string});
         return false;
@@ -490,16 +491,6 @@ fn shellWord(gpa: std.mem.Allocator, path: []const u8) ![]const u8 {
 fn writeFileMkdir(c: vars.Ctx, path: []const u8, data: []const u8) !void {
     if (std.Io.Dir.path.dirname(path)) |d| try std.Io.Dir.cwd().createDirPath(c.io, d);
     try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = path, .data = data });
-}
-
-fn zigVersion(c: vars.Ctx) ?[]const u8 {
-    const res = std.process.run(c.gpa, c.io, .{ .argv = &.{ "zig", "version" } }) catch return null;
-    switch (res.term) {
-        .exited => |code| if (code != 0) return null,
-        else => return null,
-    }
-    const v = std.mem.trim(u8, res.stdout, " \t\r\n");
-    return if (v.len == 0) null else v;
 }
 
 /// Run a build step in `cwd`, reporting failure with the tail of its output.

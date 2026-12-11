@@ -980,3 +980,24 @@ test "cli: Z9: no function signature in zephem's table carries inline doc prose"
     }
     try testing.expect(functions > 1000);
 }
+
+// Z17: `zig version` was asked four ways (the hook's cache, and a fresh spawn each in zsnag,
+// setup and the daemon). All go through zigver now, so zsnag fills and reuses the cache too.
+test "cli: Z17: zsnag takes the Zig version from the shared cache and fills it" {
+    var s = try box("zigver-shared");
+    defer s.deinit();
+    const env = try setupEnv(&s);
+    const f = try s.write("a.zig", "const std = @import(\"std\");\n");
+    try testing.expect(!s.exists("config/zig-version"));
+
+    _ = try s.zsnagEnv(&.{f}, &env);
+    try testing.expect(s.exists("config/zig-version"));
+
+    // A cached answer is believed: plant another version under the same key and the stale-map
+    // warning quotes it, which a fresh `zig version` never would.
+    const line = try std.Io.Dir.cwd().readFileAlloc(s.io, try s.path("config/zig-version"), s.gpa(), .unlimited);
+    const tab = std.mem.findScalarLast(u8, line, '\t').?;
+    _ = try s.write("config/zig-version", try s.gpa().print("{s}\t9.9.9\n", .{line[0..tab]}));
+    const z = try s.zsnagEnv(&.{f}, &env);
+    try testing.expect(z.errContains("but you are on 9.9.9"));
+}

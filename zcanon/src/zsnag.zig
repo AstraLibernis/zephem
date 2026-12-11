@@ -15,6 +15,7 @@ const std = @import("std");
 const snag = @import("snag.zig");
 const zephem = @import("zephem.zig");
 const vars = @import("vars.zig");
+const zigver = @import("zigver.zig");
 const stdio = @import("stdio.zig");
 
 const usage =
@@ -101,7 +102,7 @@ pub fn main(init: std.process.Init) !void {
         for (srcs.items) |f| if (f.src) |src| try snag.mapKeys(gpa, src, &keys);
         if (zephem.load(c, &keys)) |m| {
             map = m;
-            if (try zephem.staleness(c, zigVersion(c))) |warn|
+            if (try zephem.staleness(c, zigver.get(c) orelse "unknown")) |warn|
                 try stderr(io, "zsnag: {s}\n", .{warn});
             stale = try snag.stalePremises(gpa, &map.?);
             for (stale) |id| {
@@ -153,11 +154,6 @@ pub fn main(init: std.process.Init) !void {
     // findings", and conflating them let a failed read be recorded as a successful scan.
     if (bad_read) std.process.exit(3);
     if (snag.anyError(findings.items)) std.process.exit(1);
-}
-
-fn zigVersion(c: vars.Ctx) []const u8 {
-    const r = std.process.run(c.gpa, c.io, .{ .argv = &.{ "zig", "version" } }) catch return "unknown";
-    return std.mem.trim(u8, r.stdout, " \t\r\n");
 }
 
 fn stderr(io: std.Io, comptime fmt: []const u8, args: anytype) !void {

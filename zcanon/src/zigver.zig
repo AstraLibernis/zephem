@@ -135,3 +135,22 @@ pub fn store(c: vars.Ctx, e: Exe, version: []const u8) void {
     defer c.gpa.free(text);
     vars.writeFileAtomic(c, path, text) catch return;
 }
+
+/// The version of the `zig` a spawn would run, for every caller that can wait for it: the
+/// cached answer while the binary is unchanged, else `zig version` is run (on the binary the
+/// key names) and the answer stored. Null when zig cannot be run or prints nothing usable.
+/// The hook overlaps the spawn with loading the map, so it uses `resolve`, `cached` and
+/// `store` itself; everything else calls this.
+pub fn get(c: vars.Ctx) ?[]const u8 {
+    const exe = resolve(c);
+    if (exe) |e| if (cached(c, e)) |v| return v;
+    const res = std.process.run(c.gpa, c.io, .{ .argv = &.{ if (exe) |e| e.path else "zig", "version" } }) catch return null;
+    switch (res.term) {
+        .exited => |code| if (code != 0) return null,
+        else => return null,
+    }
+    const v = std.mem.trim(u8, res.stdout, " \t\r\n");
+    if (!validVersion(v)) return null;
+    if (exe) |e| store(c, e, v);
+    return v;
+}

@@ -26,6 +26,7 @@
 const std = @import("std");
 const builtin = @import("builtin");
 const vars = @import("vars.zig");
+const zigver = @import("zigver.zig");
 const zephem = @import("zephem.zig");
 const semantic = @import("semantic.zig");
 
@@ -684,13 +685,12 @@ pub fn serve(parent: vars.Ctx, root: []const u8) !void {
     var server = try addr.listen(c.io, .{});
     defer server.deinit(c.io);
 
-    const zv = std.process.run(c.gpa, c.io, .{ .argv = &.{ "zig", "version" } }) catch null;
     var d: Daemon = .{
         .c = c,
         .root = root,
         .sock_path = sock_path,
         .exe = try exeStamp(c),
-        .zig_version = if (zv) |r| std.mem.trim(u8, r.stdout, " \t\r\n") else "unknown",
+        .zig_version = zigver.get(c) orelse "unknown",
         .last_request_ns = 0,
     };
     d.last_request_ns = d.now();
