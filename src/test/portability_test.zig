@@ -96,6 +96,13 @@ test "each OS reads its own map: data/std, or data/std-windows" {
     try std.testing.expectEqualStrings(if (windows) "std-windows" else "std", std.Io.Dir.path.basename(data));
     // The docs always describe the Linux map, whichever OS renders them.
     try std.testing.expectEqualStrings("std", std.Io.Dir.path.basename(try @import("zephem").vars.docsDataDir(c)));
+    // G3: and whatever $ZEPHEM_DATA says. The documents are written into the repository, so
+    // they describe the repository's map, never another one the caller is pointing queries at.
+    try env.put("ZEPHEM_DATA", "elsewhere/othermap");
+    try std.testing.expectEqualStrings("othermap", std.Io.Dir.path.basename(try @import("zephem").vars.dataDir(c)));
+    const docs_dir = try @import("zephem").vars.docsDataDir(c);
+    try std.testing.expectEqualStrings("std", std.Io.Dir.path.basename(docs_dir));
+    try std.testing.expect(std.mem.startsWith(u8, docs_dir, "root"));
 }
 
 test "scanField: an unterminated value is absent, not a crash" {

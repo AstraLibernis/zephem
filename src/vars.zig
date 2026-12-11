@@ -62,9 +62,10 @@ pub fn dataDir(c: Ctx) ![]const u8 {
 }
 
 /// The map the generated docs describe: always the Linux one (`data/std`), so the docs read
-/// the same whichever OS regenerates them. `$ZEPHEM_DATA` still wins.
+/// the same whichever OS regenerates them. `$ZEPHEM_DATA` does not apply (G3): the documents
+/// are written into the repository and say they describe `data/std`, so numbers from a map
+/// the caller points queries at would be false there.
 pub fn docsDataDir(c: Ctx) ![]const u8 {
-    if (c.getEnv("ZEPHEM_DATA")) |d| return d;
     return std.Io.Dir.path.join(c.a, &.{ try repoRoot(c), "data", "std" });
 }
 
