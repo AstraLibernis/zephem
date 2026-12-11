@@ -132,10 +132,8 @@ fn perTerm(c: Ctx, buf: []const u8, terms: []const []const u8, raw: []const []co
     try argv.diag(c, "  no single declaration mentions every term; the closest for each term alone:\n", .{});
     for (terms, raw) |t, shown| {
         var best: std.ArrayList(Hit) = .empty;
-        var it = std.mem.splitScalar(u8, buf, '\n');
-        _ = it.next(); // header
+        var it = query.Rows.init(buf, &.{t});
         while (it.next()) |line| {
-            if (line.len == 0) continue;
             const name = field(line, COL_NAME);
             if (!ciContains(name, t)) continue; // name hits only: a doc mention is too weak here
             if (std.mem.eql(u8, field(line, COL_VIS), "priv")) continue;
@@ -216,11 +214,8 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
     var total: usize = 0;
     var npriv: usize = 0;
     var nplat: usize = 0;
-    var it = std.mem.splitScalar(u8, buf, '\n');
-    _ = it.next(); // header
+    var it = query.Rows.init(buf, terms); // the rows that hold every term, in one pass (E4)
     while (it.next()) |line| {
-        if (line.len == 0) continue;
-        if (!allContain(line, terms)) continue;
         total += 1;
         const name = field(line, COL_NAME);
         const p = field(line, COL_PATH);

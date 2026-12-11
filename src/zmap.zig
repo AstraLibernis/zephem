@@ -180,11 +180,10 @@ fn cmdFind(c: Ctx, out: *std.Io.Writer, map: *const Map, terms_raw: []const []co
     var hits: std.ArrayList(Scored) = .empty;
     var npriv: usize = 0;
     var nplat: usize = 0;
-    var it = map.rows();
+    // A row can only match if every term is somewhere in its bytes: `Rows` finds those in one
+    // pass (SIMD), and only they are split.
+    var it = query.Rows.init(map.bytes, terms);
     while (it.next()) |row| {
-        // A row can only match if every term is somewhere in its bytes: test that first
-        // (SIMD), and split just the rows that pass.
-        if (row.len == 0 or !query.allContain(row, terms)) continue;
         const n = parse(row);
         const direct = allIn(terms, &.{ n.path, n.name, n.sig, n.doc });
         const alt: []const u8 = if (direct) "" else n.aka;

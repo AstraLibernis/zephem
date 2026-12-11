@@ -61,11 +61,12 @@ inline fn matchAt(hay: []const u8, pos: usize, needle: []const u8) bool {
     return j == needle.len;
 }
 
-/// Case-insensitive substring (needle pre-lowercased). SIMD first-byte scan: load
-/// 32 bytes, compare to both cases of needle[0] (vpcmpeqb), verify each hit.
-pub fn ciContains(hay: []const u8, needle: []const u8) bool {
-    if (needle.len == 0) return true;
-    if (hay.len < needle.len) return false;
+/// Position of the first case-insensitive occurrence of `needle` (pre-lowercased) in `hay`.
+/// SIMD first-byte scan: load 32 bytes, compare to both cases of needle[0] (vpcmpeqb), verify
+/// each hit.
+pub fn ciFind(hay: []const u8, needle: []const u8) ?usize {
+    if (needle.len == 0) return 0;
+    if (hay.len < needle.len) return null;
     const f = needle[0];
     const fu: u8 = if (f >= 'a' and f <= 'z') f - 32 else f;
     const last = hay.len - needle.len;
@@ -79,14 +80,19 @@ pub fn ciContains(hay: []const u8, needle: []const u8) bool {
         var mask: u32 = ml | mu;
         while (mask != 0) {
             const pos = i + @ctz(mask);
-            if (pos <= last and matchAt(hay, pos, needle)) return true;
+            if (pos <= last and matchAt(hay, pos, needle)) return pos;
             mask &= mask - 1;
         }
     }
     while (i <= last) : (i += 1) {
-        if (lo(hay[i]) == f and matchAt(hay, i, needle)) return true;
+        if (lo(hay[i]) == f and matchAt(hay, i, needle)) return i;
     }
-    return false;
+    return null;
+}
+
+/// Case-insensitive substring (needle pre-lowercased).
+pub fn ciContains(hay: []const u8, needle: []const u8) bool {
+    return ciFind(hay, needle) != null;
 }
 
 /// Case-insensitive whole-name equality (term pre-lowercased), ignoring a builtin's `@`.
@@ -166,5 +172,40 @@ pub const Score = struct {
         if (a.plat != b.plat) return !a.plat;
         if (a.rank != b.rank) return a.rank < b.rank;
         return a.plen < b.plen;
+    }
+};
+
+/// The data rows of a lookup table (its header skipped) that hold every term, in table order.
+/// One pass: the table is searched for the first term, and only a row where it occurs is cut
+/// out and checked for the other terms, so a row without it is never looked at on its own
+/// (E4; the same rows as splitting into rows and calling `allContain` on each, held by
+/// query_test). Terms are pre-lowercased and hold no newline.
+pub const Rows = struct {
+    buf: []const u8,
+    terms: []const []const u8,
+    /// Always the start of a row.
+    pos: usize,
+
+    pub fn init(buf: []const u8, terms: []const []const u8) Rows {
+        const header_end = std.mem.findScalar(u8, buf, '\n') orelse buf.len;
+        return .{ .buf = buf, .terms = terms, .pos = @min(header_end + 1, buf.len) };
+    }
+
+    pub fn next(r: *Rows) ?[]const u8 {
+        while (r.pos < r.buf.len) {
+            const first: []const u8 = if (r.terms.len > 0) r.terms[0] else "";
+            const at = r.pos + (ciFind(r.buf[r.pos..], first) orelse {
+                r.pos = r.buf.len;
+                return null;
+            });
+            const start = if (std.mem.findScalarLast(u8, r.buf[r.pos..at], '\n')) |nl| r.pos + nl + 1 else r.pos;
+            const end = std.mem.findScalarPos(u8, r.buf, at, '\n') orelse r.buf.len;
+            r.pos = @min(end + 1, r.buf.len);
+            const row = r.buf[start..end];
+            if (row.len == 0) continue;
+            if (r.terms.len > 1 and !allContain(row, r.terms[1..])) continue;
+            return row;
+        }
+        return null;
     }
 };

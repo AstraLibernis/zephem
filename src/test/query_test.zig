@@ -53,3 +53,52 @@ test "one order for look and map find: public, portable, rank, then the shorter 
     try testing.expect(S.before(.{ .rank = 0, .priv = false, .plat = false, .plen = 90 }, .{ .rank = 1, .priv = false, .plat = false, .plen = 5 }));
     try testing.expect(S.before(.{ .rank = 1, .priv = false, .plat = false, .plen = 5 }, .{ .rank = 1, .priv = false, .plat = false, .plen = 6 }));
 }
+
+test "Rows gives exactly the rows a per-row search gives, in order" {
+    // E4: one pass over the table for the first term must find what splitting into rows and
+    // searching each row found.
+    const table = "path\tname\n" ++
+        "std.fmt.parseInt\tparseInt\tfn (buf: []const u8) !T\n" ++
+        "\n" ++
+        "std.mem.Allocator\tAllocator\tinterface\n" ++
+        "std.fmt.parseFloat\tparseFloat\tPARSE a float\n" ++
+        "std.x\tintparse\tthe terms in the other order: int then parse\n" ++
+        "std.y\ty\tpar\n" ++
+        "std.tail\ttail\tparse int with no newline at the end";
+    const cases = [_][]const []const u8{ &.{"parse"}, &.{ "parse", "int" }, &.{ "int", "parse" }, &.{"allocator"}, &.{"zzz"}, &.{ "parse", "zzz" }, &.{"e"}, &.{"path"}, &.{"end"} };
+    for (cases) |terms| {
+        var want: std.ArrayList([]const u8) = .empty;
+        defer want.deinit(testing.allocator);
+        var lines = std.mem.splitScalar(u8, table, '\n');
+        _ = lines.next(); // header
+        while (lines.next()) |line| {
+            if (line.len == 0 or !query.allContain(line, terms)) continue;
+            try want.append(testing.allocator, line);
+        }
+        var it = query.Rows.init(table, terms);
+        var n: usize = 0;
+        while (it.next()) |row| : (n += 1) {
+            try testing.expect(n < want.items.len);
+            try testing.expectEqualStrings(want.items[n], row);
+        }
+        try testing.expectEqual(want.items.len, n);
+    }
+    // no terms: every non-empty data row
+    var all = query.Rows.init(table, &.{});
+    var count: usize = 0;
+    while (all.next()) |_| count += 1;
+    try testing.expectEqual(@as(usize, 6), count);
+}
+
+test "ciFind gives the first position, in either case, across the 32-byte blocks" {
+    try testing.expectEqual(@as(?usize, 0), query.ciFind("Parse", "parse"));
+    try testing.expectEqual(@as(?usize, 40), query.ciFind(&(rep(40) ++ "NeEdLe".*), "needle"));
+    try testing.expectEqual(@as(?usize, 30), query.ciFind(&(rep(30) ++ "needle".* ++ rep(10)), "needle")); // spans a block edge
+    try testing.expectEqual(@as(?usize, null), query.ciFind(&rep(70), "needle"));
+    try testing.expectEqual(@as(?usize, null), query.ciFind("nee", "needle"));
+    try testing.expectEqual(@as(?usize, 0), query.ciFind("anything", ""));
+}
+
+fn rep(comptime n: usize) [n]u8 {
+    return @splat('a');
+}
