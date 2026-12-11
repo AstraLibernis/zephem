@@ -102,3 +102,32 @@ test "ciFind gives the first position, in either case, across the 32-byte blocks
 fn rep(comptime n: usize) [n]u8 {
     return @splat('a');
 }
+
+test "ciFind agrees with a byte-by-byte search for every term of 1 to 6 bytes" {
+    // E4: the SIMD compare tests the first and the last byte of the term together.
+    const text = "std.fmt.parseInt\tparseInt\tfn (comptime T: type, buf: []const u8, base: u8) ParseIntError!T\n" ++
+        "std.mem.Allocator.alloc\talloc\tINT int Int iNT tni nit in i n t\n" ++
+        "@intCast\tintCast\t@intCast(int: anytype) anytype — xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx int";
+    var start: usize = 0;
+    while (start < text.len) : (start += 1) {
+        var len: usize = 1;
+        while (len <= 6 and start + len <= text.len) : (len += 1) {
+            var term_buf: [6]u8 = undefined;
+            const term = std.ascii.lowerString(term_buf[0..len], text[start..][0..len]);
+            // every suffix of the text as the haystack moves the term across the 32-byte blocks
+            var from: usize = 0;
+            while (from <= start) : (from += 7) {
+                const hay = text[from..];
+                var want: ?usize = null;
+                var p: usize = 0;
+                while (p + len <= hay.len) : (p += 1) {
+                    if (std.ascii.eqlIgnoreCase(hay[p..][0..len], term)) {
+                        want = p;
+                        break;
+                    }
+                }
+                try testing.expectEqual(want, query.ciFind(hay, term));
+            }
+        }
+    }
+}

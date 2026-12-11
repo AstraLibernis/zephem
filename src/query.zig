@@ -62,25 +62,33 @@ inline fn matchAt(hay: []const u8, pos: usize, needle: []const u8) bool {
 }
 
 /// Position of the first case-insensitive occurrence of `needle` (pre-lowercased) in `hay`.
-/// SIMD first-byte scan: load 32 bytes, compare to both cases of needle[0] (vpcmpeqb), verify
-/// each hit.
+/// SIMD scan: load 32 bytes at the term's first byte and 32 at its last, compare each to both
+/// cases (vpcmpeqb), and verify in full only where both match.
 pub fn ciFind(hay: []const u8, needle: []const u8) ?usize {
     if (needle.len == 0) return 0;
     if (hay.len < needle.len) return null;
+    const k = needle.len - 1; // the last byte: tested in the same compare as the first (E4)
     const f = needle[0];
     const fu: u8 = if (f >= 'a' and f <= 'z') f - 32 else f;
+    const l = needle[k];
+    const lu: u8 = if (l >= 'a' and l <= 'z') l - 32 else l;
     const last = hay.len - needle.len;
     const sl: V = @splat(f);
     const su: V = @splat(fu);
+    const el: V = @splat(l);
+    const eu: V = @splat(lu);
     var i: usize = 0;
-    while (i + 32 <= hay.len) : (i += 32) {
-        const chunk: V = hay[i..][0..32].*;
-        const ml: u32 = @bitCast(chunk == sl);
-        const mu: u32 = @bitCast(chunk == su);
-        var mask: u32 = ml | mu;
+    // A position is a candidate only where the first AND the last byte of the term match: one
+    // byte alone lets a common letter through every few bytes, and each is verified in full.
+    while (i + k + 32 <= hay.len) : (i += 32) {
+        const head: V = hay[i..][0..32].*;
+        const tail: V = hay[i + k ..][0..32].*;
+        const mh: u32 = @as(u32, @bitCast(head == sl)) | @as(u32, @bitCast(head == su));
+        const mt: u32 = @as(u32, @bitCast(tail == el)) | @as(u32, @bitCast(tail == eu));
+        var mask: u32 = mh & mt;
         while (mask != 0) {
             const pos = i + @ctz(mask);
-            if (pos <= last and matchAt(hay, pos, needle)) return pos;
+            if (matchAt(hay, pos, needle)) return pos;
             mask &= mask - 1;
         }
     }
