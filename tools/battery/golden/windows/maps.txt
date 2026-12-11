@@ -2,11 +2,7 @@
 --- stdout
   ✓ README.md
   ✓ PLAN.md
-  ✓ parse/README.md
-  ✓ reflect/README.md
   ✓ data/README.md
-  ✓ data/std/extracted/README.md
-  ✓ data/std/derived/README.md
 docs: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
 === run datasheet --check (exit 0)
@@ -21,14 +17,10 @@ datasheet: ✓ the committed datasheet is what the map produces (74266 commands,
 --- stdout
   ✓ README.md
   ✓ PLAN.md
-  ✓ parse/README.md
-  ✓ reflect/README.md
   ✓ data/README.md
-  ✓ data/std/extracted/README.md
-  ✓ data/std/derived/README.md
 docs: ✓ regenerated the markdown docs from data/std + engine source
 --- stderr
-=== git-status data docs README.md PLAN.md parse/README.md reflect/README.md
+=== git-status data README.md PLAN.md
 === run std --check (exit 0)
 --- stdout
 [check]    proving reproducibility  (zig 0.17.1)

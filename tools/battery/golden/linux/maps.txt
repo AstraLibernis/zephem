@@ -2,11 +2,7 @@
 --- stdout
   ✓ README.md
   ✓ PLAN.md
-  ✓ parse/README.md
-  ✓ reflect/README.md
   ✓ data/README.md
-  ✓ data/std/extracted/README.md
-  ✓ data/std/derived/README.md
 docs: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
 === run datasheet --check (exit 0)
@@ -21,14 +17,10 @@ datasheet: ✓ the committed datasheet is what the map produces (76143 commands,
 --- stdout
   ✓ README.md
   ✓ PLAN.md
-  ✓ parse/README.md
-  ✓ reflect/README.md
   ✓ data/README.md
-  ✓ data/std/extracted/README.md
-  ✓ data/std/derived/README.md
 docs: ✓ regenerated the markdown docs from data/std + engine source
 --- stderr
-=== git-status data docs README.md PLAN.md parse/README.md reflect/README.md
+=== git-status data README.md PLAN.md
 === run std --check (exit 0)
 --- stdout
 [check]    proving reproducibility  (zig 0.17.1)
@@ -84,7 +76,6 @@ VERDICT: ✓ all integrity checks pass
 === hash data/$MAP/PINNED data/$MAP/SHA256SUMS data/$MAP/extracted data/$MAP/derived/index.tsv
 914d1cfc095bca4223f5dd928040bcf17d7a0d0256957facb9bbb43cf0e243f3  data/std/PINNED
 436338e41a6a95235325684e0e7cbe55ef59e426f374274eb1d4b784decf5302  data/std/SHA256SUMS
-999e25216b9c268b20106dd3481f3c69d7227edb304b31131ef2e036e6815981  data/std/extracted/README.md
 4a91edd546916a08fbd3a23e10e50e6c899fc81edd3880031cf3a97e26824897  data/std/extracted/attrs.tsv
 0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std/extracted/builtins.tsv
 d10b217d7ee5cadebaf633a02f8667cfe70e86d76208a0858334b264482babad  data/std/extracted/edges.tsv
