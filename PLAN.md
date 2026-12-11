@@ -163,13 +163,14 @@ Zig said so" contract.
 
 Each new dataset registers with a harness and ships its own backward check.
 
-## Fixes and tuning (on the bench since 2026-12-09)
+## Fixes and tuning (on the bench 2026-12-09 to 2026-12-11)
 
-zephem is on the provenance lab's bench: audited, fixed and tuned under the lab's rules. The plan
-(the rules for every change, the audit, the open findings, the work packages and their order) is
-lab material and lives in the provenance repository, `studies/zephem/fixes-and-tuning-plan.md`
-(github AstraLibernis/provenance; moved there on 2026-12-11). The fixes are commits here, each
-naming the finding IDs it closes. What follows is what describes zephem itself.
+zephem was on the provenance lab's bench: audited, fixed and tuned under the lab's rules. That plan
+(the rules for every change, the audit, the findings, the work packages and their order) is lab
+material and lives in the provenance repository, `studies/zephem/fixes-and-tuning-plan.md`
+(github AstraLibernis/provenance). It was closed on 2026-12-11 with no finding open; what it left
+for later is listed at its top. The fixes are commits here, each naming the finding IDs it
+closes. What follows is what describes zephem itself.
 
 ### What zephem is for, and the datasheet (owner, 2026-12-10)
 
