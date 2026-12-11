@@ -1,5 +1,5 @@
-# The depth sweep on four containers (tools/battery/cases/depth-list.txt), 2 lanes: one skipped
+# The depth sweep on four containers (tools/battery/cases/depth-list.$OS.txt), 2 lanes: one skipped
 # (a value its parent reflects), one resolved, one partial (a decl fails on its own, so the
 # rescue runs), one poison. The [L5] report and the three tables; timings are masked.
-run depth --list tools/battery/cases/depth-list.txt --jobs 2 --out $WORK/depth
+run depth --list tools/battery/cases/depth-list.$OS.txt --jobs 2 --out $WORK/depth
 hash $WORK/depth/extracted/status.tsv $WORK/depth/extracted/resolved.tsv $WORK/depth/extracted/poison.tsv

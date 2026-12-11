@@ -1,0 +1,559 @@
+=== run (exit 2)
+--- stdout
+--- stderr
+zephem <command> [args]
+
+  regen      regenerate the map and every output, in order, with each step's time
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  datasheet  write the map's datasheet: every declaration, one page per module
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+=== run help (exit 0)
+--- stdout
+zephem <command> [args]
+
+  regen      regenerate the map and every output, in order, with each step's time
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  datasheet  write the map's datasheet: every declaration, one page per module
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run -h (exit 0)
+--- stdout
+zephem <command> [args]
+
+  regen      regenerate the map and every output, in order, with each step's time
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  datasheet  write the map's datasheet: every declaration, one page per module
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run --help (exit 0)
+--- stdout
+zephem <command> [args]
+
+  regen      regenerate the map and every output, in order, with each step's time
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  datasheet  write the map's datasheet: every declaration, one page per module
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+--- stderr
+=== run bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unknown command: bogus
+
+zephem <command> [args]
+
+  regen      regenerate the map and every output, in order, with each step's time
+  std        regenerate the core std map (parse + index + verify + manifest)
+  depth      run the L5 reflection sweep (slow)
+  overlays   rebuild the derived overlays
+  datasheet  write the map's datasheet: every declaration, one page per module
+  docs       regenerate the markdown docs from templates/
+  deps       map a project's dependencies so look/map cover them
+  lookup     bake the denormalized lookup table zlook searches
+  look       keyword-search the map (SIMD)
+  map        browse the map: find / show / doc
+  test       run the query smoke battery
+
+  every command takes -h/--help
+=== run std -h (exit 0)
+--- stdout
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+--- stderr
+=== run std --help (exit 0)
+--- stdout
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+--- stderr
+=== run depth -h (exit 0)
+--- stdout
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+--- stderr
+=== run depth --help (exit 0)
+--- stdout
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+--- stderr
+=== run overlays -h (exit 0)
+--- stdout
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon
+--- stderr
+=== run overlays --help (exit 0)
+--- stdout
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon
+--- stderr
+=== run docs -h (exit 0)
+--- stdout
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+--- stderr
+=== run docs --help (exit 0)
+--- stdout
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+--- stderr
+=== run deps -h (exit 0)
+--- stdout
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+--- stderr
+=== run datasheet -h (exit 0)
+--- stdout
+usage: zephem datasheet [--check]
+
+  write this map's datasheet into <map>/datasheet/: the index of every usable
+  command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
+
+  --check    prove the committed datasheet is exactly what the map produces now
+--- stderr
+=== run regen -h (exit 0)
+--- stdout
+usage: zephem regen [--sweep [--jobs N]]
+
+  regenerate the map and every output from this Zig, in order:
+  std, overlays, datasheet, docs, lookup; each step's time is reported.
+  The compiler facts come from the last depth sweep; regen says when it is stale.
+
+  --sweep      run the depth sweep first (minutes)
+  --jobs N     lanes for the sweep (default: every core)
+--- stderr
+=== run deps --help (exit 0)
+--- stdout
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+--- stderr
+=== run lookup -h (exit 0)
+--- stdout
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+--- stderr
+=== run lookup --help (exit 0)
+--- stdout
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+--- stderr
+=== run look -h (exit 0)
+--- stdout
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+--- stderr
+=== run look --help (exit 0)
+--- stdout
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+--- stderr
+=== run map -h (exit 0)
+--- stdout
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+--- stderr
+=== run map --help (exit 0)
+--- stdout
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+--- stderr
+=== run test -h (exit 0)
+--- stdout
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+--- stderr
+=== run test --help (exit 0)
+--- stdout
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+--- stderr
+=== run std --depth (exit 2)
+--- stdout
+--- stderr
+zephem: --depth requires a value
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --depth x (exit 2)
+--- stdout
+--- stderr
+zephem: --depth expects a number, got: x
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run std --check --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem std [--check] [--depth N]
+
+  regenerate the core std map (parse + index + verify + manifest)
+
+  --check      prove the map rebuilds; do not overwrite
+  --depth N    parse depth (default 24)
+=== run depth --only (exit 2)
+--- stdout
+--- stderr
+zephem: --only requires a value
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+=== run depth --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+=== run depth --jobs x (exit 2)
+--- stdout
+--- stderr
+zephem: --jobs expects a number, got: x
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+=== run docs --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem docs [--check]
+
+  regenerate the markdown docs from templates/
+
+  --check      prove they regenerate unchanged; do not overwrite
+=== run test extra (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: extra
+
+usage: zephem test
+
+  run the query smoke battery (asserted std facts)
+
+  NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
+=== run lookup --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem lookup [--force] [--out PATH]
+
+  bake the denormalized lookup table that `zephem look` searches
+
+  --force      bake even if the map's PINNED zig differs from yours
+  --out PATH   write somewhere other than $ZEPHEM_LOOKUP
+=== run overlays --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem overlays [--check] [<name>]
+
+  rebuild the derived overlays; <name> limits it to one
+  names: canon
+=== run deps --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+=== run datasheet --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem datasheet [--check]
+
+  write this map's datasheet into <map>/datasheet/: the index of every usable
+  command (one .tsv per module, builtins.tsv, README.md) and OVERVIEW.md
+
+  --check    prove the committed datasheet is exactly what the map produces now
+=== run regen --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem regen [--sweep [--jobs N]]
+
+  regenerate the map and every output from this Zig, in order:
+  std, overlays, datasheet, docs, lookup; each step's time is reported.
+  The compiler facts come from the last depth sweep; regen says when it is stale.
+
+  --sweep      run the depth sweep first (minutes)
+  --jobs N     lanes for the sweep (default: every core)
+=== run deps a b (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: b
+
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+=== run deps no/such/dir (exit 2)
+--- stdout
+--- stderr
+zephem deps: cannot read no/such/dir/build.zig.zon (FileNotFound) — is no/such/dir a Zig project?
+=== run depth --only --commit (exit 2)
+--- stdout
+--- stderr
+zephem: --only requires a value
+
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
+
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
+
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+=== ZEPHEM_DATA=$WORK/emptymap run std --check (exit 3)
+--- stdout
+[check]    proving reproducibility  (zig 0.17.1, depth 24)
+--- stderr
+zephem std --check: ✗ extracted/nodes.tsv is missing from <work>/emptymap — run `zephem std` first
+=== ZEPHEM_LOOKUP=$WORK/stale/lookup.tsv run look intCast (exit 3)
+--- stdout
+--- stderr
+zephem look: ✗ the lookup table is missing or older than the map, and rebuilding it failed: IsDir
+=== ZEPHEM_LOOKUP=$WORK/stale/lookup.tsv run map doc @intCast (exit 3)
+--- stdout
+--- stderr
+zephem map: ✗ could not run: IsDir — a path it reads or writes is a folder where a file is expected, or the other way round

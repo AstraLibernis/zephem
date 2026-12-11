@@ -9,7 +9,7 @@ git-status data docs README.md PLAN.md parse/README.md reflect/README.md
 run std --check
 run std
 git-status data
-hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
+hash data/$MAP/PINNED data/$MAP/SHA256SUMS data/$MAP/extracted data/$MAP/derived/index.tsv
 # W8: two local packages named `twin` both kept (G5); an unparsable build.zig.zon and build.zig
 # reported as problems, exit 1 (G4); a second run keeps the same directories
 rm data/deps

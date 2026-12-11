@@ -195,7 +195,11 @@ the map says. Every problem it found was written down, not fixed: they are all b
 ### Phase 0 — baseline and instruments (before any fix)
 
 Phase 0 is done: `zig build battery` (the proof batteries) and `zig build bench` (the timings,
-lab book E50 and E51) are the instruments for every change below.
+lab book E50 and E51) are the instruments for every change below. The battery keeps one set of goldens per OS
+(`tools/battery/golden/<os>/`, since 2026-12-11): each OS has its own map, path separators and
+compiler facts. The Linux set was recorded on 2026-12-11; in the Windows set two case-header
+lines were edited by hand for the `$OS`/`$MAP` case variables and are to be confirmed by a
+battery run on Windows.
 
 ### Phase 1 — audit (findings are added here as they are found)
 
@@ -316,7 +320,7 @@ its second whitespace collapser (E1, G16). W6 is done (E62): one handler in `mai
 error names the command and the cause, exit 3), every "could not run" exit is 3, and the exit
 table is written once in `args.zig`: 0 done · 1 a check failed or nothing matched · 2 usage ·
 3 could not run. The
-Linux map (`data/std/`) still holds the old order and catches up on its next Linux run. W6 comes
+Linux map (`data/std/`) caught up on 2026-12-11 (regenerated and swept on Linux). W6 comes
 before W7-W11: with one error handler in place, their fixes return errors
 to it instead of each choosing an exit code. W7 is done (E63): `manifest.install` hashes the
 staged files, deletes the old `SHA256SUMS`, replaces each file whole and writes the manifest
@@ -353,8 +357,9 @@ like the rest, and W9 is done.
 - The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
 - The depth sweep: done for now (2026-12-10, see "Performance" below). Open in the lab: the best
   lane count against memory (H-2026-12-10-4) and the first-launch scan of each new binary
-  (H-2026-12-10-5, needs the owner's approval for any Defender setting). Not yet run on Linux:
-  the next Linux sweep is compared with the committed Linux map before its output is trusted.
+  (H-2026-12-10-5, needs the owner's approval for any Defender setting). Run on Linux on 2026-12-11:
+  `resolved.tsv` came back byte-identical to the committed Linux map; `status.tsv`, `poison.tsv`
+  and the rest changed only by the rows the fixes of 2026-12-09/10 state.
 
 ### Phase 5 — checks, tests and cleanup
 

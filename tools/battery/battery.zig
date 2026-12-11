@@ -11,7 +11,8 @@
 //!     zig build battery -- --update maps   rewrite the golden transcript from this run
 //!
 //! Suites are case files in tools/battery/cases/<suite>.txt; goldens are
-//! tools/battery/golden/<suite>.txt; this run's transcripts are written to
+//! tools/battery/golden/<os>/<suite>.txt (each OS has its own map, paths and compiler facts, so
+//! its own transcripts); this run's transcripts are written to
 //! .zig-cache/battery/<suite>.txt so a mismatch can be read whole (`git diff --no-index`).
 //!
 //! The `maps` suite regenerates the std map and the docs in place (they must come back
@@ -31,8 +32,10 @@
 //!     note TEXT        a heading line in the transcript
 //!
 //! `$FIX` is the work copy of the fixture packages and `$WORK` the work directory (outside the
-//! repository, so a case can run zephem from a directory that is not a Zig project). Arguments
-//! are split on spaces. In the transcript the repository root, the work directory and Zig's lib
+//! repository, so a case can run zephem from a directory that is not a Zig project).
+//! `$OS` is the OS this battery runs on (`linux`, `windows`) and `$MAP` its map directory under
+//! data/ (`std`, `std-windows`). Arguments are split on spaces. In the transcript the repository
+//! root, the work directory and Zig's lib
 //! directory are written as <repo>, <work> and <zig-lib>, so it does not depend on the machine's
 //! paths, and every timing (`123 ms`) as `<n> ms`. Exit codes: 0 every suite matches, 1 a suite differs, 2 usage, 3 the battery could not
 //! run.
@@ -45,6 +48,10 @@ const all_suites = [_][]const u8{ "cli", "query", "maps", "depth" };
 const fast_suites = [_][]const u8{ "cli", "query" };
 
 const here = "tools/battery";
+const os_name = @tagName(@import("builtin").os.tag);
+/// The map directory under data/ that zephem uses on this OS (src/vars.zig `map_name`).
+const map_name = if (@import("builtin").os.tag == .windows) "std-windows" else "std";
+const golden_dir = here ++ "/golden/" ++ os_name;
 
 const usage =
     \\usage: battery [--update] [SUITE...]
@@ -97,8 +104,10 @@ const Ctx = struct {
     }
 
     fn expand(c: *Ctx, s: []const u8) ![]const u8 {
-        const t = try std.mem.replaceOwned(u8, c.a, s, "$FIX", c.fix);
-        return std.mem.replaceOwned(u8, c.a, t, "$WORK", c.work);
+        var t = try std.mem.replaceOwned(u8, c.a, s, "$FIX", c.fix);
+        t = try std.mem.replaceOwned(u8, c.a, t, "$WORK", c.work);
+        t = try std.mem.replaceOwned(u8, c.a, t, "$OS", os_name);
+        return std.mem.replaceOwned(u8, c.a, t, "$MAP", map_name);
     }
 };
 
@@ -166,10 +175,10 @@ pub fn main(init: std.process.Init) !void {
         try runSuite(&c, cases);
 
         const actual_path = try a.print(".zig-cache/battery/{s}.txt", .{suite});
-        const golden_path = try a.print("{s}/golden/{s}.txt", .{ here, suite });
+        const golden_path = try a.print("{s}/{s}.txt", .{ golden_dir, suite });
         cwd.writeFile(io, .{ .sub_path = actual_path, .data = c.out.items }) catch |e| fail(io, "{s}: {t}", .{ actual_path, e });
         if (update) {
-            cwd.createDirPath(io, here ++ "/golden") catch |e| fail(io, "{s}/golden: {t}", .{ here, e });
+            cwd.createDirPath(io, golden_dir) catch |e| fail(io, "{s}: {t}", .{ golden_dir, e });
             cwd.writeFile(io, .{ .sub_path = golden_path, .data = c.out.items }) catch |e| fail(io, "{s}: {t}", .{ golden_path, e });
             say(io, "{s}: golden written ({d} lines)\n", .{ suite, lineCount(c.out.items) });
             continue;

@@ -11,7 +11,7 @@ arch: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
 === run datasheet --check (exit 0)
 --- stdout
-datasheet: ✓ the committed datasheet is what the map produces (74266 commands, 102 files)
+datasheet: ✓ the committed datasheet is what the map produces (76143 commands, 102 files)
 --- stderr
 === run overlays --check (exit 0)
 --- stdout
@@ -39,15 +39,15 @@ arch: ✓ regenerated the markdown docs from data/std + engine source
   derived/index.tsv: intrinsic ✓   reproduces-manifest ✓   on-disk-matches-manifest ✓
 reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snapshot matches it
 --- stderr
-[parse] <zig-lib>\std\std.zig
+[parse] <zig-lib>/std/std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
-[parse] <zig-lib>\std\std.zig
+[parse] <zig-lib>/std/std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 === run std (exit 0)
 --- stdout
-[forward]  scanning <zig-lib>\std\std.zig  (zig 0.17.1, depth 24)
+[forward]  scanning <zig-lib>/std/std.zig  (zig 0.17.1, depth 24)
            rows: 88479   files: 533   private: 9080
 [attrs]    190631 rows — doc 15911 · sig 12832 · value 44745 · example 1938 · paramdoc 96
 [builtins] 128 builtins — 124 documented in langref · 19 with an example
@@ -55,7 +55,7 @@ reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snap
 build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
 depth: ✓ the depth overlay is current (its inputs are unchanged) — no sweep needed
 --- stderr
-[parse] <zig-lib>\std\std.zig
+[parse] <zig-lib>/std/std.zig
   nodes: 88479   edges: 74917   passes: 3 (walks until every home settled)
   scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 connected:  88479 nodes
@@ -81,17 +81,18 @@ builtins:   128 rows
   ✓ every builtin named once, with an arity, its signature a call of itself
 VERDICT: ✓ all integrity checks pass
 === git-status data
-=== hash data/std-windows/PINNED data/std-windows/SHA256SUMS data/std-windows/extracted data/std-windows/derived/index.tsv
-0afd4b5e8e82444a99cd1bfa7068abdfb50368310f142d92698ca4177a21e408  data/std-windows/PINNED
-436338e41a6a95235325684e0e7cbe55ef59e426f374274eb1d4b784decf5302  data/std-windows/SHA256SUMS
-4a91edd546916a08fbd3a23e10e50e6c899fc81edd3880031cf3a97e26824897  data/std-windows/extracted/attrs.tsv
-0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std-windows/extracted/builtins.tsv
-d10b217d7ee5cadebaf633a02f8667cfe70e86d76208a0858334b264482babad  data/std-windows/extracted/edges.tsv
-df2eee4d72404c300d8e8ee1f42e9972434be03050192a3584a74b1e9b05b4c8  data/std-windows/extracted/nodes.tsv
-4cc6623becf29083468860dc7fa30be6560c93db729e16e5bf22d73a3aa3163c  data/std-windows/extracted/poison.tsv
-99b5a7b65022b28d14ffef916862795e36450c92c52c4daef4da361acfc3a512  data/std-windows/extracted/resolved.tsv
-bab69f01d54f5049531931882295ab32ef0775882d74966274f60ee9604e5978  data/std-windows/extracted/status.tsv
-79856ede893252e58490f2283db8e44125a619ab30fe911ab0dcdf15f0dc2029  data/std-windows/derived/index.tsv
+=== hash data/$MAP/PINNED data/$MAP/SHA256SUMS data/$MAP/extracted data/$MAP/derived/index.tsv
+914d1cfc095bca4223f5dd928040bcf17d7a0d0256957facb9bbb43cf0e243f3  data/std/PINNED
+436338e41a6a95235325684e0e7cbe55ef59e426f374274eb1d4b784decf5302  data/std/SHA256SUMS
+999e25216b9c268b20106dd3481f3c69d7227edb304b31131ef2e036e6815981  data/std/extracted/README.md
+4a91edd546916a08fbd3a23e10e50e6c899fc81edd3880031cf3a97e26824897  data/std/extracted/attrs.tsv
+0845848fe628697f617356e8d1aad4534b4bae44875bd1274e4fb270ac2fa6e6  data/std/extracted/builtins.tsv
+d10b217d7ee5cadebaf633a02f8667cfe70e86d76208a0858334b264482babad  data/std/extracted/edges.tsv
+df2eee4d72404c300d8e8ee1f42e9972434be03050192a3584a74b1e9b05b4c8  data/std/extracted/nodes.tsv
+157dc1b4dcf7e9f579bded1e02a54cef2db14c7269686e02f6994ab659e558a5  data/std/extracted/poison.tsv
+4fe0ed14bf373be9324362a323cb99332deca5445df74d264965085a68be0333  data/std/extracted/resolved.tsv
+fc231fc347b83bce3871de63de5ab488aaa545898c88adbed33a591b6f9530b1  data/std/extracted/status.tsv
+79856ede893252e58490f2283db8e44125a619ab30fe911ab0dcdf15f0dc2029  data/std/derived/index.tsv
 === run deps $FIX/proj2 (exit 1)
 --- stdout
   twin → module twin: 2 declarations  ✓ self-check
@@ -101,7 +102,7 @@ bab69f01d54f5049531931882295ab32ef0775882d74966274f60ee9604e5978  data/std-windo
   badbuild: ✗ its build.zig cannot be parsed (BuildScriptUnparsable) — not mapped
   twin: ⚠ a second package with this name (local-twin-05d025b1, beside local-twin-e1932cb6) — both are mapped; their module paths may answer from either
   twin → module twin: 2 declarations  ✓ self-check
-deps: 3 module(s) mapped into .\data\deps — see the problems above
+deps: 3 module(s) mapped into ./data/deps — see the problems above
       `zephem look` / `zephem map` now include them (paths start with the module name).
 --- stderr
 === run deps $FIX/proj2 (exit 1)
@@ -113,7 +114,7 @@ deps: 3 module(s) mapped into .\data\deps — see the problems above
   badbuild: ✗ its build.zig cannot be parsed (BuildScriptUnparsable) — not mapped
   twin: ⚠ a second package with this name (local-twin-05d025b1, beside local-twin-e1932cb6) — both are mapped; their module paths may answer from either
   twin → module twin: 2 declarations  ✓ self-check
-deps: 3 module(s) mapped into .\data\deps — see the problems above
+deps: 3 module(s) mapped into ./data/deps — see the problems above
       `zephem look` / `zephem map` now include them (paths start with the module name).
 --- stderr
 === ls data/deps
@@ -123,15 +124,15 @@ local-twin-e1932cb6/
 === run deps $FIX/badzon (exit 3)
 --- stdout
 --- stderr
-zephem deps: ✗ <work>\fix/badzon\build.zig.zon cannot be parsed (ManifestUnparsable)
+zephem deps: ✗ <work>/fix/badzon/build.zig.zon cannot be parsed (ManifestUnparsable)
 === run deps $FIX/proj (exit 1)
 --- stdout
   alpha → module alpha: 7 declarations  ✓ self-check
   zig-beta: its build.zig exports no module with a literal name and root (b.addModule("name", .{ .root_source_file = b.path("…") }))
   gamma: no build.zig — nothing exported to map
   fetched → module fetched: 3 declarations  ✓ self-check
-  missing: not fetched — run `zig build --fetch` in <work>\fix/proj
-deps: 2 module(s) mapped into .\data\deps — see the problems above
+  missing: not fetched — run `zig build --fetch` in <work>/fix/proj
+deps: 2 module(s) mapped into ./data/deps — see the problems above
       `zephem look` / `zephem map` now include them (paths start with the module name).
 --- stderr
 === run deps $FIX/proj (exit 1)
@@ -140,10 +141,10 @@ deps: 2 module(s) mapped into .\data\deps — see the problems above
   zig-beta: its build.zig exports no module with a literal name and root (b.addModule("name", .{ .root_source_file = b.path("…") }))
   gamma: no build.zig — nothing exported to map
   fetched → module fetched: 3 declarations  ✓ self-check
-  missing: not fetched — run `zig build --fetch` in <work>\fix/proj
+  missing: not fetched — run `zig build --fetch` in <work>/fix/proj
   alpha: replaced the map of an older version (oldalpha)
   fetched: replaced the map of an older version (oldhash999)
-deps: 2 module(s) mapped into .\data\deps — see the problems above
+deps: 2 module(s) mapped into ./data/deps — see the problems above
       `zephem look` / `zephem map` now include them (paths start with the module name).
 --- stderr
 === ls data/deps
@@ -153,7 +154,7 @@ stray/
 === run deps $FIX/alpha (exit 0)
 --- stdout
   gamma: no build.zig — nothing exported to map
-deps: 0 module(s) mapped into .\data\deps
+deps: 0 module(s) mapped into ./data/deps
 --- stderr
 === hash data/deps
 216d9f13e157e64ae31d8996618d0b58ea7643d549cdff75d001e4b8352590d5  data/deps/fakehash123/fetched/SHA256SUMS
@@ -170,7 +171,7 @@ a06b6c35aa3661ee46e7b50043aadc81fabb85aaf0c171d34f048cc1280c79c6  data/deps/loca
 9b667bfcb2223a16fbb42dc7126e3c541876deac35f35560f03bc8d1481292c8  data/deps/local-alpha-fb95d923/alpha/extracted/nodes.tsv
 === run lookup (exit 0)
 --- stdout
-lookup: 89932 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)
+lookup: 91764 rows -> ./data/lookup.tsv (+ examples.tsv, lookup.stamp)
 --- stderr
 === run map doc alpha.add (exit 0)
 --- stdout
@@ -225,10 +226,10 @@ alpha.add  (fn)
 --- stderr
 === run lookup (exit 0)
 --- stdout
-lookup: 89922 rows -> .\data\lookup.tsv (+ examples.tsv, lookup.stamp)
+lookup: 91754 rows -> ./data/lookup.tsv (+ examples.tsv, lookup.stamp)
 --- stderr
 === hash data/lookup.tsv data/examples.tsv
-46c0c62a8ba7399e04b9854ff625f4af99f90bba86ef4b73bc899dc6c9c3d545  data/lookup.tsv
+282b913773908e1abe1bf11819ff35452eae1d26d3d03e00666fd4f377a7f55b  data/lookup.tsv
 d766df46f713850f6c96a884ccd5db19d50aded732008d79494ea94e1838f30e  data/examples.tsv
 === run test (exit 0)
 --- stdout

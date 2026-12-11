@@ -1,4 +1,4 @@
-=== run depth --list tools/battery/cases/depth-list.txt --jobs 2 --out $WORK/depth (exit 0)
+=== run depth --list tools/battery/cases/depth-list.$OS.txt --jobs 2 --out $WORK/depth (exit 0)
 --- stdout
 [L5] reflecting 4 container(s) — batched, kept-running compilers, 2 lanes, 90s timeout per compile
 [L5] resolved: 1 containers + 1 partial, 5 rows   poison: 1 containers + 1 decls   private: 0   skipped: 1 (no expression reaches it, or a value its parent reflects)   attempted: 3 of 4 listed

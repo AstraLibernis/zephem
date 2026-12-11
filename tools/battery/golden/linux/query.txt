@@ -1,0 +1,1721 @@
+=== run look parse int (exit 0)
+--- stdout
+# zlook: parse int  (12 shown of 137 hits · 31 private, tagged [priv] · 29 in std.c/std.os, ranked after the portable API)
+
+  std.fmt.parseInt  (fn)
+      fn parseInt(comptime T: type, buf: []const u8, base: u8) ParseIntError!T
+      → fn (comptime type, []const u8, u8) anytype
+      ⌁ Parses the string `buf` as signed or unsigned representation in the specified base of an integral value of type `T`. Whe…
+  std.fmt.ParseIntError  (const)
+      = error{ /// The result cannot fit in the type specified. Overflow, /// The input was empty or contained an invalid character. InvalidCharacter, }
+      → error{InvalidCharacter,Overflow}
+  std.fmt.parseIntSizeSuffix  (fn)
+      fn parseIntSizeSuffix(buf: []const u8, digit_base: u8) ParseIntError!usize
+      → fn ([]const u8, u8) error{InvalidCharacter,Overflow}!usize
+      ⌁ Parses a number like '2G', '2Gi', or '2GiB'.
+  std.fmt.parseIntWithGenericCharacter  (fn)
+      fn parseIntWithGenericCharacter( comptime Result: type, comptime Character: type, buf: []const Character, base: u8, ) ParseIntError!Result
+      → fn (comptime type, comptime type, anytype, u8) anytype
+      ⌁ Like `parseInt`, but with a generic `Character` type.
+  std.zig.parser_generated_oracle.Parser.parsedigit_int  (fn)
+      fn parsedigit_int(p: *Parser) Error!bool
+  std.zig.parser_generated_oracle.Def.defdigit_int  (tag)
+  std.Io.net.Ip6Address.Unresolved.Parsed.interface_name_oversized  (field)
+      : usize
+      → usize
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point  (field)
+      : i32
+      ⌁ The offset of the decimal point in the significant digits.
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range  (const)
+      = if (MantissaT == u64) 2047 else 32767
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range.[then]  (const)
+      = 2047
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range.[else]  (const)
+      = 32767
+  std.zon  (ns)
+      → zon
+      ⌁ ZON parsing and stringification. ZON ("Zig Object Notation") is a textual file format. Outside of `nan` and `inf` litera…
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look intCast (exit 0)
+--- stdout
+# zlook: intCast  (12 shown of 67 hits · 4 private, tagged [priv] · 9 in std.c/std.os, ranked after the portable API)
+
+  @intCast  (builtin)
+      @intCast(int: anytype) anytype
+      ⌁ Converts an integer to another integer while keeping the same numerical value. The return type is the inferred result ty…
+  @truncate  (builtin)
+      @truncate(integer: anytype) anytype
+      ⌁ This function truncates bits from an integer type, resulting in a smaller or same-sized integer type. The return type is…
+  std.elf.PT.LOOS  (const)
+      = @fromBackingInt(@intCast(0x60000000))
+      → elf.PT
+      ⌁ Start of OS-specific
+  std.elf.PT.HIOS  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.PT
+      ⌁ End of OS-specific
+  std.elf.SHT.LOOS  (const)
+      = @fromBackingInt(@intCast(0x60000000))
+      → elf.SHT
+      ⌁ Start of OS-specific
+  std.elf.SHT.HIOS  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.SHT
+      ⌁ End of OS-specific
+  std.elf.STB.LOOS  (const)
+      = @fromBackingInt(@intCast(10))
+      → elf.STB
+      ⌁ Start of OS-specific
+  std.elf.STB.HIOS  (const)
+      = @fromBackingInt(@intCast(12))
+      → elf.STB
+      ⌁ End of OS-specific
+  std.elf.STT.LOOS  (const)
+      = @fromBackingInt(@intCast(10))
+      → elf.STT
+      ⌁ Start of OS-specific
+  std.elf.STT.HIOS  (const)
+      = @fromBackingInt(@intCast(12))
+      → elf.STT
+      ⌁ End of OS-specific
+  std.elf.PT.LOSUNW  (const)
+      = @fromBackingInt(@intCast(0x6ffffffa))
+      → elf.PT
+  std.elf.PT.HISUNW  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.PT
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look @intCast (exit 0)
+--- stdout
+# zlook: @intCast  (12 shown of 67 hits · 4 private, tagged [priv] · 9 in std.c/std.os, ranked after the portable API)
+
+  @intCast  (builtin)
+      @intCast(int: anytype) anytype
+      ⌁ Converts an integer to another integer while keeping the same numerical value. The return type is the inferred result ty…
+  @truncate  (builtin)
+      @truncate(integer: anytype) anytype
+      ⌁ This function truncates bits from an integer type, resulting in a smaller or same-sized integer type. The return type is…
+  std.elf.PT.LOOS  (const)
+      = @fromBackingInt(@intCast(0x60000000))
+      → elf.PT
+      ⌁ Start of OS-specific
+  std.elf.PT.HIOS  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.PT
+      ⌁ End of OS-specific
+  std.elf.SHT.LOOS  (const)
+      = @fromBackingInt(@intCast(0x60000000))
+      → elf.SHT
+      ⌁ Start of OS-specific
+  std.elf.SHT.HIOS  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.SHT
+      ⌁ End of OS-specific
+  std.elf.STB.LOOS  (const)
+      = @fromBackingInt(@intCast(10))
+      → elf.STB
+      ⌁ Start of OS-specific
+  std.elf.STB.HIOS  (const)
+      = @fromBackingInt(@intCast(12))
+      → elf.STB
+      ⌁ End of OS-specific
+  std.elf.STT.LOOS  (const)
+      = @fromBackingInt(@intCast(10))
+      → elf.STT
+      ⌁ Start of OS-specific
+  std.elf.STT.HIOS  (const)
+      = @fromBackingInt(@intCast(12))
+      → elf.STT
+      ⌁ End of OS-specific
+  std.elf.PT.LOSUNW  (const)
+      = @fromBackingInt(@intCast(0x6ffffffa))
+      → elf.PT
+  std.elf.PT.HISUNW  (const)
+      = @fromBackingInt(@intCast(0x6fffffff))
+      → elf.PT
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look OutOfMemory (exit 0)
+--- stdout
+# zlook: OutOfMemory  (12 shown of 642 hits · 56 private, tagged [priv] · 3 in std.c/std.os, ranked after the portable API)
+
+  std.mem.join  (fn)
+      fn join(allocator: Allocator, separator: []const u8, slices: []const []const u8) Allocator.Error![]u8
+      → fn (mem.Allocator, []const u8, []const []const u8) error{OutOfMemory}![]u8
+      ⌁ Naively combines a series of slices with a separator. Allocates memory for the result, which must be freed by the caller…
+  std.mem.joinZ  (fn)
+      fn joinZ(allocator: Allocator, separator: []const u8, slices: []const []const u8) Allocator.Error![:0]u8
+      → fn (mem.Allocator, []const u8, []const []const u8) error{OutOfMemory}![:0]u8
+      ⌁ Naively combines a series of slices with a separator and null terminator. Allocates memory for the result, which must be…
+  std.posix.mmap  (fn)
+      fn mmap( ptr: ?[*]align(page_size_min) u8, length: usize, prot: PROT, flags: MAP, fd: fd_t, offset: u64, ) MMapError![]align(page_size_min) u8
+      → fn (?[*]align(4096) u8, usize, os.linux.PROT__struct, os.linux.MAP__struct, i32, u64) error{…9 members}![]align(4096) u8
+      ⌁ Map files or devices into memory. `length` does not need to be aligned. Use of a mapped region can result in these signa…
+  std.DynLib.open  (fn)
+      ≡ std.os.linux.dl.DynLib.open
+      fn open(path: []const u8) Error!DynLib
+      → fn ([]const u8) error{…36 members}!dynamic_library.DynLib
+      ⌁ Trusts the file. Malicious file will be able to execute arbitrary code.
+  std.Io.Dir.walk  (fn)
+      fn walk(dir: Dir, allocator: Allocator) Allocator.Error!Walker
+      → fn (Io.Dir, mem.Allocator) error{OutOfMemory}!Io.Dir.Walker
+      ⌁ Recursively iterates over a directory. `dir` must have been opened with `OpenOptions.iterate` set to `true`. `Walker.dei…
+  std.process.run  (fn)
+      fn run(gpa: Allocator, io: Io, options: RunOptions) RunError!RunResult
+      → fn (mem.Allocator, Io, process.RunOptions) error{…45 members}!process.RunResult
+      ⌁ Spawns a child process, waits for it, collecting stdout and stderr, and then returns. If it succeeds, the caller owns re…
+  std.Build.create  (fn)
+      fn create( graph: *Graph, root: Cache.Path, available_deps: AvailableDeps, ) error{OutOfMemory}!*Build
+      → fn (*Build.Graph, Build.Cache.Path, []const struct { []const u8, []const u8 }) error{OutOfMemory}!*Build
+      ⌁ Build system implementation detail.
+  std.BufSet.clone  (fn)
+      fn clone(self: *const BufSet) Allocator.Error!BufSet
+      → fn (*const buf_set.BufSet) error{OutOfMemory}!buf_set.BufSet
+      ⌁ Creates a copy of this BufSet, using the same allocator.
+  std.DynLib.Error  (const)
+      ≡ std.os.linux.dl.DynLib.Error
+      = ElfDynLibError || DlDynLibError
+      → error{…36 members}
+  std.DynLib.openZ  (fn)
+      ≡ std.os.linux.dl.DynLib.openZ
+      fn openZ(path_c: [*:0]const u8) Error!DynLib
+      → fn ([*:0]const u8) error{…36 members}!dynamic_library.DynLib
+      ⌁ Trusts the file. Malicious file will be able to execute arbitrary code.
+  std.Thread.spawn  (fn)
+      fn spawn(config: SpawnConfig, comptime function: anytype, args: anytype) SpawnError!Thread
+      → fn (Thread.SpawnConfig, comptime anytype, anytype) error{…5 members}!Thread
+      ⌁ Spawns a new thread which executes `function` using `args` and returns a handle to the spawned thread. `config` can be u…
+  std.posix.mremap  (fn)
+      fn mremap( old_address: ?[*]align(page_size_min) u8, old_len: usize, new_len: usize, flags: system.MREMAP, new_address: ?[*]align(page_size_min) u8, ) MRemapError![]align(page_size_min) u8
+      → fn (?[*]align(4096) u8, usize, usize, os.linux.MREMAP, ?[*]align(4096) u8) error{…4 members}![]align(4096) u8
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look ArrayList append (exit 0)
+--- stdout
+# zlook: ArrayList append  (12 shown of 40 hits · 10 private, tagged [priv])
+
+  std.MultiArrayList().append  (fn)
+      fn append(self: *Self, gpa: Allocator, elem: T) Allocator.Error!void
+      ⌁ Extend the list by 1 element. Allocates more memory as necessary.
+  std.array_list.Aligned().append  (fn)
+      ≡ std.ArrayList().append, std.ArrayListAligned().append (deprecated), std.ArrayListAlignedUnmanaged().append (deprecated), std.ArrayListUnmanaged().append (deprec…
+      fn append(self: *Self, gpa: Allocator, item: T) Allocator.Error!void
+      ⌁ Extend the list by 1 element. Allocates more memory as necessary. Invalidates element pointers if additional memory is n…
+  std.MultiArrayList().appendBounded  (fn)
+      fn appendBounded(self: *Self, elem: T) error{OutOfMemory}!void
+      ⌁ Extend the list by 1 element. If capacity is not sufficient to hold an additional item, returns `error.OutOfMemory`.
+  std.array_list.Aligned().appendSlice  (fn)
+      ≡ std.ArrayList().appendSlice, std.ArrayListAligned().appendSlice (deprecated), std.ArrayListAlignedUnmanaged().appendSlice (deprecated), std.ArrayListUnmanaged()…
+      fn appendSlice(self: *Self, gpa: Allocator, items: []const T) Allocator.Error!void
+      ⌁ Append the slice of items to the list. Allocates more memory as necessary. Invalidates element pointers if additional me…
+  std.array_list.Aligned().appendNTimes  (fn)
+      ≡ std.ArrayList().appendNTimes, std.ArrayListAligned().appendNTimes (deprecated), std.ArrayListAlignedUnmanaged().appendNTimes (deprecated), std.ArrayListUnmanage…
+      ⟨inline⟩
+      fn appendNTimes(self: *Self, gpa: Allocator, value: T, n: usize) Allocator.Error!void
+      ⌁ Append a value to the list `n` times. Allocates more memory as necessary. Invalidates element pointers if additional mem…
+  std.array_list.Aligned().appendBounded  (fn)
+      ≡ std.ArrayList().appendBounded, std.ArrayListAligned().appendBounded (deprecated), std.ArrayListAlignedUnmanaged().appendBounded (deprecated), std.ArrayListUnman…
+      fn appendBounded(self: *Self, item: T) error{OutOfMemory}!void
+      ⌁ Extend the list by 1 element. Never invalidates element pointers. If the list lacks unused capacity for the additional i…
+  std.MultiArrayList().appendAssumeCapacity  (fn)
+      fn appendAssumeCapacity(self: *Self, elem: T) void
+      ⌁ Extend the list by 1 element. Asserts that capacity is sufficient to hold an additional item.
+  std.array_list.Aligned().appendSliceBounded  (fn)
+      ≡ std.ArrayList().appendSliceBounded, std.ArrayListAligned().appendSliceBounded (deprecated), std.ArrayListAlignedUnmanaged().appendSliceBounded (deprecated), std…
+      fn appendSliceBounded(self: *Self, items: []const T) error{OutOfMemory}!void
+      ⌁ Append the slice of items to the list. Never invalidates element pointers. If the list lacks unused capacity for the add…
+  std.array_list.Aligned().appendNTimesBounded  (fn)
+      ≡ std.ArrayList().appendNTimesBounded, std.ArrayListAligned().appendNTimesBounded (deprecated), std.ArrayListAlignedUnmanaged().appendNTimesBounded (deprecated), …
+      ⟨inline⟩
+      fn appendNTimesBounded(self: *Self, value: T, n: usize) error{OutOfMemory}!void
+      ⌁ Append a value to the list `n` times. Never invalidates element pointers. The function is inline so that a comptime-know…
+  std.array_list.Aligned().appendAssumeCapacity  (fn)
+      ≡ std.ArrayList().appendAssumeCapacity, std.ArrayListAligned().appendAssumeCapacity (deprecated), std.ArrayListAlignedUnmanaged().appendAssumeCapacity (deprecated…
+      fn appendAssumeCapacity(self: *Self, item: T) void
+      ⌁ Extend the list by 1 element. Never invalidates element pointers. Asserts that the list can hold one additional item.
+  std.array_list.Aligned().appendUnalignedSlice  (fn)
+      ≡ std.ArrayList().appendUnalignedSlice, std.ArrayListAligned().appendUnalignedSlice (deprecated), std.ArrayListAlignedUnmanaged().appendUnalignedSlice (deprecated…
+      fn appendUnalignedSlice(self: *Self, gpa: Allocator, items: []align(1) const T) Allocator.Error!void
+      ⌁ Append the slice of items to the list. Allocates more memory as necessary. Only call this function if a call to `appendS…
+  std.array_list.Aligned().appendSliceAssumeCapacity  (fn)
+      ≡ std.ArrayList().appendSliceAssumeCapacity, std.ArrayListAligned().appendSliceAssumeCapacity (deprecated), std.ArrayListAlignedUnmanaged().appendSliceAssumeCapac…
+      fn appendSliceAssumeCapacity(self: *Self, items: []const T) void
+      ⌁ Append the slice of items to the list. Never invalidates element pointers. Asserts that the list can hold the additional…
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look print stdout (exit 1)
+--- stdout
+--- stderr
+no lookup entry matches: print stdout
+  no single declaration mentions every term; the closest for each term alone:
+    print      → std.mem.print, std.debug.print, std.Io.Writer.print, std.mem.Allocator.print
+    stdout     → std.Io.File.stdout, std.process.Child.stdout, std.Io.Uring.Spawned.stdout, std.process.RunResult.stdout
+=== run look args (exit 0)
+--- stdout
+# zlook: args  (12 shown of 342 hits · 90 private, tagged [priv] · 48 in std.c/std.os, ranked after the portable API)
+
+  std.process.Args  (ns)
+      → process.Args
+  std.process.Init.Minimal.args  (field)
+      : Args
+      → process.Args
+      ⌁ Command line arguments.
+  std.zig.Client.Message.Tag.args  (tag)
+      ⌁ Body is a sequence of Arg
+  std.zig.Zir.Inst.BuiltinCall.args  (field)
+      : Ref
+      → zig.Zir.Inst.Ref
+  std.process.Args.Iterator.Wasi.args  (field)
+      ≡ std.process.Args.Iterator.Inner.[wasi].[else].args
+      : [][:0]u8
+      → [][:0]u8
+  std.Build.Configuration.Step.Run.args  (field)
+      : Storage.LengthPrefixedList(Arg.Index)
+      → Build.Configuration.Storage.LengthPrefixedList(Build.Configuration.IndexType(Build.Configuration.Step.Run.Arg))
+  std.Build.Configuration.CSourceFile.args  (field)
+      : Storage.FlagList(.flags, .args_len, String)
+      → Build.Configuration.Storage.FlagList(.flags,.args_len,Build.Configuration.String)
+  std.Build.Configuration.CSourceFiles.args  (field)
+      : Storage.FlagList(.flags, .args_len, String)
+      → Build.Configuration.Storage.FlagList(.flags,.args_len,Build.Configuration.String)
+  std.Build.Configuration.RcSourceFile.args  (field)
+      : Storage.FlagList(.flags, .args_len, String)
+      → Build.Configuration.Storage.FlagList(.flags,.args_len,Build.Configuration.String)
+  std.zig.llvm.Builder.ir.ModuleBlock.FunctionBlock.Call.args  (field)
+      : []const Builder.Value
+  std.zig.llvm.Builder.ir.ModuleBlock.FunctionBlock.CallFast.args  (field)
+      : []const Builder.Value
+  std.fmt.ArgState  (struct)
+      → fmt.ArgState
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look linux mmap (exit 0)
+--- stdout
+# zlook: linux mmap  (12 shown of 107 hits · 4 private, tagged [priv] · 3 in std.c/std.os, ranked after the portable API)
+
+  std.os.linux.mmap  (fn)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].mmap, std.posix.system.[else].[linux].mmap
+      fn mmap(address: ?[*]u8, length: usize, prot: PROT, flags: MAP, fd: fd_t, offset: off_t) usize
+      → fn (?[*]u8, usize, os.linux.PROT__struct, os.linux.MAP__struct, i32, i64) usize
+  std.os.linux.syscalls.Sh.mmap  (tag)
+      ≡ std.os.linux.SYS.[sh,sheb].mmap
+      = 90
+  std.os.linux.XDP.MMAP_OFFSETS  (const)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].XDP.MMAP_OFFSETS, std.posix.system.[else].[linux].XDP.MMAP_OFFSETS
+      = 1
+      → 1
+  std.os.linux.xdp_mmap_offsets  (struct)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].xdp_mmap_offsets, std.posix.system.[else].[linux].xdp_mmap_offsets
+      → os.linux.xdp_mmap_offsets
+  std.os.linux.PERF.RECORD.MMAP  (tag)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].PERF.RECORD.MMAP, std.posix.system.[else].[linux].PERF.RECORD.MMAP
+      = 1
+  std.os.linux.syscalls.X86.mmap  (tag)
+      ≡ std.os.linux.SYS.[x86].mmap
+      = 90
+  std.os.linux.syscalls.X64.mmap  (tag)
+      ≡ std.os.linux.SYS.[x86_64].[else].mmap
+      = 9
+  std.os.linux.syscalls.X32.mmap  (tag)
+      ≡ std.os.linux.SYS.[x86_64].[gnux32,muslx32,x32].mmap
+      = 1073741833
+  std.os.linux.syscalls.Sh.mmap2  (tag)
+      ≡ std.os.linux.SYS.[sh,sheb].mmap2
+      = 192
+  std.os.linux.PERF.RECORD.MMAP2  (tag)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].PERF.RECORD.MMAP2, std.posix.system.[else].[linux].PERF.RECORD.MMAP2
+      = 10
+  std.os.linux.BPF.BPF_F_MMAPABLE  (const)
+      ≡ std.Io.Threaded.linux_copy_file_range_sys.[else].BPF.BPF_F_MMAPABLE, std.posix.system.[else].[linux].BPF.BPF_F_MMAPABLE
+      = 0x400
+      → 1024
+      ⌁ flag for BPF_MAP_CREATE command. Enable memory-mapping BPF map
+  std.os.linux.syscalls.X86.mmap2  (tag)
+      ≡ std.os.linux.SYS.[x86].mmap2
+      = 192
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look RunError (exit 0)
+--- stdout
+# zlook: RunError  (2 shown of 2 hits)
+
+  std.process.RunError  (const)
+      = error{ StreamTooLong, } || SpawnError || Io.File.MultiReader.UnendingError || Io.Timeout.Error
+      → error{…45 members}
+  std.process.run  (fn)
+      fn run(gpa: Allocator, io: Io, options: RunOptions) RunError!RunResult
+      → fn (mem.Allocator, Io, process.RunOptions) error{…45 members}!process.RunResult
+      ⌁ Spawns a child process, waits for it, collecting stdout and stderr, and then returns. If it succeeds, the caller owns re…
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look read file --limit 3 (exit 0)
+--- stdout
+# zlook: read file  (3 shown of 14250 hits · 557 private, tagged [priv] · 13514 in std.c/std.os, ranked after the portable API)
+
+  std.Io.Dir.readFile  (fn)
+      fn readFile(dir: Dir, io: Io, file_path: []const u8, buffer: []u8) ReadFileError![]u8
+      → fn (Io.Dir, Io, []const u8, []u8) error{…30 members}![]u8
+      ⌁ Read all of file contents using a preallocated buffer. The returned slice has the same pointer as `buffer`. If the lengt…
+  std.Io.Dir.ReadFileError  (const)
+      = File.OpenError || File.Reader.Error
+      → error{…30 members}
+  std.Io.Dir.readFileAlloc  (fn)
+      fn readFileAlloc( dir: Dir, io: Io, sub_path: []const u8, gpa: Allocator, limit: Io.Limit, ) ReadFileAllocError![]u8
+      → fn (Io.Dir, Io, []const u8, mem.Allocator, Io.Limit) error{…32 members}![]u8
+      ⌁ Reads all the bytes from the named file. On success, caller owns returned buffer. If the file size is already known, a b…
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look std.mem.eql (exit 0)
+--- stdout
+# zlook: std.mem.eql  (3 shown of 3 hits · 1 private, tagged [priv])
+
+  std.mem.eql  (fn)
+      fn eql(comptime T: type, a: []const T, b: []const T) bool
+      → fn (comptime type, anytype, anytype) bool
+      ⌁ Returns true if and only if the slices have the same length and all elements compare true using equality operator.
+  std.static_string_map.defaultEql  (fn)
+      fn defaultEql(a: []const u8, b: []const u8) bool
+      → fn ([]const u8, []const u8) bool
+      ⌁ Like `std.mem.eql`, but takes advantage of the fact that the lengths of `a` and `b` are known to be equal.
+  std.mem.eqlBytes  (fn)  [priv]
+      fn eqlBytes(a: []const u8, b: []const u8) bool
+      ⌁ std.mem.eql heavily optimized for slices of bytes.
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== run look zzqqxx (exit 1)
+--- stdout
+--- stderr
+no lookup entry matches: zzqqxx
+=== run look (exit 2)
+--- stdout
+--- stderr
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+=== run look --bogus (exit 2)
+--- stdout
+--- stderr
+zephem: unrecognised argument: --bogus
+
+usage: zephem look <term...> [--limit N]
+
+  keyword search over the baked lookup table; every term must match (AND)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 lookup table unavailable
+=== run map find parseInt (exit 0)
+--- stdout
+# map find: parseInt  (top 12 of 13 hits · 4 private, tagged [priv])
+
+  std.fmt.parseInt  (fn)
+      fn parseInt(comptime T: type, buf: []const u8, base: u8) ParseIntError!T
+      ⌁ Parses the string `buf` as signed or unsigned representation in the specified base of an integral value of type `T`. Whe…
+  std.fmt.ParseIntError  (const)
+  std.fmt.parseIntSizeSuffix  (fn)
+      fn parseIntSizeSuffix(buf: []const u8, digit_base: u8) ParseIntError!usize
+      ⌁ Parses a number like '2G', '2Gi', or '2GiB'.
+  std.fmt.parseIntWithGenericCharacter  (fn)
+      fn parseIntWithGenericCharacter( comptime Result: type, comptime Character: type, buf: []const Character, base: u8, ) ParseIntError!Result
+      ⌁ Like `parseInt`, but with a generic `Character` type.
+  std.elf.ar_hdr.date  (fn)
+      fn date(self: ar_hdr) std.fmt.ParseIntError!u64
+  std.elf.ar_hdr.size  (fn)
+      fn size(self: ar_hdr) std.fmt.ParseIntError!u32
+  std.fmt.parseUnsigned  (fn)
+      fn parseUnsigned(comptime T: type, buf: []const u8, base: u8) ParseIntError!T
+      ⌁ Parses the string `buf` as unsigned representation in the specified base of an integral value of type `T`. When `base` i…
+  std.elf.ar_hdr.nameOffset  (fn)
+      fn nameOffset(self: ar_hdr) std.fmt.ParseIntError!?u32
+  std.zig.number_literal.parseNumberLiteral  (fn)
+      fn parseNumberLiteral(bytes: []const u8) Result
+      ⌁ Parse Zig number literal accepted by fmt.parseInt, fmt.parseFloat and big_int.setString. Valid for any number_literal to…
+  std.zon.parse.Parser.parseInt  (fn)  [priv]
+      fn parseInt(self: Parser, T: type, node: Zoir.Node.Index) !T
+  std.fmt.parseIntWithSign  (fn)  [priv]
+      fn parseIntWithSign( comptime Result: type, comptime Character: type, buf: []const Character, base: u8, comptime sign: enum { pos, neg }, ) ParseIntError!Result
+  std.http.Client.Response.Head.parseInt3  (fn)  [priv]
+      fn parseInt3(text: *const [3]u8) u10
+--- stderr
+=== run map find intCast (exit 0)
+--- stdout
+# map find: intCast  (top 6 of 6 hits)
+
+  @intCast  (builtin)
+      @intCast(int: anytype) anytype
+      ⌁ Converts an integer to another integer while keeping the same numerical value. The return type is the inferred result ty…
+  @truncate  (builtin)
+      @truncate(integer: anytype) anytype
+      ⌁ This function truncates bits from an integer type, resulting in a smaller or same-sized integer type. The return type is…
+  std.enums.directEnumArray  (fn)
+      fn directEnumArray( comptime E: type, comptime Data: type, comptime max_unused_slots: comptime_int, init_values: EnumFieldStruct(E, Data, null), ) [directEnumArrayLen(E, max_unused_slots)]Data
+      ⌁ Initializes an array of Data which can be indexed by @intCast(usize, @intFromEnum(enum_value)). If the enum is non-exhau…
+  std.enums.directEnumArrayLen  (fn)
+      fn directEnumArrayLen(comptime E: type, comptime max_unused_slots: comptime_int) comptime_int
+      ⌁ Determines the length of a direct-mapped enum array, indexed by @intCast(usize, @intFromEnum(enum_value)). If the enum i…
+  std.zig.Zir.Inst.Tag.int_cast  (tag)
+      ⌁ Implements the `@intCast` builtin. Uses `pl_node` with payload `Bin`. `lhs` is dest type, `rhs` is operand. Convert an i…
+  std.enums.directEnumArrayDefault  (fn)
+      fn directEnumArrayDefault( comptime E: type, comptime Data: type, comptime default: ?Data, comptime max_unused_slots: comptime_int, init_values: EnumFieldStruct(E, Data, default), ) [directEnumArrayLen(E, max_unused_slots)]Data
+      ⌁ Initializes an array of Data which can be indexed by @intCast(usize, @intFromEnum(enum_value)). The enum must be exhaust…
+--- stderr
+=== run map find hash map --limit 5 (exit 0)
+--- stdout
+# map find: hash map  (top 5 of 529 hits · 131 private, tagged [priv] · 9 in std.c/std.os, ranked after the portable API)
+
+  std.HashMap  (alias)
+  std.hash_map  (ns)
+  std.AutoHashMap  (alias)
+  std.StringHashMap  (alias)
+  std.array_hash_map  (ns)
+--- stderr
+=== run map find zzqqxx (exit 1)
+--- stdout
+--- stderr
+no map entry matches: zzqqxx
+=== run map show std.ArrayList (exit 0)
+--- stdout
+# map show std.ArrayList  (1 decls: 1 pub · 0 priv)
+
+## public (1)
+  std.ArrayList  fn
+
+  std.ArrayList ─delegates→ std.array_list.Aligned
+
+# map show std.array_list.Aligned()  (82 decls: 81 pub · 1 priv)
+
+## public (81)
+  std.array_list.Aligned()  struct
+  std.array_list.Aligned().items  field
+  std.array_list.Aligned().capacity  field
+  std.array_list.Aligned().pointer_stability  field
+  std.array_list.Aligned().empty  const
+  std.array_list.Aligned().Slice  const
+  std.array_list.Aligned().Slice.[then]  const
+  std.array_list.Aligned().Slice.[else]  const
+  std.array_list.Aligned().SentinelSlice  fn
+  std.array_list.Aligned().initCapacity  fn
+  std.array_list.Aligned().initBuffer  fn
+  std.array_list.Aligned().deinit  fn
+  std.array_list.Aligned().lockPointers  fn
+  std.array_list.Aligned().unlockPointers  fn
+  std.array_list.Aligned().toManaged  fn
+  std.array_list.Aligned().fromOwnedSlice  fn
+  std.array_list.Aligned().fromOwnedSliceSentinel  fn
+  std.array_list.Aligned().toOwnedSlice  fn
+  std.array_list.Aligned().toOwnedSliceSentinel  fn
+  std.array_list.Aligned().toOwnedSliceAssert  fn
+  std.array_list.Aligned().toOwnedSliceSentinelAssert  fn
+  std.array_list.Aligned().clone  fn
+  std.array_list.Aligned().insert  fn
+  std.array_list.Aligned().insertAssumeCapacity  fn
+  std.array_list.Aligned().insertBounded  fn
+  std.array_list.Aligned().addManyAt  fn
+  std.array_list.Aligned().addManyAtAssumeCapacity  fn
+  std.array_list.Aligned().addManyAtBounded  fn
+  std.array_list.Aligned().insertSlice  fn
+  std.array_list.Aligned().insertSliceAssumeCapacity  fn
+  std.array_list.Aligned().insertSliceBounded  fn
+  std.array_list.Aligned().replaceRange  fn
+  std.array_list.Aligned().replaceRangeAssumeCapacity  fn
+  std.array_list.Aligned().replaceRangeBounded  fn
+  std.array_list.Aligned().append  fn
+  std.array_list.Aligned().appendAssumeCapacity  fn
+  std.array_list.Aligned().appendBounded  fn
+  std.array_list.Aligned().orderedRemove  fn
+  std.array_list.Aligned().orderedRemoveMany  fn
+  std.array_list.Aligned().swapRemove  fn
+  std.array_list.Aligned().appendSlice  fn
+  std.array_list.Aligned().appendSliceAssumeCapacity  fn
+  std.array_list.Aligned().appendSliceBounded  fn
+  std.array_list.Aligned().appendUnalignedSlice  fn
+  std.array_list.Aligned().appendUnalignedSliceAssumeCapacity  fn
+  std.array_list.Aligned().appendUnalignedSliceBounded  fn
+  std.array_list.Aligned().print  fn
+  std.array_list.Aligned().printAssumeCapacity  fn
+  std.array_list.Aligned().printBounded  fn
+  std.array_list.Aligned().appendNTimes  fn
+  std.array_list.Aligned().appendNTimesAssumeCapacity  fn
+  std.array_list.Aligned().appendNTimesBounded  fn
+  std.array_list.Aligned().resize  fn
+  std.array_list.Aligned().shrinkAndFree  fn
+  std.array_list.Aligned().shrinkAndFreePrecise  fn
+  std.array_list.Aligned().shrinkToLen  fn
+  std.array_list.Aligned().shrinkToLenSentinel  fn
+  std.array_list.Aligned().shrinkRetainingCapacity  fn
+  std.array_list.Aligned().clearRetainingCapacity  fn
+  std.array_list.Aligned().clearAndFree  fn
+  std.array_list.Aligned().ensureTotalCapacity  fn
+  std.array_list.Aligned().ensureTotalCapacityPrecise  fn
+  std.array_list.Aligned().ensureUnusedCapacity  fn
+  std.array_list.Aligned().expandToCapacity  fn
+  std.array_list.Aligned().addOne  fn
+  std.array_list.Aligned().addOneAssumeCapacity  fn
+  std.array_list.Aligned().addOneBounded  fn
+  std.array_list.Aligned().addManyAsArray  fn
+  std.array_list.Aligned().addManyAsArrayAssumeCapacity  fn
+  std.array_list.Aligned().addManyAsArrayBounded  fn
+  std.array_list.Aligned().addManyAsSlice  fn
+  std.array_list.Aligned().addManyAsSliceAssumeCapacity  fn
+  std.array_list.Aligned().addManyAsSliceBounded  fn
+  std.array_list.Aligned().pop  fn
+  std.array_list.Aligned().allocatedSlice  fn
+  std.array_list.Aligned().unusedCapacitySlice  fn
+  std.array_list.Aligned().getLast  fn
+  std.array_list.Aligned().getLastOrNull  alias
+  std.array_list.Aligned().last  fn
+  std.array_list.Aligned().lastPtr  fn
+  std.array_list.Aligned().growCapacity  fn
+
+## private (1) — not callable at these paths from outside their source file
+  std.array_list.Aligned().Self  alias
+--- stderr
+=== run map show std.fmt (exit 0)
+--- stdout
+# map show std.fmt  (365 decls: 201 pub · 164 priv)
+
+## public (201)
+  std.fmt  ns
+  std.fmt.float  ns
+  std.fmt.float.min_buffer_size  const
+  std.fmt.float.bufferSize  fn
+  std.fmt.float.Error  const
+  std.fmt.float.Mode  enum
+  std.fmt.float.Mode.scientific  tag
+  std.fmt.float.Mode.decimal  tag
+  std.fmt.float.Options  struct
+  std.fmt.float.Options.mode  field
+  std.fmt.float.Options.precision  field
+  std.fmt.float.render  fn
+  std.fmt.float.FloatDecimal  fn
+  std.fmt.float.FloatDecimal()  struct
+  std.fmt.float.FloatDecimal().mantissa  field
+  std.fmt.float.FloatDecimal().exponent  field
+  std.fmt.float.FloatDecimal().sign  field
+  std.fmt.float.RoundMode.decimal  tag
+  std.fmt.float.RoundMode.scientific  tag
+  std.fmt.float.formatScientific  fn
+  std.fmt.float.formatDecimal  fn
+  std.fmt.float.binaryToDecimal  fn
+  std.fmt.float.Backend128_Tables  struct
+  std.fmt.float.Backend64_TablesFull  struct
+  std.fmt.float.Backend64_TablesSmall  struct
+  std.fmt.default_max_depth  const
+  std.fmt.Alignment  enum
+  std.fmt.Alignment.left  tag
+  std.fmt.Alignment.center  tag
+  std.fmt.Alignment.right  tag
+  std.fmt.Case  enum
+  std.fmt.Case.lower  tag
+  std.fmt.Case.upper  tag
+  std.fmt.Options  struct
+  std.fmt.Options.precision  field
+  std.fmt.Options.width  field
+  std.fmt.Options.alignment  field
+  std.fmt.Options.fill  field
+  std.fmt.Options.toNumber  fn
+  std.fmt.Number  struct
+  std.fmt.Number.mode  field
+  std.fmt.Number.case  field
+  std.fmt.Number.precision  field
+  std.fmt.Number.width  field
+  std.fmt.Number.alignment  field
+  std.fmt.Number.fill  field
+  std.fmt.Number.Mode  enum
+  std.fmt.Number.Mode.decimal  tag
+  std.fmt.Number.Mode.binary  tag
+  std.fmt.Number.Mode.octal  tag
+  std.fmt.Number.Mode.hex  tag
+  std.fmt.Number.Mode.scientific  tag
+  std.fmt.Number.Mode.base  fn
+  std.fmt.Placeholder  struct
+  std.fmt.Placeholder.specifier_arg  field
+  std.fmt.Placeholder.fill  field
+  std.fmt.Placeholder.alignment  field
+  std.fmt.Placeholder.arg  field
+  std.fmt.Placeholder.width  field
+  std.fmt.Placeholder.precision  field
+  std.fmt.Placeholder.parse  fn
+  std.fmt.Specifier  union
+  std.fmt.Specifier.none  field
+  std.fmt.Specifier.number  field
+  std.fmt.Specifier.named  field
+  std.fmt.Parser  struct
+  std.fmt.Parser.bytes  field
+  std.fmt.Parser.i  field
+  std.fmt.Parser.number  fn
+  std.fmt.Parser.until  fn
+  std.fmt.Parser.char  fn
+  std.fmt.Parser.maybe  fn
+  std.fmt.Parser.specifier  fn
+  std.fmt.Parser.peek  fn
+  std.fmt.ArgSetType  alias
+  std.fmt.ArgState  struct
+  std.fmt.ArgState.next_arg  field
+  std.fmt.ArgState.used_args  field
+  std.fmt.ArgState.args_len  field
+  std.fmt.ArgState.hasUnusedArgs  fn
+  std.fmt.ArgState.nextArg  fn
+  std.fmt.printInt  fn
+  std.fmt.digits2  fn
+  std.fmt.Alt  fn
+  std.fmt.Alt()  struct
+  std.fmt.Alt().data  field
+  std.fmt.Alt().format  fn
+  std.fmt.alt  fn
+  std.fmt.ParseIntError  const
+  std.fmt.parseInt  fn
+  std.fmt.parseIntWithGenericCharacter  fn
+  std.fmt.parseUnsigned  fn
+  std.fmt.parseIntSizeSuffix  fn
+  std.fmt.parseFloat  fn
+  std.fmt.ParseFloatError  const
+  std.fmt.charToDigit  fn
+  std.fmt.digitToChar  fn
+  std.fmt.BufPrintError  alias
+  std.fmt.bufPrint  fn
+  std.fmt.bufPrintSentinel  fn
+  std.fmt.count  fn
+  std.fmt.allocPrint  fn
+  std.fmt.allocPrintSentinel  fn
+  std.fmt.comptimePrint  fn
+  std.fmt.bytesToHex  fn
+  std.fmt.hexToBytes  fn
+  std.fmt.hex_charset  const
+  std.fmt.hex  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp()  struct
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().f  field
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().e  field
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().zero  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().zeroPow2  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().inf  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().eql  fn
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().toFloat  fn
+  std.fmt.@"parse_float.zig".parse.common.floatFromUnsigned  fn
+  std.fmt.@"parse_float.zig".parse.common.Number  fn
+  std.fmt.@"parse_float.zig".parse.common.Number()  struct
+  std.fmt.@"parse_float.zig".parse.common.Number().exponent  field
+  std.fmt.@"parse_float.zig".parse.common.Number().mantissa  field
+  std.fmt.@"parse_float.zig".parse.common.Number().negative  field
+  std.fmt.@"parse_float.zig".parse.common.Number().many_digits  field
+  std.fmt.@"parse_float.zig".parse.common.Number().hex  field
+  std.fmt.@"parse_float.zig".parse.common.isEightDigits  fn
+  std.fmt.@"parse_float.zig".parse.common.isDigit  fn
+  std.fmt.@"parse_float.zig".parse.common.mantissaType  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.slice  field
+  std.fmt.@"parse_float.zig".parse.FloatStream.offset  field
+  std.fmt.@"parse_float.zig".parse.FloatStream.underscore_count  field
+  std.fmt.@"parse_float.zig".parse.FloatStream.init  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.offsetTrue  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.reset  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.len  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.hasLen  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.firstUnchecked  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.first  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.isEmpty  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.firstIs  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.firstIsLower  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.firstIsDigit  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.advance  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.skipChars  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.readU64Unchecked  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.readU64  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.atUnchecked  fn
+  std.fmt.@"parse_float.zig".parse.FloatStream.scanDigit  fn
+  std.fmt.@"parse_float.zig".parse.ParseInfo.base  field
+  std.fmt.@"parse_float.zig".parse.ParseInfo.max_mantissa_digits  field
+  std.fmt.@"parse_float.zig".parse.ParseInfo.exp_char_lower  field
+  std.fmt.@"parse_float.zig".parse.parseNumber  fn
+  std.fmt.@"parse_float.zig".parse.parseInfOrNan  fn
+  std.fmt.@"parse_float.zig".parse.validUnderscores  fn
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.min_exponent_fast_path  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.max_exponent_fast_path  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.max_exponent_fast_path_disguised  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.max_mantissa_fast_path  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.smallest_power_of_ten  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.largest_power_of_ten  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.mantissa_explicit_bits  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.minimum_exponent  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.min_exponent_round_to_even  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.max_exponent_round_to_even  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.infinite_power  field
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.from  fn
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".U128.lo  field
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".U128.hi  field
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".U128.new  fn
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".U128.mul  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits_without_overflow  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits_without_overflow.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_digits_without_overflow.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point_range.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().min_exponent  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().min_exponent.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().min_exponent.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_exponent  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_exponent.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_exponent.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_decimal_digits  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_decimal_digits.[then]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().max_decimal_digits.[else]  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().num_digits  field
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().decimal_point  field
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().truncated  field
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().digits  field
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().new  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().tryAddDigit  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().trim  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().round  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().leftShift  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().rightShift  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().parse  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().numberOfDigitsLeftShift  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".getShift  fn
+
+## private (164) — not callable at these paths from outside their source file
+  std.fmt.builtin  modref
+  std.fmt.std  nsref
+  std.fmt.math  alias
+  std.fmt.assert  alias
+  std.fmt.mem  alias
+  std.fmt.expectFmt  alias
+  std.fmt.testing  alias
+  std.fmt.Allocator  alias
+  std.fmt.Writer  alias
+  std.fmt.float.std  modref
+  std.fmt.float.expectFmt  alias
+  std.fmt.float.special_exponent  const
+  std.fmt.float.copySpecialStr  fn
+  std.fmt.float.writeDecimal  fn
+  std.fmt.float.isPowerOf10  fn
+  std.fmt.float.RoundMode  enum
+  std.fmt.float.round  fn
+  std.fmt.float.cast_i32  fn
+  std.fmt.float.decimalLength  fn
+  std.fmt.float.log10Pow2  fn
+  std.fmt.float.log10Pow5  fn
+  std.fmt.float.pow5Bits  fn
+  std.fmt.float.pow5Factor  fn
+  std.fmt.float.multipleOfPowerOf5  fn
+  std.fmt.float.multipleOfPowerOf2  fn
+  std.fmt.float.mulShift128  fn
+  std.fmt.float.mul_128_256_shift  fn
+  std.fmt.float.Backend128_Tables.T  alias
+  std.fmt.float.Backend128_Tables.mulShift  alias
+  std.fmt.float.Backend128_Tables.POW5_INV_BITCOUNT  alias
+  std.fmt.float.Backend128_Tables.POW5_BITCOUNT  alias
+  std.fmt.float.Backend128_Tables.bound1  const
+  std.fmt.float.Backend128_Tables.bound2  const
+  std.fmt.float.Backend128_Tables.adjust_q  const
+  std.fmt.float.Backend128_Tables.computePow5  fn
+  std.fmt.float.Backend128_Tables.computeInvPow5  fn
+  std.fmt.float.mulShift64  fn
+  std.fmt.float.Backend64_TablesFull.T  alias
+  std.fmt.float.Backend64_TablesFull.mulShift  alias
+  std.fmt.float.Backend64_TablesFull.POW5_INV_BITCOUNT  alias
+  std.fmt.float.Backend64_TablesFull.POW5_BITCOUNT  alias
+  std.fmt.float.Backend64_TablesFull.bound1  const
+  std.fmt.float.Backend64_TablesFull.bound2  const
+  std.fmt.float.Backend64_TablesFull.adjust_q  const
+  std.fmt.float.Backend64_TablesFull.computePow5  fn
+  std.fmt.float.Backend64_TablesFull.computeInvPow5  fn
+  std.fmt.float.Backend64_TablesSmall.T  alias
+  std.fmt.float.Backend64_TablesSmall.mulShift  alias
+  std.fmt.float.Backend64_TablesSmall.POW5_INV_BITCOUNT  alias
+  std.fmt.float.Backend64_TablesSmall.POW5_BITCOUNT  alias
+  std.fmt.float.Backend64_TablesSmall.bound1  const
+  std.fmt.float.Backend64_TablesSmall.bound2  const
+  std.fmt.float.Backend64_TablesSmall.adjust_q  const
+  std.fmt.float.Backend64_TablesSmall.computePow5  fn
+  std.fmt.float.Backend64_TablesSmall.computeInvPow5  fn
+  std.fmt.float.FLOAT64_POW5_INV_BITCOUNT  const
+  std.fmt.float.FLOAT64_POW5_BITCOUNT  const
+  std.fmt.float.FLOAT64_POW5_TABLE_SIZE  alias
+  std.fmt.float.FLOAT64_POW5_TABLE  const
+  std.fmt.float.FLOAT64_POW5_SPLIT2  const
+  std.fmt.float.FLOAT64_POW5_OFFSETS  const
+  std.fmt.float.FLOAT64_POW5_INV_SPLIT2  const
+  std.fmt.float.FLOAT64_POW5_INV_OFFSETS  const
+  std.fmt.float.FLOAT64_POW5_SPLIT  const
+  std.fmt.float.FLOAT64_POW5_INV_SPLIT  const
+  std.fmt.float.FLOAT128_POW5_INV_BITCOUNT  const
+  std.fmt.float.FLOAT128_POW5_BITCOUNT  const
+  std.fmt.float.FLOAT128_POW5_TABLE_SIZE  alias
+  std.fmt.float.FLOAT128_POW5_TABLE  const
+  std.fmt.float.FLOAT128_POW5_SPLIT  const
+  std.fmt.float.FLOAT128_POW5_ERRORS  const
+  std.fmt.float.FLOAT128_POW5_INV_SPLIT  const
+  std.fmt.float.FLOAT128_POW5_INV_ERRORS  const
+  std.fmt.float.builtin  modref
+  std.fmt.float.check  fn
+  std.fmt.default_alignment  const
+  std.fmt.default_fill_char  const
+  std.fmt.parseIntWithSign  fn
+  std.fmt.expectArrayFmt  fn
+  std.fmt.@"parse_float.zig"  ns
+  std.fmt.@"parse_float.zig".std  modref
+  std.fmt.@"parse_float.zig".math  alias
+  std.fmt.@"parse_float.zig".testing  alias
+  std.fmt.@"parse_float.zig".expect  alias
+  std.fmt.@"parse_float.zig".expectEqual  alias
+  std.fmt.@"parse_float.zig".expectError  alias
+  std.fmt.@"parse_float.zig".approxEqAbs  alias
+  std.fmt.@"parse_float.zig".epsilon  const
+  std.fmt.@"parse_float.zig".parse  ns
+  std.fmt.@"parse_float.zig".parse.std  modref
+  std.fmt.@"parse_float.zig".parse.common  ns
+  std.fmt.@"parse_float.zig".parse.common.std  modref
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().Self  alias
+  std.fmt.@"parse_float.zig".parse.common.BiasedFp().MantissaT  const
+  std.fmt.@"parse_float.zig".parse.FloatStream  ns
+  std.fmt.@"parse_float.zig".parse.FloatStream.std  modref
+  std.fmt.@"parse_float.zig".parse.FloatStream.FloatStream  alias
+  std.fmt.@"parse_float.zig".parse.FloatStream.common  nsref
+  std.fmt.@"parse_float.zig".parse.isEightDigits  alias
+  std.fmt.@"parse_float.zig".parse.Number  alias
+  std.fmt.@"parse_float.zig".parse.parse8Digits  fn
+  std.fmt.@"parse_float.zig".parse.tryParseDigits  fn
+  std.fmt.@"parse_float.zig".parse.min_n_digit_int  fn
+  std.fmt.@"parse_float.zig".parse.tryParseNDigits  fn
+  std.fmt.@"parse_float.zig".parse.parseScientific  fn
+  std.fmt.@"parse_float.zig".parse.ParseInfo  struct
+  std.fmt.@"parse_float.zig".parse.parsePartialNumberBase  fn
+  std.fmt.@"parse_float.zig".parse.parsePartialNumber  fn
+  std.fmt.@"parse_float.zig".parse.parsePartialInfOrNan  fn
+  std.fmt.@"parse_float.zig".convertHex  fn
+  std.fmt.@"parse_float.zig".convertFast  fn
+  std.fmt.@"parse_float.zig".convertEiselLemire  fn
+  std.fmt.@"parse_float.zig".convertSlow  fn
+  std.fmt.@"parse_float.zig".@"convert_hex.zig"  ns
+  std.fmt.@"parse_float.zig".@"convert_hex.zig".std  modref
+  std.fmt.@"parse_float.zig".@"convert_hex.zig".math  alias
+  std.fmt.@"parse_float.zig".@"convert_hex.zig".common  nsref
+  std.fmt.@"parse_float.zig".@"convert_hex.zig".Number  alias
+  std.fmt.@"parse_float.zig".@"convert_hex.zig".floatFromUnsigned  alias
+  std.fmt.@"parse_float.zig".@"convert_fast.zig"  ns
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".std  modref
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".math  alias
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".common  nsref
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo  ns
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.std  modref
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".FloatInfo.Self  alias
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".Number  alias
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".floatFromU64  alias
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".isFastPath  fn
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".fastPow10  fn
+  std.fmt.@"parse_float.zig".@"convert_fast.zig".fastIntPow10  fn
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig"  ns
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".std  modref
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".math  alias
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".common  nsref
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".FloatInfo  nsref
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".BiasedFp  alias
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".Number  alias
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".power  fn
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".U128  struct
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".computeProductApprox  fn
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".eisel_lemire_smallest_power_of_five  const
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".eisel_lemire_largest_power_of_five  const
+  std.fmt.@"parse_float.zig".@"convert_eisel_lemire.zig".eisel_lemire_table_powers_of_five_128  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig"  ns
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".std  modref
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".math  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".common  nsref
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".BiasedFp  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal  fn
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal()  struct
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().Self  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".Decimal().MantissaT  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".mantissaType  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".max_shift  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".num_powers  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".powers  const
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig"  ns
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".std  modref
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".math  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".common  nsref
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".FloatStream  nsref
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".isEightDigits  alias
+  std.fmt.@"parse_float.zig".@"convert_slow.zig".@"decimal.zig".mantissaType  alias
+--- stderr
+=== run map show std.nope (exit 1)
+--- stdout
+--- stderr
+nothing under std.nope
+=== run map show std.crypto.aead (exit 0)
+--- stdout
+# map show std.crypto.aead  (406 decls: 194 pub · 212 priv)
+
+## public (194)
+  std.crypto.aead  struct
+  std.crypto.aead.aegis  struct
+  std.crypto.aead.aegis.variants.Aegis128X4  const
+  std.crypto.aead.aegis.variants.Aegis128X2  const
+  std.crypto.aead.aegis.variants.Aegis128L  const
+  std.crypto.aead.aegis.variants.Aegis256X4  const
+  std.crypto.aead.aegis.variants.Aegis256X2  const
+  std.crypto.aead.aegis.variants.Aegis256  const
+  std.crypto.aead.aegis.variants.Aegis128X4_256  const
+  std.crypto.aead.aegis.variants.Aegis128X2_256  const
+  std.crypto.aead.aegis.variants.Aegis128L_256  const
+  std.crypto.aead.aegis.variants.Aegis256X4_256  const
+  std.crypto.aead.aegis.variants.Aegis256X2_256  const
+  std.crypto.aead.aegis.variants.Aegis256_256  const
+  std.crypto.aead.aegis.variants.State128X().blocks  field
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().tag_length  const
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().nonce_length  const
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().key_length  const
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().block_length  alias
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().encrypt  fn
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().decrypt  fn
+  std.crypto.aead.aegis.variants.State256X().blocks  field
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().tag_length  const
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().nonce_length  const
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().key_length  const
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().block_length  alias
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().encrypt  fn
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().decrypt  fn
+  std.crypto.aead.aegis.variants.Aegis128X4Mac  const
+  std.crypto.aead.aegis.variants.Aegis128X2Mac  const
+  std.crypto.aead.aegis.variants.Aegis128LMac  const
+  std.crypto.aead.aegis.variants.Aegis256X4Mac  const
+  std.crypto.aead.aegis.variants.Aegis256X2Mac  const
+  std.crypto.aead.aegis.variants.Aegis256Mac  const
+  std.crypto.aead.aegis.variants.Aegis128X4Mac_128  const
+  std.crypto.aead.aegis.variants.Aegis128X2Mac_128  const
+  std.crypto.aead.aegis.variants.Aegis128LMac_128  const
+  std.crypto.aead.aegis.variants.Aegis256X4Mac_128  const
+  std.crypto.aead.aegis.variants.Aegis256X2Mac_128  const
+  std.crypto.aead.aegis.variants.Aegis256Mac_128  const
+  std.crypto.aead.aegis.variants.AegisMac().mac_length  alias
+  std.crypto.aead.aegis.variants.AegisMac().key_length  alias
+  std.crypto.aead.aegis.variants.AegisMac().nonce_length  alias
+  std.crypto.aead.aegis.variants.AegisMac().block_length  alias
+  std.crypto.aead.aegis.variants.AegisMac().state  field
+  std.crypto.aead.aegis.variants.AegisMac().buf  field
+  std.crypto.aead.aegis.variants.AegisMac().off  field
+  std.crypto.aead.aegis.variants.AegisMac().msg_len  field
+  std.crypto.aead.aegis.variants.AegisMac().initWithNonce  fn
+  std.crypto.aead.aegis.variants.AegisMac().init  fn
+  std.crypto.aead.aegis.variants.AegisMac().update  fn
+  std.crypto.aead.aegis.variants.AegisMac().final  fn
+  std.crypto.aead.aegis.variants.AegisMac().finalResult  fn
+  std.crypto.aead.aegis.variants.AegisMac().createWithNonce  fn
+  std.crypto.aead.aegis.variants.AegisMac().create  fn
+  std.crypto.aead.aegis.Aegis128X4  alias
+  std.crypto.aead.aegis.Aegis128X2  alias
+  std.crypto.aead.aegis.Aegis128L  alias
+  std.crypto.aead.aegis.Aegis256X4  alias
+  std.crypto.aead.aegis.Aegis256X2  alias
+  std.crypto.aead.aegis.Aegis256  alias
+  std.crypto.aead.aegis.Aegis128X4_256  alias
+  std.crypto.aead.aegis.Aegis128X2_256  alias
+  std.crypto.aead.aegis.Aegis128L_256  alias
+  std.crypto.aead.aegis.Aegis256X4_256  alias
+  std.crypto.aead.aegis.Aegis256X2_256  alias
+  std.crypto.aead.aegis.Aegis256_256  alias
+  std.crypto.aead.aes_gcm  struct
+  std.crypto.aead.aes_gcm.Aes128Gcm  const
+  std.crypto.aead.aes_gcm.Aes256Gcm  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().tag_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().nonce_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().key_length  const
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().encrypt  fn
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm().decrypt  fn
+  std.crypto.aead.aes_gcm_siv  struct
+  std.crypto.aead.aes_gcm_siv.Aes128GcmSiv  const
+  std.crypto.aead.aes_gcm_siv.Aes256GcmSiv  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().tag_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().nonce_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().key_length  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().encrypt  fn
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().decrypt  fn
+  std.crypto.aead.aes_siv  struct
+  std.crypto.aead.aes_siv.Aes128Siv  const
+  std.crypto.aead.aes_siv.Aes256Siv  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().tag_length  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().key_length  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encrypt  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decrypt  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().encryptWithAdVector  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().decryptWithAdVector  fn
+  std.crypto.aead.aes_ocb  struct
+  std.crypto.aead.aes_ocb.Aes128Ocb  const
+  std.crypto.aead.aes_ocb.Aes256Ocb  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().key_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().nonce_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().tag_length  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.star  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.dol  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.table  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.upto  field
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[then]  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb.[else]  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().encrypt  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().decrypt  fn
+  std.crypto.aead.aes_ccm  ns
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMacAes128  const
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac  fn
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac()  struct
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().key_length  const
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().block_length  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().mac_length  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().cipher_ctx  field
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().buf  field
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().pos  field
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().create  fn
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().init  fn
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().update  fn
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().final  fn
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().finalResult  fn
+  std.crypto.aead.aes_ccm.Aes128Ccm0  const
+  std.crypto.aead.aes_ccm.Aes128Ccm8  const
+  std.crypto.aead.aes_ccm.Aes128Ccm16  const
+  std.crypto.aead.aes_ccm.Aes256Ccm0  const
+  std.crypto.aead.aes_ccm.Aes256Ccm8  const
+  std.crypto.aead.aes_ccm.Aes256Ccm16  const
+  std.crypto.aead.aes_ccm.AesCcm().key_length  const
+  std.crypto.aead.aes_ccm.AesCcm().tag_length  alias
+  std.crypto.aead.aes_ccm.AesCcm().nonce_length  alias
+  std.crypto.aead.aes_ccm.AesCcm().encrypt  fn
+  std.crypto.aead.aes_ccm.AesCcm().decrypt  fn
+  std.crypto.aead.ascon  struct
+  std.crypto.aead.ascon.AsconAead128  struct
+  std.crypto.aead.ascon.AsconAead128.tag_length  const
+  std.crypto.aead.ascon.AsconAead128.nonce_length  const
+  std.crypto.aead.ascon.AsconAead128.key_length  const
+  std.crypto.aead.ascon.AsconAead128.block_length  const
+  std.crypto.aead.ascon.AsconAead128.AeadState.st  field
+  std.crypto.aead.ascon.AsconAead128.AeadState.k0  field
+  std.crypto.aead.ascon.AsconAead128.AeadState.k1  field
+  std.crypto.aead.ascon.AsconAead128.encrypt  fn
+  std.crypto.aead.ascon.AsconAead128.decrypt  fn
+  std.crypto.aead.chacha_poly  struct
+  std.crypto.aead.chacha_poly.ChaCha20Poly1305  const
+  std.crypto.aead.chacha_poly.ChaCha12Poly1305  const
+  std.crypto.aead.chacha_poly.ChaCha8Poly1305  const
+  std.crypto.aead.chacha_poly.XChaCha20Poly1305  const
+  std.crypto.aead.chacha_poly.XChaCha12Poly1305  const
+  std.crypto.aead.chacha_poly.XChaCha8Poly1305  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.a  field
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.b  field
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.c  field
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound.d  field
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().nonce_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().key_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().block_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().xor  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF().stream  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce().nonce_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce().key_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce().block_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce().xor  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce().stream  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF().nonce_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF().key_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF().block_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF().xor  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF().stream  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305().tag_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305().nonce_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305().key_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305().encrypt  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305().decrypt  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().tag_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().nonce_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().key_length  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().encrypt  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305().decrypt  fn
+  std.crypto.aead.isap  ns
+  std.crypto.aead.isap.IsapA128A  struct
+  std.crypto.aead.isap.IsapA128A.key_length  const
+  std.crypto.aead.isap.IsapA128A.nonce_length  const
+  std.crypto.aead.isap.IsapA128A.tag_length  const
+  std.crypto.aead.isap.IsapA128A.st  field
+  std.crypto.aead.isap.IsapA128A.encrypt  fn
+  std.crypto.aead.isap.IsapA128A.decrypt  fn
+  std.crypto.aead.salsa_poly  struct
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305  struct
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.tag_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.nonce_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.key_length  alias
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.encrypt  fn
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.decrypt  fn
+
+## private (212) — not callable at these paths from outside their source file
+  std.crypto.aead.aegis.variants  ns
+  std.crypto.aead.aegis.variants.std  modref
+  std.crypto.aead.aegis.variants.crypto  alias
+  std.crypto.aead.aegis.variants.mem  alias
+  std.crypto.aead.aegis.variants.assert  alias
+  std.crypto.aead.aegis.variants.AuthenticationError  alias
+  std.crypto.aead.aegis.variants.repeat16u8  fn
+  std.crypto.aead.aegis.variants.State128X  fn
+  std.crypto.aead.aegis.variants.State128X()  struct
+  std.crypto.aead.aegis.variants.State128X().AesBlockVec  const
+  std.crypto.aead.aegis.variants.State128X().State  alias
+  std.crypto.aead.aegis.variants.State128X().aes_block_length  alias
+  std.crypto.aead.aegis.variants.State128X().rate  const
+  std.crypto.aead.aegis.variants.State128X().alignment  alias
+  std.crypto.aead.aegis.variants.State128X().init  fn
+  std.crypto.aead.aegis.variants.State128X().update  fn
+  std.crypto.aead.aegis.variants.State128X().absorb  fn
+  std.crypto.aead.aegis.variants.State128X().enc  fn
+  std.crypto.aead.aegis.variants.State128X().dec  fn
+  std.crypto.aead.aegis.variants.State128X().decLast  fn
+  std.crypto.aead.aegis.variants.State128X().finalize  fn
+  std.crypto.aead.aegis.variants.State128X().finalizeMac  fn
+  std.crypto.aead.aegis.variants.Aegis128XGeneric  fn
+  std.crypto.aead.aegis.variants.Aegis128XGeneric()  struct
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().State  const
+  std.crypto.aead.aegis.variants.Aegis128XGeneric().alignment  alias
+  std.crypto.aead.aegis.variants.State256X  fn
+  std.crypto.aead.aegis.variants.State256X()  struct
+  std.crypto.aead.aegis.variants.State256X().AesBlockVec  const
+  std.crypto.aead.aegis.variants.State256X().State  alias
+  std.crypto.aead.aegis.variants.State256X().aes_block_length  alias
+  std.crypto.aead.aegis.variants.State256X().rate  alias
+  std.crypto.aead.aegis.variants.State256X().alignment  alias
+  std.crypto.aead.aegis.variants.State256X().init  fn
+  std.crypto.aead.aegis.variants.State256X().update  fn
+  std.crypto.aead.aegis.variants.State256X().absorb  fn
+  std.crypto.aead.aegis.variants.State256X().enc  fn
+  std.crypto.aead.aegis.variants.State256X().dec  fn
+  std.crypto.aead.aegis.variants.State256X().decLast  fn
+  std.crypto.aead.aegis.variants.State256X().finalize  fn
+  std.crypto.aead.aegis.variants.State256X().finalizeMac  fn
+  std.crypto.aead.aegis.variants.Aegis256XGeneric  fn
+  std.crypto.aead.aegis.variants.Aegis256XGeneric()  struct
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().State  const
+  std.crypto.aead.aegis.variants.Aegis256XGeneric().alignment  alias
+  std.crypto.aead.aegis.variants.AegisMac  fn
+  std.crypto.aead.aegis.variants.AegisMac()  struct
+  std.crypto.aead.aegis.variants.AegisMac().Mac  alias
+  std.crypto.aead.aegis.variants.htest  ns
+  std.crypto.aead.aegis.variants.testing  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig"  ns
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".std  modref
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".assert  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".crypto  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".debug  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".Ghash  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".math  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".mem  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".modes  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AuthenticationError  alias
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm  fn
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".AesGcm()  struct
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".htest  nsref
+  std.crypto.aead.aes_gcm.@"aes_gcm.zig".testing  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig"  ns
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".std  modref
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".assert  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".crypto  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".debug  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".mem  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".math  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".modes  nsref
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".Polyval  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AuthenticationError  alias
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv  fn
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv()  struct
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().zeros  const
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".AesGcmSiv().deriveKeys  fn
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".htest  nsref
+  std.crypto.aead.aes_gcm_siv.@"aes_gcm_siv.zig".testing  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig"  ns
+  std.crypto.aead.aes_siv.@"aes_siv.zig".std  modref
+  std.crypto.aead.aes_siv.@"aes_siv.zig".assert  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".crypto  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".debug  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".mem  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".math  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".modes  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".Cmac  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AuthenticationError  alias
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv()  struct
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().CmacImpl  const
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().s2v  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".AesSiv().dbl  fn
+  std.crypto.aead.aes_siv.@"aes_siv.zig".htest  nsref
+  std.crypto.aead.aes_siv.@"aes_siv.zig".testing  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig"  ns
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".std  modref
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".builtin  modref
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".crypto  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".aes  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".assert  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".math  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".mem  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AuthenticationError  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".Block  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb()  struct
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx  struct
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.double  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.precomp  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().Lx.init  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().hash  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().getOffset  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().has_aesni  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().has_armaes  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".AesOcb().wb  const
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".xorBlocks  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".xorWith  fn
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".hexToBytes  alias
+  std.crypto.aead.aes_ocb.@"aes_ocb.zig".testing  alias
+  std.crypto.aead.aes_ccm.std  modref
+  std.crypto.aead.aes_ccm.assert  alias
+  std.crypto.aead.aes_ccm.crypto  alias
+  std.crypto.aead.aes_ccm.mem  alias
+  std.crypto.aead.aes_ccm.modes  alias
+  std.crypto.aead.aes_ccm.AuthenticationError  alias
+  std.crypto.aead.aes_ccm.cbc_mac  ns
+  std.crypto.aead.aes_ccm.cbc_mac.std  modref
+  std.crypto.aead.aes_ccm.cbc_mac.crypto  alias
+  std.crypto.aead.aes_ccm.cbc_mac.mem  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Self  alias
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().BlockCipherCtx  const
+  std.crypto.aead.aes_ccm.cbc_mac.CbcMac().Block  const
+  std.crypto.aead.aes_ccm.cbc_mac.testing  alias
+  std.crypto.aead.aes_ccm.AesCcm  fn
+  std.crypto.aead.aes_ccm.AesCcm()  struct
+  std.crypto.aead.aes_ccm.AesCcm().formatCtrBlock  fn
+  std.crypto.aead.aes_ccm.AesCcm().computeCbcMac  fn
+  std.crypto.aead.aes_ccm.AesCcm().formatB0Block  fn
+  std.crypto.aead.aes_ccm.AesCcm().encodeAdLength  fn
+  std.crypto.aead.aes_ccm.testing  alias
+  std.crypto.aead.aes_ccm.fmt  alias
+  std.crypto.aead.aes_ccm.hexToBytes  alias
+  std.crypto.aead.ascon.AsconAead128.AeadState  struct
+  std.crypto.aead.ascon.AsconAead128.AeadState.init  fn
+  std.crypto.aead.ascon.AsconAead128.AeadState.processAd  fn
+  std.crypto.aead.ascon.AsconAead128.AeadState.finalize  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig"  ns
+  std.crypto.aead.chacha_poly.@"chacha20.zig".std  nsref
+  std.crypto.aead.chacha_poly.@"chacha20.zig".builtin  modref
+  std.crypto.aead.chacha_poly.@"chacha20.zig".crypto  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".math  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".mem  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".assert  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".testing  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".maxInt  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".Poly1305  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".AuthenticationError  alias
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().Lane  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().BlockVec  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().initContext  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().chacha20Core  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().hashToBytes  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().contextFeedback  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().chacha20Xor  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().chacha20Stream  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaVecImpl().hchacha20  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().BlockVec  const
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().initContext  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().QuarterRound  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().Rp  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().chacha20Core  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().hashToBytes  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().contextFeedback  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().chacha20Xor  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().chacha20Stream  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaNonVecImpl().hchacha20  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaImpl  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".keyToWords  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".extend  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaIETF()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaWith64BitNonce()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaIETF()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".ChaChaPoly1305()  struct
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305  fn
+  std.crypto.aead.chacha_poly.@"chacha20.zig".XChaChaPoly1305()  struct
+  std.crypto.aead.isap.std  modref
+  std.crypto.aead.isap.crypto  alias
+  std.crypto.aead.isap.debug  alias
+  std.crypto.aead.isap.mem  alias
+  std.crypto.aead.isap.math  alias
+  std.crypto.aead.isap.testing  alias
+  std.crypto.aead.isap.Ascon  const
+  std.crypto.aead.isap.AuthenticationError  alias
+  std.crypto.aead.isap.IsapA128A.iv1  const
+  std.crypto.aead.isap.IsapA128A.iv2  const
+  std.crypto.aead.isap.IsapA128A.iv3  const
+  std.crypto.aead.isap.IsapA128A.absorb  fn
+  std.crypto.aead.isap.IsapA128A.trickle  fn
+  std.crypto.aead.isap.IsapA128A.mac  fn
+  std.crypto.aead.isap.IsapA128A.xor  fn
+  std.crypto.aead.salsa_poly.XSalsa20Poly1305.rounds  const
+--- stderr
+=== run map doc std.fmt.parseInt (exit 0)
+--- stdout
+std.fmt.parseInt  (fn)
+  fn parseInt(comptime T: type, buf: []const u8, base: u8) ParseIntError!T
+  → fn (comptime type, []const u8, u8) anytype
+
+  Parses the string `buf` as signed or unsigned representation in the specified base of an integral value of type `T`. When `base` is zero the string prefix is examined to detect the true base: * A prefix of "0b" implies base=2, * A prefix of "0o" implies base=8, * A prefix of "0x" implies base=16, * Otherwise base=10 is assumed. Ignores '_' character in `buf`. See also `parseUnsigned`.
+
+  example (a std test of this declaration):
+    test parseInt {
+        try testing.expectEqual(-10, try parseInt(i32, "-10", 10));
+        try testing.expectEqual(10, try parseInt(i32, "+10", 10));
+        try testing.expectEqual(10, try parseInt(u32, "+10", 10));
+        try testing.expectError(error.Overflow, parseInt(u32, "-10", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, " 10", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "10 ", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "_10_", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "0x_10_", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "0x10_", 10));
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "0x_10", 10));
+        try testing.expectEqual(255, try parseInt(u8, "255", 10));
+        try testing.expectError(error.Overflow, parseInt(u8, "256", 10));
+    
+        // +0 and -0 should work for unsigned
+        try testing.expectEqual(0, try parseInt(u8, "-0", 10));
+        try testing.expectEqual(0, try parseInt(u8, "+0", 10));
+    
+        // ensure minInt is parsed correctly
+        try testing.expectEqual(math.minInt(i1), try parseInt(i1, "-1", 10));
+        try testing.expectEqual(math.minInt(i8), try parseInt(i8, "-128", 10));
+        try testing.expectEqual(math.minInt(i43), try parseInt(i43, "-4398046511104", 10));
+    
+        // empty string or bare +- is invalid
+        try testing.expectError(error.InvalidCharacter, parseInt(u32, "", 10));
+    … (34 more lines)
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map doc std.ArrayList.append (exit 0)
+--- stdout
+# std.ArrayList.append is std.array_list.Aligned().append
+
+std.array_list.Aligned().append  (fn)
+  fn append(self: *Self, gpa: Allocator, item: T) Allocator.Error!void
+
+  Extend the list by 1 element. Allocates more memory as necessary. Invalidates element pointers if additional memory is needed.
+
+  usage (a std test in std.array_list that calls append(; 9 more):
+    test "last" {
+        const a = testing.allocator;
+    
+        var list: ArrayList(u32) = .empty;
+        defer list.deinit(a);
+    
+        try testing.expectEqual(list.last(), null);
+    
+        try list.append(a, 2);
+        try testing.expectEqual(list.last().?, 2);
+    }
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map doc @intCast (exit 0)
+--- stdout
+@intCast  (builtin)
+  @intCast(int: anytype) anytype
+
+  Converts an integer to another integer while keeping the same numerical value. The return type is the inferred result type. Attempting to convert a number which is out of range of the destination type results in safety-checked Illegal Behavior. To truncate the significant bits of a number out of range of the destination type, use @truncate. If T is comptime_int, then this is semantically equivalent to Type Coercion.
+
+  example (from the language reference):
+    test "integer cast panic" {
+        var a: u16 = 0xabcd; // runtime-known
+        _ = &a;
+        const b: u8 = @intCast(a);
+        _ = b;
+    }
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map doc @Type (exit 1)
+--- stdout
+--- stderr
+@Type not in the map
+=== run map doc std.Build.RunError (exit 1)
+--- stdout
+--- stderr
+std.Build.RunError not in the map
+  did you mean: std.process.RunError
+=== run map doc std.parseInt (exit 1)
+--- stdout
+--- stderr
+std.parseInt not in the map
+  did you mean: std.fmt.parseInt
+=== run map doc std.posix.SO.REUSEADDR (exit 0)
+--- stdout
+std.posix.SO.REUSEADDR  (resolved)
+  → 2
+  (the compiler's answer for the map's target: a member of a const chosen per platform, whose
+   arms the map lists as `[…]` variants; which arm this target takes is the compiler's to say)
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map doc std.mem.Allocator (exit 0)
+--- stdout
+std.mem.Allocator  (ns)
+  → mem.Allocator
+
+  The standard memory allocation interface.
+
+  example (a std test of this declaration):
+    test "free single-pointer to array" {
+        const allocator = std.testing.allocator;
+        {
+            const allocation = try allocator.alloc(u32, 128);
+            allocation[127] = 0;
+            const ptr: *[127:0]u32 = allocation[0..127 :0];
+            allocator.free(ptr);
+        }
+        {
+            const allocation = try allocator.alloc(u32, 128);
+            allocation[127] = 0;
+            const ptr: *[127:0]u32 = allocation[0..127 :0];
+            if (allocator.resize(ptr, 16)) {
+                allocator.free(ptr[0..16]);
+            } else allocator.free(ptr);
+        }
+        {
+            const allocation = try allocator.alloc(u32, 128);
+            allocation[127] = 0;
+            const ptr: *[127:0]u32 = allocation[0..127 :0];
+            if (allocator.remap(ptr, 16)) |new| {
+                allocator.free(new);
+            } else allocator.free(ptr);
+        }
+        {
+    … (10 more lines)
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map doc std.heap.ArenaAllocator.init (exit 0)
+--- stdout
+std.heap.ArenaAllocator.init  (fn)
+  fn init(child_allocator: Allocator) ArenaAllocator
+  → fn (mem.Allocator) heap.ArenaAllocator
+
+  usage (a std test in std.heap.ArenaAllocator that calls init(; 3 more):
+    test ArenaAllocator {
+        var arena_allocator = ArenaAllocator.init(page_allocator);
+        defer arena_allocator.deinit();
+        const allocator = arena_allocator.allocator();
+    
+        try testAllocator(allocator);
+        try testAllocatorAligned(allocator);
+        try testAllocatorLargeAlignment(allocator);
+        try testAllocatorAlignedShrink(allocator);
+    }
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== run map (exit 2)
+--- stdout
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+--- stderr
+=== run map bogus (exit 2)
+--- stdout
+--- stderr
+unknown map command: bogus
+
+zephem map — read the complete zephem std map (deterministic, no AI/DB)
+
+  map find <terms...>   keyword search over the whole map (path/name/sig/doc)
+  map show <path>       list a module/namespace subtree
+  map doc  <path>       signature + doc for one exact path
+
+  --limit N             cap `find` results (default 12)
+
+  exit: 0 found · 1 nothing matched · 2 usage · 3 map unavailable
+=== ZEPHEM_LOOKUP=$WORK/glk/lookup.tsv run map doc std.mem.eql (exit 0)
+--- stdout
+std.mem.eql  (fn)
+  fn eql(comptime T: type, a: []const T, b: []const T) bool
+  → fn (comptime type, anytype, anytype) bool
+
+  Returns true if and only if the slices have the same length and all elements compare true using equality operator.
+
+  example (a std test of this declaration):
+    test eql {
+        try testing.expect(eql(u8, "abcd", "abcd"));
+        try testing.expect(!eql(u8, "abcdef", "abZdef"));
+        try testing.expect(!eql(u8, "abcdefg", "abcdef"));
+    
+        comptime {
+            try testing.expect(eql(type, &.{ bool, f32 }, &.{ bool, f32 }));
+            try testing.expect(!eql(type, &.{ bool, f32 }, &.{ f32, bool }));
+            try testing.expect(!eql(type, &.{ bool, f32 }, &.{bool}));
+    
+            try testing.expect(eql(comptime_int, &.{ 1, 2, 3 }, &.{ 1, 2, 3 }));
+            try testing.expect(!eql(comptime_int, &.{ 1, 2, 3 }, &.{ 3, 2, 1 }));
+            try testing.expect(!eql(comptime_int, &.{1}, &.{ 1, 2 }));
+        }
+    
+        try testing.expect(eql(void, &.{ {}, {} }, &.{ {}, {} }));
+        try testing.expect(!eql(void, &.{{}}, &.{ {}, {} }));
+    
+        const x: [3]f64 = .{ 42.0, math.nan(f64), 3.1415 };
+        try testing.expect(!eql(f64, &x, &x));
+    }
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+(rebuilt the lookup table: it was missing or older than the map)
+=== ZEPHEM_LOOKUP=$WORK/glk/lookup.tsv run look std.mem.eql (exit 0)
+--- stdout
+# zlook: std.mem.eql  (3 shown of 3 hits · 1 private, tagged [priv])
+
+  std.mem.eql  (fn)
+      fn eql(comptime T: type, a: []const T, b: []const T) bool
+      → fn (comptime type, anytype, anytype) bool
+      ⌁ Returns true if and only if the slices have the same length and all elements compare true using equality operator.
+  std.static_string_map.defaultEql  (fn)
+      fn defaultEql(a: []const u8, b: []const u8) bool
+      → fn ([]const u8, []const u8) bool
+      ⌁ Like `std.mem.eql`, but takes advantage of the fact that the lengths of `a` and `b` are known to be equal.
+  std.mem.eqlBytes  (fn)  [priv]
+      fn eqlBytes(a: []const u8, b: []const u8) bool
+      ⌁ std.mem.eql heavily optimized for slices of bytes.
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== ls $WORK/glk
+examples.tsv
+lookup.stamp
+lookup.tsv
+=== cd:$FIX/proj run map doc std.mem.eql (exit 0)
+--- stdout
+std.mem.eql  (fn)
+  fn eql(comptime T: type, a: []const T, b: []const T) bool
+  → fn (comptime type, anytype, anytype) bool
+
+  Returns true if and only if the slices have the same length and all elements compare true using equality operator.
+
+  example (a std test of this declaration):
+    test eql {
+        try testing.expect(eql(u8, "abcd", "abcd"));
+        try testing.expect(!eql(u8, "abcdef", "abZdef"));
+        try testing.expect(!eql(u8, "abcdefg", "abcdef"));
+    
+        comptime {
+            try testing.expect(eql(type, &.{ bool, f32 }, &.{ bool, f32 }));
+            try testing.expect(!eql(type, &.{ bool, f32 }, &.{ f32, bool }));
+            try testing.expect(!eql(type, &.{ bool, f32 }, &.{bool}));
+    
+            try testing.expect(eql(comptime_int, &.{ 1, 2, 3 }, &.{ 1, 2, 3 }));
+            try testing.expect(!eql(comptime_int, &.{ 1, 2, 3 }, &.{ 3, 2, 1 }));
+            try testing.expect(!eql(comptime_int, &.{1}, &.{ 1, 2 }));
+        }
+    
+        try testing.expect(eql(void, &.{ {}, {} }, &.{ {}, {} }));
+        try testing.expect(!eql(void, &.{{}}, &.{ {}, {} }));
+    
+        const x: [3]f64 = .{ 42.0, math.nan(f64), 3.1415 };
+        try testing.expect(!eql(f64, &x, &x));
+    }
+
+(from the zephem map — the source of truth; if it's stale, regenerate the map)
+--- stderr
+=== cd:$FIX/proj run deps -h (exit 0)
+--- stdout
+usage: zephem deps [PROJECT_DIR]
+
+  map the dependencies of the Zig project in PROJECT_DIR (default: .) so `look` and
+  `map` cover them. Packages must be fetched first: `zig build --fetch` in the project.
+  Maps go to data/deps/ (git-ignored); `rm -rf data/deps` forgets them all.
+--- stderr
+=== cd:$WORK run look std.mem.find (exit 0)
+--- stdout
+# zlook: std.mem.find  (12 shown of 38 hits)
+
+  std.mem.find  (fn)
+      fn find(comptime T: type, haystack: []const T, needle: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Search for needle in haystack and return the index of the first occurrence. Uses Boyer-Moore-Horspool algorithm on large…
+  std.mem.findAny  (fn)
+      fn findAny(comptime T: type, slice: []const T, values: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Linear search for the index of any value in the provided list inside a slice. Returns null if no values are found.
+  std.mem.findPos  (fn)
+      fn findPos(comptime T: type, haystack: []const T, start_index: usize, needle: []const T) ?usize
+      → fn (comptime type, anytype, usize, anytype) ?usize
+      ⌁ Uses Boyer-Moore-Horspool algorithm on large inputs; `findPosLinear` on small inputs.
+  std.mem.findMin  (fn)
+      fn findMin(comptime T: type, slice: []const T) usize
+      → fn (comptime type, anytype) usize
+      ⌁ Returns the index of the smallest number in a slice. O(n). `slice` must not be empty.
+  std.mem.findMax  (fn)
+      fn findMax(comptime T: type, slice: []const T) usize
+      → fn (comptime type, anytype) usize
+      ⌁ Returns the index of the largest number in a slice. O(n). `slice` must not be empty.
+  std.mem.findDiff  (fn)
+      fn findDiff(comptime T: type, a: []const T, b: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Compares two slices and returns the index of the first inequality. Returns null if the slices are equal.
+  std.mem.findNone  (fn)
+      fn findNone(comptime T: type, slice: []const T, values: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Find the first item in `slice` which is not contained in `values`. Comparable to `strspn` in the C standard library.
+  std.mem.findLast  (fn)
+      fn findLast(comptime T: type, haystack: []const T, needle: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Find the index in a slice of a sub-slice, searching from the end backwards. To start looking at a different index, slice…
+  std.mem.findScalar  (fn)
+      fn findScalar(comptime T: type, slice: []const T, value: T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Linear search for the index of a scalar value inside a slice.
+  std.mem.findAnyPos  (fn)
+      fn findAnyPos(comptime T: type, slice: []const T, start_index: usize, values: []const T) ?usize
+      → fn (comptime type, anytype, usize, anytype) ?usize
+      ⌁ Linear search for the index of any value in the provided list inside a slice, starting from a given position. Returns nu…
+  std.mem.findMinMax  (fn)
+      fn findMinMax(comptime T: type, slice: []const T) struct { usize, usize }
+      → fn (comptime type, anytype) struct { usize, usize }
+      ⌁ Finds the indices of the smallest and largest number in a slice. O(n). Returns the indices of the smallest and largest n…
+  std.mem.findLastAny  (fn)
+      fn findLastAny(comptime T: type, slice: []const T, values: []const T) ?usize
+      → fn (comptime type, anytype, anytype) ?usize
+      ⌁ Linear search for the last index of any value in the provided list inside a slice. Returns null if no values are found.
+
+(from the zephem map — the source of truth; if stale, regenerate zephem. Full error sets: `zephem map doc <path>`)
+--- stderr
+=== ZEPHEM_HOME=no/such run map doc std.mem.eql (exit 3)
+--- stdout
+--- stderr
+⚠ zephem map at no/such/data/std has no PINNED stamp — regenerate with `zephem std`.
+zephem: the map is unavailable (FileNotFound) — regenerate it: `zephem std`
+=== ZEPHEM_DATA=no/such run docs --check (exit 3)
+--- stdout
+--- stderr
+zephem docs: ✗ could not run: FileNotFound — a file or folder it needs is missing (has `zephem std` been run? does $ZEPHEM_DATA point at a map folder?)
