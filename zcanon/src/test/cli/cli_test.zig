@@ -878,26 +878,35 @@ fn touchAfterStamp(s: *h.Sandbox, rel: []const u8, secs: usize) !void {
     try f.setTimestamps(s.io, .{ .modify_timestamp = .{ .new = .fromNanoseconds(t) } });
 }
 
-test "cli: a Bash run finds edits anywhere under home, ignoring cd and ~" {
-    var s = try box("bash-home");
+test "cli: Z14: a Bash run checks recent files' folders, the working folder and named paths, not all of home" {
+    var s = try box("bash-recent");
     defer s.deinit();
     const env = try bashHome(&s);
 
-    // Nothing edited: `cd ~` must stay silent (it used to report a truncated search).
+    // Nothing edited: `cd ~` stays silent.
     const quiet = try s.hookBash(try s.path("home"), "cd ~; ls", &env);
     try testing.expectEqualStrings("", quiet.stdout);
 
-    // An edit deep under home is found although the command never names its directory;
-    // one under a dot-directory is not walked.
-    _ = try s.write("home/a/b/deep.zig", dirty_zig);
-    _ = try s.write("home/.hidden/x.zig", dirty_zig);
-    try touchAfterStamp(&s, "home/a/b/deep.zig", 1);
-    try touchAfterStamp(&s, "home/.hidden/x.zig", 1);
-    const r = try s.hookBash("/nonexistent", "cd ~ && python3 edit.py", &env);
+    // An edit through Write puts known.zig on the recent list.
+    const known = try s.write("home/proj/src/known.zig", clean_zig);
+    _ = try s.hookEnv(known, &env);
+    try testing.expect(s.exists("config/recent.tsv"));
+
+    // Then a shell command changes known.zig, adds a file beside it, one in the working
+    // folder, one it names by a relative path, and one far away that nothing points at.
+    _ = try s.write("home/proj/src/known.zig", dirty_zig);
+    _ = try s.write("home/proj/src/sibling.zig", dirty_zig);
+    _ = try s.write("home/ws/here.zig", dirty_zig);
+    _ = try s.write("home/named/n.zig", dirty_zig);
+    _ = try s.write("home/far/away/deep.zig", dirty_zig);
+    for ([_][]const u8{ "home/proj/src/known.zig", "home/proj/src/sibling.zig", "home/ws/here.zig", "home/named/n.zig", "home/far/away/deep.zig" }) |rel|
+        try touchAfterStamp(&s, rel, 1);
+    const r = try s.hookBash(try s.path("home/ws"), "python3 edit.py && sed -i 's/a/b/' ../named/n.zig", &env);
     const ctx = (try h.additionalContext(s.gpa(), r.stdout)).?;
-    try testing.expect(std.mem.find(u8, ctx, "deep.zig") != null);
-    try testing.expect(std.mem.find(u8, ctx, "x.zig") == null);
-    try testing.expect(std.mem.find(u8, ctx, "search for edited .zig files stopped") == null);
+    for ([_][]const u8{ "known.zig", "sibling.zig", "here.zig", "n.zig" }) |name|
+        try testing.expect(std.mem.find(u8, ctx, name) != null);
+    // The limit the owner chose (2026-12-11): an unrelated new file is found by its first edit.
+    try testing.expect(std.mem.find(u8, ctx, "deep.zig") == null);
 }
 
 test "cli: a Bash run skips the .zig files Zig itself writes (dependencies, Windows global cache)" {
@@ -915,9 +924,8 @@ test "cli: a Bash run skips the .zig files Zig itself writes (dependencies, Wind
     const ctx = (try h.additionalContext(s.gpa(), r.stdout)).?;
     try testing.expect(std.mem.find(u8, ctx, "mine.zig") != null);
     try testing.expect(std.mem.find(u8, ctx, "dep.zig") == null);
-    // Only Windows keeps Zig's global cache there; elsewhere it is an ordinary directory.
-    const cache_seen = std.mem.find(u8, ctx, "builtin.zig") != null;
-    try testing.expectEqual(@import("builtin").os.tag != .windows, cache_seen);
+    // Nothing outside the working folder's own files is searched (Z14).
+    try testing.expect(std.mem.find(u8, ctx, "builtin.zig") == null);
 }
 
 test "cli: a Bash run that changed many .zig files checks the newest and lists the rest" {

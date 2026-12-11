@@ -309,41 +309,29 @@ test "a Bash payload missing cwd or command yields null" {
     try testing.expect(hook.bashFromPayload(a.allocator(), "not json") == null);
 }
 
-fn expectRoots(want: []const []const u8, home: ?[]const u8, cwd: []const u8, command: []const u8) !void {
+fn expectDirs(want: []const []const u8, cwd: []const u8, command: []const u8, recent_files: []const []const u8) !void {
     var a = arena();
     defer a.deinit();
-    const got = try hook.bashRoots(a.allocator(), cwd, home, command);
+    const got = try hook.bashDirs(a.allocator(), cwd, command, recent_files);
     try testing.expectEqual(want.len, got.len);
     for (want, got) |w, g| try testing.expectEqualStrings(w, g);
 }
 
-test "roots: the home directory covers a working directory inside it" {
-    try expectRoots(&.{"/home/u"}, "/home/u", "/home/u/ws", "sed -i 's/x/y/' src/a.zig");
+test "Z14: a shell command is checked in the working folder and the folders of recent edits" {
+    try expectDirs(&.{ "/home/u/ws", "/home/u/ws/src", "/home/u/other" }, "/home/u/ws", "zig fmt .", &.{ "/home/u/ws/src/a.zig", "/home/u/other/b.zig", "/home/u/ws/src/c.zig" });
 }
 
-test "roots: a working directory outside home is walked too" {
-    try expectRoots(&.{ "/home/u", "/srv/repo" }, "/home/u", "/srv/repo", "zig fmt .");
+test "Z14: a .zig path named in the command adds its folder, relative ones from the working folder" {
+    try expectDirs(&.{ "/home/u/ws", "/home/u/ws/src" }, "/home/u/ws", "sed -i 's/a/b/' src/new.zig", &.{});
+    try expectDirs(&.{ "/home/u/ws", "/tmp/q" }, "/home/u/ws", "cat >\"/tmp/q/x.zig\" <<'EOF'", &.{});
 }
 
-test "roots: cd targets and ~ in the command are ignored" {
-    // `~` is the caller's home, which need not be this process's (host session, hook in a
-    // container): a host `cd ~` used to walk the whole container home.
-    try expectRoots(&.{"/home/u"}, "/home/u", "/home/u/ws", "cd ~ && cd ~/other && cd /srv/repo; cd -");
-    try expectRoots(&.{"/home/u"}, "/home/u", "/home/u/ws", "cat > ~/lib/src/m.zig");
+test "Z14: cd targets and ~ in the command are ignored, and the home folder is never searched" {
+    try expectDirs(&.{"/home/u/ws"}, "/home/u/ws", "cd ~ && cd ~/other && cd /srv/repo; cd -", &.{});
 }
 
-test "roots: an absolute .zig path outside the roots adds its directory" {
-    try expectRoots(&.{ "/home/u", "/tmp/scratch" }, "/home/u", "/home/u/ws", "sed -i 's/a/b/' /tmp/scratch/t.zig");
-    try expectRoots(&.{ "/home/u", "/tmp/q" }, "/home/u", "/home/u/ws", "cat >\"/tmp/q/x.zig\" <<'EOF'");
-    try expectRoots(&.{"/home/u"}, "/home/u", "/home/u/ws", "zig fmt /home/u/lib/m.zig");
-}
-
-test "roots: no HOME means the working directory, never /" {
-    try expectRoots(&.{"/home/u/ws"}, null, "/home/u/ws", "cd / && ls");
-}
-
-test "roots: duplicates and trailing slashes collapse" {
-    try expectRoots(&.{"/home/u"}, "/home/u/", "/home/u", "sed -i x /home/u/a.zig");
+test "Z14: duplicates and trailing slashes collapse" {
+    try expectDirs(&.{"/home/u/ws"}, "/home/u/ws/", "sed -i x /home/u/ws/a.zig", &.{"/home/u/ws/b.zig"});
 }
 
 // ---- the short view ---------------------------------------------------------

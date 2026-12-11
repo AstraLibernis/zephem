@@ -41,7 +41,10 @@ the book reader). No `nu`, no `sqlite3`, no environment variables to set.
 
 The PostToolUse hook feeds back, on every `.zig` edit — through Edit/Write, or through a shell
 command (`sed -i`, a heredoc, a script, `zig fmt`): after each Bash call it checks every `.zig`
-file modified since the previous tool call anywhere under your home directory (dot-directories and build output skipped) or the working directory, newest first, up to 20 per call:
+file modified since the previous tool call in the working directory, in the folders of the
+last 15 `.zig` files checked (within 10 days), and in the folder of any `.zig` path the command
+names; newest first, up to 20 per call. A new file a command creates elsewhere without naming it
+is checked at its first Edit/Write:
 - `zig ast-check` — real syntax/compile errors
 - `zsnag` — known LLM footguns (the list below)
 

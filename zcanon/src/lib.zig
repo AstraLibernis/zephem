@@ -21,3 +21,4 @@ pub const advice = @import("advice.zig");
 pub const stdio = @import("stdio.zig");
 pub const zigver = @import("zigver.zig");
 pub const mapindex = @import("mapindex.zig");
+pub const recent = @import("recent.zig");

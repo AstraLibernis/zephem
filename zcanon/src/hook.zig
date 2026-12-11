@@ -118,49 +118,33 @@ pub fn bashFromPayload(arena: std.mem.Allocator, payload: []const u8) ?BashRun {
     return .{ .cwd = strField(obj, "cwd") orelse return null, .command = strField(ti, "command") orelse return null };
 }
 
-/// The directories searched for .zig files a shell command may have edited: the home
-/// directory, the session's working directory, and the directory of every absolute path in the
-/// command ending in `.zig`. Roots nested inside another root are dropped, so no tree is walked
-/// twice; a root that does not exist is skipped by the walker.
+/// The folders searched, one level deep, for .zig files a shell command may have edited (Z14):
+/// the session's working folder, the folder of each recently checked file (`recent.zig`), and
+/// the folder of every `.zig` path the command names, a relative one taken from the working
+/// folder. The home folder is never walked: it cost 6.4 ms per command on a 23,718-entry home
+/// and grew with it. Duplicates and trailing separators collapse; a folder that does not
+/// exist is skipped by the search.
 ///
-/// The command text is NOT parsed for `cd` targets or `~`. Which files changed is decided by
-/// modification time alone, so the roots only bound where to look — and `~` in a command means
-/// the CALLER's home, which is not this process's home when the hook runs in a container for a
-/// host session (a host `cd ~` used to send the walk through the whole container home). `home`
-/// is null when HOME is unset; the walk is then limited to `cwd` and the named files, never `/`.
-pub fn bashRoots(arena: std.mem.Allocator, cwd: []const u8, home: ?[]const u8, command: []const u8) ![]const []const u8 {
-    var roots: std.ArrayList([]const u8) = .empty;
-    if (home) |h| try roots.append(arena, h);
-    try roots.append(arena, cwd);
-
+/// The command is NOT parsed for `cd` targets or `~`: `~` in a command means the CALLER's home,
+/// which is not this process's when the hook runs in a container for a host session.
+pub fn bashDirs(arena: std.mem.Allocator, cwd: []const u8, command: []const u8, recent_files: []const []const u8) ![]const []const u8 {
+    var dirs: std.ArrayList([]const u8) = .empty;
+    try addDir(arena, &dirs, cwd);
+    for (recent_files) |f| try addDir(arena, &dirs, std.Io.Dir.path.dirname(f) orelse continue);
     var it = std.mem.tokenizeAny(u8, command, " \t\r\n;&|()<>");
     while (it.next()) |raw| {
         const t = std.mem.trim(u8, raw, "\"'");
-        if (!std.mem.endsWith(u8, t, ".zig") or !std.Io.Dir.path.isAbsolute(t)) continue;
-        try roots.append(arena, std.Io.Dir.path.dirname(t) orelse continue);
+        if (!std.mem.endsWith(u8, t, ".zig")) continue;
+        const full = if (std.Io.Dir.path.isAbsolute(t)) t else try std.Io.Dir.path.join(arena, &.{ cwd, t });
+        try addDir(arena, &dirs, std.Io.Dir.path.dirname(full) orelse continue);
     }
-
-    var uniq: std.ArrayList([]const u8) = .empty;
-    for (roots.items) |r| {
-        const trimmed = if (r.len > 1) std.mem.trimEnd(u8, r, "/") else r;
-        for (uniq.items) |u| {
-            if (std.mem.eql(u8, u, trimmed)) break;
-        } else try uniq.append(arena, trimmed);
-    }
-    var out: std.ArrayList([]const u8) = .empty;
-    for (uniq.items, 0..) |r, i| {
-        const nested = for (uniq.items, 0..) |other, j| {
-            if (i != j and within(r, other)) break true;
-        } else false;
-        if (!nested) try out.append(arena, r);
-    }
-    return out.items;
+    return dirs.items;
 }
 
-/// `inner` lies strictly beneath `outer` (both without a trailing slash, except `/` itself).
-fn within(inner: []const u8, outer: []const u8) bool {
-    if (inner.len <= outer.len or !std.mem.startsWith(u8, inner, outer)) return false;
-    return std.mem.eql(u8, outer, "/") or inner[outer.len] == '/';
+fn addDir(arena: std.mem.Allocator, dirs: *std.ArrayList([]const u8), dir: []const u8) !void {
+    const d = if (dir.len > 1) std.mem.trimEnd(u8, dir, "/\\") else dir;
+    for (dirs.items) |have| if (std.mem.eql(u8, have, d)) return;
+    try dirs.append(arena, d);
 }
 
 fn strField(o: std.json.ObjectMap, name: []const u8) ?[]const u8 {
