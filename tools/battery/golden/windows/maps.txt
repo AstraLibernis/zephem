@@ -7,7 +7,7 @@
   ✓ data/README.md
   ✓ data/std/extracted/README.md
   ✓ data/std/derived/README.md
-arch: ✓ every doc regenerates byte-identical from data/std + engine source
+docs: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
 === run datasheet --check (exit 0)
 --- stdout
@@ -26,12 +26,12 @@ datasheet: ✓ the committed datasheet is what the map produces (74266 commands,
   ✓ data/README.md
   ✓ data/std/extracted/README.md
   ✓ data/std/derived/README.md
-arch: ✓ regenerated the markdown docs from data/std + engine source
+docs: ✓ regenerated the markdown docs from data/std + engine source
 --- stderr
 === git-status data docs README.md PLAN.md parse/README.md reflect/README.md
 === run std --check (exit 0)
 --- stdout
-[check]    proving reproducibility  (zig 0.17.1, depth 24)
+[check]    proving reproducibility  (zig 0.17.1)
   extracted/nodes.tsv: intrinsic ✓   reproduces-manifest ✓   on-disk-matches-manifest ✓
   extracted/attrs.tsv: intrinsic ✓   reproduces-manifest ✓   on-disk-matches-manifest ✓
   extracted/edges.tsv: intrinsic ✓   reproduces-manifest ✓   on-disk-matches-manifest ✓
@@ -47,12 +47,12 @@ reproducible: ✓ two fresh rebuilds agree, reproduce the manifest, and the snap
   scope: local 19783 · cross 18732 · primitive 31297 · module 1228 · generic 1381 · inline 1006 · unresolved 1490
 === run std (exit 0)
 --- stdout
-[forward]  scanning <zig-lib>\std\std.zig  (zig 0.17.1, depth 24)
+[forward]  scanning <zig-lib>\std\std.zig  (zig 0.17.1)
            rows: 88479   files: 533   private: 9080
 [attrs]    190631 rows — doc 15911 · sig 12832 · value 44745 · example 1938 · paramdoc 96
 [builtins] 128 builtins — 124 documented in langref · 19 with an example
 [backward] re-reading the datasets — must reconcile...
-build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
+std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.
 depth: ✓ the depth overlay is current (its inputs are unchanged) — no sweep needed
 --- stderr
 [parse] <zig-lib>\std\std.zig

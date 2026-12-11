@@ -92,21 +92,19 @@ zephem <command> [args]
   every command takes -h/--help
 === run std -h (exit 0)
 --- stdout
-usage: zephem std [--check] [--depth N]
+usage: zephem std [--check]
 
   regenerate the core std map (parse + index + verify + manifest)
 
   --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
 --- stderr
 === run std --help (exit 0)
 --- stdout
-usage: zephem std [--check] [--depth N]
+usage: zephem std [--check]
 
   regenerate the core std map (parse + index + verify + manifest)
 
   --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
 --- stderr
 === run depth -h (exit 0)
 --- stdout
@@ -300,50 +298,82 @@ usage: zephem test
 
   NOTE: rebakes data/lookup.tsv if it is absent or older than the datasets.
 --- stderr
-=== run std --depth (exit 2)
+=== run depth --jobs (exit 2)
 --- stdout
 --- stderr
-zephem: --depth requires a value
+zephem: --jobs requires a value
 
-usage: zephem std [--check] [--depth N]
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
 
-  regenerate the core std map (parse + index + verify + manifest)
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
 
-  --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
-=== run std --depth x (exit 2)
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
+=== run depth --jobs x (exit 2)
 --- stdout
 --- stderr
-zephem: --depth expects a number, got: x
+zephem: --jobs expects a number, got: x
 
-usage: zephem std [--check] [--depth N]
+usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
+                    [--list FILE] [--limit N] [--timeout S] [--jobs N] [--out DIR]
+                    [--log FILE] [--cold] [--run-batch N] [--run-cache DIR]
+                    [--rescue halves|adaptive] [--rescue-dump FILE]
 
-  regenerate the core std map (parse + index + verify + manifest)
+  run the L5 reflection sweep: containers are probed ~50 per object file on one
+  kept-running compiler per lane, then the clean ones reflected ~200 per binary
+  (see src/depth.zig)
 
-  --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
+  --jobs N   lanes (default: CPUs, at most one per 2 GB of RAM — each lane keeps a
+             compiler of ~0.5 GB)
+  --solo     the reference sweep: one `zig run` per container (minutes); produces
+             byte-identical datasets, kept to re-prove the batched one
+  --cold     a fresh compiler for every check instead of kept-running ones (the
+             previous engine, kept to re-prove the same bytes)
+  --log FILE one line per compile: phase, how, items, wall ms, exit, file (TSV)
+  --rescue S how a failing container's bad decls are found: direct (default: group
+             size follows the failure rate seen, each check one function per decl;
+             lab E79, E80); adaptive (the same search through the ONLY filter) or
+             halves (chunks of 16, halved) are kept to re-prove the same bytes
+  --rescue-dump FILE  one line per rescued decl: container, position, name, ok|fail
+  --run-batch N  containers per run binary (default 200)
+  --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === run std --bogus (exit 2)
 --- stdout
 --- stderr
 zephem: unrecognised argument: --bogus
 
-usage: zephem std [--check] [--depth N]
+usage: zephem std [--check]
 
   regenerate the core std map (parse + index + verify + manifest)
 
   --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
 === run std --check --bogus (exit 2)
 --- stdout
 --- stderr
 zephem: unrecognised argument: --bogus
 
-usage: zephem std [--check] [--depth N]
+usage: zephem std [--check]
 
   regenerate the core std map (parse + index + verify + manifest)
 
   --check      prove the map rebuilds; do not overwrite
-  --depth N    parse depth (default 24)
 === run depth --only (exit 2)
 --- stdout
 --- stderr
@@ -515,7 +545,7 @@ usage: zephem deps [PROJECT_DIR]
 === run deps no/such/dir (exit 2)
 --- stdout
 --- stderr
-zephem deps: cannot read no/such/dir\build.zig.zon (FileNotFound) — is no/such/dir a Zig project?
+zephem deps: cannot read no/such/diruild.zig.zon (FileNotFound) — is no/such/dir a Zig project?
 === run depth --only --commit (exit 2)
 --- stdout
 --- stderr
@@ -546,7 +576,7 @@ usage: zephem depth [--commit] [--check] [--solo] [--only P] [--filter S]
   --run-cache DIR  `zig run`'s cache dir (clear it to measure a cold run)
 === ZEPHEM_DATA=$WORK/emptymap run std --check (exit 3)
 --- stdout
-[check]    proving reproducibility  (zig 0.17.1, depth 24)
+[check]    proving reproducibility  (zig 0.17.1)
 --- stderr
 zephem std --check: ✗ extracted/nodes.tsv is missing from <work>/emptymap — run `zephem std` first
 === ZEPHEM_LOOKUP=$WORK/stale/lookup.tsv run look intCast (exit 3)
