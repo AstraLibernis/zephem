@@ -163,93 +163,13 @@ Zig said so" contract.
 
 Each new dataset registers with a harness and ships its own backward check.
 
-## Fixes and tuning plan (opened 2026-12-09)
+## Fixes and tuning (on the bench since 2026-12-09)
 
-**Where this comes from.** The bench reorganisation (parts A-G, finished 2026-12-09, archived in
-[docs/archive/2026-12-bench-reorganisation.md](docs/archive/2026-12-bench-reorganisation.md))
-split the code into session-sized files and proved each step byte-identical. It changed nothing
-the map says. Every problem it found was written down, not fixed: they are all below, with IDs
-(part letter + number), and this section is now the one place they live.
-
-**The rules for every change.**
-1. **One finding (or one shared root cause) per commit.** The commit names the IDs it closes.
-2. **A known-answer test first**: it fails before the change and passes after (a unit test under
-   `src/test/`, or a battery case). No fix lands on "it looks right".
-3. **The output difference is stated and bounded**: exactly which files and rows change and why.
-   Every other output stays byte-identical, proven by `zig build battery -- all` (whose goldens
-   the commit updates with exactly the stated lines) and `zig build verify` + `zig build test`.
-4. **A tuning change must not change any output at all**, and must be measured faster under the
-   lab's benchmark protocol (preflight, warm-up, median of 4, every run verified). A speed-up
-   that cannot be measured is not claimed.
-5. **Each change is recorded** as an experiment in the provenance lab book; the finding's line
-   here is deleted when it is fixed (the record keeps the history).
-6. **Load limits.** Heavy jobs on the tablet use 2-4 lanes (three hard stops under all-core load);
-   `zephem depth` defaults to the CPUs but at most one lane per 2 GB of RAM (3 here). A sweep
-   runs only when the owner asks; a sweep change is proven on the fixed 500-container sample or
-   the 33 containers that need a rescue, and becomes a default only after a full sweep is
-   byte-identical to the committed map.
-7. **What Zig says under a default compile is the fact.** A speed-up that changes the code
-   generator, linker or `builtin` values changes the facts (F43: `-fno-llvm` changed 140 rows) and
-   is not used.
-
-### Phase 0 — baseline and instruments (before any fix)
-
-Phase 0 is done: `zig build battery` (the proof batteries) and `zig build bench` (the timings,
-lab book E50 and E51) are the instruments for every change below. The battery keeps one set of goldens per OS
-(`tools/battery/golden/<os>/`, since 2026-12-11): each OS has its own map, path separators and
-compiler facts. The cases are the same on every OS. The depth suite sweeps one list of eleven containers:
-three that end the same everywhere and all eight whose status differs between the committed
-Linux and Windows maps. `tools/battery/cases/depth-expect.tsv` holds each one's status and row
-count per OS; a container that is poison or partial on an OS is a known failure there, and the
-suite fails when the sweep says otherwise (a known failure that stops failing included). The
-Linux goldens were recorded on 2026-12-11. Owed on Windows: `zig build battery -- --update depth`
-(the list grew, so its golden was removed; the expectations check that run), and one
-`zig build battery -- all` to confirm the `maps` golden, whose `hash` header line was edited by
-hand for the `$MAP` case variable.
-
-### Phase 1 — audit (findings are added here as they are found)
-
-- **P1.1 Error paths: done** (2026-12-09, lab book E52). All 148 `catch` sites and 29 exits in
-  src/, parse/ and derive/ read. Most are deliberate with a stated reason (best-effort caches,
-  "cannot probe, so no warning", analysis-only probes, unreadable files recorded as `nserr`
-  nodes, a fallback to a slower correct path). The wrong ones are B5, B6, C5, F5, G3, G4, G6,
-  G7 (known) and C9, E6, E7, G13, G14, G15 (new, phase 3). The exit-code table to apply
-  everywhere: 0 ok · 1 a check failed or nothing matched · 2 usage · 3 the map or table is
-  unavailable or the command could not run.
-- **P1.2 The same fact computed in more than one place: done** (2026-12-09, lab book E53).
-  Functions defined in several files and every hand-written split were compared. Families, each
-  to become one function with a test when its finding is fixed:
-  1. **Splitting a dotted path: done** (2026-12-09, lab book E55; E2, C7, D7 closed). One
-     quote-aware splitter in `parse/text.zig` (`dottedParent`, `lastSeg`, `pathDepth`), used by
-     the walker, the index, `util`, `lookup`, the overlays and the depth sweep; tested in
-     `src/test/path_test.zig`.
-  2. **Collapsing whitespace: done** (E61, G16): `sig.collapse` went with the dead `sig.zig`;
-     `parse.text.collapse` is the one left.
-  3. **The lookup table's columns**: defined once in `lookup_row.col`, but the writer
-     (`lookup.zig`) fills rows by literal number (`row[14] = …`). Part of **E3**.
-  4. **Exact-name rank**: `look` drops a builtin's `@`, `map find` does not (**E3**).
-  5. **The private filter in `diff`** (**F2**, **F3**); everywhere else privacy is consistent
-     (`diff`'s `isPub`, and `look`/`map`, which find decls at their public home).
-  6. `escapeTsv` is copied into `parse/langref.zig` on purpose (a file belongs to one module);
-     same behaviour, left as is.
-- **P1.3 Work done twice or done slowly: done** (2026-12-09), ranked by what phase 0 measured
-  (the measurements are in lab book E54; timings depend on the machine and are not kept here):
-  1. **C1** the depth probe: by far the largest (fixed, E56).
-  2. **G12** the extractor rebuilt on every `std` (fixed, E70).
-  3. What is left of `std` and `std --check`: loading `nodes`, `attrs`
-     (190k rows) and `builtins` twice, once for the report and once for the self-check;
-     `classifyFactory` twice per fn (**A5**); `manifest.hexFor` a linear scan. Split into stages
-     once G12 is fixed, before changing any of it.
-  4. `diff` (`Table.cell` looks each column up by name on every row, ~280k rows per side),
-     `lookup`, the overlays (`attrs` loaded twice, `resolved` three times, **D4**),
-     `snapshot --check`, `docs`.
-  5. Queries, a little above the floor of starting zephem: the whole 17.7 MB `lookup.tsv` read and
-     scanned per query, rescanned per redirect hop, seven manifests re-read by `ensure` (**E4**).
-     Small per call, but zcanon's hook and agents run many.
-  6. `soloReflect` formatted the status twice (**C4**, fixed, E82).
-
-Phase 1 is done (P1.1-P1.3). Phase 2 is under way: the dotted-path family (E2, C7, D7) is
-fixed.
+zephem is on the provenance lab's bench: audited, fixed and tuned under the lab's rules. The plan
+(the rules for every change, the audit, the open findings, the work packages and their order) is
+lab material and lives in the provenance repository, `studies/zephem/fixes-and-tuning-plan.md`
+(github AstraLibernis/provenance; moved there on 2026-12-11). The fixes are commits here, each
+naming the finding IDs it closes. What follows is what describes zephem itself.
 
 ### What zephem is for, and the datasheet (owner, 2026-12-10)
 
@@ -300,91 +220,6 @@ serve that goes.
 
 These settle D3, D4, A7 and F9, and make D1, D6 and F1-F8, G8 moot: they close when the code
 they are about is deleted.
-
-### Work packages — the open findings grouped by the code they touch (2026-12-09)
-
-Fixed a package at a time: one pass through the code, still one commit per finding or shared
-cause (rule 1). The details stay in the phase lists below; this list groups and orders them. A
-finding's line is deleted from its phase when it is fixed or its code is deleted.
-
-| # | Package | Findings | Where |
-|---|---|---|---|
-| W9 | The depth sweep | done (C1, E56; C5, C9, E81; C4, E82) | `src/depth/` |
-| W10 | `std`'s speed | A5, the repeated loads (P1.3 item 3); G12 done (E70) | `std` command |
-| W11 | Queries | E3, E5, then E4 | `zlook.zig`, `zmap.zig`, `lookup.zig` |
-| R5 | Documents: README, PLAN, data guide | G1, G2, G3, C8, G11 (W12) | `templates/`, `docs.zig` |
-
-R1 (version history, `snapshot`, `diff`; closed F1-F9, G8), R2 (the four unused overlays; closed D1, D3, D4, D6) and R3 (current Zig only; closed A7) are done. C1 (E56), B1 (E58) and the rest of W1 (E59: B4-B8; B3 closed by decision, since the
-self-checks share the one tested splitter on purpose: a second copy is what P1.2 removed) are fixed;
-W2 (E60) is done: B2 was 37 edges (11 `local` that leave their container and 26 `cross` that do
-not; the label followed the file a name resolved in, not the map), and A3 was not latent: 14
-fake error members from commas in doc comments. A1, A2 and A4 change no row of std and are held
-by fixture tests. B1 changed the index, so the Windows depth overlay was re-swept with it (E58). A sweep is needed only when what it reads changes: `PINNED`, `nodes.tsv` or
-`index.tsv` (its manifest records them; `zephem std` says whether one is needed, E61). W5 is
-done: `sig.zig`'s display splitter was dead (no map signature carries `///`) and is gone, with
-its second whitespace collapser (E1, G16). W6 is done (E62): one handler in `main` (an escaping
-error names the command and the cause, exit 3), every "could not run" exit is 3, and the exit
-table is written once in `args.zig`: 0 done · 1 a check failed or nothing matched · 2 usage ·
-3 could not run. The
-Linux map (`data/std/`) caught up on 2026-12-11 (regenerated and swept on Linux). W6 comes
-before W7-W11: with one error handler in place, their fixes return errors
-to it instead of each choosing an exit code. W7 is done (E63): `manifest.install` hashes the
-staged files, deletes the old `SHA256SUMS`, replaces each file whole and writes the manifest
-last, so an interrupted install leaves no manifest (which `std --check` reports) instead of one
-describing the previous files (G7). W8 is done (E64): `deps` reports an unparsable
-`build.zig.zon` or `build.zig` (or one it cannot read) as a problem, exit 1, instead of dropping
-the package's dependencies or calling it "exports no module" (G4); a local package is keyed
-`local-<name>-<8 hex of its project-relative path>`, so two local packages with one name are
-both kept, with a warning, and older versions are pruned only after the whole graph is mapped
-(G5). C5 and C9 are fixed (E81): a failure of this machine during a sweep (out of memory, a
-scratch file that cannot be written, a compiler that cannot be started) is recorded once by
-whichever lane meets it, the other lanes stop taking work, and `zephem depth` exits 3 naming the
-cause with nothing written. Before, a batch panicked the process, the solo path wrote `spawn
-failed` as a container's poison reason (the new test shows the old code even counting such a
-container as resolved with no rows), and the rescue silently left its container poison. C4 is
-fixed (E82): `soloReflect` formats its status once; beside it, out of memory while building a
-verdict used to fall back to the bare path (a status line with no status, a poison line with no
-reason) or to a different reason (`timeout` for `timeout after 90s`); it is now a local failure
-like the rest, and W9 is done.
-
-### Phase 2 — wrong answers (the map, a query or a report says something false)
-
-- **G1 `zephem std --depth N` does nothing**: parsed, validated and printed, never passed to the
-  extractor. Remove the flag (and the "depth 24" in the output) or wire it.
-### Phase 3 — failures that are silent, misleading or crash
-
-- **G3** (the rest; the bare error is fixed, E62) with `$ZEPHEM_DATA` set, the docs read one map
-  and are written under `data/std/`. Part of R5 (docs from the host's map).
-
-### Phase 4 — runtime (only what phase 0 measured)
-
-- **E4** queries: a compact index or a memory-mapped `lookup.tsv`, and one lookup per redirect
-  hop. `lookup.tsv` is a contract with zcanon, which reads it directly: its bytes stay identical.
-- The repeated loads in P1.3 (`std`, overlays, `diff`), each proven byte-identical and faster.
-- The depth sweep: done for now (2026-12-10, see "Performance" below). Open in the lab: the best
-  lane count against memory (H-2026-12-10-4) and the first-launch scan of each new binary
-  (H-2026-12-10-5, needs the owner's approval for any Defender setting). Run on Linux on 2026-12-11:
-  `resolved.tsv` came back byte-identical to the committed Linux map; `status.tsv`, `poison.tsv`
-  and the rest changed only by the rows the fixes of 2026-12-09/10 state.
-
-### Phase 5 — checks, tests and cleanup
-
-- **E3** `look` and `map find` share their helpers, column numbers and exact-name rank (they
-  differ today: `look` ignores a builtin's `@`, `map find` does not).
-- Report text (each a stated output change): **G2** `std` reports as `build_std:`, `docs` as `arch:`, a rejected depth overlay as
-  `build_depth:` (Nushell script names).
-- Stale comments: **E5** `zlook.zig` ("~2 MB table", `query/build_lookup.nu`, a 16-of-20 column
-  list); **C8** `reflect/resolve.zig` names `scripts/build_depth.nu` (three places; changing the
-  template moves every `<gen>` line, which `normReason` drops). The `proc.zig` half of C8 was
-  fixed in part G.
-- **G11** `src/diff.zig`, `src/zmap.zig`, `tools/autodoc-witness/autodoc_dump.zig` and
-  `srcdecls.zig` are not `zig fmt` clean (the battery fixture's `f.zig` is left as it is: it is
-  test input).
-
-### Decisions for the owner
-
-None open: D3, D4, A7 and F9 were settled on 2026-12-09 (see "The owner's configuration
-decisions" above).
 
 ## The parser (shape model) vs organisation (derive)
 
