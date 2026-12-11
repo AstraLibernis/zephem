@@ -401,114 +401,13 @@ pub fn isDeprecated(doc: []const u8) bool {
     };
 }
 
-/// Strip inline `///` parameter-doc prose from a signature.
-///
-/// This is the rule zephem itself now applies at display time, ported (zcanon cannot import
-/// zephem as a module). It replaced a cruder in-place guess here that an adversarial audit
-/// proved wrong on 17 of the 68 affected signatures — `std.Io.Dir.readFileAlloc` (5 params)
-/// counted as 3, `AstGen.GenZir.addParam` (7) as 2, and 8 more fell out as "unbalanced".
-/// The rule: on `///` at depth d, take the first `:` at depth d not followed by `//` (a URL)
-/// with no further `///` before its segment ends; walk back over the identifier and any
-/// `comptime`/`noalias` qualifiers. Validated 68/68 against ground truth read from the
-/// compiler's own source.
-fn stripParamDocs(gpa: std.mem.Allocator, sig: []const u8) ?[]u8 {
-    if (std.mem.find(u8, sig, "///") == null) return null; // clean — caller uses sig as-is
-    var out: std.ArrayList(u8) = .empty;
-    var depth: usize = 0;
-    var i: usize = 0;
-    while (i < sig.len) {
-        if (i + 2 < sig.len and sig[i] == '/' and sig[i + 1] == '/' and sig[i + 2] == '/') {
-            if (docParamStart(sig, i, depth)) |ps| {
-                i = ps;
-                continue;
-            }
-        }
-        switch (sig[i]) {
-            '(', '[', '{' => depth += 1,
-            ')', ']', '}' => depth -|= 1,
-            else => {},
-        }
-        out.append(gpa, sig[i]) catch {
-            out.deinit(gpa);
-            return null;
-        };
-        i += 1;
-    }
-    return out.toOwnedSlice(gpa) catch {
-        out.deinit(gpa);
-        return null;
-    };
-}
-
-fn docParamStart(s: []const u8, doc_start: usize, d: usize) ?usize {
-    var dep = d;
-    var k = doc_start + 3;
-    while (k < s.len) : (k += 1) {
-        const ch = s[k];
-        if (ch == ':' and dep == d and !(k + 2 < s.len and s[k + 1] == '/' and s[k + 2] == '/')) {
-            var dep2 = dep;
-            var m = k + 1;
-            var seg_end = s.len;
-            while (m < s.len) : (m += 1) {
-                switch (s[m]) {
-                    '(', '[', '{' => dep2 += 1,
-                    ')', ']', '}' => {
-                        if (dep2 == d) {
-                            seg_end = m;
-                            break;
-                        }
-                        dep2 -= 1;
-                    },
-                    ',' => if (dep2 == d) {
-                        seg_end = m;
-                        break;
-                    },
-                    else => {},
-                }
-            }
-            if (std.mem.find(u8, s[k..seg_end], "///") == null) return backToParam(s, k);
-        }
-        switch (ch) {
-            '(', '[', '{' => dep += 1,
-            ')', ']', '}' => dep -|= 1,
-            else => {},
-        }
-    }
-    return null;
-}
-
-fn backToParam(s: []const u8, colon: usize) ?usize {
-    var e = colon;
-    while (e > 0 and s[e - 1] == ' ') e -= 1;
-    var st = e;
-    while (st > 0 and (std.ascii.isAlphanumeric(s[st - 1]) or s[st - 1] == '_')) st -= 1;
-    if (st == e) return null;
-    while (true) {
-        var pp = st;
-        while (pp > 0 and s[pp - 1] == ' ') pp -= 1;
-        var q = pp;
-        while (q > 0 and (std.ascii.isAlphanumeric(s[q - 1]) or s[q - 1] == '_')) q -= 1;
-        const w = s[q..pp];
-        if (q < pp and (std.mem.eql(u8, w, "comptime") or std.mem.eql(u8, w, "noalias"))) st = q else break;
-    }
-    return st;
-}
-
 /// Declared parameter count of a `fn name(a: T, b: U) R` signature — the number of non-empty
 /// comma-separated segments in the FIRST parameter list. Returns null when `sig` is not a
-/// function signature.
-///
-/// Prose is stripped FIRST (see stripParamDocs): counting through it is how a two-parameter
-/// function read as three (B16), and the in-place skip that replaced it was wrong on 17 of 68.
-pub fn arityOf(gpa: std.mem.Allocator, sig: []const u8) ?usize {
-    if (stripParamDocs(gpa, sig)) |clean| {
-        defer gpa.free(clean);
-        return arityOfClean(clean);
-    }
-    return arityOfClean(sig);
-}
-
-fn arityOfClean(sig: []const u8) ?usize {
+/// function signature, or still carries inline `///` parameter prose: counting through prose
+/// is how a two-parameter function read as three (B16). zephem strips that prose from the
+/// table itself now, so zcanon keeps no stripper of its own (Z9).
+pub fn arityOf(sig: []const u8) ?usize {
+    if (std.mem.find(u8, sig, "///") != null) return null;
     const open = std.mem.findScalar(u8, sig, '(') orelse return null;
     var depth: usize = 0;
     var params: usize = 0;

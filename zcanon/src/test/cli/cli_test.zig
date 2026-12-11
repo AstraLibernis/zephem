@@ -954,3 +954,29 @@ test "cli: Z8: a map pinned to another Zig names zephem's regen command" {
     try testing.expect(z.errContains("`zephem regen --sweep`"));
     try testing.expect(!z.errContains("zephem std"));
 }
+
+// Z9: zcanon no longer strips parameter prose from signatures; zephem does. If a map ever
+// carries a function signature with `///` in it again, R012 skips that function, and this
+// test says so instead of letting it pass unseen.
+test "cli: Z9: no function signature in zephem's table carries inline doc prose" {
+    var s = try box("sig-prose");
+    defer s.deinit();
+    const env = try setupEnv(&s);
+    const table = try std.Io.Dir.cwd().readFileAlloc(s.io, env[0][1], s.gpa(), .unlimited);
+    var rows = std.mem.splitScalar(u8, table, '\n');
+    var functions: usize = 0;
+    while (rows.next()) |row| {
+        var cols = std.mem.splitScalar(u8, row, '\t');
+        _ = cols.next() orelse continue; // path
+        _ = cols.next() orelse continue; // depth
+        const kind = cols.next() orelse continue;
+        if (!std.mem.eql(u8, kind, "fn")) continue;
+        _ = cols.next(); // name
+        _ = cols.next(); // n_children
+        _ = cols.next(); // detail
+        const sig = cols.next() orelse continue;
+        functions += 1;
+        try testing.expect(std.mem.find(u8, sig, "///") == null);
+    }
+    try testing.expect(functions > 1000);
+}
