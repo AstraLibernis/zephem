@@ -17,11 +17,7 @@ const Page = struct { tmpl: []const u8, out: []const u8 };
 const pages = [_]Page{
     .{ .tmpl = "templates/root.tmpl.md", .out = "README.md" },
     .{ .tmpl = "templates/plan.tmpl.md", .out = "PLAN.md" },
-    .{ .tmpl = "templates/parse.tmpl.md", .out = "parse/README.md" },
-    .{ .tmpl = "templates/reflect.tmpl.md", .out = "reflect/README.md" },
     .{ .tmpl = "templates/data.tmpl.md", .out = "data/README.md" },
-    .{ .tmpl = "templates/extracted.tmpl.md", .out = "data/std/extracted/README.md" },
-    .{ .tmpl = "templates/derived.tmpl.md", .out = "data/std/derived/README.md" },
 };
 
 const Sub = struct { key: []const u8, val: []const u8 };

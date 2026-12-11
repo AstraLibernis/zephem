@@ -8,7 +8,7 @@ run --help
 
 case std
 run std
-clean data README.md PLAN.md docs parse/README.md reflect/README.md
+clean data README.md PLAN.md
 
 case std-check
 run std --check
@@ -22,7 +22,7 @@ run overlays --check
 
 case docs
 run docs
-clean data README.md PLAN.md docs parse/README.md reflect/README.md
+clean data README.md PLAN.md
 
 case docs-check
 run docs --check

@@ -76,45 +76,14 @@ std.io.Writer not in the map
 zephem is a map and nothing else: the agent-facing pieces (the Claude Code skill and the
 post-edit hook) live in [zcanon](https://github.com/AstraLibernis/zcanon), which reads this map.
 
-## How it works: the datasets
+## How it works
 
-Point it at a Zig source root and it walks the whole logical namespace tree — following
-`@import` edges between files and descending inline `struct`/`enum`/`union`/`opaque`
-literals and type factories — emitting the **shape model**: three streams that together
-describe every node, all keyed by the same dotted `path`.
-
-```
-nodes.tsv : path · kind · name · vis          the Tree     — where the node sits
-attrs.tsv : path · attr · value               Attributes   — facts it carries about itself
-edges.tsv : src · type · target · scope       Edges        — typed references it makes
-```
-
-- **the Tree** — the `path` and its kind encode the full containment spine, public **and**
-  private (`vis`), in Zig's own source order. `kind` classifies every node: `ns` (an
-  `@import`'d file) · `nsref` (a reference to a file expanded elsewhere) · `struct`/`enum`/
-  `union`/`opaque` (container) · `fn` · `const` · `alias` (a re-export) · `modref` (a module
-  import) · `field` · `tag`.
-- **Attributes** — a node's own facts: `loc` (source location), `value` (a field/const's
-  written type & default), `doc` (`///` comment), `sig` (a fn's as-written signature),
-  `example` (a `test {}` body), `mod` (qualifiers — `extern`/`export`/`inline`/`noinline`/
-  `threadlocal`/`comptime`, and `var` vs `const`), and `errmember` (the members of a named
-  `error{…}` set).
-- **Edges** — the typed references it makes (`has_type`, `alias`, `error_set`, `imports`,
-  `delegates`), each **resolved** to a `scope` recording where its target landed — a node in
-  its own container (`local`), one elsewhere (`cross`), a primitive, a module boundary, or
-  unresolved.
-
-Beside the tree, **`builtins.tsv`** covers the language's builtins (`@intCast`, `@memcpy`, …,
-128 in all), taken from the compiler's own builtin table and the language reference
-that ship with the toolchain, and cross-checked against each other. `zephem look intCast` and
-`zephem map doc @intCast` find them like any declaration.
-
-### Why parsing, not reflection
-
-zephem reads source with `std.zig.Ast` rather than `@typeInfo`. Parsing never evaluates
-comptime, so platform-gated and "poison" decls (e.g. `std.c.darwin`'s `assert(isDarwin())`)
-are just harmless text. This is what lets it map **all** of std — a reflection walk dies on
-the first un-evaluatable decl.
+Point it at a Zig source root and it walks the whole namespace tree as text (it never runs the
+compiler, so a platform-gated declaration is just text) and writes three plain TSV streams keyed
+by the same dotted `path`: the tree, each node's own facts, and the typed references it makes.
+A second engine compiles every container and records what the compiler resolves. Every file,
+every column, how each engine works, the self-checks and the reproducibility contract are in
+one place: **[the data guide](data/README.md)**.
 
 ## Commands
 
@@ -212,183 +181,17 @@ fields, references, the package's own tests as examples — but not the compiler
 which is std-only (reflecting a package needs its build). The next query after mapping rebakes the
 lookup table once.
 
-## The headline dataset: the full std map
+## Documents
 
-`zephem std` scans the active toolchain's `std` and writes the three streams to
-`data/std/extracted/`. On zig 0.17.1 that is **88,479 nodes across 533 files**
-(79,399 public, 9,080 private), max nesting depth 9 — carrying 190,631
-attributes and 74,917 typed edges.
+| document | holds |
+|---|---|
+| **README.md** (this) | what zephem is and how to use it |
+| **[data/README.md](data/README.md)** | the data guide: every file and column, how the engines work, reproducibility |
+| **[PLAN.md](PLAN.md)** | status and what is next |
+| `data/<map>/datasheet/` | the generated index of every usable command (start at its `README.md`) |
 
-```sh
-awk -F'\t' '$2=="ns"' data/std/extracted/nodes.tsv                        # every std source file
-grep -P '^std\.crypto\.' data/std/extracted/nodes.tsv                      # the crypto subtree
-awk -F'\t' '$2=="fn"' data/std/extracted/nodes.tsv | wc -l                # public+private fn count (12,832)
-awk -F'\t' '$2=="has_type" && $4=="cross"' data/std/extracted/edges.tsv   # cross-container type refs
-```
-
-### It proves itself — no external oracle
-
-The build is **two passes that must agree**, bundled on purpose:
-
-- **forward** (`parse/walk.zig`) reads the source into the three streams.
-- **backward** (the backward check in `zephem std`) re-reads them *the other way* and checks the shapes
-  reconcile.
-
-There is no `n_children` count to conserve — depth and parent are read straight off each
-`path`. The checks are **referential**: the Tree is **connected** (every non-root path's
-parent is itself a node), the kinds **partition** (every row classified once), every
-**attribute keys onto a real node**, and every **`local`/`cross` edge resolves to a real
-node** — the one invariant that makes the reference graph trustworthy. If the two passes
-disagree, `zephem std` exits non-zero and claims nothing.
-
-```
-$ zig build std
-[forward]  scanning .../std.zig  (zig 0.17.1, depth 9)
-           rows: 88479   files: 533   private: 9080
-[index]    containers: 6441   root span: 88479   max depth: 9
-[attrs]    190631 rows — doc 15911 · sig 12832 · value 44745 · example 1938
-[edges]    74917 rows — resolved 71193 / unresolved 1490
-[backward] re-reading the datasets — must reconcile...
-VERDICT: ✓ all integrity checks pass
-std: ✓ true (forward == backward) and recorded.
-```
-
-`data/std/PINNED` records the exact Zig version the snapshot is from. Reruns on the same
-Zig are byte-identical (`git diff --exit-code` clean).
-
-The dataset proves itself without any external oracle (above). Separately — as a coverage
-sanity-check, not a correctness proof — [`docs/archive/comparison/autodoc-vs-zephem.md`](docs/archive/comparison/autodoc-vs-zephem.md)
-lines this snapshot up against Zig's own autodoc extraction: on the shared public surface the
-two reach a near-identical set, and zephem additionally carries fields, enum tags, private
-decls, the edge graph, and the resolved layer. See that note for the method and figures.
-The check is kept re-runnable: `zig build autodoc-witness -- <out-dir>` drives autodoc's own
-walker against the live map and an independent source lister. Re-run it after
-regenerating for a new Zig.
-
-### Reading it efficiently: the table of contents
-
-The whole tree is large — too big to read linearly to answer a narrow question. But because
-rows are emitted pre-order, **every subtree is a contiguous block**, so you never have to.
-`data/std/derived/index.tsv` is a tiny map (6,441 containers) of `path · line · span`:
-look up a module, then read exactly its block.
-
-```sh
-zephem map show std.crypto                          # just the crypto subtree, via the table of contents
-sed -n '30480,+4661p' data/std/extracted/nodes.tsv   # or read the raw block (line 30480, span 4661)
-```
-
-The index self-checks: the root's span equals the whole file, and the backward check in `zephem std` re-derives
-every block from `nodes.tsv` so the map can't drift.
-
-Copy-pasteable query recipes (read one module, find by name, the kind breakdown) live with the
-data they query: **[data/README.md](data/README.md)**.
-
-## Beyond the map: the other engines, keyed to it
-
-The shape model is the skeleton the parser emits. Deeper facts are produced by **separate
-engines** and join back at the same `path`, so every row anchors to a node that exists. They
-ship today, all self-verifying and byte-identical on rerun:
-
-> This is the tour. The canonical per-dataset reference — every extractor's columns, purpose, and
-> self-check — lives in the folder READMEs: [`extracted/`](data/std/extracted/) and
-> [`derived/`](data/std/derived/); engine internals in [`parse/`](parse/) and [`reflect/`](reflect/).
-
-- **`data/std/extracted/resolved.tsv`** (L5 resolved depth) — `path · kind · detail` from
-  `reflect/resolve.zig`, driven by `zephem depth`: containers are probed in batches to find the
-  ones that fail to compile (on one kept-running compiler per lane), the rest reflected ~200 per
-  binary with Zig's default code generator, so a poison decl never kills the
-  sweep; inside a container that fails, the decls that fail on their own are found and the rest
-  reflected. On zig 0.17.1: 6,441 containers swept → **3,158 resolved + 18
-  partial (32,989 rows) / 15 poison containers + 893 failing
-  decls / 913 private** (each failure recorded in `data/std/extracted/poison.tsv` with the
-  compiler's exact reason); `data/std/extracted/status.tsv` is the per-container ledger. Verified by the backward check in `zephem depth`.
-  Its reproducibility harness is `zephem depth --check`, separate from `zephem std --check`: an
-  L5 rebuild compiles every container, the rescue of partly failing containers included, so it is
-  far slower than the map's own check (see docs/reproducibility.md).
-
-- **`data/std/derived/canon.tsv`** (dedup / dealias) — `path · canon` from `zephem overlays`. The
-  compiler resolves every type to a canonical `@typeName`, so two paths that name the *same*
-  underlying type collide on it. This overlay surfaces exactly those collisions — **674 paths in 265
-  alias/dup families** (e.g. `std.BufMap` and `std.buf_map.BufMap` → `buf_map.BufMap`) — while
-  excluding primitive / error-set / anonymous identities that collide by accident, not by aliasing.
-  Reads `resolved.tsv` alone; verified by `zephem overlays --check`, deterministic (`--check`).
-
-The deferred edge layers (body-level `calls`/`references`) and the roadmap for the remaining
-work (L4 runnable test examples) live in **[PLAN.md](PLAN.md)**.
-
-## Documentation map — where to look
-
-| doc | for | who |
-|---|---|---|
-| **[README.md](README.md)** (this) | what/why, quickstart | everyone — start here |
-| **[PLAN.md](PLAN.md)** | status + roadmap | maintainers |
-| **[parse/README.md](parse/README.md)** · **[reflect/README.md](reflect/README.md)** | how each engine works | contributors |
-| **[data/README.md](data/README.md)** | the data layer + query recipes | users of the datasets |
-| **[data/std/extracted/README.md](data/std/extracted/README.md)** · **[derived/README.md](data/std/derived/README.md)** | per-dataset reference (columns, purpose, self-check) | anyone consuming a `.tsv` |
-| **[docs/reproducibility.md](docs/reproducibility.md)** | the determinism / `--check` contract | maintainers |
-| **[docs/archive/comparison/autodoc-vs-zephem.md](docs/archive/comparison/autodoc-vs-zephem.md)** | how coverage compares to Zig's own autodoc | curious |
-| **[docs/archive/README.md](docs/archive/README.md)** | tombstone — retired work, *historical only* | provenance |
-
-Rule of thumb: **datasets are described once, in the folder READMEs; engines once, in `parse/` +
-`reflect/`.** Everything else links to those rather than re-describing them.
-
-## How the docs stay current
-
-`zephem docs` regenerates every markdown doc from the sources in
-[`templates/`](templates/), injecting each number live from `data/std/` — so the docs can't drift
-from the data, and `zephem docs --check` proves each one rebuilds byte-identical.
-
-## Where it started: `std.crypto` (archived)
-
-zephem began life (as `zcrypto`) pointed only at `std.crypto`, via **reflection** — which
-resolves real byte sizes and signatures but can't generalize (a reflection walk dies on the
-first platform-gated decl). That whole pipeline — tools, scripts, and datasets — is retired
-(deleted, with provenance in the archive tombstone
-[`docs/archive/README.md`](docs/archive/README.md); recover any file from git history). The
-AST parser above replaced it as the general tool the project is built around now — renamed and
-reframed **2026-06-17**, the tool is the extractor, not the crypto.
-
-## How it's built
-
-The extractor is **three engines**, split by *what each reads*:
-
-- **[`parse/`](parse/)** — the **read-it** engine (documented in full at
-  [parse/README.md](parse/README.md)). `parse/walk.zig` follows `@import` from the root **once**
-  and walks the whole organism in a single pass → the **shape model**: the Tree (`nodes.tsv`),
-  the Attributes (`attrs.tsv` — 12,832 signatures, 15,911 `///` docs, 44,745 field/const
-  values, 88,478 locations, 1,938 test bodies, 1,386 modifiers, 476 error
-  members), and the Edges (`edges.tsv` — 74,917
-  typed references, resolved to a scope). It **descends type factories** (a `fn(…) type` with one
-  `return struct {…}` gets its members under `<fn>()`, e.g. `std.hash_map.HashMap().get`) and gives each
-  selective re-export a single canonical home. It reads source as text and never runs the compiler,
-  which is what lets it map all of std without dying on poison decls.
-- **[`reflect/`](reflect/)** — the **run-it** engine. `reflect/resolve.zig` does the one job
-  parsing can't — subprocess-isolated reflection for the L5 resolved-depth overlay
-  (`resolved.tsv`). Resolves real values; dies on poison, by nature.
-- **[`derive/`](derive/)** — the **transform** layer. Reads no Zig at all, only the datasets
-  above. The directory holds one engine, `derive/index.zig`, which builds the table of contents
-  (`index.tsv`) over the Tree. The one other overlay is the `zephem overlays` subcommand (in `src/`):
-  `canon.tsv` dedups/de-aliases resolved types into alias/dup families.
-
-The backward checks, overlays, glue, and query are all Zig (in `src/`, driven by the `zephem`
-binary). The dividing line:
-**raw source facts go in the parser** (the tree, attributes, and declaration-level edges);
-**organisation is deferred to derive** (resolved cross-link graphs, purpose-groupings), and
-**body-level edges** (`calls`/`references`) are the parser's next layer. Phases and status:
-**[PLAN.md](PLAN.md)**.
-
-## Toolchain
-
-**Zig, end to end.** The three engines above plus the `src/` layer (orchestration, relational
-joins, overlays, query, doc generation), built by `zig build` and run as the `zephem` binary.
-No Nushell, no Python, no duckdb.
-
-## Reference
-
-- Zig std source: the active toolchain's `std`, located via `zig env` (its `.std_dir`);
-  `zephem std` reads it from there, so the snapshot tracks whatever Zig is on `PATH`.
-- Prior life: see [Where it started](#where-it-started-stdcrypto-archived) above — the `zcrypto`
-  origin and the archive tombstone.
+`zephem docs` regenerates the three documents from [`templates/`](templates/) with every number
+read from `data/std/`, and `zephem docs --check` proves each one rebuilds byte-identical.
 
 ## License
 

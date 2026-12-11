@@ -18,7 +18,7 @@ or source states or computes, nothing authored.
   *Will building it again give the same thing?*
 
 **The base map is a literal, source-order mirror of Zig** — no sorting, no clustering, no
-invented links. That faithfulness is the contract; see [`parse/README.md`](parse/README.md).
+invented links. That faithfulness is the contract; see [the data guide](data/README.md#the-parser).
 Anything we *make up* (purpose groupings, semantic links) is a separate, optional overlay,
 never folded into the base.
 
@@ -28,14 +28,14 @@ never folded into the base.
 
 1. **zcrypto** (retired) — began pointed only at `std.crypto`, via **reflection**, to learn
    crypto. A reflection walk dies on the first platform-gated decl, so it couldn't generalize.
-   Whole pipeline retired & deleted (provenance: `docs/archive/README.md`).
+   Whole pipeline retired & deleted (see "Archived" in the data guide).
 2. **zephem** (2026-06-17) — reframed as a general extractor built on **AST parsing**
    (parse-don't-reflect): it reads source as syntax, never evaluates comptime, so it maps
    **all** of std including poison decls. The tool is the extractor, not the crypto.
 3. **engine split** (2026-06-21) — split by *what each reads* into three engines: **`parse/`**
    (read source as text), **`reflect/`** (run the compiler → resolved depth), **`derive/`**
    (transform the datasets, read no Zig → index, canon). Docs cut to three (this file,
-   `README.md`, `parse/README.md`); the rest retired to the archive tombstone `docs/archive/README.md`.
+   `README.md`, `parse/README.md`); the rest retired. Since 2026-12-11 there are three again: `README.md`, this file and the data guide `data/README.md`.
 4. **parser stripped to one file** (2026-06-21) — the parser emitted *only* the structural
    map (`nodes.tsv`); signatures/docs and references were pulled out as "organize later" layers.
    Preserved in git history at commit `933f4a0`.
@@ -119,9 +119,8 @@ The datasets live in [`data/std/`](data/std/) (the foundation the map is built f
 Everything below is self-verifying and byte-identical on rerun.
 
 > This table is **status** — what's built and how much. The canonical per-dataset docs (columns,
-> purpose, self-check) live once, in the folder READMEs: [`extracted/`](data/std/extracted/) (facts
-> from Zig) and [`derived/`](data/std/derived/) (computed). Engine internals: [`parse/`](parse/) ·
-> [`reflect/`](reflect/). Don't re-describe datasets here — link to those.
+> purpose, self-check) live once, in [the data guide](data/README.md), with the engine internals. Don't re-describe
+> datasets here — link to it.
 
 | piece | built by | status |
 |---|---|---|
@@ -351,14 +350,14 @@ around it; the items marked 2026-12-10 below are its result.
 - **Snapshot target triple is implicit** — ✅ **fixed (v0.4.0).** `PINNED` now records the host
   triple (`zig <ver>` + `target <triple>`); `staleness` warns on a host mismatch, not just a
   version one. Some poison/resolved rows are x86_64-linux-specific, and the stamp now says so.
-  Corroborated externally by the [autodoc coverage comparison](docs/archive/comparison/autodoc-vs-zephem.md):
+  Corroborated externally by the autodoc coverage comparison (provenance `studies/zephem/archive/comparison/autodoc-vs-zephem.md`):
   the decls autodoc reaches but this snapshot omits are dominated by target-conditional
   `std.os`/`std.c` bindings for non-native platforms (uefi/windows/darwin/bsd) — the same target
   scoping, seen from coverage.
 
 ## External validation
 
-- **vs. Zig autodoc** — [`docs/archive/comparison/autodoc-vs-zephem.md`](docs/archive/comparison/autodoc-vs-zephem.md)
+- **vs. Zig autodoc** — provenance `studies/zephem/archive/comparison/autodoc-vs-zephem.md`
   compares this snapshot to Zig's own autodoc extraction, obtained by driving autodoc's own
   `Walk.zig`/`Decl.zig` natively (only the allocator patched). On the shared public-declaration
   surface the two reach a near-identical set; on top of that zephem adds fields and enum tags as
