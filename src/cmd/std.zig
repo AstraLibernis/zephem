@@ -49,24 +49,20 @@ fn scratchDir(c: Ctx) ![]const u8 {
 
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
-        \\usage: zephem std [--check] [--depth N]
+        \\usage: zephem std [--check]
         \\
         \\  regenerate the core std map (parse + index + verify + manifest)
         \\
         \\  --check      prove the map rebuilds; do not overwrite
-        \\  --depth N    parse depth (default 24)
         \\
     ;
     if (try argv.helpRequested(c, args, usage)) return;
 
     var check = false;
-    var depth: u32 = 24;
     var i: usize = 0;
     while (i < args.len) : (i += 1) {
         if (std.mem.eql(u8, args[i], "--check")) {
             check = true;
-        } else if (std.mem.eql(u8, args[i], "--depth")) {
-            depth = argv.intValue(c, u32, args, &i, "--depth", usage);
         } else argv.reject(c, args[i], usage);
     }
 
@@ -83,7 +79,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     const w = &ow.interface;
 
     if (check) {
-        try proveReproducible(c, src, data_dir, zver, depth, w);
+        try proveReproducible(c, src, data_dir, zver, w);
         try w.flush();
         return;
     }
@@ -91,7 +87,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     // ── forward: regenerate into a staging dir ───────────────────────────────
     // Nothing reaches data_dir until the backward check passes: a rejected regeneration leaves the
     // committed map untouched.
-    try w.print("[forward]  scanning {s}  (zig {s}, depth {d})\n", .{ root, zver, depth });
+    try w.print("[forward]  scanning {s}  (zig {s})\n", .{ root, zver });
     if (src.langref == null) try w.writeAll("[builtins] ⚠ this toolchain ships no doc/langref.html — builtins get names and arity only\n");
     const stage = try join(c.a, src.scratch, "stage");
     _ = try regen(c, src, stage);
@@ -104,7 +100,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     try w.writeAll("[backward] re-reading the datasets — must reconcile...\n");
     try w.flush();
     if (!try verify.run(c, stage)) {
-        try w.writeAll("build_std: ✗ forward and backward DISAGREE — snapshot rejected; the committed map is unchanged.\n");
+        try w.writeAll("std: ✗ forward and backward DISAGREE — snapshot rejected; the committed map is unchanged.\n");
         try w.flush();
         std.process.exit(1);
     }
@@ -113,7 +109,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     // A first map for a target (data/std-windows) starts with no folders.
     try util.makeMapDirs(c.io, c.a, data_dir);
     try manifest.install(c.io, c.a, stage, data_dir, &names, &.{"PINNED"}, "SHA256SUMS");
-    try w.writeAll("build_std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.\n");
+    try w.writeAll("std: ✓ true (forward == backward) and recorded — run --check to prove it rebuilds.\n");
     // A depth sweep is long; say whether this regeneration needs one (only a changed tree or Zig does).
     if (try depth_cmd.sweepNeeded(c, data_dir)) |why| {
         try w.print("depth: ⚠ {s} — run `zephem depth --commit` (a full sweep)\n", .{why});
@@ -251,8 +247,8 @@ fn report(c: Ctx, data_dir: []const u8, w: *std.Io.Writer) !void {
 
 // ── --check: reproducibility ────────────────────────────────────────────────
 
-fn proveReproducible(c: Ctx, src: Sources, data_dir: []const u8, zver: []const u8, depth: u32, w: *std.Io.Writer) !void {
-    try w.print("[check]    proving reproducibility  (zig {s}, depth {d})\n", .{ zver, depth });
+fn proveReproducible(c: Ctx, src: Sources, data_dir: []const u8, zver: []const u8, w: *std.Io.Writer) !void {
+    try w.print("[check]    proving reproducibility  (zig {s})\n", .{zver});
 
     // committed hashes (before touching anything) + the recorded manifest
     for (names ++ [_][]const u8{"SHA256SUMS"}) |name| {

@@ -249,7 +249,7 @@ $ zig build std
 [edges]    @@N_EDGES_RAW@@ rows — resolved @@E_RESOLVED_RAW@@ / unresolved @@E_UNRES_RAW@@
 [backward] re-reading the datasets — must reconcile...
 VERDICT: ✓ all integrity checks pass
-build_std: ✓ true (forward == backward) and recorded.
+std: ✓ true (forward == backward) and recorded.
 ```
 
 `data/std/PINNED` records the exact Zig version the snapshot is from. Reruns on the same

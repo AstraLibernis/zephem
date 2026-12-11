@@ -73,7 +73,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         const content = try std.mem.concat(a, u8, &.{ banner, md });
 
         if (std.mem.find(u8, content, "@@") != null) {
-            try w.print("arch: ✗ unfilled @@TOKEN@@ remains in {s} — template/generator out of sync\n", .{p.out});
+            try w.print("docs: ✗ unfilled @@TOKEN@@ remains in {s} — template/generator out of sync\n", .{p.out});
             try w.flush();
             std.process.exit(1);
         }
@@ -81,7 +81,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         const out_path = try vars.repoFile(c, p.out);
         if (check) {
             const existing = std.Io.Dir.cwd().readFileAlloc(c.io, out_path, a, .unlimited) catch {
-                try w.print("arch: ✗ {s} missing — run without --check\n", .{p.out});
+                try w.print("docs: ✗ {s} missing — run without --check\n", .{p.out});
                 try w.flush();
                 std.process.exit(1);
             };
@@ -97,11 +97,11 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
         }
     }
     if (!ok) {
-        try w.writeAll("arch: ✗ DRIFT — a doc no longer matches the data; rerun `zephem docs`\n");
+        try w.writeAll("docs: ✗ DRIFT — a doc no longer matches the data; rerun `zephem docs`\n");
         try w.flush();
         std.process.exit(1);
     }
-    if (check) try w.writeAll("arch: ✓ every doc regenerates byte-identical from data/std + engine source\n") else try w.writeAll("arch: ✓ regenerated the markdown docs from data/std + engine source\n");
+    if (check) try w.writeAll("docs: ✓ every doc regenerates byte-identical from data/std + engine source\n") else try w.writeAll("docs: ✓ regenerated the markdown docs from data/std + engine source\n");
 }
 
 fn computeSubs(c: Ctx) ![]const Sub {

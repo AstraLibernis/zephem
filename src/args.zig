@@ -78,7 +78,7 @@ pub fn printHelp(c: Ctx, usage: []const u8) !void {
 ///
 /// Every `--flag VALUE` handler used to be `i += 1; if (i < args.len) …` with NO else — so an
 /// omitted value meant the flag was consumed, forgotten, and the ACTION RAN WITH DEFAULTS.
-/// `zephem std --depth` regenerated the whole map; `zephem depth --only` — the flag whose
+/// `zephem depth --jobs` started the sweep on every core; `zephem depth --only` — the flag whose
 /// entire purpose is to avoid the multi-minute sweep — started the sweep. That is the same
 /// hazard this module was written to close, wearing a different hat.
 /// The next argument being another flag is a missing value too (G10): `depth --only --commit`
@@ -91,7 +91,7 @@ pub fn value(c: Ctx, args: []const []const u8, i: *usize, flag: []const u8, usag
 }
 
 /// Parse a required numeric flag value, rejecting a non-number instead of silently keeping the
-/// default — `zephem std --depth notanumber` used to regenerate the map at depth 24.
+/// default — `zephem look parse --limit notanumber` used to print the default 12 hits.
 pub fn intValue(c: Ctx, comptime T: type, args: []const []const u8, i: *usize, flag: []const u8, usage: []const u8) T {
     const raw = value(c, args, i, flag, usage);
     return std.fmt.parseInt(T, raw, 10) catch

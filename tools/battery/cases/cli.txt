@@ -26,8 +26,8 @@ run map --help
 run test -h
 run test --help
 # missing value, non-number, unrecognised flag or argument
-run std --depth
-run std --depth x
+run depth --jobs
+run depth --jobs x
 run std --bogus
 run std --check --bogus
 run depth --only
