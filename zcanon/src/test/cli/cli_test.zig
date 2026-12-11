@@ -719,8 +719,9 @@ test "cli: Z4: by default the build check's result for this very edit is reporte
 //
 // A project with one planted error in each place only one of its build outputs reaches: code
 // only the app uses, the app's use of a build option, a second program, a program whose `main`
-// has the wrong shape (reported from std's start code), a unit-test block, and a second test
-// root with its own build options. Whatever the build check's engines look like, every one of
+// has the wrong shape (reported from std's start code), settings std reads from a program's
+// root file (`std_options`), a unit-test block, and a second test root with its own build
+// options. Whatever the build check's engines look like, every one of
 // these must be reported: this is the check that merging them loses nothing.
 
 const corners_build =
@@ -737,6 +738,7 @@ const corners_build =
     \\    b.installArtifact(b.addExecutable(.{ .name = "app", .root_module = app }));
     \\    b.installArtifact(b.addExecutable(.{ .name = "tool", .root_module = b.createModule(.{ .root_source_file = b.path("src/tool.zig"), .target = t }) }));
     \\    b.installArtifact(b.addExecutable(.{ .name = "shape", .root_module = b.createModule(.{ .root_source_file = b.path("src/shape.zig"), .target = t }) }));
+    \\    b.installArtifact(b.addExecutable(.{ .name = "rooty", .root_module = b.createModule(.{ .root_source_file = b.path("src/rooty.zig"), .target = t }) }));
     \\    const unit = b.createModule(.{ .root_source_file = b.path("src/tests/all.zig"), .target = t });
     \\    unit.addImport("lib", lib);
     \\    const second = b.createModule(.{ .root_source_file = b.path("src/tests2/all.zig"), .target = t });
@@ -754,6 +756,8 @@ const corners_files = [_][2][]const u8{
     .{ "src/app_only.zig", "pub fn appOnly() void {\n    const a: u32 = \"app\";\n    _ = a;\n}\n" },
     .{ "src/tool.zig", "pub fn main() void {\n    toolOnly();\n}\nfn toolOnly() void {\n    const b2: u32 = \"tool\";\n    _ = b2;\n}\n" },
     .{ "src/shape.zig", "pub fn main(x: u32) void {\n    _ = x;\n}\n" },
+    // Settings in a program's root file, read by std through `root`: its log function.
+    .{ "src/rooty.zig", "const std = @import(\"std\");\npub const std_options: std.Options = .{ .logFn = logFn };\nfn logFn(comptime level: std.log.Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype) void {\n    _ = level;\n    _ = scope;\n    _ = format;\n    _ = args;\n    const g: u32 = \"log\";\n    _ = g;\n}\npub fn main() void {\n    std.log.info(\"x\", .{});\n}\n" },
     .{ "src/tests/all.zig", "test \"unit\" {\n    const c: u32 = \"unit\";\n    _ = c;\n    _ = @import(\"lib\").shared();\n}\n" },
     .{ "src/tests2/all.zig", "test \"second\" {\n    const d: u32 = \"second\";\n    _ = d;\n    _ = @import(\"build_options\").flavor;\n}\n" },
 };
@@ -764,6 +768,7 @@ const corners_expected = [_][2][]const u8{
     .{ "the app's build option", "app.zig:6:44" },
     .{ "a second program", "tool.zig:5:21" },
     .{ "a program's main shape", "does not support struct initialization syntax" },
+    .{ "a program's root settings (std_options)", "rooty.zig:8:20" },
     .{ "a unit-test block", "tests/all.zig:2:20" },
     .{ "a second test root", "tests2/all.zig:2:20" },
 };
