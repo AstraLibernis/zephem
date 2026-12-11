@@ -715,6 +715,86 @@ test "cli: Z4: by default the build check's result for this very edit is reporte
     try testing.expect(std.mem.find(u8, fixed, "expected type") == null);
 }
 
+// ---- build check corners (engine merge, M1) -----------------------------------
+//
+// A project with one planted error in each place only one of its build outputs reaches: code
+// only the app uses, the app's use of a build option, a second program, a program whose `main`
+// has the wrong shape (reported from std's start code), a unit-test block, and a second test
+// root with its own build options. Whatever the build check's engines look like, every one of
+// these must be reported: this is the check that merging them loses nothing.
+
+const corners_build =
+    \\const std = @import("std");
+    \\
+    \\pub fn build(b: *std.Build) void {
+    \\    const t = b.graph.host;
+    \\    const opts = b.addOptions();
+    \\    opts.addOption([]const u8, "flavor", "plain");
+    \\    const lib = b.createModule(.{ .root_source_file = b.path("src/lib.zig"), .target = t });
+    \\    const app = b.createModule(.{ .root_source_file = b.path("src/app.zig"), .target = t });
+    \\    app.addImport("lib", lib);
+    \\    app.addOptions("build_options", opts);
+    \\    b.installArtifact(b.addExecutable(.{ .name = "app", .root_module = app }));
+    \\    b.installArtifact(b.addExecutable(.{ .name = "tool", .root_module = b.createModule(.{ .root_source_file = b.path("src/tool.zig"), .target = t }) }));
+    \\    b.installArtifact(b.addExecutable(.{ .name = "shape", .root_module = b.createModule(.{ .root_source_file = b.path("src/shape.zig"), .target = t }) }));
+    \\    const unit = b.createModule(.{ .root_source_file = b.path("src/tests/all.zig"), .target = t });
+    \\    unit.addImport("lib", lib);
+    \\    const second = b.createModule(.{ .root_source_file = b.path("src/tests2/all.zig"), .target = t });
+    \\    second.addOptions("build_options", opts);
+    \\    const test_step = b.step("test", "the tests");
+    \\    test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .name = "unit", .root_module = unit })).step);
+    \\    test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .name = "second", .root_module = second })).step);
+    \\}
+    \\
+;
+
+const corners_files = [_][2][]const u8{
+    .{ "src/lib.zig", "pub fn shared() u32 {\n    return 1;\n}\n" },
+    .{ "src/app.zig", "const lib = @import(\"lib\");\nconst app_only = @import(\"app_only.zig\");\npub fn main() void {\n    _ = lib.shared();\n    app_only.appOnly();\n    const e: u32 = @import(\"build_options\").flavor;\n    _ = e;\n}\n" },
+    .{ "src/app_only.zig", "pub fn appOnly() void {\n    const a: u32 = \"app\";\n    _ = a;\n}\n" },
+    .{ "src/tool.zig", "pub fn main() void {\n    toolOnly();\n}\nfn toolOnly() void {\n    const b2: u32 = \"tool\";\n    _ = b2;\n}\n" },
+    .{ "src/shape.zig", "pub fn main(x: u32) void {\n    _ = x;\n}\n" },
+    .{ "src/tests/all.zig", "test \"unit\" {\n    const c: u32 = \"unit\";\n    _ = c;\n    _ = @import(\"lib\").shared();\n}\n" },
+    .{ "src/tests2/all.zig", "test \"second\" {\n    const d: u32 = \"second\";\n    _ = d;\n    _ = @import(\"build_options\").flavor;\n}\n" },
+};
+
+/// What the build check must report for `corners_files`, one entry per corner.
+const corners_expected = [_][2][]const u8{
+    .{ "code only the app uses", "app_only.zig:2:20" },
+    .{ "the app's build option", "app.zig:6:44" },
+    .{ "a second program", "tool.zig:5:21" },
+    .{ "a program's main shape", "does not support struct initialization syntax" },
+    .{ "a unit-test block", "tests/all.zig:2:20" },
+    .{ "a second test root", "tests2/all.zig:2:20" },
+};
+
+test "cli: M1: the build check reports a planted error in every corner of a project" {
+    var s = try box("corners");
+    defer s.deinit();
+    _ = try s.write("proj/build.zig", corners_build);
+    for (corners_files) |f| _ = try s.write(try s.gpa().print("proj/{s}", .{f[0]}), f[1]);
+    const app = try s.path("proj/src/app.zig");
+    const proj = try s.path("proj");
+    const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
+    try testing.expectEqual(@as(u8, 0), (try s.zcanonEnv(&.{ "view", "full" }, &on)).code);
+
+    _ = try s.hookEnv(app, &on);
+    for (0..600) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler errors") != null) break;
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
+    const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(app, &on)).stdout)) orelse "";
+    var missed: usize = 0;
+    for (corners_expected) |want| if (std.mem.find(u8, ctx, want[1]) == null) {
+        std.debug.print("corner not reported: {s} (looked for `{s}`)\n", .{ want[0], want[1] }); // zcanon:ok — names the corner that was lost
+        missed += 1;
+    };
+    if (missed > 0) std.debug.print("build check output:\n{s}\n", .{ctx}); // zcanon:ok — shows what was reported instead
+    try testing.expectEqual(@as(usize, 0), missed);
+}
+
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
 // the hook without a flag, and `zcanon quick` can still switch it off on its own.
 const unknown_std_src =
