@@ -65,6 +65,18 @@ test "deprecation is recognised across std's phrasings" {
     try testing.expect(!zephem.isDeprecated(""));
 }
 
+test "Z2: 'deprecated' describing the thing itself is not a deprecation notice" {
+    // The docs of std.os.linux.ETH.P.QINQ1-3 (std 0.17.1): the word describes the protocol.
+    try testing.expect(!zephem.isDeprecated("deprecated QinQ VLAN [ NOT AN OFFICIALLY REGISTERED ID ]"));
+    try testing.expectEqual(@as(?[]const u8, null), zephem.deprecationOf("deprecated `QinQ` VLAN"));
+    try testing.expect(!zephem.isDeprecated("Deprecatedly named."));
+    // Notices: the word alone, or followed by punctuation or "in favor of".
+    try testing.expect(zephem.isDeprecated("Deprecated")); // std.array_list.Aligned().getLast
+    try testing.expect(zephem.isDeprecated("Deprecated: use `x`."));
+    try testing.expect(zephem.isDeprecated("Deprecated. Do not use."));
+    try testing.expect(zephem.isDeprecated("deprecated, see struct io_uring_rsrc_update")); // std.os.linux.io_uring_files_update
+}
+
 test "the replacement name is extracted from the doc" {
     try testing.expectEqualStrings("array_list.Aligned", zephem.deprecationOf("Deprecated; use `array_list.Aligned`.").?);
     try testing.expectEqualStrings("addFilePath", zephem.deprecationOf("Deprecated, use `addFilePath`.").?);

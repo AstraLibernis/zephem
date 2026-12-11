@@ -348,8 +348,7 @@ pub fn staleness(c: vars.Ctx, zig_version: []const u8) !?[]const u8 {
 ///   "Deprecated, see `getPath3`."
 /// Returns the backticked target, or null when the doc names none.
 pub fn deprecationOf(doc: []const u8) ?[]const u8 {
-    if (doc.len < 10) return null;
-    if (!std.ascii.startsWithIgnoreCase(doc, "deprecated")) return null;
+    if (!isDeprecated(doc)) return null;
     const open = std.mem.findScalar(u8, doc, '`') orelse return null;
     const rest = doc[open + 1 ..];
     const close = std.mem.findScalar(u8, rest, '`') orelse return null;
@@ -383,8 +382,20 @@ pub fn longestPrefixKind(m: Map, path: []const u8) ?[]const u8 {
     return null;
 }
 
+/// Whether a doc opens with a deprecation notice: the word "deprecated" (std writes it with
+/// either case) standing alone, or followed by punctuation or "in favor of". The word followed
+/// by a noun describes the thing itself (`std.os.linux.ETH.P.QINQ1`: "deprecated QinQ VLAN"),
+/// which is no reason to flag its use (Z2).
 pub fn isDeprecated(doc: []const u8) bool {
-    return doc.len >= 10 and std.ascii.startsWithIgnoreCase(doc, "deprecated");
+    const word = "deprecated";
+    if (!std.ascii.startsWithIgnoreCase(doc, word)) return false;
+    const rest = doc[word.len..];
+    if (rest.len == 0) return true;
+    return switch (rest[0]) {
+        ';', ',', '.', ':' => true,
+        ' ' => std.mem.startsWith(u8, rest, " in favor of"),
+        else => false,
+    };
 }
 
 /// Strip inline `///` parameter-doc prose from a signature.
