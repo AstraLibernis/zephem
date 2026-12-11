@@ -138,7 +138,8 @@ zig-out/bin/zcanon book open         # findings in the code right now
 zig-out/bin/zcanon book R004         # one rule, with the offending source lines
 zig-out/bin/zcanon bugs              # mistakes made 5+ times — the bug report, never pruned
 zig-out/bin/zsnag yourfile.zig       # the linter alone
-zig build test                       # unit tests + the end-to-end CLI tests
+zig build test                       # unit tests + the end-to-end CLI tests (their own binaries in
+                                     # zig-out/test-bin; the live zig-out/bin is left alone)
 ```
 
 The installed skill carries a **"Your most repeated mistakes"** list written from the book:

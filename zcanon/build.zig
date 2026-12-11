@@ -76,9 +76,11 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    // The install prefix comes in as a build option: it is the build's own output location.
+    // The tests run their own copy of the binaries, installed side by side (setup looks for
+    // zsnag beside zcanon) in `<prefix>/test-bin`, never `<prefix>/bin`: that is the live hook,
+    // and a test run must not replace it with whatever the working tree holds (Z18).
     const cli_opts = b.addOptions();
-    cli_opts.addOptionPathUntracked("bin_dir", .{ .relative = .{ .base = .install_bin } });
+    cli_opts.addOptionPathUntracked("bin_dir", .{ .relative = .{ .base = .install_prefix, .sub_path = "test-bin" } });
     // PATH, ZEPHEM_HOME and ZEPHEM_LOOKUP are NOT build options: Zig caches the configure phase
     // keyed on argv alone, so a value read here from the environment would go stale. The tests
     // read them at run time (harness.ambient). Only the sibling-checkout fallback, a pure
@@ -91,8 +93,10 @@ pub fn build(b: *std.Build) void {
 
     const cli_tests = b.addTest(.{ .name = "zcanon-cli-test", .root_module = cli_mod });
     const run_cli = b.addRunArtifact(cli_tests);
-    run_cli.step.dependOn(b.getInstallStep());
-    for (exes) |exe| run_cli.step.dependOn(&exe.step);
+    for (exes) |exe| {
+        const copy = b.addInstallArtifact(exe, .{ .dest_dir = .{ .override = .{ .custom = "test-bin" } } });
+        run_cli.step.dependOn(&copy.step);
+    }
     // Always run, never "cached": these tests exercise the real zig on PATH and zephem's lookup
     // table, and neither is an input the build can see, so a cached pass may predate either one.
     run_cli.has_side_effects = true;

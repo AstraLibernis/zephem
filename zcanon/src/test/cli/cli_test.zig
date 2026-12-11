@@ -462,7 +462,8 @@ test "cli: setup installs the hook, records zephem, and proves the hook fires" {
     const skill_text = try s.read("skills/zcanon/SKILL.md");
     try testing.expect(std.mem.find(u8, skill_text, "{{") == null);
     // Forward slashes on every OS (the model runs it through a shell; Windows means Git Bash).
-    const exe_setup = if (@import("builtin").os.tag == .windows) "zig-out/bin/zcanon.exe setup" else "zig-out/bin/zcanon setup";
+    // The tests run their own copy in zig-out/test-bin, never the live zig-out/bin (Z18).
+    const exe_setup = if (@import("builtin").os.tag == .windows) "zig-out/test-bin/zcanon.exe setup" else "zig-out/test-bin/zcanon setup";
     try testing.expect(std.mem.find(u8, skill_text, exe_setup) != null);
     // The live test's probe and its book leave nothing behind.
     try testing.expect(!s.exists("config/probe"));
