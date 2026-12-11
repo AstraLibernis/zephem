@@ -178,3 +178,28 @@ test "rowByKey agrees with the plain search for every row of a generated table" 
         try testing.expectEqual(at, @intFromPtr(query.rowByKey(t, k).?.ptr) - @intFromPtr(t.ptr));
     }
 }
+
+test "RowsFrom gives the rows that start with a prefix, in table order, as a row-by-row scan does" {
+    const t = "std\thead\n" ++
+        "std.a\tx\n" ++
+        "std.mem\tm\tstd.mem.zzz\n" ++
+        "std.mem.find\tf\t" ++ rep(50) ++ "\n" ++
+        "std.memory\tno\n" ++
+        "other\tstd.mem.x\n" ++
+        "std.mem.eql\te\t" ++ rep(33) ++ "\n" ++
+        "std.mem.last\tend";
+    for ([_][]const u8{ "std.mem", "std.mem.", "std", "s", "std.mem.last", "other", "zzz", "std.mem.find\tf\t" ++ rep(50) }) |p| {
+        var want = std.mem.splitScalar(u8, t, '\n');
+        _ = want.next(); // header
+        var got = query.RowsFrom.init(t, p);
+        while (want.next()) |row| {
+            if (!std.mem.startsWith(u8, row, p)) continue;
+            const g = got.next() orelse return error.TestExpectedEqual;
+            try testing.expectEqualStrings(row, g);
+            try testing.expectEqual(@intFromPtr(row.ptr), @intFromPtr(g.ptr));
+        }
+        try testing.expectEqual(null, got.next());
+    }
+    var none = query.RowsFrom.init(t, "");
+    try testing.expectEqual(null, none.next());
+}

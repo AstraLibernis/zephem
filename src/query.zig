@@ -103,36 +103,60 @@ pub fn ciContains(hay: []const u8, needle: []const u8) bool {
     return ciFind(hay, needle) != null;
 }
 
+/// Position, at or after `from`, of a `\n` that is followed by `key` and has the byte `mark`
+/// standing `dist` bytes after it. SIMD scan: the newline and the mark are tested in the same
+/// 32-byte compare, and the key is compared only where both stand.
+fn lineStart(bytes: []const u8, from: usize, key: []const u8, dist: usize, mark: u8) ?usize {
+    const nl: V = @splat('\n');
+    const mk: V = @splat(mark);
+    var i = from;
+    while (i + dist + 32 <= bytes.len) : (i += 32) {
+        const head: V = bytes[i..][0..32].*;
+        const tail: V = bytes[i + dist ..][0..32].*;
+        var mask: u32 = @as(u32, @bitCast(head == nl)) & @as(u32, @bitCast(tail == mk));
+        while (mask != 0) : (mask &= mask - 1) {
+            const pos = i + @ctz(mask);
+            if (std.mem.eql(u8, bytes[pos + 1 ..][0..key.len], key)) return pos;
+        }
+    }
+    while (i + dist < bytes.len) : (i += 1) {
+        if (bytes[i] == '\n' and bytes[i + dist] == mark and std.mem.eql(u8, bytes[i + 1 ..][0..key.len], key)) return i;
+    }
+    return null;
+}
+
 /// The data row of the table `bytes` whose first column is exactly `key`, or null. A data row
 /// starts right after a `\n` (so the header is never one) and its first column ends at a tab.
-/// SIMD scan: a position is a candidate only where a newline and, `key.len` bytes on, a tab
-/// both stand; only those are compared with the key.
 pub fn rowByKey(bytes: []const u8, key: []const u8) ?[]const u8 {
     if (key.len == 0) return null;
-    const k = key.len + 1; // from the newline before the key to the tab after it
-    if (bytes.len < k + 1) return null;
-    const nl: V = @splat('\n');
-    const tab: V = @splat('\t');
-    var i: usize = 0;
-    const at: usize = found: {
-        while (i + k + 32 <= bytes.len) : (i += 32) {
-            const head: V = bytes[i..][0..32].*;
-            const tail: V = bytes[i + k ..][0..32].*;
-            var mask: u32 = @as(u32, @bitCast(head == nl)) & @as(u32, @bitCast(tail == tab));
-            while (mask != 0) : (mask &= mask - 1) {
-                const pos = i + @ctz(mask);
-                if (std.mem.eql(u8, bytes[pos + 1 ..][0..key.len], key)) break :found pos;
-            }
-        }
-        while (i + k < bytes.len) : (i += 1) {
-            if (bytes[i] == '\n' and bytes[i + k] == '\t' and std.mem.eql(u8, bytes[i + 1 ..][0..key.len], key)) break :found i;
-        }
-        return null;
-    };
-    const start = at + 1;
+    const start = (lineStart(bytes, 0, key, key.len + 1, '\t') orelse return null) + 1;
     const end = std.mem.findScalarPos(u8, bytes, start, '\n') orelse bytes.len;
     return bytes[start..end];
 }
+
+/// The data rows of a table that start with `prefix`, in the table's order, without visiting
+/// the rows that do not. An empty prefix gives no rows.
+pub const RowsFrom = struct {
+    bytes: []const u8,
+    prefix: []const u8,
+    pos: usize = 0,
+
+    pub fn init(bytes: []const u8, prefix: []const u8) RowsFrom {
+        return .{ .bytes = bytes, .prefix = prefix };
+    }
+
+    pub fn next(r: *RowsFrom) ?[]const u8 {
+        if (r.prefix.len == 0) return null;
+        const n = r.prefix.len;
+        const start = (lineStart(r.bytes, r.pos, r.prefix, n, r.prefix[n - 1]) orelse {
+            r.pos = r.bytes.len;
+            return null;
+        }) + 1;
+        const end = std.mem.findScalarPos(u8, r.bytes, start, '\n') orelse r.bytes.len;
+        r.pos = end;
+        return r.bytes[start..end];
+    }
+};
 
 /// Case-insensitive whole-name equality (term pre-lowercased), ignoring a builtin's `@`.
 pub fn exactName(name: []const u8, term: []const u8) bool {

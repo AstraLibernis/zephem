@@ -223,9 +223,8 @@ fn cmdShow(c: Ctx, out: *std.Io.Writer, map: *const Map, prefix_in: []const u8) 
     var nodes: std.ArrayList(Node) = .empty;
     var pub_n: usize = 0;
     var priv_n: usize = 0;
-    var it = map.rows();
+    var it = query.RowsFrom.init(map.bytes, prefix);
     while (it.next()) |row| {
-        if (!std.mem.startsWith(u8, row, prefix)) continue;
         const n = parse(row);
         if (!underPrefix(n.path, prefix)) continue;
         try nodes.append(c.a, n);
