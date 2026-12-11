@@ -133,3 +133,38 @@ pub fn akaContains(aka: []const u8, terms: []const []const u8) bool {
     }
     return false;
 }
+
+/// How well one row answers `terms` (pre-lowercased), for `look` and `map find` alike:
+/// 0 its name is the one term (`args` → `Args`; a builtin's `@` is ignored unless the term
+/// carries one) · 1 its name holds every term · 2 its path does, or one alternative name the
+/// caller could write (`ArrayList append` → `Aligned().append`) · 3 the terms are elsewhere in
+/// the row.
+pub fn rank(name: []const u8, path: []const u8, aka: []const u8, terms: []const []const u8) u8 {
+    if (terms.len == 1 and exactName(name, terms[0])) return 0;
+    if (allContain(name, terms)) return 1;
+    if (allContain(path, terms) or akaContains(aka, terms)) return 2;
+    return 3;
+}
+
+/// What orders the hits of `look` and `map find`.
+pub const Score = struct {
+    rank: u8,
+    priv: bool,
+    /// A std.c/std.os binding the query did not name (`platformDemoted`).
+    plat: bool,
+    plen: usize,
+
+    pub fn of(name: []const u8, path: []const u8, aka: []const u8, vis: []const u8, terms: []const []const u8) Score {
+        return .{ .rank = rank(name, path, aka, terms), .priv = std.mem.eql(u8, vis, "priv"), .plat = platformDemoted(path, terms), .plen = path.len };
+    }
+
+    /// Public before private at every tier (a private helper whose name holds the terms cannot
+    /// be called from outside its file, so it must not outrank real API), then the portable API
+    /// before platform bindings, then the rank, then the shorter path.
+    pub fn before(a: Score, b: Score) bool {
+        if (a.priv != b.priv) return !a.priv;
+        if (a.plat != b.plat) return !a.plat;
+        if (a.rank != b.rank) return a.rank < b.rank;
+        return a.plen < b.plen;
+    }
+};

@@ -1,25 +1,24 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! zlook.zig — the `look` subcommand: fast structured lookup over the denormalized zephem "lookup"
-//! table. In-process now (folded from the standalone `query/zlook.zig`); the SIMD search is
-//! unchanged, only the entry moved to `run(c, args, out)` writing to a caller-supplied writer.
+//! zlook.zig — the `look` subcommand: keyword search over the baked lookup table.
 //!
-//! The discovery half of zephem's query layer: keyword search over the WHOLE mapped std
-//! in one shot — name · path · as-written signature · `///` doc · resolved type/error-set
-//! · canonical alias — all pre-joined into one row per decl by `query/build_lookup.nu`.
-//! Every term must appear (case-insensitive, AND) somewhere in the row; matches are
-//! ranked name-first and the parsed columns are printed, not the raw line.
+//! The discovery half of zephem's query layer: the whole mapped std and the `@` builtins in one
+//! scan — name · path · as-written signature · `///` doc · resolved type/error-set · canonical
+//! alias — pre-joined into one row per decl by `zephem lookup` (lookup.zig; the columns are in
+//! lookup_row.zig). Every term must appear (case-insensitive, AND) somewhere in the row; hits
+//! are ranked by `query.Score`, the same rank and order `map find` uses, and the parsed columns
+//! are printed, not the raw line.
 //!
-//!   zlook parse int                decls whose row contains BOTH "parse" and "int"
-//!   zlook "constant time"          a multi-word term is just two terms here
-//!   zlook OutOfMemory              finds fns by RESOLVED behavior (error set), not just name
-//!   zlook parse int --limit 20     cap the printed hits (default 12)
+//!   zephem look parse int              decls whose row contains BOTH "parse" and "int"
+//!   zephem look "constant time"        a multi-word term is just two terms here
+//!   zephem look OutOfMemory            finds fns by RESOLVED behavior (error set), not just name
+//!   zephem look parse int --limit 20   cap the printed hits (default 12)
 //!
-//! The first-byte scan is SIMD (`@Vector(32, u8)` → AVX2 `vpcmpeqb`), so it greps the
-//! ~2 MB table in single-digit ms. Reads `$ZEPHEM_LOOKUP` (default
-//! data/lookup.tsv). The map is the sole source of std truth; if its PINNED
-//! zig differs from yours, regenerate zephem then `query/build_lookup.nu` — never guess.
+//! The first-byte scan is SIMD (`@Vector(32, u8)` → AVX2 `vpcmpeqb`) over the whole table, read
+//! from `$ZEPHEM_LOOKUP` (default data/lookup.tsv). The table is rebuilt when it is missing or
+//! older than the map; the map is the sole source of std truth, so if its PINNED zig differs
+//! from yours, regenerate the map (`zephem regen`) — never guess.
 const std = @import("std");
 const Io = std.Io;
 const Ctx = @import("ctx.zig").Ctx;
@@ -48,18 +47,11 @@ const truncField = query.truncMarked;
 
 const ciContains = query.ciContains;
 const allContain = query.allContain;
-const exactName = query.exactName;
 
-const Hit = struct { line: []const u8, rank: u8, priv: bool, plen: usize, plat: bool = false };
+const Hit = struct { line: []const u8, score: query.Score };
 
 fn lessThan(_: void, a: Hit, b: Hit) bool {
-    // Public before private at EVERY tier: a private helper whose name happens to contain the
-    // terms is not callable from outside its file, so it must not outrank real API.
-    if (a.priv != b.priv) return !a.priv;
-    // then portable API before platform bindings (std.c/std.os) — see query.platformDemoted
-    if (a.plat != b.plat) return !a.plat;
-    if (a.rank != b.rank) return a.rank < b.rank;
-    return a.plen < b.plen;
+    return a.score.before(b.score);
 }
 
 /// The first BALANCED brace group in `s`, or null. Returns the span including the braces.
@@ -147,9 +139,10 @@ fn perTerm(c: Ctx, buf: []const u8, terms: []const []const u8, raw: []const []co
             const name = field(line, COL_NAME);
             if (!ciContains(name, t)) continue; // name hits only: a doc mention is too weak here
             if (std.mem.eql(u8, field(line, COL_VIS), "priv")) continue;
-            const rank: u8 = if (name.len == t.len) 0 else 1; // exact name first
-            const path = field(line, COL_PATH);
-            try best.append(a, .{ .line = line, .rank = rank, .priv = false, .plen = path.len, .plat = query.platformDemoted(path, terms) });
+            // one term alone: its exact name first; the platform opt-in looks at every term asked
+            var score = query.Score.of(name, field(line, COL_PATH), "", "pub", &.{t});
+            score.plat = query.platformDemoted(field(line, COL_PATH), terms);
+            try best.append(a, .{ .line = line, .score = score });
         }
         std.mem.sort(Hit, best.items, {}, lessThan);
         var names: std.ArrayList(u8) = .empty;
@@ -233,13 +226,10 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
         const p = field(line, COL_PATH);
         // A match through an alternative name (`ArrayList append` → `Aligned().append`) is as
         // good as a path match: it is the name the caller would actually write.
-        // exact name (`args` → `Args`) · name contains every term · path/alternative name · elsewhere
-        const rank: u8 = if (terms.len == 1 and exactName(name, terms[0])) 0 else if (allContain(name, terms)) 1 else if (allContain(p, terms) or query.akaContains(field(line, COL_AKA), terms)) 2 else 3;
-        const priv = std.mem.eql(u8, field(line, COL_VIS), "priv");
-        if (priv) npriv += 1;
-        const plat = query.platformDemoted(p, terms);
-        if (plat) nplat += 1;
-        try hits.append(a, .{ .line = line, .rank = rank, .priv = priv, .plen = p.len, .plat = plat });
+        const score = query.Score.of(name, p, field(line, COL_AKA), field(line, COL_VIS), terms);
+        if (score.priv) npriv += 1;
+        if (score.plat) nplat += 1;
+        try hits.append(a, .{ .line = line, .score = score });
     }
     if (total == 0) {
         try argv.diag(c, "no lookup entry matches: {s}\n", .{try std.mem.join(a, " ", terms_raw.items)});
@@ -258,7 +248,7 @@ pub fn run(c: Ctx, args: []const []const u8, out: *Io.Writer) !Outcome {
         if (nplat > 0) try a.print(" · {d} in std.c/std.os, ranked after the portable API", .{nplat}) else "",
     });
     for (hits.items[0..shown]) |h| {
-        const vis_tag: []const u8 = if (h.priv) "  [priv]" else "";
+        const vis_tag: []const u8 = if (h.score.priv) "  [priv]" else "";
         try out.print("  {s}  ({s}){s}\n", .{ field(h.line, COL_PATH), field(h.line, COL_KIND), vis_tag });
         const aka = field(h.line, COL_AKA);
         if (aka.len > 0) try out.print("      ≡ {s}\n", .{truncField(a, aka, 160)});

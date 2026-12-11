@@ -31,3 +31,25 @@ test "an alternative name ranks only if one writable name holds every term" {
     try testing.expect(!query.akaContains("std.foo.alpha, std.bar.beta", &.{ "alpha", "beta" }));
     try testing.expect(!query.akaContains("", &.{"x"}));
 }
+
+test "one rank for look and map find: a builtin's exact name ignores its `@`" {
+    // E3: `look memcpy` put `@memcpy` first, `map find memcpy` fifth; both now call `query.rank`.
+    try testing.expectEqual(@as(u8, 0), query.rank("@memcpy", "@memcpy", "", &.{"memcpy"}));
+    try testing.expectEqual(@as(u8, 0), query.rank("@memcpy", "@memcpy", "", &.{"@memcpy"}));
+    try testing.expectEqual(@as(u8, 0), query.rank("Args", "std.process.Args", "", &.{"args"}));
+    // a term that names the `@` does not match a plain decl of that name
+    try testing.expectEqual(@as(u8, 3), query.rank("memcpy", "std.zig.BuiltinFn.Tag.memcpy", "", &.{"@memcpy"}));
+    try testing.expectEqual(@as(u8, 1), query.rank("memcpyAlias", "std.debug.no_panic.memcpyAlias", "", &.{"memcpy"}));
+    try testing.expectEqual(@as(u8, 1), query.rank("parseInt", "std.fmt.parseInt", "", &.{ "parse", "int" }));
+    try testing.expectEqual(@as(u8, 2), query.rank("append", "std.array_list.Aligned().append", "", &.{ "aligned", "append" }));
+    try testing.expectEqual(@as(u8, 2), query.rank("append", "std.array_list.Aligned().append", "std.ArrayList.append", &.{ "arraylist", "append" }));
+    try testing.expectEqual(@as(u8, 3), query.rank("modify", "std.heap.SafeAllocator.AllocFooter.modify", "", &.{"memcpy"}));
+}
+
+test "one order for look and map find: public, portable, rank, then the shorter path" {
+    const S = query.Score;
+    try testing.expect(S.before(.{ .rank = 3, .priv = false, .plat = false, .plen = 90 }, .{ .rank = 0, .priv = true, .plat = false, .plen = 5 }));
+    try testing.expect(S.before(.{ .rank = 3, .priv = false, .plat = false, .plen = 90 }, .{ .rank = 0, .priv = false, .plat = true, .plen = 5 }));
+    try testing.expect(S.before(.{ .rank = 0, .priv = false, .plat = false, .plen = 90 }, .{ .rank = 1, .priv = false, .plat = false, .plen = 5 }));
+    try testing.expect(S.before(.{ .rank = 1, .priv = false, .plat = false, .plen = 5 }, .{ .rank = 1, .priv = false, .plat = false, .plen = 6 }));
+}

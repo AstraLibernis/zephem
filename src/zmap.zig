@@ -166,7 +166,7 @@ fn loadExamples(c: Ctx) !Examples {
     return ex;
 }
 
-const Scored = struct { node: Node, rank: u8, priv: bool, plen: usize, plat: bool = false };
+const Scored = struct { node: Node, score: query.Score };
 
 fn cmdFind(c: Ctx, out: *std.Io.Writer, map: *const Map, terms_raw: []const []const u8, limit: usize) !Outcome {
     if (terms_raw.len == 0) {
@@ -189,13 +189,10 @@ fn cmdFind(c: Ctx, out: *std.Io.Writer, map: *const Map, terms_raw: []const []co
         const direct = allIn(terms, &.{ n.path, n.name, n.sig, n.doc });
         const alt: []const u8 = if (direct) "" else n.aka;
         if (!direct and !allIn(terms, &.{ n.path, n.name, n.sig, n.doc, alt })) continue;
-        // exact name · name contains every term · path/alternative name · elsewhere (as `look`)
-        const rank: u8 = if (terms.len == 1 and n.name.len == terms[0].len and ciContains(n.name, terms[0])) 0 else if (allIn(terms, &.{n.name})) 1 else if (allIn(terms, &.{n.path}) or query.akaContains(alt, terms)) 2 else 3;
-        const priv = std.mem.eql(u8, n.vis, "priv");
-        if (priv) npriv += 1;
-        const plat = query.platformDemoted(n.path, terms);
-        if (plat) nplat += 1;
-        try hits.append(a, .{ .node = n, .rank = rank, .priv = priv, .plen = n.path.len, .plat = plat });
+        const score = query.Score.of(n.name, n.path, n.aka, n.vis, terms); // ranked as `look` ranks
+        if (score.priv) npriv += 1;
+        if (score.plat) nplat += 1;
+        try hits.append(a, .{ .node = n, .score = score });
     }
     if (hits.items.len == 0) {
         try argv.diag(c, "no map entry matches: {s}\n", .{try std.mem.join(a, " ", terms_raw)});
@@ -210,7 +207,7 @@ fn cmdFind(c: Ctx, out: *std.Io.Writer, map: *const Map, terms_raw: []const []co
         if (nplat > 0) try a.print(" · {d} in std.c/std.os, ranked after the portable API", .{nplat}) else "",
     });
     for (hits.items[0..shown]) |h| {
-        const tag: []const u8 = if (h.priv) "  [priv]" else "";
+        const tag: []const u8 = if (h.score.priv) "  [priv]" else "";
         try out.print("  {s}  ({s}){s}\n", .{ h.node.path, h.node.kind, tag });
         const alt = h.node.aka;
         if (alt.len > 0) try out.print("      ≡ {s}\n", .{trunc(c.a, alt, 160)});
@@ -401,10 +398,7 @@ const Near = struct {
 // ── helpers ──────────────────────────────────────────────────────────────────
 
 fn lessThan(_: void, a: Scored, b: Scored) bool {
-    if (a.priv != b.priv) return !a.priv; // public before private at every tier (see zlook)
-    if (a.plat != b.plat) return !a.plat; // then portable before std.c/std.os (see query.zig)
-    if (a.rank != b.rank) return a.rank < b.rank;
-    return a.plen < b.plen;
+    return a.score.before(b.score);
 }
 
 fn underPrefix(path: []const u8, prefix: []const u8) bool {
