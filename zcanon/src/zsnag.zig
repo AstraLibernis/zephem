@@ -78,8 +78,9 @@ pub fn main(init: std.process.Init) !void {
         }
     }
 
-    // Read every file first: the map is loaded with only the paths these files reference.
-    const Src = struct { path: []const u8, src: ?[:0]const u8 };
+    // Read and tokenize every file first: the map is loaded with only the paths these files
+    // reference, and the same tokens then feed the scan (one lex per file, as in the hook; Z13).
+    const Src = struct { path: []const u8, src: ?[:0]const u8, toks: []const snag.Tk = &.{} };
     var srcs: std.ArrayList(Src) = .empty;
     for (argv.items) |path| {
         nfiles += 1;
@@ -89,7 +90,7 @@ pub fn main(init: std.process.Init) !void {
             bad_read = true;
             break :blk null;
         };
-        try srcs.append(gpa, .{ .path = path, .src = src });
+        try srcs.append(gpa, .{ .path = path, .src = src, .toks = if (src) |s| try snag.lex(gpa, s) else &.{} });
     }
 
     // The zephem map backs R011/R012/R013. Its absence is REPORTED, never silently skipped:
@@ -99,7 +100,7 @@ pub fn main(init: std.process.Init) !void {
     defer if (map) |*m| m.deinit();
     if (!no_map and nfiles > 0) {
         var keys: zephem.Keys = .empty;
-        for (srcs.items) |f| if (f.src) |src| try snag.mapKeys(gpa, src, &keys);
+        for (srcs.items) |f| if (f.src) |src| try snag.mapKeysTokens(gpa, src, f.toks, &keys);
         if (zephem.load(c, &keys)) |m| {
             map = m;
             if (try zephem.staleness(c, zigver.get(c) orelse "unknown")) |warn|
@@ -126,6 +127,7 @@ pub fn main(init: std.process.Init) !void {
             .ran_structural = &parsed,
             .stale = stale,
             .io = io,
+            .tokens = f.toks,
         });
         // One unparseable file is enough to make the structural rules' silence meaningful
         // for this invocation.
