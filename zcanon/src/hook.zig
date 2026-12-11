@@ -197,10 +197,10 @@ pub fn astCheck(gpa: std.mem.Allocator, path: []const u8, src: [:0]const u8) Ast
 
 /// Parse `zig ast-check` diagnostics: `<file>:<line>:<col>: error: <message>`.
 ///
-/// Split on the ": error: " separator first and take line/col from the RIGHT of the file
-/// part, rather than matching `[^:]+` for the filename — a path containing a colon parses
-/// correctly this way. `note:` continuation lines are kept as advisory context instead of
-/// being dropped.
+/// The line shape is `semantic.parseDiagLine`'s, shared with the background compiler's
+/// output: column 0 only, line and column taken from the right of the path (so a path with a
+/// colon parses). `note:` continuation lines are kept as advisory context instead of being
+/// dropped.
 pub fn parseAstCheck(
     arena: std.mem.Allocator,
     file: []const u8,
@@ -209,44 +209,18 @@ pub fn parseAstCheck(
 ) !void {
     var lines = std.mem.splitScalar(u8, text, '\n');
     while (lines.next()) |raw| {
-        const line = std.mem.trimEnd(u8, raw, " \t\r");
-        if (line.len == 0) continue;
-
-        // Two guards, because `zig ast-check` ECHOES the offending source line (indented)
-        // under each diagnostic, and that echo may itself contain ": error: " — a string
-        // literal holding a diagnostic, say. Trimming first and pattern-matching anywhere
-        // turned such an echo into a phantom BLOCKING finding.
-        //   1. a real diagnostic starts at column 0; the echo and its caret are indented.
-        if (line[0] == ' ' or line[0] == '\t') continue;
-
-        const sev: []const u8, const sep: []const u8 = if (std.mem.find(u8, line, ": error: ") != null)
-            .{ "error", ": error: " }
-        else if (std.mem.find(u8, line, ": note: ") != null)
-            .{ "info", ": note: " }
-        else
-            continue;
-
-        const at = std.mem.find(u8, line, sep).?;
-        const loc = line[0..at];
-        const msg = line[at + sep.len ..];
-
-        // loc is "<path>:<line>:<col>" — take the last two colon-separated fields.
-        const c2 = std.mem.findScalarLast(u8, loc, ':') orelse continue;
-        const c1 = std.mem.findScalarLast(u8, loc[0..c2], ':') orelse continue;
-
-        //   2. ast-check only ever reports on the file it was given, so the path must match.
-        //      This is what actually kills an unindented echo at column 0.
-        if (!std.mem.eql(u8, loc[0..c1], file)) continue;
-
-        const ln = std.fmt.parseInt(u32, loc[c1 + 1 .. c2], 10) catch continue;
-        const col = std.fmt.parseInt(u32, loc[c2 + 1 ..], 10) catch continue;
-
+        // `zig ast-check` ECHOES the offending source line under each diagnostic, and that
+        // echo may itself contain ": error: " (a string literal holding a diagnostic, say).
+        // The indented echo is refused by the line parser; an unindented one by the path
+        // test, because ast-check only ever reports on the file it was given.
+        const d = semantic.parseDiagLine(std.mem.trimEnd(u8, raw, " \t\r")) orelse continue;
+        if (!std.mem.eql(u8, d.path, file)) continue;
         try out.append(arena, .{
             .rule = book.AST_RULE,
-            .severity = sev,
-            .line = ln,
-            .col = col,
-            .message = msg,
+            .severity = if (std.mem.eql(u8, d.severity, "note")) "info" else d.severity,
+            .line = d.line,
+            .col = d.col,
+            .message = d.message,
         });
     }
 }
