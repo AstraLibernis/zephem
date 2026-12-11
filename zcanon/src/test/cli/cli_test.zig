@@ -938,3 +938,19 @@ test "cli: a Bash run that changed many .zig files checks the newest and lists t
     try testing.expect(std.mem.find(u8, rest, "f1.zig") != null);
     try testing.expect(std.mem.find(u8, rest, "f21.zig") == null);
 }
+
+// Z8: zephem's one command for a map out of step with the compiler is `zephem regen --sweep`;
+// zcanon named two older command chains in two places.
+test "cli: Z8: a map pinned to another Zig names zephem's regen command" {
+    var s = try box("stale-map");
+    defer s.deinit();
+    const env = try setupEnv(&s);
+    _ = try s.write("data/PINNED", "zig 0.0.1\n");
+    const f = try s.write("a.zig", "const std = @import(\"std\");\n");
+    const stale = [_][2][]const u8{ env[0], env[1], .{ "ZEPHEM_DATA", try s.path("data") } };
+
+    const z = try s.zsnagEnv(&.{f}, &stale);
+    try testing.expect(z.errContains("pinned to zig 0.0.1"));
+    try testing.expect(z.errContains("`zephem regen --sweep`"));
+    try testing.expect(!z.errContains("zephem std"));
+}

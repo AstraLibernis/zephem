@@ -5,9 +5,9 @@
 //! 2 idle minutes. It keeps two things warm that each hook run would otherwise pay for:
 //!
 //!   - the zephem map, fully indexed once, so a hook asks for its rows instead of scanning
-//!     the 9.5 MB table (~1.8 ms) on every edit;
+//!     the whole table on every edit;
 //!   - Zig's incremental compiler, `zig build check --watch -fincremental`, so every edit is
-//!     semantically checked (types, calls, fields) in ~10 ms — errors `zig ast-check` cannot
+//!     semantically checked (types, calls, fields) without a cold start — errors `zig ast-check` cannot
 //!     see at all. A project with its own `check` step is watched directly. Any other project
 //!     is watched through a build file zcanon writes for it under `~/.config/zcanon/wrap/`,
 //!     which loads the project as a dependency and adds the step there (`semantic.wrapper`):

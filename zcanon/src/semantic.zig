@@ -7,8 +7,8 @@
 //!
 //! Why a `check` step: it is the convention ZLS uses for build-on-save. It compiles every
 //! artifact without emitting a binary, so the compiler does full semantic analysis (types,
-//! calls, fields) and skips codegen. Kept warm with -fincremental it re-checks a project in
-//! ~10 ms per edit, against ~240 ms cold.
+//! calls, fields) and skips codegen. Kept warm with -fincremental it re-checks only what an
+//! edit touched, where a cold run analyses the whole project again.
 const std = @import("std");
 const builtin = @import("builtin");
 

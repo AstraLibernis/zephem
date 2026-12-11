@@ -11,9 +11,8 @@
 //! actual source of truth with a stated schema contract, there is still no JSON mode, and
 //! an in-process read costs nothing per query, so direct reads remain the right choice.
 //!
-//! NEVER shell out to `zephem <sub>` with pass-through flags: unknown flags fall through to
-//! the subcommand's action, so `zephem std --help` performs a full map regeneration and
-//! `zephem depth --help` starts a multi-minute sweep (ledger B9).
+//! zephem once ran a subcommand's action on an unknown flag (`zephem std --help` regenerated
+//! the map; ledger B9). Fixed upstream: an unknown flag now exits 2.
 const std = @import("std");
 const builtin = @import("builtin");
 const vars = @import("vars.zig");
@@ -313,9 +312,13 @@ fn saveIndex(c: vars.Ctx, key: mapindex.Key, text: []const u8) void {
     vars.writeFileAtomic(c, path, bytes) catch return;
 }
 
+/// zephem's one command for a map out of step with the running Zig: every output in order,
+/// with the compiler-fact sweep first. The only place zcanon spells it (Z8).
+pub const regen_cmd = "zephem regen --sweep";
+
 pub const remedy =
     "the zephem lookup table is missing — build it once with `zephem lookup` " ++
-    "(and `zephem std` first if the map itself was never generated).";
+    "(or `zephem regen` if the map itself was never generated).";
 
 /// Compare zephem's PINNED stamp against the running zig. Returns a warning to surface, or
 /// null when they agree. Never silently downgrades to guessing.
@@ -335,7 +338,7 @@ pub fn staleness(c: vars.Ctx, zig_version: []const u8) !?[]const u8 {
 
     return try c.gpa.print(
         "⚠ the zephem map is pinned to zig {s} but you are on {s} — map-derived findings are " ++
-            "UNVERIFIED until you regenerate: `zephem std && zephem lookup`.",
+            "UNVERIFIED until you regenerate: `" ++ regen_cmd ++ "` (its sweep is the slow part).",
         .{ pinned, zig_version },
     );
 }

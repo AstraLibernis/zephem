@@ -18,7 +18,8 @@
 //! changes nothing. Both exit 1 if anything failed.
 //!
 //! What setup deliberately does NOT do: clone zephem (network), or regenerate a stale map
-//! (`zephem depth` takes minutes and saturates every core). It prints the exact command instead.
+//! (its sweep saturates every core for a long while). It prints the exact command instead,
+//! `zephem.regen_cmd`.
 const std = @import("std");
 const builtin = @import("builtin");
 const vars = @import("vars.zig");
@@ -170,8 +171,7 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
 
     if (try zephem.staleness(c, zv)) |warn| {
         try r.line(.fail, "{s}", .{warn});
-        try r.todo("cd {s} && zig-out/bin/zephem std && zig-out/bin/zephem depth && " ++
-            "zig-out/bin/zephem overlays && zig-out/bin/zephem lookup   (depth takes minutes)", .{home.path});
+        try r.todo("cd {s} && zig-out/bin/" ++ zephem.regen_cmd, .{home.path});
         return false;
     }
     try r.line(.ok, "map is pinned to zig {s}", .{zv});
