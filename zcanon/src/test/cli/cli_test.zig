@@ -720,7 +720,7 @@ test "cli: Z4: by default the build check's result for this very edit is reporte
 // A project with one planted error in each place only one of its build outputs reaches: code
 // only the app uses, the app's use of a build option, a second program, a program whose `main`
 // has the wrong shape (reported from std's start code), settings std reads from a program's
-// root file (`std_options`), a unit-test block, and a second test root with its own build
+// root file (`std_options`, `panic`), a unit-test block, and a second test root with its own build
 // options. Whatever the build check's engines look like, every one of
 // these must be reported: this is the check that merging them loses nothing.
 
@@ -757,7 +757,7 @@ const corners_files = [_][2][]const u8{
     .{ "src/tool.zig", "pub fn main() void {\n    toolOnly();\n}\nfn toolOnly() void {\n    const b2: u32 = \"tool\";\n    _ = b2;\n}\n" },
     .{ "src/shape.zig", "pub fn main(x: u32) void {\n    _ = x;\n}\n" },
     // Settings in a program's root file, read by std through `root`: its log function.
-    .{ "src/rooty.zig", "const std = @import(\"std\");\npub const std_options: std.Options = .{ .logFn = logFn };\nfn logFn(comptime level: std.log.Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype) void {\n    _ = level;\n    _ = scope;\n    _ = format;\n    _ = args;\n    const g: u32 = \"log\";\n    _ = g;\n}\npub fn main() void {\n    std.log.info(\"x\", .{});\n}\n" },
+    .{ "src/rooty.zig", "const std = @import(\"std\");\npub const std_options: std.Options = .{ .logFn = logFn };\nfn logFn(comptime level: std.log.Level, comptime scope: @EnumLiteral(), comptime format: []const u8, args: anytype) void {\n    _ = level;\n    _ = scope;\n    _ = format;\n    _ = args;\n    const g: u32 = \"log\";\n    _ = g;\n}\npub const panic = std.debug.FullPanic(onPanic);\nfn onPanic(msg: []const u8, ra: ?usize) noreturn {\n    _ = msg;\n    _ = ra;\n    const p: u32 = \"panic\";\n    _ = p;\n    @trap();\n}\npub fn main() void {\n    std.log.info(\"x\", .{});\n}\n" },
     .{ "src/tests/all.zig", "test \"unit\" {\n    const c: u32 = \"unit\";\n    _ = c;\n    _ = @import(\"lib\").shared();\n}\n" },
     .{ "src/tests2/all.zig", "test \"second\" {\n    const d: u32 = \"second\";\n    _ = d;\n    _ = @import(\"build_options\").flavor;\n}\n" },
 };
@@ -769,6 +769,7 @@ const corners_expected = [_][2][]const u8{
     .{ "a second program", "tool.zig:5:21" },
     .{ "a program's main shape", "does not support struct initialization syntax" },
     .{ "a program's root settings (std_options)", "rooty.zig:8:20" },
+    .{ "a program's root settings (panic)", "rooty.zig:15:20" },
     .{ "a unit-test block", "tests/all.zig:2:20" },
     .{ "a second test root", "tests2/all.zig:2:20" },
 };

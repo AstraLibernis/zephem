@@ -118,28 +118,138 @@ const helper =
 ++ twins_body ++
     \\}
     \\
-;
+++ runner_decls;
 
 /// The body of the `check` step, shared by the helper `addCheck` appends to a project and the
-/// build file `writeWrapper` generates: a no-emit twin of every Compile step reachable from
-/// the install and test steps of `pb`, added to `b`'s `check` step.
+/// build file `writeWrapper` generates. It checks every Compile step reachable from the
+/// install and test steps of `pb` without emitting binaries, with as few compilers as Zig
+/// allows: one per test root, every program for the same target folded into it as a corner
+/// (engine merge, M2). Libraries, tests with their own runner, and programs with no test root
+/// for their target keep a compiler of their own.
 const twins_body =
     \\    var seen: std.AutoArrayHashMapUnmanaged(*std.Build.Step, void) = .empty;
     \\    var stack: std.ArrayList(*std.Build.Step) = .empty;
+    \\    var progs: std.ArrayList(*std.Build.Step.Compile) = .empty;
+    \\    var tests: std.ArrayList(*std.Build.Step.Compile) = .empty;
     \\    stack.append(b.allocator, pb.getInstallStep()) catch @panic("OOM");
     \\    if (pb.top_level_steps.get("test")) |t| stack.append(b.allocator, &t.step) catch @panic("OOM");
     \\    while (stack.pop()) |step| {
     \\        if ((seen.getOrPut(b.allocator, step) catch @panic("OOM")).found_existing) continue;
     \\        stack.appendSlice(b.allocator, step.dependencies.items) catch @panic("OOM");
     \\        const a = step.cast(std.Build.Step.Compile) orelse continue;
-    \\        const twin = switch (a.kind) {
-    \\            .exe => b.addExecutable(.{ .name = a.name, .root_module = a.root_module }),
-    \\            .lib => b.addLibrary(.{ .name = a.name, .root_module = a.root_module, .linkage = a.linkage orelse .static }),
-    \\            .@"test" => b.addTest(.{ .name = a.name, .root_module = a.root_module }),
-    \\            else => continue,
-    \\        };
-    \\        check.dependOn(&twin.step);
+    \\        switch (a.kind) {
+    \\            .exe => progs.append(b.allocator, a) catch @panic("OOM"),
+    \\            .@"test" => tests.append(b.allocator, a) catch @panic("OOM"),
+    \\            .lib => check.dependOn(&b.addLibrary(.{ .name = a.name, .root_module = a.root_module, .linkage = a.linkage orelse .static }).step),
+    \\            else => {},
+    \\        }
     \\    }
+    \\    // One compiler per test root (Zig takes the tests of one root per compile). Each program joins
+    \\    // the first test root built for the same target, as a named corner a generated test runner
+    \\    // reaches: its main and the root settings std reads (std_options, panic), with main's shape
+    \\    // checked the way std's start code checks it.
+    \\    const joined = b.allocator.alloc(bool, progs.items.len) catch @panic("OOM");
+    \\    @memset(joined, false);
+    \\    // Zig refuses one source file in two modules of one compile (two programs and a test may each
+    \\    // get their own `build_options` module over one generated file), so a program joins only when
+    \\    // none of its files is already there under another module.
+    \\    const Files = struct {
+    \\        fn walk(bb: *std.Build, map: *std.StringHashMapUnmanaged(*std.Build.Module), root: *std.Build.Module, commit: bool) bool {
+    \\            var todo: std.ArrayList(*std.Build.Module) = .empty;
+    \\            var done: std.AutoHashMapUnmanaged(*std.Build.Module, void) = .empty;
+    \\            todo.append(bb.allocator, root) catch @panic("OOM");
+    \\            while (todo.pop()) |m| {
+    \\                if ((done.getOrPut(bb.allocator, m) catch @panic("OOM")).found_existing) continue;
+    \\                todo.appendSlice(bb.allocator, m.import_table.values()) catch @panic("OOM");
+    \\                const src = m.root_source_file orelse continue;
+    \\                const key = bb.fmt("{any}", .{src});
+    \\                if (map.get(key)) |other| {
+    \\                    if (other != m) return false;
+    \\                } else if (commit) map.put(bb.allocator, key, m) catch @panic("OOM");
+    \\            }
+    \\            return true;
+    \\        }
+    \\    };
+    \\    for (tests.items) |t| {
+    \\        var runner: std.ArrayList(u8) = .empty;
+    \\        var files: std.StringHashMapUnmanaged(*std.Build.Module) = .empty;
+    \\        _ = Files.walk(b, &files, t.root_module, true);
+    \\        if (t.test_runner == null) for (progs.items, 0..) |prog, i| {
+    \\            if (joined[i]) continue;
+    \\            if (!Files.walk(b, &files, prog.root_module, false)) continue;
+    \\            const pt = prog.root_module.resolved_target orelse continue;
+    \\            const tt = t.root_module.resolved_target orelse continue;
+    \\            if (pt.result.cpu.arch != tt.result.cpu.arch or pt.result.os.tag != tt.result.os.tag or pt.result.abi != tt.result.abi) continue;
+    \\            _ = Files.walk(b, &files, prog.root_module, true);
+    \\            const name = b.fmt("zcanon_corner_{d}", .{i});
+    \\            t.root_module.addImport(name, prog.root_module);
+    \\            runner.print(b.allocator, "comptime {{\n    corner(@import(\"{s}\"), \"{s}\");\n}}\n", .{ name, prog.name }) catch @panic("OOM");
+    \\            joined[i] = true;
+    \\        };
+    \\        if (runner.items.len == 0) {
+    \\            check.dependOn(&b.addTest(.{ .name = t.name, .root_module = t.root_module }).step);
+    \\            continue;
+    \\        }
+    \\        const text = std.mem.concat(b.allocator, u8, &.{ zcanon_runner_head, runner.items, zcanon_runner_tail }) catch @panic("OOM");
+    \\        const path = b.addWriteFiles().add("zcanon_runner.zig", text);
+    \\        check.dependOn(&b.addTest(.{ .name = t.name, .root_module = t.root_module, .test_runner = .{ .path = path, .mode = .simple } }).step);
+    \\    }
+    \\    for (progs.items, joined) |prog, j| {
+    \\        if (!j) check.dependOn(&b.addExecutable(.{ .name = prog.name, .root_module = prog.root_module }).step);
+    \\    }
+;
+
+/// The generated test runner of a merged compile, around the `corner(...)` lines; declared
+/// in the generated build code as `zcanon_runner_head` / `zcanon_runner_tail`.
+const runner_decls =
+    \\const zcanon_runner_head =
+    \\    \\// Generated by zcanon: the test runner of a check-only compile that also reaches
+    \\    \\// the project's programs (corners), so one compiler checks tests and programs together.
+    \\    \\const std = @import("std");
+    \\    \\const builtin = @import("builtin");
+    \\    \\// One comptime block per corner: an error in one must not stop the others being checked.
+    \\    \\
+    \\;
+    \\const zcanon_runner_tail =
+    \\    \\fn corner(comptime M: type, comptime name: []const u8) void {
+    \\    \\    _ = &M.main;
+    \\    \\    // Settings std reads from a program's root file. In the program's own build std calls
+    \\    \\    // them; here nothing does, so they are reached on purpose (never run).
+    \\    \\    if (@hasDecl(M, "std_options")) {
+    \\    \\        _ = M.std_options;
+    \\    \\        _ = &struct {
+    \\    \\            fn log() void {
+    \\    \\                M.std_options.logFn(.info, .default, "", .{});
+    \\    \\            }
+    \\    \\        }.log;
+    \\    \\    }
+    \\    \\    if (@hasDecl(M, "panic")) {
+    \\    \\        _ = M.panic;
+    \\    \\        if (@TypeOf(M.panic) == type and @hasDecl(M.panic, "call")) _ = &M.panic.call;
+    \\    \\    }
+    \\    \\    const info = @typeInfo(@TypeOf(M.main)).@"fn";
+    \\    \\    if (info.param_types.len > 1) @compileError("main of program '" ++ name ++ "' takes more than one parameter");
+    \\    \\    if (info.param_types.len == 1) {
+    \\    \\        const P = info.param_types[0].?;
+    \\    \\        if (P != std.process.Init and P != std.process.Init.Minimal) _ = @as(P, .{ .minimal = undefined });
+    \\    \\    }
+    \\    \\    const R = info.return_type orelse return;
+    \\    \\    const bad = "expected return type of main to be 'void', '!void', 'noreturn', 'u8', or '!u8'";
+    \\    \\    switch (R) {
+    \\    \\        void, noreturn, u8 => {},
+    \\    \\        else => switch (@typeInfo(R)) {
+    \\    \\            .error_union => |eu| switch (eu.payload) {
+    \\    \\                void, noreturn, u8 => {},
+    \\    \\                else => @compileError(bad),
+    \\    \\            },
+    \\    \\            else => @compileError(bad),
+    \\    \\        },
+    \\    \\    }
+    \\    \\}
+    \\    \\pub fn main() void {
+    \\    \\    for (builtin.test_functions) |t| t.func() catch {};
+    \\    \\}
+    \\;
     \\
 ;
 
@@ -185,7 +295,8 @@ pub fn writeWrapper(gpa: std.mem.Allocator, io: std.Io, dir: []const u8, root: [
         \\
     );
     try build.appendSlice(gpa, twins_body);
-    try build.appendSlice(gpa, "}\n");
+    try build.appendSlice(gpa, "}\n\n");
+    try build.appendSlice(gpa, runner_decls);
 
     // The fingerprint is Zig's package identity; this one is valid for the name below.
     const zon = try gpa.print(
