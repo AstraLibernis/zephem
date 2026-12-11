@@ -188,6 +188,11 @@ fn addNotices(gpa: std.mem.Allocator, notices: *std.ArrayList([]const u8), new: 
 /// Most `.zig` files one Bash run checks (the newest, when more changed), and most folder
 /// entries read to find them; the entry cap only stops a pathological folder.
 const max_bash_files = 20;
+
+/// The longest the hook waits for the build check's result for this edit (Z4). The usual wait
+/// is the watcher's 50 ms debounce plus an incremental build; the cap only matters for a
+/// project whose build is slower.
+const default_wait_ms = 500;
 const max_walk_entries = 500_000;
 
 const Changed = struct { path: []const u8, mtime: i96 };
@@ -441,13 +446,15 @@ const Run = struct {
         return r;
     }
 
-    /// Wait, within `ZCANON_WAIT_MS` (default 0: never), for each project's build check to
-    /// finish a build newer than this run's edit, asking it again every 10 ms (Z4). Called after
-    /// the quick check, so the wait overlaps nothing the hook still has to do. A project whose
-    /// build check is down, or that does not answer, is not waited for.
+    /// Wait, up to `ZCANON_WAIT_MS` (default `default_wait_ms`; 0 = never), for each project's
+    /// build check to finish a build newer than this run's edit, asking it again every 10 ms
+    /// (Z4). The owner chose accuracy first (2026-12-11): E101 measured 10/10 of an edit's own
+    /// errors and fixes reported with that edit, 64 ms median on zcanon's tree, against 0/10
+    /// without the wait. A project whose build check is down, or does not answer, is not waited
+    /// for; a slower build than the budget is reported as before, marked as older than the edit.
     fn awaitFresh(r: *Run) void {
         const c = r.c;
-        const budget_ms = std.fmt.parseInt(u32, c.get("ZCANON_WAIT_MS") orelse "0", 10) catch 0;
+        const budget_ms = if (c.get("ZCANON_WAIT_MS")) |v| std.fmt.parseInt(u32, v, 10) catch default_wait_ms else default_wait_ms;
         if (budget_ms == 0) return;
         const deadline = std.Io.Clock.awake.now(c.io).nanoseconds + @as(i96, budget_ms) * std.time.ns_per_ms;
         for (r.sem.items) |*s| {

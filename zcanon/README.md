@@ -113,8 +113,9 @@ that project. It does two things:
 - keeps the zephem map loaded, so the hook asks it for the rows it needs instead of opening
   the table itself.
 
-The hook reports the compiler's latest result and never waits for it, so an edit's errors show
-up on the next edit. The process exits after 2 idle minutes, answers only to the zcanon binary
+After the quick check the hook waits for the compiler's result for that edit, usually about
+60 ms and at most 500 ms (`ZCANON_WAIT_MS`, 0 = never wait), so an edit's errors show up with
+that edit; a slower build is reported from the build before, marked as such. The process exits after 2 idle minutes, answers only to the zcanon binary
 that started it (a rebuilt zcanon replaces it), and on any problem the hook simply does all the
 work itself. `zcanon build-check status [dir]` and `zcanon build-check stop [dir]` inspect or stop it (`daemon` is
 the old name and still works).

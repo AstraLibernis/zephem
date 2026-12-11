@@ -63,8 +63,9 @@ layout (`view short` switches back).
 **The build check: types, calls and fields.** The hook starts a
 per-project background process on the first `.zig` edit. It keeps Zig's incremental compiler
 running (`zig build check --watch -fincremental`), and every hook reports the latest result as
-`▲ [build check] path:line:col  message`. The hook never waits for the compiler, so an edit's own
-errors usually arrive with the *next* edit, and a result that predates the edit says so. The
+`▲ [build check] path:line:col  message`. After the quick check the hook waits for the build check's result for this edit (usually
+about 60 ms, at most 500 ms), so an edit's own errors arrive with that edit; a result from
+an older build says so. The
 process exits after 2 idle minutes. `{{ZCANON}} build-check status` / `build-check stop` inspect or stop it.
 - Any project with a build.zig is covered, with nothing to set up. zcanon uses the project's own
   `check` step when it has one, rerun after every edit, so a `check` step must only type-check

@@ -683,15 +683,16 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
     try testing.expect(std.mem.find(u8, old.stdout, "build check not running") != null);
 }
 
-// Z4: with a wait budget the hook asks the build check again until its result is newer than the
-// edit, so an edit's own type error reaches the model with that edit, not the next one.
-test "cli: Z4: with ZCANON_WAIT_MS the build check's result for this very edit is reported" {
+// Z4: the hook asks the build check again until its result is newer than the edit (up to
+// 500 ms by default), so an edit's own type error reaches the model with that edit, not the next.
+test "cli: Z4: by default the build check's result for this very edit is reported" {
     var s = try box("wait");
     defer s.deinit();
     _ = try s.write("proj/build.zig", demo_build);
     const main = try s.write("proj/main.zig", "pub fn main() void {}\n");
     const proj = try s.path("proj");
-    const on = [_][2][]const u8{ .{ "ZCANON_DAEMON", "1" }, .{ "ZCANON_WAIT_MS", "3000" } };
+    // No ZCANON_WAIT_MS: the owner chose accuracy first (2026-12-11), so waiting is the default.
+    const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
     defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
 
     // Start the build check and let its first build finish.
