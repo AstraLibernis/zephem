@@ -53,6 +53,7 @@ const util = @import("util.zig");
 const lookup_row = @import("lookup_row.zig");
 
 const ncols = lookup_row.ncols;
+const col = lookup_row.col;
 
 pub fn run(c: Ctx, args: []const []const u8) !void {
     const usage =
@@ -194,14 +195,14 @@ fn build(c: Ctx, dir: []const u8) !Built {
         if (r[be].len > 0) try examples.print(a, "{s}\t{s}\n", .{ r[bn], r[be] });
         const row = try a.alloc([]const u8, ncols);
         @memset(row, "");
-        row[0] = r[bn];
-        row[1] = "0";
-        row[2] = "builtin";
-        row[3] = r[bn];
-        row[6] = r[bs];
-        row[7] = r[bd];
-        row[14] = "pub";
-        row[19] = r[bp];
+        row[col.path] = r[bn];
+        row[col.depth] = "0";
+        row[col.kind] = "builtin";
+        row[col.name] = r[bn];
+        row[col.sig] = r[bs];
+        row[col.doc] = r[bd];
+        row[col.vis] = "pub";
+        row[col.arity] = r[bp];
         try rows.append(a, row);
     }
 
@@ -284,26 +285,26 @@ fn mapRows(c: Ctx, dir: []const u8, rows: *std.ArrayList(rel.Row), examples: *st
         const kind = r[nk];
         const is_fieldish = std.mem.eql(u8, kind, "field") or std.mem.eql(u8, kind, "tag");
         const row = try a.alloc([]const u8, ncols);
-        row[0] = path;
-        row[1] = try depthStr(a, path);
-        row[2] = kind;
-        row[3] = r[nn];
-        row[4] = nchild.get(path) orelse "";
-        row[5] = detail.get(path) orelse "";
-        row[6] = sig.get(path) orelse "";
-        row[7] = doc.get(path) orelse "";
-        row[8] = rkind.get(path) orelse "";
-        row[9] = rdetail.get(path) orelse "";
-        row[10] = canon_m.get(path) orelse "";
-        row[11] = if (is_fieldish) (ftype.get(path) orelse "") else ""; // ftype: field/tag only
-        row[12] = fval.get(path) orelse "";
-        row[13] = deleg.get(path) orelse "";
-        row[14] = r[nv];
-        row[15] = modm.get(path) orelse ""; // extern/export/inline/threadlocal/comptime/var
-        row[16] = try aka.of(path);
-        row[17] = if (redirects.hop_of.get(path)) |h| try a.print("{s}:{s}", .{ h.kind, h.target }) else "";
-        row[18] = errm.get(path) orelse "";
-        row[19] = "";
+        row[col.path] = path;
+        row[col.depth] = try depthStr(a, path);
+        row[col.kind] = kind;
+        row[col.name] = r[nn];
+        row[col.n_children] = nchild.get(path) orelse "";
+        row[col.detail] = detail.get(path) orelse "";
+        row[col.sig] = sig.get(path) orelse "";
+        row[col.doc] = doc.get(path) orelse "";
+        row[col.rkind] = rkind.get(path) orelse "";
+        row[col.rdetail] = rdetail.get(path) orelse "";
+        row[col.canon] = canon_m.get(path) orelse "";
+        row[col.ftype] = if (is_fieldish) (ftype.get(path) orelse "") else ""; // ftype: field/tag only
+        row[col.fval] = fval.get(path) orelse "";
+        row[col.delegate] = deleg.get(path) orelse "";
+        row[col.vis] = r[nv];
+        row[col.mod] = modm.get(path) orelse ""; // extern/export/inline/threadlocal/comptime/var
+        row[col.aka] = try aka.of(path);
+        row[col.redirect] = if (redirects.hop_of.get(path)) |h| try a.print("{s}:{s}", .{ h.kind, h.target }) else "";
+        row[col.errmembers] = errm.get(path) orelse "";
+        row[col.arity] = "";
         try rows.append(a, row);
     }
 
@@ -323,13 +324,13 @@ fn mapRows(c: Ctx, dir: []const u8, rows: *std.ArrayList(rel.Row), examples: *st
             if (try redirect.rewrite(a, &redirects, path) != null) continue;
             const row = try a.alloc([]const u8, ncols);
             @memset(row, "");
-            row[0] = path;
-            row[1] = try depthStr(a, path);
-            row[2] = "resolved";
-            row[3] = util.lastSeg(path);
-            row[8] = rkind.get(path).?;
-            row[9] = rdetail.get(path).?;
-            row[14] = "pub";
+            row[col.path] = path;
+            row[col.depth] = try depthStr(a, path);
+            row[col.kind] = "resolved";
+            row[col.name] = util.lastSeg(path);
+            row[col.rkind] = rkind.get(path).?;
+            row[col.rdetail] = rdetail.get(path).?;
+            row[col.vis] = "pub";
             try rows.append(a, row);
         }
     }
