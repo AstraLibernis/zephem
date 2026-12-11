@@ -122,9 +122,9 @@ pub fn main(init: std.process.Init) !void {
             const name_line: u32 = if (nt) |t| lineOf(d.file, t) else 1;
             const parent: i64 = if (d.parent == .none) -1 else @backingInt(d.parent);
             try w.print("{d}\t{d}\t{d}\t{s}\t{s}\t{s}\t{s}\t{s}\t{d}\t{d}\n", .{
-                i,                       parent,                @intFromBool(d.is_pub()),     d.extra_info().name,
-                fq.items,                @tagName(d.categorize()), @tagName(c.cat), relFile(d),
-                name_line,               first_line,
+                i,         parent,                   @intFromBool(d.is_pub()), d.extra_info().name,
+                fq.items,  @tagName(d.categorize()), @tagName(c.cat),          relFile(d),
+                name_line, first_line,
             });
         }
         try w.flush();

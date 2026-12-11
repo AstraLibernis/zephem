@@ -237,10 +237,9 @@ pub fn resolveEdges(w: *W, root: []const u8, edges_out: []const u8, report: bool
     var sfw = std.Io.File.stderr().writerStreaming(io, &sbuf);
     const s = &sfw.interface;
     try s.print("[parse] {s}\n  nodes: {d}   edges: {d}   passes: {d} (walks until every home settled)\n  scope: local {d} · cross {d} · primitive {d} · module {d} · generic {d} · inline {d} · unresolved {d}\n", .{
-        root,                         w.node_set.count(),        w.edges.items.len,         passes,
-        counts.get(Scope.local),      counts.get(Scope.cross),   counts.get(Scope.primitive),
-        counts.get(Scope.module),     counts.get(Scope.generic), counts.get(Scope.@"inline"),
-        counts.get(Scope.unresolved),
+        root,                      w.node_set.count(),          w.edges.items.len,            passes,
+        counts.get(Scope.local),   counts.get(Scope.cross),     counts.get(Scope.primitive),  counts.get(Scope.module),
+        counts.get(Scope.generic), counts.get(Scope.@"inline"), counts.get(Scope.unresolved),
     });
     try s.flush();
     return stats;

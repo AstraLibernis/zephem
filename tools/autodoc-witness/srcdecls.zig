@@ -98,7 +98,7 @@ fn processFile(w: *std.Io.Writer, rel: []const u8, src: [:0]const u8) !void {
     try cs.append(gpa, .{ .node = .root, .first = 0, .last = @intCast(ast.tokens.len - 1) });
     var i: u32 = 1;
     while (i < ast.nodes.len) : (i += 1) {
-        const n: Ast.Node.Index = @enumFromInt(i);
+        const n: Ast.Node.Index = @fromBackingInt(@intCast(i));
         if (!isContainerTag(ast.nodeTag(n))) continue;
         try cs.append(gpa, .{ .node = n, .first = ast.firstToken(n), .last = ast.lastToken(n) });
     }

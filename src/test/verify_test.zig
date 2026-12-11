@@ -58,9 +58,9 @@ fn writeMap(m: Map, tmp: std.testing.TmpDir, f: Files) !void {
     try tmp.dir.createDirPath(io, "map/extracted");
     try tmp.dir.createDirPath(io, "map/derived");
     const put = [_][2][]const u8{
-        .{ "map/extracted/nodes.tsv", f.nodes },       .{ "map/derived/index.tsv", f.index },
-        .{ "map/extracted/attrs.tsv", f.attrs },       .{ "map/extracted/edges.tsv", f.edges },
-        .{ "map/extracted/status.tsv", f.status },     .{ "map/extracted/resolved.tsv", f.resolved },
+        .{ "map/extracted/nodes.tsv", f.nodes },   .{ "map/derived/index.tsv", f.index },
+        .{ "map/extracted/attrs.tsv", f.attrs },   .{ "map/extracted/edges.tsv", f.edges },
+        .{ "map/extracted/status.tsv", f.status }, .{ "map/extracted/resolved.tsv", f.resolved },
         .{ "map/extracted/poison.tsv", f.poison },
     };
     for (put) |p| try tmp.dir.writeFile(io, .{ .sub_path = p[0], .data = p[1] });
