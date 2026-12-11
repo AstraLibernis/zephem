@@ -66,3 +66,28 @@ test "every tier has a distinct, non-empty header" {
         }
     }
 }
+
+test "Z6: a project whose name contains a scratch word is real code; its own bench folder is not" {
+    const real = [_][]const u8{
+        "/home/u/workspace/zstrata-bench/src/main.zig",
+        "/home/u/workspace/zchecks/zstrata-bench/src/run.zig",
+        "/home/u/benchmarking-notes/src/a.zig", // a word that only starts like one
+        "/home/u/workspace/zcanon/src/attest.zig",
+    };
+    for (real) |p| try testing.expectEqual(tier.Tier.advisory, tier.classify("info", p));
+    const scratch = [_][]const u8{
+        "/home/u/workspace/zarbor/bench/fit.zig",
+        "/home/u/workspace/zsift/src/bench/scan.zig",
+        "/home/u/workspace/zneuro/experiments/e1.zig",
+        "/home/u/workspace/zephem/tools/benches/x.zig",
+        "/home/u/workspace/zstrata-bench/src/bench.zig",
+    };
+    for (scratch) |p| try testing.expectEqual(tier.Tier.expected, tier.classify("info", p));
+}
+
+test "Z6: Windows separators are path separators too" {
+    try testing.expectEqual(tier.Tier.expected, tier.classify("info", "C:\\Users\\u\\AppData\\Local\\Temp\\x.zig"));
+    try testing.expectEqual(tier.Tier.expected, tier.classify("info", "D:\\proj\\tests\\x.zig"));
+    try testing.expectEqual(tier.Tier.expected, tier.classify("info", "D:\\proj\\bench\\x.zig"));
+    try testing.expectEqual(tier.Tier.advisory, tier.classify("info", "D:\\zstrata-bench\\src\\x.zig"));
+}

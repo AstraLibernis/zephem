@@ -39,25 +39,26 @@ pub const Tier = enum(u2) {
     }
 };
 
-/// Ported from lib.nu's `(?i)(/tmp/|/scratch|bench|experiment|_test\.zig$|/tests?/)`.
-/// Kept as an explicit matcher rather than a regex dependency: the pattern is fixed and
-/// this way the alternatives are readable and individually testable.
+/// Throwaway code: a folder named like scratch work anywhere in the path, or a file named
+/// like it. Whole names are compared, ignoring case, so a project whose name only contains
+/// such a word (`zstrata-bench`) is real code, while its own `bench/` folder is not (Z6).
+/// `/` and `\\` both separate, so Windows paths are read the same way.
 fn isScratch(file: []const u8) bool {
-    const substrings = [_][]const u8{
-        "/tmp/", "/scratch", "bench", "experiment", "/test/", "/tests/",
+    const folders = [_][]const u8{
+        "tmp",  "temp",  "bench",      "benches",     "benchmark", "benchmarks",
+        "test", "tests", "experiment", "experiments",
     };
-    for (substrings) |needle| {
-        if (containsIgnoreCase(file, needle)) return true;
-    }
-    return endsWithIgnoreCase(file, "_test.zig");
-}
-
-fn containsIgnoreCase(haystack: []const u8, needle: []const u8) bool {
-    std.debug.assert(needle.len > 0);
-    if (needle.len > haystack.len) return false;
-    var i: usize = 0;
-    while (i + needle.len <= haystack.len) : (i += 1) {
-        if (std.ascii.eqlIgnoreCase(haystack[i .. i + needle.len], needle)) return true;
+    var parts = std.mem.tokenizeAny(u8, file, "/\\");
+    while (parts.next()) |part| {
+        if (parts.peek() == null) {
+            // The file itself: `bench.zig`, `experiment.zig`, `foo_test.zig`.
+            const stem = if (endsWithIgnoreCase(part, ".zig")) part[0 .. part.len - 4] else part;
+            if (endsWithIgnoreCase(stem, "_test")) return true;
+            for ([_][]const u8{ "bench", "experiment" }) |w| if (std.ascii.eqlIgnoreCase(stem, w)) return true;
+            return false;
+        }
+        if (std.ascii.startsWithIgnoreCase(part, "scratch")) return true; // scratch, scratchpad
+        for (folders) |w| if (std.ascii.eqlIgnoreCase(part, w)) return true;
     }
     return false;
 }
