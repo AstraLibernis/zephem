@@ -22,6 +22,7 @@ const semantic = @import("semantic.zig");
 const bugs = @import("bugs.zig");
 const zigver = @import("zigver.zig");
 const recent = @import("recent.zig");
+const quick = @import("quick.zig");
 
 const usage =
     \\zcanon <command> [args]
@@ -31,6 +32,8 @@ const usage =
     \\  check [--full] <file>...
     \\                     run the hook's checks on files by hand; exit 1 = something blocking.
     \\                     Short view by default; --full prints every message
+    \\  quick [--json] [--no-map] [--no-check-existence] [--list-rules] <file>...
+    \\                     the quick check alone (syntax aside): the R0NN rules, by hand
     \\  hook               run as a PostToolUse hook (reads the payload on stdin)
     \\  install            add only the hook entry, unverified (prefer `setup`)
     \\  uninstall [--purge] remove the hook and the skill (only ours), then verify;
@@ -78,6 +81,7 @@ pub fn main(init: std.process.Init) !void {
     if (std.mem.eql(u8, cmd, "enable")) return setDisabled(c, false);
     if (std.mem.eql(u8, cmd, "view")) return runView(c, rest);
     if (std.mem.eql(u8, cmd, "add-check")) return runAddCheck(c, rest);
+    if (std.mem.eql(u8, cmd, "quick")) return quick.run(c, rest);
     if (std.mem.eql(u8, cmd, "build-check")) return runBuildCheck(c, rest, .user);
     // The old name, and how the hook starts the process (`daemon <root>`).
     if (std.mem.eql(u8, cmd, "daemon")) return runBuildCheck(c, rest, .old_name);
@@ -760,17 +764,12 @@ fn runStatus(c: vars.Ctx) !void {
     const flag = try vars.disableFlagPath(c);
     const enabled = !vars.exists(c, flag);
 
-    const zsnag_path = try vars.zsnagPath(c);
     const book_path = try vars.bookPath(c);
 
     var buf: [2048]u8 = undefined;
     var w = stdout(c, &buf);
     try w.interface.print("installed in settings: {}\n", .{installed});
     try w.interface.print("runtime state: {s}\n", .{if (enabled) "enabled" else "disabled"});
-    try w.interface.print("zsnag binary (the standalone linter): {s}{s}\n", .{
-        zsnag_path,
-        if (vars.exists(c, zsnag_path)) "" else "   ← missing; the hook does not need it",
-    });
     try w.interface.print("hook view: {s}\n", .{if (vars.exists(c, try vars.fullViewFlagPath(c))) "full" else "short"});
     try w.interface.print("book: {s}{s}\n", .{
         book_path,

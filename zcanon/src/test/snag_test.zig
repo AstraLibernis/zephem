@@ -385,6 +385,27 @@ test "zsnag:allow silences a rule file-wide" {
     try testing.expect(!has(try codes(a.allocator(), src), "R010"));
 }
 
+test "naming: zcanon:ok and zcanon:allow are the new spellings; the zsnag ones still work" {
+    var a: std.heap.ArenaAllocator = .init(testing.allocator);
+    defer a.deinit();
+    const line_src =
+        \\std.debug.print("a", .{}); // zcanon:ok
+        \\std.debug.print("b", .{});
+        \\
+    ;
+    var out: std.ArrayList(snag.Finding) = .empty;
+    try scan(a.allocator(), line_src, &out);
+    try testing.expectEqual(@as(usize, 1), out.items.len);
+    try testing.expectEqual(@as(u32, 2), out.items[0].line);
+
+    const file_src =
+        \\// zcanon:allow R010
+        \\std.debug.print("a", .{});
+        \\
+    ;
+    try testing.expect(!has(try codes(a.allocator(), file_src), "R010"));
+}
+
 test "more than 32 allow codes are all honoured (B4)" {
     var a: std.heap.ArenaAllocator = .init(testing.allocator);
     defer a.deinit();

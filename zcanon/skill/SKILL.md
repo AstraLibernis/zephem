@@ -77,7 +77,7 @@ core rules, the zephem map rules and `zig ast-check` all fire. If findings stop 
 
 Read the findings and fix them before moving on. To check a file by hand at any time:
 `{{ZCANON}} check [--full] <file.zig>` (the hook's exact checks; exit 1 = something blocking) or
-`{{ZSNAG}} <file.zig>` (the linter alone).
+`{{ZCANON}} quick <file.zig>` (the quick check's rules alone).
 
 The first time zcanon sees a file, what is already in it is its baseline: tracked, not counted
 as a mistake, except lines the edit itself wrote. After that, every mistake is recorded in the book (`~/.config/zcanon/book.tsv`): one line per mistake

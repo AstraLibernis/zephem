@@ -264,10 +264,10 @@ test "cli: the status record reports structural only when the file parses" {
     const ok = try s.write("ok.zig", clean_zig);
     const broken = try s.write("broken.zig", "const x = async foo();\n");
 
-    const a = try s.zsnag(&.{ "--json", "--no-map", ok });
+    const a = try s.quick(&.{ "--json", "--no-map", ok });
     try testing.expect(std.mem.find(u8, a.stdout, "\"structural\"") != null);
 
-    const b = try s.zsnag(&.{ "--json", "--no-map", broken });
+    const b = try s.quick(&.{ "--json", "--no-map", broken });
     try testing.expect(std.mem.find(u8, b.stdout, "\"structural\"") == null);
     try testing.expect(std.mem.find(u8, b.stdout, "\"core\"") != null);
 }
@@ -317,39 +317,39 @@ test "cli: an old per-finding book is migrated into the history" {
     try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "/p/a.zig") != null);
 }
 
-// ---- zsnag -----------------------------------------------------------------
+// ---- zcanon quick (the old zsnag program) ----------------------------------
 
-test "cli: zsnag exit codes are distinct" {
-    var s = try box("zsnag-exits");
+test "cli: zcanon quick exit codes are distinct" {
+    var s = try box("quick-exits");
     defer s.deinit();
     const clean = try s.write("clean.zig", clean_zig);
     const err = try s.write("err.zig", "usingnamespace foo;\n");
 
-    try testing.expectEqual(@as(u8, 0), (try s.zsnag(&.{ "--no-map", clean })).code);
-    try testing.expectEqual(@as(u8, 1), (try s.zsnag(&.{ "--no-map", err })).code);
-    try testing.expectEqual(@as(u8, 2), (try s.zsnag(&.{"--no-map"})).code);
-    try testing.expectEqual(@as(u8, 3), (try s.zsnag(&.{ "--no-map", "/does/not/exist.zig" })).code);
+    try testing.expectEqual(@as(u8, 0), (try s.quick(&.{ "--no-map", clean })).code);
+    try testing.expectEqual(@as(u8, 1), (try s.quick(&.{ "--no-map", err })).code);
+    try testing.expectEqual(@as(u8, 2), (try s.quick(&.{"--no-map"})).code);
+    try testing.expectEqual(@as(u8, 3), (try s.quick(&.{ "--no-map", "/does/not/exist.zig" })).code);
 }
 
-test "cli: zsnag writes findings to stdout, diagnostics to stderr" {
-    var s = try box("zsnag-streams");
+test "cli: zcanon quick writes findings to stdout, diagnostics to stderr" {
+    var s = try box("quick-streams");
     defer s.deinit();
     const f = try s.write("t.zig", dirty_zig);
-    const r = try s.zsnag(&.{ "--no-map", f });
+    const r = try s.quick(&.{ "--no-map", f });
     try testing.expect(r.outContains("R004"));
     try testing.expect(!r.errContains("R004"));
 }
 
-test "cli: zsnag --json emits a status record then valid JSONL" {
-    var s = try box("zsnag-json");
+test "cli: zcanon quick --json emits a status record then valid JSONL" {
+    var s = try box("quick-json");
     defer s.deinit();
     const f = try s.write("t.zig", dirty_zig);
-    const r = try s.zsnag(&.{ "--json", "--no-map", f });
+    const r = try s.quick(&.{ "--json", "--no-map", f });
 
     var lines = std.mem.splitScalar(u8, std.mem.trimEnd(u8, r.stdout, "\n"), '\n');
     const first = lines.next().?;
     const status = try std.json.parseFromSliceLeaky(std.json.Value, s.gpa(), first, .{});
-    try testing.expectEqualStrings("status", status.object.get("zsnag").?.string);
+    try testing.expectEqualStrings("status", status.object.get("zcanon").?.string);
     // --no-map means the map group did NOT run, and the record must say so. The file parses,
     // so the structural group DID run.
     const ran = status.object.get("ran").?.array;
@@ -370,22 +370,22 @@ test "cli: zsnag --json emits a status record then valid JSONL" {
     }
 }
 
-test "cli: zsnag --list-rules covers every rule" {
-    var s = try box("zsnag-rules");
+test "cli: zcanon quick --list-rules covers every rule" {
+    var s = try box("quick-rules");
     defer s.deinit();
-    const r = try s.zsnag(&.{"--list-rules"});
+    const r = try s.quick(&.{"--list-rules"});
     for ([_][]const u8{ "R001", "R004", "R008", "R010", "R011", "R012", "R013" }) |code| {
         try testing.expect(r.outContains(code));
     }
 }
 
 test "cli: argument order is preserved across files" {
-    var s = try box("zsnag-order");
+    var s = try box("quick-order");
     defer s.deinit();
     const a = try s.write("aaa.zig", "const std = @import(\"std\");\npub fn a() void { std.debug.print(\"x\", .{}); }\n");
     const b = try s.write("bbb.zig", "const std = @import(\"std\");\npub fn b() void {\n    std.debug.print(\"y\", .{});\n}\n");
 
-    const r = try s.zsnag(&.{ "--no-map", b, a });
+    const r = try s.quick(&.{ "--no-map", b, a });
     const at_b = std.mem.find(u8, r.stdout, "bbb.zig").?;
     const at_a = std.mem.find(u8, r.stdout, "aaa.zig").?;
     // b was given first, and its finding is on a LATER line — sorting must not reorder files.
@@ -684,7 +684,7 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
 }
 
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
-// the hook without a flag, and zsnag can still switch it off on its own.
+// the hook without a flag, and `zcanon quick` can still switch it off on its own.
 const unknown_std_src =
     \\const std = @import("std");
     \\pub fn main() void {
@@ -718,21 +718,21 @@ test "cli: Z3: an absent std path is a warning, named in the short view" {
     try testing.expect(r.outContains("`std.fs.cwd` is not in the zephem map"));
     try testing.expect(r.outContains("`std.totally.fake.thing` is not in the zephem map"));
 
-    const z = try s.zsnagEnv(&.{f}, &env);
+    const z = try s.quickEnv(&.{f}, &env);
     try testing.expect(z.outContains("[R013 warn]"));
 }
 
-test "cli: zsnag runs R013 by default; --no-check-existence skips only R013" {
-    var s = try box("r013-zsnag");
+test "cli: zcanon quick runs R013 by default; --no-check-existence skips only R013" {
+    var s = try box("r013-quick");
     defer s.deinit();
     const env = try setupEnv(&s);
     const f = try s.write("unknown.zig", unknown_std_src ++ "fn g() void { _ = std.mem.indexOf(u8, \"ab\", \"b\"); }\n");
 
-    const on = try s.zsnagEnv(&.{f}, &env);
+    const on = try s.quickEnv(&.{f}, &env);
     try testing.expect(on.outContains("R013"));
     try testing.expect(on.outContains("R011"));
 
-    const off = try s.zsnagEnv(&.{ "--no-check-existence", f }, &env);
+    const off = try s.quickEnv(&.{ "--no-check-existence", f }, &env);
     try testing.expect(!off.outContains("R013"));
     try testing.expect(off.outContains("R011"));
 }
@@ -748,9 +748,11 @@ test "cli: the repo's skill template keeps its placeholders" {
     var s = try box("skill-template");
     defer s.deinit();
     const text = try std.Io.Dir.cwd().readFileAlloc(s.io, try templatePath(&s), s.gpa(), .unlimited);
-    for ([_][]const u8{ "{{ZCANON}}", "{{ZSNAG}}", "{{ZEPHEM}}" }) |ph| {
+    for ([_][]const u8{ "{{ZCANON}}", "{{ZEPHEM}}" }) |ph| {
         try testing.expect(std.mem.find(u8, text, ph) != null);
     }
+    // zsnag is now `zcanon quick`: its placeholder is gone, and a leftover would reach the model unfilled.
+    try testing.expect(std.mem.find(u8, text, "{{ZSNAG}}") == null);
 }
 
 test "cli: doctor refuses an installed skill that resolves to the template" {
@@ -763,13 +765,13 @@ test "cli: doctor refuses an installed skill that resolves to the template" {
     try testing.expect(r.outContains("resolves to this checkout's template"));
 }
 
-test "cli: zsnag rejects unknown flags instead of reading them as files" {
-    var s = try box("zsnag-flags");
+test "cli: zcanon quick rejects unknown flags instead of reading them as files" {
+    var s = try box("quick-flags");
     defer s.deinit();
-    const old = try s.zsnag(&.{"--check-existence"});
+    const old = try s.quick(&.{"--check-existence"});
     try testing.expectEqual(@as(u8, 2), old.code);
     try testing.expect(old.errContains("R013 is on by default"));
-    const bogus = try s.zsnag(&.{"--bogus"});
+    const bogus = try s.quick(&.{"--bogus"});
     try testing.expectEqual(@as(u8, 2), bogus.code);
     try testing.expect(bogus.errContains("unknown flag --bogus"));
 }
@@ -961,7 +963,7 @@ test "cli: Z8: a map pinned to another Zig names zephem's regen command" {
     const f = try s.write("a.zig", "const std = @import(\"std\");\n");
     const stale = [_][2][]const u8{ env[0], env[1], .{ "ZEPHEM_DATA", try s.path("data") } };
 
-    const z = try s.zsnagEnv(&.{f}, &stale);
+    const z = try s.quickEnv(&.{f}, &stale);
     try testing.expect(z.errContains("pinned to zig 0.0.1"));
     try testing.expect(z.errContains("`zephem regen --sweep`"));
     try testing.expect(!z.errContains("zephem std"));
@@ -995,14 +997,14 @@ test "cli: Z9: no function signature in zephem's table carries inline doc prose"
 
 // Z17: `zig version` was asked four ways (the hook's cache, and a fresh spawn each in zsnag,
 // setup and the daemon). All go through zigver now, so zsnag fills and reuses the cache too.
-test "cli: Z17: zsnag takes the Zig version from the shared cache and fills it" {
+test "cli: Z17: zcanon quick takes the Zig version from the shared cache and fills it" {
     var s = try box("zigver-shared");
     defer s.deinit();
     const env = try setupEnv(&s);
     const f = try s.write("a.zig", "const std = @import(\"std\");\n");
     try testing.expect(!s.exists("config/zig-version"));
 
-    _ = try s.zsnagEnv(&.{f}, &env);
+    _ = try s.quickEnv(&.{f}, &env);
     try testing.expect(s.exists("config/zig-version"));
 
     // A cached answer is believed: plant another version under the same key and the stale-map
@@ -1010,6 +1012,6 @@ test "cli: Z17: zsnag takes the Zig version from the shared cache and fills it" 
     const line = try std.Io.Dir.cwd().readFileAlloc(s.io, try s.path("config/zig-version"), s.gpa(), .unlimited);
     const tab = std.mem.findScalarLast(u8, line, '\t').?;
     _ = try s.write("config/zig-version", try s.gpa().print("{s}\t9.9.9\n", .{line[0..tab]}));
-    const z = try s.zsnagEnv(&.{f}, &env);
+    const z = try s.quickEnv(&.{f}, &env);
     try testing.expect(z.errContains("but you are on 9.9.9"));
 }

@@ -152,16 +152,6 @@ pub fn selfExe(c: Ctx) ![:0]u8 {
     return std.process.executablePathAlloc(c.io, c.gpa);
 }
 
-/// The linter's file name beside zcanon (Windows executables carry `.exe`).
-pub const zsnag_name = if (builtin.os.tag == .windows) "zsnag.exe" else "zsnag";
-
-/// zsnag lives beside the running zcanon binary.
-pub fn zsnagPath(c: Ctx) ![]u8 {
-    const self = try selfExe(c);
-    const bin_dir = std.Io.Dir.path.dirname(self) orelse ".";
-    return std.Io.Dir.path.join(c.gpa, &.{ bin_dir, zsnag_name });
-}
-
 /// Order findings by where they sit in the file. `T` is any type with `line` and `col`
 /// (the linter's findings and the hook's are different structs).
 pub fn sortByPosition(comptime T: type, items: []T) void {

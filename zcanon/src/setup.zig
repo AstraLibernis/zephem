@@ -7,7 +7,7 @@
 //! Three phases, each a list of checks that print `[ok]`, `[fixed]`, `[FAIL]` or `[info]`:
 //!   1. zephem   — zig on PATH, the zephem checkout found and recorded, its binary built,
 //!                 the map pinned to this zig, the lookup table present and loadable.
-//!   2. hookable — zsnag beside zcanon, Claude Code's settings.json readable and writable.
+//!   2. hookable — Claude Code's settings.json readable and writable.
 //!   3. hook     — installed (pointing at this build), enabled, then PROVEN: the command is
 //!                 read back from settings.json and run exactly as Claude Code would, on a
 //!                 probe file with one known problem per check group. Only if the core rules,
@@ -207,15 +207,6 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
 fn phaseHookable(c: vars.Ctx, r: *Report) !bool {
     try r.phase("2. Claude Code: can zcanon hook itself in?");
     var ok = true;
-
-    const zsnag = try vars.zsnagPath(c);
-    if (vars.exists(c, zsnag)) {
-        try r.line(.ok, "zsnag is beside zcanon", .{});
-    } else {
-        try r.line(.fail, "zsnag missing ({s})", .{zsnag});
-        try r.todo("run `zig build` in the zcanon checkout", .{});
-        ok = false;
-    }
 
     const sp = try vars.settingsPath(c);
     const dir = std.Io.Dir.path.dirname(sp) orelse ".";
@@ -438,7 +429,6 @@ pub fn renderSkill(c: vars.Ctx, template: []const u8) ![]const u8 {
     const zephem_exe: []const u8 = if (zephem.locateHome(c)) |h| try zephem.exePath(c, h.path) else "zephem";
     const subs = [_][2][]const u8{
         .{ "{{ZCANON}}", try shellWord(c.gpa, try vars.selfExe(c)) },
-        .{ "{{ZSNAG}}", try shellWord(c.gpa, try vars.zsnagPath(c)) },
         .{ "{{ZEPHEM}}", try shellWord(c.gpa, zephem_exe) },
     };
     var out: []u8 = try c.gpa.dupe(u8, template);

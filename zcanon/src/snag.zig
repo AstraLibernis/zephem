@@ -246,11 +246,13 @@ fn eq(a: []const u8, b: []const u8) bool {
 ///
 /// Grows dynamically: the old fixed 32-code cap dropped anything past it silently (ledger B4).
 pub fn collectAllow(gpa: std.mem.Allocator, src: []const u8, out: *std.ArrayList([]const u8)) !void {
-    const marker = "zsnag:allow";
     var i: usize = 0;
-    while (i + marker.len <= src.len) : (i += 1) {
-        if (!eq(src[i .. i + marker.len], marker)) continue;
-        var j = i + marker.len;
+    while (i < src.len) : (i += 1) {
+        // `zcanon:allow`, or `zsnag:allow` as written before the rename (2026-12-11).
+        const len = for ([_][]const u8{ "zcanon:allow", "zsnag:allow" }) |marker| {
+            if (std.mem.startsWith(u8, src[i..], marker)) break marker.len;
+        } else continue;
+        var j = i + len;
         while (j < src.len and src[j] != '\n') : (j += 1) {
             if (src[j] == 'R' and j + 4 <= src.len and
                 std.ascii.isDigit(src[j + 1]) and std.ascii.isDigit(src[j + 2]) and std.ascii.isDigit(src[j + 3]))
@@ -312,12 +314,14 @@ pub const Scanner = struct {
             } else col += 1;
         }
 
-        // inline suppression: `zsnag:ok` anywhere on the finding's own source line.
+        // inline suppression: `zcanon:ok` (or the older `zsnag:ok`) anywhere on the finding's
+        // own source line.
         var ls = off;
         while (ls > 0 and s.src[ls - 1] != '\n') : (ls -= 1) {}
         var le = off;
         while (le < s.src.len and s.src[le] != '\n') : (le += 1) {}
-        if (std.mem.find(u8, s.src[ls..le], "zsnag:ok") != null) return;
+        const own_line = s.src[ls..le];
+        if (std.mem.find(u8, own_line, "zcanon:ok") != null or std.mem.find(u8, own_line, "zsnag:ok") != null) return;
 
         // Saturate rather than panic: a pathological file should clamp its reported position,
         // not crash the linter that is meant to be checking it.
@@ -1124,7 +1128,7 @@ pub fn renderJson(w: *std.Io.Writer, findings: []const Finding) !void {
 /// it is what let a failed map load masquerade as "the map rules found nothing", which then
 /// deleted their history from the book.
 pub fn renderStatus(w: *std.Io.Writer, groups: []const Group) !void {
-    try w.writeAll("{\"zsnag\":\"status\",\"ran\":[");
+    try w.writeAll("{\"zcanon\":\"status\",\"ran\":[");
     for (groups, 0..) |g, i| {
         if (i > 0) try w.writeAll(",");
         try std.json.Stringify.value(g.name(), .{}, w);

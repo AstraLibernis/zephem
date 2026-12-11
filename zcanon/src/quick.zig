@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! zsnag — catch the mistakes an LLM tends to make writing modern Zig (0.16, 0.17).
+//! `zcanon quick`: the quick check alone, by hand. It catches the mistakes an LLM tends to make
+//! writing modern Zig (0.16, 0.17); the hook runs the same rules on every save. This was the
+//! separate `zsnag` program until 2026-12-11.
 //!
-//!   zsnag file.zig [more.zig ...]    check files
-//!   zsnag --json file.zig           one JSON object per finding (JSONL)
-//!   zsnag --list-rules              print the rule registry
+//!   zcanon quick file.zig [more.zig ...]    check files
+//!   zcanon quick --json file.zig           one JSON object per finding (JSONL)
+//!   zcanon quick --list-rules              print the rule registry
 //!
 //! Findings go to STDOUT (they are the output); diagnostics go to stderr.
 //! Exit code is non-zero if any 'error'-severity finding is present.
@@ -19,7 +21,7 @@ const zigver = @import("zigver.zig");
 const stdio = @import("stdio.zig");
 
 const usage =
-    \\usage: zsnag [--json] [--no-map] [--no-check-existence] [--list-rules] file.zig ...
+    \\usage: zcanon quick [--json] [--no-map] [--no-check-existence] [--list-rules] file.zig ...
     \\
     \\  --json                one JSON object per finding (JSONL)
     \\  --no-map              skip the zephem-backed rules (R011 deprecated, R012 arity, R013 unknown)
@@ -28,9 +30,10 @@ const usage =
     \\
 ;
 
-pub fn main(init: std.process.Init) !void {
-    const gpa = init.arena.allocator();
-    const io = init.io;
+/// `args` are the arguments after `quick`.
+pub fn run(c: vars.Ctx, args: []const []const u8) !void {
+    const gpa = c.gpa;
+    const io = c.io;
 
     var out_buf: [1 << 16]u8 = undefined;
     var ow = stdio.stdout().writerStreaming(io, &out_buf);
@@ -45,13 +48,10 @@ pub fn main(init: std.process.Init) !void {
     var stale: []const snag.Id = &.{};
     var findings: std.ArrayList(snag.Finding) = .empty;
 
-    // Flags are read in a first pass so `zsnag a.zig --json b.zig` formats both files the
+    // Flags are read in a first pass so `zcanon quick a.zig --json b.zig` formats both files the
     // same way, rather than switching format midstream.
     var argv: std.ArrayList([]const u8) = .empty;
-    // `Args.iterate()` is a compile error on Windows (it needs an allocator there);
-    // `toSlice` works on every OS and yields the same arguments.
-    const all_args = try init.minimal.args.toSlice(gpa);
-    for (all_args[1..]) |a| {
+    for (args) |a| {
         if (std.mem.eql(u8, a, "--json")) {
             json = true;
         } else if (std.mem.eql(u8, a, "--no-map")) {
@@ -68,10 +68,10 @@ pub fn main(init: std.process.Init) !void {
             return;
         } else if (std.mem.eql(u8, a, "--check-existence")) {
             // Renamed when R013 became default-on; say so rather than treat it as a file.
-            try stderr(io, "zsnag: --check-existence was removed: R013 is on by default (--no-check-existence turns it off)\n", .{});
+            try stderr(io, "zcanon quick: --check-existence was removed: R013 is on by default (--no-check-existence turns it off)\n", .{});
             std.process.exit(2);
         } else if (std.mem.startsWith(u8, a, "--")) {
-            try stderr(io, "zsnag: unknown flag {s}\n" ++ usage, .{a});
+            try stderr(io, "zcanon quick: unknown flag {s}\n" ++ usage, .{a});
             std.process.exit(2);
         } else {
             try argv.append(gpa, a);
@@ -86,7 +86,7 @@ pub fn main(init: std.process.Init) !void {
         nfiles += 1;
         const src = std.Io.Dir.cwd().readFileAllocOptions(io, path, gpa, .unlimited, .of(u8), 0) catch |e| blk: {
             // A file we cannot read is a real failure, not a silent skip.
-            try stderr(io, "zsnag: cannot read {s}: {s}\n", .{ path, @errorName(e) });
+            try stderr(io, "zcanon quick: cannot read {s}: {s}\n", .{ path, @errorName(e) });
             bad_read = true;
             break :blk null;
         };
@@ -95,7 +95,6 @@ pub fn main(init: std.process.Init) !void {
 
     // The zephem map backs R011/R012/R013. Its absence is REPORTED, never silently skipped:
     // "no findings" must not be indistinguishable from "those rules never ran".
-    const c: vars.Ctx = .{ .gpa = gpa, .io = io, .env = init.environ_map };
     var map: ?zephem.Map = null;
     defer if (map) |*m| m.deinit();
     if (!no_map and nfiles > 0) {
@@ -104,17 +103,17 @@ pub fn main(init: std.process.Init) !void {
         if (zephem.load(c, &keys)) |m| {
             map = m;
             if (try zephem.staleness(c, zigver.get(c) orelse "unknown")) |warn|
-                try stderr(io, "zsnag: {s}\n", .{warn});
+                try stderr(io, "zcanon quick: {s}\n", .{warn});
             stale = try snag.stalePremises(gpa, &map.?);
             for (stale) |id| {
-                try stderr(io, "zsnag: rule {s} is DISABLED — the map contradicts its premise: {s}\n", .{
+                try stderr(io, "zcanon quick: rule {s} is DISABLED — the map contradicts its premise: {s}\n", .{
                     snag.ruleOf(id).code, snag.ruleOf(id).premise,
                 });
             }
         } else |e| switch (e) {
-            error.NoLookupTable => try stderr(io, "zsnag: R011/R012/R013 did NOT run — {s}\n", .{zephem.remedy}),
-            error.ZephemNotFound => try stderr(io, "zsnag: R011/R012/R013 did NOT run — zephem not found; run `zcanon setup`\n", .{}),
-            else => try stderr(io, "zsnag: R011/R012/R013 did NOT run — {s}\n", .{@errorName(e)}),
+            error.NoLookupTable => try stderr(io, "zcanon quick: R011/R012/R013 did NOT run — {s}\n", .{zephem.remedy}),
+            error.ZephemNotFound => try stderr(io, "zcanon quick: R011/R012/R013 did NOT run — zephem not found; run `zcanon setup`\n", .{}),
+            else => try stderr(io, "zcanon quick: R011/R012/R013 did NOT run — {s}\n", .{@errorName(e)}),
         }
     }
 

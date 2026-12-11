@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 AstraLibernis
 
-//! Drives the real `zcanon` and `zsnag` binaries in an isolated sandbox.
+//! Drives the real `zcanon` binary in an isolated sandbox.
 //!
 //! Everything the tools touch is redirected through env vars — `ZCANON_SETTINGS`,
 //! `ZCANON_CONFIG` — so a CLI test can install, uninstall and write a book without going
@@ -137,13 +137,14 @@ pub const Sandbox = struct {
         return s.runTool("zcanon", args, stdin);
     }
 
-    pub fn zsnag(s: *Sandbox, args: []const []const u8) !Result {
-        return s.runTool("zsnag", args, null);
+    /// `zcanon quick <args...>`: the quick check alone (the old `zsnag` program).
+    pub fn quick(s: *Sandbox, args: []const []const u8) !Result {
+        return s.runTool("zcanon", try std.mem.concat(s.gpa(), []const u8, &.{ &.{"quick"}, args }), null);
     }
 
-    /// zsnag with extra environment on top of the sandbox's (name, value pairs).
-    pub fn zsnagEnv(s: *Sandbox, args: []const []const u8, extra: []const [2][]const u8) !Result {
-        return s.runToolEnv("zsnag", args, null, extra);
+    /// `zcanon quick` with extra environment on top of the sandbox's (name, value pairs).
+    pub fn quickEnv(s: *Sandbox, args: []const []const u8, extra: []const [2][]const u8) !Result {
+        return s.runToolEnv("zcanon", try std.mem.concat(s.gpa(), []const u8, &.{ &.{"quick"}, args }), null, extra);
     }
 
     /// zcanon with extra environment on top of the sandbox's (name, value pairs).

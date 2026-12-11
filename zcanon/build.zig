@@ -11,7 +11,7 @@ pub fn build(b: *std.Build) void {
 
     // zsnag: the LLM-footgun linter — written in Zig (the project dogfoods itself).
     // (std discovery/lookup — zlook/zmap — moved to zephem, which owns the std map.)
-    const tools = [_][]const u8{ "zsnag", "zcanon" };
+    const tools = [_][]const u8{"zcanon"};
     var exes: [tools.len]*std.Build.Step.Compile = undefined;
     inline for (tools, 0..) |name, idx| {
         const exe = b.addExecutable(.{
