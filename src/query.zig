@@ -103,6 +103,37 @@ pub fn ciContains(hay: []const u8, needle: []const u8) bool {
     return ciFind(hay, needle) != null;
 }
 
+/// The data row of the table `bytes` whose first column is exactly `key`, or null. A data row
+/// starts right after a `\n` (so the header is never one) and its first column ends at a tab.
+/// SIMD scan: a position is a candidate only where a newline and, `key.len` bytes on, a tab
+/// both stand; only those are compared with the key.
+pub fn rowByKey(bytes: []const u8, key: []const u8) ?[]const u8 {
+    if (key.len == 0) return null;
+    const k = key.len + 1; // from the newline before the key to the tab after it
+    if (bytes.len < k + 1) return null;
+    const nl: V = @splat('\n');
+    const tab: V = @splat('\t');
+    var i: usize = 0;
+    const at: usize = found: {
+        while (i + k + 32 <= bytes.len) : (i += 32) {
+            const head: V = bytes[i..][0..32].*;
+            const tail: V = bytes[i + k ..][0..32].*;
+            var mask: u32 = @as(u32, @bitCast(head == nl)) & @as(u32, @bitCast(tail == tab));
+            while (mask != 0) : (mask &= mask - 1) {
+                const pos = i + @ctz(mask);
+                if (std.mem.eql(u8, bytes[pos + 1 ..][0..key.len], key)) break :found pos;
+            }
+        }
+        while (i + k < bytes.len) : (i += 1) {
+            if (bytes[i] == '\n' and bytes[i + k] == '\t' and std.mem.eql(u8, bytes[i + 1 ..][0..key.len], key)) break :found i;
+        }
+        return null;
+    };
+    const start = at + 1;
+    const end = std.mem.findScalarPos(u8, bytes, start, '\n') orelse bytes.len;
+    return bytes[start..end];
+}
+
 /// Case-insensitive whole-name equality (term pre-lowercased), ignoring a builtin's `@`.
 pub fn exactName(name: []const u8, term: []const u8) bool {
     const n = if (name.len > 0 and name[0] == '@' and (term.len == 0 or term[0] != '@')) name[1..] else name;

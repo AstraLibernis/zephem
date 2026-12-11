@@ -131,3 +131,50 @@ test "ciFind agrees with a byte-by-byte search for every term of 1 to 6 bytes" {
         }
     }
 }
+
+test "rowByKey finds a row by its exact first column, wherever it sits" {
+    // header, a first row, a key that is a prefix of another, a key that also occurs in a later
+    // column, and a last row with no newline after it; padded so rows cross the 32-byte blocks
+    const t = "path\tname\tdoc\n" ++
+        "std.a\ta\tfirst\n" ++
+        "std.mem.find\tfind\tsee std.mem.findPos\tand std.zzz\n" ++
+        "std.mem.findPos\tfindPos\t" ++ rep(70) ++ "\n" ++
+        "std.mem\tmem\t\n" ++
+        "std.last\tlast\tend";
+    try testing.expectEqualStrings("std.a\ta\tfirst", query.rowByKey(t, "std.a").?);
+    try testing.expectEqualStrings("std.mem.find\tfind\tsee std.mem.findPos\tand std.zzz", query.rowByKey(t, "std.mem.find").?);
+    try testing.expect(std.mem.startsWith(u8, query.rowByKey(t, "std.mem.findPos").?, "std.mem.findPos\tfindPos\taaa"));
+    try testing.expectEqualStrings("std.mem\tmem\t", query.rowByKey(t, "std.mem").?);
+    try testing.expectEqualStrings("std.last\tlast\tend", query.rowByKey(t, "std.last").?);
+    // not a row: the header's own key, a key seen only in another column, a prefix, the empty key
+    try testing.expectEqual(null, query.rowByKey(t, "path"));
+    try testing.expectEqual(null, query.rowByKey(t, "std.zzz"));
+    try testing.expectEqual(null, query.rowByKey(t, "std.me"));
+    try testing.expectEqual(null, query.rowByKey(t, ""));
+    try testing.expectEqual(null, query.rowByKey("", "std.a"));
+}
+
+test "rowByKey agrees with the plain search for every row of a generated table" {
+    var buf: [4096]u8 = undefined;
+    var n: usize = 0;
+    for ("head\tx\n") |c| {
+        buf[n] = c;
+        n += 1;
+    }
+    var keys: [60][]const u8 = undefined;
+    for (&keys, 0..) |*k, i| {
+        const start = n;
+        const w = try std.mem.print(buf[n..], "k{d}", .{i * 37});
+        n += w.len;
+        k.* = buf[start..n];
+        const rest = try std.mem.print(buf[n..], "\t{s}\tk{d}\n", .{ rep(40)[0 .. i % 40], i });
+        n += rest.len;
+    }
+    const t = buf[0..n];
+    for (keys) |k| {
+        var nb: [16]u8 = undefined;
+        const needle = try std.mem.print(&nb, "\n{s}\t", .{k});
+        const at = std.mem.find(u8, t, needle).? + 1;
+        try testing.expectEqual(at, @intFromPtr(query.rowByKey(t, k).?.ptr) - @intFromPtr(t.ptr));
+    }
+}

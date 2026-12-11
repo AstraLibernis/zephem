@@ -32,17 +32,12 @@ const trunc = query.truncMarked;
 /// ~2). A row is found by searching for `\n<path>\t` and split only when it is printed or
 /// ranked — the way `look` has always worked.
 const Map = struct {
-    a: std.mem.Allocator,
     /// the whole file, header included; every data row starts right after a `\n`
     bytes: []const u8,
 
     /// The row whose path is exactly `path`, or null.
     fn line(m: *const Map, path: []const u8) ?[]const u8 {
-        const needle = m.a.print("\n{s}\t", .{path}) catch return null;
-        const i = std.mem.find(u8, m.bytes, needle) orelse return null;
-        const start = i + 1;
-        const end = std.mem.findScalarPos(u8, m.bytes, start, '\n') orelse m.bytes.len;
-        return m.bytes[start..end];
+        return query.rowByKey(m.bytes, path);
     }
 
     fn node(m: *const Map, path: []const u8) ?Node {
@@ -149,7 +144,7 @@ fn loadMap(c: Ctx) !Map {
     // A failed rebuild stops here (never answer from a table older than the map, E6): a missing
     // map is reported by `run`, anything else by main's handler, both with exit 3.
     if (try lookup.ensure(c) == .rebuilt) try argv.diag(c, "(rebuilt the lookup table: it was missing or older than the map)\n", .{});
-    return .{ .a = a, .bytes = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.lookupPath(c), a, .unlimited) };
+    return .{ .bytes = try std.Io.Dir.cwd().readFileAlloc(c.io, try vars.lookupPath(c), a, .unlimited) };
 }
 
 fn loadExamples(c: Ctx) !Examples {
