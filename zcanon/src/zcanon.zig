@@ -97,18 +97,13 @@ fn fail(c: vars.Ctx, msg: []const u8) !void {
     std.process.exit(2);
 }
 
-fn exists(c: vars.Ctx, path: []const u8) bool {
-    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
-    return true;
-}
-
 // ---- the hook -------------------------------------------------------------
 // Always exits 0: PostToolUse cannot block, and a nonzero exit would surface as a hook
 // error rather than as findings.
 
 fn runHook(c: vars.Ctx) !void {
     const flag = try vars.disableFlagPath(c);
-    if (exists(c, flag)) return; // off switch: silent no-op, settings untouched
+    if (vars.exists(c, flag)) return; // off switch: silent no-op, settings untouched
     // The daily publish, if turned on: a background start at most once a day, never waited for.
     defer publish.maybeStart(c);
 
@@ -139,7 +134,7 @@ fn runHook(c: vars.Ctx) !void {
     }
     if (paths.items.len == 0 and walk_notice.len == 0) return;
 
-    const view: hook.View = if (exists(c, try vars.fullViewFlagPath(c))) .full else .short;
+    const view: hook.View = if (vars.exists(c, try vars.fullViewFlagPath(c))) .full else .short;
     var body: std.Io.Writer.Allocating = .init(c.gpa);
     var notices: std.ArrayList([]const u8) = .empty;
     if (walk_notice.len > 0) try notices.append(c.gpa, walk_notice);
@@ -605,7 +600,7 @@ const Run = struct {
             var w: std.Io.Writer.Allocating = .init(r.c.gpa);
             var it = r.seen.keyIterator();
             while (it.next()) |k| try w.writer.print("{s}\n", .{k.*});
-            try vars.writeFileAtomic(r.c, try sidePath(r.c, "seen.txt"), w.written());
+            try vars.writeFileAtomic(r.c, try vars.sidePath(r.c, "seen.txt"), w.written());
         }
         try writeHistory(r.c, history);
         try updateBugs(r.c, history.entries.items, r.now);
@@ -618,7 +613,7 @@ const Run = struct {
         r.ledger = .init(r.c.gpa);
         r.history = .init(r.c.gpa);
         try loadLedger(r.c, &r.ledger.?, &r.history.?, .lazy);
-        const text = std.Io.Dir.cwd().readFileAlloc(r.c.io, try sidePath(r.c, "seen.txt"), r.c.gpa, .unlimited) catch "";
+        const text = std.Io.Dir.cwd().readFileAlloc(r.c.io, try vars.sidePath(r.c, "seen.txt"), r.c.gpa, .unlimited) catch "";
         var lines = std.mem.splitScalar(u8, text, '\n');
         while (lines.next()) |l| if (l.len > 0) try r.seen.put(r.c.gpa, l, {});
         // A file with open findings has been scanned before (books older than seen.txt).
@@ -691,18 +686,12 @@ fn runCheck(c: vars.Ctx, args: []const []const u8) !void {
     if (blocking) std.process.exit(1);
 }
 
-/// A file kept beside the book.
-fn sidePath(c: vars.Ctx, name: []const u8) ![]const u8 {
-    const book_path = try vars.bookPath(c);
-    return std.Io.Dir.path.join(c.gpa, &.{ std.Io.Dir.path.dirname(book_path) orelse ".", name });
-}
-
 /// Take the book's lock, waiting for another run to release it. Every run loads the book,
 /// changes it and writes all of it back, so two at once (parallel tool calls, two sessions)
 /// each wrote over the other's update. Closing the file releases the lock, as does the
 /// process exiting. Null where the filesystem has no file locks: the run goes on unlocked.
 fn lockLedger(c: vars.Ctx) !?std.Io.File {
-    const path = try sidePath(c, "book.lock");
+    const path = try vars.sidePath(c, "book.lock");
     try std.Io.Dir.cwd().createDirPath(c.io, std.Io.Dir.path.dirname(path) orelse ".");
     const f = try std.Io.Dir.cwd().createFile(c.io, path, .{ .truncate = false });
     errdefer f.close(c.io);
@@ -718,7 +707,7 @@ fn lockLedger(c: vars.Ctx) !?std.Io.File {
 
 /// The open set lives beside the book.
 fn openPath(c: vars.Ctx) ![]const u8 {
-    return sidePath(c, "open.tsv");
+    return vars.sidePath(c, "open.tsv");
 }
 
 fn writeHistory(c: vars.Ctx, h: *const book.History) !void {
@@ -776,7 +765,7 @@ fn runStatus(c: vars.Ctx) !void {
     var root = try settings.load(c, c.gpa, path);
     const installed = settings.isInstalled(c.gpa, &root);
     const flag = try vars.disableFlagPath(c);
-    const enabled = !exists(c, flag);
+    const enabled = !vars.exists(c, flag);
 
     const zsnag_path = try vars.zsnagPath(c);
     const book_path = try vars.bookPath(c);
@@ -787,12 +776,12 @@ fn runStatus(c: vars.Ctx) !void {
     try w.interface.print("runtime state: {s}\n", .{if (enabled) "enabled" else "disabled"});
     try w.interface.print("zsnag binary (the standalone linter): {s}{s}\n", .{
         zsnag_path,
-        if (exists(c, zsnag_path)) "" else "   ← missing; the hook does not need it",
+        if (vars.exists(c, zsnag_path)) "" else "   ← missing; the hook does not need it",
     });
-    try w.interface.print("hook view: {s}\n", .{if (exists(c, try vars.fullViewFlagPath(c))) "full" else "short"});
+    try w.interface.print("hook view: {s}\n", .{if (vars.exists(c, try vars.fullViewFlagPath(c))) "full" else "short"});
     try w.interface.print("book: {s}{s}\n", .{
         book_path,
-        if (exists(c, book_path)) "" else "   (empty — nothing recorded yet)",
+        if (vars.exists(c, book_path)) "" else "   (empty — nothing recorded yet)",
     });
     try w.interface.print("daily publish: {s}\n", .{publish.configuredRepo(c) orelse "off (zcanon book publish on)"});
     try w.interface.flush();
@@ -926,7 +915,7 @@ fn runView(c: vars.Ctx, args: []const []const u8) !void {
     var buf: [256]u8 = undefined;
     var w = stdout(c, &buf);
     if (args.len == 0) {
-        try w.interface.print("hook view: {s}\n", .{if (exists(c, flag)) "full" else "short"});
+        try w.interface.print("hook view: {s}\n", .{if (vars.exists(c, flag)) "full" else "short"});
         return w.interface.flush();
     }
     const full = if (std.mem.eql(u8, args[0], "full"))
@@ -1006,7 +995,7 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
         try w.interface.writeAll("daily publish off\n");
     } else if (std.mem.eql(u8, sub, "status")) {
         try w.interface.print("daily publish: {s}\n", .{publish.configuredRepo(c) orelse "off"});
-        const log = std.Io.Dir.cwd().readFileAlloc(c.io, try publish.sidePath(c, "publish.log"), c.gpa, .limited(1 << 16)) catch "";
+        const log = std.Io.Dir.cwd().readFileAlloc(c.io, try vars.sidePath(c, "publish.log"), c.gpa, .limited(1 << 16)) catch "";
         try w.interface.print("last run: {s}\n", .{if (log.len > 0) std.mem.trim(u8, log, "\n") else "never"});
     } else if (sub.len == 0 or std.mem.eql(u8, sub, "--auto")) {
         const auto = sub.len > 0;
@@ -1023,7 +1012,7 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
             .unchanged => try c.gpa.print("{s} nothing new to publish", .{when}),
             .failed => |why| try c.gpa.print("{s} FAILED: {s}", .{ when, why }),
         };
-        try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = try publish.sidePath(c, "publish.log"), .data = try c.gpa.print("{s}\n", .{line}) });
+        try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = try vars.sidePath(c, "publish.log"), .data = try c.gpa.print("{s}\n", .{line}) });
         if (auto) return;
         try w.interface.print("{s}\n", .{line});
         try w.interface.flush();
@@ -1045,7 +1034,7 @@ fn runPrune(c: vars.Ctx) !void {
     // never touched.
     var i: usize = 0;
     while (i < open.recs.items.len) {
-        if (exists(c, open.recs.items[i].file)) i += 1 else _ = open.recs.orderedRemove(i);
+        if (vars.exists(c, open.recs.items[i].file)) i += 1 else _ = open.recs.orderedRemove(i);
     }
     try writeBook(c, &open, try openPath(c));
     try writeHistory(c, &history);

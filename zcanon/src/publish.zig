@@ -240,25 +240,14 @@ pub fn projectOf(c: vars.Ctx, file: []const u8) []const u8 {
     var dir = std.Io.Dir.path.dirname(file);
     while (dir) |d| : (dir = std.Io.Dir.path.dirname(d)) {
         const dot_git = std.Io.Dir.path.join(c.gpa, &.{ d, ".git" }) catch return "-";
-        if (exists(c, dot_git)) return std.Io.Dir.path.basename(d);
+        if (vars.exists(c, dot_git)) return std.Io.Dir.path.basename(d);
     }
     return "-";
 }
 
-fn exists(c: vars.Ctx, path: []const u8) bool {
-    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
-    return true;
-}
-
-/// A file kept beside the book.
-pub fn sidePath(c: vars.Ctx, name: []const u8) ![]const u8 {
-    const book_path = try vars.bookPath(c);
-    return std.Io.Dir.path.join(c.gpa, &.{ std.Io.Dir.path.dirname(book_path) orelse ".", name });
-}
-
 /// The repo the daily run publishes into; its presence is the on switch.
 pub fn repoFlagPath(c: vars.Ctx) ![]const u8 {
-    return sidePath(c, "publish.repo");
+    return vars.sidePath(c, "publish.repo");
 }
 
 /// The configured repo, or null when publishing is off.
@@ -273,7 +262,7 @@ pub fn configuredRepo(c: vars.Ctx) ?[]const u8 {
 /// for git or the network.
 pub fn maybeStart(c: vars.Ctx) void {
     if (configuredRepo(c) == null) return;
-    const stamp_path = sidePath(c, "publish.stamp") catch return;
+    const stamp_path = vars.sidePath(c, "publish.stamp") catch return;
     const now = book.nowSeconds(c.io);
     if (lastAttempt(c, stamp_path)) |last| {
         if (now - last < interval_secs) return;
@@ -371,7 +360,7 @@ fn attemptOnce(c: vars.Ctx, repo: []const u8, entries: []const book.Entry, why: 
 
     // A private worktree, reset to the remote branch: the developer's checkout (its branch,
     // its index, its unpushed commits) is never touched.
-    const wt = try sidePath(c, "publish-worktree");
+    const wt = try vars.sidePath(c, "publish-worktree");
     if (repoRoot(c, wt) == null) {
         _ = try git(c, repo, &.{ "worktree", "prune" });
         std.Io.Dir.cwd().deleteTree(c.io, wt) catch {}; // zsnag:ok — absent is the normal case

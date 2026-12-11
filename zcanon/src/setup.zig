@@ -155,7 +155,7 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
     }
 
     const exe = try zephem.exePath(c, home.path);
-    if (!exists(c, exe)) {
+    if (!vars.exists(c, exe)) {
         if (mode == .doctor) {
             try r.line(.fail, "zephem is not built (no {s})", .{exe});
             try r.todo("cd {s} && zig build", .{home.path});
@@ -177,7 +177,7 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
     try r.line(.ok, "map is pinned to zig {s}", .{zv});
 
     const lp = try zephem.lookupPath(c); // zephem was located above, so this cannot miss
-    if (!exists(c, lp)) {
+    if (!vars.exists(c, lp)) {
         if (mode == .doctor) {
             try r.line(.fail, "lookup table missing ({s})", .{lp});
             try r.todo("cd {s} && zig-out/bin/zephem lookup", .{home.path});
@@ -208,7 +208,7 @@ fn phaseHookable(c: vars.Ctx, r: *Report) !bool {
     var ok = true;
 
     const zsnag = try vars.zsnagPath(c);
-    if (exists(c, zsnag)) {
+    if (vars.exists(c, zsnag)) {
         try r.line(.ok, "zsnag is beside zcanon", .{});
     } else {
         try r.line(.fail, "zsnag missing ({s})", .{zsnag});
@@ -218,7 +218,7 @@ fn phaseHookable(c: vars.Ctx, r: *Report) !bool {
 
     const sp = try vars.settingsPath(c);
     const dir = std.Io.Dir.path.dirname(sp) orelse ".";
-    if (!exists(c, dir) and c.get("ZCANON_SETTINGS") == null) {
+    if (!vars.exists(c, dir) and c.get("ZCANON_SETTINGS") == null) {
         try r.line(.fail, "no Claude Code config directory at {s}", .{dir});
         try r.todo("install Claude Code and start it once, or set CLAUDE_CONFIG_DIR to where it lives", .{});
         return false;
@@ -229,7 +229,7 @@ fn phaseHookable(c: vars.Ctx, r: *Report) !bool {
         try r.todo("fix that file (or move it aside), then rerun", .{});
         return false;
     };
-    try r.line(.ok, "settings readable: {s}{s}", .{ sp, if (exists(c, sp)) "" else " (will be created)" });
+    try r.line(.ok, "settings readable: {s}{s}", .{ sp, if (vars.exists(c, sp)) "" else " (will be created)" });
 
     // Prove we can write beside it; the install writes a temp file there and renames it.
     std.Io.Dir.cwd().createDirPath(c.io, dir) catch {}; // zsnag:ok — the write below reports it
@@ -275,7 +275,7 @@ fn phaseHook(c: vars.Ctx, r: *Report, mode: Mode) !void {
         }
         try r.todo("zcanon setup", .{});
     } else {
-        const had_file = exists(c, sp);
+        const had_file = vars.exists(c, sp);
         try settings.addOurs(c.gpa, &root, want);
         try settings.save(c, sp, try settings.render(c.gpa, root));
         if (have != null and !matcher_ok) {
@@ -290,7 +290,7 @@ fn phaseHook(c: vars.Ctx, r: *Report, mode: Mode) !void {
     }
 
     const flag = try vars.disableFlagPath(c);
-    if (exists(c, flag)) {
+    if (vars.exists(c, flag)) {
         if (mode == .doctor) {
             try r.line(.fail, "hook is switched off (`zcanon disable` was run)", .{});
             try r.todo("zcanon enable", .{});
@@ -359,7 +359,7 @@ fn liveTest(c: vars.Ctx, r: *Report, sp: []const u8, mode: Mode) !void {
     const ctx = additionalContext(c.gpa, out) orelse {
         // Silence is expected only from doctor on a switched-off hook, which already failed
         // above. After setup the switch must be on, so silence there is a real failure.
-        if (mode == .doctor and exists(c, try vars.disableFlagPath(c))) {
+        if (mode == .doctor and vars.exists(c, try vars.disableFlagPath(c))) {
             try r.line(.info, "live test: the hook is switched off, so it stayed silent as it should", .{});
             return;
         }
@@ -487,11 +487,6 @@ fn shellWord(gpa: std.mem.Allocator, path: []const u8) ![]const u8 {
 
 // ---- helpers --------------------------------------------------------------
 
-fn exists(c: vars.Ctx, path: []const u8) bool {
-    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
-    return true;
-}
-
 fn writeFileMkdir(c: vars.Ctx, path: []const u8, data: []const u8) !void {
     if (std.Io.Dir.path.dirname(path)) |d| try std.Io.Dir.cwd().createDirPath(c.io, d);
     try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = path, .data = data });
@@ -617,7 +612,7 @@ pub fn uninstall(c: vars.Ctx, args: []const []const u8) !void {
 
     // 1. The hook.
     const sp = try vars.settingsPath(c);
-    if (exists(c, sp)) {
+    if (vars.exists(c, sp)) {
         var root = settings.load(c, c.gpa, sp) catch |e| {
             try r.line(.fail, "{s} is not valid JSON ({s}); not touching it", .{ sp, @errorName(e) });
             try r.todo("fix it, then rerun; or remove the entry marked {s} by hand", .{settings.MARKER});
@@ -643,11 +638,11 @@ pub fn uninstall(c: vars.Ctx, args: []const []const u8) !void {
     // 3. Local state.
     const cfg = try vars.configDir(c);
     if (purge) {
-        if (exists(c, cfg)) {
+        if (vars.exists(c, cfg)) {
             std.Io.Dir.cwd().deleteTree(c.io, cfg) catch |e| {
                 try r.line(.fail, "could not remove {s}: {s}", .{ cfg, @errorName(e) });
             };
-            if (exists(c, cfg)) {
+            if (vars.exists(c, cfg)) {
                 try r.line(.fail, "{s} is STILL there", .{cfg});
             } else {
                 try r.line(.removed, "{s} (the book of findings and the recorded zephem location)", .{cfg});
@@ -655,7 +650,7 @@ pub fn uninstall(c: vars.Ctx, args: []const []const u8) !void {
         } else {
             try r.line(.ok, "no local state at {s}", .{cfg});
         }
-    } else if (exists(c, cfg)) {
+    } else if (vars.exists(c, cfg)) {
         try r.line(.info, "kept {s} (your book of findings); `zcanon uninstall --purge` removes it", .{cfg});
     }
 
@@ -685,7 +680,7 @@ fn removeSkill(c: vars.Ctx, r: *Report) !void {
         // Only if now empty; deleteDir refuses a non-empty directory.
         std.Io.Dir.cwd().deleteDir(c.io, dir) catch {}; // zsnag:ok — non-empty means the user keeps it
     }
-    if (exists(c, skill_path)) {
+    if (vars.exists(c, skill_path)) {
         const text = std.Io.Dir.cwd().readFileAlloc(c.io, skill_path, c.gpa, .limited(1 << 20)) catch "";
         if (isZcanonSkill(text)) try r.line(.fail, "the skill is STILL at {s}", .{skill_path});
     }

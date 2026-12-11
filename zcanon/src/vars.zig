@@ -73,6 +73,18 @@ pub fn bookPath(c: Ctx) Error![]u8 {
     return std.Io.Dir.path.join(c.gpa, &.{ dir, "book.tsv" });
 }
 
+/// A file kept beside the book (`seen.txt`, `open.tsv`, `book.lock`, the publish files).
+pub fn sidePath(c: Ctx, name: []const u8) ![]const u8 {
+    const book_path = try bookPath(c);
+    return std.Io.Dir.path.join(c.gpa, &.{ std.Io.Dir.path.dirname(book_path) orelse ".", name });
+}
+
+/// Whether `path` can be reached. Any failure counts as absent.
+pub fn exists(c: Ctx, path: []const u8) bool {
+    std.Io.Dir.cwd().access(c.io, path, .{}) catch return false;
+    return true;
+}
+
 /// `zcanon setup` records the zephem checkout it found here, so nothing needs
 /// `$ZEPHEM_HOME` set afterwards.
 pub fn zephemRecordPath(c: Ctx) Error![]u8 {
