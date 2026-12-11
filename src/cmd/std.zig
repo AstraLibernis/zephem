@@ -90,7 +90,7 @@ pub fn run(c: Ctx, args: []const []const u8) !void {
     try w.print("[forward]  scanning {s}  (zig {s})\n", .{ root, zver });
     if (src.langref == null) try w.writeAll("[builtins] ⚠ this toolchain ships no doc/langref.html — builtins get names and arity only\n");
     const stage = try join(c.a, src.scratch, "stage");
-    _ = try regen(c, src, stage);
+    try regen(c, src, &.{stage});
     // PINNED: first line the version (consumers read it), second the target triple (the reflect
     // layer is target-scoped — a Windows decl poisons on linux, usize=u64 here, etc.).
     try util.writeFile(c.io, try join(c.a, stage, "PINNED"), try c.a.print("zig {s}\ntarget {s}\n", .{ zver, env.target }));
@@ -129,19 +129,40 @@ fn langrefPath(c: Ctx, env: toolchain.Env) ?[]const u8 {
     return if (util.exists(c.io, p)) p else null;
 }
 
-/// Regenerate the datasets into `out_dir`. The single build path, shared by the normal build
-/// and --check, so they cannot diverge.
-fn regen(c: Ctx, src: Sources, out_dir: []const u8) !void {
-    try util.makeMapDirs(c.io, c.a, out_dir);
-    const nodes = try join(c.a, out_dir, "extracted/nodes.tsv");
-    const edges = try join(c.a, out_dir, "extracted/edges.tsv");
-    const attrs = try join(c.a, out_dir, "extracted/attrs.tsv");
-    const index = try join(c.a, out_dir, "derived/index.tsv");
+/// Regenerate the datasets into each of `out_dirs`. The single build path, shared by the normal
+/// build (one folder) and --check (two), so they cannot diverge. The extractor runs for all the
+/// folders at the same time: the runs share only the std source, which they read. What each
+/// printed is relayed in the folders' order once all have ended.
+fn regen(c: Ctx, src: Sources, out_dirs: []const []const u8) !void {
     const walker = try buildExtractor(c, src);
-    try runChecked(c, &.{ walker, src.root, nodes, edges, attrs }, "the extractor");
-    _ = try langref.run(c.a, c.io, src.builtin_fn, src.langref, try join(c.a, out_dir, "extracted/builtins.tsv"));
-    _ = try derive_index.run(c.a, c.io, nodes, index);
+    const runs = try c.a.alloc([]const []const u8, out_dirs.len);
+    for (out_dirs, runs) |out_dir, *run_argv| {
+        try util.makeMapDirs(c.io, c.a, out_dir);
+        run_argv.* = try c.a.dupe([]const u8, &.{
+            walker,                                        src.root,
+            try join(c.a, out_dir, "extracted/nodes.tsv"), try join(c.a, out_dir, "extracted/edges.tsv"),
+            try join(c.a, out_dir, "extracted/attrs.tsv"),
+        });
+    }
+    const outs = try proc.parMap(Extracted, c.a, runs.len, runs.len, Extraction{ .io = c.io, .runs = runs }, Extraction.one);
+    for (outs, runs) |out, run_argv| try relayChecked(c, try out, run_argv[0], "the extractor");
+    for (out_dirs) |out_dir| {
+        _ = try langref.run(c.a, c.io, src.builtin_fn, src.langref, try join(c.a, out_dir, "extracted/builtins.tsv"));
+        _ = try derive_index.run(c.a, c.io, try join(c.a, out_dir, "extracted/nodes.tsv"), try join(c.a, out_dir, "derived/index.tsv"));
+    }
 }
+
+const Extracted = anyerror!proc.Output;
+
+/// The extractor runs of one `regen`, one per output folder; `one` is the `proc.parMap` worker.
+const Extraction = struct {
+    io: std.Io,
+    runs: []const []const []const u8,
+
+    fn one(x: Extraction, i: usize) Extracted {
+        return proc.capture(std.heap.page_allocator, x.io, x.runs[i]); // zsnag:ok — R009: thread-safe per-lane allocator (parMap worker)
+    }
+};
 
 /// Build parse/main.zig with the toolchain whose std is being mapped, so the std is parsed by
 /// its own release's parser. Only the current Zig is supported (no compatibility shims).
@@ -220,12 +241,16 @@ fn pruneExtractors(c: Ctx, dir: []const u8, keep: []const u8) !void {
 
 /// Run `argv`, pass its stderr through, and stop zephem when it fails.
 fn runChecked(c: Ctx, argv_: []const []const u8, what: []const u8) !void {
-    const out = try proc.capture(c.a, c.io, argv_);
+    try relayChecked(c, try proc.capture(c.a, c.io, argv_), argv_[0], what);
+}
+
+/// Relay what a finished child wrote to stderr; a non-zero exit ends zephem, naming `what`.
+fn relayChecked(c: Ctx, out: proc.Output, exe: []const u8, what: []const u8) !void {
     var er = stdio.stderr().writerStreaming(c.io, try c.a.alloc(u8, 4096));
     try er.interface.writeAll(out.stderr);
     if (out.exit_code != 0) {
         try er.interface.flush();
-        argv.unavailable(c, "zephem std: ✗ {s} failed (exit {d}): {s}\n", .{ what, out.exit_code, argv_[0] });
+        argv.unavailable(c, "zephem std: ✗ {s} failed (exit {d}): {s}\n", .{ what, out.exit_code, exe });
     }
     try er.interface.flush();
 }
@@ -264,8 +289,7 @@ fn proveReproducible(c: Ctx, src: Sources, data_dir: []const u8, zver: []const u
 
     const dir_a = try join(c.a, src.scratch, "check-a");
     const dir_b = try join(c.a, src.scratch, "check-b");
-    _ = try regen(c, src, dir_a);
-    _ = try regen(c, src, dir_b);
+    try regen(c, src, &.{ dir_a, dir_b });
 
     var ok = true;
     for (names, 0..) |name, k| {
