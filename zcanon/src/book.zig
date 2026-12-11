@@ -146,6 +146,16 @@ pub fn escape(w: *std.Io.Writer, s: []const u8) !void {
     try w.writeAll(s[start..]);
 }
 
+/// The first `N` tab-separated fields of one row, or null when it has fewer. Fields past the
+/// Nth are ignored, so a file written by a later version with more columns still reads.
+/// The history, the bug list and the published copy all read their rows through this.
+pub fn fields(comptime N: usize, line: []const u8) ?[N][]const u8 {
+    var f: [N][]const u8 = undefined;
+    var it = std.mem.splitScalar(u8, line, '\t');
+    for (&f) |*slot| slot.* = it.next() orelse return null;
+    return f;
+}
+
 /// Caller frees.
 pub fn unescape(gpa: std.mem.Allocator, s: []const u8) ![]u8 {
     var i = std.mem.findScalar(u8, s, '\\') orelse return gpa.dupe(u8, s);
@@ -448,14 +458,7 @@ pub const History = struct {
         var lines = std.mem.splitScalar(u8, text, '\n');
         while (lines.next()) |line| {
             if (line.len == 0 or std.mem.startsWith(u8, line, "rule\t")) continue;
-            var f: [history_cols][]const u8 = undefined;
-            var it = std.mem.splitScalar(u8, line, '\t');
-            var n: usize = 0;
-            while (it.next()) |field| : (n += 1) {
-                if (n >= history_cols) break;
-                f[n] = field;
-            }
-            if (n != history_cols) continue;
+            const f = fields(history_cols, line) orelse continue;
             try h.entries.append(h.gpa, .{
                 .rule = try unescape(a, f[0]),
                 .severity = try unescape(a, f[1]),

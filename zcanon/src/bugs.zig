@@ -39,14 +39,7 @@ pub fn parse(gpa: std.mem.Allocator, text: []const u8, out: *std.ArrayList(Bug))
     var lines = std.mem.splitScalar(u8, text, '\n');
     while (lines.next()) |line| {
         if (line.len == 0 or std.mem.startsWith(u8, line, "rule\t")) continue;
-        var f: [n_cols][]const u8 = undefined;
-        var it = std.mem.splitScalar(u8, line, '\t');
-        var n: usize = 0;
-        while (it.next()) |field| : (n += 1) {
-            if (n >= n_cols) break;
-            f[n] = field;
-        }
-        if (n != n_cols) continue;
+        const f = book.fields(n_cols, line) orelse continue;
         try out.append(gpa, .{
             .rule = try book.unescape(gpa, f[0]),
             .pattern = try book.unescape(gpa, f[1]),

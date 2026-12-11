@@ -456,3 +456,14 @@ test "upsert unpacks a packed row of the same file before matching it" {
     try testing.expectEqual(@as(u64, 4), b.recs.items[0].hits);
     try testing.expectEqualStrings("seen", b.recs.items[0].message);
 }
+
+test "Z17: fields takes the first N tab-separated fields, or nothing when there are fewer" {
+    const f = book.fields(3, "a\tb\tc").?;
+    try testing.expectEqualStrings("a", f[0]);
+    try testing.expectEqualStrings("c", f[2]);
+    // A row from a later version with more columns still reads; the extra ones are ignored.
+    try testing.expectEqualStrings("b", book.fields(3, "a\tb\tc\td").?[1]);
+    try testing.expectEqualStrings("", book.fields(3, "a\t\tc").?[1]);
+    try testing.expectEqual(@as(?[3][]const u8, null), book.fields(3, "a\tb"));
+    try testing.expectEqual(@as(?[3][]const u8, null), book.fields(3, ""));
+}
