@@ -148,6 +148,14 @@ levers are context before writing and a gate before an edit lands. Built the sam
    `std.math.cast`, a slice index) and keep the rest.
 6. **`--fix` for the mechanical rules**: R003 (`mem.copy` → `@memcpy`), R011 (the map names the
    replacement), R014 (`writer` → `writerStreaming`).
+   **Started 2026-12-12 as `zcanon fix <file> <compiler-output>`** (src/fix.zig), driven by the
+   compiler's own errors rather than the R rules: `var` never mutated → `const`, signed `%`/`/` →
+   `@rem`/`@divTrunc`, two-argument casts → `@as(T, @cast(x))` (only when one argument is plainly a
+   type), a for loop's index capture → `, 0..`. Born in the zllm agent trial (A2d, zllm
+   docs/PLAN.md), where these were most of a local model's remaining Zig build errors. Offline on
+   the trial's 25 first-try build failures: 18 fixes, all correct, 6 files then build. Tests:
+   src/test/fix_test.zig. Still open: the R003/R011/R014 fixes above; whether the hook should offer
+   the fix to Claude (owner's call).
 7. **Harden the skill** — tune the wording so the model reliably uses the tools without
    over-calling them. Measure by dogfooding on real Zig tasks.
 8. **Precise `zsnag` (full-AST version)** — `zsnag` already uses the real Zig tokenizer;

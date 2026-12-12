@@ -23,6 +23,7 @@ const bugs = @import("bugs.zig");
 const zigver = @import("zigver.zig");
 const recent = @import("recent.zig");
 const quick = @import("quick.zig");
+const fix = @import("fix.zig");
 const engines = @import("engines.zig");
 
 const usage =
@@ -83,6 +84,11 @@ pub fn main(init: std.process.Init) !void {
     if (std.mem.eql(u8, cmd, "view")) return runView(c, rest);
     if (std.mem.eql(u8, cmd, "add-check")) return runAddCheck(c, rest);
     if (std.mem.eql(u8, cmd, "quick")) return quick.run(c, rest);
+    if (std.mem.eql(u8, cmd, "fix")) {
+        const code = try fix.run(c, rest);
+        if (code != 0) std.process.exit(code);
+        return;
+    }
     if (std.mem.eql(u8, cmd, "build-check")) return runBuildCheck(c, rest, .user);
     // The old name, and how the hook starts the process (`daemon <root>`).
     if (std.mem.eql(u8, cmd, "daemon")) return runBuildCheck(c, rest, .old_name);
