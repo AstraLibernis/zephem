@@ -36,6 +36,9 @@ const usage =
     \\                     Short view by default; --full prints every message
     \\  quick [--json] [--no-map] [--no-check-existence] [--list-rules] <file>...
     \\                     the quick check alone (syntax aside): the R0NN rules, by hand
+    \\  fix [--dry] <file> <compiler-output | ->
+    \\                     apply the fixes the compiler names in its errors for <file>: var never
+    \\                     mutated, signed % and /, two-argument casts, for index capture
     \\  hook               run as a PostToolUse hook (reads the payload on stdin)
     \\  install            add only the hook entry, unverified (prefer `setup`)
     \\  uninstall [--purge] remove the hook and the skill (only ours), then verify;
