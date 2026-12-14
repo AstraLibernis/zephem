@@ -38,7 +38,7 @@ const stdio = @import("stdio");
 const Allocator = std.mem.Allocator;
 const Io = std.Io;
 
-const runtimer = "../zstrata/zig-out/bin/zstrata-runtimer.exe";
+const runtimer = "../zstrata/measure/windows/zig-out/bin/zstrata-runtimer.exe";
 const zcanon = "../zcanon/zig-out/bin/zcanon.exe";
 const cases_path = "tools/bench/cases.txt";
 
@@ -121,7 +121,7 @@ pub fn main(init: std.process.Init) !void {
     if (contenders.items.len == 0) try contenders.append(a, .{ .name = "zephem", .exe = "zig-out/bin/zephem.exe" });
     const cwd = Io.Dir.cwd();
     for (contenders.items) |*c| c.exe = cwd.realPathFileAlloc(io, c.exe, a) catch |e| fail(io, "{s}: {t}", .{ c.exe, e });
-    cwd.access(io, runtimer, .{}) catch fail(io, "no runtimer at {s} (zig build runtimer in zstrata)", .{runtimer});
+    cwd.access(io, runtimer, .{}) catch fail(io, "no runtimer at {s} (zig build runtimer in zstrata/measure/windows)", .{runtimer});
 
     const text = cwd.readFileAlloc(io, cases_path, a, .limited(1 << 20)) catch |e| fail(io, "{s}: {t}", .{ cases_path, e });
     const all = try parseCases(a, io, text);
