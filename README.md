@@ -104,7 +104,6 @@ zig build                        # → zig-out/bin/zephem (ReleaseSafe by defaul
 zephem std                       # map the active toolchain's std → data/std/extracted/
 zephem map doc std.fmt.parseInt  # query the map (builds its lookup table on first use)
 zig build battery                # every command on fixed cases: stdout, stderr and exit vs tools/battery/golden
-zig build bench                  # what each command costs (zstrata's runtimer; warm-up + median of 4, each run checked)
 ```
 
 Every subcommand takes `-h`/`--help` and rejects unknown arguments. The query commands

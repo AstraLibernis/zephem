@@ -52,8 +52,8 @@ uses `/home/u/workspace/zcanon/...` only as sample text (check whether it must c
 | M2 | The hook moves: build `zephem/zcanon/zig-out/bin/zcanon`; `zcanon setup` (or a hand edit) points settings.json's hook and SKILL.md at it; `zcanon doctor` green; the planted mistake gives M0's output through the new binary | M0's output repeated, from the new path; only then is `~/workspace/zcanon` removed | **done** 2026-12-15: `zcanon setup` from the new binary switched settings.json and SKILL.md (backups `.bak`), doctor green; with the old clone moved aside the live hook gave M0's exact output, then the old clone (clean, in sync) was deleted; `zcanon prune`; zllm's hints path fixed (zllm 61f7ac7) |
 | M3 | Docs and close: zephem's README (template) gains a map of the two parts and how they connect; zcanon/README.md stays the part's own; memories and notes that name `~/workspace/zcanon` updated; the owner deletes or archives the zcanon GitHub repository, then it is checked gone | every command reachable from the top README; GitHub shows no zcanon repository | **done** 2026-12-15: docs, memories and notes updated; the owner deleted the repository, `gh repo view AstraLibernis/zcanon` cannot resolve it. Old zcanon commit ids map to zephem's in `zcanon/docs/archive/commit-map.tsv` |
 
-Not in this merge: zephem's bench runs zstrata's Windows runtimer from a sibling folder; that
-link is a separate decision (memory self-contained-repos).
+Not in this merge: zephem's bench ran zstrata's Windows runtimer from a sibling folder. The
+bench was removed 2026-12-15 (owner, W2 below): zephem has no link to another folder.
 
 ### W2: the bench goes (owner 2026-12-15)
 
@@ -63,7 +63,7 @@ go, so zephem has no link to another folder.
 | # | What | Done when | Status |
 |---|---|---|---|
 | P0 | Baseline: `zig build test`, `verify`; list the bench files (`tools/bench/` bench.zig, cases.txt, depth-sample.txt; `build.zig` bench step; README template line `zig build bench`; this plan's merge note); check nothing else uses `cases.txt` or `depth-sample.txt` | numbers in the day's notes | **done** 2026-12-15: test 76/78 (2 skipped), verify 5/5; only the bench reads its two data files |
-| P1 | Remove `tools/bench/`, the build step, the README template line; the merge's "Not in this merge" note says the bench was removed | `zig build --help` has no `bench`; test and verify as P0; `grep -rn "runtimer\|../zstrata"` empty | open |
+| P1 | Remove `tools/bench/`, the build step, the README template line; the merge's "Not in this merge" note says the bench was removed | `zig build --help` has no `bench`; test and verify as P0; `grep -rn "runtimer\|../zstrata"` empty | **done** 2026-12-15: test 76/78 (2 skipped), verify 5/5 as P0; no `bench` in `zig build --help`; the grep hits only this plan's history text |
 
 ### zcanon: open items (carried over 2026-12-15)
 
