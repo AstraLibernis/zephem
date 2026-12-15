@@ -162,7 +162,10 @@ fn tokenAt(tree: *const Ast, offset: usize) ?Ast.TokenIndex {
     return null;
 }
 
-/// The smallest node of one of `tags` whose first token starts at `offset`.
+/// The smallest node of one of `tags` whose source span contains `offset`. The compiler puts a
+/// division error at the operator (`/`, `/=`), at the left side's main token (`.*` of `x.* %= 7`)
+/// or at the left side's start (`%`): each lies inside the node, and an outer node's error
+/// column never lies inside an inner one, so the smallest container is the node meant.
 fn innermostAt(tree: *const Ast, offset: usize, tags: []const Ast.Node.Tag) ?Ast.Node.Index {
     var best: ?Ast.Node.Index = null;
     var best_len: usize = std.math.maxInt(usize);
@@ -174,7 +177,7 @@ fn innermostAt(tree: *const Ast, offset: usize, tags: []const Ast.Node.Tag) ?Ast
         } else false;
         if (!wanted) continue;
         const span = nodeSpan(tree, n);
-        if (span[0] != offset) continue;
+        if (offset < span[0] or offset >= span[1]) continue;
         if (span[1] - span[0] < best_len) {
             best = n;
             best_len = span[1] - span[0];
