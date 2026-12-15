@@ -58,7 +58,8 @@ const usage =
     \\                     (default: most frequent) | rules | recent [N] | open | R0NN
     \\  book publish [on [repo] | off | status]
     \\                     push a sanitized history of the book (no code, no paths) to
-    \\                     <repo>/history/ (default: this zcanon checkout); `on` = daily
+    \\                     zcanon/history/ in the checkout zcanon is built in (zephem), or
+    \\                     history/ at the top of a <repo> named instead; `on` = daily
     \\  bugs               the bug report: mistakes made 5+ times (never pruned)
     \\  prune              forget open findings in files that no longer exist
     \\
@@ -1024,7 +1025,7 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
         const flag = try publish.repoFlagPath(c);
         try std.Io.Dir.cwd().createDirPath(c.io, std.Io.Dir.path.dirname(flag) orelse ".");
         try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = flag, .data = try c.gpa.print("{s}\n", .{repo}) });
-        try w.interface.print("daily publish on: {s}/{s}/ (the hook starts it at most once a day)\n", .{ repo, publish.dir_name });
+        try w.interface.print("daily publish on: {s}/{s}/ (the hook starts it at most once a day)\n", .{ repo, publish.historyDir(c, repo) });
     } else if (std.mem.eql(u8, sub, "off")) {
         std.Io.Dir.cwd().deleteFile(c.io, try publish.repoFlagPath(c)) catch |e| switch (e) {
             error.FileNotFound => {},
@@ -1046,7 +1047,7 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
         var sbuf: [20]u8 = undefined;
         const when = book.stamp(&sbuf, book.nowSeconds(c.io)) catch "?";
         const line = switch (outcome) {
-            .pushed => |p| try c.gpa.print("{s} pushed {s} ({d} rows) to {s}/{s}/", .{ when, p.commit, p.rows, repo, publish.dir_name }),
+            .pushed => |p| try c.gpa.print("{s} pushed {s} ({d} rows) to {s}/{s}/", .{ when, p.commit, p.rows, repo, publish.historyDir(c, repo) }),
             .unchanged => try c.gpa.print("{s} nothing new to publish", .{when}),
             .failed => |why| try c.gpa.print("{s} FAILED: {s}", .{ when, why }),
         };

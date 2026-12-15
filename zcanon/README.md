@@ -161,9 +161,10 @@ messages lives in `src/advice.zig`; a message with none yet is listed as its pat
 
 ### Publishing the book
 
-The book lives on one machine. `zcanon book publish` merges it into `history/` of a git repo
-(by default this checkout) and pushes, so the record of mistakes survives machines and
-reinstalls. This repo's own [history/](history/) is published from it.
+The book lives on one machine. `zcanon book publish` merges it into a history folder of a git
+repo and pushes, so the record of mistakes survives machines and reinstalls. By default that is
+this folder's [history/](history/) in the zephem checkout zcanon is built in (`zcanon/history/`);
+a repo named with `publish on <repo>` gets `history/` at its top.
 
 ```sh
 zig-out/bin/zcanon book publish on [repo]  # daily: the hook starts it at most once a day
@@ -177,7 +178,7 @@ enclosing git checkout) and the message pattern with quoted names as `'…'`. Ne
 line numbers or source lines, so mistakes made in private projects can go into a public repo.
 Counts merge by maximum, so publishing the same book twice changes nothing and a reset book
 cannot shrink the history. The commit is made in a separate worktree beside the book, on top
-of the remote branch, and touches only `history/`; your checkout and its unpushed commits
+of the remote branch, and touches only that history folder; your checkout and its unpushed commits
 are left alone. Off by default.
 
 ### Uninstall
@@ -234,6 +235,7 @@ skill/          SKILL.md — the instruction that wires the check into how the m
 test_fixtures/  smoke + false-positive regression fixtures
 docs/archive/   notes on removed components (zfact, the pgvector search), and zcanon's plan
                 and bug ledger as they stood when it moved into zephem (2026-12-15)
+                commit-map.tsv: each zcanon commit id from before the merge -> its id in zephem
 ```
 
 Verified against Zig 0.17.1, 2026-11-18. Pure Zig: no Nushell, no sqlite3, no database server —
@@ -245,6 +247,6 @@ GPL-3.0-or-later · Copyright (C) 2026 AstraLibernis
 
 zcanon is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See `LICENSE`.
 
-Versions up to and including commit `bdfcaee` were released under the MIT License; copies obtained under those terms keep them.
+Versions up to and including commit `416c51e` (`bdfcaee` in zcanon's own former repository) were released under the MIT License; copies obtained under those terms keep them.
 
 Contributions are welcome under the [Developer Certificate of Origin](https://developercertificate.org/): sign off each commit with `git commit -s`. You keep the copyright on your contribution.

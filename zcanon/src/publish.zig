@@ -2,8 +2,9 @@
 // Copyright (C) 2026 AstraLibernis
 
 //! Publishing the book: a shared history of mistakes, committed into a git repo (by default
-//! zcanon's own checkout) under `history/`, so the record outlives any one machine's
-//! `~/.config/zcanon`.
+//! the checkout zcanon is built in, under its own folder: `zcanon/history/` in zephem; another
+//! repo named with `publish on <repo>`: `history/` at its top), so the record outlives any one
+//! machine's `~/.config/zcanon`.
 //!
 //! What leaves the machine is SANITIZED: rule, severity, count, first/last date, the project's
 //! name and the message *pattern* (compiler messages with every quoted name already turned
@@ -19,7 +20,7 @@
 //! Off by default. `zcanon book publish on` turns on the daily run; the hook then starts
 //! `zcanon book publish --auto` in the background at most once per `interval_secs`. The commit
 //! is made in a private worktree beside the book, on top of the remote branch, and touches only
-//! `history/`, so it never picks up the work in progress in the developer's own checkout.
+//! that history folder, so it never picks up the work in progress in the developer's own checkout.
 const std = @import("std");
 const book = @import("book.zig");
 const vars = @import("vars.zig");
@@ -315,10 +316,36 @@ pub fn repoRoot(c: vars.Ctx, dir: []const u8) ?[]const u8 {
     return if (g.ok and g.out.len > 0) g.out else null;
 }
 
-/// The checkout this binary was built from (`<repo>/zig-out/bin/zcanon`).
+/// The checkout this binary was built in (`<repo>/zcanon/zig-out/bin/zcanon`).
 pub fn defaultRepo(c: vars.Ctx) ?[]const u8 {
     const self = vars.selfExe(c) catch return null;
     return repoRoot(c, std.Io.Dir.path.dirname(self) orelse return null);
+}
+
+/// Where in `repo` the history goes: beside zcanon's own files (`zcanon/history`) when `repo` is
+/// the checkout this binary was built in, else `history` at the top of `repo`. Since zcanon
+/// became the folder `zcanon/` of zephem (2026-12-15), the top of its own checkout is zephem's.
+pub fn historyDir(c: vars.Ctx, repo: []const u8) []const u8 {
+    return historyDirFor(c.gpa, ownPrefix(c, repo) orelse "") catch dir_name;
+}
+
+/// `prefix` (as `git rev-parse --show-prefix` gives it: "" or "zcanon/") joined with `dir_name`.
+pub fn historyDirFor(gpa: std.mem.Allocator, prefix: []const u8) ![]const u8 {
+    const p = std.mem.trimEnd(u8, prefix, "/");
+    if (p.len == 0) return dir_name;
+    return std.mem.join(gpa, "/", &.{ p, dir_name });
+}
+
+/// zcanon's own folder inside `repo` ("zcanon/"), or null when this binary is not built in `repo`.
+fn ownPrefix(c: vars.Ctx, repo: []const u8) ?[]const u8 {
+    const self = vars.selfExe(c) catch return null;
+    const bin = std.Io.Dir.path.dirname(self) orelse return null;
+    const out = std.Io.Dir.path.dirname(bin) orelse return null;
+    const part = std.Io.Dir.path.dirname(out) orelse return null;
+    const root = repoRoot(c, part) orelse return null;
+    if (!std.mem.eql(u8, root, repo)) return null;
+    const g = git(c, part, &.{ "rev-parse", "--show-prefix" }) catch return null;
+    return if (g.ok) g.out else null;
 }
 
 pub const Outcome = union(enum) {
@@ -362,7 +389,8 @@ fn attemptOnce(c: vars.Ctx, repo: []const u8, entries: []const book.Entry, why: 
         _ = try must(c, wt, &.{ "reset", "--quiet", "--hard", remote_ref }, why);
     }
 
-    const hist_dir = try std.Io.Dir.path.join(c.gpa, &.{ wt, dir_name });
+    const rel = historyDir(c, repo);
+    const hist_dir = try std.Io.Dir.path.join(c.gpa, &.{ wt, rel });
     const tsv = try std.Io.Dir.path.join(c.gpa, &.{ hist_dir, tsv_name });
     var rows: std.ArrayList(Row) = .empty;
     if (std.Io.Dir.cwd().readFileAlloc(c.io, tsv, c.gpa, .unlimited)) |text| {
@@ -381,7 +409,7 @@ fn attemptOnce(c: vars.Ctx, repo: []const u8, entries: []const book.Entry, why: 
     try render(c.gpa, &md.writer, rows.items);
     try std.Io.Dir.cwd().writeFile(c.io, .{ .sub_path = try std.Io.Dir.path.join(c.gpa, &.{ hist_dir, md_name }), .data = md.written() });
 
-    _ = try must(c, wt, &.{ "add", "--", dir_name }, why);
+    _ = try must(c, wt, &.{ "add", "--", rel }, why);
     if ((try git(c, wt, &.{ "diff", "--cached", "--quiet" })).ok) return .unchanged;
     var sbuf: [20]u8 = undefined;
     const msg = try c.gpa.print("history: mistake log as of {s}", .{book.stamp(&sbuf, book.nowSeconds(c.io)) catch "now"});

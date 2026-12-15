@@ -864,7 +864,7 @@ test "cli: zcanon quick runs R013 by default; --no-check-existence skips only R0
 }
 
 // B33: a symlinked skills dir made `setup` write the installed (path-filled) skill over the
-// repo template, and 33d42a1 committed it. The template must keep its placeholders, and an
+// repo template, and d01e863 (33d42a1 before the merge) committed it. The template must keep its placeholders, and an
 // install path that resolves to the template must be refused.
 fn templatePath(s: *h.Sandbox) ![]const u8 {
     return std.Io.Dir.path.join(s.gpa(), &.{ build_options.bin_dir, "..", "..", "skill", "SKILL.md" });

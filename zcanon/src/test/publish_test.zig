@@ -104,3 +104,12 @@ test "render sums a mistake across projects, most frequent first, and escapes pi
     try testing.expect(std.mem.find(u8, text, "| 7 | compile | a \\| b | p, q | 2026-09-01 | 2026-09-04 |") != null);
     try testing.expect(std.mem.find(u8, text, "| 7 |").? < std.mem.find(u8, text, "| 1 |").?);
 }
+
+test "the history goes beside zcanon's own files in its checkout, at the top of any other repo" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    try testing.expectEqualStrings("history", try publish.historyDirFor(a, ""));
+    try testing.expectEqualStrings("zcanon/history", try publish.historyDirFor(a, "zcanon/"));
+    try testing.expectEqualStrings("tools/zcanon/history", try publish.historyDirFor(a, "tools/zcanon/"));
+}
