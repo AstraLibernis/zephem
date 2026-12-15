@@ -10,6 +10,7 @@ const vars = @import("vars.zig");
 const tier = @import("tier.zig");
 const book = @import("book.zig");
 const semantic = @import("semantic.zig");
+const fix = @import("fix.zig");
 
 /// Claude Code truncates nothing for us; keep the context bounded so a pathological file
 /// cannot flood the conversation.
@@ -358,6 +359,24 @@ pub fn renderSemantic(
             try w.writer.print("\n      note: {s}:{d}:{d}  {s}", .{ d.path, d.line, d.col, d.message });
         }
     }
+    return w.written();
+}
+
+/// What `zcanon fix` would change in `file` for its compiler errors: one line per edit, then how
+/// to apply them. The owner's rule (W6, 2026-12-15): the hook suggests, it never applies. Null
+/// when there is no edit.
+pub fn renderSuggestions(arena: std.mem.Allocator, file: []const u8, src: []const u8, edits: []const fix.Edit) !?[]const u8 {
+    if (edits.len == 0) return null;
+    var w: std.Io.Writer.Allocating = .init(arena);
+    try w.writer.print("zcanon fix would change {s} (not applied):", .{std.Io.Dir.path.basename(file)});
+    for (edits) |e| {
+        if (e.start == e.end) {
+            try w.writer.print("\n  line {d}: insert `{s}` ({s})", .{ e.line, e.text, e.what });
+        } else {
+            try w.writer.print("\n  line {d}: {s} -> {s}", .{ e.line, src[e.start..e.end], e.text });
+        }
+    }
+    try w.writer.print("\nto apply: make these edits, or pipe the compiler's errors into `zcanon fix {s} -`", .{file});
     return w.written();
 }
 

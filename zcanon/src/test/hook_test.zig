@@ -437,3 +437,33 @@ test "authored: Write wrote everything, Edit its new_string, a shell command not
     const b = hook.authoredFromPayload(a.allocator(), "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"sed -i x\"}}");
     try testing.expect(!b.wrote("x"));
 }
+
+// W6 (owner 2026-12-15): the hook suggests `zcanon fix`, never applies it.
+test "suggestions: one line per edit, an insertion named as one, the way to apply them" {
+    var a = arena();
+    defer a.deinit();
+    const fix = @import("zcanon").fix;
+    const src = "fn f(xs: []const i64) i64 {\n    var t: i64 = 0;\n    for (xs) |v, i| t = v / 2 + i;\n    return t;\n}\n";
+    const edits = [_]fix.Edit{
+        .{ .start = 32, .end = 35, .text = "const", .line = 2, .what = "never mutated: var -> const" },
+        .{ .start = 59, .end = 59, .text = ", 0..", .line = 3, .what = "index capture: add 0.. input" },
+        .{ .start = 72, .end = 77, .text = "@divTrunc(v, 2)", .line = 3, .what = "signed /: @divTrunc" },
+    };
+    try testing.expectEqualStrings("var", src[32..35]);
+    try testing.expectEqualStrings("v / 2", src[72..77]);
+    const got = (try hook.renderSuggestions(a.allocator(), "/w/sol.zig", src, &edits)).?;
+    try testing.expectEqualStrings(
+        "zcanon fix would change sol.zig (not applied):\n" ++
+            "  line 2: var -> const\n" ++
+            "  line 3: insert `, 0..` (index capture: add 0.. input)\n" ++
+            "  line 3: v / 2 -> @divTrunc(v, 2)\n" ++
+            "to apply: make these edits, or pipe the compiler's errors into `zcanon fix /w/sol.zig -`",
+        got,
+    );
+}
+
+test "suggestions: no edits, no text" {
+    var a = arena();
+    defer a.deinit();
+    try testing.expect(try hook.renderSuggestions(a.allocator(), "sol.zig", "", &.{}) == null);
+}

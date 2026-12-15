@@ -88,6 +88,12 @@ Read the findings and fix them before moving on. To check a file by hand at any 
 `{{ZCANON}} check [--full] <file.zig>` (the hook's exact checks; exit 1 = something blocking) or
 `{{ZCANON}} quick <file.zig>` (the quick check's rules alone).
 
+When a compiler error is one zcanon knows how to fix (`var` never mutated, signed `/` or `%`,
+`/=` or `%=`, a two-argument cast, a `for` loop's index capture), the hook adds
+`zcanon fix would change <file> (not applied):` with one `line N: before -> after` per edit. It
+**suggests, it never changes the file**: make the edits yourself, or pipe the compiler's errors
+into `{{ZCANON}} fix <file.zig> -` (`--dry` prints without writing).
+
 The first time zcanon sees a file, what is already in it is its baseline: tracked, not counted
 as a mistake, except lines the edit itself wrote. After that, every mistake is recorded in the book (`~/.config/zcanon/book.tsv`): one line per mistake
 (rule plus message; compiler messages grouped by shape), with how many times it was made, when

@@ -47,6 +47,12 @@ unfixed finding is not counted again on every save. A mistake made 5 times is co
 **bug report** (`bugs.tsv`, readable as `bugs.md`), which is only ever added to: those are the
 candidates for a new quick-check rule or a line in the skill.
 
+**`zcanon fix`** applies the fixes the compiler itself names, for old-Zig habits: `var` never
+mutated, signed `/` `%` `/=` `%=`, a two-argument cast, a `for` loop's index capture
+(`zig build 2>&1 | zcanon fix [--dry] <file.zig> -`). The hook only **suggests** them: when an
+edited file's compiler errors include one of these, its message lists what `zcanon fix` would
+change, line by line, and leaves the file alone (owner's rule, 2026-12-15).
+
 ## Install
 
 You need [Zig 0.17.1](https://ziglang.org/download/) on your PATH. zcanon is the folder

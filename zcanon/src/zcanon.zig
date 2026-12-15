@@ -177,6 +177,7 @@ fn runHook(c: vars.Ctx) !void {
         if (hook.wantsHint(view, a.findings)) hint = true;
     }
     try run.semanticBlocks(view, &body, &notices);
+    try run.suggest(files, &body);
     try addNotices(c.gpa, &notices, &.{run.finish()});
     const ctx = (try hook.compose(c.gpa, body.written(), notices.items, hint)) orelse return;
 
@@ -364,6 +365,9 @@ const Run = struct {
     now: []const u8 = "",
     /// Syntax findings by file, so a compiler error that repeats one is not shown twice.
     ast_seen: std.ArrayList(struct { path: []const u8, f: hook.Finding }) = .empty,
+    /// Errors from a build newer than the edit, by absolute path: what `suggest` hands to
+    /// `zcanon fix`. An older build's line numbers may not fit the file any more.
+    build_errors: std.ArrayList(struct { abs: []const u8, d: semantic.Diag }) = .empty,
 
     const Sem = struct { root: []const u8, reply: daemon.Reply, newest_edit: i96 };
 
@@ -496,6 +500,7 @@ const Run = struct {
                             if (!std.mem.eql(u8, d.severity, "error")) continue;
                             const abs = try std.Io.Dir.path.resolveAlloc(c.gpa, &.{ s.root, d.path });
                             try fresh.append(c.gpa, r.recordOf(abs, book.COMPILE_RULE, "error", d.line, d.col, d.message, ""));
+                            try r.build_errors.append(c.gpa, .{ .abs = abs, .d = d });
                         }
                         r.record(.{ .under = s.root }, fresh.items, &.{book.GROUP_COMPILE});
                     }
@@ -517,6 +522,32 @@ const Run = struct {
                         try body.writer.writeAll(b);
                     }
                 },
+            }
+        }
+    }
+
+    /// What `zcanon fix` would change in each checked file for its compiler errors (the syntax
+    /// check's, and a fresh build's): suggested, never applied (owner, W6 2026-12-15). Costs
+    /// nothing when no file has a compiler error. Call after `semanticBlocks`.
+    fn suggest(r: *Run, files: []const File, body: *std.Io.Writer.Allocating) !void {
+        const c = r.c;
+        for (files) |f| {
+            const src = f.src orelse continue;
+            const abs = try vars.absolute(c, f.path);
+            var errors: std.Io.Writer.Allocating = .init(c.gpa);
+            for (r.ast_seen.items) |a| {
+                if (!std.mem.eql(u8, a.f.severity, "error") or !std.mem.eql(u8, a.path, f.path)) continue;
+                try errors.writer.print("{s}:{d}:{d}: error: {s}\n", .{ abs, a.f.line, a.f.col, a.f.message });
+            }
+            for (r.build_errors.items) |b| {
+                if (!std.mem.eql(u8, b.abs, abs)) continue;
+                try errors.writer.print("{s}:{d}:{d}: error: {s}\n", .{ abs, b.d.line, b.d.col, b.d.message });
+            }
+            if (errors.written().len == 0) continue;
+            const edits = try fix.plan(c.gpa, c.gpa, src, abs, errors.written());
+            if (try hook.renderSuggestions(c.gpa, f.path, src, edits)) |s| {
+                if (body.written().len > 0) try body.writer.writeAll("\n\n");
+                try body.writer.writeAll(s);
             }
         }
     }
@@ -711,6 +742,7 @@ fn runCheck(c: vars.Ctx, args: []const []const u8) !void {
     var sem_body: std.Io.Writer.Allocating = .init(c.gpa);
     var sem_notices: std.ArrayList([]const u8) = .empty;
     try run.semanticBlocks(view, &sem_body, &sem_notices);
+    try run.suggest(files, &sem_body);
     try addNotices(c.gpa, &sem_notices, &.{run.finish()});
     if (sem_body.written().len > 0) try w.interface.print("{s}\n", .{sem_body.written()});
     for (sem_notices.items) |n| try w.interface.print("{s}\n", .{std.mem.trimStart(u8, n, "\n")});

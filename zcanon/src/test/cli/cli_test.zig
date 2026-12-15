@@ -672,6 +672,8 @@ test "cli: the daemon reports a type error ast-check cannot see, in a project wi
     }
     try testing.expect(ctx != null);
     try testing.expect(std.mem.find(u8, ctx.?, "main.zig:2:20  expected type 'u32'") != null);
+    // W6: an error `zcanon fix` cannot handle brings no suggestion.
+    try testing.expect(std.mem.find(u8, ctx.?, "zcanon fix would") == null);
     try testing.expectEqualStrings(demo_build, try s.read("proj/build.zig"));
 
     const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
@@ -713,6 +715,45 @@ test "cli: Z4: by default the build check's result for this very edit is reporte
     _ = try s.write("proj/main.zig", "pub fn main() void {}\n");
     const fixed = (try h.additionalContext(s.gpa(), (try s.hookEnv(main, &on)).stdout)) orelse "";
     try testing.expect(std.mem.find(u8, fixed, "expected type") == null);
+}
+
+// W6 (owner 2026-12-15): when the edit's compiler errors are ones `zcanon fix` can fix, the hook
+// suggests the edits, one line each, and leaves the file as it is.
+test "cli: W6: the hook suggests zcanon fix for a never-mutated var and a signed /, and changes nothing" {
+    var s = try box("suggest");
+    defer s.deinit();
+    _ = try s.write("proj/build.zig", demo_build);
+    const main = try s.write("proj/main.zig", "pub fn main() void {}\n");
+    const proj = try s.path("proj");
+    const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
+
+    _ = try s.hookEnv(main, &on);
+    for (0..300) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler ok") != null) break;
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
+
+    // zig 0.17.1 reports both: the `var` from the syntax check, the `/` from the build.
+    const bad = "pub fn main() void {\n    var b: i32 = 7;\n    _ = b / 2;\n}\n";
+    _ = try s.write("proj/main.zig", bad);
+    const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(main, &on)).stdout)) orelse "";
+    try testing.expect(std.mem.find(u8, ctx, "zcanon fix would change main.zig (not applied):") != null);
+    try testing.expect(std.mem.find(u8, ctx, "  line 2: var -> const") != null);
+    try testing.expect(std.mem.find(u8, ctx, "  line 3: b / 2 -> @divTrunc(b, 2)") != null);
+    try testing.expectEqualStrings(bad, try s.read("proj/main.zig"));
+}
+
+test "cli: W6: zcanon check suggests the fix for a syntax-check error, with no build check running" {
+    var s = try box("suggest-check");
+    defer s.deinit();
+    const src = "pub fn f() u32 {\n    var n: u32 = 3;\n    return n;\n}\n";
+    const file = try s.write("sol.zig", src);
+    const r = try s.zcanon(&.{ "check", file });
+    try testing.expectEqual(@as(u8, 1), r.code);
+    try testing.expect(r.outContains("  line 2: var -> const"));
+    try testing.expectEqualStrings(src, try s.read("sol.zig"));
 }
 
 // ---- build check corners (engine merge, M1) -----------------------------------
