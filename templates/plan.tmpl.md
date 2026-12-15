@@ -196,9 +196,8 @@ Everything below is self-verifying and byte-identical on rerun.
 | **reproducibility** | `--check` + `SHA256SUMS` | ✅ map/index instant; L5 in its own `zephem depth --check` (full sweep, machine-dependent) |
 
 We can say *where* anything in std is, *how* it's shaped, and its resolved depth — completely
-and provably. That is the faithful skeleton, the compiler's resolved view, a consensus census
-that compares the two, and a canon overlay that dedups/de-aliases. Added detail and links come
-next, as separate layers.
+and provably. That is the faithful skeleton, the compiler's resolved view, and the canon labels
+(`same as`, `match`) beside them. Added detail and links come next, as separate layers.
 
 ## Remaining work
 
@@ -218,6 +217,8 @@ Zig said so" contract.
      raw test count over the ~10.6k public-fn+type API surface.
 2. **Example-coverage overlay** (derive) — which of the public API surface has a demonstrated usage
    and which doesn't. `doccov` for *examples*. Surfaces the honest gap; does not fill it.
+   *Owner to confirm before building (2026-12-15):* decision 2 below deleted `doccov` and three other
+   overlays because they fed only README counts; this one would be the same kind.
 3. ~~**L6 — version diff**~~ — shipped in v0.7.0, removed 2026-12-09 with the version history
    (owner decision: no history; see "The owner's configuration decisions").
 
@@ -268,7 +269,7 @@ serve that goes.
    declarations only), both committed so they can be read on GitHub without running zephem.
 2. **Overlays**: `consensus`, `callcard`, `doccov` and `sigshape` are deleted outright (they fed
    only README counts). `canon` stays only as the datasheet's "same as" column, with D2 fixed;
-   `canon.tsv` as a file goes.
+   `canon.tsv` as a file goes. (Changed later: it stays as the small labels file, see "datasheet" above.)
 3. **No version history**: `data/versions*/`, `snapshot` and `diff` are removed.
 4. **Each install owns its own OS's map**: both `data/std/` (Linux) and `data/std-windows/` stay
    committed, each regenerated and depth-swept only on its own OS; docs and pages are generated
