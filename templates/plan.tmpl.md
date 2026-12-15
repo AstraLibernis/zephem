@@ -23,6 +23,39 @@ never folded into the base.
 
 ---
 
+## Merge: zcanon into zephem (planned 2026-12-15, not started)
+
+**Owner, 2026-12-15:** "Merge Zephem and Zcanon. Really they are designed for each other." The
+repository that carries on is **zephem**; zcanon moves in as the folder `zcanon/`, with its
+history, and keeps its command name `zcanon`. Both are GPL-3.0 and public. Afterwards the owner
+deletes or archives github.com/AstraLibernis/zcanon (as with zneuro and zscour).
+
+**Why it is delicate:** zcanon is the live Zig edit hook of the sandbox Claude. Its binary path
+`~/workspace/zcanon/zig-out/bin/zcanon` is in `~/.claude/settings.json` (PostToolUse hook) and in
+`~/.claude/skills/zcanon/SKILL.md` (about a dozen lines). The old clone stays in place, and its
+binary keeps serving the hook, until M2 has switched both files and proved the new binary works.
+
+**Facts found 2026-12-15 (before starting):** both repositories clean, single branch `main`;
+zephem 349 tracked files (data/ 94 MB), zcanon 62. Paths that change: zcanon `build.zig:91`
+`zephem_sibling_lookup` = `../zephem/data/lookup.tsv` (becomes `../data/lookup.tsv`, inside the
+repository: the last sibling link between the two goes away); zephem `tools/bench/bench.zig:42`
+`../zcanon/zig-out/bin/zcanon.exe` (becomes `zcanon/zig-out/...`); `zcanon/src/test/tier_test.zig:75`
+uses `/home/u/workspace/zcanon/...` only as sample text (check whether it must change).
+`git-filter-repo` is installed (`~/.local/bin`). zcanon finds zephem itself in `src/zephem.zig`
+(read it in M1). zephem's own docs are generated: edit `templates/`, then `zephem docs`.
+
+| # | What | Done when | Status |
+|---|---|---|---|
+| M0 | Baseline: zephem's tests and its `--check`s; zcanon `zig build test`; `zcanon doctor` green; note the hook's current behaviour on a planted mistake (a `std.io.getStdOut` line in a scratch file) | the numbers and the planted-mistake output saved in the notes | |
+| M1 | Move: zcanon's history rewritten into `zcanon/` (git-filter-repo `--to-subdirectory-filter zcanon` on a fresh clone), merged into zephem with `--allow-unrelated-histories`; zcanon keeps its own `build.zig` in `zcanon/` (one repository, two build roots, no fetch); the two paths above changed; zcanon's PLAN.md open items listed in zephem's plan, its file archived in `zcanon/docs/archive/` | `git log -- zcanon/` shows zcanon's history; both test suites pass as in M0; no `../zephem` or `../zcanon` path left (`grep`) | |
+| M2 | The hook moves: build `zephem/zcanon/zig-out/bin/zcanon`; `zcanon setup` (or a hand edit) points settings.json's hook and SKILL.md at it; `zcanon doctor` green; the planted mistake gives M0's output through the new binary | M0's output repeated, from the new path; only then is `~/workspace/zcanon` removed | |
+| M3 | Docs and close: zephem's README (template) gains a map of the two parts and how they connect; zcanon/README.md stays the part's own; memories and notes that name `~/workspace/zcanon` updated; the owner deletes or archives the zcanon GitHub repository, then it is checked gone | every command reachable from the top README; GitHub shows no zcanon repository | |
+
+Not in this merge: zephem's bench runs zstrata's Windows runtimer from a sibling folder; that
+link is a separate decision (memory self-contained-repos).
+
+---
+
 ## Direction — how we got here
 
 1. **zcrypto** (retired) — began pointed only at `std.crypto`, via **reflection**, to learn
