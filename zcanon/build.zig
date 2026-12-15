@@ -83,12 +83,12 @@ pub fn build(b: *std.Build) void {
     cli_opts.addOptionPathUntracked("bin_dir", .{ .relative = .{ .base = .install_prefix, .sub_path = "test-bin" } });
     // PATH, ZEPHEM_HOME and ZEPHEM_LOOKUP are NOT build options: Zig caches the configure phase
     // keyed on argv alone, so a value read here from the environment would go stale. The tests
-    // read them at run time (harness.ambient). Only the sibling-checkout fallback, a pure
-    // function of where this repo is, comes through here.
+    // read them at run time (harness.ambient). Only the enclosing-checkout fallback (zcanon is the
+    // folder zcanon/ inside zephem), a pure function of where this folder is, comes through here.
     // `zig build` run by the tests (add-check, the daemon's compiler) needs a global cache, and
     // the tests' environment has no HOME to derive one from.
     cli_opts.addOptionPathUntracked("zig_global_cache", .{ .relative = .{ .base = .global_cache } });
-    cli_opts.addOption([]const u8, "zephem_sibling_lookup", b.root.joinString(b.allocator, "../zephem/data/lookup.tsv") catch @panic("OOM"));
+    cli_opts.addOption([]const u8, "zephem_enclosing_lookup", b.root.joinString(b.allocator, "../data/lookup.tsv") catch @panic("OOM"));
     cli_mod.addOptions("build_options", cli_opts);
 
     const cli_tests = b.addTest(.{ .name = "zcanon-cli-test", .root_module = cli_mod });

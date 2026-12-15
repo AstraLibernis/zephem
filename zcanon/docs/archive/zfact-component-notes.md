@@ -2,7 +2,7 @@
 > and fuzzy-matched — half-accurate, which undercut zcanon's whole premise (accuracy). The
 > zephem **map** is complete and *regenerable*, so it is now the single source of std truth
 > (searched via `zlook`/`zmap`); there is deliberately no live-lookup fallback. Kept for the
-> design reasoning only. See `PLAN.md`.
+> design reasoning only. See `PLAN-2026-12-15.md`.
 
 # zfact
 

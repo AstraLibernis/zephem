@@ -217,7 +217,8 @@ Windows machine; `zcanon doctor` is the first thing to try if anything misbehave
 Tools built and tested (`zig build test`). Validated on real third-party Zig
 (zls, zig-clap, http.zig). The keystone that turns the tools into a true "install once,
 fewer Zig mistakes everywhere" pack — the skill in `skill/SKILL.md` — and the longer
-roadmap are in `PLAN.md`, which also carries the open **bug ledger**.
+roadmap are in zephem's `PLAN.md` (section "zcanon: open items"); zcanon's own plan and
+bug ledger up to the merge are archived in `docs/archive/PLAN-2026-12-15.md`.
 
 ## Layout
 
@@ -231,8 +232,8 @@ src/test/cli/   end-to-end tests that spawn the REAL binaries in a sandbox
 sql/            schema_zig_log.sql — the book's column set (historical; the book is TSV now)
 skill/          SKILL.md — the instruction that wires the check into how the model writes Zig
 test_fixtures/  smoke + false-positive regression fixtures
-docs/archive/   notes on removed components (zfact, the pgvector search)
-PLAN.md         how the pieces tie together + roadmap + bug ledger
+docs/archive/   notes on removed components (zfact, the pgvector search), and zcanon's plan
+                and bug ledger as they stood when it moved into zephem (2026-12-15)
 ```
 
 Verified against Zig 0.17.1, 2026-11-18. Pure Zig: no Nushell, no sqlite3, no database server —

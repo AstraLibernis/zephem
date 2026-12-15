@@ -136,8 +136,8 @@ fn phaseZephem(c: vars.Ctx, r: *Report, mode: Mode) !bool {
             try r.line(.fail, "$ZEPHEM_HOME is {s}, which is not a zephem checkout (no data/std/PINNED)", .{h});
             try r.todo("point ZEPHEM_HOME at your zephem clone, or unset it", .{});
         } else {
-            try r.line(.fail, "zephem not found: no $ZEPHEM_HOME, nothing recorded, no zephem/ beside zcanon", .{});
-            try r.todo("git clone https://github.com/AstraLibernis/zephem.git  (next to zcanon), then rerun", .{});
+            try r.line(.fail, "zephem not found: no $ZEPHEM_HOME, nothing recorded, and this zcanon is not inside a zephem checkout", .{});
+            try r.todo("git clone https://github.com/AstraLibernis/zephem.git and build zcanon from its zcanon/ folder, then rerun", .{});
         }
         return false;
     };

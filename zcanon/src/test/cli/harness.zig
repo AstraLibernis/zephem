@@ -32,11 +32,12 @@ pub fn ambient(a: std.mem.Allocator, key: []const u8) ?[]const u8 {
 }
 
 /// zephem's lookup table, by zephem's own precedence: `$ZEPHEM_LOOKUP`, else inside
-/// `$ZEPHEM_HOME`, else inside a zephem checkout beside this one.
+/// `$ZEPHEM_HOME`, else inside the zephem checkout this
+/// zcanon/ folder sits in.
 pub fn zephemLookup(a: std.mem.Allocator) ![]const u8 {
     if (ambient(a, "ZEPHEM_LOOKUP")) |p| return p;
     if (ambient(a, "ZEPHEM_HOME")) |zh| return std.Io.Dir.path.join(a, &.{ zh, "data", "lookup.tsv" });
-    return build_options.zephem_sibling_lookup;
+    return build_options.zephem_enclosing_lookup;
 }
 
 pub const Sandbox = struct {

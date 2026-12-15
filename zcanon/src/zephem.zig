@@ -56,13 +56,13 @@ pub fn lookupPath(c: vars.Ctx) ![]u8 {
 pub const Source = enum {
     env,
     recorded,
-    sibling,
+    enclosing,
 
     pub fn describe(s: Source) []const u8 {
         return switch (s) {
             .env => "from $ZEPHEM_HOME",
             .recorded => "recorded by zcanon setup",
-            .sibling => "found next to zcanon",
+            .enclosing => "the checkout this zcanon is built in",
         };
     }
 };
@@ -78,7 +78,7 @@ pub fn isHome(c: vars.Ctx, dir: []const u8) bool {
 }
 
 /// Find the zephem checkout: `$ZEPHEM_HOME`, else the one `zcanon setup` recorded, else a
-/// `zephem` directory beside the zcanon checkout this binary was built in. Each candidate must
+/// the zephem checkout whose `zcanon/` folder this binary was built in. Each candidate must
 /// actually be a zephem checkout; an env var or record pointing somewhere else is reported as
 /// not found rather than trusted. Before this existed, an unset `$ZEPHEM_HOME` silently turned
 /// the staleness guard off.
@@ -89,8 +89,8 @@ pub fn locateHome(c: vars.Ctx) ?Home {
     if (recorded(c)) |h| {
         if (isHome(c, h)) return .{ .path = h, .source = .recorded };
     }
-    if (sibling(c)) |h| {
-        if (isHome(c, h)) return .{ .path = h, .source = .sibling };
+    if (enclosing(c)) |h| {
+        if (isHome(c, h)) return .{ .path = h, .source = .enclosing };
     }
     return null;
 }
@@ -104,14 +104,14 @@ pub fn recorded(c: vars.Ctx) ?[]const u8 {
     return if (trimmed.len == 0) null else trimmed;
 }
 
-/// `<parent>/zephem` for a binary at `<parent>/zcanon/zig-out/bin/zcanon`.
-fn sibling(c: vars.Ctx) ?[]const u8 {
+/// `<zephem>` for a binary at `<zephem>/zcanon/zig-out/bin/zcanon` (zcanon is a folder of zephem).
+fn enclosing(c: vars.Ctx) ?[]const u8 {
     const self = vars.selfExe(c) catch return null;
     const bin = std.Io.Dir.path.dirname(self) orelse return null;
     const out = std.Io.Dir.path.dirname(bin) orelse return null;
-    const repo = std.Io.Dir.path.dirname(out) orelse return null;
-    const parent = std.Io.Dir.path.dirname(repo) orelse return null;
-    return std.Io.Dir.path.join(c.gpa, &.{ parent, "zephem" }) catch null;
+    const part = std.Io.Dir.path.dirname(out) orelse return null;
+    const root = std.Io.Dir.path.dirname(part) orelse return null;
+    return c.gpa.dupe(u8, root) catch null;
 }
 
 /// The zephem binary inside a checkout.

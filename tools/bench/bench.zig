@@ -39,7 +39,7 @@ const Allocator = std.mem.Allocator;
 const Io = std.Io;
 
 const runtimer = "../zstrata/measure/windows/zig-out/bin/zstrata-runtimer.exe";
-const zcanon = "../zcanon/zig-out/bin/zcanon.exe";
+const zcanon = "zcanon/zig-out/bin/zcanon.exe";
 const cases_path = "tools/bench/cases.txt";
 
 var out_buf: [8192]u8 = undefined;
