@@ -55,6 +55,16 @@ uses `/home/u/workspace/zcanon/...` only as sample text (check whether it must c
 Not in this merge: zephem's bench runs zstrata's Windows runtimer from a sibling folder; that
 link is a separate decision (memory self-contained-repos).
 
+### W2: the bench goes (owner 2026-12-15)
+
+The owner dropped zephem's bench (loose-ends L1, 2026-12-15): `tools/bench/` and its build step
+go, so zephem has no link to another folder.
+
+| # | What | Done when | Status |
+|---|---|---|---|
+| P0 | Baseline: `zig build test`, `verify`; list the bench files (`tools/bench/` bench.zig, cases.txt, depth-sample.txt; `build.zig` bench step; README template line `zig build bench`; this plan's merge note); check nothing else uses `cases.txt` or `depth-sample.txt` | numbers in the day's notes | **done** 2026-12-15: test 76/78 (2 skipped), verify 5/5; only the bench reads its two data files |
+| P1 | Remove `tools/bench/`, the build step, the README template line; the merge's "Not in this merge" note says the bench was removed | `zig build --help` has no `bench`; test and verify as P0; `grep -rn "runtimer\|../zstrata"` empty | open |
+
 ### zcanon: open items (carried over 2026-12-15)
 
 zcanon's own plan (goal, flow, roadmap, the bug ledger B1-B43, every entry closed or dropped) is
