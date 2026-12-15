@@ -64,6 +64,24 @@ go, so zephem has no link to another folder.
 | P0 | Baseline: `zig build test`, `verify`; list the bench files (`tools/bench/` bench.zig, cases.txt, depth-sample.txt; `build.zig` bench step; README template line `zig build bench`; this plan's merge note); check nothing else uses `cases.txt` or `depth-sample.txt` | numbers in the day's notes | **done** 2026-12-15: test 76/78 (2 skipped), verify 5/5; only the bench reads its two data files |
 | P1 | Remove `tools/bench/`, the build step, the README template line; the merge's "Not in this merge" note says the bench was removed | `zig build --help` has no `bench`; test and verify as P0; `grep -rn "runtimer\|../zstrata"` empty | **done** 2026-12-15: test 76/78 (2 skipped), verify 5/5 as P0; no `bench` in `zig build --help`; the grep hits only this plan's history text |
 
+### W6: the hook suggests `zcanon fix` (owner 2026-12-15)
+
+Owner (loose-ends L1, 2026-12-15): when a compiler error is one `zcanon fix` can fix, the hook
+**suggests** the fix; it never applies it. Z20 (index hash per hook run) stays later.
+
+| # | What | Done when | Status |
+|---|---|---|---|
+| P0 | Baseline: zcanon `test`, `test-cli`, `doctor`; the hook's output on a planted mistake (a never-mutated `var` and a signed `/`, in a scratch project); read how the hook reports compiler errors (`hook.zig` renderSemantic, `zcanon.zig` semanticBlocks) and `fix.plan` | numbers and the planted output in the day's notes | **done** 2026-12-15: test 247/250 (3 skipped), test-cli 55/55, doctor all ok; planted: `[syntax] 3:9 local variable is never mutated` on the first edit, the build check's `4:14 division with 'i32' ...` from the second. Found: `zcanon fix` misses signed `/`, `/=` and `%=` (P1a) |
+| P1a | Found in P0, an older bug: `fix` matches only the node whose first token sits at the error's column, but zig 0.17.1 reports `/` and `/=` at the operator and `%=` at the `.*`, so those three are never fixed (fix_test used made-up columns). Fix: the smallest node of the kind whose span contains the column. Tests first, with the compiler's real lines | new tests fail before, pass after; old fix tests unchanged; `fix --dry` on real compiler output fixes all five kinds | open |
+| P1b | Suggest: for the edited file's compiler errors (the syntax check's and the build check's), run `fix.plan`; each edit it finds adds one line: "zcanon fix would change line N: <before> -> <after> (run `zcanon fix <file> <errors>` to apply)". Never writes the file; runs only when there are compiler errors, only for the files this hook run checked. Skill text and README say the hook suggests, never applies | CLI test: a file with a never-mutated `var` and a signed `/` gives both suggestion lines and stays unchanged; an error `fix` cannot handle gives no suggestion line; `zcanon setup` here; the live hook shows the suggestion on a planted signed `/` | open |
+
+Open, seen in P0 (not part of W6): the first edit in a project the background compiler had not
+seen printed neither its errors nor the "first build" notice `semanticBlocks` has for that case.
+Open, from the tablet (T4, 2026-12-15): on Windows, `zcanon doctor`/`setup` run outside Claude
+Code (a scheduled task) fail the live test with a bare `FileNotFound` when bash is not on PATH;
+it should find Git's bash as Claude Code does, or say "bash not on PATH". (The tablet's zsync now
+puts Git\bin on PATH, zsync@e720e42.)
+
 ### zcanon: open items (carried over 2026-12-15)
 
 zcanon's own plan (goal, flow, roadmap, the bug ledger B1-B43, every entry closed or dropped) is
