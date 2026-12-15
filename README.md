@@ -73,8 +73,20 @@ std.io.Writer not in the map
   container and runs only when asked (`zephem regen --sweep`). Measurements, with the machine
   they were taken on, are in the lab book, not here: timing depends on the machine.
 
-zephem is a map and nothing else: the agent-facing pieces (the Claude Code skill and the
-post-edit hook) live in [zcanon](https://github.com/AstraLibernis/zcanon), which reads this map.
+## Two parts: the map and the guard
+
+This repository holds two programs, each with its own build:
+
+| part | folder | build | what it is |
+|---|---|---|---|
+| **zephem** | the root | `zig build` → `zig-out/bin/zephem` | the map: extracts std, checks it, answers `look` / `map` / `deps` |
+| **zcanon** | [`zcanon/`](zcanon/README.md) | `cd zcanon && zig build` → `zcanon/zig-out/bin/zcanon` | the guard for an AI writing Zig: the Claude Code skill and post-edit hook, the mistake rules, the book of real mistakes |
+
+They connect in one direction: zcanon reads this map (`data/lookup.tsv`, the `PINNED` stamp,
+the `zephem` binary) to check std names in freshly written code, and finds it as the checkout
+its own folder sits in. zephem never calls zcanon. zcanon moved in from its own repository on
+2026-12-15 with its history (its tags are `zcanon-v*`); its install and commands are in
+[`zcanon/README.md`](zcanon/README.md).
 
 ## How it works
 
@@ -189,6 +201,7 @@ lookup table once.
 | **[data/README.md](data/README.md)** | the data guide: every file and column, how the engines work, reproducibility |
 | **[PLAN.md](PLAN.md)** | status and what is next |
 | `data/<map>/datasheet/` | the generated index of every usable command (start at its `README.md`) |
+| **[zcanon/README.md](zcanon/README.md)** | the zcanon part: install, the hook, the rules, the book |
 
 `zephem docs` regenerates the three documents from [`templates/`](templates/) with every number
 read from `data/std/`, and `zephem docs --check` proves each one rebuilds byte-identical.

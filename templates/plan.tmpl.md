@@ -23,7 +23,7 @@ never folded into the base.
 
 ---
 
-## Merge: zcanon into zephem (planned 2026-12-15, M0-M1 done)
+## Merge: zcanon into zephem (2026-12-15: M0-M2 done, M3 waits on the owner deleting the GitHub repository)
 
 **Owner, 2026-12-15:** "Merge Zephem and Zcanon. Really they are designed for each other." The
 repository that carries on is **zephem**; zcanon moves in as the folder `zcanon/`, with its
@@ -48,8 +48,8 @@ uses `/home/u/workspace/zcanon/...` only as sample text (check whether it must c
 |---|---|---|---|
 | M0 | Baseline: zephem's tests and its `--check`s; zcanon `zig build test`; `zcanon doctor` green; note the hook's current behaviour on a planted mistake (a `std.io.getStdOut` line in a scratch file) | the numbers and the planted-mistake output saved in the notes | **done** 2026-12-15: zephem test 76/78 (2 skipped), verify green; zcanon test 246/249 (3 skipped), test-cli 55/55, doctor green; planted line: `[R013] 4:17 std.io.getStdOut is not in the zephem map`, exit 0 |
 | M1 | Move: zcanon's history rewritten into `zcanon/` (git-filter-repo `--to-subdirectory-filter zcanon` on a fresh clone), merged into zephem with `--allow-unrelated-histories`; zcanon keeps its own `build.zig` in `zcanon/` (one repository, two build roots, no fetch); the two paths above changed; zcanon's PLAN.md open items listed in zephem's plan, its file archived in `zcanon/docs/archive/` | `git log -- zcanon/` shows zcanon's history; both test suites pass as in M0; no `../zephem` or `../zcanon` path left (`grep`) | **done** 2026-12-15: 138 commits under `zcanon/`, its tags as `zcanon-v*`; both suites as in M0; zcanon finds zephem as the checkout it is built in (the sibling lookup is gone; tested with no recorded location); planted line byte-identical |
-| M2 | The hook moves: build `zephem/zcanon/zig-out/bin/zcanon`; `zcanon setup` (or a hand edit) points settings.json's hook and SKILL.md at it; `zcanon doctor` green; the planted mistake gives M0's output through the new binary | M0's output repeated, from the new path; only then is `~/workspace/zcanon` removed | |
-| M3 | Docs and close: zephem's README (template) gains a map of the two parts and how they connect; zcanon/README.md stays the part's own; memories and notes that name `~/workspace/zcanon` updated; the owner deletes or archives the zcanon GitHub repository, then it is checked gone | every command reachable from the top README; GitHub shows no zcanon repository | |
+| M2 | The hook moves: build `zephem/zcanon/zig-out/bin/zcanon`; `zcanon setup` (or a hand edit) points settings.json's hook and SKILL.md at it; `zcanon doctor` green; the planted mistake gives M0's output through the new binary | M0's output repeated, from the new path; only then is `~/workspace/zcanon` removed | **done** 2026-12-15: `zcanon setup` from the new binary switched settings.json and SKILL.md (backups `.bak`), doctor green; with the old clone moved aside the live hook gave M0's exact output, then the old clone (clean, in sync) was deleted; `zcanon prune`; zllm's hints path fixed (zllm 61f7ac7) |
+| M3 | Docs and close: zephem's README (template) gains a map of the two parts and how they connect; zcanon/README.md stays the part's own; memories and notes that name `~/workspace/zcanon` updated; the owner deletes or archives the zcanon GitHub repository, then it is checked gone | every command reachable from the top README; GitHub shows no zcanon repository | docs, memories and notes done 2026-12-15; **waiting: the owner deletes or archives github.com/AstraLibernis/zcanon** |
 
 Not in this merge: zephem's bench runs zstrata's Windows runtimer from a sibling folder; that
 link is a separate decision (memory self-contained-repos).

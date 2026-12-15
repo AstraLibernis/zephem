@@ -49,13 +49,13 @@ candidates for a new quick-check rule or a line in the skill.
 
 ## Install
 
-You need [Zig 0.17.1](https://ziglang.org/download/) on your PATH, and the companion
-[zephem](https://github.com/AstraLibernis/zephem) cloned **next to** zcanon:
+You need [Zig 0.17.1](https://ziglang.org/download/) on your PATH. zcanon is the folder
+`zcanon/` of the [zephem](https://github.com/AstraLibernis/zephem) repository (one repository
+since 2026-12-15), so one clone brings both:
 
 ```sh
 git clone https://github.com/AstraLibernis/zephem.git
-git clone https://github.com/AstraLibernis/zcanon.git
-cd zcanon
+cd zephem/zcanon
 zig build
 zig-out/bin/zcanon setup
 ```
@@ -63,7 +63,7 @@ zig-out/bin/zcanon setup
 `zcanon setup` is the whole install. It works in three steps and stops at the first problem,
 printing the exact command that fixes it:
 
-1. **zephem** — finds your zephem checkout (beside zcanon, or `$ZEPHEM_HOME`) and records where
+1. **zephem** — finds your zephem checkout (the one this `zcanon/` folder is in, or `$ZEPHEM_HOME`) and records where
    it is, so nothing needs an environment variable afterwards; builds zephem if needed; checks
    its std map is pinned to the Zig on your PATH; bakes and loads the lookup table.
 2. **Claude Code** — checks that Claude Code's `settings.json` (in
@@ -237,7 +237,7 @@ docs/archive/   notes on removed components (zfact, the pgvector search), and zc
 ```
 
 Verified against Zig 0.17.1, 2026-11-18. Pure Zig: no Nushell, no sqlite3, no database server —
-the book is one TSV. Std discovery/lookup lives in the companion zephem.
+the book is one TSV. Std discovery/lookup lives in zephem, the repository around this folder.
 
 ## License
 
