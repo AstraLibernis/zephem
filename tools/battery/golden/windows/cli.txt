@@ -545,7 +545,7 @@ usage: zephem deps [PROJECT_DIR]
 === run deps no/such/dir (exit 2)
 --- stdout
 --- stderr
-zephem deps: cannot read no/such/diruild.zig.zon (FileNotFound) — is no/such/dir a Zig project?
+zephem deps: cannot read no/such/dir\build.zig.zon (FileNotFound) — is no/such/dir a Zig project?
 === run depth --only --commit (exit 2)
 --- stdout
 --- stderr
