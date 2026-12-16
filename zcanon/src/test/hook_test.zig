@@ -309,6 +309,17 @@ test "a Bash payload missing cwd or command yields null" {
     try testing.expect(hook.bashFromPayload(a.allocator(), "not json") == null);
 }
 
+/// A fixture path in this OS's form: on Windows `/p/a` is `C:\\p\\a` and `a/b` is `a\\b`; elsewhere as written.
+inline fn native(comptime path: []const u8) []const u8 {
+    if (@import("builtin").os.tag != .windows) return path;
+    comptime {
+        var out: []const u8 = if (path.len > 0 and path[0] == '/') "C:" else "";
+        for (path) |ch| out = out ++ &[_]u8{if (ch == '/') '\\' else ch};
+        const done = out;
+        return done;
+    }
+}
+
 fn expectDirs(want: []const []const u8, cwd: []const u8, command: []const u8, recent_files: []const []const u8) !void {
     var a = arena();
     defer a.deinit();
@@ -322,8 +333,10 @@ test "Z14: a shell command is checked in the working folder and the folders of r
 }
 
 test "Z14: a .zig path named in the command adds its folder, relative ones from the working folder" {
-    try expectDirs(&.{ "/home/u/ws", "/home/u/ws/src" }, "/home/u/ws", "sed -i 's/a/b/' src/new.zig", &.{});
-    try expectDirs(&.{ "/home/u/ws", "/tmp/q" }, "/home/u/ws", "cat >\"/tmp/q/x.zig\" <<'EOF'", &.{});
+    try expectDirs(&.{ native("/home/u/ws"), native("/home/u/ws/src") }, native("/home/u/ws"), "sed -i 's/a/b/' src/new.zig", &.{});
+    // An absolute path in a POSIX shell command: the same on Windows only under Git Bash or WSL.
+    if (@import("builtin").os.tag != .windows)
+        try expectDirs(&.{ "/home/u/ws", "/tmp/q" }, "/home/u/ws", "cat >\"/tmp/q/x.zig\" <<'EOF'", &.{});
 }
 
 test "Z14: cd targets and ~ in the command are ignored, and the home folder is never searched" {
