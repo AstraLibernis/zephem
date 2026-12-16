@@ -850,6 +850,55 @@ test "cli: M1: the build check reports a planted error in every corner of a proj
     }
 }
 
+// W9 (2026-12-16): a test root and a program in one folder that both import a file by path
+// (zstrata's tools/drive.zig and tools/compare.zig with tools/findings.zig). Folding the program
+// into the test's compile put that file in two modules ("file exists in modules 'root' and
+// 'zcanon_corner_0'"), which hid every real error of that engine. The program must get its own
+// compiler, and a planted error in each root still be reported.
+const shared_build =
+    \\const std = @import("std");
+    \\
+    \\pub fn build(b: *std.Build) void {
+    \\    const t = b.graph.host;
+    \\    b.installArtifact(b.addExecutable(.{ .name = "cmp", .root_module = b.createModule(.{ .root_source_file = b.path("tools/cmp.zig"), .target = t }) }));
+    \\    const unit = b.createModule(.{ .root_source_file = b.path("tools/drive.zig"), .target = t });
+    \\    const test_step = b.step("test", "the tests");
+    \\    test_step.dependOn(&b.addRunArtifact(b.addTest(.{ .name = "drive", .root_module = unit })).step);
+    \\}
+    \\
+;
+
+const shared_files = [_][2][]const u8{
+    .{ "tools/shared.zig", "pub fn at() u32 {\n    return 1;\n}\n" },
+    .{ "tools/cmp.zig", "const shared = @import(\"shared.zig\");\npub fn main() void {\n    _ = shared.at();\n    const c: u32 = \"cmp\";\n    _ = c;\n}\n" },
+    .{ "tools/drive.zig", "const shared = @import(\"shared.zig\");\ntest \"drive\" {\n    _ = shared.at();\n    const d: u32 = \"drive\";\n    _ = d;\n}\n" },
+};
+
+test "cli: W9: a program sharing a path-imported file with a test root is checked on its own" {
+    var s = try box("shared-file");
+    defer s.deinit();
+    _ = try s.write("proj/build.zig", shared_build);
+    for (shared_files) |f| _ = try s.write(try s.gpa().print("proj/{s}", .{f[0]}), f[1]);
+    const drive = try s.path("proj/tools/drive.zig");
+    const proj = try s.path("proj");
+    const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
+    try testing.expectEqual(@as(u8, 0), (try s.zcanonEnv(&.{ "view", "full" }, &on)).code);
+
+    _ = try s.hookEnv(drive, &on);
+    for (0..600) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler errors") != null) break;
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
+    const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(drive, &on)).stdout)) orelse "";
+    const ok = std.mem.find(u8, ctx, "exists in modules") == null and
+        std.mem.find(u8, ctx, "cmp.zig:4:20") != null and
+        std.mem.find(u8, ctx, "drive.zig:4:20") != null;
+    if (!ok) std.debug.print("build check output:\n{s}\n", .{ctx}); // zcanon:ok — shows what was reported instead
+    try testing.expect(ok);
+}
+
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
 // the hook without a flag, and `zcanon quick` can still switch it off on its own.
 const unknown_std_src =

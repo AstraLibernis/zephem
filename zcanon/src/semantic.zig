@@ -151,9 +151,40 @@ const twins_body =
     \\    const joined = b.allocator.alloc(bool, progs.items.len) catch @panic("OOM");
     \\    @memset(joined, false);
     \\    // Zig refuses one source file in two modules of one compile (two programs and a test may each
-    \\    // get their own `build_options` module over one generated file), so a program joins only when
-    \\    // none of its files is already there under another module.
+    \\    // get their own `build_options` module over one generated file, or two roots in one folder may
+    \\    // import one file by path), so a program joins only when none of its files is already there
+    \\    // under another module. A module's files: its root file and every file it reaches by a path
+    \\    // import (`@import("x.zig")`), read from the sources; a generated root counts as itself.
     \\    const Files = struct {
+    \\        fn ofModule(bb: *std.Build, m: *std.Build.Module, out: *std.ArrayList([]const u8)) void {
+    \\            const src = m.root_source_file orelse return;
+    \\            const root = switch (src) {
+    \\                .src_path => |sp| sp.owner.root.joinString(bb.allocator, sp.sub_path) catch @panic("OOM"),
+    \\                else => {
+    \\                    out.append(bb.allocator, bb.fmt("{any}", .{src})) catch @panic("OOM");
+    \\                    return;
+    \\                },
+    \\            };
+    \\            var todo: std.ArrayList([]const u8) = .empty;
+    \\            var met: std.StringHashMapUnmanaged(void) = .empty;
+    \\            todo.append(bb.allocator, std.Io.Dir.path.resolveAlloc(bb.allocator, &.{root}) catch @panic("OOM")) catch @panic("OOM");
+    \\            while (todo.pop()) |file| {
+    \\                if ((met.getOrPut(bb.allocator, file) catch @panic("OOM")).found_existing) continue;
+    \\                out.append(bb.allocator, file) catch @panic("OOM");
+    \\                // A file that cannot be read is the compiler's to report; it adds no imports here.
+    \\                const text = std.Io.Dir.cwd().readFileAlloc(bb.graph.io, file, bb.allocator, .limited(64 << 20)) catch continue;
+    \\                const dir = std.Io.Dir.path.dirname(file) orelse ".";
+    \\                var at: usize = 0;
+    \\                while (std.mem.findPos(u8, text, at, "@import(\"")) |i| {
+    \\                    const from = i + "@import(\"".len;
+    \\                    const to = std.mem.findScalarPos(u8, text, from, '"') orelse break;
+    \\                    at = to;
+    \\                    const name = text[from..to];
+    \\                    if (!std.mem.endsWith(u8, name, ".zig") and !std.mem.endsWith(u8, name, ".zon")) continue;
+    \\                    todo.append(bb.allocator, std.Io.Dir.path.resolveAlloc(bb.allocator, &.{ dir, name }) catch @panic("OOM")) catch @panic("OOM");
+    \\                }
+    \\            }
+    \\        }
     \\        fn walk(bb: *std.Build, map: *std.StringHashMapUnmanaged(*std.Build.Module), root: *std.Build.Module, commit: bool) bool {
     \\            var todo: std.ArrayList(*std.Build.Module) = .empty;
     \\            var done: std.AutoHashMapUnmanaged(*std.Build.Module, void) = .empty;
@@ -161,11 +192,13 @@ const twins_body =
     \\            while (todo.pop()) |m| {
     \\                if ((done.getOrPut(bb.allocator, m) catch @panic("OOM")).found_existing) continue;
     \\                todo.appendSlice(bb.allocator, m.import_table.values()) catch @panic("OOM");
-    \\                const src = m.root_source_file orelse continue;
-    \\                const key = bb.fmt("{any}", .{src});
-    \\                if (map.get(key)) |other| {
-    \\                    if (other != m) return false;
-    \\                } else if (commit) map.put(bb.allocator, key, m) catch @panic("OOM");
+    \\                var mine: std.ArrayList([]const u8) = .empty;
+    \\                ofModule(bb, m, &mine);
+    \\                for (mine.items) |key| {
+    \\                    if (map.get(key)) |other| {
+    \\                        if (other != m) return false;
+    \\                    } else if (commit) map.put(bb.allocator, key, m) catch @panic("OOM");
+    \\                }
     \\            }
     \\            return true;
     \\        }
