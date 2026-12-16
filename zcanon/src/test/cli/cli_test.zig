@@ -899,6 +899,61 @@ test "cli: W9: a program sharing a path-imported file with a test root is checke
     try testing.expect(ok);
 }
 
+// A program built only by a run step (zstrata's tools/drive.zig, run by `zig build runs`) is in
+// neither the install step nor the test step, so the build check never compiled it: an error in
+// its main went unreported. Every top-level step is walked now, for programs built for this
+// machine; one built for another target (here Windows, from a "release" step) stays out, as
+// other targets are added with `zcanon targets`.
+const run_only_build =
+    \\const std = @import("std");
+    \\
+    \\pub fn build(b: *std.Build) void {
+    \\    const t = b.graph.host;
+    \\    const unit = b.createModule(.{ .root_source_file = b.path("lib.zig"), .target = t });
+    \\    b.step("test", "the tests").dependOn(&b.addRunArtifact(b.addTest(.{ .name = "lib", .root_module = unit })).step);
+    \\    const runner = b.addExecutable(.{ .name = "runner", .root_module = b.createModule(.{ .root_source_file = b.path("runner.zig"), .target = t }) });
+    \\    b.step("runs", "run it").dependOn(&b.addRunArtifact(runner).step);
+    \\    const other = b.resolveTargetQuery(.{ .cpu_arch = .x86_64, .os_tag = if (t.result.os.tag == .windows) .linux else .windows });
+    \\    const win = b.addExecutable(.{ .name = "other", .root_module = b.createModule(.{ .root_source_file = b.path("other.zig"), .target = other }) });
+    \\    b.step("release", "another target").dependOn(&b.addInstallArtifact(win, .{}).step);
+    \\}
+    \\
+;
+
+const run_only_files = [_][2][]const u8{
+    .{ "lib.zig", "test \"lib\" {}\n" },
+    .{ "runner.zig", "pub fn main() void {\n    const r: u32 = \"runner\";\n    _ = r;\n}\n" },
+    .{ "other.zig", "pub fn main() void {\n    const o: u32 = \"other\";\n    _ = o;\n}\n" },
+};
+
+test "cli: S4: a program built only by a run step is checked; one for another target is not" {
+    var s = try box("run-only");
+    defer s.deinit();
+    _ = try s.write("proj/build.zig", run_only_build);
+    for (run_only_files) |f| _ = try s.write(try s.gpa().print("proj/{s}", .{f[0]}), f[1]);
+    const runner = try s.path("proj/runner.zig");
+    const proj = try s.path("proj");
+    const on = [_][2][]const u8{.{ "ZCANON_DAEMON", "1" }};
+    defer _ = s.zcanonEnv(&.{ "build-check", "stop", proj }, &on) catch {}; // zcanon:ok — nothing to do if already gone
+    try testing.expectEqual(@as(u8, 0), (try s.zcanonEnv(&.{ "view", "full" }, &on)).code);
+
+    _ = try s.hookEnv(runner, &on);
+    var settled = false;
+    for (0..600) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler errors") != null or std.mem.find(u8, st.stdout, "compiler ok") != null) {
+            settled = true;
+            break;
+        }
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
+    const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(runner, &on)).stdout)) orelse "";
+    const ok = settled and std.mem.find(u8, ctx, "runner.zig:2:20") != null and
+        std.mem.find(u8, ctx, "other.zig") == null;
+    if (!ok) std.debug.print("build check output:\n{s}\n", .{ctx}); // zcanon:ok — shows what was reported instead
+    try testing.expect(ok);
+}
+
 // R013 runs by default: a removed or invented std path must reach the reader of `check` and
 // the hook without a flag, and `zcanon quick` can still switch it off on its own.
 const unknown_std_src =

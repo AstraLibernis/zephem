@@ -122,7 +122,8 @@ const helper =
 
 /// The body of the `check` step, shared by the helper `addCheck` appends to a project and the
 /// build file `writeWrapper` generates. It checks every Compile step reachable from the
-/// install and test steps of `pb` without emitting binaries, with as few compilers as Zig
+/// install and test steps of `pb`, and those built for this machine from its other top-level
+/// steps (S4: a program only a run step builds), without emitting binaries, with as few compilers as Zig
 /// allows: one per test root, every program for the same target folded into it as a corner
 /// (engine merge, M2). Libraries, tests with their own runner, and programs with no test root
 /// for their target keep a compiler of their own.
@@ -133,15 +134,28 @@ const twins_body =
     \\    var tests: std.ArrayList(*std.Build.Step.Compile) = .empty;
     \\    stack.append(b.allocator, pb.getInstallStep()) catch @panic("OOM");
     \\    if (pb.top_level_steps.get("test")) |t| stack.append(b.allocator, &t.step) catch @panic("OOM");
-    \\    while (stack.pop()) |step| {
-    \\        if ((seen.getOrPut(b.allocator, step) catch @panic("OOM")).found_existing) continue;
-    \\        stack.appendSlice(b.allocator, step.dependencies.items) catch @panic("OOM");
-    \\        const a = step.cast(std.Build.Step.Compile) orelse continue;
-    \\        switch (a.kind) {
-    \\            .exe => progs.append(b.allocator, a) catch @panic("OOM"),
-    \\            .@"test" => tests.append(b.allocator, a) catch @panic("OOM"),
-    \\            .lib => check.dependOn(&b.addLibrary(.{ .name = a.name, .root_module = a.root_module, .linkage = a.linkage orelse .static }).step),
-    \\            else => {},
+    \\    // Two passes: everything the install and test steps build, then from the other top-level
+    \\    // steps (a `runs` step that builds a tool and runs it) only what is built for this machine;
+    \\    // another target's programs come in through `zcanon targets`, not by the way.
+    \\    const host = b.graph.host.result;
+    \\    for ([_]bool{ false, true }) |native_only| {
+    \\        if (native_only) for (pb.top_level_steps.keys(), pb.top_level_steps.values()) |name, top| {
+    \\            if (!std.mem.eql(u8, name, "check")) stack.append(b.allocator, &top.step) catch @panic("OOM");
+    \\        };
+    \\        while (stack.pop()) |step| {
+    \\            if ((seen.getOrPut(b.allocator, step) catch @panic("OOM")).found_existing) continue;
+    \\            stack.appendSlice(b.allocator, step.dependencies.items) catch @panic("OOM");
+    \\            const a = step.cast(std.Build.Step.Compile) orelse continue;
+    \\            if (native_only) {
+    \\                const t = (a.root_module.resolved_target orelse continue).result;
+    \\                if (t.cpu.arch != host.cpu.arch or t.os.tag != host.os.tag or t.abi != host.abi) continue;
+    \\            }
+    \\            switch (a.kind) {
+    \\                .exe => progs.append(b.allocator, a) catch @panic("OOM"),
+    \\                .@"test" => tests.append(b.allocator, a) catch @panic("OOM"),
+    \\                .lib => check.dependOn(&b.addLibrary(.{ .name = a.name, .root_module = a.root_module, .linkage = a.linkage orelse .static }).step),
+    \\                else => {},
+    \\            }
     \\        }
     \\    }
     \\    // One compiler per test root (Zig takes the tests of one root per compile). Each program joins
