@@ -1,6 +1,6 @@
 # Upstream audit: zephem's CLI, query commands, and `sig` column
 
-> **Archived 2026-12-09.** Closed upstream (B9 in PLAN-2026-12-15.md); kept as it was, as the record.
+> **Archived 2026-12-09.** Closed upstream (B9 in plans/zephem/archive/zcanon-PLAN-2026-12-15.md); kept as it was, as the record.
 
 > **STATUS 2026-08-10: findings fixed upstream** in zephem commits `9611278` → `b91a85d`,
 > after two adversarial re-audits of the first fix found it incomplete (missing-value flags
@@ -8,7 +8,7 @@
 > the member count was wrong on 66% of annotated rows; and the reverted `///` splitter was
 > proven viable at 68/68 against source-derived ground truth, so it was reinstated).
 > This document is kept as the record of the findings as they stood. Details: zephem's
-> commit messages and zcanon's PLAN-2026-12-15.md ledger (B16, B24).
+> commit messages and zcanon's plans/zephem/archive/zcanon-PLAN-2026-12-15.md ledger (B16, B24).
 
 **Scope, and what was deliberately left out.** Three layers were audited, on 2026-08-10:
 argument handling across every subcommand, the read-only query commands (`look`, `map`), and

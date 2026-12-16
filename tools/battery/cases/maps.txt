@@ -5,7 +5,7 @@ run docs --check
 run datasheet --check
 run overlays --check
 run docs
-git-status data README.md PLAN.md
+git-status data README.md
 run std --check
 run std
 git-status data

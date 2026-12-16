@@ -224,8 +224,8 @@ Windows machine; `zcanon doctor` is the first thing to try if anything misbehave
 Tools built and tested (`zig build test`). Validated on real third-party Zig
 (zls, zig-clap, http.zig). The keystone that turns the tools into a true "install once,
 fewer Zig mistakes everywhere" pack — the skill in `skill/SKILL.md` — and the longer
-roadmap are in zephem's `PLAN.md` (section "zcanon: open items"); zcanon's own plan and
-bug ledger up to the merge are archived in `docs/archive/PLAN-2026-12-15.md`.
+roadmap are in zephem's `plans/zephem/PLAN.md` (section "zcanon: open items"); zcanon's own plan and
+bug ledger up to the merge are archived in `plans/zephem/archive/zcanon-PLAN-2026-12-15.md`.
 
 ## Layout
 

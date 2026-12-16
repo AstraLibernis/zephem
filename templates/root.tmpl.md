@@ -197,7 +197,7 @@ lookup table once.
 |---|---|
 | **README.md** (this) | what zephem is and how to use it |
 | **[data/README.md](data/README.md)** | the data guide: every file and column, how the engines work, reproducibility |
-| **[PLAN.md](PLAN.md)** | status and what is next |
+| **`plans/zephem/PLAN.md`** | status and what is next |
 | `data/<map>/datasheet/` | the generated index of every usable command (start at its `README.md`) |
 | **[zcanon/README.md](zcanon/README.md)** | the zcanon part: install, the hook, the rules, the book |
 

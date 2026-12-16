@@ -16,7 +16,6 @@ const util = @import("util.zig");
 const Page = struct { tmpl: []const u8, out: []const u8 };
 const pages = [_]Page{
     .{ .tmpl = "templates/root.tmpl.md", .out = "README.md" },
-    .{ .tmpl = "templates/plan.tmpl.md", .out = "PLAN.md" },
     .{ .tmpl = "templates/data.tmpl.md", .out = "data/README.md" },
 };
 

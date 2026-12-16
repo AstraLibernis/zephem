@@ -160,7 +160,7 @@ binary). The dividing line:
 **raw source facts go in the parser** (the tree, attributes, and declaration-level edges);
 **organisation is deferred to derive** (resolved cross-link graphs, purpose-groupings), and
 **body-level edges** (`calls`/`references`) are the parser's next layer. Phases and status:
-**[PLAN.md](../PLAN.md)**.
+**`plans/zephem/PLAN.md`**.
 
 
 ## The files in `std/extracted/` — literal facts from Zig
@@ -306,7 +306,7 @@ from this and reconciles them against `resolved`/`poison`.
 
 Verified by the backward check in `zephem depth` (conservation, registration vs the map, no duplicates).
 The reflect sweep compiles every container, the rescue included (see [Reproducibility](#reproducibility)), so its rebuild harness is
-`zephem depth --check`, separate from `zephem std`'s `--check` (see `PLAN.md`).
+`zephem depth --check`, separate from `zephem std`'s `--check` (see `plans/zephem/PLAN.md`).
 
 ## The files in `std/derived/` — computed from the extracted data
 
@@ -612,7 +612,7 @@ zephem depth --check                        # prove the committed overlay rebuil
 ## Reproducibility
 
 "Build it again, prove you got the same thing." This is enforced machinery, not an aspiration.
-Index: [PLAN.md](../PLAN.md) · engines: [parse](../parse/) · [reflect](../reflect/).
+Index: `plans/zephem/PLAN.md` · engines: [parse](../parse/) · [reflect](../reflect/).
 
 > Hand-maintained (not generated from `templates/`) — edit this file directly.
 
@@ -653,7 +653,7 @@ A drift in any fails the build loudly. A shared single build path (`regen` in `z
 **Robust regeneration.** Parsing-not-reflection means no input kills the parse layers: an
 unreadable file becomes an `nserr` row, a moved file a different path — the snapshot is always
 *valid*, and a Zig upgrade produces an additive, diffable delta (which the planned L6 version-diff
-layer will render — see [PLAN.md](../PLAN.md)).
+layer will render — see `plans/zephem/PLAN.md`).
 
 ---
 
