@@ -738,10 +738,20 @@ test "cli: W6: the hook suggests zcanon fix for a never-mutated var and a signed
     // zig 0.17.1 reports both: the `var` from the syntax check, the `/` from the build.
     const bad = "pub fn main() void {\n    var b: i32 = 7;\n    _ = b / 2;\n}\n";
     _ = try s.write("proj/main.zig", bad);
+    // The hook waits at most 500 ms for the build; on a busy machine (the tablet, T22: the unit
+    // tests compiling alongside) it answers later. Wait for it as M1 does, then ask again.
+    _ = try s.hookEnv(main, &on);
+    for (0..300) |_| {
+        const st = try s.zcanonEnv(&.{ "build-check", "status", proj }, &on);
+        if (std.mem.find(u8, st.stdout, "compiler errors") != null) break;
+        try s.io.sleep(.fromMilliseconds(100), .awake);
+    }
     const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(main, &on)).stdout)) orelse "";
-    try testing.expect(std.mem.find(u8, ctx, "zcanon fix would change main.zig (not applied):") != null);
-    try testing.expect(std.mem.find(u8, ctx, "  line 2: var -> const") != null);
-    try testing.expect(std.mem.find(u8, ctx, "  line 3: b / 2 -> @divTrunc(b, 2)") != null);
+    const ok = std.mem.find(u8, ctx, "zcanon fix would change main.zig (not applied):") != null and
+        std.mem.find(u8, ctx, "  line 2: var -> const") != null and
+        std.mem.find(u8, ctx, "  line 3: b / 2 -> @divTrunc(b, 2)") != null;
+    if (!ok) std.debug.print("hook output:\n{s}\n", .{ctx}); // zcanon:ok — shows what was reported instead
+    try testing.expect(ok);
     try testing.expectEqualStrings(bad, try s.read("proj/main.zig"));
 }
 
