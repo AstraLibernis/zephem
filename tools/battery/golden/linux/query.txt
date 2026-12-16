@@ -1718,7 +1718,6 @@ zephem: the map is unavailable (FileNotFound) — regenerate it: `zephem std`
 === ZEPHEM_DATA=no/such run docs --check (exit 0)
 --- stdout
   ✓ README.md
-  ✓ PLAN.md
   ✓ data/README.md
 docs: ✓ every doc regenerates byte-identical from data/std + engine source
 --- stderr
