@@ -832,7 +832,8 @@ test "cli: M1: the build check reports a planted error in every corner of a proj
         if (std.mem.find(u8, st.stdout, "compiler errors") != null) break;
         try s.io.sleep(.fromMilliseconds(100), .awake);
     }
-    const ctx = (try h.additionalContext(s.gpa(), (try s.hookEnv(app, &on)).stdout)) orelse "";
+    const ctx = try s.gpa().dupe(u8, (try h.additionalContext(s.gpa(), (try s.hookEnv(app, &on)).stdout)) orelse "");
+    std.mem.replaceScalar(u8, ctx, '\\', '/'); // Windows prints src\tests\all.zig; the needles use '/'
     var missed: usize = 0;
     for (corners_expected) |want| if (std.mem.find(u8, ctx, want[1]) == null) {
         std.debug.print("corner not reported: {s} (looked for `{s}`)\n", .{ want[0], want[1] }); // zcanon:ok — names the corner that was lost
