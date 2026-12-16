@@ -631,8 +631,10 @@ const Run = struct {
         if (r.ledger == null) try r.load();
         // First sight of a file: take its baseline (compiler results speak for a whole project
         // and are always counted).
+        // A file with open findings has been scanned before, also in a book older than
+        // seen.txt: asked of this one file, not loaded for every open row on each edit (W16).
         const first_sight = switch (scope) {
-            .file => |f| !r.seen.contains(f),
+            .file => |f| !r.seen.contains(f) and !r.ledger.?.hasFile(f),
             .under => false,
         };
         if (first_sight) {
@@ -681,8 +683,6 @@ const Run = struct {
         const text = std.Io.Dir.cwd().readFileAlloc(r.c.io, try vars.sidePath(r.c, "seen.txt"), r.c.gpa, .unlimited) catch "";
         var lines = std.mem.splitScalar(u8, text, '\n');
         while (lines.next()) |l| if (l.len > 0) try r.seen.put(r.c.gpa, l, {});
-        // A file with open findings has been scanned before (books older than seen.txt).
-        for (r.ledger.?.recs.items) |rec| try r.seen.put(r.c.gpa, rec.file, {});
     }
 
     /// Write the book, then fold it into the bug report. Returns a notice when either failed.

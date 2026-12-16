@@ -457,6 +457,28 @@ test "upsert unpacks a packed row of the same file before matching it" {
     try testing.expectEqualStrings("seen", b.recs.items[0].message);
 }
 
+test "W16: a packed row borrows its file when unescaped, decodes a Windows path, and hasFile finds both" {
+    const gpa = testing.allocator;
+    const text = book.header ++ "\n" ++
+        "2026-08-10 06:00:00\t2026-08-10 06:00:00\t1\t0.17.1\t/p/a.zig\tR004\twarn\t5\t1\tm\tx();\n" ++
+        "2026-08-10 06:00:00\t2026-08-10 06:00:00\t1\t0.17.1\tC:\\\\p\\\\b.zig\tR004\twarn\t5\t1\tm\tx();\n";
+    var b: book.Book = .init(gpa);
+    defer b.deinit();
+    try b.parseLazy(text);
+    try testing.expectEqual(@as(usize, 2), b.recs.items.len);
+    const plain = b.recs.items[0].file;
+    try testing.expect(@intFromPtr(plain.ptr) >= @intFromPtr(text.ptr) and @intFromPtr(plain.ptr) < @intFromPtr(text.ptr) + text.len);
+    try testing.expectEqualStrings("C:\\p\\b.zig", b.recs.items[1].file);
+    try testing.expect(b.hasFile("/p/a.zig"));
+    try testing.expect(b.hasFile("C:\\p\\b.zig"));
+    try testing.expect(!b.hasFile("/p/c.zig"));
+    // Unchanged, the book writes back byte for byte.
+    var w: std.Io.Writer.Allocating = .init(gpa);
+    defer w.deinit();
+    try b.write(&w.writer);
+    try testing.expectEqualStrings(text, w.written());
+}
+
 test "Z17: fields takes the first N tab-separated fields, or nothing when there are fewer" {
     const f = book.fields(3, "a\tb\tc").?;
     try testing.expectEqualStrings("a", f[0]);

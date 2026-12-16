@@ -251,7 +251,8 @@ pub const Book = struct {
 
     /// `parse` for a caller that reads only the rows of the files it scans (the hook): each
     /// row keeps its line and file, and `expand` unpacks the rest when a scan reaches it. The
-    /// same rows are kept or skipped as by `parse`.
+    /// same rows are kept or skipped as by `parse`. Packed rows borrow `text` (their line, and
+    /// their file when it has no escape), so the caller keeps `text` alive as long as the book.
     pub fn parseLazy(b: *Book, text: []const u8) !void {
         return b.parseMode(text, true);
     }
@@ -285,17 +286,24 @@ pub const Book = struct {
                 .last_ts = "",
                 .hits = row.hits,
                 .zig_version = "",
-                .file = try unescape(a, row.f[4]),
+                // Most paths have no escape; only Windows paths (backslashes) are unescaped (W16).
+                .file = if (std.mem.findScalar(u8, row.f[4], '\\') == null) row.f[4] else try unescape(a, row.f[4]),
                 .rule = "",
                 .severity = "",
                 .line = row.line,
                 .col = row.col,
                 .message = "",
                 .snippet = "",
-                .raw = try a.dupe(u8, line),
+                .raw = line,
                 .lazy = true,
             } else try fullRecord(a, row, line));
         }
+    }
+
+    /// Whether any open row is in `file`.
+    pub fn hasFile(b: *const Book, file: []const u8) bool {
+        for (b.recs.items) |r| if (std.mem.eql(u8, r.file, file)) return true;
+        return false;
     }
 
     /// Unpack the rows `scope` covers that `parseLazy` left packed.
