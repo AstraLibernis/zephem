@@ -346,7 +346,10 @@ test "Z14: cd targets and ~ in the command are ignored, and the home folder is n
 }
 
 test "Z14: duplicates and trailing slashes collapse" {
-    try expectDirs(&.{"/home/u/ws"}, "/home/u/ws/", "sed -i x /home/u/ws/a.zig", &.{"/home/u/ws/b.zig"});
+    try expectDirs(&.{native("/home/u/ws")}, native("/home/u/ws/"), "sed -i x " ++ native("/home/u/ws/a.zig"), &.{native("/home/u/ws/b.zig")});
+    // On Windows a folder spelled with '/' (a recent edit, a command) is the same folder (T26).
+    if (@import("builtin").os.tag == .windows)
+        try expectDirs(&.{"C:\\home\\u\\ws"}, "C:\\home\\u\\ws", "sed -i x C:/home/u/ws/a.zig", &.{"C:/home/u/ws/b.zig"});
 }
 
 // ---- the short view ---------------------------------------------------------

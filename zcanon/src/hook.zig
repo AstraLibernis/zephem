@@ -136,7 +136,7 @@ pub fn bashDirs(arena: std.mem.Allocator, cwd: []const u8, command: []const u8, 
     while (it.next()) |raw| {
         const t = std.mem.trim(u8, raw, "\"'");
         if (!std.mem.endsWith(u8, t, ".zig")) continue;
-        const full = try nativeSeps(arena, if (std.Io.Dir.path.isAbsolute(t)) t else try std.Io.Dir.path.join(arena, &.{ cwd, t }));
+        const full = if (std.Io.Dir.path.isAbsolute(t)) t else try std.Io.Dir.path.join(arena, &.{ cwd, t });
         try addDir(arena, &dirs, std.Io.Dir.path.dirname(full) orelse continue);
     }
     return dirs.items;
@@ -152,7 +152,10 @@ pub fn nativeSeps(arena: std.mem.Allocator, p: []const u8) ![]const u8 {
     return out;
 }
 
-fn addDir(arena: std.mem.Allocator, dirs: *std.ArrayList([]const u8), dir: []const u8) !void {
+/// Every folder in the OS's own separator form, whether from the working folder, a recent
+/// edit or the command: one spelling, so the same folder is listed once (tablet T26).
+fn addDir(arena: std.mem.Allocator, dirs: *std.ArrayList([]const u8), raw: []const u8) !void {
+    const dir = try nativeSeps(arena, raw);
     const d = if (dir.len > 1) std.mem.trimEnd(u8, dir, "/\\") else dir;
     for (dirs.items) |have| if (std.mem.eql(u8, have, d)) return;
     try dirs.append(arena, d);
