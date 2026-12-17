@@ -65,6 +65,10 @@ pub fn build(b: *std.Build) void {
         .sanitize_thread = true,
     });
     tsan_mod.addImport("zcanon", tsan_lib);
+    // KNOWN ISSUE (2026-12-17), patch in progress upstream: ThreadSanitizer can report false races
+    // on large buffers that grow. Zig 0.17.1's bundled libtsan (LLVM 22) does not intercept mremap.
+    // LLVM fixed it (llvm/llvm-project#230705, PR #230707, merged 2026-12-03); we wait for a Zig
+    // release that ships it, then rerun provenance lab/tsan. Details: provenance finding F47.
     const tsan_tests = b.addTest(.{ .name = "zcanon-test-tsan", .root_module = tsan_mod, .use_llvm = true });
     b.step("test-tsan", "Run the unit tests under ThreadSanitizer (data races)").dependOn(&b.addRunArtifact(tsan_tests).step);
 

@@ -168,6 +168,10 @@ pub fn build(b: *std.Build) void {
         test_step.dependOn(&b.addRunArtifact(t).step);
     }
 
+    // KNOWN ISSUE (2026-12-17), patch in progress upstream: ThreadSanitizer can report false races
+    // on large buffers that grow. Zig 0.17.1's bundled libtsan (LLVM 22) does not intercept mremap.
+    // LLVM fixed it (llvm/llvm-project#230705, PR #230707, merged 2026-12-03); we wait for a Zig
+    // release that ships it, then rerun provenance lab/tsan. Details: provenance finding F47.
     // `zig build test-tsan` — the tests that reach the `zephem` module (proc.zig runs work on
     // threads) under ThreadSanitizer, which reports data races at run time. Needs LLVM (the
     // self-hosted x86 backend does not instrument), libc, and an explicit linux-gnu target, whose
