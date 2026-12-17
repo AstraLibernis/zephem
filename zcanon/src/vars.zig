@@ -73,7 +73,7 @@ pub fn bookPath(c: Ctx) Error![]u8 {
     return std.Io.Dir.path.join(c.gpa, &.{ dir, "book.tsv" });
 }
 
-/// A file kept beside the book (`seen.txt`, `open.tsv`, `book.lock`, the publish files).
+/// A file kept beside the book (`seen.txt`, the `open/` shards, `book.lock`, the publish files).
 pub fn sidePath(c: Ctx, name: []const u8) ![]const u8 {
     const book_path = try bookPath(c);
     return std.Io.Dir.path.join(c.gpa, &.{ std.Io.Dir.path.dirname(book_path) orelse ".", name });

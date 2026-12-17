@@ -94,6 +94,35 @@ pub const Sandbox = struct {
         return std.Io.Dir.cwd().readFileAlloc(s.io, try s.path(rel), s.gpa(), .unlimited);
     }
 
+    /// Every open-set shard (`config/open/*.tsv`), joined in name order: the open set as one
+    /// text, for tests that ask whether a finding is open (W16).
+    pub fn readOpen(s: *Sandbox) ![]const u8 {
+        const names = try s.openShards();
+        var out: std.Io.Writer.Allocating = .init(s.gpa());
+        for (names) |n| try out.writer.writeAll(try s.read(try std.Io.Dir.path.join(s.gpa(), &.{ "config/open", n })));
+        return out.written();
+    }
+
+    /// The shard file names in `config/open/`, sorted; empty when the folder is absent.
+    pub fn openShards(s: *Sandbox) ![]const []const u8 {
+        var names: std.ArrayList([]const u8) = .empty;
+        var dir = std.Io.Dir.cwd().openDir(s.io, try s.path("config/open"), .{ .iterate = true }) catch |e| switch (e) {
+            error.FileNotFound => return names.items,
+            else => return e,
+        };
+        defer dir.close(s.io);
+        var it = dir.iterate();
+        while (try it.next(s.io)) |entry| {
+            if (entry.kind == .file and std.mem.endsWith(u8, entry.name, ".tsv")) try names.append(s.gpa(), try s.gpa().dupe(u8, entry.name));
+        }
+        std.mem.sort([]const u8, names.items, {}, lessThan);
+        return names.items;
+    }
+
+    fn lessThan(_: void, a: []const u8, b: []const u8) bool {
+        return std.mem.order(u8, a, b) == .lt;
+    }
+
     pub fn exists(s: *Sandbox, rel: []const u8) bool {
         std.Io.Dir.cwd().access(s.io, s.path(rel) catch return false, .{}) catch return false;
         return true;

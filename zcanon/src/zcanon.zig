@@ -11,6 +11,7 @@ const stdio = @import("stdio.zig");
 const settings = @import("settings.zig");
 const hook = @import("hook.zig");
 const book = @import("book.zig");
+const openset = @import("open.zig");
 const publish = @import("publish.zig");
 const report = @import("report.zig");
 const tier = @import("tier.zig");
@@ -345,8 +346,9 @@ const Run = struct {
     notices: std.ArrayList([]const u8),
     /// Each project's latest background-compiler result, from its daemon.
     sem: std.ArrayList(Sem) = .empty,
-    /// The open set and the history, loaded on first `record` and written by `finish`.
-    ledger: ?book.Book = null,
+    /// The open set (its shards read as scans reach them) and the history, loaded on first
+    /// `record` and written by `finish`.
+    ledger: ?openset.Open = null,
     history: ?book.History = null,
     /// Every file zcanon has scanned before. A file's first scan is its BASELINE: what was
     /// already in it is not a mistake made now, so it is recorded as open without counting —
@@ -629,12 +631,14 @@ const Run = struct {
     fn recordInner(r: *Run, scope: book.Book.Scope, fresh: []const book.Record, active: []const []const u8) !void {
         if (r.now.len == 0) return error.NegativeTimestamp;
         if (r.ledger == null) try r.load();
+        // Only this scope's shard is read and written (W16 step A).
+        const shard = try r.ledger.?.get(scope, true);
         // First sight of a file: take its baseline (compiler results speak for a whole project
         // and are always counted).
         // A file with open findings has been scanned before, also in a book older than
         // seen.txt: asked of this one file, not loaded for every open row on each edit (W16).
         const first_sight = switch (scope) {
-            .file => |f| !r.seen.contains(f) and !r.ledger.?.hasFile(f),
+            .file => |f| !r.seen.contains(f) and !shard.hasFile(f),
             .under => false,
         };
         if (first_sight) {
@@ -644,9 +648,9 @@ const Run = struct {
         }
         // A finding not already open is a new occurrence: +1 to its mistake in the history.
         var new: std.ArrayList(book.Record) = .empty;
-        try r.ledger.?.expand(scope);
-        r.ledger.?.prune(scope, fresh, active);
-        try r.ledger.?.upsert(fresh, &new);
+        try shard.expand(scope);
+        shard.prune(scope, fresh, active);
+        try shard.upsert(fresh, &new);
         for (new.items) |n| {
             if (first_sight and !r.authored.wrote(n.snippet)) continue;
             try r.history.?.bump(n, r.now);
@@ -658,8 +662,9 @@ const Run = struct {
     /// skill's mistake list are derived from the history alone (Z11). The open set says so
     /// itself (`as_read`), because comparing its text costs more than the write it would save;
     /// the history is small and is compared.
-    fn save(r: *Run, open: *const book.Book, history: *const book.History) !void {
-        if (!open.as_read) try writeBook(r.c, open, try openPath(r.c));
+    fn save(r: *Run, open: *openset.Open, history: *const book.History) !void {
+        try open.save(r.c, writeBook);
+        if (r.loaded.split) try finishSplit(r.c);
         if (r.seen_added.items.len > 0) {
             var w: std.Io.Writer.Allocating = .init(r.c.gpa);
             var it = r.seen.keyIterator();
@@ -677,9 +682,9 @@ const Run = struct {
     /// Load the open set and the history (see `loadLedger`).
     fn load(r: *Run) !void {
         r.ledger_lock = try lockLedger(r.c);
-        r.ledger = .init(r.c.gpa);
+        r.ledger = .init(r.c.gpa, r.c.io, try openDir(r.c));
         r.history = .init(r.c.gpa);
-        r.loaded = try loadLedger(r.c, &r.ledger.?, &r.history.?, .lazy);
+        r.loaded = try loadLedger(r.c, &r.ledger.?, &r.history.?, .scoped);
         const text = std.Io.Dir.cwd().readFileAlloc(r.c.io, try vars.sidePath(r.c, "seen.txt"), r.c.gpa, .unlimited) catch "";
         var lines = std.mem.splitScalar(u8, text, '\n');
         while (lines.next()) |l| if (l.len > 0) try r.seen.put(r.c.gpa, l, {});
@@ -771,9 +776,17 @@ fn lockLedger(c: vars.Ctx) !?std.Io.File {
     return f;
 }
 
-/// The open set lives beside the book.
-fn openPath(c: vars.Ctx) ![]const u8 {
-    return vars.sidePath(c, "open.tsv");
+/// The open set's shards live in a folder beside the book (open.zig).
+fn openDir(c: vars.Ctx) ![]const u8 {
+    return vars.sidePath(c, openset.dir_name);
+}
+
+/// The single-file open set's rows are in their shards now: keep the file as `open.tsv.migrated`.
+/// The folder is made even when no row was open, so the split is not tried again.
+fn finishSplit(c: vars.Ctx) !void {
+    try std.Io.Dir.cwd().createDirPath(c.io, try openDir(c));
+    const cwd = std.Io.Dir.cwd();
+    try cwd.rename(try vars.sidePath(c, openset.legacy_name), cwd, try vars.sidePath(c, openset.migrated_name), c.io);
 }
 
 fn writeHistory(c: vars.Ctx, h: *const book.History) !void {
@@ -1007,40 +1020,61 @@ fn runView(c: vars.Ctx, args: []const []const u8) !void {
 
 // ---- the book -------------------------------------------------------------
 
-/// The history as `loadLedger` read it, so the hook can tell whether its run changed it. Empty
-/// for an absent file and after a migration, so that whatever is written next differs from it.
-const Loaded = struct { history: []const u8 = "" };
+/// What `loadLedger` read, so a writer can tell what its run changed.
+const Loaded = struct {
+    /// The history's text. Empty for an absent file and after a migration, so that whatever
+    /// is written next differs from it.
+    history: []const u8 = "",
+    /// The single-file `open.tsv` was split into shards in memory: once they are written, a
+    /// writer renames it (`finishSplit`). A reader just shows the split rows.
+    split: bool = false,
+};
 
-/// Load the open set and the history. A book in the old per-finding format (before the
-/// history existed) is migrated: it becomes the open set, and each of its rows counts as one
-/// occurrence in the history. Rows an interim build had marked fixed go to the history only.
-fn loadLedger(c: vars.Ctx, open: *book.Book, history: *book.History, how: enum { full, lazy }) !Loaded {
+/// Load the history and the open set: every shard (`.all`, the readers), or none, each read
+/// when a scan reaches its scope (`.scoped`, the hook). A book in the old per-finding format
+/// (before the history existed) is migrated: it becomes the open set, and each of its rows
+/// counts as one occurrence in the history. Rows an interim build had marked fixed go to the
+/// history only. A single-file `open.tsv` with no `open/` folder yet is split into its shards
+/// (W16 step A); with the folder there, an `open.tsv` an older build wrote is not read.
+fn loadLedger(c: vars.Ctx, open: *openset.Open, history: *book.History, how: enum { all, scoped }) !Loaded {
     const text = std.Io.Dir.cwd().readFileAlloc(c.io, try vars.bookPath(c), c.gpa, .unlimited) catch "";
+    var loaded: Loaded = .{};
     if (book.isOpenFormat(text)) {
         var old: book.Book = .init(c.gpa);
         try old.parse(text);
         for (old.recs.items) |rec| {
             try history.bump(rec, rec.first_ts);
-            if (rec.fixed_ts.len == 0) try open.recs.append(c.gpa, rec);
+            if (rec.fixed_ts.len == 0) try open.add(rec);
         }
-        return .{};
+    } else {
+        try history.parse(text);
+        loaded.history = text;
     }
-    try history.parse(text);
-    const open_text = std.Io.Dir.cwd().readFileAlloc(c.io, try openPath(c), c.gpa, .unlimited) catch "";
-    try if (how == .lazy) open.parseLazy(open_text) else open.parse(open_text);
-    return .{ .history = text };
+    if (!vars.exists(c, try openDir(c))) {
+        if (std.Io.Dir.cwd().readFileAlloc(c.io, try vars.sidePath(c, openset.legacy_name), c.gpa, .unlimited)) |legacy| {
+            var whole: book.Book = .init(c.gpa);
+            try whole.parse(legacy);
+            for (whole.recs.items) |rec| try open.add(rec);
+            loaded.split = true;
+        } else |e| switch (e) {
+            error.FileNotFound => {},
+            else => return e,
+        }
+    }
+    if (how == .all) try open.loadAll();
+    return loaded;
 }
 
 fn runBook(c: vars.Ctx, args: []const []const u8) !void {
     if (args.len > 0 and std.mem.eql(u8, args[0], "publish")) return runPublish(c, args[1..]);
-    var open: book.Book = .init(c.gpa);
+    var open: openset.Open = .init(c.gpa, c.io, try openDir(c));
     var history: book.History = .init(c.gpa);
-    _ = try loadLedger(c, &open, &history, .full);
+    _ = try loadLedger(c, &open, &history, .all);
     const mode = report.Mode.parse(args) catch return fail(c, "unknown report; try: book | book rules | book recent [N] | book open | book R0NN\n");
 
     var buf: [1 << 16]u8 = undefined;
     var w = stdout(c, &buf);
-    try report.render(c.gpa, &w.interface, history.entries.items, open.recs.items, mode);
+    try report.render(c.gpa, &w.interface, history.entries.items, try open.records(c.gpa), mode);
     try w.interface.flush();
 }
 
@@ -1072,9 +1106,9 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
         const auto = sub.len > 0;
         const repo = publish.configuredRepo(c) orelse (if (auto) return else publish.defaultRepo(c)) orelse
             return fail(c, "no repo to publish into: zcanon book publish on <repo>\n");
-        var open: book.Book = .init(c.gpa);
+        var open: openset.Open = .init(c.gpa, c.io, try openDir(c));
         var history: book.History = .init(c.gpa);
-        _ = try loadLedger(c, &open, &history, .full);
+        _ = try loadLedger(c, &open, &history, .scoped);
         const outcome = publish.run(c, repo, history.entries.items);
         var sbuf: [20]u8 = undefined;
         const when = book.stamp(&sbuf, book.nowSeconds(c.io)) catch "?";
@@ -1096,23 +1130,33 @@ fn runPublish(c: vars.Ctx, args: []const []const u8) !void {
 fn runPrune(c: vars.Ctx) !void {
     const lock = try lockLedger(c);
     defer if (lock) |f| f.close(c.io);
-    var open: book.Book = .init(c.gpa);
+    var open: openset.Open = .init(c.gpa, c.io, try openDir(c));
     var history: book.History = .init(c.gpa);
-    _ = try loadLedger(c, &open, &history, .full);
-    const before = open.recs.items.len;
+    const loaded = try loadLedger(c, &open, &history, .all);
 
     // Only the open set: a file that is gone has no findings in it any more. The history is
     // never touched.
-    var i: usize = 0;
-    while (i < open.recs.items.len) {
-        if (vars.exists(c, open.recs.items[i].file)) i += 1 else _ = open.recs.orderedRemove(i);
+    var dropped: usize = 0;
+    for (open.books()) |s| {
+        const recs = &s.book.recs;
+        var i: usize = 0;
+        while (i < recs.items.len) {
+            if (vars.exists(c, recs.items[i].file)) {
+                i += 1;
+            } else {
+                _ = recs.orderedRemove(i);
+                s.book.as_read = false;
+                dropped += 1;
+            }
+        }
     }
-    try writeBook(c, &open, try openPath(c));
+    try open.save(c, writeBook);
+    if (loaded.split) try finishSplit(c);
     try writeHistory(c, &history);
 
     var buf: [256]u8 = undefined;
     var w = stdout(c, &buf);
-    try w.interface.print("dropped {d} open findings in files that no longer exist; the history is unchanged.\n", .{before - open.recs.items.len});
+    try w.interface.print("dropped {d} open findings in files that no longer exist; the history is unchanged.\n", .{dropped});
     try w.interface.flush();
 }
 

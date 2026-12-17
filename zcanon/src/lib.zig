@@ -24,3 +24,4 @@ pub const mapindex = @import("mapindex.zig");
 pub const recent = @import("recent.zig");
 pub const engines = @import("engines.zig");
 pub const fix = @import("fix.zig");
+pub const open = @import("open.zig");

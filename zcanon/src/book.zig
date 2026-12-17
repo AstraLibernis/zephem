@@ -6,7 +6,7 @@
 //!   - the BOOK (`book.tsv`, `History`): one line per mistake — rule plus message pattern —
 //!     with how many times it was made, first and last date, and where it last happened
 //!     (`path:line` and the source line). A line is only ever bumped, never removed.
-//!   - the OPEN set (`open.tsv`, `Book`): the findings in the code right now, one row per
+//!   - the OPEN set (`Book`; on disk the shards of `open/`, see open.zig): the findings in the code right now, one row per
 //!     finding. Each save re-scans the whole file, so anything no longer present has been
 //!     fixed and is pruned. It exists to tell a NEW occurrence (count +1) from the same
 //!     unfixed finding seen again on the next save (no count).

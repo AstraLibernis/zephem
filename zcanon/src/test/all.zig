@@ -21,4 +21,5 @@ test {
     _ = @import("stdio_test.zig");
     _ = @import("recent_test.zig");
     _ = @import("engines_test.zig");
+    _ = @import("open_test.zig");
 }

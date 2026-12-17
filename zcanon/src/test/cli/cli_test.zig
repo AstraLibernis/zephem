@@ -6,6 +6,7 @@ const testing = std.testing;
 const h = @import("harness.zig");
 
 const clean_zig = "const std = @import(\"std\");\npub fn add(a: u8, b: u8) u8 {\n    return a + b;\n}\n";
+const book_header = "first_ts\tlast_ts\thits\tzig_version\tfile\trule\tseverity\tline\tcol\tmessage\tsnippet";
 const dirty_zig = "const std = @import(\"std\");\npub fn f() void {\n    const n = foo() catch unreachable;\n    _ = n;\n}\n";
 
 fn box(name: []const u8) !h.Sandbox {
@@ -183,7 +184,7 @@ test "cli: re-saving an unchanged file is one occurrence, not three" {
     }
     try testing.expectEqual(@as(usize, 2), rows);
     // The open set saw each finding on all three saves.
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "\t3\t") != null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "\t3\t") != null);
 }
 
 test "cli: fixing a mistake keeps it in the book; making it again counts +1" {
@@ -193,7 +194,7 @@ test "cli: fixing a mistake keeps it in the book; making it again counts +1" {
     _ = try s.hook(f);
     _ = try s.write("t.zig", clean_zig);
     _ = try s.hook(f);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R004") == null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R004") == null);
     try testing.expect((try s.zcanon(&.{"book"})).outContains("1×"));
 
     _ = try s.write("t.zig", dirty_zig);
@@ -210,7 +211,7 @@ test "cli: a file's first scan is a baseline: old code is not counted, the edit'
     const f = try s.write("t.zig", dirty_zig);
     const edit = try s.gpa().print("{{\"tool_name\":\"Edit\",\"tool_input\":{{\"file_path\":{f},\"new_string\":\"_ = n;\"}}}}", .{std.json.fmt(f, .{})});
     _ = try s.zcanonStdin(&.{"hook"}, edit);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R004") != null); // tracked
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R004") != null); // tracked
     try testing.expect((try s.zcanon(&.{"book"})).outContains("the book is empty")); // not counted
 
     // Now an Edit that writes a second `catch unreachable` of its own: counted.
@@ -248,14 +249,14 @@ test "cli: a syntax error does not erase the structural rules' history" {
     const leaky = "const std = @import(\"std\");\npub fn f(gpa: std.mem.Allocator) void {\n    var l: std.heap.ArenaAllocator = .init(gpa);\n    _ = l;\n}\n";
     const f = try s.write("t.zig", leaky);
     _ = try s.hook(f);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R008") != null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R008") != null);
 
     // Now the file stops parsing — exactly what an LLM writing stale syntax produces. R008
     // cannot run, so its silence must NOT be read as "the leak was fixed". The leak is still
     // right there in the file.
     _ = try s.write("t.zig", leaky ++ "const x = async foo();\n");
     _ = try s.hook(f);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R008") != null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R008") != null);
 }
 
 test "cli: the status record reports structural only when the file parses" {
@@ -296,12 +297,12 @@ test "cli: prune forgets open findings in deleted files, never the history" {
     defer s.deinit();
     const f = try s.write("gone.zig", dirty_zig);
     _ = try s.hook(f);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R004") != null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R004") != null);
 
     try std.Io.Dir.cwd().deleteFile(s.io, f);
     const r = try s.zcanon(&.{"prune"});
     try testing.expectEqual(@as(u8, 0), r.code);
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "R004") == null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "R004") == null);
     try testing.expect(std.mem.find(u8, try s.read("config/book.tsv"), "R004") != null);
 }
 
@@ -314,7 +315,61 @@ test "cli: an old per-finding book is migrated into the history" {
     const f = try s.write("t.zig", clean_zig);
     _ = try s.hook(f);
     try testing.expect(std.mem.startsWith(u8, try s.read("config/book.tsv"), "rule\t"));
-    try testing.expect(std.mem.find(u8, try s.read("config/open.tsv"), "/p/a.zig") != null);
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "/p/a.zig") != null);
+}
+
+test "cli: W16 a one-file open.tsv is split into shards, every row kept" {
+    var s = try box("open-split");
+    defer s.deinit();
+    // A project with its own build.zig: its compile row goes to the project's shard.
+    _ = try s.write("proj/build.zig", "");
+    const proj_file = try s.path("proj/src/x.zig");
+    const row = "2026-09-01 10:00:00\t2026-09-02 10:00:00\t{d}\t0.17.1\t{s}\t{s}\terror\t{d}\t1\tmsg {d}\t\n";
+    var text: std.Io.Writer.Allocating = .init(s.gpa());
+    try text.writer.writeAll(book_header ++ "\n");
+    try text.writer.print(row, .{ 1, "/p/a.zig", "R004", 3, 1 });
+    try text.writer.print(row, .{ 2, "/p/a.zig", "R007", 4, 2 });
+    try text.writer.print(row, .{ 3, "/p/b.zig", "R004", 5, 3 });
+    try text.writer.print(row, .{ 4, proj_file, "compile", 6, 4 });
+    try text.writer.print(row, .{ 5, "/nowhere/c.zig", "compile", 7, 5 });
+    _ = try s.write("config/open.tsv", text.written());
+    const before = try s.zcanon(&.{ "book", "open" });
+
+    // A clean file's edit takes the book: the split happens then.
+    _ = try s.hook(try s.write("t.zig", clean_zig));
+    try testing.expect(!s.exists("config/open.tsv"));
+    try testing.expectEqualStrings(text.written(), try s.read("config/open.tsv.migrated"));
+    // a.zig, b.zig, the project, and the compile row with no project (its own file's shard).
+    try testing.expectEqual(@as(usize, 4), (try s.openShards()).len);
+    const open = try s.readOpen();
+    for (1..6) |i| try testing.expect(std.mem.find(u8, open, try s.gpa().print("\tmsg {d}\t", .{i})) != null);
+    try testing.expectEqualStrings(before.stdout, (try s.zcanon(&.{ "book", "open" })).stdout);
+}
+
+test "cli: W16 an edit rewrites only its own shard" {
+    var s = try box("open-shard-only");
+    defer s.deinit();
+    const a = try s.write("a.zig", dirty_zig);
+    const b = try s.write("b.zig", dirty_zig);
+    _ = try s.hook(a);
+    const shards = try s.openShards();
+    try testing.expectEqual(@as(usize, 1), shards.len);
+    const a_shard = try std.Io.Dir.path.join(s.gpa(), &.{ "config/open", shards[0] });
+    const a_text = try s.read(a_shard);
+    // A shard another run left unreadable: an edit elsewhere neither reads nor rewrites it.
+    _ = try s.write("config/open/f-0000000000000000.tsv", "not a shard\n");
+
+    _ = try s.hook(b);
+    _ = try s.hook(b);
+    try testing.expectEqual(@as(usize, 3), (try s.openShards()).len);
+    try testing.expectEqualStrings(a_text, try s.read(a_shard));
+    try testing.expectEqualStrings("not a shard\n", try s.read("config/open/f-0000000000000000.tsv"));
+    try testing.expect(std.mem.find(u8, try s.readOpen(), "b.zig\tR004") != null);
+
+    // Fixed: the file's shard goes away.
+    _ = try s.write("a.zig", clean_zig);
+    _ = try s.hook(a);
+    try testing.expect(!s.exists(a_shard));
 }
 
 // ---- zcanon quick (the old zsnag program) ----------------------------------
@@ -589,7 +644,7 @@ test "cli: runs at the same time all land in the book, none overwriting another"
 
     // Every run loads the book, adds its own file and writes all of it back: without the
     // lock, a run that loaded before another saved wrote that one's rows away.
-    const open = try s.read("config/open.tsv");
+    const open = try s.readOpen();
     const seen = try s.read("config/seen.txt");
     for (0..n) |i| {
         const name = try s.gpa().print("f{d}.zig\t", .{i});
