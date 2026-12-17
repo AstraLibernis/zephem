@@ -555,3 +555,15 @@ test "Z11: a file that writing would tidy up is not as read" {
         try testing.expect(!b.as_read);
     }
 }
+
+test "ZW1: a project's compile row is closed with the OS's own separator after the root" {
+    const win = @import("builtin").os.tag == .windows;
+    const root = if (win) "C:\\p" else "/p";
+    const file = if (win) "C:\\p\\src\\a.zig" else "/p/src/a.zig";
+    var b: book.Book = .init(testing.allocator);
+    defer b.deinit();
+    try b.recs.append(testing.allocator, rec(file, book.COMPILE_RULE, "expected ';'", ""));
+    // A fresh build with no errors: the row under the root is fixed.
+    b.prune(.{ .under = root }, &.{}, &.{book.GROUP_COMPILE});
+    try testing.expectEqual(@as(usize, 0), b.recs.items.len);
+}

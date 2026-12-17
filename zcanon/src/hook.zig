@@ -136,10 +136,20 @@ pub fn bashDirs(arena: std.mem.Allocator, cwd: []const u8, command: []const u8, 
     while (it.next()) |raw| {
         const t = std.mem.trim(u8, raw, "\"'");
         if (!std.mem.endsWith(u8, t, ".zig")) continue;
-        const full = if (std.Io.Dir.path.isAbsolute(t)) t else try std.Io.Dir.path.join(arena, &.{ cwd, t });
+        const full = try nativeSeps(arena, if (std.Io.Dir.path.isAbsolute(t)) t else try std.Io.Dir.path.join(arena, &.{ cwd, t }));
         try addDir(arena, &dirs, std.Io.Dir.path.dirname(full) orelse continue);
     }
     return dirs.items;
+}
+
+/// `p` in the OS's own separator form: on Windows a '/' a command named inside a `\` folder
+/// becomes `\`, so one file has one spelling in the book and one open-set shard (tablet T21).
+/// Elsewhere `p` itself: a `\` is an ordinary name byte there.
+pub fn nativeSeps(arena: std.mem.Allocator, p: []const u8) ![]const u8 {
+    if (std.Io.Dir.path.sep == '/' or std.mem.findScalar(u8, p, '/') == null) return p;
+    const out = try arena.dupe(u8, p);
+    std.mem.replaceScalar(u8, out, '/', std.Io.Dir.path.sep);
+    return out;
 }
 
 fn addDir(arena: std.mem.Allocator, dirs: *std.ArrayList([]const u8), dir: []const u8) !void {

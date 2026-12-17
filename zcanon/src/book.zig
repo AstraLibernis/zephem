@@ -395,7 +395,8 @@ pub const Book = struct {
         fn covers(sc: Scope, file: []const u8) bool {
             return switch (sc) {
                 .file => |f| std.mem.eql(u8, file, f),
-                .under => |root| std.mem.startsWith(u8, file, root) and file.len > root.len and file[root.len] == '/',
+                // The OS's own separator after the root: `\` on Windows too (ZW1).
+                .under => |root| std.mem.startsWith(u8, file, root) and file.len > root.len and std.Io.Dir.path.isSep(file[root.len]),
             };
         }
     };

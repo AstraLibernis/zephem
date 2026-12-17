@@ -628,8 +628,15 @@ const Run = struct {
         };
     }
 
-    fn recordInner(r: *Run, scope: book.Book.Scope, fresh: []const book.Record, active: []const []const u8) !void {
+    fn recordInner(r: *Run, scope_in: book.Book.Scope, fresh_in: []const book.Record, active: []const []const u8) !void {
         if (r.now.len == 0) return error.NegativeTimestamp;
+        // One spelling per file in the book and one shard: the OS's own separators (tablet T21).
+        const scope: book.Book.Scope = switch (scope_in) {
+            .file => |f| .{ .file = try hook.nativeSeps(r.c.gpa, f) },
+            .under => |u| .{ .under = try hook.nativeSeps(r.c.gpa, u) },
+        };
+        const fresh = try r.c.gpa.dupe(book.Record, fresh_in);
+        for (fresh) |*f| f.file = try hook.nativeSeps(r.c.gpa, f.file);
         if (r.ledger == null) try r.load();
         // Only this scope's shard is read and written (W16 step A).
         const shard = try r.ledger.?.get(scope, true);
@@ -985,8 +992,12 @@ fn runBuildCheck(c: vars.Ctx, args: []const []const u8, called: enum { user, old
     if (reply.sem == .errors or reply.sem == .ok) try w.interface.print(", {d} diagnostics", .{reply.diags.len});
     try w.interface.writeAll("\n");
     // Which compiler checks which program (engine merge, M3); Linux only, read from /proc.
-    const list = engines.running(c, root);
-    if (list.len > 0) try engines.render(&w.interface, list);
+    if (builtin.os.tag != .linux) {
+        try w.interface.writeAll("  (which compiler checks which program is listed on Linux only: it is read from /proc)\n");
+    } else {
+        const list = engines.running(c, root);
+        if (list.len > 0) try engines.render(&w.interface, list);
+    }
     try w.interface.flush();
 }
 

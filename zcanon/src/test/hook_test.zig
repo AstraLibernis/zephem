@@ -334,6 +334,8 @@ test "Z14: a shell command is checked in the working folder and the folders of r
 
 test "Z14: a .zig path named in the command adds its folder, relative ones from the working folder" {
     try expectDirs(&.{ native("/home/u/ws"), native("/home/u/ws/src") }, native("/home/u/ws"), "sed -i 's/a/b/' src/new.zig", &.{});
+    // A path named with '/' inside a Windows folder: one separator form, the OS's own (tablet T21).
+    try expectDirs(&.{ native("/home/u/ws"), native("/home/u/ws/src/vendor/zstrata") }, native("/home/u/ws"), "zig fmt src/vendor/zstrata/sort.zig", &.{});
     // An absolute path in a POSIX shell command: the same on Windows only under Git Bash or WSL.
     if (@import("builtin").os.tag != .windows)
         try expectDirs(&.{ "/home/u/ws", "/tmp/q" }, "/home/u/ws", "cat >\"/tmp/q/x.zig\" <<'EOF'", &.{});
