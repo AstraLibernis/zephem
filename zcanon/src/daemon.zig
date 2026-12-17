@@ -212,6 +212,11 @@ fn startFromCopy(c: vars.Ctx, root: []const u8, self: []const u8) !void {
 
     var env = try c.env.clone(c.gpa);
     try env.put("ZCANON_SELF", self);
+    // std starts every Windows child with handle inheritance on, so the daemon would inherit the
+    // hook's own stdin/stdout/stderr: a caller waiting for EOF on the hook's stdout then waits
+    // until the daemon exits (2 idle minutes), and a file the hook's output goes to stays locked
+    // (tablet T31). The daemon's stdio are NUL; the hook's own are not handed on.
+    winjob.noInheritStdio();
     _ = try std.process.spawn(c.io, .{
         .argv = &.{ copy, "daemon", root },
         .environ_map = &env,
@@ -262,6 +267,17 @@ const winjob = if (builtin.os.tag == .windows) struct {
     extern "kernel32" fn AssignProcessToJobObject(job: w.HANDLE, process: w.HANDLE) callconv(.winapi) c_int;
     extern "kernel32" fn TerminateJobObject(job: w.HANDLE, exit_code: u32) callconv(.winapi) c_int;
     extern "kernel32" fn ResumeThread(thread: w.HANDLE) callconv(.winapi) u32;
+    extern "kernel32" fn SetHandleInformation(handle: w.HANDLE, mask: u32, flags: u32) callconv(.winapi) c_int;
+
+    /// Clears HANDLE_FLAG_INHERIT on this process's stdin/stdout/stderr, so a child started
+    /// next does not hold them open. This process keeps using them as before. A failure (no
+    /// such handle, a console handle) leaves that handle as it was: inherited, the old
+    /// behaviour, never worse.
+    pub fn noInheritStdio() void {
+        const handle_flag_inherit: u32 = 0x1;
+        for ([_]w.HANDLE{ std.Io.File.stdin().handle, std.Io.File.stdout().handle, std.Io.File.stderr().handle }) |h|
+            _ = SetHandleInformation(h, handle_flag_inherit, 0);
+    }
 
     /// A new kill-on-close job, or null.
     pub fn create() ?w.HANDLE {

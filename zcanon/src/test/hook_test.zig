@@ -329,7 +329,7 @@ fn expectDirs(want: []const []const u8, cwd: []const u8, command: []const u8, re
 }
 
 test "Z14: a shell command is checked in the working folder and the folders of recent edits" {
-    try expectDirs(&.{ "/home/u/ws", "/home/u/ws/src", "/home/u/other" }, "/home/u/ws", "zig fmt .", &.{ "/home/u/ws/src/a.zig", "/home/u/other/b.zig", "/home/u/ws/src/c.zig" });
+    try expectDirs(&.{ native("/home/u/ws"), native("/home/u/ws/src"), native("/home/u/other") }, native("/home/u/ws"), "zig fmt .", &.{ native("/home/u/ws/src/a.zig"), native("/home/u/other/b.zig"), native("/home/u/ws/src/c.zig") });
 }
 
 test "Z14: a .zig path named in the command adds its folder, relative ones from the working folder" {
@@ -342,7 +342,7 @@ test "Z14: a .zig path named in the command adds its folder, relative ones from 
 }
 
 test "Z14: cd targets and ~ in the command are ignored, and the home folder is never searched" {
-    try expectDirs(&.{"/home/u/ws"}, "/home/u/ws", "cd ~ && cd ~/other && cd /srv/repo; cd -", &.{});
+    try expectDirs(&.{native("/home/u/ws")}, native("/home/u/ws"), "cd ~ && cd ~/other && cd /srv/repo; cd -", &.{});
 }
 
 test "Z14: duplicates and trailing slashes collapse" {
