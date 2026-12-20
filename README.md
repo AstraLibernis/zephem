@@ -1,6 +1,9 @@
 <!-- GENERATED from templates/root.tmpl.md by `zephem docs` — edit the template, not this file. -->
 # zephem
 
+> **ARCHIVED 2026-12-20.** Zig work has ended; new work moves to Rust. This repository is kept read-only as it
+> stood (tag `pre-archive-20261220`). Nothing here is maintained.
+
 **A complete, self-checking map of the Zig standard library you actually have installed**, for
 the AI (or person) writing Zig against it. Zig's std changes fast, so a model's memory of it is
 usually a release or two out of date: `std.io.getStdOut`, `GeneralPurposeAllocator` and
